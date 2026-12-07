@@ -20,8 +20,12 @@
 .ws-section-heading{width:100%;padding-bottom:15px;border-bottom:1px solid var(--line)}.ws-section-heading svg{color:var(--accent)}
 .ws-registration .ws-panel{max-width:1040px}.ws-registration h2{color:#253f63}
 .ws-body{display:flex;align-items:flex-start}.ws-main{flex:1;min-width:0;padding:clamp(16px,2.5vw,40px)}
-.ws-menu-trigger,.ws-menu-logout{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:8px 14px;font-size:14px;font-weight:600;color:#25446a}
-.ws-menu-trigger{margin:10px 16px 0;background:white;border:1px solid #dce5f0;border-radius:8px}
+.ws-mobile-header{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:58px;padding:0 12px;background:white;border-bottom:1px solid var(--line)}
+.ws-mobile-header .ws-brand{justify-self:center;font-size:18px;gap:7px}.ws-mobile-header .ws-brand img{width:30px;height:30px}
+.ws-menu-trigger,.ws-mobile-account{display:grid;place-items:center;width:44px;height:44px;color:#25446a;border-radius:10px}
+.ws-menu-trigger{justify-self:start}.ws-mobile-account{justify-self:end;color:#1556a5}.ws-mobile-account>span{display:grid;place-items:center}
+.ws-menu-trigger:hover,.ws-mobile-account:hover,.ws-mobile-account[aria-expanded=true]{background:#edf4ff}
+.ws-account-name{font-size:13px;font-weight:650;color:#344863;padding:6px 12px 10px;border-bottom:1px solid #e1e7ef}
 .ws-mobile-tree button,.ws-mobile-tree a{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:9px 12px;border-radius:7px;text-align:left;font-size:14px;color:#223952}
 .ws-mobile-tree button{font-weight:650}.ws-mobile-tree [aria-expanded=true] svg{transform:rotate(180deg)}
 .ws-mobile-tree [aria-current=page],.ws-mobile-tree button[aria-expanded=true]{background:#edf4ff;color:#144c9f}

@@ -1,7 +1,7 @@
 import React, { useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, MenuButton, MenuItem, MenuList, useMediaQuery, Drawer, DrawerOverlay, DrawerContent, DrawerHeader, DrawerBody, DrawerFooter, DrawerCloseButton } from "@chakra-ui/react";
-import { ChevronDown, LogOut, PanelLeft, LayoutGrid, House, Building2, Settings2, Stethoscope, Wallet, Boxes, Users, LifeBuoy, FlaskConical } from "lucide-react";
+import { Menu, MenuButton, MenuItem, MenuList, useMediaQuery, Drawer, DrawerOverlay, DrawerContent, DrawerHeader, DrawerBody, DrawerCloseButton } from "@chakra-ui/react";
+import { ChevronDown, LogOut, Menu as Hamburger, CircleUserRound, LayoutGrid, House, Building2, Settings2, Stethoscope, Wallet, Boxes, Users, LifeBuoy, FlaskConical } from "lucide-react";
 import { useAuth } from "../../../context/AuthContext";
 import logo from "../../../assets/VGHiMS_Logo.png";
 import "./workspace.css";
@@ -13,8 +13,25 @@ const moduleIcons = {
   Billing: Wallet, Hospital: Building2, Inventory: Boxes, HR: Users, Services: LifeBuoy,
 };
 
-function MobileNavigation({ modules, active, current, state, logout }) {
-  const [open, setOpen] = useState(!state?.mobileMenuSelection);
+function AccountMenu({ compact = false }) {
+  const { user, logout } = useAuth();
+  const name = user?.name || user?.role || "Administrator";
+  return <Menu placement="bottom-end">
+    <MenuButton className={compact ? "ws-mobile-account" : "ws-user"} aria-label={`Account menu for ${name}`}>
+      {compact ? <CircleUserRound size={24}/> : <>
+        <span>{name.split(/\s+/).slice(0,2).map(s => s[0]).join("").toUpperCase()}</span>
+        <b>{name}</b><ChevronDown size={14}/>
+      </>}
+    </MenuButton>
+    <MenuList>
+      {compact && <div className="ws-account-name">{name}</div>}
+      <MenuItem icon={<LogOut size={16}/>} onClick={logout}>Sign out</MenuItem>
+    </MenuList>
+  </Menu>;
+}
+
+function MobileNavigation({ modules, active, current, home }) {
+  const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(undefined);
   const trigger = useRef(null);
   const expandedLabel = expanded === undefined ? active?.label : expanded;
@@ -23,14 +40,18 @@ function MobileNavigation({ modules, active, current, state, logout }) {
     const selected = parent === active && (item.path === current ||
       (!parent.items.some(page => page.path === current) && item.path === current.split("?")[0]));
     return <Link key={item.path} to={item.path} aria-current={selected ? "page" : undefined}
-      state={{ navigationParent: parent.label, mobileMenuSelection: true }} onClick={() => setOpen(false)}>
+      state={{ navigationParent: parent.label }} onClick={() => setOpen(false)}>
       {label}
     </Link>;
   }
 
   return <>
-    <button className="ws-menu-trigger" ref={trigger} aria-haspopup="dialog" aria-expanded={open}
-      onClick={() => {setExpanded(active?.label); setOpen(true);}}><PanelLeft size={18}/>Menu</button>
+    <header className="ws-mobile-header">
+      <button className="ws-menu-trigger" ref={trigger} aria-label="Open navigation" aria-haspopup="dialog" aria-expanded={open}
+        onClick={() => {setExpanded(active?.label); setOpen(true);}}><Hamburger size={23}/></button>
+      <Link className="ws-brand" to={home} aria-label="VGHIMS home"><img src={logo} alt=""/>VGHIMS</Link>
+      <AccountMenu compact/>
+    </header>
     <Drawer isOpen={open} placement="left" onClose={() => setOpen(false)} finalFocusRef={trigger}>
       <DrawerOverlay/>
       <DrawerContent maxW="min(86vw, 320px)">
@@ -50,7 +71,6 @@ function MobileNavigation({ modules, active, current, state, logout }) {
             })}
           </nav>
         </DrawerBody>
-        <DrawerFooter justifyContent="flex-start" borderTopWidth="1px"><button className="ws-menu-logout" onClick={logout}><LogOut size={16}/>Sign out</button></DrawerFooter>
       </DrawerContent>
     </Drawer>
   </>;
@@ -58,7 +78,6 @@ function MobileNavigation({ modules, active, current, state, logout }) {
 
 export default function WorkspaceShell({ modules, home, children }) {
   const { pathname, search, state } = useLocation();
-  const { user, logout } = useAuth();
   const [mobile] = useMediaQuery("(max-width: 760px)", { ssr: false });
   const current = pathname + search;
   const exact = modules.filter(m => m.items.some(i => i.path === current));
@@ -70,7 +89,7 @@ export default function WorkspaceShell({ modules, home, children }) {
       ? active.items
       : modules.flatMap(m => m.items);
   return <div className="ws">
-    {mobile ? <MobileNavigation modules={modules} active={active} current={current} state={state} logout={logout}/> : <header className="ws-bar">
+    {mobile ? <MobileNavigation modules={modules} active={active} current={current} home={home}/> : <header className="ws-bar">
       <Link className="ws-brand" to={home}><img src={logo} alt="" />VGHIMS</Link>
       <Link className="ws-home" to={home} aria-label="Workspace home"><House size={18}/></Link>
       <nav className="ws-command" aria-label="Workspace navigation">
@@ -84,10 +103,7 @@ export default function WorkspaceShell({ modules, home, children }) {
         </Menu>
         <NavigationShortcuts items={shortcuts.filter(item => item.path !== home)} current={current} parent={active?.label}/>
       </nav>
-      <Menu><MenuButton className="ws-user" aria-label="Account menu">
-        <span>{(user?.name || user?.role || "Admin").split(/\s+/).slice(0,2).map(s => s[0]).join("").toUpperCase()}</span>
-        <b>{user?.name || user?.role || "Administrator"}</b><ChevronDown size={14}/>
-      </MenuButton><MenuList><MenuItem icon={<LogOut size={16}/>} onClick={logout}>Sign out</MenuItem></MenuList></Menu>
+      <AccountMenu/>
     </header>}
     <div className="ws-body">
       <main className="ws-main">{children}</main>
