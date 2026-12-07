@@ -50,29 +50,10 @@ export const createServiceItemMapping = async (req, res) => {
       });
     }
 
-    // Duplicate & reference guard for Operation Surgery services
     if (service_type === 'Operation Surgery') {
-      const surgeryCheck = await pool.query(
-        `SELECT surgery_id FROM surgery_master WHERE surgery_id = $1 AND hospital_id = $2`,
-        [parseInt(service_ref_id), hospital_id]
-      );
-      if (surgeryCheck.rows.length === 0) {
-        return res.status(404).json({
-          message: 'Referenced Surgery Master record not found for this hospital'
-        });
-      }
-
-      const dupCheck = await pool.query(
-        `SELECT service_id FROM service_item_mapping
-         WHERE hospital_id = $1 AND service_type = 'Operation Surgery' AND service_ref_id = $2`,
-        [hospital_id, parseInt(service_ref_id)]
-      );
-      if (dupCheck.rows.length > 0) {
-        return res.status(409).json({
-          message: 'Duplicate Operation Surgery service prevented',
-          details: 'A linked Operation Surgery service already exists for this Surgery Master record.'
-        });
-      }
+      return res.status(400).json({
+        message: 'Surgery-specific service mappings are no longer supported'
+      });
     }
 
     const query = `
@@ -97,25 +78,12 @@ export const createServiceItemMapping = async (req, res) => {
 
     const result = await pool.query(query, values);
 
-    if (service_type === 'Operation Surgery') {
-      await pool.query(
-        `UPDATE surgery_master SET service_id = $1 WHERE surgery_id = $2 AND service_id IS DISTINCT FROM $1`,
-        [result.rows[0].service_id, parseInt(service_ref_id)]
-      );
-    }
-
     res.status(201).json({
       message: 'Service item mapping created successfully',
       data: result.rows[0]
     });
   } catch (error) {
     console.error('Create service item mapping error:', error);
-    if (error.code === '23505') {
-      return res.status(409).json({
-        message: 'Duplicate Operation Surgery service prevented',
-        error: error.message
-      });
-    }
     res.status(500).json({
       message: 'Internal server error',
       error: error.message
@@ -140,20 +108,9 @@ export const getAllServiceItemMappings = async (req, res) => {
         sim.*,
         tm.tax_name,
         tm.tax_code,
-        tm.tax_percent,
-        sm.surgery_code AS service_code,
-        scm.category_name AS service_category,
-        sm.specialty AS surgery_specialty,
-        sm.default_duration_minutes,
-        sm.required_ot_type
+        tm.tax_percent
       FROM service_item_mapping sim
       LEFT JOIN tax_master tm ON sim.tax_id = tm.tax_id
-      LEFT JOIN surgery_master sm
-        ON sim.service_type = 'Operation Surgery'
-        AND sim.service_ref_id = sm.surgery_id
-        AND sim.hospital_id = sm.hospital_id
-      LEFT JOIN surgery_category_master scm
-        ON sm.category_id = scm.category_id
       WHERE sim.hospital_id = $1
     `;
     const values = [hospital_id];
@@ -209,20 +166,9 @@ export const getServiceItemMappingById = async (req, res) => {
         sim.*,
         tm.tax_name,
         tm.tax_code,
-        tm.tax_percent,
-        sm.surgery_code AS service_code,
-        scm.category_name AS service_category,
-        sm.specialty AS surgery_specialty,
-        sm.default_duration_minutes,
-        sm.required_ot_type
+        tm.tax_percent
       FROM service_item_mapping sim
       LEFT JOIN tax_master tm ON sim.tax_id = tm.tax_id
-      LEFT JOIN surgery_master sm
-        ON sim.service_type = 'Operation Surgery'
-        AND sim.service_ref_id = sm.surgery_id
-        AND sim.hospital_id = sm.hospital_id
-      LEFT JOIN surgery_category_master scm
-        ON sm.category_id = scm.category_id
       WHERE sim.service_id = $1
     `;
 
@@ -371,16 +317,13 @@ export const updateServiceItemMapping = async (req, res) => {
     // Add service_id to values array
     values.push(parseInt(id));
 
-    // Prevent reassigning type/ref of synced Operation Surgery mappings into duplicates
-    if (existingService.service_type === 'Operation Surgery') {
-      if (
-        (service_type !== undefined && service_type !== 'Operation Surgery') ||
-        (service_ref_id !== undefined && parseInt(service_ref_id) !== existingService.service_ref_id)
-      ) {
-        return res.status(409).json({
-          message: 'Cannot change service_type or service_ref_id of an Operation Surgery service managed by Surgery Master'
-        });
-      }
+    if (
+      service_type === 'Operation Surgery' &&
+      existingService.service_type !== 'Operation Surgery'
+    ) {
+      return res.status(400).json({
+        message: 'Surgery-specific service mappings are no longer supported'
+      });
     }
 
     const query = `
@@ -398,12 +341,6 @@ export const updateServiceItemMapping = async (req, res) => {
     });
   } catch (error) {
     console.error('Update service item mapping error:', error);
-    if (error.code === '23505') {
-      return res.status(409).json({
-        message: 'Duplicate Operation Surgery service prevented',
-        error: error.message
-      });
-    }
     res.status(500).json({
       message: 'Internal server error',
       error: error.message
@@ -439,13 +376,12 @@ export const deleteServiceItemMapping = async (req, res) => {
       });
     }
 
-    // Check for dependent records in historical billing, consumed services, tariffs, or surgery_master
+    // Check for dependent records in historical billing, consumed services, or tariffs
     const dependencyQuery = `
       SELECT
         (SELECT COUNT(*)::int FROM scheme_tariff WHERE service_id = $1) AS scheme_count,
         (SELECT COUNT(*)::int FROM billing_invoice_items WHERE service_id = $1) AS invoice_count,
-        (SELECT COUNT(*)::int FROM service_consumed WHERE service_id = $1) AS consumed_count,
-        (SELECT COUNT(*)::int FROM surgery_master WHERE service_id = $1) AS surgery_count
+        (SELECT COUNT(*)::int FROM service_consumed WHERE service_id = $1) AS consumed_count
     `;
     const dependencyResult = await client.query(dependencyQuery, [parseInt(id)]);
     const deps = dependencyResult.rows[0];
@@ -457,16 +393,6 @@ export const deleteServiceItemMapping = async (req, res) => {
         details: 'Historical billing or consumed service references exist. Deactivate the service instead.',
         dependentRecords: deps.invoice_count + deps.consumed_count,
         dependentTable: 'billing_invoice_items'
-      });
-    }
-
-    if (deps.surgery_count > 0 || checkResult.rows[0].service_type === 'Operation Surgery') {
-      await client.query('ROLLBACK');
-      return res.status(409).json({
-        message: 'Cannot delete Operation Surgery service directly',
-        details: 'This service is linked to Surgery Master. Manage or deactivate it from Surgery Master.',
-        dependentRecords: deps.surgery_count || 1,
-        dependentTable: 'surgery_master'
       });
     }
 
@@ -515,6 +441,7 @@ export const getServiceTypes = async (req, res) => {
       SELECT DISTINCT service_type 
       FROM service_item_mapping 
       WHERE service_type IS NOT NULL
+        AND service_type <> 'Operation Surgery'
       ORDER BY service_type
     `;
     

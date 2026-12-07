@@ -59,6 +59,7 @@ const UnpaidInvoicesPage = () => {
   const [submitting, setSubmitting] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedInvoice, setSelectedInvoice] = useState(null);
+  const [pendingInvoiceData, setPendingInvoiceData] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage] = useState(5);
   const [totalPages, setTotalPages] = useState(1);
@@ -93,9 +94,6 @@ const UnpaidInvoicesPage = () => {
   const [newServiceId, setNewServiceId] = useState('');
   const [newQty, setNewQty] = useState(1);
   
-  // Pending invoice data for payment
-  const [patientSurgeries, setPatientSurgeries] = useState([]);
-  
   // Payment in create modal
   const [createPaymentData, setCreatePaymentData] = useState({
     payment_mode: 'cash',
@@ -113,7 +111,11 @@ const UnpaidInvoicesPage = () => {
   const [customPrintInvoice, setCustomPrintInvoice] = useState(null);
 
   const { isOpen, onOpen, onClose } = useDisclosure();
-  const { isOpen: isPaymentOpen, onOpen: onPaymentOpen, onClose: onPaymentClose } = useDisclosure();
+  const { isOpen: isPaymentOpen, onOpen: onPaymentOpen, onClose: closePaymentDialog } = useDisclosure();
+  const onPaymentClose = () => {
+    closePaymentDialog();
+    setPendingInvoiceData(null);
+  };
   const { isOpen: isCreateOpen, onOpen: onCreateOpen, onClose: onCreateClose } = useDisclosure();
   
   const toast = useToast();
@@ -313,42 +315,10 @@ const UnpaidInvoicesPage = () => {
     };
   };
 
-  useEffect(() => {
-    if (!selectedPatient?.patient_id || !hospitalId) {
-      setPatientSurgeries([]);
-      return;
-    }
-    axios
-      .get(`${BaseUrl}/ot-billing/surgeries?hospital_id=${hospitalId}&patient_id=${selectedPatient.patient_id}&only_unbilled=true`)
-      .then((res) => setPatientSurgeries(res.data?.data || []))
-      .catch(() => setPatientSurgeries([]));
-  }, [selectedPatient, hospitalId]);
-
-  const handleAddBillableSurgery = (surg) => {
-    const exists = invoiceItems.find(
-      (it) => Number(it.schedule_id) === Number(surg.schedule_id) || Number(it.service_id) === Number(surg.service_id)
-    );
-    if (exists) {
-      toast({ title: 'Already Added', description: 'This surgery service is already in the invoice.', status: 'info', duration: 2000 });
-      return;
-    }
-    const taxMultiplier = 1 + (parseFloat(surg.tax_percent || 0) / 100);
-    const unitPrice = parseFloat(surg.service_price || surg.surgery_price || 0) * taxMultiplier;
-    setInvoiceItems((prev) => [
-      ...prev,
-      {
-        schedule_id: surg.schedule_id,
-        service_id: surg.service_id,
-        service_name: surg.service_name,
-        service_type: surg.service_type || 'Operation Surgery',
-        quantity: 1,
-        unit_price: unitPrice.toFixed(2),
-        total_price: unitPrice.toFixed(2),
-      },
-    ]);
-  };
-
-  const activeServicesList = servicesList.filter(s => s.is_active !== false);
+  const activeServicesList = servicesList.filter(
+    (service) =>
+      service.is_active !== false && service.service_type !== 'Operation Surgery'
+  );
   const serviceTypes = [...new Set(activeServicesList.map(s => s.service_type).filter(Boolean))];
   const availableServices = activeServicesList.filter(s => s.service_type === newServiceType);
 
@@ -423,7 +393,6 @@ const UnpaidInvoicesPage = () => {
         service_type: item.service_type,
         quantity: parseInt(item.quantity),
         unit_price: parseFloat(item.unit_price),
-        ...(item.schedule_id ? { schedule_id: item.schedule_id, charge_category: 'PRIMARY_SURGERY' } : {}),
       }));
 
       const payload = {
@@ -534,7 +503,6 @@ const UnpaidInvoicesPage = () => {
         setNewServiceType('');
         setNewServiceId('');
         setNewQty(1);
-        setPendingInvoiceData(null);
         setSelectedCreateDiscount(null);
         setCreateDiscountId('');
         fetchInvoices();
@@ -1135,27 +1103,6 @@ const UnpaidInvoicesPage = () => {
               {selectedPatient && (
                 <Box bg="white" border="1px solid #e8ecf1" borderRadius="6px" p="16px">
                   <Text fontSize="11px" color="#7f8c9b" textTransform="uppercase" fontWeight="600" mb="12px">Step 2: Add Services</Text>
-                  {patientSurgeries.length > 0 && (
-                    <Box mb="12px" p="10px 12px" bg="#f0f9ff" border="1px solid #bae6fd" borderRadius="6px">
-                      <Text fontSize="11px" fontWeight="600" color="#0369a1" mb="6px">
-                        Unbilled Eligible Surgeries (Operation Surgery Service Master)
-                      </Text>
-                      <Flex gap="8px" flexWrap="wrap">
-                        {patientSurgeries.map((s) => (
-                          <Button
-                            key={s.schedule_id}
-                            size="xs"
-                            colorScheme="blue"
-                            variant="outline"
-                            onClick={() => handleAddBillableSurgery(s)}
-                          >
-                            + {s.surgery_name} (₹{formatCurrency(s.service_price || s.surgery_price)}) [{s.schedule_status}]
-                          </Button>
-                        ))}
-                      </Flex>
-                    </Box>
-                  )}
-                  
                   <TableContainer border="1px solid #f0f2f5" borderRadius="6px">
                     <Table variant="simple" size="sm">
                       <Thead bg="#fafbfc">
@@ -1836,7 +1783,7 @@ const UnpaidInvoicesPage = () => {
           </ModalBody>
 
           <ModalFooter bg="white" borderTop="1px solid #e8ecf1">
-            <Button variant="ghost" mr="8px" onClick={() => { onPaymentClose(); setPendingInvoiceData(null); }} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" fontWeight="500" color="#5f6b7a" _hover={{ bg: "#f5f7fa" }}>
+            <Button variant="ghost" mr="8px" onClick={onPaymentClose} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" fontWeight="500" color="#5f6b7a" _hover={{ bg: "#f5f7fa" }}>
               Cancel
             </Button>
             <Button leftIcon={<FiCheckCircle size={12} />} bg="#0d9488" color="white" onClick={pendingInvoiceData ? handleCreatePaymentSubmit : handlePaymentSubmit} isLoading={submitting} loadingText="Processing..." size="sm" h="32px" px="16px" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#0f766e" }}>

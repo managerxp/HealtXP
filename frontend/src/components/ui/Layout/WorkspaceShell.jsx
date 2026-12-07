@@ -1,29 +1,76 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, MenuButton, MenuItem, MenuList } from "@chakra-ui/react";
-import { ChevronDown, LogOut, PanelLeft, Search, LayoutGrid, House, Building2, Settings2, Stethoscope, Wallet, Boxes, Users, LifeBuoy, FlaskConical } from "lucide-react";
+import { Menu, MenuButton, MenuItem, MenuList, useMediaQuery, Drawer, DrawerOverlay, DrawerContent, DrawerHeader, DrawerBody, DrawerFooter, DrawerCloseButton } from "@chakra-ui/react";
+import { ChevronDown, LogOut, PanelLeft, LayoutGrid, House, Building2, Settings2, Stethoscope, Wallet, Boxes, Users, LifeBuoy, FlaskConical } from "lucide-react";
 import { useAuth } from "../../../context/AuthContext";
 import logo from "../../../assets/VGHiMS_Logo.png";
 import "./workspace.css";
+import NavigationShortcuts from "./NavigationShortcuts";
 
 const moduleIcons = {
   Overview: LayoutGrid, Hospitals: Building2, Configuration: Settings2,
-  Workspace: LayoutGrid, "Patient Care": Stethoscope, Diagnostics: FlaskConical,
-  Financial: Wallet, Facility: Building2, "Supply Chain": Boxes, Staff: Users, Support: LifeBuoy,
+  Dashboard: LayoutGrid, OPD: Stethoscope, IPD: Building2, Lab: FlaskConical,
+  Billing: Wallet, Hospital: Building2, Inventory: Boxes, HR: Users, Services: LifeBuoy,
 };
 
+function MobileNavigation({ modules, active, current, state, logout }) {
+  const [open, setOpen] = useState(!state?.mobileMenuSelection);
+  const [expanded, setExpanded] = useState(undefined);
+  const trigger = useRef(null);
+  const expandedLabel = expanded === undefined ? active?.label : expanded;
+
+  function pageLink(item, parent, label = item.label) {
+    const selected = parent === active && (item.path === current ||
+      (!parent.items.some(page => page.path === current) && item.path === current.split("?")[0]));
+    return <Link key={item.path} to={item.path} aria-current={selected ? "page" : undefined}
+      state={{ navigationParent: parent.label, mobileMenuSelection: true }} onClick={() => setOpen(false)}>
+      {label}
+    </Link>;
+  }
+
+  return <>
+    <button className="ws-menu-trigger" ref={trigger} aria-haspopup="dialog" aria-expanded={open}
+      onClick={() => {setExpanded(active?.label); setOpen(true);}}><PanelLeft size={18}/>Menu</button>
+    <Drawer isOpen={open} placement="left" onClose={() => setOpen(false)} finalFocusRef={trigger}>
+      <DrawerOverlay/>
+      <DrawerContent maxW="min(86vw, 320px)">
+        <DrawerHeader borderBottomWidth="1px"><span className="ws-brand"><img src={logo} alt=""/>VGHIMS</span></DrawerHeader>
+        <DrawerCloseButton aria-label="Close navigation"/>
+        <DrawerBody px={3} py={4}>
+          <nav className="ws-mobile-tree" aria-label="Workspace modules">
+            {modules.map(module => {
+              if (!(module.hasChildren ?? module.items.length > 1)) return pageLink(module.items[0], module, module.label);
+              const isExpanded = expandedLabel === module.label;
+              return <div key={module.label}>
+                <button aria-expanded={isExpanded} onClick={() => setExpanded(isExpanded ? null : module.label)}>
+                  {module.label}<ChevronDown size={16}/>
+                </button>
+                {isExpanded && <div className="ws-mobile-children">{module.items.map(item => pageLink(item, module))}</div>}
+              </div>;
+            })}
+          </nav>
+        </DrawerBody>
+        <DrawerFooter justifyContent="flex-start" borderTopWidth="1px"><button className="ws-menu-logout" onClick={logout}><LogOut size={16}/>Sign out</button></DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  </>;
+}
+
 export default function WorkspaceShell({ modules, home, children }) {
-  const { pathname, search } = useLocation();
+  const { pathname, search, state } = useLocation();
   const { user, logout } = useAuth();
-  const [expanded, setExpanded] = useState(false);
-  const [filter, setFilter] = useState("");
+  const [mobile] = useMediaQuery("(max-width: 760px)", { ssr: false });
   const current = pathname + search;
-  const active = modules.find(m => m.items.some(i => i.path === current))
-    || modules.find(m => m.items.some(i => i.path === pathname));
-  const sidebar = pathname !== home && active && active.items.length > 1;
-  const items = active?.items.filter(i => (i.label + " " + (i.group || "")).toLowerCase().includes(filter.toLowerCase())) || [];
+  const exact = modules.filter(m => m.items.some(i => i.path === current));
+  const matches = exact.length ? exact : modules.filter(m => m.items.some(i => i.path === pathname));
+  const active = matches.find(m => m.label === state?.navigationParent) || matches[0];
+  const shortcuts = active?.hasChildren === false
+    ? modules.filter(m => !m.hasChildren).map(m => m.items[0])
+    : active?.items.length && (active.hasChildren || active.items.length > 1)
+      ? active.items
+      : modules.flatMap(m => m.items);
   return <div className="ws">
-    <header className="ws-bar">
+    {mobile ? <MobileNavigation modules={modules} active={active} current={current} state={state} logout={logout}/> : <header className="ws-bar">
       <Link className="ws-brand" to={home}><img src={logo} alt="" />VGHIMS</Link>
       <Link className="ws-home" to={home} aria-label="Workspace home"><House size={18}/></Link>
       <nav className="ws-command" aria-label="Workspace navigation">
@@ -31,32 +78,18 @@ export default function WorkspaceShell({ modules, home, children }) {
           <MenuButton className="ws-switch" aria-label="Choose module"><LayoutGrid size={17}/>{active?.label || "Modules"}<ChevronDown size={14}/></MenuButton>
           <MenuList className="ws-module-list" zIndex={30}>{modules.map(m => {
             const Icon = moduleIcons[m.label] || LayoutGrid;
-            return <MenuItem as={Link} to={m.items[0].path} key={m.label} icon={<Icon size={17}/>}
-              bg={m === active ? "blue.50" : undefined} color={m === active ? "blue.700" : undefined}
-              onClick={() => {setExpanded(false); setFilter("");}}>{m.label}<small>{m.items.length}</small></MenuItem>;
+            return <MenuItem as={Link} to={m.items[0].path} state={{ navigationParent: m.label }} key={m.label} icon={<Icon size={17}/>}
+              bg={m === active ? "blue.50" : undefined} color={m === active ? "blue.700" : undefined}>{m.label}{(m.hasChildren ?? m.items.length > 1) && <small>{m.items.length}</small>}</MenuItem>;
           })}</MenuList>
         </Menu>
-        <div className="ws-shortcuts">{(active?.items.length > 1 ? active.items : modules.flatMap(m => m.items))
-          .filter(i => i.path !== home).slice(0, 5).map(i => <Link key={i.path} to={i.path} aria-current={i.path === current ? "page" : undefined}>{i.label}</Link>)}</div>
+        <NavigationShortcuts items={shortcuts.filter(item => item.path !== home)} current={current} parent={active?.label}/>
       </nav>
       <Menu><MenuButton className="ws-user" aria-label="Account menu">
         <span>{(user?.name || user?.role || "Admin").split(/\s+/).slice(0,2).map(s => s[0]).join("").toUpperCase()}</span>
         <b>{user?.name || user?.role || "Administrator"}</b><ChevronDown size={14}/>
       </MenuButton><MenuList><MenuItem icon={<LogOut size={16}/>} onClick={logout}>Sign out</MenuItem></MenuList></Menu>
-    </header>
+    </header>}
     <div className="ws-body">
-      {sidebar && <aside className="ws-aside">
-        <button className="ws-mobile" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}><PanelLeft size={16}/>{active.label}<ChevronDown size={14}/></button>
-        <nav aria-label={active.label} className={expanded ? "ws-sub open" : "ws-sub"}>
-          <h2>{active.label}</h2>
-          {active.items.length > 7 && <label className="ws-find"><Search size={15}/><input aria-label="Find a page" placeholder="Find a page" value={filter} onChange={e => setFilter(e.target.value)}/></label>}
-          {items.map((i,index) => <React.Fragment key={i.path + index}>
-            {i.group && items[index-1]?.group !== i.group && <h3>{i.group}</h3>}
-            <Link to={i.path} aria-current={(i.path === current || (!active.items.some(j => j.path === current) && i.path === pathname)) ? "page" : undefined} onClick={() => setExpanded(false)}>{i.label}</Link>
-          </React.Fragment>)}
-          {!items.length && <small>No matching pages</small>}
-        </nav>
-      </aside>}
       <main className="ws-main">{children}</main>
     </div>
   </div>;

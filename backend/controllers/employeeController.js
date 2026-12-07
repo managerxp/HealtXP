@@ -929,7 +929,7 @@ export const getEmployeesByDesignation = async (req, res) => {
   }
 };
 
-// Get employees by department for surgical team selection
+// Get employees by department
 export const getEmployeesByDepartment = async (req, res) => {
   const client = await pool.connect();
 

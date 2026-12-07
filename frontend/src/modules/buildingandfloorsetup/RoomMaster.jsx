@@ -89,33 +89,7 @@ const RoomsMaster = () => {
     status: "Active",
     description: "",
     updated_by: user?.id,
-    ot_type: "General",
-    operating_start_time: "",
-    operating_end_time: "",
-    is_24x7: false,
-    turnaround_minutes: 30,
-    operational_status: "Available",
   });
-  const otTypeOptions = [
-    "General",
-    "Modular",
-    "Cardiac",
-    "Orthopedic",
-    "Neuro",
-    "Ophthalmic",
-    "Gynec",
-    "Septic",
-    "Minor OT",
-    "Emergency",
-    "Hybrid",
-  ];
-  const otOperationalStatuses = [
-    "Available",
-    "In-Use",
-    "Cleaning",
-    "Maintenance",
-    "Blocked",
-  ];
   const [tabIndex, setTabIndex] = useState(0); // state to control active tab
 
   // Room type options
@@ -271,12 +245,6 @@ const RoomsMaster = () => {
       status: "Active",
       description: "",
       updated_by: user?.id,
-      ot_type: "General",
-      operating_start_time: "",
-      operating_end_time: "",
-      is_24x7: false,
-      turnaround_minutes: 30,
-      operational_status: "Available",
     });
     setSelectedBuilding("");
     setSelectedFloor(null);
@@ -324,12 +292,6 @@ const RoomsMaster = () => {
       status: room.status,
       description: room.description,
       updated_by: user?.id,
-      ot_type: room.ot_type || "General",
-      operating_start_time: room.operating_start_time || "",
-      operating_end_time: room.operating_end_time || "",
-      is_24x7: Boolean(room.is_24x7),
-      turnaround_minutes: room.turnaround_minutes ?? 30,
-      operational_status: room.operational_status || "Available",
     });
     setTabIndex(1);
   };
@@ -510,11 +472,7 @@ const RoomsMaster = () => {
                             <Td>
                               <VStack align="start" spacing={1}>
                                 <Badge
-                                  colorScheme={
-                                    room.room_type === "Operation Theater"
-                                      ? "teal"
-                                      : "purple"
-                                  }
+                                  colorScheme="purple"
                                   variant="subtle"
                                   borderRadius="full"
                                   px={3}
@@ -522,16 +480,6 @@ const RoomsMaster = () => {
                                 >
                                   {room.room_type}
                                 </Badge>
-                                {room.room_type === "Operation Theater" && (
-                                  <Text fontSize="xs" color="gray.600">
-                                    {room.ot_type || "General"} ·{" "}
-                                    {room.is_24x7
-                                      ? "24x7"
-                                      : room.operating_start_time && room.operating_end_time
-                                      ? `${room.operating_start_time} - ${room.operating_end_time}`
-                                      : "Timings unset"}
-                                  </Text>
-                                )}
                               </VStack>
                             </Td>
                             <Td>{room.capacity}</Td>
@@ -854,129 +802,6 @@ const RoomsMaster = () => {
                         </HStack>
                       </FormControl>
                     </Grid>
-
-                    {/* Operation Theater Extension Configuration (Shown only when Room Type = Operation Theater) */}
-                    {formData.room_type === "Operation Theater" && (
-                      <Box
-                        p={5}
-                        bg="teal.50"
-                        border="1px solid"
-                        borderColor="teal.200"
-                        borderRadius="lg"
-                      >
-                        <Heading size="sm" color="teal.800" mb={1}>
-                          Operation Theater Configuration
-                        </Heading>
-                        <Text fontSize="xs" color="teal.700" mb={4}>
-                          Automatically synchronizes this room with the Operation Data Dashboard without creating duplicate room records.
-                        </Text>
-
-                        <Grid templateColumns={{ base: "1fr", md: "1fr 1fr" }} gap={5}>
-                          <FormControl isRequired>
-                            <FormLabel fontWeight="medium" color="gray.700" fontSize="sm">
-                              OT Type
-                            </FormLabel>
-                            <Select
-                              name="ot_type"
-                              value={formData.ot_type}
-                              onChange={handleInputChange}
-                              bg="white"
-                              size="md"
-                            >
-                              {otTypeOptions.map((type) => (
-                                <option key={type} value={type}>
-                                  {type}
-                                </option>
-                              ))}
-                            </Select>
-                          </FormControl>
-
-                          <FormControl>
-                            <FormLabel fontWeight="medium" color="gray.700" fontSize="sm">
-                              Operational Status
-                            </FormLabel>
-                            <Select
-                              name="operational_status"
-                              value={formData.operational_status}
-                              onChange={handleInputChange}
-                              bg="white"
-                              size="md"
-                            >
-                              {otOperationalStatuses.map((st) => (
-                                <option key={st} value={st}>
-                                  {st}
-                                </option>
-                              ))}
-                            </Select>
-                          </FormControl>
-
-                          <FormControl>
-                            <FormLabel fontWeight="medium" color="gray.700" fontSize="sm">
-                              Operating Schedule Mode
-                            </FormLabel>
-                            <HStack spacing={3} bg="white" p={2.5} borderRadius="md" border="1px solid" borderColor="gray.200">
-                              <Switch
-                                name="is_24x7"
-                                isChecked={formData.is_24x7}
-                                onChange={handleInputChange}
-                                colorScheme="teal"
-                              />
-                              <Text fontSize="sm" fontWeight="medium">
-                                {formData.is_24x7 ? "24x7 Emergency Availability" : "Configured Shift Timings"}
-                              </Text>
-                            </HStack>
-                          </FormControl>
-
-                          <FormControl>
-                            <FormLabel fontWeight="medium" color="gray.700" fontSize="sm">
-                              Turnaround / Cleaning Buffer (Mins)
-                            </FormLabel>
-                            <Input
-                              name="turnaround_minutes"
-                              type="number"
-                              min="0"
-                              step="5"
-                              value={formData.turnaround_minutes}
-                              onChange={handleInputChange}
-                              bg="white"
-                              size="md"
-                            />
-                          </FormControl>
-
-                          {!formData.is_24x7 && (
-                            <>
-                              <FormControl>
-                                <FormLabel fontWeight="medium" color="gray.700" fontSize="sm">
-                                  Opening Time
-                                </FormLabel>
-                                <Input
-                                  name="operating_start_time"
-                                  type="time"
-                                  value={formData.operating_start_time}
-                                  onChange={handleInputChange}
-                                  bg="white"
-                                  size="md"
-                                />
-                              </FormControl>
-
-                              <FormControl>
-                                <FormLabel fontWeight="medium" color="gray.700" fontSize="sm">
-                                  Closing Time
-                                </FormLabel>
-                                <Input
-                                  name="operating_end_time"
-                                  type="time"
-                                  value={formData.operating_end_time}
-                                  onChange={handleInputChange}
-                                  bg="white"
-                                  size="md"
-                                />
-                              </FormControl>
-                            </>
-                          )}
-                        </Grid>
-                      </Box>
-                    )}
 
                     {/* Description - Full width */}
                     <FormControl>

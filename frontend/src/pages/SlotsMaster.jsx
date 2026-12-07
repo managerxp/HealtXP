@@ -97,7 +97,6 @@ const MasterData = () => {
     { value: 'OPD', label: 'OPD Consultation' },
     { value: 'ROUNDS', label: 'Ward Rounds' },
     { value: 'INPATIENT', label: 'Inpatient Care' },
-    { value: 'OTT', label: 'Operation Theater Time' },
     { value: 'EMERGENCY', label: 'Emergency' },
     { value: 'OTHER', label: 'Other' }
   ];
@@ -820,7 +819,6 @@ const MasterData = () => {
       'OPD': 'blue',
       'ROUNDS': 'green',
       'INPATIENT': 'orange',
-      'OTT': 'purple',
       'EMERGENCY': 'red',
       'OTHER': 'gray'
     };

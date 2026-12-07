@@ -57,7 +57,6 @@ import labReportRouter from "./routes/labReport.Routes.js";
 import TreatmentPlanRouter from "./routes/treatmentPlan.Routes.js";
 import medicineCategoryRouter from "./routes/medicineCategory.Routes.js";
 import addMedicineRouter from "./routes/addMedicine.Routes.js";
-import scheduledSurgeriesRouter from "./routes/scheduledSurgeries.Routes.js";
 import patientIntakeRouter from "./routes/patientIntake.Routes.js";
 import EmergencyTriageRouter from "./routes/emergencyTriage.Routes.js";
 import dietTypeMasterRouter from "./routes/DietaryAndKitchen/DietTypeMaster.Routes.js";
@@ -156,21 +155,6 @@ import CSSDMastersRouter from "./routes/CSSD/Masters.Routes.js";
 import CSSDRoutes from "./routes/CSSD/CSSD.Routes.js";
 import EmrDocumentUploadRouter from "./routes/Emr/EmrDocumentUpload.Routes.js";
 import procedureRouter from "./routes/procedures/Procedure.Routes.js";
-import surgeryCategoryRouter from "./routes/surgeryModule/surgeryCategoryMaster.Routes.js";
-import surgeryMasterRouter from "./routes/surgeryModule/surgeryMaster.Routes.js";
-import surgeryOrdersRouter from "./routes/surgeryModule/surgeryOrder.Routes.js";
-import fitnessClearanceRouter from "./routes/surgeryModule/fitnessClearance.Routes.js";
-import surgeryClearanceRouter from "./routes/surgeryModule/surgeryClearance.Routes.js";
-import surgeryPlansRouter from "./routes/surgeryModule/surgeryPlans.Routes.js";
-import preSurgeryVitals from "./routes/surgeryModule/preSurgeryVitals.Routes.js";
-import surgeryExecutionRouter from "./routes/surgeryModule/surgeryExecution.Routes.js";
-import otEquipmentRouter from "./routes/surgeryModule/otEquipment.Routes.js";
-import otBookingRouter from "./routes/surgeryModule/otBooking.Routes.js";
-import otPreopRouter from "./routes/surgeryModule/otPreop.Routes.js";
-import otIntraopRouter from "./routes/surgeryModule/otIntraop.Routes.js";
-import otPostopRouter from "./routes/surgeryModule/otPostop.Routes.js";
-import otBillingRouter from "./routes/surgeryModule/otBilling.Routes.js";
-import otReportsRouter from "./routes/surgeryModule/otReports.Routes.js";
 import { feedbackRouter } from "./routes/feedback/feedbackRoutes.js";
 import "./services/feedback/feedbackWorker.js";
 
@@ -348,9 +332,6 @@ app.use("/api/medicine-categories", medicineCategoryRouter);
 
 //add Medicine routes
 app.use("/api/medicines", addMedicineRouter);
-
-// Scheduled Surgeries routes
-app.use("/api/scheduled-surgeries", scheduledSurgeriesRouter);
 
 //patient intake routes
 app.use("/api/patient-intake", patientIntakeRouter);
@@ -618,51 +599,6 @@ app.use("/api/procedures", procedureRouter);
 
 //emr documents
 app.use("/api/emr-documents", EmrDocumentUploadRouter);
-
-//surgery category routes
-app.use("/api/surgery-category", surgeryCategoryRouter);
-
-//surgery master routes
-app.use("/api/surgery-master", surgeryMasterRouter);
-
-//surgery order routes
-app.use("/api/surgery-orders", surgeryOrdersRouter);
-
-//fitess clearance routes
-app.use("/api/fitness-clearance", fitnessClearanceRouter);
-
-//surgery clearance routes
-app.use("/api/surgery-clearance", surgeryClearanceRouter);
-
-//surery plans routes
-app.use("/api/surgery-plans", surgeryPlansRouter);
-
-//pre-surgery vitals routes
-app.use("/api/pre-surgery-vitals", preSurgeryVitals);
-
-//surgery execution routes
-app.use("/api/surgery-execution", surgeryExecutionRouter);
-
-// OT Equipment & Availability routes
-app.use("/api/ot-equipment", otEquipmentRouter);
-
-// OT Scheduling & Surgery Booking routes
-app.use("/api/ot-bookings", otBookingRouter);
-
-// Pre-Operative Management routes
-app.use("/api/ot-preop", otPreopRouter);
-
-// Stage 7: Intra-Operative Surgery Management routes
-app.use("/api/ot-intraop", otIntraopRouter);
-
-// Stage 8: Post-Operative Recovery & Patient Transfer routes
-app.use("/api/ot-postop", otPostopRouter);
-
-// Stage 9: Surgery Billing, Service Master & Inventory Reconciliation routes
-app.use("/api/ot-billing", otBillingRouter);
-
-// Stage 10: OT Dashboard, Reports & RBAC routes
-app.use("/api/ot-reports", otReportsRouter);
 
 // CMS – Complaint Management System
 app.use("/api/complaints", complaintRouter);

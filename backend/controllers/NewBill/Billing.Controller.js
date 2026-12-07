@@ -3,7 +3,6 @@ import {
   postPatientInvoiceVoucher,
   postPatientPaymentVoucher,
 } from '../../services/accounting/accountingEngine.service.js';
-import { validateAndLinkExternalSurgeryItems } from '../../services/SurgeryModule/otBillingIntegration.service.js';
 
 // Get unpaid invoices with their items
 export const getUnpaidInvoices = async (req, res) => {
@@ -557,8 +556,6 @@ export const addInvoice = async (req, res) => {
     // Insert invoice items and collect lab test items
     const labTestItems = [];
     const insertedItems = [];
-    const surgeryLinkCandidates = [];
-
     // First, get all service details from service_item_mapping
     const serviceIds = items.map(item => item.service_id).filter(id => id);
     let serviceMappingData = {};
@@ -618,14 +615,6 @@ export const addInvoice = async (req, res) => {
       const itemResult = await client.query(itemQuery, itemValues);
       const insertedItem = itemResult.rows[0];
       insertedItems.push(insertedItem);
-      if (item.schedule_id) {
-        surgeryLinkCandidates.push({
-          ...item,
-          inserted_item_id: insertedItem.id,
-          total_price,
-        });
-      }
-      
       // Check if this is a lab test
       const serviceInfo = item.service_id ? serviceMappingData[item.service_id] : null;
       const serviceType = serviceInfo?.service_type 
@@ -645,16 +634,6 @@ export const addInvoice = async (req, res) => {
     }
 
     // Create investigation orders for lab tests
-    if (surgeryLinkCandidates.length > 0) {
-      await validateAndLinkExternalSurgeryItems(client, {
-        hospitalId: hospital_id,
-        patientId: patient_id,
-        invoiceId: newInvoice.id,
-        insertedItemsWithMeta: surgeryLinkCandidates,
-        userId: created_by || null,
-      });
-    }
-
     const investigationOrders = [];
     if (labTestItems.length > 0) {
       console.log(`Creating ${labTestItems.length} investigation orders...`);
@@ -1165,8 +1144,6 @@ export const addInvoiceWithPayment = async (req, res) => {
     // Insert invoice items and collect lab test items
     const labTestItems = [];
     const insertedItems = [];
-    const surgeryLinkCandidates = [];
-
     for (const item of items) {
       const total_price = parseFloat(item.quantity) * parseFloat(item.unit_price);
       
@@ -1196,14 +1173,6 @@ export const addInvoiceWithPayment = async (req, res) => {
       const itemResult = await client.query(itemQuery, itemValues);
       const insertedItem = itemResult.rows[0];
       insertedItems.push(insertedItem);
-      if (item.schedule_id) {
-        surgeryLinkCandidates.push({
-          ...item,
-          inserted_item_id: insertedItem.id,
-          total_price,
-        });
-      }
-      
       // Check if this is a lab test
       const serviceInfo = item.service_id ? serviceMappingData[item.service_id] : null;
       const serviceType = serviceInfo?.service_type 
@@ -1223,16 +1192,6 @@ export const addInvoiceWithPayment = async (req, res) => {
     }
 
     // Create investigation orders for lab tests
-    if (surgeryLinkCandidates.length > 0) {
-      await validateAndLinkExternalSurgeryItems(client, {
-        hospitalId: hospital_id,
-        patientId: patient_id,
-        invoiceId: newInvoice.id,
-        insertedItemsWithMeta: surgeryLinkCandidates,
-        userId: created_by || null,
-      });
-    }
-
     const investigationOrders = [];
     let labQueueEntries = [];
     

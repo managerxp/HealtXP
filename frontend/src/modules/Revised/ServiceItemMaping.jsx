@@ -37,7 +37,6 @@ import {
   FaUtensils,
   FaTag,
   FaLayerGroup,
-  FaStethoscope,
 } from "react-icons/fa";
 import axios from "axios";
 import { useAuth } from "../../context/AuthContext";
@@ -72,7 +71,6 @@ const RevisedServiceItemMapping = () => {
   const serviceTypes = [
     { value: "labtest", label: "Lab Test" },
     { value: "procedure", label: "Procedures" },
-    { value: "Operation Surgery", label: "Operation Surgery" },
     { value: "bed", label: "Bed" },
     { value: "meal", label: "Meal" },
     { value: "other", label: "Other" },
@@ -314,14 +312,6 @@ const RevisedServiceItemMapping = () => {
           bg: "#fff7ed",
           color: "#ea580c",
           dotColor: "#ea580c",
-        };
-      case "Operation Surgery":
-        return {
-          label: "Operation Surgery",
-          icon: FaStethoscope,
-          bg: "#fdf2f8",
-          color: "#be185d",
-          dotColor: "#be185d",
         };
       default:
         return {

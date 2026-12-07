@@ -5,17 +5,6 @@ import WorkspaceShell from "./WorkspaceShell";
 
 const BaseUrl = import.meta.env.VITE_API_URL;
 
-const SECTIONS = [
-  { id: "quick", label: "Quick" },
-  { id: "care", label: "Patient Care" },
-  { id: "diag", label: "Diagnostics" },
-  { id: "finance", label: "Financial" },
-  { id: "facility", label: "Facility" },
-  { id: "supply", label: "Supply Chain" },
-  { id: "staff", label: "Staff" },
-  { id: "support", label: "Support" },
-];
-
 export default function HospitalWorkspace({ children }) {
   const { user, employeeId, isAuthenticated } = useAuth();
   const [accessibleTabCodes, setAccessibleTabCodes] = useState([]);
@@ -64,7 +53,7 @@ export default function HospitalWorkspace({ children }) {
       section: "quick",
     },
     { tab_code: "2", path: "/patients", label: "Patients", section: "quick" },
-    { tab_code: "3", path: "/add-patient/basic", label: "Patients Regsitarion", section: "quick" },
+    { tab_code: "3", path: "/add-patient/basic", label: "Patient Registration", section: "quick" },
     {
       tab_code: "8",
       label: "OPD",
@@ -96,26 +85,6 @@ export default function HospitalWorkspace({ children }) {
         { tab_code: "9.6", path: "/ipd/nursing-rounds", label: "Daily Nursing Rounds" },
         { tab_code: "9.7", path: "/ipd/discharge-summary", label: "Discharge Summary" },
         { tab_code: "9.8", path: "/ipd/clearance", label: "Discharge Clearance" },
-      ],
-    },
-    {
-      tab_code: "35",
-      label: "OT & Surgery",
-      section: "care",
-      children: [
-        { tab_code: "35.13", path: "/ot-dashboard-reports", label: "OT Dashboard, Reports & RBAC" },
-        { tab_code: "35.1", path: "/operation-data-dashboard", label: "Operation Data Dashboard" },
-        { tab_code: "35.8", path: "/ot-scheduling", label: "OT Scheduling & Calendar" },
-        { tab_code: "35.9", path: "/ot-preop", label: "Pre-Operative Preparation" },
-        { tab_code: "35.10", path: "/ot-intraop", label: "Intra-Operative Surgery" },
-        { tab_code: "35.11", path: "/ot-postop", label: "Post-Op Recovery & Transfer" },
-        { tab_code: "35.12", path: "/ot-billing", label: "Surgery Billing & Reconciliation" },
-        { tab_code: "35.7", path: "/ot-equipment", label: "OT Equipment & Availability" },
-        { tab_code: "35.2", path: "/surgery-master", label: "Surgery Master" },
-        { tab_code: "35.3", path: "/surgery-category", label: "Surgery Categories" },
-        { tab_code: "35.4", path: "/surgery-plans", label: "OT Scheduling & Plans" },
-        { tab_code: "35.5", path: "/surgery-execution", label: "Surgery Execution" },
-        { tab_code: "35.6", path: "/surgery-dashboard", label: "Surgery Analytics" },
       ],
     },
     // {
@@ -226,7 +195,6 @@ export default function HospitalWorkspace({ children }) {
         { tab_code: "14.1.2", path: "/floor-master", label: "Floors" },
         { tab_code: "14.1.3", path: "/wards-master", label: "Wards" },
         { tab_code: "14.1.4", path: "/rooms-master", label: "Rooms" },
-        { tab_code: "14.1.7", path: "/operation-data-dashboard", label: "Operation Data Dashboard" },
         { tab_code: "14.1.5", path: "/bed-master", label: "Beds" },
         { tab_code: "14.1.6", path: "/manage-beds", label: "Manage Beds" },
       ],
@@ -480,18 +448,13 @@ export default function HospitalWorkspace({ children }) {
       );
   };
 
-  const filtered = filterItems(menuItems);
+  const modules = filterItems(menuItems)
+    .map(item => ({
+      label: item.label,
+      hasChildren: Boolean(item.children),
+      items: item.children || [item],
+    }))
+    .filter(module => module.items.length > 0);
 
-
-  function pages(items, group) {
-    return items.flatMap(item => [
-      ...(item.path ? [{ path: item.path, label: item.label, group }] : []),
-      ...pages(item.children || [], item.label),
-    ]);
-  }
-  const modules = SECTIONS.map(section => ({
-    label: section.id === "quick" ? "Workspace" : section.label,
-    items: pages(filtered.filter(item => (item.section || "support") === section.id)),
-  })).filter(module => module.items.length);
   return <WorkspaceShell modules={modules} home="/dashboard">{children}</WorkspaceShell>;
 }

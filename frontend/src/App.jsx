@@ -32,7 +32,6 @@ import AddSymptom from "./pages/AddSymptom";
 import DiagnosisPage from "./modules/care/DiagnosisPage";
 import TreatmentPlanPage from "./Employee/TreatmentPlan";
 import MedicationAdministrationPage from "./modules/care/MedicationAdministrationPage";
-import ProceduresSurgeryPage from "./Employee/ProceduresSurgeryPage";
 import MonitoringDashboard from "./modules/InPatient/MonitoringDashboard";
 import DailyRoundsFullPage from "./modules/care/DailyRoundsFullPage";
 import TherapySessionPage from "./modules/care/TherapySessionPage";
@@ -373,23 +372,6 @@ import Execute from "./modules/procedures/Execute";
 import OrderProcedure from "./pages/OrderProcedure";
 import BloodBillingDetails from "./modules/BloodBankManagement/BloodBillingDetails.jsx";
 import { EmpBankDetailsInfo } from "./modules/HRModule/AddEmployees/EmpBankDetailsInfo.jsx";
-import SurgeryCategoryManagement from "./modules/SurgeryModule/surgeryCateroryMaster.jsx";
-import SurgeryMaster from "./modules/SurgeryModule/surgeryMaster.jsx";
-import AddSurgeryOrders from "./modules/SurgeryModule/surgeryOrder.jsx";
-import ScheduledSurgeryOrders from "./modules/SurgeryModule/FitnessCleranace.jsx";
-import SurgeryClearance from "./modules/SurgeryModule/surgeryClearance.jsx";
-import SurgeryScheduleForm from "./modules/SurgeryModule/surgeryPlans.jsx";
-import PreSurgeryVitals from "./modules/SurgeryModule/preSurgeryVitals.jsx";
-import SurgeryExecution from "./modules/SurgeryModule/SurgeryExecution.jsx";
-import SurgeryDashboard from "./modules/SurgeryModule/surgeryDashboard.jsx";
-import OperationDataDashboard from "./modules/SurgeryModule/OperationDataDashboard.jsx";
-import OtEquipmentManager from "./modules/SurgeryModule/OtEquipmentManager.jsx";
-import OtSchedulingCalendar from "./modules/SurgeryModule/OtSchedulingCalendar.jsx";
-import OtPreopManagement from "./modules/SurgeryModule/OtPreopManagement.jsx";
-import OtIntraopManagement from "./modules/SurgeryModule/OtIntraopManagement.jsx";
-import OtPostopRecovery from "./modules/SurgeryModule/OtPostopRecovery.jsx";
-import OtBillingReconciliation from "./modules/SurgeryModule/OtBillingReconciliation.jsx";
-import OtDashboardReports from "./modules/SurgeryModule/OtDashboardReports.jsx";
 import FeedbackDashboard from "./modules/feedback/FeedbackDashboard.jsx";
 import FeedbackPage from "./modules/feedback/FeedbackPage.jsx";
 import ComplianceTracker from "./modules/wasteManagement/ComplianceTracker.jsx";
@@ -688,20 +670,6 @@ function App() {
                       fallback={<SpinnerComponent text={"Loading..."} />}
                     >
                       <MedicationAdministrationPage />
-                    </Suspense>
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/procedures-surgery"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <Suspense
-                      fallback={<SpinnerComponent text={"Loading..."} />}
-                    >
-                      <ProceduresSurgeryPage />
                     </Suspense>
                   </Layout>
                 </ProtectedRoute>
@@ -4149,192 +4117,6 @@ function App() {
               }
             />
 
-            <Route
-              path="/surgery-category"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <SurgeryCategoryManagement />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
-
-            <Route
-              path="/surgery-master"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <SurgeryMaster />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
-
-            <Route
-              path="/Add-surgery/:casesheetId"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <AddSurgeryOrders />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
-
-            <Route
-              path="/scheduled-surgery-orders"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <ScheduledSurgeryOrders />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
-
-            <Route
-              path="/surgery-clearance"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <SurgeryClearance />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
-
-            <Route
-              path="/surgery-plans"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <SurgeryScheduleForm />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
-
-            <Route
-              path="/pre-surgery-vitals"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <PreSurgeryVitals />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
-
-            <Route
-              path="/surgery-execution"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <SurgeryExecution />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
-
-            <Route
-              path="/surgery-dashboard"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <SurgeryDashboard />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
-
-            <Route
-              path="/operation-data-dashboard"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <OperationDataDashboard />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
-
-            <Route
-              path="/ot-equipment"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <OtEquipmentManager />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
-
-            <Route
-              path="/ot-scheduling"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <OtSchedulingCalendar />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
-
-            <Route
-              path="/ot-preop"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <OtPreopManagement />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
-
-            <Route
-              path="/ot-intraop"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <OtIntraopManagement />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
-
-            <Route
-              path="/ot-postop"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <OtPostopRecovery />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
-
-            <Route
-              path="/ot-billing"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <OtBillingReconciliation />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
-
-            <Route
-              path="/ot-dashboard-reports"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <OtDashboardReports />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
 
             {/* ── CMS – Complaint Management System ── */}
             <Route
@@ -4399,10 +4181,6 @@ function App() {
             />
             {/* ─────────────────────────────────────── */}
 
-            <Route
-              path="/surgery-dashbaord"
-              element={<Navigate to="/surgery-dashboard" replace />}
-            />
 
             {/* feedback */}
             <Route

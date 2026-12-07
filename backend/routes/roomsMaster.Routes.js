@@ -8,24 +8,15 @@ import {
     updateRoom,
     getRoomsByFloorCode,
     getRoomsByBuildingAndFloor,
-    getOperationTheaterRooms,
-    getStoreRooms,
-    getOperationDashboardRooms,
-    getOperationRoomDetails,
-    updateOtOperationalStatus
+    getStoreRooms
 } from "../controllers/rooms.Controller.js";
 import {
-    authenticateToken,
     optionalAuthenticateToken
 } from "../middleware/authMiddleware.js";
 
 const roomsRouter = express.Router();
 
 roomsRouter.post('/', optionalAuthenticateToken, createRoom);
-roomsRouter.get('/operation-theater', optionalAuthenticateToken, getOperationTheaterRooms);
-roomsRouter.get('/operation-dashboard', optionalAuthenticateToken, getOperationDashboardRooms);
-roomsRouter.get('/operation-dashboard/:id', optionalAuthenticateToken, getOperationRoomDetails);
-roomsRouter.patch('/operation-dashboard/:id/operational-status', authenticateToken, updateOtOperationalStatus);
 roomsRouter.get('/store-rooms', getStoreRooms);
 roomsRouter.get('/ward/:ward_code', getRoomsByWardCode);
 roomsRouter.put('/:id', optionalAuthenticateToken, updateRoom);

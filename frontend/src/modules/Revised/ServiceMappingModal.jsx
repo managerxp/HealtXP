@@ -700,9 +700,14 @@ const ServiceMappingModal = ({
                     cursor={mode === "edit" ? "not-allowed" : "pointer"}
                     _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }}
                   >
-                    {serviceTypes
-                      .filter((type) => mode === "edit" || type.value !== "Operation Surgery")
-                      .map((type) => (
+                    {mode === "edit" &&
+                      formData.service_type &&
+                      !serviceTypes.some((type) => type.value === formData.service_type) && (
+                        <option value={formData.service_type}>
+                          {formData.service_type}
+                        </option>
+                      )}
+                    {serviceTypes.map((type) => (
                       <option key={type.value} value={type.value}>
                         {type.label}
                       </option>
