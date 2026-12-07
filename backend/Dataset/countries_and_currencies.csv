@@ -1,0 +1,163 @@
+country_name,country_code,currency_name,currency_code
+Afghanistan,AF,Afghan Afghani,AFN
+Albania,AL,Albanian Lek,ALL
+Algeria,DZ,Algerian Dinar,DZD
+Andorra,AD,Euro,EUR
+Angola,AO,Angolan Kwanza,AOA
+Antigua and Barbuda,AG,East Caribbean Dollar,XCD
+Argentina,AR,Argentine Peso,ARS
+Armenia,AM,Armenian Dram,AMD
+Australia,AU,Australian Dollar,AUD
+Austria,AT,Euro,EUR
+Azerbaijan,AZ,Azerbaijani Manat,AZN
+Bahamas,BS,Bahamian Dollar,BSD
+Bahrain,BH,Bahraini Dinar,BHD
+Bangladesh,BD,Bangladeshi Taka,BDT
+Barbados,BB,Barbadian Dollar,BBD
+Belarus,BY,Belarusian Ruble,BYN
+Belgium,BE,Euro,EUR
+Belize,BZ,Belize Dollar,BZD
+Benin,BJ,West African CFA Franc,XOF
+Bhutan,BT,Bhutanese Ngultrum,BTN
+Bolivia,BO,Bolivian Boliviano,BOB
+Bosnia and Herzegovina,BA,Convertible Mark,BAM
+Botswana,BW,Botswana Pula,BWP
+Brazil,BR,Brazilian Real,BRL
+Brunei,BN,Brunei Dollar,BND
+Bulgaria,BG,Bulgarian Lev,BGN
+Burkina Faso,BF,West African CFA Franc,XOF
+Burundi,BI,Burundian Franc,BIF
+Cambodia,KH,Cambodian Riel,KHR
+Cameroon,CM,Central African CFA Franc,XAF
+Canada,CA,Canadian Dollar,CAD
+Cape Verde,CV,Cape Verdean Escudo,CVE
+Central African Republic,CF,Central African CFA Franc,XAF
+Chad,TD,Central African CFA Franc,XAF
+Chile,CL,Chilean Peso,CLP
+China,CN,Chinese Yuan,CNY
+Colombia,CO,Colombian Peso,COP
+Comoros,KM,Comorian Franc,KMF
+Congo (Republic of the),CG,Central African CFA Franc,XAF
+Costa Rica,CR,Costa Rican Colón,CRC
+Croatia,HR,Euro,EUR
+Cuba,CU,Cuban Peso,CUP
+Cyprus,CY,Euro,EUR
+Czech Republic,CZ,Czech Koruna,CZK
+Denmark,DK,Danish Krone,DKK
+Djibouti,DJ,Djiboutian Franc,DJF
+Dominica,DM,East Caribbean Dollar,XCD
+Dominican Republic,DO,Dominican Peso,DOP
+Ecuador,EC,US Dollar,USD
+Egypt,EG,Egyptian Pound,EGP
+El Salvador,SV,US Dollar,USD
+Equatorial Guinea,GQ,Central African CFA Franc,XAF
+Eritrea,ER,Eritrean Nakfa,ERN
+Estonia,EE,Euro,EUR
+Eswatini,SZ,Swazi Lilangeni,SZL
+Ethiopia,ET,Ethiopian Birr,ETB
+Fiji,FJ,Fijian Dollar,FJD
+Finland,FI,Euro,EUR
+France,FR,Euro,EUR
+Gabon,GA,Central African CFA Franc,XAF
+Gambia,GM,Gambian Dalasi,GMD
+Georgia,GE,Georgian Lari,GEL
+Germany,DE,Euro,EUR
+Ghana,GH,Ghanaian Cedi,GHS
+Greece,GR,Euro,EUR
+Grenada,GD,East Caribbean Dollar,XCD
+Guatemala,GT,Guatemalan Quetzal,GTQ
+Guinea,GN,Guinean Franc,GNF
+Guinea-Bissau,GW,West African CFA Franc,XOF
+Guyana,GY,Guyanese Dollar,GYD
+Haiti,HT,Haitian Gourde,HTG
+Honduras,HN,Honduran Lempira,HNL
+Hungary,HU,Hungarian Forint,HUF
+Iceland,IS,Icelandic Króna,ISK
+India,IN,Indian Rupee,INR
+Indonesia,ID,Indonesian Rupiah,IDR
+Iran,IR,Iranian Rial,IRR
+Iraq,IQ,Iraqi Dinar,IQD
+Ireland,IE,Euro,EUR
+Israel,IL,Israeli New Shekel,ILS
+Italy,IT,Euro,EUR
+Jamaica,JM,Jamaican Dollar,JMD
+Japan,JP,Japanese Yen,JPY
+Jordan,JO,Jordanian Dinar,JOD
+Kazakhstan,KZ,Kazakhstani Tenge,KZT
+Kenya,KE,Kenyan Shilling,KES
+Kiribati,KI,Australian Dollar,AUD
+Kuwait,KW,Kuwaiti Dinar,KWD
+Kyrgyzstan,KG,Kyrgyzstani Som,KGS
+Laos,LA,Lao Kip,LAK
+Latvia,LV,Euro,EUR
+Lebanon,LB,Lebanese Pound,LBP
+Lesotho,LS,Lesotho Loti,LSL
+Liberia,LR,Liberian Dollar,LRD
+Libya,LY,Libyan Dinar,LYD
+Liechtenstein,LI,Swiss Franc,CHF
+Lithuania,LT,Euro,EUR
+Luxembourg,LU,Euro,EUR
+Madagascar,MG,Malagasy Ariary,MGA
+Malawi,MW,Malawian Kwacha,MWK
+Malaysia,MY,Malaysian Ringgit,MYR
+Maldives,MV,Maldivian Rufiyaa,MVR
+Mali,ML,West African CFA Franc,XOF
+Malta,MT,Euro,EUR
+Marshall Islands,MH,US Dollar,USD
+Mauritania,MR,Mauritanian Ouguiya,MRU
+Mauritius,MU,Mauritian Rupee,MUR
+Mexico,MX,Mexican Peso,MXN
+Micronesia,FM,US Dollar,USD
+Moldova,MD,Moldovan Leu,MDL
+Monaco,MC,Euro,EUR
+Mongolia,MN,Mongolian Tögrög,MNT
+Montenegro,ME,Euro,EUR
+Morocco,MA,Moroccan Dirham,MAD
+Mozambique,MZ,Mozambican Metical,MZN
+Myanmar,MM,Myanmar Kyat,MMK
+Namibia,NA,Namibian Dollar,NAD
+Nauru,NR,Australian Dollar,AUD
+Nepal,NP,Nepalese Rupee,NPR
+Netherlands,NL,Euro,EUR
+New Zealand,NZ,New Zealand Dollar,NZD
+Nicaragua,NI,Nicaraguan Córdoba,NIO
+Niger,NE,West African CFA Franc,XOF
+Nigeria,NG,Nigerian Naira,NGN
+North Korea,KP,North Korean Won,KPW
+North Macedonia,MK,Macedonian Denar,MKD
+Norway,NO,Norwegian Krone,NOK
+Oman,OM,Omani Rial,OMR
+Pakistan,PK,Pakistani Rupee,PKR
+Palau,PW,US Dollar,USD
+Panama,PA,Panamanian Balboa,PAB
+Papua New Guinea,PG,Papua New Guinean Kina,PGK
+Paraguay,PY,Paraguayan Guaraní,PYG
+Peru,PE,Peruvian Sol,PEN
+Philippines,PH,Philippine Peso,PHP
+Poland,PL,Polish Złoty,PLN
+Portugal,PT,Euro,EUR
+Qatar,QA,Qatari Riyal,QAR
+Romania,RO,Romanian Leu,RON
+Russia,RU,Russian Ruble,RUB
+Rwanda,RW,Rwandan Franc,RWF
+Saudi Arabia,SA,Saudi Riyal,SAR
+Senegal,SN,West African CFA Franc,XOF
+Serbia,RS,Serbian Dinar,RSD
+Singapore,SG,Singapore Dollar,SGD
+South Africa,ZA,South African Rand,ZAR
+South Korea,KR,South Korean Won,KRW
+Sri Lanka,LK,Sri Lankan Rupee,LKR
+Sweden,SE,Swedish Krona,SEK
+Switzerland,CH,Swiss Franc,CHF
+Thailand,TH,Thai Baht,THB
+Turkey,TR,Turkish Lira,TRY
+Uganda,UG,Ugandan Shilling,UGX
+Ukraine,UA,Ukrainian Hryvnia,UAH
+United Arab Emirates,AE,UAE Dirham,AED
+United Kingdom,GB,Pound Sterling,GBP
+United States,US,US Dollar,USD
+Uruguay,UY,Uruguayan Peso,UYU
+Vietnam,VN,Vietnamese Dong,VND
+Yemen,YE,Yemeni Rial,YER
+Zambia,ZM,Zambian Kwacha,ZMW
+Zimbabwe,ZW,Zimbabwe Dollar,ZWL

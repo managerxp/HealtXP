@@ -1,0 +1,10 @@
+/* Override html5-qrcode shaded border */
+#reader #qr-shaded-region {
+  border-width: 6px 6px !important; /* adjust values as needed */
+  border-color: white !important; /* Chakra white.500 */
+}
+
+/* Change corner guide lines color */
+#reader #qr-shaded-region > div {
+  background-color: #0284C7 !important; /* Chakra blue.500 */
+}

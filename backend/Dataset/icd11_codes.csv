@@ -1,0 +1,77 @@
+Category,ICD-11 Code,Condition Name,Notes
+Cardiovascular,BA00,Essential Hypertension,Most common diagnosis worldwide
+Cardiovascular,BA01,Hypertensive Heart Disease,
+Cardiovascular,BA04,Secondary Hypertension,
+Cardiovascular,BD10,Heart Failure (General),
+Cardiovascular,BD11,Left Ventricular Failure,
+Cardiovascular,BD1Z,Heart Failure Unspecified,
+Cardiovascular,BA40,Chronic Ischemic Heart Disease,
+Cardiovascular,BA41,Acute Myocardial Infarction,Heart attack
+Endocrine & Metabolic,5A10,Type 1 Diabetes Mellitus,
+Endocrine & Metabolic,5A11,Type 2 Diabetes Mellitus,Extremely common
+Endocrine & Metabolic,5A12,Diabetes Mellitus in Pregnancy,
+Endocrine & Metabolic,5A13,Other Specified Diabetes Mellitus,
+Endocrine & Metabolic,5A14,Hyperglycemia,High blood sugar
+Endocrine & Metabolic,5B81,Overweight or Obesity,
+Endocrine & Metabolic,5B80,Obesity,Specific code
+Endocrine & Metabolic,5A00,Hypothyroidism,
+Endocrine & Metabolic,5A01,Hyperthyroidism,
+Respiratory,CA40,Pneumonia (General),One of most coded conditions
+Respiratory,CA41,Bacterial Pneumonia,
+Respiratory,CA42,Viral Pneumonia,
+Respiratory,CA22,Chronic Obstructive Pulmonary Disease,COPD
+Respiratory,CA23,Asthma,
+Respiratory,CA07,Acute Bronchitis,
+Respiratory,CA08,Influenza,
+Infectious Disease,1D66,COVID-19 Virus Identified,
+Infectious Disease,1C62,COVID-19 Post-Acute,
+Infectious Disease,1F03,Tuberculosis,
+Infectious Disease,1E50,Malaria,
+Infectious Disease,1D60,Dengue,
+Infectious Disease,1C62,HIV Disease Without Symptoms,
+Infectious Disease,1C63,Clinical HIV Infection,
+Mental Health,6A70,Single Episode Depressive Disorder,
+Mental Health,6A71,Recurrent Depressive Disorder,
+Mental Health,6A60,Bipolar Disorder,
+Mental Health,6B00,Generalized Anxiety Disorder,
+Mental Health,6B01,Panic Disorder,
+Mental Health,6B04,Post-Traumatic Stress Disorder,PTSD
+Mental Health,6C40,Alcohol Use Disorder,
+Mental Health,6C43,Opioid Use Disorder,
+Mental Health,6A02,Autism Spectrum Disorder,
+Mental Health,6A05,Attention Deficit Hyperactivity Disorder,ADHD
+Neoplasms,2C71,Malignant Neoplasm of Breast,
+Neoplasms,2C65,Malignant Neoplasm of Prostate,
+Neoplasms,2C10,Malignant Neoplasm of Lung,
+Neoplasms,2C20,Malignant Neoplasm of Colon,
+Neoplasms,2A00,Benign Neoplasms,Non-cancerous tumors
+Neoplasms,2A60,Acute Myeloid Leukemia,
+Neoplasms,2A82,Chronic Lymphocytic Leukemia,
+Digestive System,DA40,Gastro-Esophageal Reflux Disease,GERD
+Digestive System,DA50,Peptic Ulcer,
+Digestive System,DA90,Irritable Bowel Syndrome,IBS
+Digestive System,DA94,Inflammatory Bowel Disease,
+Digestive System,DB92,Alcoholic Liver Disease,
+Digestive System,DB93,Fatty Liver Disease,
+Digestive System,DB94,Cirrhosis of Liver,
+Kidney & Urinary,GB61,Chronic Kidney Failure,Stages 1-5
+Kidney & Urinary,GB60,Acute Kidney Failure,
+Kidney & Urinary,GC08,Urinary Tract Infection,
+Kidney & Urinary,GC01,Kidney Stones,
+Musculoskeletal,FA20,Osteoarthritis,
+Musculoskeletal,FA30,Rheumatoid Arthritis,
+Musculoskeletal,ME84,Low Back Pain (Chronic),
+Musculoskeletal,FA92,Intervertebral Disc Disorders,
+Injuries,NB10,Fracture of Femur,
+Injuries,NC00,Fracture of Radius/Ulna,
+External Causes,PA00,Falls,How injury happened
+External Causes,PB00,Transport Accidents,
+External Causes,PC00,Exposure to Forces of Nature,
+Health Status Factors,QA02,Persons Encountering Health Services for Examination,
+Health Status Factors,QC7Y,Need for Immunization,
+Health Status Factors,QB9Z,Family History of Disease,
+Extension Codes,&XK7,Severity - Mild,Add to stem code with &
+Extension Codes,&XK8,Severity - Moderate,Add to stem code with &
+Extension Codes,&XK9,Severity - Severe,Add to stem code with &
+Extension Codes,&XA8,Laterality - Right Side,Add to stem code with &
+Extension Codes,&XA9,Laterality - Left Side,Add to stem code with &

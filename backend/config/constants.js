@@ -1,0 +1,2 @@
+
+export const PM_ASSIGNMENT_WINDOW_DAYS = 7;

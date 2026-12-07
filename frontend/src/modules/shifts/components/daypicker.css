@@ -1,0 +1,14 @@
+.custom-daypicker {
+  --rdp-cell-size: 40px;
+  --rdp-accent-color: #3182ce;
+  --rdp-background-color: #ebf8ff;
+}
+
+.rdp-day_selected {
+  background-color: var(--rdp-accent-color);
+  color: white;
+}
+
+.rdp-day_selected:hover {
+  background-color: var(--rdp-accent-color);
+}

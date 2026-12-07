@@ -1,0 +1,317 @@
+import React from 'react';
+import {
+  Box, Heading, Text, Table, Thead, Tbody, Tr, Th, Td,
+  Avatar, VStack, HStack, Spinner, Flex, Button
+} from '@chakra-ui/react';
+import { Users, Clock, Printer, Eye } from 'lucide-react';
+
+const CheckedInPatientsTab = ({
+  checkedInPatients,
+  checkInLoading,
+  activeVisits = [],
+  activeVisitsLoading = false,
+  onPrintReceipt = null,
+  onViewVisit = null,
+}) => {
+  const getCheckedInPatientName = (checkIn) => {
+    if (checkIn.patient_first_name && checkIn.patient_last_name) {
+      return `${checkIn.patient_first_name} ${checkIn.patient_last_name}`;
+    }
+    if (checkIn.patient_name) {
+      return checkIn.patient_name;
+    }
+    return 'Unknown Patient';
+  };
+
+  const formatDate = (dateString) => {
+    if (!dateString) return 'N/A';
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+  };
+
+  const formatDateTime = (dateString) => {
+    if (!dateString) return 'N/A';
+    const date = new Date(dateString);
+    return date.toLocaleString('en-IN', {
+      day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit',
+    });
+  };
+
+  const getStatusBadge = (daysRemaining) => {
+    if (daysRemaining === null) return null;
+    let bg = '', color = '', text = '';
+    
+    if (daysRemaining < 0) { bg = '#fef2f2'; color = '#dc2626'; text = 'Expired'; }
+    else if (daysRemaining === 0) { bg = '#fff7ed'; color = '#ea580c'; text = 'Expires Today'; }
+    else if (daysRemaining <= 3) { bg = '#fffbeb'; color = '#d97706'; text = 'Expiring Soon'; }
+    else { bg = '#f0fdf4'; color = '#0d9488'; text = 'Active'; }
+    
+    return (
+      <Flex bg={bg} borderRadius="4px" px="8px" py="4px" display="inline-flex">
+        <Text fontSize="11px" fontWeight="500" color={color}>{text}</Text>
+      </Flex>
+    );
+  };
+
+  // Combine checked-in patients and active visits
+  const getDisplayData = () => {
+    if (activeVisits && activeVisits.length > 0) {
+      return activeVisits.map(visit => ({
+        id: visit.visit_id,
+        patient_id: visit.patient_id,
+        patient_first_name: visit.patient_first_name,
+        patient_last_name: visit.patient_last_name,
+        patient_name: visit.patient_name,
+        visit_id: visit.visit_id,
+        visit_date: visit.visit_date,
+        valid_date: visit.valid_date,
+        days_remaining: visit.days_remaining,
+        is_expiring_soon: visit.is_expiring_soon,
+        expires_today: visit.expires_today,
+        valid_date_formatted: visit.valid_date_formatted,
+        chief_complaint: visit.cheif_complaint,
+        department: visit.preferred_departments && visit.preferred_departments.length > 0 
+          ? visit.preferred_departments[0].department_name 
+          : 'N/A',
+        doctor: visit.created_by_name || 'N/A',
+        type: 'active_visit',
+        umr_no: visit.umr_no,
+        created_at: visit.created_at,
+        qr_code_value: visit.qr_code_value,
+        // For receipt data
+        patient_first_name: visit.patient_first_name,
+        patient_last_name: visit.patient_last_name,
+        age: visit.age || 'N/A',
+        gender: visit.gender || 'N/A',
+        visit_date: visit.visit_date,
+        doctor_name: visit.created_by_name || 'N/A',
+        department_name: visit.preferred_departments && visit.preferred_departments.length > 0 
+          ? visit.preferred_departments[0].department_name 
+          : 'N/A',
+        chief_complaint: visit.cheif_complaint,
+        total_amount: 0,
+        payment_mode: 'N/A',
+        invoice_number: 'N/A',
+        seq_number: null,
+        valid_date: visit.valid_date,
+      }));
+    }
+    
+    return checkedInPatients.map(checkIn => ({
+      id: checkIn.check_in_id,
+      patient_id: checkIn.patient_id,
+      patient_first_name: checkIn.patient_first_name,
+      patient_last_name: checkIn.patient_last_name,
+      patient_name: getCheckedInPatientName(checkIn),
+      check_in_time: checkIn.check_in_time,
+      notes: checkIn.notes,
+      case_sheet_id: checkIn.case_sheet_id || checkIn.casesheet_id,
+      appointment_id: checkIn.appointment_id,
+      booking_number: checkIn.booking_number,
+      type: 'checked_in',
+      umr_no: checkIn.umr_no,
+      created_at: checkIn.created_at,
+    }));
+  };
+
+  const displayData = getDisplayData();
+  const isLoading = checkInLoading || activeVisitsLoading;
+
+  // Handle print receipt
+  const handlePrintReceipt = (visit) => {
+    if (onPrintReceipt) {
+      onPrintReceipt(visit);
+    }
+  };
+
+  // Handle view visit
+  const handleViewVisit = (visit) => {
+    if (onViewVisit) {
+      onViewVisit(visit);
+    }
+  };
+
+  return (
+    <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" overflow="hidden">
+      {/* Header */}
+      <Flex justify="space-between" align="center" px="20px" py="16px" borderBottom="1px solid #e8ecf1" bg="white">
+        <Heading fontSize="14px" fontWeight="600" color="#2c3e50">Active Visits</Heading>
+        {activeVisits && activeVisits.length > 0 && (
+          <Flex bg="#f0fdf4" borderRadius="6px" px="10px" py="6px" align="center">
+            <Text fontSize="12px" fontWeight="600" color="#0d9488">{activeVisits.length} Active</Text>
+          </Flex>
+        )}
+      </Flex>
+
+      <Box overflowX="auto">
+        {isLoading ? (
+          <Flex py="80px" justify="center" align="center" flexDirection="column">
+            <Spinner size="xl" color="#1a73e8" thickness="4px" />
+            <Text mt="16px" fontSize="12px" color="#7f8c9b">Loading active visits...</Text>
+          </Flex>
+        ) : (
+          <>
+            <Table variant="simple" size="sm">
+              <Thead bg="#fafbfc">
+                <Tr>
+                  <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Patient Info</Th>
+                  <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Visit Details</Th>
+                  <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Valid Until</Th>
+                  <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Department</Th>
+                  <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Status</Th>
+                  <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1" textAlign="center">Action</Th>
+                </Tr>
+              </Thead>
+              <Tbody>
+                {displayData.map((item) => {
+                  const daysRemaining = item.days_remaining !== undefined ? item.days_remaining : null;
+                  const isActiveVisit = item.type === 'active_visit';
+                  
+                  return (
+                    <Tr key={item.id || item.visit_id} _hover={{ bg: "#f8f9fb" }} borderBottom="1px solid #f0f2f5">
+                      <Td>
+                        <HStack spacing="12px">
+                          <Avatar 
+                            size="sm" 
+                            name={item.patient_name || getCheckedInPatientName(item)}
+                            bg="#e8f0fe" 
+                            color="#1a73e8"
+                          />
+                          <Box>
+                            <Text fontSize="12px" fontWeight="600" color="#2c3e50">
+                              {item.patient_name || getCheckedInPatientName(item)}
+                            </Text>
+                            <Text fontSize="11px" color="#b0b8c4">
+                              UMR: {item.umr_no || 'N/A'} • ID: {item.patient_id}
+                            </Text>
+                          </Box>
+                        </HStack>
+                      </Td>
+                      <Td>
+                        <VStack align="start" spacing="4px">
+                          <Text fontSize="12px" fontWeight="500" color="#2c3e50">
+                            Visit ID: {item.visit_id || item.id}
+                          </Text>
+                          {item.chief_complaint && (
+                            <Text fontSize="11px" color="#7f8c9b">
+                              CC: {item.chief_complaint}
+                            </Text>
+                          )}
+                          <HStack spacing="4px">
+                            <Clock size={10} color="#b0b8c4" />
+                            <Text fontSize="11px" color="#7f8c9b">
+                              {formatDateTime(item.visit_date || item.created_at)}
+                            </Text>
+                          </HStack>
+                        </VStack>
+                      </Td>
+                      <Td>
+                        <VStack align="start" spacing="4px">
+                          {item.valid_date ? (
+                            <>
+                              <Text fontSize="12px" fontWeight="500" color="#2c3e50">
+                                {formatDate(item.valid_date)}
+                              </Text>
+                              {daysRemaining !== null && (
+                                <Text fontSize="11px" color={daysRemaining <= 3 ? '#ea580c' : '#b0b8c4'}>
+                                  {daysRemaining > 0 
+                                    ? `${daysRemaining} days remaining` 
+                                    : daysRemaining === 0 
+                                      ? 'Expires today' 
+                                      : 'Expired'}
+                                </Text>
+                              )}
+                            </>
+                          ) : (
+                            <Text fontSize="12px" color="#b0b8c4">N/A</Text>
+                          )}
+                        </VStack>
+                      </Td>
+                      <Td>
+                        <Text fontSize="12px" fontWeight="500" color="#2c3e50">
+                          {item.department || 'N/A'}
+                        </Text>
+                        {item.doctor && (
+                          <Text fontSize="11px" color="#b0b8c4">
+                            Dr. {item.doctor}
+                          </Text>
+                        )}
+                      </Td>
+                      <Td>
+                        {isActiveVisit ? (
+                          getStatusBadge(daysRemaining)
+                        ) : (
+                          <Flex bg="#e8f0fe" borderRadius="4px" px="8px" py="4px" display="inline-flex">
+                            <Text fontSize="11px" fontWeight="500" color="#1a73e8">Checked In</Text>
+                          </Flex>
+                        )}
+                      </Td>
+                      <Td>
+                        <HStack spacing="8px" justify="center">
+                          {isActiveVisit && (
+                            <>
+                              {/* Print Receipt Button */}
+                              <Button
+                                size="xs"
+                                h="28px"
+                                px="10px"
+                                borderRadius="6px"
+                                fontSize="11px"
+                                fontWeight="500"
+                                bg="#0d9488"
+                                color="white"
+                                _hover={{ bg: "#0f766e" }}
+                                leftIcon={<Printer size={12} />}
+                                onClick={() => handlePrintReceipt(item)}
+                              >
+                                Print
+                              </Button>
+                              {/* View Details Button */}
+                              <Button
+                                size="xs"
+                                h="28px"
+                                px="10px"
+                                borderRadius="6px"
+                                fontSize="11px"
+                                fontWeight="500"
+                                bg="#1a73e8"
+                                color="white"
+                                _hover={{ bg: "#1557b0" }}
+                                leftIcon={<Eye size={12} />}
+                                onClick={() => handleViewVisit(item)}
+                              >
+                                View
+                              </Button>
+                            </>
+                          )}
+                          {item.qr_code_value && !isActiveVisit && (
+                            <Flex bg="#f5f3ff" borderRadius="4px" px="8px" py="4px" display="inline-flex">
+                              <Text fontSize="11px" fontWeight="500" color="#7c3aed">QR: {item.qr_code_value}</Text>
+                            </Flex>
+                          )}
+                          {!isActiveVisit && !item.qr_code_value && (
+                            <Text fontSize="11px" color="#b0b8c4">—</Text>
+                          )}
+                        </HStack>
+                      </Td>
+                    </Tr>
+                  );
+                })}
+              </Tbody>
+            </Table>
+            
+            {displayData.length === 0 && (
+              <Flex py="80px" justify="center" align="center" flexDirection="column" bg="#F8FAFC">
+                <Users size={24} color="#b0b8c4" />
+                <Text mt="12px" fontSize="13px" color="#7f8c9b" fontWeight="500">No active visits</Text>
+                <Text mt="4px" fontSize="11px" color="#b0b8c4">Active visits will appear here</Text>
+              </Flex>
+            )}
+          </>
+        )}
+      </Box>
+    </Box>
+  );
+};
+
+export default CheckedInPatientsTab;

@@ -1,0 +1,644 @@
+import React, { useState, useEffect } from "react";
+import {
+  Box,
+  Heading,
+  Text,
+  Flex,
+  HStack,
+  VStack,
+  Button,
+  Table,
+  Thead,
+  Tbody,
+  Tr,
+  Th,
+  Td,
+  Avatar,
+  Icon,
+  Input,
+  Select,
+  useToast,
+  Modal,
+  ModalOverlay,
+  ModalContent,
+  ModalHeader,
+  ModalBody,
+  ModalFooter,
+  ModalCloseButton,
+  useDisclosure,
+  Divider,
+  IconButton,
+  Tooltip,
+  Spinner,
+} from "@chakra-ui/react";
+import {
+  FaSearch,
+  FaPrescriptionBottleAlt,
+  FaPills,
+  FaEye,
+  FaCheckCircle,
+  FaExclamationTriangle,
+  FaUserMd,
+  FaClock,
+} from "react-icons/fa";
+import { Link, useNavigate } from "react-router-dom";
+import axios from "axios";
+import { useAuth } from "../context/AuthContext";
+import usePharmacyStore from "./usePharmacyStore";
+
+const BaseUrl = import.meta.env.VITE_API_URL || "http://localhost:6100/api";
+
+const PrescriptionManagement = () => {
+  const { user } = useAuth();
+  const toast = useToast();
+  const navigate = useNavigate();
+  const hospitalId = user?.hospital_id || 1;
+
+  // Auto-selected Store based on logged-in user
+  const {
+    stores,
+    selectedStoreId,
+    selectedStore,
+    setSelectedStoreId,
+  } = usePharmacyStore();
+
+  const [prescriptions, setPrescriptions] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [statusFilter, setStatusFilter] = useState("PENDING"); // "ALL", "PENDING", "DISPENSED"
+
+  // Stock Availability Modal State
+  const { isOpen, onOpen, onClose } = useDisclosure();
+  const [selectedRxAvailability, setSelectedRxAvailability] = useState(null);
+  const [availLoading, setAvailLoading] = useState(false);
+
+  useEffect(() => {
+    fetchPrescriptions();
+  }, [hospitalId, selectedStoreId, statusFilter]);
+
+  const fetchPrescriptions = async () => {
+    setLoading(true);
+    try {
+      let url = `${BaseUrl}/pharmacy/prescriptions?hospital_id=${hospitalId}&limit=50`;
+      if (statusFilter && statusFilter !== "ALL") {
+        url += `&status=${statusFilter}`;
+      }
+
+      const res = await axios.get(url);
+      if (res.data.success) {
+        setPrescriptions(res.data.data || []);
+      }
+    } catch (err) {
+      console.error("Error fetching prescriptions:", err);
+      toast({
+        title: "Failed to load prescriptions",
+        description: err.response?.data?.message || err.message,
+        status: "error",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleCheckStockAvailability = async (prescriptionId) => {
+    setAvailLoading(true);
+    onOpen();
+    try {
+      let url = `${BaseUrl}/pharmacy/prescriptions/${prescriptionId}/availability?hospital_id=${hospitalId}`;
+      if (selectedStoreId) url += `&store_id=${selectedStoreId}`;
+
+      const res = await axios.get(url);
+      if (res.data.success) {
+        setSelectedRxAvailability(res.data.data);
+      }
+    } catch (err) {
+      console.error("Error checking stock availability:", err);
+      toast({
+        title: "Availability check failed",
+        description: err.response?.data?.message || err.message,
+        status: "error",
+      });
+    } finally {
+      setAvailLoading(false);
+    }
+  };
+
+  const handleProceedToDispense = (prescription) => {
+    navigate("/pharmacy/dispense", {
+      state: {
+        prescription,
+        selectedStoreId,
+      },
+    });
+  };
+
+  const filteredPrescriptions = prescriptions.filter((p) => {
+    if (!searchTerm) return true;
+    const q = searchTerm.toLowerCase();
+    return (
+      String(p.prescription_id).includes(q) ||
+      p.umr_no?.toLowerCase().includes(q) ||
+      p.first_name?.toLowerCase().includes(q) ||
+      p.last_name?.toLowerCase().includes(q) ||
+      p.doctor_name?.toLowerCase().includes(q)
+    );
+  });
+
+  const getPatientAvatar = (p) => {
+    const name = `${p.first_name || ""} ${p.last_name || ""}`.trim() || p.umr_no || "P";
+    const colors = ["#1a73e8", "#0d9488", "#7c3aed", "#ea580c", "#dc2626"];
+    const color = colors[(p.prescription_id || 1) % colors.length];
+    return <Avatar size="sm" name={name} bg={color} color="white" />;
+  };
+
+  const parseMedicineList = (medData) => {
+    if (!medData) return [];
+    if (Array.isArray(medData)) return medData;
+    try {
+      return JSON.parse(medData);
+    } catch {
+      return [];
+    }
+  };
+
+  if (loading && prescriptions.length === 0) {
+    return (
+      <Flex justify="center" align="center" h="400px">
+        <VStack spacing={3}>
+          <Box
+            w="24px"
+            h="24px"
+            border="2.5px solid #e8ecf1"
+            borderTopColor="#1a73e8"
+            borderRadius="50%"
+            animation="spin 0.6s linear infinite"
+            sx={{ "@keyframes spin": { to: { transform: "rotate(360deg)" } } }}
+          />
+          <Text fontSize="12px" color="#7f8c9b">Loading doctor prescriptions…</Text>
+        </VStack>
+      </Flex>
+    );
+  }
+
+  return (
+    <Box p={{ base: "16px", md: "24px" }}>
+      {/* ── Page Header ── */}
+      <Flex
+        justify="space-between"
+        align="center"
+        mb="20px"
+        pb="16px"
+        borderBottom="1px solid #e8ecf1"
+        flexWrap="wrap"
+        gap="12px"
+      >
+        <Box>
+          <Flex align="center" gap="10px" mb="4px">
+            <Heading fontSize="18px" fontWeight="600" color="#2c3e50" lineHeight="1.2">
+              Prescription Management
+            </Heading>
+            <Flex bg="#e8f0fe" borderRadius="6px" px="8px" py="2px" align="center" h="20px">
+              <Text fontSize="11px" fontWeight="600" color="#1a73e8">
+                {prescriptions.length} Records
+              </Text>
+            </Flex>
+          </Flex>
+          <Text fontSize="12px" color="#7f8c9b">
+            Review prescriptions from OPD, IPD & Emergency and verify stock availability before dispensing
+          </Text>
+        </Box>
+
+        <HStack spacing="10px">
+          {selectedStore && (
+            <Flex
+              bg="#f0fdf4"
+              border="1px solid #bbf7d0"
+              borderRadius="6px"
+              px="10px"
+              h="32px"
+              align="center"
+              gap="6px"
+            >
+              <Box w="6px" h="6px" borderRadius="50%" bg="#15803d" />
+              <Text fontSize="11.5px" fontWeight="600" color="#15803d">
+                {selectedStore.store_name}
+              </Text>
+            </Flex>
+          )}
+
+          {stores.length > 0 && (
+            <Select
+              size="sm"
+              h="32px"
+              w="180px"
+              fontSize="12px"
+              borderRadius="6px"
+              borderColor="#e8ecf1"
+              bg="white"
+              value={selectedStoreId}
+              onChange={(e) => setSelectedStoreId(e.target.value)}
+            >
+              <option value="">All Pharmacy Stores</option>
+              {stores.map((s) => (
+                <option key={s.store_id} value={s.store_id}>
+                  {s.store_name}
+                </option>
+              ))}
+            </Select>
+          )}
+
+          <Button
+            as={Link}
+            to="/pharmacy/dispense"
+            bg="#1a73e8"
+            color="white"
+            size="sm"
+            h="32px"
+            px="14px"
+            borderRadius="6px"
+            fontSize="12px"
+            fontWeight="500"
+            leftIcon={<FaPills fontSize="10px" />}
+            _hover={{ bg: "#1557b0" }}
+            _active={{ bg: "#0d47a1" }}
+            transition="background 0.1s"
+          >
+            Direct Dispense
+          </Button>
+        </HStack>
+      </Flex>
+
+      {/* ── Search + Filter Bar (Patients.jsx Style) ── */}
+      <Flex
+        mb="16px"
+        gap="12px"
+        align="center"
+        bg="white"
+        border="1px solid #e8ecf1"
+        borderRadius="8px"
+        px="14px"
+        py="10px"
+        flexWrap="wrap"
+      >
+        <Text fontSize="12px" color="#b0b8c4" flexShrink={0}>⌕</Text>
+        <Input
+          placeholder="Search prescriptions by Rx ID, patient name, UMR, or doctor..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          variant="unstyled"
+          fontSize="12.5px"
+          color="#2c3e50"
+          _placeholder={{ color: "#b0b8c4" }}
+          flex="1"
+          minW="220px"
+        />
+
+        {searchTerm && (
+          <Box
+            as="button"
+            w="16px"
+            h="16px"
+            borderRadius="4px"
+            bg="#e8ecf1"
+            color="#7f8c9b"
+            fontSize="10px"
+            fontWeight="700"
+            display="flex"
+            alignItems="center"
+            justifyContent="center"
+            cursor="pointer"
+            border="none"
+            onClick={() => setSearchTerm("")}
+            _hover={{ bg: "#d0d5dd" }}
+            lineHeight="1"
+            flexShrink={0}
+          >
+            ×
+          </Box>
+        )}
+
+        <Box w="1px" h="20px" bg="#e8ecf1" flexShrink={0} />
+
+        <Select
+          size="sm"
+          w="150px"
+          fontSize="12px"
+          borderRadius="6px"
+          borderColor="#e8ecf1"
+          value={statusFilter}
+          onChange={(e) => setStatusFilter(e.target.value)}
+        >
+          <option value="ALL">All Statuses</option>
+          <option value="PENDING">Pending Dispense</option>
+          <option value="DISPENSED">Fulfilled / Dispensed</option>
+        </Select>
+
+        <Box w="1px" h="20px" bg="#e8ecf1" flexShrink={0} />
+        <Text fontSize="11px" color="#7f8c9b" flexShrink={0} whiteSpace="nowrap">
+          {filteredPrescriptions.length} of {prescriptions.length}
+        </Text>
+      </Flex>
+
+      {/* ── Prescriptions Table (Patients.jsx Style) ── */}
+      {filteredPrescriptions.length > 0 ? (
+        <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" overflow="hidden">
+          <Table variant="simple" size="sm">
+            <Thead>
+              <Tr bg="#fafbfc">
+                <Th py="10px" pl="16px" fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">
+                  Prescription
+                </Th>
+                <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">
+                  Patient
+                </Th>
+                <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">
+                  Prescribed By
+                </Th>
+                <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">
+                  Medicines
+                </Th>
+                <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">
+                  Status
+                </Th>
+                <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">
+                  Date
+                </Th>
+                <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1" textAlign="center" w="110px">
+                  Actions
+                </Th>
+              </Tr>
+            </Thead>
+            <Tbody>
+              {filteredPrescriptions.map((p) => {
+                const medicines = parseMedicineList(p.medicine);
+                const isFulfilled = Boolean(p.dispense_id);
+
+                return (
+                  <Tr
+                    key={p.prescription_id}
+                    _hover={{ bg: "#f8f9fb" }}
+                    transition="background 0.1s"
+                    borderBottom="1px solid #f0f2f5"
+                  >
+                    {/* Prescription ID */}
+                    <Td py="10px" pl="16px">
+                      <Text fontSize="12.5px" fontWeight="600" color="#1a73e8">
+                        #{p.prescription_id}
+                      </Text>
+                      <Text fontSize="11px" color="#7f8c9b">
+                        Visit ID: {p.visit_id || "Direct"}
+                      </Text>
+                    </Td>
+
+                    {/* Patient */}
+                    <Td py="10px">
+                      <HStack spacing="10px">
+                        {getPatientAvatar(p)}
+                        <Box>
+                          <Text fontSize="12.5px" fontWeight="500" color="#2c3e50" lineHeight="1.3">
+                            {p.first_name ? `${p.first_name} ${p.last_name || ""}` : `Patient #${p.umr_no}`}
+                          </Text>
+                          <Text fontSize="11px" color="#7f8c9b" lineHeight="1.3">
+                            UMR {p.umr_no || "N/A"}
+                          </Text>
+                          {p.allergies && (
+                            <Flex bg="#fef2f2" borderRadius="4px" px="4px" py="1px" align="center" gap="3px" mt="2px">
+                              <Box w="3px" h="3px" borderRadius="50%" bg="#ef4444" />
+                              <Text fontSize="10px" color="#dc2626" fontWeight="500" noOfLines={1}>
+                                Allergy: {p.allergies}
+                              </Text>
+                            </Flex>
+                          )}
+                        </Box>
+                      </HStack>
+                    </Td>
+
+                    {/* Doctor */}
+                    <Td py="10px">
+                      <Text fontSize="12px" fontWeight="500" color="#2c3e50">
+                        {p.doctor_name || "Prescribing Doctor"}
+                      </Text>
+                      <Text fontSize="11px" color="#7f8c9b">
+                        {p.doctor_specialization || "Clinical Consultation"}
+                      </Text>
+                    </Td>
+
+                    {/* Medicines List summary */}
+                    <Td py="10px">
+                      <Flex bg="#eff6ff" borderRadius="4px" px="6px" py="2px" display="inline-flex" align="center" gap="4px">
+                        <Icon as={FaPills} fontSize="10px" color="#2563eb" />
+                        <Text fontSize="11px" fontWeight="500" color="#1d4ed8">
+                          {medicines.length} Prescribed
+                        </Text>
+                      </Flex>
+                      {medicines.length > 0 && (
+                        <Text fontSize="11px" color="#5f6b7a" mt="2px" noOfLines={1}>
+                          {medicines.map((m) => m.drug_name || m.medicine_name).join(", ")}
+                        </Text>
+                      )}
+                    </Td>
+
+                    {/* Status */}
+                    <Td py="10px">
+                      {isFulfilled ? (
+                        <Flex bg="#f0fdf4" borderRadius="4px" px="6px" py="2px" display="inline-flex" align="center" gap="4px">
+                          <Box w="4px" h="4px" borderRadius="50%" bg="#22c55e" />
+                          <Text fontSize="11px" fontWeight="500" color="#15803d">Fulfilled</Text>
+                        </Flex>
+                      ) : (
+                        <Flex bg="#fffbeb" borderRadius="4px" px="6px" py="2px" display="inline-flex" align="center" gap="4px">
+                          <Box w="4px" h="4px" borderRadius="50%" bg="#f59e0b" />
+                          <Text fontSize="11px" fontWeight="500" color="#b45309">Pending</Text>
+                        </Flex>
+                      )}
+                    </Td>
+
+                    {/* Date */}
+                    <Td py="10px">
+                      <Text fontSize="11.5px" color="#5f6b7a">
+                        {new Date(p.prescription_date || p.created_at).toLocaleDateString()}
+                      </Text>
+                    </Td>
+
+                    {/* Actions */}
+                    <Td py="10px">
+                      <HStack spacing="4px" justify="center">
+                        <Tooltip label="Check Live Stock & Batches" hasArrow placement="top">
+                          <IconButton
+                            icon={<FaEye fontSize="11px" />}
+                            size="sm"
+                            w="28px"
+                            h="28px"
+                            minW="28px"
+                            variant="ghost"
+                            color="#7f8c9b"
+                            borderRadius="6px"
+                            _hover={{ bg: "#e8f0fe", color: "#1a73e8" }}
+                            onClick={() => handleCheckStockAvailability(p.prescription_id)}
+                            aria-label="Check Stock"
+                          />
+                        </Tooltip>
+
+                        {!isFulfilled && (
+                          <Tooltip label="Proceed to Dispense" hasArrow placement="top">
+                            <IconButton
+                              icon={<FaPills fontSize="11px" />}
+                              size="sm"
+                              w="28px"
+                              h="28px"
+                              minW="28px"
+                              variant="ghost"
+                              color="#1a73e8"
+                              borderRadius="6px"
+                              _hover={{ bg: "#1a73e8", color: "white" }}
+                              onClick={() => handleProceedToDispense(p)}
+                              aria-label="Dispense"
+                            />
+                          </Tooltip>
+                        )}
+                      </HStack>
+                    </Td>
+                  </Tr>
+                );
+              })}
+            </Tbody>
+          </Table>
+        </Box>
+      ) : (
+        <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" textAlign="center" py="48px">
+          <Icon as={FaPrescriptionBottleAlt} boxSize="36px" color="#d0d5dd" mb="12px" />
+          <Heading fontSize="14px" fontWeight="600" color="#2c3e50">
+            No Prescriptions Found
+          </Heading>
+          <Text fontSize="12px" color="#7f8c9b" mt="4px">
+            Clinical doctor prescriptions matching your filter will appear here.
+          </Text>
+        </Box>
+      )}
+
+      {/* ── Prescription Stock Availability Modal ── */}
+      <Modal isOpen={isOpen} onClose={onClose} size="2xl">
+        <ModalOverlay />
+        <ModalContent borderRadius="8px">
+          <ModalHeader py="12px" px="16px" fontSize="14px" fontWeight="600" color="#2c3e50" borderBottom="1px solid #e8ecf1">
+            Prescription Stock Availability #{selectedRxAvailability?.prescription_id}
+          </ModalHeader>
+          <ModalCloseButton />
+          <ModalBody py="16px" px="16px">
+            {availLoading || !selectedRxAvailability ? (
+              <Flex justify="center" align="center" py="32px">
+                <Spinner color="#1a73e8" size="md" />
+              </Flex>
+            ) : (
+              <Box>
+                {/* Patient Summary */}
+                <Flex justify="space-between" align="center" mb="12px" p="10px" bg="#fafbfc" borderRadius="6px" border="1px solid #e8ecf1">
+                  <Box>
+                    <Text fontSize="12px" fontWeight="600" color="#2c3e50">
+                      {selectedRxAvailability.patient?.name}
+                    </Text>
+                    <Text fontSize="11px" color="#7f8c9b">
+                      UMR: {selectedRxAvailability.patient?.umr_no || "N/A"} | Doctor: {selectedRxAvailability.doctor_name || "Doctor"}
+                    </Text>
+                  </Box>
+                  {selectedRxAvailability.patient?.allergies && (
+                    <Flex bg="#fef2f2" borderRadius="4px" px="6px" py="2px" align="center" gap="4px">
+                      <Box w="4px" h="4px" borderRadius="50%" bg="#ef4444" />
+                      <Text fontSize="11px" fontWeight="500" color="#dc2626">
+                        Allergies: {selectedRxAvailability.patient.allergies}
+                      </Text>
+                    </Flex>
+                  )}
+                </Flex>
+
+                {/* Medicines List */}
+                <Text fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.05em" mb="8px">
+                  Prescribed Medicines & Eligible Batches
+                </Text>
+
+                <Box border="1px solid #e8ecf1" borderRadius="6px" overflow="hidden">
+                  <Table size="sm" variant="simple">
+                    <Thead bg="#fafbfc">
+                      <Tr>
+                        <Th fontSize="10px" color="#7f8c9b" borderBottom="1px solid #e8ecf1">Medicine</Th>
+                        <Th fontSize="10px" color="#7f8c9b" borderBottom="1px solid #e8ecf1" isNumeric>Req Qty</Th>
+                        <Th fontSize="10px" color="#7f8c9b" borderBottom="1px solid #e8ecf1" isNumeric>Store Stock</Th>
+                        <Th fontSize="10px" color="#7f8c9b" borderBottom="1px solid #e8ecf1">Status</Th>
+                        <Th fontSize="10px" color="#7f8c9b" borderBottom="1px solid #e8ecf1">Earliest Expiry Batch</Th>
+                      </Tr>
+                    </Thead>
+                    <Tbody>
+                      {selectedRxAvailability.medicines?.map((med, idx) => (
+                        <Tr key={idx} borderBottom="1px solid #f0f2f5">
+                          <Td py="8px">
+                            <Text fontSize="12px" fontWeight="500" color="#2c3e50">
+                              {med.drug_name}
+                            </Text>
+                            <Text fontSize="10.5px" color="#7f8c9b">
+                              {med.dosage} {med.frequency} {med.duration ? `x ${med.duration}` : ""}
+                            </Text>
+                          </Td>
+                          <Td py="8px" isNumeric fontSize="12px" fontWeight="600">
+                            {med.required_quantity}
+                          </Td>
+                          <Td py="8px" isNumeric fontSize="12px" fontWeight="600" color={med.available_quantity > 0 ? "#15803d" : "#dc2626"}>
+                            {med.available_quantity}
+                          </Td>
+                          <Td py="8px">
+                            {med.is_available ? (
+                              <Flex bg="#f0fdf4" borderRadius="4px" px="6px" py="2px" display="inline-flex" align="center" gap="4px">
+                                <Box w="3px" h="3px" borderRadius="50%" bg="#22c55e" />
+                                <Text fontSize="10.5px" fontWeight="500" color="#15803d">In Stock</Text>
+                              </Flex>
+                            ) : (
+                              <Flex bg="#fef2f2" borderRadius="4px" px="6px" py="2px" display="inline-flex" align="center" gap="4px">
+                                <Box w="3px" h="3px" borderRadius="50%" bg="#ef4444" />
+                                <Text fontSize="10.5px" fontWeight="500" color="#dc2626">Stock Shortage</Text>
+                              </Flex>
+                            )}
+                          </Td>
+                          <Td py="8px" fontSize="11px" color="#5f6b7a">
+                            {med.batches && med.batches.length > 0 ? (
+                              <Text>
+                                Batch: <strong>{med.batches[0].batch_no}</strong> (Exp: {med.batches[0].expiry_date})
+                              </Text>
+                            ) : (
+                              <Text color="#9ca3af">—</Text>
+                            )}
+                          </Td>
+                        </Tr>
+                      ))}
+                    </Tbody>
+                  </Table>
+                </Box>
+              </Box>
+            )}
+          </ModalBody>
+          <ModalFooter py="12px" px="16px" borderTop="1px solid #e8ecf1">
+            <Button size="sm" h="30px" variant="ghost" fontSize="12px" mr="8px" onClick={onClose}>
+              Close
+            </Button>
+            <Button
+              size="sm"
+              h="30px"
+              bg="#1a73e8"
+              color="white"
+              fontSize="12px"
+              fontWeight="500"
+              leftIcon={<FaPills fontSize="10px" />}
+              _hover={{ bg: "#1557b0" }}
+              onClick={() => {
+                onClose();
+                handleProceedToDispense(prescriptions.find((p) => p.prescription_id === selectedRxAvailability?.prescription_id));
+              }}
+            >
+              Proceed to Dispense
+            </Button>
+          </ModalFooter>
+        </ModalContent>
+      </Modal>
+    </Box>
+  );
+};
+
+export default PrescriptionManagement;
