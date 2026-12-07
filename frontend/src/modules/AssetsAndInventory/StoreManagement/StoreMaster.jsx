@@ -73,7 +73,6 @@ const STORE_TYPES = [
   "Dietary",
   "ICU Store",
   "Emergency Store",
-  "Radiology Store",
   "Ward Store",
   "CSSD",
   "Linen Store",

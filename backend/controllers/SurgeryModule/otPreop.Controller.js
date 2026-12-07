@@ -450,8 +450,8 @@ export const reviewPreopInvestigation = async (req, res) => {
   const userId = resolveUserId(req);
 
   const { order_source, source_order_id, review_status = "Reviewed - Clear", remarks } = req.body;
-  if (!hospitalId || Number.isNaN(scheduleId) || !["LAB", "RADIOLOGY"].includes(order_source) || !source_order_id) {
-    return res.status(400).json({ success: false, message: "Valid order_source (LAB/RADIOLOGY) and source_order_id required" });
+  if (!hospitalId || Number.isNaN(scheduleId) || order_source !== "LAB" || !source_order_id) {
+    return res.status(400).json({ success: false, message: "Valid order_source (LAB) and source_order_id required" });
   }
 
   const client = await pool.connect();

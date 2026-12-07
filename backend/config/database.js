@@ -4114,7 +4114,6 @@ CREATE TABLE IF NOT EXISTS asset_verification_log(
     ('Blood Bank Management', 'BLOODBANK', 12),
     ('Pharmacy Management', 'PHARMACY', 13),
     ('Lab Management', 'LAB', 14),
-    ('Radiology', 'RADIOLOGY', 15),
     ('Emergency Care', 'EMERGENCY', 16),
     ('EMR', 'EMR', 17),
     ('Items Master', 'ITEMS', 18),
@@ -4829,90 +4828,6 @@ CREATE INDEX IF NOT EXISTS idx_audit_logs_entity ON cssd_audit_logs(entity_type,
   uploaded_by INT REFERENCES employees(employee_id) ON DELETE SET NULL
 );`
     );
-
-    // radiology master table
-    await pool.query(`
-  CREATE TABLE IF NOT EXISTS radiology_master (
-    radiology_id SERIAL PRIMARY KEY,
-    hospital_id INTEGER NOT NULL REFERENCES hospital_info(hospital_id) ON DELETE CASCADE,
-    service_id INTEGER REFERENCES service_item_mapping(service_id) NOT NULL,
-    modality VARCHAR(50) NOT NULL,
-    radiology_name VARCHAR(150) NOT NULL,
-    description TEXT,
-    is_active BOOLEAN DEFAULT TRUE,
-    created_by INT REFERENCES employees(employee_id),
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_by INT REFERENCES employees(employee_id),
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-`);
-
-    //radiology orders table
-    await pool.query(`
-  CREATE TABLE IF NOT EXISTS radiology_orders (
-    order_id SERIAL PRIMARY KEY,
-    hospital_id INTEGER NOT NULL REFERENCES hospital_info(hospital_id) ON DELETE CASCADE,
-    patient_id INT NOT NULL REFERENCES patients(patient_id) ON DELETE CASCADE,
-    casesheet_id INT REFERENCES casesheets(casesheet_id),
-    radiology_id INT NOT NULL REFERENCES radiology_master(radiology_id),
-    invoice_id INT REFERENCES billing_invoice(id),
-    order_status VARCHAR(20) DEFAULT 'ORDERED' CHECK (order_status IN ('ORDERED', 'IN PROGRESS', 'COMPLETED', 'CANCELLED')),
-    notes TEXT,
-    ordered_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_by INT REFERENCES employees(employee_id),
-    created_by INT REFERENCES employees(employee_id)
-); 
-`);
-
-    await pool.query(`ALTER TABLE radiology_orders ADD COLUMN IF NOT EXISTS invoice_id INT REFERENCES billing_invoice(id);`);
-
-    //radiology files table
-    await pool.query(`
-  CREATE TABLE IF NOT EXISTS radiology_files (
-    file_id SERIAL PRIMARY KEY,
-    order_id INT NOT NULL REFERENCES radiology_orders(order_id) ON DELETE CASCADE,
-    modality VARCHAR(50),
-    study_date TIMESTAMP,
-    study_instance_uid VARCHAR(100),
-    orthanc_study_id VARCHAR(100),
-    orthnanc_instance_id VARCHAR(100),
-    status VARCHAR(50) DEFAULT 'Created',
-    is_approved BOOLEAN DEFAULT FALSE,
-    is_rejected BOOLEAN DEFAULT FALSE,
-    rejection_reason TEXT,
-    interpretation_report TEXT,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    created_by INT REFERENCES employees(employee_id)
-);
-ALTER TABLE radiology_files ADD COLUMN IF NOT EXISTS is_approved BOOLEAN DEFAULT FALSE;
-ALTER TABLE radiology_files ADD COLUMN IF NOT EXISTS is_rejected BOOLEAN DEFAULT FALSE;
-ALTER TABLE radiology_files ADD COLUMN IF NOT EXISTS rejection_reason TEXT;
-ALTER TABLE radiology_files ADD COLUMN IF NOT EXISTS interpretation_report TEXT;
-`);
-
-// radiology interpretation 
-await pool.query(`
-CREATE TABLE IF NOT EXISTS radiology_interpretation (
-    interpretation_id SERIAL PRIMARY KEY,
-    order_id INT NOT NULL REFERENCES radiology_orders(order_id) ON DELETE CASCADE,
-    file_id INT REFERENCES radiology_files(file_id),
-    interpretation JSONB,
-    status VARCHAR(50) DEFAULT 'Created',
-    emp_sign TEXT,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    created_by INT REFERENCES employees(employee_id)
-);
-ALTER TABLE radiology_interpretation ADD COLUMN IF NOT EXISTS hospital_id INT REFERENCES hospital_info(hospital_id);
-ALTER TABLE radiology_interpretation ADD COLUMN IF NOT EXISTS verified_by INT REFERENCES employees(employee_id);
-ALTER TABLE radiology_interpretation ADD COLUMN IF NOT EXISTS verified_at TIMESTAMP;
-ALTER TABLE radiology_interpretation ADD COLUMN IF NOT EXISTS issued_by INT REFERENCES employees(employee_id);
-ALTER TABLE radiology_interpretation ADD COLUMN IF NOT EXISTS issued_at TIMESTAMP;
-ALTER TABLE radiology_interpretation ADD COLUMN IF NOT EXISTS updated_by INT REFERENCES employees(employee_id);
-ALTER TABLE radiology_interpretation ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP;
-ALTER TABLE radiology_interpretation ADD COLUMN IF NOT EXISTS remarks TEXT;
-ALTER TABLE radiology_interpretation ADD COLUMN IF NOT EXISTS rejection_reason TEXT;
-`);
 
     // Procedure Module tables
     // Procedure Master
@@ -6238,11 +6153,6 @@ CREATE TABLE IF NOT EXISTS lab_queue (
       ALTER TABLE admissions ADD COLUMN IF NOT EXISTS bed_hourly_rate NUMERIC(12, 2) DEFAULT 0;
       ALTER TABLE admissions ADD COLUMN IF NOT EXISTS total_bed_charge NUMERIC(12, 2) DEFAULT 0;
 
-      ALTER TABLE radiology_files ADD COLUMN IF NOT EXISTS is_approved BOOLEAN DEFAULT FALSE;
-      ALTER TABLE radiology_files ADD COLUMN IF NOT EXISTS is_rejected BOOLEAN DEFAULT FALSE;
-      ALTER TABLE radiology_files ADD COLUMN IF NOT EXISTS rejection_reason TEXT;
-      ALTER TABLE radiology_files ADD COLUMN IF NOT EXISTS interpretation_report TEXT;
-
       ALTER TABLE service_item_mapping ALTER COLUMN valid_from SET DEFAULT CURRENT_DATE;
       ALTER TABLE service_item_mapping ALTER COLUMN valid_from DROP NOT NULL;
 
@@ -6720,7 +6630,7 @@ CREATE TABLE IF NOT EXISTS lab_queue (
         hospital_id INTEGER NOT NULL REFERENCES hospital_info(hospital_id) ON DELETE CASCADE,
         schedule_id INTEGER NOT NULL REFERENCES surgery_schedule(schedule_id) ON DELETE CASCADE,
         patient_id INTEGER NOT NULL REFERENCES patients(patient_id) ON DELETE CASCADE,
-        order_source VARCHAR(20) NOT NULL CHECK (order_source IN ('LAB', 'RADIOLOGY')),
+        order_source VARCHAR(20) NOT NULL CHECK (order_source = 'LAB'),
         source_order_id INTEGER NOT NULL,
         review_status VARCHAR(30) NOT NULL DEFAULT 'Pending'
           CHECK (review_status IN ('Pending', 'Reviewed - Clear', 'Requires Follow-up', 'Abnormal - Escalated')),

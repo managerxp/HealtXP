@@ -649,7 +649,7 @@ const OtPreopManagement = () => {
                       <Tab fontSize="xs" fontWeight="semibold"><HStack><Icon as={FaClipboardList} /><Text>Checklist &amp; Readiness</Text></HStack></Tab>
                       <Tab fontSize="xs" fontWeight="semibold"><HStack><Icon as={FaNotesMedical} /><Text>Assessment &amp; Clinical</Text></HStack></Tab>
                       <Tab fontSize="xs" fontWeight="semibold"><HStack><Icon as={FaFileSignature} /><Text>Consents ({workspace.consents?.length || 0})</Text></HStack></Tab>
-                      <Tab fontSize="xs" fontWeight="semibold"><HStack><Icon as={FaFlask} /><Text>Investigations ({(workspace.investigations?.lab_orders?.length || 0) + (workspace.investigations?.radiology_orders?.length || 0)})</Text></HStack></Tab>
+                      <Tab fontSize="xs" fontWeight="semibold"><HStack><Icon as={FaFlask} /><Text>Investigations ({workspace.investigations?.lab_orders?.length || 0})</Text></HStack></Tab>
                       <Tab fontSize="xs" fontWeight="semibold"><HStack><Icon as={FaHistory} /><Text>Audit Log ({workspace.audit_logs?.length || 0})</Text></HStack></Tab>
                     </TabList>
 
@@ -1098,42 +1098,6 @@ const OtPreopManagement = () => {
                             )}
                           </Box>
 
-                          <Box border="1px solid" borderColor="gray.200" borderRadius="md" overflow="hidden">
-                            <Box bg="gray.50" px={4} py={2} borderBottom="1px solid" borderColor="gray.200">
-                              <Text fontWeight="bold" fontSize="xs" color="gray.700">
-                                Existing Radiology Orders &amp; Interpretations
-                              </Text>
-                            </Box>
-                            {(workspace.investigations?.radiology_orders || []).length === 0 ? (
-                              <Box p={4} fontSize="xs" color="gray.500">No existing radiology orders for this patient.</Box>
-                            ) : (
-                              <Table size="sm">
-                                <Thead><Tr><Th>Scan / Modality</Th><Th>Order Status</Th><Th>Interpretation</Th><Th>Pre-Op Review</Th></Tr></Thead>
-                                <Tbody>
-                                  {workspace.investigations.radiology_orders.map((rad) => (
-                                    <Tr key={rad.order_id}>
-                                      <Td fontSize="xs" fontWeight="semibold">{rad.radiology_name} ({rad.modality})</Td>
-                                      <Td><Badge fontSize="2xs">{rad.order_status}</Badge></Td>
-                                      <Td fontSize="xs">{rad.interpretation_status || 'Pending'}</Td>
-                                      <Td>
-                                        <Select
-                                          size="xs"
-                                          w="175px"
-                                          value={rad.review_status || 'Pending'}
-                                          onChange={(e) => handleReviewInvestigation('RADIOLOGY', rad.order_id, e.target.value)}
-                                        >
-                                          <option value="Pending">Pending</option>
-                                          <option value="Reviewed - Clear">Reviewed - Clear</option>
-                                          <option value="Requires Follow-up">Requires Follow-up</option>
-                                          <option value="Abnormal - Escalated">Abnormal - Escalated</option>
-                                        </Select>
-                                      </Td>
-                                    </Tr>
-                                  ))}
-                                </Tbody>
-                              </Table>
-                            )}
-                          </Box>
                         </VStack>
                       </TabPanel>
 

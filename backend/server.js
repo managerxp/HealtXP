@@ -155,10 +155,6 @@ import taskRouter from "./routes/tasks/taskTickets.Routes.js";
 import CSSDMastersRouter from "./routes/CSSD/Masters.Routes.js";
 import CSSDRoutes from "./routes/CSSD/CSSD.Routes.js";
 import EmrDocumentUploadRouter from "./routes/Emr/EmrDocumentUpload.Routes.js";
-import radiologyMasterRouter from "./routes/radiology/radiologyMaster.Routes.js";
-import radiologyOrdersRouter from "./routes/radiology/radiologyOrders.Routes.js";
-import filesRouter from "./routes/radiology/files.Routes.js";
-import radiologyInterpretationRouter from "./routes/radiology/radiologyInterpretation.Routes.js";
 import procedureRouter from "./routes/procedures/Procedure.Routes.js";
 import surgeryCategoryRouter from "./routes/surgeryModule/surgeryCategoryMaster.Routes.js";
 import surgeryMasterRouter from "./routes/surgeryModule/surgeryMaster.Routes.js";
@@ -622,18 +618,6 @@ app.use("/api/procedures", procedureRouter);
 
 //emr documents
 app.use("/api/emr-documents", EmrDocumentUploadRouter);
-
-//radiology master routes
-app.use("/api/radiology-master", radiologyMasterRouter);
-
-// Radiology Orders Routes
-app.use("/api/radiology-orders", radiologyOrdersRouter);
-
-//radiology files routes
-app.use("/api/radiology-files", filesRouter);
-
-//radiology interpretation routes
-app.use("/api/radiology-interpretation", radiologyInterpretationRouter);
 
 //surgery category routes
 app.use("/api/surgery-category", surgeryCategoryRouter);

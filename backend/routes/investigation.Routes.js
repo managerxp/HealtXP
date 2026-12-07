@@ -10,8 +10,8 @@ import {
   updateInvestigationResult,
   uploadInvestigationResult,
   getInvestigationByTypeAndStatus,
-  getInvestigationExcludingLabType,
-  getInvestigationRadio
+  getNonLabInvestigationOrders,
+  getCompletedNonLabInvestigationOrders
 } from '../controllers/investigation.Controller.js';
 
 const investigationRouter = express.Router();
@@ -49,8 +49,8 @@ investigationRouter.get('/', getAllInvestigationOrders);
 investigationRouter.get('/:id', getInvestigationOrderById);
 investigationRouter.get('/patient/:patientId', getInvestigationOrdersByPatientId);
 investigationRouter.get('/filter/type-status', getInvestigationByTypeAndStatus);
-investigationRouter.get('/radio/orered', getInvestigationExcludingLabType);
-investigationRouter.get('/radio/completed', getInvestigationRadio);
+investigationRouter.get('/non-lab/ordered', getNonLabInvestigationOrders);
+investigationRouter.get('/non-lab/completed', getCompletedNonLabInvestigationOrders);
 investigationRouter.put('/:id', updateInvestigationOrder);
 investigationRouter.put('/result/:id', uploadInvestigationResult.single('result_file'), updateInvestigationResult);
 investigationRouter.delete('/:id', deleteInvestigationOrder);

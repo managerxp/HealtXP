@@ -41,15 +41,6 @@ const allTabs = [
   { name: 'Lab - LOINC Codes', code: '18.9', route: '/lonic-codes', section_code: 'LAB' },
   { name: 'Lab - Labels', code: '18.10', route: '/lab-labels', section_code: 'LAB' },
 
-  // Radiology
-  { name: 'Radiology', code: '32', route: '/radiology-dashboard', section_code: 'RADIOLOGY' },
-  { name: 'Radiology - Master', code: '32.1', route: '/radiology-master', section_code: 'RADIOLOGY' },
-  { name: 'Radiology - Orders', code: '32.2', route: '/radiology-ordered', section_code: 'RADIOLOGY' },
-  { name: 'Radiology - Dashboard', code: '32.3', route: '/radiology-dashboard', section_code: 'RADIOLOGY' },
-  { name: 'Radiology - Interpretation', code: '32.4', route: '/radiology-interpretation', section_code: 'RADIOLOGY' },
-  { name: 'Radiology - DICOM Viewer', code: '32.5', route: '/dicomm-view', section_code: 'RADIOLOGY' },
-  { name: 'Radiology - Verify Reports', code: '32.6', route: '/radiology-verify-interpretation', section_code: 'RADIOLOGY' },
-
   // Billing
   { name: 'Billing', code: '23', route: '/billing-dashboard', section_code: 'BILLING' },
   { name: 'Billing - Payments', code: '23.2', route: '/payment', section_code: 'BILLING' },
@@ -189,10 +180,6 @@ const roleMappings = {
     '1',
     '18', '18.1', '18.2', '18.3', '18.4', '18.5', '18.6', '18.7', '18.8', '18.9', '18.10'
   ],
-  Radiologist: [
-    '1',
-    '32', '32.1', '32.2', '32.3', '32.4', '32.5', '32.6'
-  ],
   Receptionist: [
     '1', '2', '3',
     '8', '8.1', '8.7',
@@ -251,7 +238,7 @@ async function seed() {
     const hospital_id = hospRes.rows.length > 0 ? hospRes.rows[0].hospital_id : 1;
 
     // 4. Ensure roles exist in roles table
-    const standardRoles = ['admin', 'Doctor', 'Nurse', 'Pharmacist', 'Lab Technician', 'Radiologist', 'Receptionist', 'Billing', 'HR'];
+    const standardRoles = ['admin', 'Doctor', 'Nurse', 'Pharmacist', 'Lab Technician', 'Receptionist', 'Billing', 'HR'];
     for (const r of standardRoles) {
       await client.query(`
         INSERT INTO roles (hospital_id, role, is_active)
@@ -266,6 +253,12 @@ async function seed() {
     secRes.rows.forEach(s => {
       sectionMap[s.section_code] = s.section_id;
     });
+
+    await client.query(`
+      UPDATE tab_master
+      SET is_active = FALSE
+      WHERE tab_code IN ('32', '32.1', '32.2', '32.3', '32.4', '32.5', '32.6')
+    `);
 
     console.log(`Inserting ${allTabs.length} tabs into tab_master for hospital_id: ${hospital_id}...`);
 

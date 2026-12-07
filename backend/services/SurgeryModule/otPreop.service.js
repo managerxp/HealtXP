@@ -1,7 +1,7 @@
 /**
  * Pre-Operative Management Service
  * Links OT surgery bookings with existing patient clinical history, vitals,
- * medications, lab/radiology investigations, EMR consent documents,
+ * medications, laboratory investigations, EMR consent documents,
  * configurable pre-op safety checklists, and emergency exception authorization.
  */
 
@@ -10,7 +10,7 @@ export const DEFAULT_PREOP_CHECKLIST_ITEMS = [
   { item_key: "procedure_confirmation", item_label: "Procedure confirmation against Surgery Order & Schedule", category: "Verification", is_mandatory: true, sort_order: 2 },
   { item_key: "surgical_site", item_label: "Surgical site confirmation & marking verified", category: "Verification", is_mandatory: true, sort_order: 3 },
   { item_key: "consent_verification", item_label: "Signed Surgical & Anaesthesia consents verified", category: "Consent", is_mandatory: true, sort_order: 4 },
-  { item_key: "investigation_review", item_label: "Pre-op Laboratory & Radiology investigations reviewed", category: "Diagnostics", is_mandatory: true, sort_order: 5 },
+  { item_key: "investigation_review", item_label: "Pre-op Laboratory investigations reviewed", category: "Diagnostics", is_mandatory: true, sort_order: 5 },
   { item_key: "allergies", item_label: "Known drug/latex/food allergies verified", category: "Clinical", is_mandatory: true, sort_order: 6 },
   { item_key: "fasting_status", item_label: "Fasting status (NPO) confirmed", category: "Preparation", is_mandatory: true, sort_order: 7 },
   { item_key: "medication_review", item_label: "Current medications & pre-op drug hold/administration reviewed", category: "Clinical", is_mandatory: true, sort_order: 8 },
@@ -206,7 +206,7 @@ export async function enforcePreopGateBeforeSurgery(db, hospitalId, scheduleId) 
 
 /**
  * Assemble complete Pre-Operative workspace reusing existing patient clinical data,
- * vitals, medications, clearances, EMR documents, lab/radiology orders & results.
+ * vitals, medications, clearances, EMR documents, laboratory orders & results.
  */
 export async function fetchPreopWorkspaceData(db, hospitalId, scheduleId) {
   const bookingRes = await db.query(
@@ -255,7 +255,6 @@ export async function fetchPreopWorkspaceData(db, hospitalId, scheduleId) {
     medsRes,
     emrDocsRes,
     labOrdersRes,
-    radOrdersRes,
     auditRes,
   ] = await Promise.all([
     evaluatePreopReadiness(db, hospitalId, scheduleId),
@@ -326,24 +325,6 @@ export async function fetchPreopWorkspaceData(db, hospitalId, scheduleId) {
        ORDER BY io.created_at DESC LIMIT 25`,
       [hospitalId, scheduleId, patientId]
     ),
-    // Existing Radiology Orders + Interpretation + Pre-Op Review status
-    db.query(
-      `SELECT
-         ro.order_id, ro.radiology_id, ro.order_status, ro.notes, ro.ordered_date,
-         rm.radiology_name, rm.modality,
-         ri.interpretation_id, ri.status AS interpretation_status, ri.interpretation, ri.verified_at,
-         rev.review_status, rev.remarks AS review_remarks, rev.reviewed_at,
-         CONCAT(er.first_name, ' ', er.last_name) AS reviewed_by_name
-       FROM radiology_orders ro
-       LEFT JOIN radiology_master rm ON rm.radiology_id = ro.radiology_id
-       LEFT JOIN radiology_interpretation ri ON ri.order_id = ro.order_id
-       LEFT JOIN ot_preop_investigation_reviews rev
-         ON rev.schedule_id = $2 AND rev.order_source = 'RADIOLOGY' AND rev.source_order_id = ro.order_id
-       LEFT JOIN employees er ON er.employee_id = rev.reviewed_by
-       WHERE ro.hospital_id = $1 AND ro.patient_id = $3
-       ORDER BY ro.ordered_date DESC LIMIT 25`,
-      [hospitalId, scheduleId, patientId]
-    ),
     db.query(
       `SELECT l.*, CONCAT(e.first_name, ' ', e.last_name) AS performed_by_name
        FROM ot_preop_audit_logs l
@@ -404,7 +385,6 @@ export async function fetchPreopWorkspaceData(db, hospitalId, scheduleId) {
     consents: readinessData.consents,
     investigations: {
       lab_orders: labOrdersRes.rows,
-      radiology_orders: radOrdersRes.rows,
     },
     checklist: readinessData.checklist,
     readiness_summary: readinessData.summary,

@@ -170,31 +170,6 @@ export default function HospitalWorkspace({ children }) {
       ],
     },
     {
-      tab_code: "32",
-      label: "Radiology",
-      section: "diag",
-      children: [
-        {
-          tab_code: "32.3",
-          path: "/radiology-dashboard",
-          label: "Dashboard",
-        },
-        { tab_code: "32.1", path: "/radiology-master", label: "Master" },
-        { tab_code: "32.2", path: "/radiology-ordered", label: "Orders" },
-        {
-          tab_code: "32.4",
-          path: "/radiology-interpretation",
-          label: "Interpretation",
-        },
-        {
-          tab_code: "32.6",
-          path: "/radiology-verify-interpretation",
-          label: "Verify Reports",
-        },
-        { tab_code: "32.5", path: "/dicomm-view", label: "DICOM Viewer" },
-      ],
-    },
-    {
       tab_code: "23",
       label: "Billing",
       section: "finance",

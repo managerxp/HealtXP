@@ -293,170 +293,6 @@ export const getPaidInvoices = async (req, res) => {
   }
 };
 
-// Helper to create radiology orders when radiology services are included in billing
-const processRadiologyOrders = async ({
-  client,
-  radiologyItems,
-  hospital_id,
-  patient_id,
-  casesheet_id,
-  invoice_id,
-  invoice_number,
-  created_by
-}) => {
-  const radiologyOrders = [];
-  if (!radiologyItems || radiologyItems.length === 0) return radiologyOrders;
-
-  console.log(`Creating ${radiologyItems.length} radiology orders...`);
-  console.log('Radiology items:', JSON.stringify(radiologyItems, null, 2));
-
-  for (const radItem of radiologyItems) {
-    try {
-      let radiologyId = null;
-      let radiologyName = radItem.service_name;
-
-      console.log(`Processing radiology item: ${radItem.service_name}, service_ref_id: ${radItem.service_ref_id}`);
-
-      // 1. Check by service_ref_id in radiology_master
-      if (radItem.service_ref_id) {
-        const radQuery = `
-          SELECT radiology_id, radiology_name, modality
-          FROM radiology_master
-          WHERE radiology_id = $1 AND hospital_id = $2
-        `;
-        const radResult = await client.query(radQuery, [radItem.service_ref_id, hospital_id]);
-        if (radResult.rows.length > 0) {
-          radiologyId = radResult.rows[0].radiology_id;
-          radiologyName = radResult.rows[0].radiology_name || radItem.service_name;
-          console.log(`Found radiology by service_ref_id: radiology_id=${radiologyId}, radiology_name=${radiologyName}`);
-        }
-      }
-
-      // 2. Check by service_id in radiology_master
-      if (!radiologyId && radItem.service_id) {
-        const radByServiceQuery = `
-          SELECT radiology_id, radiology_name, modality
-          FROM radiology_master
-          WHERE service_id = $1 AND hospital_id = $2
-          LIMIT 1
-        `;
-        const radByServiceResult = await client.query(radByServiceQuery, [radItem.service_id, hospital_id]);
-        if (radByServiceResult.rows.length > 0) {
-          radiologyId = radByServiceResult.rows[0].radiology_id;
-          radiologyName = radByServiceResult.rows[0].radiology_name || radItem.service_name;
-          console.log(`Found radiology by service_id: radiology_id=${radiologyId}, radiology_name=${radiologyName}`);
-        }
-      }
-
-      // 3. Fallback: Check by name in radiology_master
-      if (!radiologyId) {
-        const radByNameQuery = `
-          SELECT radiology_id, radiology_name, modality
-          FROM radiology_master
-          WHERE LOWER(radiology_name) = LOWER($1) AND hospital_id = $2
-          LIMIT 1
-        `;
-        const radByNameResult = await client.query(radByNameQuery, [radItem.service_name, hospital_id]);
-        if (radByNameResult.rows.length > 0) {
-          radiologyId = radByNameResult.rows[0].radiology_id;
-          radiologyName = radByNameResult.rows[0].radiology_name || radItem.service_name;
-          console.log(`Found radiology by name: radiology_id=${radiologyId}, radiology_name=${radiologyName}`);
-        }
-      }
-
-      // 4. Fallback: If not found in radiology_master, auto-create a master record so order succeeds
-      if (!radiologyId && radItem.service_id) {
-        console.log(`Creating missing radiology_master entry for service ${radItem.service_name}...`);
-        const createMasterQuery = `
-          INSERT INTO radiology_master (
-            hospital_id,
-            service_id,
-            modality,
-            radiology_name,
-            description,
-            is_active,
-            created_by
-          ) VALUES ($1, $2, $3, $4, $5, TRUE, $6)
-          RETURNING radiology_id, radiology_name
-        `;
-        const createMasterResult = await client.query(createMasterQuery, [
-          hospital_id,
-          radItem.service_id,
-          'General',
-          radItem.service_name,
-          'Auto-created from billing service',
-          created_by || null
-        ]);
-        radiologyId = createMasterResult.rows[0].radiology_id;
-        radiologyName = createMasterResult.rows[0].radiology_name;
-        await client.query(
-          'UPDATE service_item_mapping SET service_ref_id = $1 WHERE service_id = $2',
-          [radiologyId, radItem.service_id]
-        );
-      }
-
-      if (!radiologyId) {
-        console.warn(`Could not resolve radiology_id for item: ${radItem.service_name}`);
-        continue;
-      }
-
-      // Resolve casesheet_id if provided and valid
-      let resolvedCasesheetId = radItem.casesheet_id || casesheet_id || null;
-      if (resolvedCasesheetId) {
-        const csCheck = await client.query(
-          'SELECT casesheet_id FROM casesheets WHERE casesheet_id = $1 AND hospital_id = $2',
-          [resolvedCasesheetId, hospital_id]
-        );
-        if (csCheck.rows.length === 0) {
-          resolvedCasesheetId = null;
-        }
-      }
-
-      const notesText = radItem.notes || `Radiology order created from Invoice ${invoice_number}`;
-
-      const radOrderQuery = `
-        INSERT INTO radiology_orders (
-          hospital_id,
-          patient_id,
-          casesheet_id,
-          radiology_id,
-          invoice_id,
-          order_status,
-          notes,
-          created_by,
-          ordered_date,
-          updated_date
-        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
-        RETURNING *
-      `;
-
-      const radOrderValues = [
-        hospital_id,
-        patient_id,
-        resolvedCasesheetId,
-        radiologyId,
-        invoice_id,
-        'ORDERED',
-        notesText,
-        created_by || null
-      ];
-
-      console.log('Inserting radiology order with values:', JSON.stringify(radOrderValues, null, 2));
-
-      const radOrderResult = await client.query(radOrderQuery, radOrderValues);
-      radiologyOrders.push(radOrderResult.rows[0]);
-
-      console.log(`Radiology order created successfully for: ${radiologyName} (order_id: ${radOrderResult.rows[0].order_id})`);
-
-    } catch (error) {
-      console.error('Error creating radiology order for item:', error);
-      console.error('Radiology item that failed:', JSON.stringify(radItem, null, 2));
-    }
-  }
-
-  return radiologyOrders;
-};
-
 // create invoice 
 export const addInvoice = async (req, res) => {
   const client = await pool.connect();
@@ -718,9 +554,8 @@ export const addInvoice = async (req, res) => {
     const invoiceResult = await client.query(invoiceQuery, invoiceValues);
     const newInvoice = invoiceResult.rows[0];
 
-    // Insert invoice items and collect lab test and radiology items
+    // Insert invoice items and collect lab test items
     const labTestItems = [];
-    const radiologyItems = [];
     const insertedItems = [];
     const surgeryLinkCandidates = [];
 
@@ -791,7 +626,7 @@ export const addInvoice = async (req, res) => {
         });
       }
       
-      // Check if this is a lab test or radiology service
+      // Check if this is a lab test
       const serviceInfo = item.service_id ? serviceMappingData[item.service_id] : null;
       const serviceType = serviceInfo?.service_type 
         ? serviceInfo.service_type.toLowerCase().trim() 
@@ -804,13 +639,6 @@ export const addInvoice = async (req, res) => {
           ...item,
           service_ref_id: serviceInfo?.service_ref_id,
           service_type: serviceInfo?.service_type,
-          invoice_item_id: insertedItem.id
-        });
-      } else if (serviceType === 'radiology') {
-        radiologyItems.push({
-          ...item,
-          service_ref_id: serviceInfo?.service_ref_id,
-          service_type: serviceInfo?.service_type || 'radiology',
           invoice_item_id: insertedItem.id
         });
       }
@@ -969,18 +797,6 @@ export const addInvoice = async (req, res) => {
       console.log('No lab test items found to create investigation orders');
     }
 
-    // Create radiology orders for radiology services
-    const radiologyOrders = await processRadiologyOrders({
-      client,
-      radiologyItems,
-      hospital_id,
-      patient_id,
-      casesheet_id,
-      invoice_id: newInvoice.id,
-      invoice_number,
-      created_by
-    });
-
     // Accounting Integration: Auto-post Sales Voucher inside transaction
     await postPatientInvoiceVoucher(client, {
       hospitalId: hospital_id,
@@ -1000,12 +816,11 @@ export const addInvoice = async (req, res) => {
     // Commit transaction
     await client.query('COMMIT');
 
-    // Fetch the complete invoice with items, investigation orders, and radiology orders
+    // Fetch the complete invoice with items and investigation orders
     const completeInvoice = {
       ...newInvoice,
       items: insertedItems,
       investigation_orders: investigationOrders,
-      radiology_orders: radiologyOrders,
       discount: discountData // Include discount details in response
     };
 
@@ -1016,7 +831,6 @@ export const addInvoice = async (req, res) => {
     }
     const orderDetails = [];
     if (investigationOrders.length > 0) orderDetails.push(`${investigationOrders.length} investigation order(s)`);
-    if (radiologyOrders.length > 0) orderDetails.push(`${radiologyOrders.length} radiology order(s)`);
     if (orderDetails.length > 0) {
       successMessage += ` and ${orderDetails.join(' and ')}`;
     }
@@ -1027,9 +841,7 @@ export const addInvoice = async (req, res) => {
       data: completeInvoice,
       discount_applied: !!discountData,
       discount_details: discountData,
-      investigation_count: investigationOrders.length,
-      radiology_count: radiologyOrders.length,
-      radiology_orders: radiologyOrders
+      investigation_count: investigationOrders.length
     });
 
   } catch (error) {
@@ -1350,9 +1162,8 @@ export const addInvoiceWithPayment = async (req, res) => {
       console.log('Service mapping data:', JSON.stringify(serviceMappingData, null, 2));
     }
 
-    // Insert invoice items and collect lab test and radiology items
+    // Insert invoice items and collect lab test items
     const labTestItems = [];
-    const radiologyItems = [];
     const insertedItems = [];
     const surgeryLinkCandidates = [];
 
@@ -1393,7 +1204,7 @@ export const addInvoiceWithPayment = async (req, res) => {
         });
       }
       
-      // Check if this is a lab test or radiology service
+      // Check if this is a lab test
       const serviceInfo = item.service_id ? serviceMappingData[item.service_id] : null;
       const serviceType = serviceInfo?.service_type 
         ? serviceInfo.service_type.toLowerCase().trim() 
@@ -1406,13 +1217,6 @@ export const addInvoiceWithPayment = async (req, res) => {
           ...item,
           service_ref_id: serviceInfo?.service_ref_id,
           service_type: serviceInfo?.service_type,
-          invoice_item_id: insertedItem.id
-        });
-      } else if (serviceType === 'radiology') {
-        radiologyItems.push({
-          ...item,
-          service_ref_id: serviceInfo?.service_ref_id,
-          service_type: serviceInfo?.service_type || 'radiology',
           invoice_item_id: insertedItem.id
         });
       }
@@ -1660,18 +1464,6 @@ export const addInvoiceWithPayment = async (req, res) => {
       paymentRecord = paymentResult.rows[0];
     }
 
-    // Create radiology orders for radiology services
-    const radiologyOrders = await processRadiologyOrders({
-      client,
-      radiologyItems,
-      hospital_id,
-      patient_id,
-      casesheet_id,
-      invoice_id: newInvoice.id,
-      invoice_number,
-      created_by
-    });
-
     // Accounting Integration: Auto-post Sales Voucher inside transaction
     await postPatientInvoiceVoucher(client, {
       hospitalId: hospital_id,
@@ -1706,13 +1498,12 @@ export const addInvoiceWithPayment = async (req, res) => {
     // Commit transaction
     await client.query('COMMIT');
 
-    // Fetch the complete invoice with items, payment, investigation and radiology orders
+    // Fetch the complete invoice with items, payment, and investigation orders
     const completeInvoice = {
       ...newInvoice,
       items: insertedItems,
       payment: paymentRecord,
       investigation_orders: investigationOrders,
-      radiology_orders: radiologyOrders,
       discount: discountData,
       lab_queue_entries: labQueueEntries
     };
@@ -1724,7 +1515,6 @@ export const addInvoiceWithPayment = async (req, res) => {
     
     const orderDetails = [];
     if (investigationOrders.length > 0) orderDetails.push(`${investigationOrders.length} investigation order(s)`);
-    if (radiologyOrders.length > 0) orderDetails.push(`${radiologyOrders.length} radiology order(s)`);
     if (orderDetails.length > 0) {
       successMessage += ` and ${orderDetails.join(' and ')}`;
     }
@@ -1744,8 +1534,6 @@ export const addInvoiceWithPayment = async (req, res) => {
       discount_applied: !!discountData,
       discount_details: discountData,
       investigation_count: investigationOrders.length,
-      radiology_count: radiologyOrders.length,
-      radiology_orders: radiologyOrders,
       lab_queue_count: labQueueEntries.length,
       lab_queue_entries: labQueueEntries
     });

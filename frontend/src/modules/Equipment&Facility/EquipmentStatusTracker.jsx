@@ -154,24 +154,6 @@ const EquipmentStatusTracker = () => {
       ]
     },
     {
-      id: 5,
-      equipmentId: 'XRAY-005',
-      name: 'Portable X-Ray',
-      category: 'Imaging',
-      manufacturer: 'Siemens Healthineers',
-      model: 'Mobilett Mira',
-      status: 'In Use',
-      department: 'Radiology',
-      location: 'Radiology Department',
-      lastMaintenance: '2023-08-15',
-      nextMaintenance: '2023-11-15',
-      usageHours: 2890,
-      statusHistory: [
-        { status: 'In Use', date: '2023-09-20', notes: 'Ward round' },
-        { status: 'Available', date: '2023-09-19', notes: 'Battery charged' }
-      ]
-    },
-    {
       id: 6,
       equipmentId: 'DEFIB-006',
       name: 'Defibrillator',
@@ -226,7 +208,7 @@ const EquipmentStatusTracker = () => {
     }
   ]);
 
-  const departments = ['All', 'ICU', 'Emergency', 'Operating Room', 'Radiology', 'Cardiology', 'Nephrology'];
+  const departments = ['All', 'ICU', 'Emergency', 'Operating Room', 'Cardiology', 'Nephrology'];
   const statusOptions = ['All', 'Available', 'In Use', 'Maintenance'];
 
   const handleStatusChange = (id, newStatus) => {

@@ -522,7 +522,7 @@ const ReportGenerationPage = () => {
           
           // Get text content
           const hospitalName = hospitalInfo.name || 'VOICEGATE DIAGNOSTIC CENTER';
-          const hospitalAddress = hospitalInfo.address || 'Department of Laboratory Medicine & Radiology';
+          const hospitalAddress = hospitalInfo.address || 'Department of Laboratory Medicine';
           const contactInfo = `${hospitalInfo.phone || '+91 9531907093'} | ${hospitalInfo.email || 'voicegate@gmail.com'}`;
           const accreditationInfo = hospitalInfo.hospital_code ? 
             `${hospitalInfo.hospital_code} | Accredited by NABL & ISO 15189:2012` : 

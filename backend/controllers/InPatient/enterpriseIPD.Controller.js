@@ -291,7 +291,7 @@ export const createPatientAdmission = async (req, res) => {
     }
 
     // 10. Initialize standard departmental clearances
-    const standardDepts = ["Doctor", "Nursing", "Pharmacy", "Laboratory", "Radiology", "Billing", "Housekeeping"];
+    const standardDepts = ["Doctor", "Nursing", "Pharmacy", "Laboratory", "Billing", "Housekeeping"];
     for (const dept of standardDepts) {
       await client.query(
         `INSERT INTO ipd_department_clearances (
@@ -597,22 +597,13 @@ export const getIPDPatientProfile = async (req, res) => {
       [admission.patient_id, admission_id, admission.admission_time]
     );
 
-    // 8. Laboratory & Radiology Orders
+    // 8. Laboratory Orders
     const labOrdersRes = await pool.query(
       `SELECT io.*, CONCAT(e.first_name, ' ', e.last_name) as ordered_by_name
        FROM investigation_orders io
        LEFT JOIN employees e ON e.employee_id = io.ordered_by
        WHERE io.patient_id = $1 AND io.created_at >= $2
        ORDER BY io.created_at DESC`,
-      [admission.patient_id, admission.admission_time]
-    );
-
-    const radOrdersRes = await pool.query(
-      `SELECT ro.*, CONCAT(e.first_name, ' ', e.last_name) as created_by_name
-       FROM radiology_orders ro
-       LEFT JOIN employees e ON e.employee_id = ro.created_by
-       WHERE ro.patient_id = $1 AND ro.ordered_date >= $2
-       ORDER BY ro.ordered_date DESC`,
       [admission.patient_id, admission.admission_time]
     );
 
@@ -713,7 +704,6 @@ export const getIPDPatientProfile = async (req, res) => {
         mar: marRes.rows,
         pharmacy_dispenses: pharmacyRes.rows,
         lab_orders: labOrdersRes.rows,
-        radiology_orders: radOrdersRes.rows,
         bed_transfers: transfersRes.rows,
         clearances: clearancesRes.rows,
         discharge_summary: dischargeRes.rows[0] || null,
@@ -1523,7 +1513,7 @@ export const createIPDDoctorRound = async (req, res) => {
           `, [
             hospital_id,
             patient_id,
-            mappedType.includes('rad') || mappedType.includes('xray') || mappedType.includes('ct') || mappedType.includes('mri') ? 'radiology' : 'lab',
+            mappedType.includes('lab') ? 'lab' : 'investigation',
             inv.test_name || 'Investigation',
             (inv.priority || 'Routine').toLowerCase(),
             resolvedDoctorId,

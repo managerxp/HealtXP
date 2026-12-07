@@ -104,8 +104,6 @@ const QUICK_INVESTIGATIONS = [
   { category: "Laboratory", test_name: "Serum Electrolytes (Na+, K+, Cl-)", priority: "Routine" },
   { category: "Laboratory", test_name: "Coagulation Profile (PT/INR)", priority: "Routine" },
   { category: "Laboratory", test_name: "Arterial Blood Gas (ABG)", priority: "Urgent" },
-  { category: "Radiology", test_name: "Chest X-Ray (Bedside PA/AP)", priority: "Routine" },
-  { category: "Radiology", test_name: "USG Abdomen & Pelvis", priority: "Routine" },
   { category: "Cardiology", test_name: "12-Lead Electrocardiogram (ECG)", priority: "Routine" },
   { category: "Cardiology", test_name: "2D Echocardiography", priority: "Routine" },
   { category: "Laboratory", test_name: "Cardiac Troponin-I", priority: "STAT" },
@@ -1806,7 +1804,6 @@ const IPDDoctorRounds = () => {
                                         }}
                                       >
                                         <option value="Laboratory">Laboratory</option>
-                                        <option value="Radiology">Radiology</option>
                                         <option value="Cardiology">Cardiology</option>
                                         <option value="Bedside PoC">Bedside PoC</option>
                                       </Select>

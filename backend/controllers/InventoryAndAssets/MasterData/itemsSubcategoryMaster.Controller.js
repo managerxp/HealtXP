@@ -401,29 +401,6 @@ export const getLaboratorySubcategories = async (req, res) => {
   }
 };
 
-export const getRadiologySubcategories = async (req, res) => {
-  try {
-    const query = `
-      SELECT sc.* 
-      FROM items_subcategory_master sc
-      JOIN items_category_master cm ON sc.category_id = cm.category_id
-      WHERE cm.category_name = 'Radiology'
-      ORDER BY sc.subcategory_id DESC
-    `;
-    const result = await pool.query(query);
-
-    res.status(200).json({
-      success: true,
-      category_name: "Radiology",
-      data: result.rows,
-      count: result.rows.length,
-    });
-  } catch (error) {
-    console.error("Get Radiology Subcategories Error:", error);
-    res.status(500).json({ message: "Internal server error." });
-  }
-};
-
 export const getBiomedicalSubcategories = async (req, res) => {
   try {
     const query = `

@@ -237,12 +237,11 @@ import LabTestResultEntry from "./modules/Lab/LabTestResultEntry";
 import LabResultEntryPage from "./modules/Lab/LabResultEntryPage";
 
 import PMFrequencySetup from "./modules/BiomedicalEquipment_AssetManagement/PreventiveMaintenance/PMFrequencySetup";
-import InvestigationResultsPage from "./modules/Lab/RadiologyResultEntry";
+import InvestigationResultsPage from "./modules/Lab/InvestigationResultEntry";
 import ServiceCategories from "./modules/servicesModule/ServiceCategory/ServiceCategories";
 import ServiceManagement from "./modules/servicesModule/ServiceCategory/ServiceManagement";
 import ServiceChargeManagement from "./modules/servicesModule/ServiceCategory/ServiceChargeManagement";
 import LabReportGeneration from "./modules/Lab/LabReportGeneration";
-import RadioReportGenerationPage from "./modules/Lab/RadiologyReport";
 import EmergencyRegistration from "./Emergency/EmergencyRegistration";
 import EmergencyPatientPage from "./Emergency/EmergencyVitalsEntry";
 
@@ -368,14 +367,6 @@ import MasterData from "./modules/cssd/MasterData";
 import OCRApp from "./modules/EMR/FileUpload";
 import EMRDocuments from "./modules/EMR/EmrDocument";
 import DocumentSearch from "./modules/EMR/DocumentSerach";
-import RadiologyManagement from "./modules/Radiology/radiologyMaster";
-import AddradiologyOrders from "./modules/Radiology/radiologyOrders";
-import RadiologyOrdersPage from "./modules/Radiology/OrderedRadiology";
-import VerifyRadiologyFiles from "./modules/Radiology/VerifyRadiologyFiles";
-import RadiologyInterpretation from "./modules/Radiology/RadiologyInterpretation";
-import VerifyInterpretation from "./modules/Radiology/VerifyInterpretation";
-import DicomViewer from "./modules/Radiology/DicommView.jsx";
-import RadiologyDashboard from "./modules/Radiology/RadioDashboard.jsx";
 import ProcedureMasters from "./modules/procedures/ProcedureMasters";
 import ScheduleProcedure from "./modules/procedures/ScheduleProcedure";
 import Execute from "./modules/procedures/Execute";
@@ -2996,17 +2987,6 @@ function App() {
             />
 
             <Route
-              path="/radio-report-generation"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <RadioReportGenerationPage />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
-
-            <Route
               path="/emergency-registration"
               element={
                 <ProtectedRoute>
@@ -4168,97 +4148,6 @@ function App() {
                 </ProtectedRoute>
               }
             />
-
-            <Route
-              path="/radiology-master"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <RadiologyManagement />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
-
-            <Route
-              path="/Add-radiology/:casesheetId"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <AddradiologyOrders />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
-
-
-            <Route
-              path="/radiology-ordered"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <RadiologyOrdersPage />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
-
-            <Route
-              path="/radiology-files-verify"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <RadiologyInterpretation />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
-
-            <Route
-              path="/radiology-interpretation"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <RadiologyInterpretation />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
-
-            <Route
-              path="/radiology-verify-interpretation"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <VerifyInterpretation />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
-
-            <Route
-              path="/dicomm-view"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <DicomViewer />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
-
-
-            <Route
-              path="/radiology-dashboard"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <RadiologyDashboard />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
-
 
             <Route
               path="/surgery-category"

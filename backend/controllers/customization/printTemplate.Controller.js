@@ -1329,7 +1329,6 @@ export const getSamplePreviewData = async (req, res) => {
         investigations: [
           { test_name: "Complete Blood Count (CBC)", department: "Hematology / Pathology", instructions: "Fasting not required" },
           { test_name: "Serum Creatinine & Electrolytes", department: "Clinical Biochemistry", instructions: "Morning fasting sample" },
-          { test_name: "Chest X-Ray (PA View)", department: "Radiology & Imaging", instructions: "Take with deep inspiration" },
         ],
         diet_advice: "Warm fluids, adequate hydration, soft balanced diet.",
         general_advice: "Take adequate rest. Steam inhalation twice daily.",

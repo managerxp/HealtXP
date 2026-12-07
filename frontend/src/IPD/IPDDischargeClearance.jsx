@@ -294,7 +294,6 @@ const IPDDischargeClearance = () => {
       case "pharmacy":
         return <Pill size={16} color="#D69E2E" />;
       case "laboratory":
-      case "radiology":
         return <FlaskConical size={16} color="#805AD5" />;
       case "billing":
         return <CreditCard size={16} color="#38A169" />;
@@ -408,7 +407,7 @@ const IPDDischargeClearance = () => {
               {fullyClearedCount}
             </StatNumber>
             <StatHelpText mb={0} fontSize="11px" color="#7f8c9b" mt="2px">
-              All 7 departments approved
+              All departments approved
             </StatHelpText>
           </Stat>
         </Box>
@@ -604,7 +603,7 @@ const IPDDischargeClearance = () => {
               <Tbody>
                 {admissions.map((adm) => {
                   const depts = adm.clearances || [];
-                  const totalDepts = parseInt(adm.total_departments, 10) || 7;
+                  const totalDepts = parseInt(adm.total_departments, 10) || 6;
                   const clearedCount = parseInt(adm.cleared_count, 10) || 0;
                   const percent = Math.round((clearedCount / totalDepts) * 100);
 
@@ -1079,7 +1078,7 @@ const IPDDischargeClearance = () => {
                             100% Clearances Approved
                           </Text>
                           <Text fontSize="xs" color="green.700">
-                            All 7 departments have approved clearance. The patient is ready for final
+                            All required departments have approved clearance. The patient is ready for final
                             discharge.
                           </Text>
                         </Box>

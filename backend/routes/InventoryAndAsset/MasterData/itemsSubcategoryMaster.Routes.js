@@ -11,7 +11,6 @@ import {
   getPPESubcategories,
   getHousekeepingSubcategories,
   getLaboratorySubcategories,
-  getRadiologySubcategories,
   getBiomedicalSubcategories,
   getGeneralSubcategories,
   getLinenSubcategories,
@@ -34,7 +33,6 @@ itemsSubcategoryMasterRouter.get('/general-consumables', getGeneralConsumablesSu
 itemsSubcategoryMasterRouter.get('/ppe', getPPESubcategories);
 itemsSubcategoryMasterRouter.get('/housekeeping', getHousekeepingSubcategories);
 itemsSubcategoryMasterRouter.get('/laboratory', getLaboratorySubcategories);
-itemsSubcategoryMasterRouter.get('/radiology', getRadiologySubcategories);
 itemsSubcategoryMasterRouter.get('/biomedical', getBiomedicalSubcategories);
 itemsSubcategoryMasterRouter.get('/general', getGeneralSubcategories);
 itemsSubcategoryMasterRouter.get('/linen', getLinenSubcategories);

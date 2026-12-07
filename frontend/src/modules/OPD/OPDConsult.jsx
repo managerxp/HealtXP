@@ -13,7 +13,7 @@ import {
   DeleteIcon, EditIcon, AddIcon, CloseIcon
 } from "@chakra-ui/icons";
 import {
-  FaFlask, FaNotesMedical, FaXRay, FaHeartbeat, FaPlus, FaTrash, FaPrint, FaPrescription, FaFileAlt, FaPills,
+  FaFlask, FaNotesMedical, FaHeartbeat, FaPlus, FaTrash, FaPrint, FaPrescription, FaFileAlt, FaPills,
   FaStethoscope, FaTag, FaSearch, FaCopy, FaCheck
 } from "react-icons/fa";
 import { useAuth } from "../../context/AuthContext";
@@ -528,9 +528,6 @@ const OPDStartExaminationPage = () => {
     try { return new Date(dateString).toLocaleString("en-US", { year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }); } catch { return "Invalid date"; }
   };
 
-  const handleLabTests = () => navigate(`/Add-tests/${visit_id}`);
-  const handleRadiologyOrders = () => navigate(`/Add-radiology/${visit_id}`);
-
   const getPrescriptionForSlip = () => {
     if (savedPrescription) return savedPrescription;
     const validInvestigations = (prescriptionData.investigations || []).filter(i => i.order_name && i.order_name.trim());
@@ -592,10 +589,6 @@ const OPDStartExaminationPage = () => {
             </VStack>
           </HStack>
           <HStack spacing="8px">
-{/* 
-            <Button leftIcon={<Icon as={FaFlask} />} size="sm" variant="outline" color="#0d9488" borderColor="#99f6e4" bg="#f0fdfa" _hover={{ bg: "#ccfbf1" }} onClick={handleLabTests} fontSize="12px" fontWeight="600" borderRadius="6px" h="34px">Lab Order</Button>
-            <Button leftIcon={<Icon as={FaXRay} />} size="sm" variant="outline" color="#6d28d9" borderColor="#ddd6fe" bg="#f5f3ff" _hover={{ bg: "#ede9fe" }} onClick={handleRadiologyOrders} fontSize="12px" fontWeight="600" borderRadius="6px" h="34px">Radiology</Button> */}
-            
             {/* Single button to Save Everything and Print */}
             <Button bg="#1a73e8" color="white" size="sm" h="34px" px="18px" borderRadius="6px" fontSize="12px" fontWeight="600" _hover={{ bg: "#1557b0" }} onClick={handleSaveAllAndPrint} isLoading={isSubmitting} loadingText="Saving..." leftIcon={<CheckCircleIcon />}>Save & Print</Button>
           </HStack>
@@ -976,13 +969,13 @@ const OPDStartExaminationPage = () => {
                         <Textarea value={prescriptionData.examinations} onChange={(e) => setPrescriptionData(prev => ({ ...prev, examinations: e.target.value }))} placeholder="Enter physical examination observations, systemic findings (CVS, RS, PA, CNS)..." rows={2} fontSize="13px" color="#1e293b" bg="white" borderRadius="6px" border="1px solid #e2e8f0" _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }} />
                       </FormControl>
 
-                      {/* Investigations & Radiology Orders Table Layout */}
+                      {/* Investigations Table */}
                       <Box>
                         <Flex justify="space-between" align="center" mb="10px">
                           <HStack spacing="6px">
                             <Icon as={FaFlask} color="#0d9488" boxSize={4} />
                             <Text fontSize="12px" fontWeight="700" color="#1e293b" textTransform="uppercase">
-                              Lab & Radiology Investigations
+                              Investigations
                             </Text>
                             <Badge colorScheme="teal" fontSize="9px" px="5px" py="1px" borderRadius="4px">Optional</Badge>
                           </HStack>
@@ -1025,10 +1018,6 @@ const OPDStartExaminationPage = () => {
                                       _focus={{ borderColor: "#0d9488" }}
                                     >
                                       <option value="Lab Test">Lab Test</option>
-                                      <option value="X-Ray">X-Ray</option>
-                                      <option value="Ultrasound">Ultrasound (USG)</option>
-                                      <option value="MRI">MRI</option>
-                                      <option value="CT Scan">CT Scan</option>
                                       <option value="ECG">ECG</option>
                                       <option value="2D Echo">2D Echo</option>
                                       <option value="Endoscopy">Endoscopy</option>
@@ -1041,7 +1030,7 @@ const OPDStartExaminationPage = () => {
                                       size="xs" 
                                       value={inv.order_name} 
                                       onChange={(e) => handleUpdateInvestigation(idx, "order_name", e.target.value)} 
-                                      placeholder="e.g. Complete Blood Count (CBC), Chest X-Ray PA View..." 
+                                      placeholder="e.g. Complete Blood Count (CBC), ECG..." 
                                       fontSize="12px" 
                                       border="1px solid #e2e8f0" 
                                       _focus={{ borderColor: "#0d9488" }} 

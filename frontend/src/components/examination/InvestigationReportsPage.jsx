@@ -290,7 +290,7 @@ const generateProfessionalPDF = async (completedReports, patientInfo) => {
     
     pdf.setFontSize(10);
     pdf.setFont(undefined, 'normal');
-    pdf.text('Department of Laboratory Medicine & Radiology', pageWidth / 2, 18, { align: 'center' });
+    pdf.text('Investigation Reports', pageWidth / 2, 18, { align: 'center' });
     
     pdf.setTextColor(0, 0, 0);
   };

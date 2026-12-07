@@ -61,7 +61,7 @@ import { FaUserMd, FaUserInjured, FaFlask, FaFileMedical, FaClipboardCheck, FaSt
 import { useState, useEffect } from 'react';
 const BaseUrl = import .meta.env.VITE_API_URL;
 
-const AddResultPage = () => {
+const InvestigationResultEntry = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const toast = useToast();
@@ -1464,4 +1464,4 @@ const AddResultPage = () => {
   );
 };
 
-export default AddResultPage;
+export default InvestigationResultEntry;

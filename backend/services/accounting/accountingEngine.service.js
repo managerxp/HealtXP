@@ -87,7 +87,6 @@ export const ensureHospitalChartOfAccounts = async (hospitalId, client = pool) =
 
     { code: "INC_CONS", name: "Consultation Income", parent: "INC_HOSP", category: "INCOME", nature: "CREDIT" },
     { code: "INC_LAB", name: "Laboratory Income", parent: "INC_HOSP", category: "INCOME", nature: "CREDIT" },
-    { code: "INC_RAD", name: "Radiology Income", parent: "INC_HOSP", category: "INCOME", nature: "CREDIT" },
     { code: "INC_PHARM", name: "Pharmacy Income", parent: "INC_HOSP", category: "INCOME", nature: "CREDIT" },
     { code: "INC_PROC", name: "Procedure & Surgery Income", parent: "INC_HOSP", category: "INCOME", nature: "CREDIT" },
     { code: "INC_IPD", name: "IPD & Accommodation Income", parent: "INC_HOSP", category: "INCOME", nature: "CREDIT" },
@@ -129,7 +128,6 @@ export const ensureHospitalChartOfAccounts = async (hospitalId, client = pool) =
 
     { code: "INCOME_CONSULTATION", name: "Consultation Revenue", group: "INC_CONS", category: "INCOME", partyType: "SYSTEM" },
     { code: "INCOME_LAB", name: "Laboratory Revenue", group: "INC_LAB", category: "INCOME", partyType: "SYSTEM" },
-    { code: "INCOME_RADIOLOGY", name: "Radiology Revenue", group: "INC_RAD", category: "INCOME", partyType: "SYSTEM" },
     { code: "INCOME_PHARMACY", name: "Pharmacy Sales Revenue", group: "INC_PHARM", category: "INCOME", partyType: "SYSTEM" },
     { code: "INCOME_PROCEDURE", name: "Procedure & Surgery Revenue", group: "INC_PROC", category: "INCOME", partyType: "SYSTEM" },
     { code: "INCOME_IPD", name: "IPD & Bed Revenue", group: "INC_IPD", category: "INCOME", partyType: "SYSTEM" },
@@ -516,7 +514,6 @@ const mapServiceTypeToIncomeCode = (serviceType) => {
   const st = String(serviceType || "").toLowerCase();
   if (st.includes("consult")) return "INCOME_CONSULTATION";
   if (st.includes("lab") || st.includes("investigat")) return "INCOME_LAB";
-  if (st.includes("rad") || st.includes("xray") || st.includes("scan")) return "INCOME_RADIOLOGY";
   if (st.includes("pharm") || st.includes("med") || st.includes("drug")) return "INCOME_PHARMACY";
   if (st.includes("proc") || st.includes("surg")) return "INCOME_PROCEDURE";
   if (st.includes("bed") || st.includes("ipd") || st.includes("room") || st.includes("accom")) return "INCOME_IPD";

@@ -1765,23 +1765,4 @@ export const inventoryAssetsDashboardAPI = {
 };
 
 
-// Radiology Master API calls
-export const radiologyMasterAPI = {
-  getAll: (params) => api.get("/radiology-master", { params }),
-  getById: (id) => api.get(`/radiology-master/${id}`),
-  create: (data) => api.post("/radiology-master", data),
-  update: (id, data) => api.put(`/radiology-master/${id}`, data),
-  delete: (id, data) => api.delete(`/radiology-master/${id}`, { data }),
-  permanentDelete: (id) => api.delete(`/radiology-master/${id}/permanent`),
-  bulkDelete: (data) => api.post("/radiology-master/bulk-delete", data),
-  getByModality: (modality, params) =>
-    api.get(`/radiology-master/modality/${encodeURIComponent(modality)}`, { params }),
-  toggleStatus: (id, data) => api.patch(`/radiology-master/${id}/toggle-status`, data),
-  getTaxes: (hospital_id) => api.get("/tax", { params: { hospital_id } }),
-  getServices: (hospital_id) =>
-    api.get("/revised-service-map", { params: { hospital_id, service_type: "radiology" } }),
-};
-
-
-
 

@@ -75,14 +75,13 @@ const EquipmentMapping = () => {
   const isMobile = useBreakpointValue({ base: true, md: false });
 
   // Sample data
-  const departments = ['All', 'ICU', 'Emergency', 'Operating Room', 'Radiology', 'Cardiology', 'Nephrology'];
+  const departments = ['All', 'ICU', 'Emergency', 'Operating Room', 'Cardiology', 'Nephrology'];
   
   const equipmentList = [
     { id: 1, name: 'ICU Ventilator', category: 'Ventilators', status: 'Available', department: 'ICU' },
     { id: 2, name: 'Patient Monitor', category: 'Monitors', status: 'In Use', department: 'Emergency' },
     { id: 3, name: 'Dialysis Machine', category: 'Dialysis', status: 'Maintenance', department: 'Nephrology' },
     { id: 4, name: 'Anesthesia Machine', category: 'Anesthesia', status: 'Available', department: 'Operating Room' },
-    { id: 5, name: 'Portable X-Ray', category: 'Imaging', status: 'Available', department: 'Radiology' },
     { id: 6, name: 'Defibrillator', category: 'Emergency', status: 'In Use', department: 'Cardiology' },
     { id: 7, name: 'Infusion Pump', category: 'Therapy', status: 'Available', department: 'ICU' },
     { id: 8, name: 'ECG Machine', category: 'Diagnostic', status: 'Available', department: 'Cardiology' }

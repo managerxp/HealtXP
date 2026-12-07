@@ -35,7 +35,6 @@
     "chart.js": "^4.5.1",
     "date-fns": "^4.1.0",
     "dayjs": "^1.11.18",
-    "dicom-parser": "^1.8.21",
     "file-saver": "^2.0.5",
     "formik": "^2.4.6",
     "framer-motion": "^12.23.12",

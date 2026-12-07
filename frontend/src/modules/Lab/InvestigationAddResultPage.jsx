@@ -148,7 +148,7 @@ const InvestigationListPage = () => {
   const fetchInvestigations = async () => {
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch(`${BaseUrl}/investigations/radio/ordered`, {
+      const response = await fetch(`${BaseUrl}/investigations/non-lab/ordered`, {
         headers: {
           'Authorization': `Bearer ${token}`,
           'Content-Type': 'application/json'
@@ -180,7 +180,7 @@ const InvestigationListPage = () => {
     try {
       setCompletedLoading(true);
       const token = localStorage.getItem('token');
-      const response = await fetch(`${BaseUrl}/investigations/radio/completed`, {
+      const response = await fetch(`${BaseUrl}/investigations/non-lab/completed`, {
         headers: {
           'Authorization': `Bearer ${token}`,
           'Content-Type': 'application/json'
@@ -958,7 +958,7 @@ const InvestigationListPage = () => {
                     Investigation Orders
                   </Heading>
                   <Text color="gray.600" fontSize="md">
-                    Manage laboratory and radiology test results
+                    Manage investigation test results
                   </Text>
                 </VStack>
               </HStack>

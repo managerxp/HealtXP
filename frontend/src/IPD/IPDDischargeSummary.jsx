@@ -1030,12 +1030,12 @@ const IPDDischargeSummary = () => {
 
                   <FormControl>
                     <FormLabel fontSize="12px" fontWeight="600" color="#475569">
-                      Radiology & Imaging Findings (X-Ray / CT / USG / ECG)
+                      Additional Discharge Advice
                     </FormLabel>
                     <Textarea
                       size="sm"
                       rows={3}
-                      placeholder="e.g. Chest X-Ray (PA view): Right lower zone consolidation resolving. USG Abdomen: Normal liver, gall bladder, kidneys. ECG: Normal Sinus Rhythm."
+                      placeholder="Include any additional instructions for the patient after discharge."
                       value={formData.advice_on_discharge}
                       onChange={(e) => setFormData((prev) => ({ ...prev, advice_on_discharge: e.target.value }))}
                     />

@@ -1208,7 +1208,7 @@ export const getInvestigationByTypeAndStatus = async (req, res) => {
 };
 
 //get invesigation apart from lab type and satus is ordered
-export const getInvestigationExcludingLabType = async (req, res) => {
+export const getNonLabInvestigationOrders = async (req, res) => {
   try {
     const query = `
       SELECT
@@ -1229,7 +1229,7 @@ export const getInvestigationExcludingLabType = async (req, res) => {
     });
   }
   catch (error) {
-    console.error('Error fetching investigation orders excluding lab type:', error);
+    console.error('Error fetching non-laboratory investigation orders:', error);
     res.status(500).json({
       success: false,
       message: 'Internal server error',
@@ -1238,8 +1238,7 @@ export const getInvestigationExcludingLabType = async (req, res) => {
   }
 };
 
-//get completed radiology investigations
-export const getInvestigationRadio = async (req, res) => {
+export const getCompletedNonLabInvestigationOrders = async (req, res) => {
   try {
     const query = `
       SELECT
@@ -1260,7 +1259,7 @@ export const getInvestigationRadio = async (req, res) => {
     });
   }
   catch (error) {
-    console.error('Error fetching investigation orders excluding lab type:', error);
+    console.error('Error fetching completed non-laboratory investigation orders:', error);
     res.status(500).json({
       success: false,
       message: 'Internal server error',
@@ -1268,3 +1267,4 @@ export const getInvestigationRadio = async (req, res) => {
     });
   }
 };
+
