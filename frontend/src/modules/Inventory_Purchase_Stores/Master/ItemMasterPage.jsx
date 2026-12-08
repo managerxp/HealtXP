@@ -250,7 +250,7 @@ const ItemMasterPage = () => {
                     p={6}
                     rounded="2xl"
                     shadow="2xl"
-                    border="1px solid #e2e8f0"
+                    border="1px solid #E5E5E5"
                     width="320px"
                     m="auto"
                     mt="25vh"
@@ -507,7 +507,7 @@ const ItemMasterPage = () => {
                                     </Tr>
                                 ) : (
                                     paginated.map((it, idx) => (
-                                        <Tr key={it.item_id} _hover={{ bg: "#f8fafc" }}>
+                                        <Tr key={it.item_id} _hover={{ bg: "#F1F1F1" }}>
                                             <Td>{(page - 1) * PAGE_SIZE + idx + 1}</Td>
                                             <Td fontWeight="600">{it.item_code}</Td>
                                             <Td>{it.item_name}</Td>

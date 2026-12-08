@@ -56,9 +56,9 @@ import DocumentPrintRenderer from './DocumentPrintRenderer';
 const BaseUrl = import.meta.env.VITE_API_URL || 'http://localhost:6100/api';
 
 const PRESET_BADGES = [
-  { type: 'badge', badgeType: 'nabh', title: 'NABH Accredited Hospital', badge_text: 'NABH', color: '#0d9488', width: 140, height: 42 },
+  { type: 'badge', badgeType: 'nabh', title: 'NABH Accredited Hospital', badge_text: 'NABH', color: '#166534', width: 140, height: 42 },
   { type: 'badge', badgeType: 'nabl', title: 'NABL Accredited Laboratory', badge_text: 'NABL', color: '#2563eb', width: 140, height: 42 },
-  { type: 'badge', badgeType: 'iso', title: 'ISO 15189:2022 Certified', badge_text: 'ISO 15189', color: '#7c3aed', width: 140, height: 42 },
+  { type: 'badge', badgeType: 'iso', title: 'ISO 15189:2022 Certified', badge_text: 'ISO 15189', color: '#4A3FD1', width: 140, height: 42 },
 ];
 
 const DocumentTemplateStudio = ({ initialDocType = 'lab_report' }) => {
@@ -227,7 +227,7 @@ const DocumentTemplateStudio = ({ initialDocType = 'lab_report' }) => {
       badgeType: preset.badgeType || 'nabh',
       title: preset.title || 'NABH Accredited',
       badge_text: preset.badge_text || 'NABH',
-      color: preset.color || '#0d9488',
+      color: preset.color || '#166534',
       width: 140,
       height: 42,
     };
@@ -245,7 +245,7 @@ const DocumentTemplateStudio = ({ initialDocType = 'lab_report' }) => {
       content: '24x7 Emergency Helpline: 108',
       fontSize: 11,
       fontWeight: 'bold',
-      color: '#1a73e8',
+      color: '#111111',
       textAlign: 'center',
       width: 280,
     };

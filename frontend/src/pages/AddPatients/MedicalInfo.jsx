@@ -131,7 +131,7 @@ function MedicalInfo() {
   return (
     <Box>
       <Box mb="18px">
-        <Text fontSize="15px" fontWeight="650" color="#233b59" mb="12px">
+        <Text fontSize="15px" fontWeight="650" color="#161616" mb="12px">
           Medical History & Clinical Notes
         </Text>
 
@@ -145,12 +145,12 @@ function MedicalInfo() {
               placeholder="List any known food, drug, latex, or environmental allergies (e.g. Penicillin, Peanuts, Pollen)..."
               rows={4}
               fontSize="14px"
-              color="#2c3e50"
+              color="#161616"
               borderColor="#e8ecf1"
               borderRadius="6px"
               bg="white"
               _hover={{ borderColor: "#d0d5dd" }}
-              _focus={{ borderColor: "#1763ce", boxShadow: "0 0 0 1px #1763ce" }}
+              _focus={{ borderColor: "#A39AF5", boxShadow: "0 0 0 1px #A39AF5" }}
             />
             <Text fontSize="11px" color="#7f8c9b" mt="6px">
               Leave blank if no known allergies or medical restrictions apply.
@@ -208,7 +208,7 @@ function MedicalInfo() {
         </HStack>
 
         <Button
-          bg="#1a73e8"
+          bg="#111111"
           color="white"
           size="sm"
           h="32px"
@@ -219,8 +219,8 @@ function MedicalInfo() {
           rightIcon={<FaCheck fontSize="10px" />}
           isLoading={loading}
           loadingText="Registering Patient…"
-          _hover={{ bg: "#1557b0" }}
-          _active={{ bg: "#0d47a1" }}
+          _hover={{ bg: "#262629" }}
+          _active={{ bg: "#111111" }}
           transition="background 0.1s"
           onClick={handleSubmit}
         >

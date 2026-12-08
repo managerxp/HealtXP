@@ -541,7 +541,7 @@ const ExpiryReport = () => {
                                 isSearchable
                                 menuPortalTarget={document.body}
                                 options={itemsList.map(it => ({ value: it.item_id, label: it.item_name }))}
-                                styles={{ control: base => ({ ...base, borderColor: "#E2E8F0", borderRadius: "8px", minHeight: "40px" }) }}
+                                styles={{ control: base => ({ ...base, borderColor: "#E5E5E5", borderRadius: "8px", minHeight: "40px" }) }}
                                 value={filters.item_id
                                     ? { value: filters.item_id, label: itemsList.find(x => x.item_id === filters.item_id)?.item_name || "" }
                                     : null}
@@ -558,7 +558,7 @@ const ExpiryReport = () => {
                                 isSearchable
                                 menuPortalTarget={document.body}
                                 options={storesList.map(s => ({ value: s.store_id, label: s.store_name }))}
-                                styles={{ control: base => ({ ...base, borderColor: "#E2E8F0", borderRadius: "8px", minHeight: "40px" }) }}
+                                styles={{ control: base => ({ ...base, borderColor: "#E5E5E5", borderRadius: "8px", minHeight: "40px" }) }}
                                 value={filters.store_id
                                     ? { value: filters.store_id, label: storesList.find(x => x.store_id === filters.store_id)?.store_name || "" }
                                     : null}
@@ -575,7 +575,7 @@ const ExpiryReport = () => {
                                 isSearchable
                                 menuPortalTarget={document.body}
                                 options={categoryList.map(c => ({ value: c.category_id, label: c.category_name || c.category }))}
-                                styles={{ control: base => ({ ...base, borderColor: "#E2E8F0", borderRadius: "8px", minHeight: "40px" }) }}
+                                styles={{ control: base => ({ ...base, borderColor: "#E5E5E5", borderRadius: "8px", minHeight: "40px" }) }}
                                 value={filters.category_id
                                     ? { value: filters.category_id, label: categoryList.find(x => x.category_id === filters.category_id)?.category_name || "" }
                                     : null}
@@ -595,7 +595,7 @@ const ExpiryReport = () => {
                                     placeholder="Days threshold"
                                     bg="white"
                                     borderRadius="8px"
-                                    borderColor="#E2E8F0"
+                                    borderColor="#E5E5E5"
                                     _hover={{ borderColor: "#CBD5E0" }}
                                     _focus={{ borderColor: "#3B82F6", boxShadow: "0 0 0 1px #3B82F6" }}
                                     value={filters.days}
@@ -617,7 +617,7 @@ const ExpiryReport = () => {
                                     placeholder="Search item / batch..."
                                     bg="white"
                                     borderRadius="8px"
-                                    borderColor="#E2E8F0"
+                                    borderColor="#E5E5E5"
                                     _hover={{ borderColor: "#CBD5E0" }}
                                     _focus={{ borderColor: "#3B82F6", boxShadow: "0 0 0 1px #3B82F6" }}
                                     value={filters.q}
@@ -635,7 +635,7 @@ const ExpiryReport = () => {
                             <Select
                                 bg="white"
                                 borderRadius="8px"
-                                borderColor="#E2E8F0"
+                                borderColor="#E5E5E5"
                                 _hover={{ borderColor: "#CBD5E0" }}
                                 _focus={{ borderColor: "#3B82F6", boxShadow: "0 0 0 1px #3B82F6" }}
                                 placeholder="All Statuses"
@@ -894,7 +894,7 @@ const ExpiryReport = () => {
                                             onChange={e => changeLimit(Number(e.target.value))}
                                             style={{
                                                 padding: "6px 12px", borderRadius: "6px",
-                                                border: "1px solid #E2E8F0", background: "white",
+                                                border: "1px solid #E5E5E5", background: "white",
                                                 color: "#4A5568", fontSize: "14px"
                                             }}
                                         >

@@ -745,14 +745,14 @@ const GoodsReceiptNotePage = () => {
 
   const inputStyles = {
     bg: "#fafbfc",
-    border: "1px solid #e8ecf1",
+    border: "1px solid #EFEFEF",
     borderRadius: "6px",
     fontSize: "12.5px",
-    color: "#2c3e50",
+    color: "#161616",
     h: "36px",
     _hover: { borderColor: "#d0d5dd" },
     _focus: {
-      borderColor: "#1a73e8",
+      borderColor: "#111111",
       boxShadow: "0 0 0 2px rgba(26,115,232,0.12)",
       bg: "white",
     },
@@ -766,7 +766,7 @@ const GoodsReceiptNotePage = () => {
         align="center"
         mb="16px"
         pb="16px"
-        borderBottom="1px solid #e8ecf1"
+        borderBottom="1px solid #EFEFEF"
         wrap="wrap"
         gap="12px"
       >
@@ -775,25 +775,25 @@ const GoodsReceiptNotePage = () => {
             <Heading
               fontSize="18px"
               fontWeight="600"
-              color="#2c3e50"
+              color="#161616"
               lineHeight="1.2"
             >
               Goods Receipt Note (GRN)
             </Heading>
             <Flex
-              bg="#e8f0fe"
+              bg="#F0EEFE"
               borderRadius="6px"
               px="8px"
               py="2px"
               align="center"
               h="20px"
             >
-              <Text fontSize="11px" fontWeight="600" color="#1a73e8">
+              <Text fontSize="11px" fontWeight="600" color="#111111">
                 {metrics.totalGRNs} Receipts
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#7f8c9b">
+          <Text fontSize="12px" color="#969696">
             Receive incoming stock from vendors, link item variants & specifications, and automatically compute inventory units
           </Text>
         </Box>
@@ -813,13 +813,13 @@ const GoodsReceiptNotePage = () => {
               loadMetadata();
               fetchGRNs();
             }}
-            _hover={{ bg: "#f8f9fb" }}
+            _hover={{ bg: "#F1F1F1" }}
           >
             Refresh
           </Button>
 
           <Button
-            bg="#1a73e8"
+            bg="#111111"
             color="white"
             size="sm"
             h="32px"
@@ -828,8 +828,8 @@ const GoodsReceiptNotePage = () => {
             fontSize="12px"
             fontWeight="500"
             leftIcon={<FaPlus fontSize="10px" />}
-            _hover={{ bg: "#1557b0" }}
-            _active={{ bg: "#0d47a1" }}
+            _hover={{ bg: "#262629" }}
+            _active={{ bg: "#111111" }}
             onClick={handleOpenCreateModal}
           >
             Create New GRN
@@ -849,7 +849,7 @@ const GoodsReceiptNotePage = () => {
         <GridItem>
           <Flex
             bg="white"
-            border="1px solid #e8ecf1"
+            border="1px solid #EFEFEF"
             borderRadius="8px"
             p="12px 14px"
             align="center"
@@ -857,15 +857,15 @@ const GoodsReceiptNotePage = () => {
           >
             <Avatar
               size="sm"
-              bg="#e8f0fe"
-              color="#1a73e8"
+              bg="#F0EEFE"
+              color="#111111"
               icon={<FaFileInvoiceDollar fontSize="13px" />}
             />
             <Box minW="0">
-              <Text fontSize="11px" color="#7f8c9b" fontWeight="500">
+              <Text fontSize="11px" color="#969696" fontWeight="500">
                 Total GRNs
               </Text>
-              <Text fontSize="18px" fontWeight="700" color="#2c3e50" lineHeight="1.2">
+              <Text fontSize="18px" fontWeight="700" color="#161616" lineHeight="1.2">
                 {metrics.totalGRNs}
               </Text>
             </Box>
@@ -875,7 +875,7 @@ const GoodsReceiptNotePage = () => {
         <GridItem>
           <Flex
             bg="white"
-            border="1px solid #e8ecf1"
+            border="1px solid #EFEFEF"
             borderRadius="8px"
             p="12px 14px"
             align="center"
@@ -888,10 +888,10 @@ const GoodsReceiptNotePage = () => {
               icon={<FaCube fontSize="13px" />}
             />
             <Box minW="0">
-              <Text fontSize="11px" color="#7f8c9b" fontWeight="500">
+              <Text fontSize="11px" color="#969696" fontWeight="500">
                 Line Items Received
               </Text>
-              <Text fontSize="18px" fontWeight="700" color="#2c3e50" lineHeight="1.2">
+              <Text fontSize="18px" fontWeight="700" color="#161616" lineHeight="1.2">
                 {metrics.totalItems}
               </Text>
             </Box>
@@ -901,7 +901,7 @@ const GoodsReceiptNotePage = () => {
         <GridItem>
           <Flex
             bg="white"
-            border="1px solid #e8ecf1"
+            border="1px solid #EFEFEF"
             borderRadius="8px"
             p="12px 14px"
             align="center"
@@ -914,10 +914,10 @@ const GoodsReceiptNotePage = () => {
               icon={<FaBoxes fontSize="13px" />}
             />
             <Box minW="0">
-              <Text fontSize="11px" color="#7f8c9b" fontWeight="500">
+              <Text fontSize="11px" color="#969696" fontWeight="500">
                 Total Stock Added
               </Text>
-              <Text fontSize="18px" fontWeight="700" color="#2c3e50" lineHeight="1.2">
+              <Text fontSize="18px" fontWeight="700" color="#161616" lineHeight="1.2">
                 {metrics.totalUnitsInStock}{" "}
                 <Text as="span" fontSize="11px" color="#94a3b8" fontWeight="400">
                   units
@@ -930,7 +930,7 @@ const GoodsReceiptNotePage = () => {
         <GridItem>
           <Flex
             bg="white"
-            border="1px solid #e8ecf1"
+            border="1px solid #EFEFEF"
             borderRadius="8px"
             p="12px 14px"
             align="center"
@@ -943,10 +943,10 @@ const GoodsReceiptNotePage = () => {
               icon={<FaBuilding fontSize="13px" />}
             />
             <Box minW="0">
-              <Text fontSize="11px" color="#7f8c9b" fontWeight="500">
+              <Text fontSize="11px" color="#969696" fontWeight="500">
                 Supplying Vendors
               </Text>
-              <Text fontSize="18px" fontWeight="700" color="#2c3e50" lineHeight="1.2">
+              <Text fontSize="18px" fontWeight="700" color="#161616" lineHeight="1.2">
                 {metrics.activeVendorsCount}
               </Text>
             </Box>
@@ -958,7 +958,7 @@ const GoodsReceiptNotePage = () => {
       <Box
         mb="16px"
         bg="white"
-        border="1px solid #e8ecf1"
+        border="1px solid #EFEFEF"
         borderRadius="8px"
         p="12px 16px"
       >
@@ -972,7 +972,7 @@ const GoodsReceiptNotePage = () => {
           <Flex gap="10px" wrap="wrap" flex="1" align="center">
             {/* Vendor Filter */}
             <Flex align="center" gap="6px" minW={{ base: "100%", sm: "200px" }}>
-              <Icon as={FaFilter} fontSize="11px" color="#7f8c9b" />
+              <Icon as={FaFilter} fontSize="11px" color="#969696" />
               <Text fontSize="11px" fontWeight="600" color="#5f6b7a" whiteSpace="nowrap">
                 Vendor:
               </Text>
@@ -982,9 +982,9 @@ const GoodsReceiptNotePage = () => {
                 value={selectedVendorFilter}
                 onChange={(e) => setSelectedVendorFilter(e.target.value)}
                 borderRadius="6px"
-                borderColor="#e8ecf1"
+                borderColor="#EFEFEF"
                 fontSize="11.5px"
-                color="#2c3e50"
+                color="#161616"
                 bg="#fafbfc"
               >
                 <option value="all">All Vendors ({vendors.length})</option>
@@ -1007,9 +1007,9 @@ const GoodsReceiptNotePage = () => {
                 value={selectedStoreFilter}
                 onChange={(e) => setSelectedStoreFilter(e.target.value)}
                 borderRadius="6px"
-                borderColor="#e8ecf1"
+                borderColor="#EFEFEF"
                 fontSize="11.5px"
-                color="#2c3e50"
+                color="#161616"
                 bg="#fafbfc"
               >
                 <option value="all">All Destination Stores ({stores.length})</option>
@@ -1034,17 +1034,17 @@ const GoodsReceiptNotePage = () => {
                 pl="28px"
                 pr="8px"
                 borderRadius="6px"
-                borderColor="#e8ecf1"
+                borderColor="#EFEFEF"
                 fontSize="11.5px"
                 bg="#fafbfc"
-                _focus={{ borderColor: "#1a73e8", bg: "white" }}
+                _focus={{ borderColor: "#111111", bg: "white" }}
               />
               <Icon
                 as={FaSearch}
                 position="absolute"
                 left="9px"
                 top="8px"
-                color="#7f8c9b"
+                color="#969696"
                 fontSize="10px"
               />
             </Box>
@@ -1078,15 +1078,15 @@ const GoodsReceiptNotePage = () => {
             <Box
               w="26px"
               h="26px"
-              border="2.5px solid #e8ecf1"
-              borderTopColor="#1a73e8"
+              border="2.5px solid #EFEFEF"
+              borderTopColor="#111111"
               borderRadius="50%"
               animation="spin 0.6s linear infinite"
               sx={{
                 "@keyframes spin": { to: { transform: "rotate(360deg)" } },
               }}
             />
-            <Text fontSize="12px" color="#7f8c9b">
+            <Text fontSize="12px" color="#969696">
               Loading Goods Receipt Notes…
             </Text>
           </VStack>
@@ -1094,7 +1094,7 @@ const GoodsReceiptNotePage = () => {
       ) : paginatedGRNs.length > 0 ? (
         <Box
           bg="white"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           borderRadius="8px"
           overflow="hidden"
           boxShadow="0 1px 3px rgba(0,0,0,0.02)"
@@ -1102,28 +1102,28 @@ const GoodsReceiptNotePage = () => {
           <Table variant="simple" size="sm">
             <Thead bg="#fafbfc">
               <Tr>
-                <Th py="10px" pl="16px" fontSize="10px" color="#7f8c9b">
+                <Th py="10px" pl="16px" fontSize="10px" color="#969696">
                   GRN Number
                 </Th>
-                <Th fontSize="10px" color="#7f8c9b">
+                <Th fontSize="10px" color="#969696">
                   Vendor Details
                 </Th>
-                <Th fontSize="10px" color="#7f8c9b">
+                <Th fontSize="10px" color="#969696">
                   Destination Store
                 </Th>
-                <Th fontSize="10px" color="#7f8c9b">
+                <Th fontSize="10px" color="#969696">
                   Invoice No & Date
                 </Th>
-                <Th fontSize="10px" color="#7f8c9b" textAlign="center">
+                <Th fontSize="10px" color="#969696" textAlign="center">
                   Items
                 </Th>
-                <Th fontSize="10px" color="#7f8c9b" textAlign="center">
+                <Th fontSize="10px" color="#969696" textAlign="center">
                   Total Stock Units
                 </Th>
-                <Th fontSize="10px" color="#7f8c9b">
+                <Th fontSize="10px" color="#969696">
                   GRN Date
                 </Th>
-                <Th fontSize="10px" color="#7f8c9b" textAlign="center">
+                <Th fontSize="10px" color="#969696" textAlign="center">
                   Actions
                 </Th>
               </Tr>
@@ -1132,7 +1132,7 @@ const GoodsReceiptNotePage = () => {
               {paginatedGRNs.map((g) => (
                 <Tr
                   key={g.id}
-                  _hover={{ bg: "#f8f9fb" }}
+                  _hover={{ bg: "#F1F1F1" }}
                   transition="background 0.1s"
                   borderBottom="1px solid #f0f2f5"
                   cursor="pointer"
@@ -1150,7 +1150,7 @@ const GoodsReceiptNotePage = () => {
                       <Text
                         fontSize="12.5px"
                         fontWeight="600"
-                        color="#1a73e8"
+                        color="#111111"
                         fontFamily="mono"
                       >
                         {g.id}
@@ -1161,10 +1161,10 @@ const GoodsReceiptNotePage = () => {
                   {/* Vendor Details */}
                   <Td py="10px">
                     <Box>
-                      <Text fontSize="12.5px" fontWeight="600" color="#2c3e50">
+                      <Text fontSize="12.5px" fontWeight="600" color="#161616">
                         {g.vendor_name}
                       </Text>
-                      <Text fontSize="11px" color="#7f8c9b">
+                      <Text fontSize="11px" color="#969696">
                         {g.company_name || g.vendor_code}
                       </Text>
                     </Box>
@@ -1237,7 +1237,7 @@ const GoodsReceiptNotePage = () => {
                   {/* Total Units in Stock (Pack Quantity * Pack Size) */}
                   <Td py="10px" textAlign="center">
                     <Badge
-                      bg="#eff6ff"
+                      bg="#F0EEFE"
                       color="#2563eb"
                       border="1px solid #bfdbfe"
                       borderRadius="full"
@@ -1267,9 +1267,9 @@ const GoodsReceiptNotePage = () => {
                         h="28px"
                         minW="28px"
                         variant="ghost"
-                        color="#7f8c9b"
+                        color="#969696"
                         borderRadius="6px"
-                        _hover={{ bg: "#e8f0fe", color: "#1a73e8" }}
+                        _hover={{ bg: "#F0EEFE", color: "#111111" }}
                         onClick={() => handleOpenViewModal(g)}
                         aria-label="View GRN Details"
                       />
@@ -1284,12 +1284,12 @@ const GoodsReceiptNotePage = () => {
           <Flex
             px="16px"
             py="12px"
-            borderTop="1px solid #e8ecf1"
+            borderTop="1px solid #EFEFEF"
             bg="#fafbfc"
             justify="space-between"
             align="center"
           >
-            <Text fontSize="11.5px" color="#7f8c9b">
+            <Text fontSize="11.5px" color="#969696">
               Page {currentPage} of {totalPages} • Showing {paginatedGRNs.length} of{" "}
               {grnList.length} receipts
             </Text>
@@ -1321,7 +1321,7 @@ const GoodsReceiptNotePage = () => {
           align="center"
           py="60px"
           bg="white"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           borderRadius="8px"
         >
           <VStack spacing="12px">
@@ -1330,7 +1330,7 @@ const GoodsReceiptNotePage = () => {
               h="48px"
               borderRadius="12px"
               bg="#f5f7fa"
-              border="1px solid #e8ecf1"
+              border="1px solid #EFEFEF"
               display="flex"
               alignItems="center"
               justifyContent="center"
@@ -1344,7 +1344,7 @@ const GoodsReceiptNotePage = () => {
               Receive items from vendors into stores to populate inventory and stock
             </Text>
             <Button
-              bg="#1a73e8"
+              bg="#111111"
               color="white"
               size="sm"
               h="30px"
@@ -1374,7 +1374,7 @@ const GoodsReceiptNotePage = () => {
           bg="white"
           borderRadius="12px"
           boxShadow="0 16px 48px rgba(0,0,0,0.18)"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           maxW="1100px"
           w="calc(100% - 48px)"
           maxH="calc(100vh - 60px)"
@@ -1385,27 +1385,27 @@ const GoodsReceiptNotePage = () => {
           <Flex
             px="24px"
             py="16px"
-            borderBottom="1px solid #e8ecf1"
+            borderBottom="1px solid #EFEFEF"
             align="center"
             gap="14px"
             flexShrink={0}
-            bg="#f8fafc"
+            bg="#F1F1F1"
           >
             <Avatar
               size="sm"
-              bg="#1a73e8"
+              bg="#111111"
               color="white"
               icon={<FaFileInvoiceDollar fontSize="12px" />}
             />
             <Box flex="1" minW="0">
-              <Text fontSize="16px" fontWeight="600" color="#2c3e50" lineHeight="1.3">
+              <Text fontSize="16px" fontWeight="600" color="#161616" lineHeight="1.3">
                 Create Goods Receipt Note (GRN)
               </Text>
-              <Text fontSize="11.5px" color="#7f8c9b" lineHeight="1.3" mt="2px">
+              <Text fontSize="11.5px" color="#969696" lineHeight="1.3" mt="2px">
                 Select vendor, destination store, cascading item variants, and manage specifications to update stock
               </Text>
             </Box>
-            <ModalCloseButton position="static" size="sm" color="#7f8c9b" />
+            <ModalCloseButton position="static" size="sm" color="#969696" />
           </Flex>
 
           {/* Body */}
@@ -1424,11 +1424,11 @@ const GoodsReceiptNotePage = () => {
           >
             <VStack spacing="20px" align="stretch">
               {/* ── STEP 1: HEADER & INVOICE DETAILS ── */}
-              <Box p="16px" bg="#ffffff" border="1px solid #e2e8f0" borderRadius="8px">
+              <Box p="16px" bg="#ffffff" border="1px solid #E5E5E5" borderRadius="8px">
                 <Text
                   fontSize="12px"
                   fontWeight="600"
-                  color="#1e293b"
+                  color="#161616"
                   textTransform="uppercase"
                   letterSpacing="0.04em"
                   mb="12px"
@@ -1663,7 +1663,7 @@ const GoodsReceiptNotePage = () => {
                           color="#475569"
                           fontSize="12px"
                           fontWeight="500"
-                          _hover={{ bg: "#f8fafc", borderColor: "#94a3b8" }}
+                          _hover={{ bg: "#F1F1F1", borderColor: "#94a3b8" }}
                           isLoading={isUploadingInvoice}
                           loadingText="Uploading invoice…"
                           onClick={() => invoiceFileInputRef.current?.click()}
@@ -1683,13 +1683,13 @@ const GoodsReceiptNotePage = () => {
                     <Text
                       fontSize="12px"
                       fontWeight="600"
-                      color="#1e293b"
+                      color="#161616"
                       textTransform="uppercase"
                       letterSpacing="0.04em"
                     >
                       Step 2: Line Items to Receive & Add to Stock
                     </Text>
-                    <Text fontSize="11.5px" color="#7f8c9b" mt="2px">
+                    <Text fontSize="11.5px" color="#969696" mt="2px">
                       Cascading: Category → Subcategory → Item Master → Item Variant. Stock added = Pack Quantity × Pack Size.
                     </Text>
                   </Box>
@@ -1698,13 +1698,13 @@ const GoodsReceiptNotePage = () => {
                     size="xs"
                     h="28px"
                     px="10px"
-                    bg="#e8f0fe"
-                    color="#1a73e8"
+                    bg="#F0EEFE"
+                    color="#111111"
                     fontSize="11.5px"
                     fontWeight="600"
                     leftIcon={<FaPlus fontSize="9px" />}
                     onClick={handleAddItemRow}
-                    _hover={{ bg: "#1a73e8", color: "white" }}
+                    _hover={{ bg: "#111111", color: "white" }}
                   >
                     Add Another Item
                   </Button>
@@ -1747,8 +1747,8 @@ const GoodsReceiptNotePage = () => {
                       <Box
                         key={row.rowId || index}
                         p="14px"
-                        bg="#f8fafc"
-                        border="1px solid #e2e8f0"
+                        bg="#F1F1F1"
+                        border="1px solid #E5E5E5"
                         borderRadius="8px"
                         position="relative"
                       >
@@ -1756,7 +1756,7 @@ const GoodsReceiptNotePage = () => {
                         <Flex justify="space-between" align="center" mb="10px">
                           <HStack spacing="8px">
                             <Badge
-                              bg="#1a73e8"
+                              bg="#111111"
                               color="white"
                               borderRadius="full"
                               px="6px"
@@ -1766,7 +1766,7 @@ const GoodsReceiptNotePage = () => {
                               Item #{index + 1}
                             </Badge>
                             {row.varient_name && (
-                              <Text fontSize="12px" fontWeight="600" color="#2c3e50">
+                              <Text fontSize="12px" fontWeight="600" color="#161616">
                                 {row.varient_name} ({row.sku_code || row.varient_code})
                               </Text>
                             )}
@@ -1921,7 +1921,7 @@ const GoodsReceiptNotePage = () => {
                           gap="10px"
                           p="10px"
                           bg="white"
-                          border="1px solid #e2e8f0"
+                          border="1px solid #E5E5E5"
                           borderRadius="6px"
                           mb="10px"
                           alignItems="center"
@@ -2024,8 +2024,8 @@ const GoodsReceiptNotePage = () => {
                         {/* 2b. Item Pricing & Selling Item Configuration */}
                         <Box
                           p="12px"
-                          bg="#f8fafc"
-                          border="1px solid #e2e8f0"
+                          bg="#F1F1F1"
+                          border="1px solid #E5E5E5"
                           borderRadius="6px"
                           mt="10px"
                         >
@@ -2107,7 +2107,7 @@ const GoodsReceiptNotePage = () => {
                                     Is this a Selling Item?
                                   </Text>
                                 </Checkbox>
-                                <Text fontSize="10px" color="#64748b" mt="2px">
+                                <Text fontSize="10px" color="#969696" mt="2px">
                                   Check if sold to patients / customers
                                 </Text>
                               </FormControl>
@@ -2177,7 +2177,7 @@ const GoodsReceiptNotePage = () => {
                         {row.item_varient_id && (
                           <Box
                             p="10px 12px"
-                            bg={row.hasExistingSpecs ? "#eff6ff" : "#fffbeb"}
+                            bg={row.hasExistingSpecs ? "#F0EEFE" : "#fffbeb"}
                             border={
                               row.hasExistingSpecs
                                 ? "1px solid #bfdbfe"
@@ -2306,21 +2306,21 @@ const GoodsReceiptNotePage = () => {
           <Flex
             px="24px"
             py="14px"
-            borderTop="1px solid #e8ecf1"
+            borderTop="1px solid #EFEFEF"
             justify="space-between"
             align="center"
             bg="#fafbfc"
             flexShrink={0}
           >
             <HStack spacing="12px">
-              <Text fontSize="12px" color="#7f8c9b">
+              <Text fontSize="12px" color="#969696">
                 Total Line Items:{" "}
-                <Text as="span" fontWeight="600" color="#2c3e50">
+                <Text as="span" fontWeight="600" color="#161616">
                   {formData.items.length}
                 </Text>
               </Text>
               <Text fontSize="12px" color="#cbd5e1">•</Text>
-              <Text fontSize="12px" color="#7f8c9b">
+              <Text fontSize="12px" color="#969696">
                 Total Units to Add to Stock:{" "}
                 <Badge bg="#16a34a" color="white" borderRadius="full" px="6px">
                   {formData.items.reduce((sum, it) => {
@@ -2346,7 +2346,7 @@ const GoodsReceiptNotePage = () => {
                 Cancel
               </Button>
               <Button
-                bg="#1a73e8"
+                bg="#111111"
                 color="white"
                 size="sm"
                 h="32px"
@@ -2354,7 +2354,7 @@ const GoodsReceiptNotePage = () => {
                 borderRadius="6px"
                 fontSize="12px"
                 fontWeight="500"
-                _hover={{ bg: "#1557b0" }}
+                _hover={{ bg: "#262629" }}
                 isLoading={isSubmitting}
                 loadingText="Creating GRN…"
                 onClick={handleSaveGRN}
@@ -2380,7 +2380,7 @@ const GoodsReceiptNotePage = () => {
           bg="white"
           borderRadius="12px"
           boxShadow="0 16px 48px rgba(0,0,0,0.18)"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           maxW="900px"
           w="calc(100% - 48px)"
           maxH="calc(100vh - 80px)"
@@ -2391,10 +2391,10 @@ const GoodsReceiptNotePage = () => {
           <Flex
             px="24px"
             py="16px"
-            borderBottom="1px solid #e8ecf1"
+            borderBottom="1px solid #EFEFEF"
             align="center"
             gap="14px"
-            bg="#f8fafc"
+            bg="#F1F1F1"
           >
             <Avatar
               size="sm"
@@ -2404,19 +2404,19 @@ const GoodsReceiptNotePage = () => {
             />
             <Box flex="1" minW="0">
               <HStack spacing="8px">
-                <Text fontSize="16px" fontWeight="600" color="#2c3e50">
+                <Text fontSize="16px" fontWeight="600" color="#161616">
                   GRN Details: {selectedGRN?.id}
                 </Text>
                 <Tag size="sm" bg="#e0f2fe" color="#0369a1" fontFamily="mono">
                   {selectedGRN?.invoice_number}
                 </Tag>
               </HStack>
-              <Text fontSize="11.5px" color="#7f8c9b" mt="2px">
+              <Text fontSize="11.5px" color="#969696" mt="2px">
                 Vendor: {selectedGRN?.vendor_name} • Store:{" "}
                 {selectedGRN?.store?.store_name || selectedGRN?.destination_store_name || "Assigned Store"}
               </Text>
             </Box>
-            <ModalCloseButton position="static" size="sm" color="#7f8c9b" />
+            <ModalCloseButton position="static" size="sm" color="#969696" />
           </Flex>
 
           {/* Body */}
@@ -2428,7 +2428,7 @@ const GoodsReceiptNotePage = () => {
           >
             {isLoadingDetails ? (
               <Flex justify="center" align="center" h="200px">
-                <Text fontSize="12px" color="#7f8c9b">
+                <Text fontSize="12px" color="#969696">
                   Loading complete GRN details…
                 </Text>
               </Flex>
@@ -2442,42 +2442,42 @@ const GoodsReceiptNotePage = () => {
                   }}
                   gap="12px"
                   p="14px"
-                  bg="#f8fafc"
-                  border="1px solid #e2e8f0"
+                  bg="#F1F1F1"
+                  border="1px solid #E5E5E5"
                   borderRadius="8px"
                 >
                   <Box>
-                    <Text fontSize="10.5px" color="#7f8c9b" textTransform="uppercase">
+                    <Text fontSize="10.5px" color="#969696" textTransform="uppercase">
                       Vendor
                     </Text>
-                    <Text fontSize="13px" fontWeight="600" color="#2c3e50">
+                    <Text fontSize="13px" fontWeight="600" color="#161616">
                       {selectedGRN.vendor_name}
                     </Text>
-                    <Text fontSize="11px" color="#64748b">
+                    <Text fontSize="11px" color="#969696">
                       {selectedGRN.company_name || selectedGRN.vendor_code}
                     </Text>
                   </Box>
 
                   <Box>
-                    <Text fontSize="10.5px" color="#7f8c9b" textTransform="uppercase">
+                    <Text fontSize="10.5px" color="#969696" textTransform="uppercase">
                       Destination Store
                     </Text>
                     <Text fontSize="13px" fontWeight="600" color="#16a34a">
                       {selectedGRN.store?.store_name || selectedGRN.destination_store_name || "Main Store"}
                     </Text>
-                    <Text fontSize="11px" color="#64748b">
+                    <Text fontSize="11px" color="#969696">
                       Type: {selectedGRN.store?.store_type || "Inventory"}
                     </Text>
                   </Box>
 
                   <Box>
-                    <Text fontSize="10.5px" color="#7f8c9b" textTransform="uppercase">
+                    <Text fontSize="10.5px" color="#969696" textTransform="uppercase">
                       Invoice & Date
                     </Text>
-                    <Text fontSize="13px" fontWeight="600" color="#2c3e50" fontFamily="mono">
+                    <Text fontSize="13px" fontWeight="600" color="#161616" fontFamily="mono">
                       {selectedGRN.invoice_number}
                     </Text>
-                    <Text fontSize="11px" color="#64748b">
+                    <Text fontSize="11px" color="#969696">
                       GRN Date: {formatDate(selectedGRN.grn_date)}
                     </Text>
                     {selectedGRN.invoice && (
@@ -2503,7 +2503,7 @@ const GoodsReceiptNotePage = () => {
                   <Text
                     fontSize="12px"
                     fontWeight="600"
-                    color="#1e293b"
+                    color="#161616"
                     textTransform="uppercase"
                     letterSpacing="0.04em"
                     mb="8px"
@@ -2512,38 +2512,38 @@ const GoodsReceiptNotePage = () => {
                   </Text>
 
                   <Box
-                    border="1px solid #e8ecf1"
+                    border="1px solid #EFEFEF"
                     borderRadius="8px"
                     overflow="hidden"
                   >
                     <Table variant="simple" size="sm">
                       <Thead bg="#fafbfc">
                         <Tr>
-                          <Th fontSize="10px" color="#7f8c9b">
+                          <Th fontSize="10px" color="#969696">
                             Item & Variant
                           </Th>
-                          <Th fontSize="10px" color="#7f8c9b">
+                          <Th fontSize="10px" color="#969696">
                             Batch & Expiry
                           </Th>
-                          <Th fontSize="10px" color="#7f8c9b" textAlign="center">
+                          <Th fontSize="10px" color="#969696" textAlign="center">
                             Pack Qty
                           </Th>
-                          <Th fontSize="10px" color="#7f8c9b" textAlign="center">
+                          <Th fontSize="10px" color="#969696" textAlign="center">
                             Pack Size
                           </Th>
-                          <Th fontSize="10px" color="#7f8c9b" textAlign="center">
+                          <Th fontSize="10px" color="#969696" textAlign="center">
                             Stock Units
                           </Th>
-                          <Th fontSize="10px" color="#7f8c9b" textAlign="right">
+                          <Th fontSize="10px" color="#969696" textAlign="right">
                             Unit Price
                           </Th>
-                          <Th fontSize="10px" color="#7f8c9b" textAlign="center">
+                          <Th fontSize="10px" color="#969696" textAlign="center">
                             Selling Item?
                           </Th>
-                          <Th fontSize="10px" color="#7f8c9b" textAlign="right">
+                          <Th fontSize="10px" color="#969696" textAlign="right">
                             Selling Price
                           </Th>
-                          <Th fontSize="10px" color="#7f8c9b" textAlign="right">
+                          <Th fontSize="10px" color="#969696" textAlign="right">
                             Total Cost
                           </Th>
                         </Tr>
@@ -2555,7 +2555,7 @@ const GoodsReceiptNotePage = () => {
                               {/* Item & Variant */}
                               <Td py="10px">
                                 <Box>
-                                  <Text fontSize="12.5px" fontWeight="600" color="#1a73e8">
+                                  <Text fontSize="12.5px" fontWeight="600" color="#111111">
                                     {it.item_name}
                                   </Text>
                                   <Text fontSize="11px" color="#475569" fontWeight="500">
@@ -2584,7 +2584,7 @@ const GoodsReceiptNotePage = () => {
                               {/* Batch & Expiry */}
                               <Td py="10px">
                                 <Box>
-                                  <Text fontSize="11.5px" fontWeight="600" fontFamily="mono" color="#2c3e50">
+                                  <Text fontSize="11.5px" fontWeight="600" fontFamily="mono" color="#161616">
                                     {it.batch_no}
                                   </Text>
                                   <Text fontSize="10.5px" color="#94a3b8">
@@ -2602,7 +2602,7 @@ const GoodsReceiptNotePage = () => {
 
                               {/* Pack Size */}
                               <Td py="10px" textAlign="center">
-                                <Text fontSize="11.5px" color="#64748b">
+                                <Text fontSize="11.5px" color="#969696">
                                   {it.pack_size} units/pack
                                 </Text>
                               </Td>
@@ -2639,7 +2639,7 @@ const GoodsReceiptNotePage = () => {
                                     Yes (Selling)
                                   </Badge>
                                 ) : (
-                                  <Badge bg="#f1f5f9" color="#64748b" fontSize="11px">
+                                  <Badge bg="#f1f5f9" color="#969696" fontSize="11px">
                                     No (Internal)
                                   </Badge>
                                 )}
@@ -2660,7 +2660,7 @@ const GoodsReceiptNotePage = () => {
 
                               {/* Total Cost */}
                               <Td py="10px" textAlign="right">
-                                <Text fontSize="12px" fontWeight="700" color="#1e293b">
+                                <Text fontSize="12px" fontWeight="700" color="#161616">
                                   ₹{Number(
                                     it.total_item_cost ||
                                       (it.pack_quantity || it.quantity || 1) *
@@ -2689,7 +2689,7 @@ const GoodsReceiptNotePage = () => {
           <Flex
             px="24px"
             py="12px"
-            borderTop="1px solid #e8ecf1"
+            borderTop="1px solid #EFEFEF"
             justify="flex-end"
             bg="#fafbfc"
           >

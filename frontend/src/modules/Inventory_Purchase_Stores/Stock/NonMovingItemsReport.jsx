@@ -267,7 +267,7 @@ const NonMovingItemsReport = () => {
     <Box p={6} bg="gray.50" minH="100vh">
       {/* Header */}
       <Box
-        bg="linear-gradient(135deg, #7C3AED 0%, #A78BFA 100%)"
+        bg="linear-gradient(135deg, #4A3FD1 0%, #A78BFA 100%)"
         borderRadius="xl" p={8} mb={8} color="white"
         boxShadow="xl" position="relative" overflow="hidden"
       >
@@ -310,14 +310,14 @@ const NonMovingItemsReport = () => {
 
           <HStack spacing={3}>
             <Tooltip label="Print Report">
-              <IconButton icon={<FiPrinter />} bg="white" color="#7C3AED"
+              <IconButton icon={<FiPrinter />} bg="white" color="#4A3FD1"
                 _hover={{ bg: "gray.100" }} size="lg" aria-label="Print" borderRadius="lg" />
             </Tooltip>
             <Tooltip label="Share Insights">
-              <IconButton icon={<FiShare2 />} bg="white" color="#7C3AED"
+              <IconButton icon={<FiShare2 />} bg="white" color="#4A3FD1"
                 _hover={{ bg: "gray.100" }} size="lg" aria-label="Share" borderRadius="lg" />
             </Tooltip>
-            <Button leftIcon={<FiDownload />} bg="white" color="#7C3AED"
+            <Button leftIcon={<FiDownload />} bg="white" color="#4A3FD1"
               _hover={{ bg: "gray.100" }} size="lg" onClick={exportReport}
               borderRadius="lg" boxShadow="md">
               Export Report
@@ -501,7 +501,7 @@ const NonMovingItemsReport = () => {
                 isClearable isSearchable
                 menuPortalTarget={document.body}
                 options={itemsList.map(it => ({ value: it.item_id, label: it.item_name }))}
-                styles={{ control: base => ({ ...base, borderColor: "#E2E8F0", borderRadius: "8px", minHeight: "40px" }) }}
+                styles={{ control: base => ({ ...base, borderColor: "#E5E5E5", borderRadius: "8px", minHeight: "40px" }) }}
                 value={filters.item_id
                   ? { value: filters.item_id, label: itemsList.find(x => x.item_id === filters.item_id)?.item_name || "" }
                   : null}
@@ -516,7 +516,7 @@ const NonMovingItemsReport = () => {
                 isClearable isSearchable
                 menuPortalTarget={document.body}
                 options={storesList.map(s => ({ value: s.store_id, label: s.store_name }))}
-                styles={{ control: base => ({ ...base, borderColor: "#E2E8F0", borderRadius: "8px", minHeight: "40px" }) }}
+                styles={{ control: base => ({ ...base, borderColor: "#E5E5E5", borderRadius: "8px", minHeight: "40px" }) }}
                 value={filters.store_id
                   ? { value: filters.store_id, label: storesList.find(x => x.store_id === filters.store_id)?.store_name || "" }
                   : null}
@@ -531,7 +531,7 @@ const NonMovingItemsReport = () => {
                 isClearable isSearchable
                 menuPortalTarget={document.body}
                 options={categoryList.map(c => ({ value: c.category_id, label: c.category_name || c.category }))}
-                styles={{ control: base => ({ ...base, borderColor: "#E2E8F0", borderRadius: "8px", minHeight: "40px" }) }}
+                styles={{ control: base => ({ ...base, borderColor: "#E5E5E5", borderRadius: "8px", minHeight: "40px" }) }}
                 value={filters.category_id
                   ? { value: filters.category_id, label: categoryList.find(x => x.category_id === filters.category_id)?.category_name || "" }
                   : null}
@@ -546,7 +546,7 @@ const NonMovingItemsReport = () => {
                 <Input
                   type="number"
                   placeholder="Days threshold"
-                  bg="white" borderRadius="8px" borderColor="#E2E8F0"
+                  bg="white" borderRadius="8px" borderColor="#E5E5E5"
                   _hover={{ borderColor: "#CBD5E0" }}
                   _focus={{ borderColor: "#3B82F6", boxShadow: "0 0 0 1px #3B82F6" }}
                   value={filters.days}
@@ -563,7 +563,7 @@ const NonMovingItemsReport = () => {
                 <InputLeftElement><FiSearch color="#718096" /></InputLeftElement>
                 <Input
                   placeholder="Search item name or specifications..."
-                  bg="white" borderRadius="8px" borderColor="#E2E8F0"
+                  bg="white" borderRadius="8px" borderColor="#E5E5E5"
                   _hover={{ borderColor: "#CBD5E0" }}
                   _focus={{ borderColor: "#3B82F6", boxShadow: "0 0 0 1px #3B82F6" }}
                   value={filters.q}
@@ -578,7 +578,7 @@ const NonMovingItemsReport = () => {
               <select
                 style={{
                   width: "100%", padding: "10px", borderRadius: "8px",
-                  border: "1px solid #E2E8F0", background: "white",
+                  border: "1px solid #E5E5E5", background: "white",
                   color: "#4A5568", fontSize: "14px", height: "40px"
                 }}
                 value={filters.risk_level}
@@ -805,7 +805,7 @@ const NonMovingItemsReport = () => {
                       onChange={e => changeLimit(Number(e.target.value))}
                       style={{
                         padding: "6px 12px", borderRadius: "6px",
-                        border: "1px solid #E2E8F0", background: "white",
+                        border: "1px solid #E5E5E5", background: "white",
                         color: "#4A5568", fontSize: "14px"
                       }}
                     >

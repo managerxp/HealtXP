@@ -236,9 +236,9 @@ const UOMMasterPage = () => {
   // Avatar / Badge color helper
   const getUOMAvatar = (uom) => {
     const colors = [
-      { text: "#1a73e8", bg: "#e8f0fe", border: "#c2e7ff" },
-      { text: "#0d9488", bg: "#ccfbf1", border: "#99f6e4" },
-      { text: "#7c3aed", bg: "#f3e8ff", border: "#e9d5ff" },
+      { text: "#111111", bg: "#F0EEFE", border: "#c2e7ff" },
+      { text: "#166534", bg: "#ccfbf1", border: "#99f6e4" },
+      { text: "#4A3FD1", bg: "#f3e8ff", border: "#e9d5ff" },
       { text: "#ea580c", bg: "#ffedd5", border: "#fed7aa" },
       { text: "#2563eb", bg: "#dbeafe", border: "#bfdbfe" },
       { text: "#059669", bg: "#d1fae5", border: "#a7f3d0" },
@@ -448,15 +448,15 @@ const UOMMasterPage = () => {
           <Box
             w="24px"
             h="24px"
-            border="2.5px solid #e8ecf1"
-            borderTopColor="#1a73e8"
+            border="2.5px solid #EFEFEF"
+            borderTopColor="#111111"
             borderRadius="50%"
             animation="spin 0.6s linear infinite"
             sx={{
               "@keyframes spin": { to: { transform: "rotate(360deg)" } },
             }}
           />
-          <Text fontSize="12px" color="#7f8c9b">
+          <Text fontSize="12px" color="#969696">
             Loading UOM records…
           </Text>
         </VStack>
@@ -472,34 +472,34 @@ const UOMMasterPage = () => {
         align="center"
         mb="20px"
         pb="16px"
-        borderBottom="1px solid #e8ecf1"
+        borderBottom="1px solid #EFEFEF"
       >
         <Box>
           <Flex align="center" gap="10px" mb="4px">
-            <Heading fontSize="18px" fontWeight="600" color="#2c3e50" lineHeight="1.2">
+            <Heading fontSize="18px" fontWeight="600" color="#161616" lineHeight="1.2">
               Unit of Measurement (UOM) Registry
             </Heading>
             <Flex
-              bg="#e8f0fe"
+              bg="#F0EEFE"
               borderRadius="6px"
               px="8px"
               py="2px"
               align="center"
               h="20px"
             >
-              <Text fontSize="11px" fontWeight="600" color="#1a73e8">
+              <Text fontSize="11px" fontWeight="600" color="#111111">
                 {totalCount}
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#7f8c9b">
+          <Text fontSize="12px" color="#969696">
             Manage measurement units, packaging symbols, and hospital inventory standards
           </Text>
         </Box>
 
         <HStack spacing="10px">
           <Button
-            bg="#1a73e8"
+            bg="#111111"
             color="white"
             size="sm"
             h="32px"
@@ -508,8 +508,8 @@ const UOMMasterPage = () => {
             fontSize="12px"
             fontWeight="500"
             leftIcon={<FaPlus fontSize="10px" />}
-            _hover={{ bg: "#1557b0" }}
-            _active={{ bg: "#0d47a1" }}
+            _hover={{ bg: "#262629" }}
+            _active={{ bg: "#111111" }}
             transition="background 0.1s"
             onClick={handleOpenAddModal}
           >
@@ -523,7 +523,7 @@ const UOMMasterPage = () => {
         {/* Total UOMs */}
         <Card
           bg="white"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           borderRadius="8px"
           boxShadow="none"
         >
@@ -533,14 +533,14 @@ const UOMMasterPage = () => {
                 <Text
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
                   mb="4px"
                 >
                   Total Units
                 </Text>
-                <Text fontSize="20px" fontWeight="700" color="#2c3e50" lineHeight="1.2">
+                <Text fontSize="20px" fontWeight="700" color="#161616" lineHeight="1.2">
                   {stats.total}
                 </Text>
               </Box>
@@ -548,8 +548,8 @@ const UOMMasterPage = () => {
                 w="36px"
                 h="36px"
                 borderRadius="8px"
-                bg="#e8f0fe"
-                color="#1a73e8"
+                bg="#F0EEFE"
+                color="#111111"
                 align="center"
                 justify="center"
               >
@@ -562,7 +562,7 @@ const UOMMasterPage = () => {
         {/* Active UOMs */}
         <Card
           bg="white"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           borderRadius="8px"
           boxShadow="none"
         >
@@ -572,7 +572,7 @@ const UOMMasterPage = () => {
                 <Text
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
                   mb="4px"
@@ -601,7 +601,7 @@ const UOMMasterPage = () => {
         {/* Inactive UOMs */}
         <Card
           bg="white"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           borderRadius="8px"
           boxShadow="none"
         >
@@ -611,7 +611,7 @@ const UOMMasterPage = () => {
                 <Text
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
                   mb="4px"
@@ -640,7 +640,7 @@ const UOMMasterPage = () => {
         {/* Hospital Tenancy Info */}
         <Card
           bg="white"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           borderRadius="8px"
           boxShadow="none"
         >
@@ -650,7 +650,7 @@ const UOMMasterPage = () => {
                 <Text
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
                   mb="4px"
@@ -660,14 +660,14 @@ const UOMMasterPage = () => {
                 <Text
                   fontSize="13px"
                   fontWeight="600"
-                  color="#2c3e50"
+                  color="#161616"
                   lineHeight="1.2"
                   noOfLines={1}
                 >
                   {uomList[0]?.hospital_name || `Hospital #${hospital_id}`}
                 </Text>
                 {uomList[0]?.hospital_code && (
-                  <Text fontSize="11px" color="#7f8c9b" mt="2px">
+                  <Text fontSize="11px" color="#969696" mt="2px">
                     Code: {uomList[0]?.hospital_code}
                   </Text>
                 )}
@@ -677,7 +677,7 @@ const UOMMasterPage = () => {
                 h="36px"
                 borderRadius="8px"
                 bg="#f3e8ff"
-                color="#7c3aed"
+                color="#4A3FD1"
                 align="center"
                 justify="center"
               >
@@ -694,7 +694,7 @@ const UOMMasterPage = () => {
         gap="12px"
         align="center"
         bg="white"
-        border="1px solid #e8ecf1"
+        border="1px solid #EFEFEF"
         borderRadius="8px"
         px="14px"
         py="10px"
@@ -709,7 +709,7 @@ const UOMMasterPage = () => {
           onChange={(e) => setSearchTerm(e.target.value)}
           variant="unstyled"
           fontSize="12.5px"
-          color="#2c3e50"
+          color="#161616"
           _placeholder={{ color: "#b0b8c4" }}
           flex="1"
           minW="220px"
@@ -721,8 +721,8 @@ const UOMMasterPage = () => {
             w="16px"
             h="16px"
             borderRadius="4px"
-            bg="#e8ecf1"
-            color="#7f8c9b"
+            bg="#EFEFEF"
+            color="#969696"
             fontSize="10px"
             fontWeight="700"
             display="flex"
@@ -739,7 +739,7 @@ const UOMMasterPage = () => {
           </Box>
         )}
 
-        <Box w="1px" h="20px" bg="#e8ecf1" flexShrink={0} />
+        <Box w="1px" h="20px" bg="#EFEFEF" flexShrink={0} />
 
         {/* Status Filter */}
         <Select
@@ -747,7 +747,7 @@ const UOMMasterPage = () => {
           w="115px"
           h="28px"
           borderRadius="6px"
-          borderColor="#e8ecf1"
+          borderColor="#EFEFEF"
           fontSize="11.5px"
           color="#5f6b7a"
           value={statusFilter}
@@ -755,7 +755,7 @@ const UOMMasterPage = () => {
             setStatusFilter(e.target.value);
             setPage(1);
           }}
-          _focus={{ borderColor: "#1a73e8", boxShadow: "none" }}
+          _focus={{ borderColor: "#111111", boxShadow: "none" }}
         >
           <option value="all">All Status</option>
           <option value="active">Active Only</option>
@@ -768,7 +768,7 @@ const UOMMasterPage = () => {
           w="140px"
           h="28px"
           borderRadius="6px"
-          borderColor="#e8ecf1"
+          borderColor="#EFEFEF"
           fontSize="11.5px"
           color="#5f6b7a"
           value={`${sortBy}-${sortOrder}`}
@@ -778,7 +778,7 @@ const UOMMasterPage = () => {
             setSortOrder(order);
             setPage(1);
           }}
-          _focus={{ borderColor: "#1a73e8", boxShadow: "none" }}
+          _focus={{ borderColor: "#111111", boxShadow: "none" }}
         >
           <option value="created_at-DESC">Newest First</option>
           <option value="created_at-ASC">Oldest First</option>
@@ -796,18 +796,18 @@ const UOMMasterPage = () => {
             w="28px"
             h="28px"
             variant="ghost"
-            color="#7f8c9b"
+            color="#969696"
             borderRadius="6px"
             isLoading={isRefreshing}
-            _hover={{ bg: "#f5f7fa", color: "#1a73e8" }}
+            _hover={{ bg: "#f5f7fa", color: "#111111" }}
             onClick={() => fetchUOMs(true)}
             aria-label="Refresh UOM list"
           />
         </Tooltip>
 
-        <Box w="1px" h="20px" bg="#e8ecf1" flexShrink={0} />
+        <Box w="1px" h="20px" bg="#EFEFEF" flexShrink={0} />
 
-        <Text fontSize="11px" color="#7f8c9b" flexShrink={0} whiteSpace="nowrap">
+        <Text fontSize="11px" color="#969696" flexShrink={0} whiteSpace="nowrap">
           {totalCount} records
         </Text>
       </Flex>
@@ -816,7 +816,7 @@ const UOMMasterPage = () => {
       {uomList.length > 0 ? (
         <Box
           bg="white"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           borderRadius="8px"
           overflow="hidden"
           boxShadow="none"
@@ -829,70 +829,70 @@ const UOMMasterPage = () => {
                   pl="16px"
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                 >
                   UOM Name
                 </Th>
                 <Th
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                 >
                   Unit Symbol
                 </Th>
                 <Th
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                 >
                   Description
                 </Th>
                 <Th
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                 >
                   Hospital
                 </Th>
                 <Th
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                 >
                   Status
                 </Th>
                 <Th
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                 >
                   Registered
                 </Th>
                 <Th
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                   w="100px"
                   textAlign="center"
                 >
@@ -907,7 +907,7 @@ const UOMMasterPage = () => {
                 return (
                   <Tr
                     key={uom.uom_id}
-                    _hover={{ bg: "#f8f9fb" }}
+                    _hover={{ bg: "#F1F1F1" }}
                     transition="background 0.1s"
                     borderBottom="1px solid #f0f2f5"
                     cursor="pointer"
@@ -921,12 +921,12 @@ const UOMMasterPage = () => {
                           <Text
                             fontSize="12.5px"
                             fontWeight="500"
-                            color="#2c3e50"
+                            color="#161616"
                             lineHeight="1.3"
                           >
                             {uom.uom_name}
                           </Text>
-                          <Text fontSize="11px" color="#7f8c9b" lineHeight="1.3">
+                          <Text fontSize="11px" color="#969696" lineHeight="1.3">
                             ID #{uom.uom_id}
                           </Text>
                         </Box>
@@ -936,7 +936,7 @@ const UOMMasterPage = () => {
                     {/* Unit Symbol */}
                     <Td py="10px">
                       <Flex
-                        bg="#eff6ff"
+                        bg="#F0EEFE"
                         color="#1d4ed8"
                         border="1px solid #dbeafe"
                         borderRadius="4px"
@@ -966,11 +966,11 @@ const UOMMasterPage = () => {
 
                     {/* Hospital Info */}
                     <Td py="10px">
-                      <Text fontSize="12px" color="#2c3e50" lineHeight="1.3">
+                      <Text fontSize="12px" color="#161616" lineHeight="1.3">
                         {uom.hospital_name || `Hospital #${uom.hospital_id}`}
                       </Text>
                       {uom.hospital_code && (
-                        <Text fontSize="10.5px" color="#7f8c9b" lineHeight="1.3">
+                        <Text fontSize="10.5px" color="#969696" lineHeight="1.3">
                           {uom.hospital_code}
                         </Text>
                       )}
@@ -1008,7 +1008,7 @@ const UOMMasterPage = () => {
                       <Text fontSize="11.5px" color="#5f6b7a" lineHeight="1.3">
                         {formatDate(uom.created_at)}
                       </Text>
-                      <Text fontSize="10px" color="#7f8c9b" lineHeight="1.3" mt="1px">
+                      <Text fontSize="10px" color="#969696" lineHeight="1.3" mt="1px">
                         {formatTime(uom.created_at)}
                       </Text>
                     </Td>
@@ -1024,9 +1024,9 @@ const UOMMasterPage = () => {
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#7f8c9b"
+                            color="#969696"
                             borderRadius="6px"
-                            _hover={{ bg: "#e8f0fe", color: "#1a73e8" }}
+                            _hover={{ bg: "#F0EEFE", color: "#111111" }}
                             onClick={() => handleViewUOM(uom)}
                             aria-label="View UOM"
                           />
@@ -1040,7 +1040,7 @@ const UOMMasterPage = () => {
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#7f8c9b"
+                            color="#969696"
                             borderRadius="6px"
                             _hover={{ bg: "#fef3c7", color: "#d97706" }}
                             onClick={() => handleOpenEditModal(uom)}
@@ -1056,7 +1056,7 @@ const UOMMasterPage = () => {
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#7f8c9b"
+                            color="#969696"
                             borderRadius="6px"
                             _hover={{ bg: "#fef2f2", color: "#dc2626" }}
                             onClick={() => handlePromptDelete(uom)}
@@ -1075,7 +1075,7 @@ const UOMMasterPage = () => {
           <Flex
             px="16px"
             py="12px"
-            borderTop="1px solid #e8ecf1"
+            borderTop="1px solid #EFEFEF"
             bg="#fafbfc"
             align="center"
             justify="space-between"
@@ -1083,13 +1083,13 @@ const UOMMasterPage = () => {
             gap="10px"
           >
             <HStack spacing="12px">
-              <Text fontSize="12px" color="#7f8c9b">
+              <Text fontSize="12px" color="#969696">
                 Showing {Math.min((page - 1) * pageSize + 1, totalCount)} to{" "}
                 {Math.min(page * pageSize, totalCount)} of {totalCount} entries
               </Text>
 
               <HStack spacing="6px">
-                <Text fontSize="11.5px" color="#7f8c9b">
+                <Text fontSize="11.5px" color="#969696">
                   Rows:
                 </Text>
                 <Select
@@ -1097,7 +1097,7 @@ const UOMMasterPage = () => {
                   w="65px"
                   h="26px"
                   borderRadius="5px"
-                  borderColor="#e8ecf1"
+                  borderColor="#EFEFEF"
                   fontSize="11.5px"
                   color="#5f6b7a"
                   value={pageSize}
@@ -1105,7 +1105,7 @@ const UOMMasterPage = () => {
                     setPageSize(parseInt(e.target.value));
                     setPage(1);
                   }}
-                  _focus={{ borderColor: "#1a73e8", boxShadow: "none" }}
+                  _focus={{ borderColor: "#111111", boxShadow: "none" }}
                 >
                   <option value={10}>10</option>
                   <option value={25}>25</option>
@@ -1150,10 +1150,10 @@ const UOMMasterPage = () => {
                     borderRadius="5px"
                     fontSize="11.5px"
                     fontWeight={isCurrent ? "600" : "400"}
-                    bg={isCurrent ? "#1a73e8" : "transparent"}
+                    bg={isCurrent ? "#111111" : "transparent"}
                     color={isCurrent ? "white" : "#5f6b7a"}
                     variant={isCurrent ? "solid" : "ghost"}
-                    _hover={{ bg: isCurrent ? "#1557b0" : "#f5f7fa" }}
+                    _hover={{ bg: isCurrent ? "#262629" : "#f5f7fa" }}
                     onClick={() => setPage(pageNumber)}
                   >
                     {pageNumber}
@@ -1187,7 +1187,7 @@ const UOMMasterPage = () => {
           align="center"
           py="80px"
           bg="white"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           borderRadius="8px"
         >
           <VStack spacing="12px">
@@ -1196,7 +1196,7 @@ const UOMMasterPage = () => {
               h="48px"
               borderRadius="12px"
               bg="#f5f7fa"
-              border="1px solid #e8ecf1"
+              border="1px solid #EFEFEF"
               display="flex"
               alignItems="center"
               justifyContent="center"
@@ -1213,7 +1213,7 @@ const UOMMasterPage = () => {
             </Text>
             {!searchTerm && (
               <Button
-                bg="#1a73e8"
+                bg="#111111"
                 color="white"
                 size="sm"
                 h="30px"
@@ -1222,7 +1222,7 @@ const UOMMasterPage = () => {
                 fontSize="12px"
                 fontWeight="500"
                 leftIcon={<FaPlus fontSize="10px" />}
-                _hover={{ bg: "#1557b0" }}
+                _hover={{ bg: "#262629" }}
                 mt="8px"
                 onClick={handleOpenAddModal}
               >
@@ -1240,7 +1240,7 @@ const UOMMasterPage = () => {
           bg="white"
           borderRadius="12px"
           boxShadow="0 16px 48px rgba(0,0,0,0.18)"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           maxW="560px"
           w="calc(100% - 48px)"
           overflow="hidden"
@@ -1249,7 +1249,7 @@ const UOMMasterPage = () => {
           <Flex
             px="24px"
             py="16px"
-            borderBottom="1px solid #e8ecf1"
+            borderBottom="1px solid #EFEFEF"
             align="center"
             gap="14px"
             flexShrink={0}
@@ -1260,13 +1260,13 @@ const UOMMasterPage = () => {
               <Text
                 fontSize="17px"
                 fontWeight="600"
-                color="#2c3e50"
+                color="#161616"
                 lineHeight="1.3"
                 noOfLines={1}
               >
                 {selectedUOM?.uom_name || "UOM Details"}
               </Text>
-              <Text fontSize="12px" color="#7f8c9b" lineHeight="1.3" mt="2px">
+              <Text fontSize="12px" color="#969696" lineHeight="1.3" mt="2px">
                 Symbol: {selectedUOM?.unit} • UOM #{selectedUOM?.uom_id}
               </Text>
             </Box>
@@ -1303,9 +1303,9 @@ const UOMMasterPage = () => {
               w="28px"
               h="28px"
               ml="8px"
-              color="#7f8c9b"
+              color="#969696"
               borderRadius="6px"
-              _hover={{ bg: "#f5f7fa", color: "#2c3e50" }}
+              _hover={{ bg: "#f5f7fa", color: "#161616" }}
             />
           </Flex>
 
@@ -1318,9 +1318,9 @@ const UOMMasterPage = () => {
                   gap="20px"
                   px="16px"
                   py="12px"
-                  bg="#f8f9fb"
+                  bg="#F1F1F1"
                   borderRadius="8px"
-                  border="1px solid #e8ecf1"
+                  border="1px solid #EFEFEF"
                   align="center"
                   wrap="wrap"
                 >
@@ -1335,7 +1335,7 @@ const UOMMasterPage = () => {
                       Unit Code
                     </Text>
                     <Badge
-                      bg="#eff6ff"
+                      bg="#F0EEFE"
                       color="#1d4ed8"
                       border="1px solid #dbeafe"
                       px="6px"
@@ -1358,7 +1358,7 @@ const UOMMasterPage = () => {
                     >
                       Hospital ID
                     </Text>
-                    <Text fontSize="12px" color="#2c3e50" fontWeight="500">
+                    <Text fontSize="12px" color="#161616" fontWeight="500">
                       #{selectedUOM.hospital_id}
                     </Text>
                   </Flex>
@@ -1374,7 +1374,7 @@ const UOMMasterPage = () => {
                       >
                         Code
                       </Text>
-                      <Text fontSize="12px" color="#2c3e50" fontWeight="500">
+                      <Text fontSize="12px" color="#161616" fontWeight="500">
                         {selectedUOM.hospital_code}
                       </Text>
                     </Flex>
@@ -1391,41 +1391,41 @@ const UOMMasterPage = () => {
                     letterSpacing="0.08em"
                     mb="8px"
                     pb="8px"
-                    borderBottom="1px solid #e8ecf1"
+                    borderBottom="1px solid #EFEFEF"
                   >
                     Measurement Specifications
                   </Text>
 
                   <VStack spacing="2px" align="stretch">
                     <Flex justify="space-between" align="baseline" py="7px" borderBottom="1px solid #f0f2f5">
-                      <Text fontSize="12px" fontWeight="500" color="#7f8c9b" mr="16px">
+                      <Text fontSize="12px" fontWeight="500" color="#969696" mr="16px">
                         UOM Full Name
                       </Text>
-                      <Text fontSize="12.5px" fontWeight="500" color="#2c3e50">
+                      <Text fontSize="12.5px" fontWeight="500" color="#161616">
                         {selectedUOM.uom_name}
                       </Text>
                     </Flex>
 
                     <Flex justify="space-between" align="baseline" py="7px" borderBottom="1px solid #f0f2f5">
-                      <Text fontSize="12px" fontWeight="500" color="#7f8c9b" mr="16px">
+                      <Text fontSize="12px" fontWeight="500" color="#969696" mr="16px">
                         Symbol / Code
                       </Text>
-                      <Text fontSize="12.5px" fontWeight="600" color="#1a73e8">
+                      <Text fontSize="12.5px" fontWeight="600" color="#111111">
                         {selectedUOM.unit}
                       </Text>
                     </Flex>
 
                     <Flex justify="space-between" align="baseline" py="7px" borderBottom="1px solid #f0f2f5">
-                      <Text fontSize="12px" fontWeight="500" color="#7f8c9b" mr="16px">
+                      <Text fontSize="12px" fontWeight="500" color="#969696" mr="16px">
                         Description
                       </Text>
-                      <Text fontSize="12.5px" color="#2c3e50" textAlign="right">
+                      <Text fontSize="12.5px" color="#161616" textAlign="right">
                         {selectedUOM.description || "—"}
                       </Text>
                     </Flex>
 
                     <Flex justify="space-between" align="baseline" py="7px" borderBottom="1px solid #f0f2f5">
-                      <Text fontSize="12px" fontWeight="500" color="#7f8c9b" mr="16px">
+                      <Text fontSize="12px" fontWeight="500" color="#969696" mr="16px">
                         Operational Status
                       </Text>
                       <Text fontSize="12px" fontWeight="500" color={selectedUOM.is_active ? "#059669" : "#6b7280"}>
@@ -1445,23 +1445,23 @@ const UOMMasterPage = () => {
                     letterSpacing="0.08em"
                     mb="8px"
                     pb="8px"
-                    borderBottom="1px solid #e8ecf1"
+                    borderBottom="1px solid #EFEFEF"
                   >
                     Hospital & Audit Details
                   </Text>
 
                   <VStack spacing="2px" align="stretch">
                     <Flex justify="space-between" align="baseline" py="7px" borderBottom="1px solid #f0f2f5">
-                      <Text fontSize="12px" fontWeight="500" color="#7f8c9b" mr="16px">
+                      <Text fontSize="12px" fontWeight="500" color="#969696" mr="16px">
                         Hospital Facility
                       </Text>
-                      <Text fontSize="12.5px" color="#2c3e50">
+                      <Text fontSize="12.5px" color="#161616">
                         {selectedUOM.hospital_name || `Hospital #${selectedUOM.hospital_id}`}
                       </Text>
                     </Flex>
 
                     <Flex justify="space-between" align="baseline" py="7px" borderBottom="1px solid #f0f2f5">
-                      <Text fontSize="12px" fontWeight="500" color="#7f8c9b" mr="16px">
+                      <Text fontSize="12px" fontWeight="500" color="#969696" mr="16px">
                         Created On
                       </Text>
                       <Text fontSize="12px" color="#5f6b7a">
@@ -1470,7 +1470,7 @@ const UOMMasterPage = () => {
                     </Flex>
 
                     <Flex justify="space-between" align="baseline" py="7px">
-                      <Text fontSize="12px" fontWeight="500" color="#7f8c9b" mr="16px">
+                      <Text fontSize="12px" fontWeight="500" color="#969696" mr="16px">
                         Last Updated
                       </Text>
                       <Text fontSize="12px" color="#5f6b7a">
@@ -1487,7 +1487,7 @@ const UOMMasterPage = () => {
           <Flex
             px="24px"
             py="14px"
-            borderTop="1px solid #e8ecf1"
+            borderTop="1px solid #EFEFEF"
             justify="flex-end"
             gap="10px"
             flexShrink={0}
@@ -1508,7 +1508,7 @@ const UOMMasterPage = () => {
               Close
             </Button>
             <Button
-              bg="#1a73e8"
+              bg="#111111"
               color="white"
               size="sm"
               h="32px"
@@ -1517,8 +1517,8 @@ const UOMMasterPage = () => {
               fontSize="12px"
               fontWeight="500"
               leftIcon={<FaEdit fontSize="11px" />}
-              _hover={{ bg: "#1557b0" }}
-              _active={{ bg: "#0d47a1" }}
+              _hover={{ bg: "#262629" }}
+              _active={{ bg: "#111111" }}
               onClick={() => handleOpenEditModal(selectedUOM)}
             >
               Edit UOM
@@ -1533,19 +1533,19 @@ const UOMMasterPage = () => {
         <ModalContent
           borderRadius="12px"
           boxShadow="0 16px 48px rgba(0,0,0,0.18)"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           overflow="hidden"
         >
           <ModalHeader
             px="24px"
             py="16px"
-            borderBottom="1px solid #e8ecf1"
+            borderBottom="1px solid #EFEFEF"
             fontSize="15px"
             fontWeight="600"
-            color="#2c3e50"
+            color="#161616"
           >
             {formMode === "edit" ? "Edit Unit of Measurement" : "New Unit of Measurement"}
-            <Text fontSize="12px" fontWeight="400" color="#7f8c9b" mt="2px">
+            <Text fontSize="12px" fontWeight="400" color="#969696" mt="2px">
               {formMode === "edit"
                 ? "Update UOM standard symbol and specifications"
                 : "Create a standard unit for items, stores, and inventory tracking"}
@@ -1554,16 +1554,16 @@ const UOMMasterPage = () => {
           <ModalCloseButton
             top="14px"
             right="14px"
-            color="#7f8c9b"
+            color="#969696"
             borderRadius="6px"
-            _hover={{ bg: "#f5f7fa", color: "#2c3e50" }}
+            _hover={{ bg: "#f5f7fa", color: "#161616" }}
           />
 
           <ModalBody px="24px" py="20px">
             <VStack spacing="16px" align="stretch">
               {/* UOM Name */}
               <FormControl isRequired isInvalid={!!formErrors.uom_name}>
-                <FormLabel fontSize="12px" fontWeight="500" color="#2c3e50" mb="6px">
+                <FormLabel fontSize="12px" fontWeight="500" color="#161616" mb="6px">
                   UOM Name
                 </FormLabel>
                 <Input
@@ -1577,10 +1577,10 @@ const UOMMasterPage = () => {
                   placeholder="e.g., Box, Kilogram, Milliliter, Vial, Tablet"
                   fontSize="12.5px"
                   borderRadius="6px"
-                  borderColor={formErrors.uom_name ? "#dc2626" : "#e8ecf1"}
+                  borderColor={formErrors.uom_name ? "#dc2626" : "#EFEFEF"}
                   _focus={{
-                    borderColor: "#1a73e8",
-                    boxShadow: "0 0 0 1px #1a73e8",
+                    borderColor: "#111111",
+                    boxShadow: "0 0 0 1px #111111",
                   }}
                   h="36px"
                 />
@@ -1589,7 +1589,7 @@ const UOMMasterPage = () => {
                     {formErrors.uom_name}
                   </FormErrorMessage>
                 ) : (
-                  <FormHelperText fontSize="11px" color="#7f8c9b">
+                  <FormHelperText fontSize="11px" color="#969696">
                     Full name describing the measurement format
                   </FormHelperText>
                 )}
@@ -1597,7 +1597,7 @@ const UOMMasterPage = () => {
 
               {/* Unit Symbol */}
               <FormControl isRequired isInvalid={!!formErrors.unit}>
-                <FormLabel fontSize="12px" fontWeight="500" color="#2c3e50" mb="6px">
+                <FormLabel fontSize="12px" fontWeight="500" color="#161616" mb="6px">
                   Unit Symbol / Abbreviation
                 </FormLabel>
                 <Input
@@ -1613,10 +1613,10 @@ const UOMMasterPage = () => {
                   fontWeight="600"
                   letterSpacing="0.04em"
                   borderRadius="6px"
-                  borderColor={formErrors.unit ? "#dc2626" : "#e8ecf1"}
+                  borderColor={formErrors.unit ? "#dc2626" : "#EFEFEF"}
                   _focus={{
-                    borderColor: "#1a73e8",
-                    boxShadow: "0 0 0 1px #1a73e8",
+                    borderColor: "#111111",
+                    boxShadow: "0 0 0 1px #111111",
                   }}
                   h="36px"
                 />
@@ -1625,7 +1625,7 @@ const UOMMasterPage = () => {
                     {formErrors.unit}
                   </FormErrorMessage>
                 ) : (
-                  <FormHelperText fontSize="11px" color="#7f8c9b">
+                  <FormHelperText fontSize="11px" color="#969696">
                     Standard abbreviation used in requisitions, bills, and stock
                   </FormHelperText>
                 )}
@@ -1633,7 +1633,7 @@ const UOMMasterPage = () => {
 
               {/* Description */}
               <FormControl>
-                <FormLabel fontSize="12px" fontWeight="500" color="#2c3e50" mb="6px">
+                <FormLabel fontSize="12px" fontWeight="500" color="#161616" mb="6px">
                   Description
                 </FormLabel>
                 <Textarea
@@ -1644,14 +1644,14 @@ const UOMMasterPage = () => {
                   placeholder="e.g., Standard commercial box of 100 units, calibrated in metric units..."
                   fontSize="12.5px"
                   borderRadius="6px"
-                  borderColor="#e8ecf1"
+                  borderColor="#EFEFEF"
                   _focus={{
-                    borderColor: "#1a73e8",
-                    boxShadow: "0 0 0 1px #1a73e8",
+                    borderColor: "#111111",
+                    boxShadow: "0 0 0 1px #111111",
                   }}
                   rows={3}
                 />
-                <FormHelperText fontSize="11px" color="#7f8c9b">
+                <FormHelperText fontSize="11px" color="#969696">
                   Optional notes or conversion details for staff
                 </FormHelperText>
               </FormControl>
@@ -1661,16 +1661,16 @@ const UOMMasterPage = () => {
                 display="flex"
                 alignItems="center"
                 justifyContent="space-between"
-                bg="#f8f9fb"
+                bg="#F1F1F1"
                 p="12px 14px"
                 borderRadius="6px"
-                border="1px solid #e8ecf1"
+                border="1px solid #EFEFEF"
               >
                 <Box>
-                  <FormLabel fontSize="12px" fontWeight="500" color="#2c3e50" mb="2px">
+                  <FormLabel fontSize="12px" fontWeight="500" color="#161616" mb="2px">
                     Active Status
                   </FormLabel>
-                  <Text fontSize="11px" color="#7f8c9b">
+                  <Text fontSize="11px" color="#969696">
                     {formData.is_active
                       ? "Available for selection in inventory & pharmacy"
                       : "Archived (hidden from active dropdowns)"}
@@ -1690,7 +1690,7 @@ const UOMMasterPage = () => {
           <ModalFooter
             px="24px"
             py="14px"
-            borderTop="1px solid #e8ecf1"
+            borderTop="1px solid #EFEFEF"
             bg="#fafbfc"
           >
             <Button
@@ -1710,7 +1710,7 @@ const UOMMasterPage = () => {
               Cancel
             </Button>
             <Button
-              bg="#1a73e8"
+              bg="#111111"
               color="white"
               size="sm"
               h="32px"
@@ -1719,8 +1719,8 @@ const UOMMasterPage = () => {
               fontSize="12px"
               fontWeight="500"
               isLoading={isSubmitting}
-              _hover={{ bg: "#1557b0" }}
-              _active={{ bg: "#0d47a1" }}
+              _hover={{ bg: "#262629" }}
+              _active={{ bg: "#111111" }}
               onClick={handleSaveUOM}
             >
               {formMode === "edit" ? "Update UOM" : "Save UOM"}
@@ -1739,12 +1739,12 @@ const UOMMasterPage = () => {
           <AlertDialogContent
             borderRadius="10px"
             boxShadow="0 8px 32px rgba(0,0,0,0.12)"
-            border="1px solid #e8ecf1"
+            border="1px solid #EFEFEF"
           >
             <AlertDialogHeader
               fontSize="13px"
               fontWeight="600"
-              color="#2c3e50"
+              color="#161616"
               pb="8px"
             >
               Delete Unit of Measurement
@@ -1752,7 +1752,7 @@ const UOMMasterPage = () => {
 
             <AlertDialogBody fontSize="12px" color="#5f6b7a" pb="4px">
               Are you sure you want to delete{" "}
-              <Text as="span" fontWeight="600" color="#2c3e50">
+              <Text as="span" fontWeight="600" color="#161616">
                 "{deleteTarget?.uom_name}" ({deleteTarget?.unit})
               </Text>
               ? This action cannot be undone. If this UOM is currently linked to

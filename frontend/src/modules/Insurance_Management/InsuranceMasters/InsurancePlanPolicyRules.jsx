@@ -625,7 +625,7 @@ const InsurancePlanPolicyRules = () => {
     const selectStyles = {
         control: (provided, state) => ({
             ...provided,
-            borderColor: errors.insurance_id && !state.isFocused ? '#FC8181' : '#E2E8F0',
+            borderColor: errors.insurance_id && !state.isFocused ? '#FC8181' : '#E5E5E5',
             borderRadius: '0.5rem',
             minHeight: '40px',
             boxShadow: state.isFocused ? '0 0 0 1px #3182CE' : 'none',
@@ -952,7 +952,7 @@ const InsurancePlanPolicyRules = () => {
                                         style={{
                                             padding: '8px 12px',
                                             borderRadius: '0.5rem',
-                                            border: '1px solid #E2E8F0',
+                                            border: '1px solid #E5E5E5',
                                             backgroundColor: 'white',
                                             fontSize: '14px',
                                             cursor: 'pointer',
@@ -1053,7 +1053,7 @@ const InsurancePlanPolicyRules = () => {
                                 style={{
                                     padding: '4px 8px',
                                     borderRadius: '0.5rem',
-                                    border: '1px solid #E2E8F0',
+                                    border: '1px solid #E5E5E5',
                                     backgroundColor: 'white',
                                     fontSize: '14px',
                                     cursor: 'pointer',

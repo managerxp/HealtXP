@@ -314,36 +314,36 @@ const IPDDischargeClearance = () => {
   }).length;
 
   return (
-    <Box p={{ base: "14px", md: "20px" }} bg="#f8f9fb" minH="calc(100vh - 70px)">
+    <Box p={{ base: "14px", md: "20px" }} bg="#F1F1F1" minH="calc(100vh - 70px)">
       {/* ── Page Header ── */}
       <Flex
         justify="space-between"
         align="center"
         mb="20px"
         pb="16px"
-        borderBottom="1px solid #e8ecf1"
+        borderBottom="1px solid #EFEFEF"
         direction={{ base: "column", md: "row" }}
         gap={4}
       >
         <Box>
           <Flex align="center" gap="10px" mb="4px">
-            <Heading fontSize="18px" fontWeight="600" color="#2c3e50" lineHeight="1.2">
+            <Heading fontSize="18px" fontWeight="600" color="#161616" lineHeight="1.2">
               Discharge Clearances
             </Heading>
             <Flex
-              bg="#e8f0fe"
+              bg="#F0EEFE"
               borderRadius="6px"
               px="8px"
               py="2px"
               align="center"
               h="20px"
             >
-              <Text fontSize="11px" fontWeight="600" color="#1a73e8">
+              <Text fontSize="11px" fontWeight="600" color="#111111">
                 {totalUnderClearance}
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#7f8c9b">
+          <Text fontSize="12px" color="#969696">
             Multi-department discharge approvals, pending clinical balances, bed settlement, and final patient clearance
           </Text>
         </Box>
@@ -356,10 +356,10 @@ const IPDDischargeClearance = () => {
             borderRadius="6px"
             fontSize="12px"
             variant="outline"
-            borderColor="#e8ecf1"
+            borderColor="#EFEFEF"
             bg="white"
-            color="#2c3e50"
-            _hover={{ bg: "#f8f9fb" }}
+            color="#161616"
+            _hover={{ bg: "#F1F1F1" }}
             onClick={fetchData}
             isLoading={loading}
           >
@@ -372,10 +372,10 @@ const IPDDischargeClearance = () => {
             borderRadius="6px"
             fontSize="12px"
             fontWeight="500"
-            bg="#1a73e8"
+            bg="#111111"
             color="white"
-            _hover={{ bg: "#1557b0" }}
-            _active={{ bg: "#0d47a1" }}
+            _hover={{ bg: "#262629" }}
+            _active={{ bg: "#111111" }}
             onClick={() => navigate("/ipd/discharge-summary")}
           >
             View Discharge Summaries
@@ -385,54 +385,54 @@ const IPDDischargeClearance = () => {
 
       {/* ── KPI Stat Cards ── */}
       <SimpleGrid columns={{ base: 1, sm: 2, md: 4 }} spacing="12px" mb="16px">
-        <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" p="14px">
+        <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="14px">
           <Stat>
-            <StatLabel color="#7f8c9b" fontSize="11px" fontWeight="600" textTransform="uppercase" letterSpacing="0.05em">
+            <StatLabel color="#969696" fontSize="11px" fontWeight="600" textTransform="uppercase" letterSpacing="0.05em">
               Under Clearance
             </StatLabel>
-            <StatNumber fontSize="20px" fontWeight="700" color="#2c3e50" mt="2px">
+            <StatNumber fontSize="20px" fontWeight="700" color="#161616" mt="2px">
               {totalUnderClearance}
             </StatNumber>
-            <StatHelpText mb={0} fontSize="11px" color="#7f8c9b" mt="2px">
+            <StatHelpText mb={0} fontSize="11px" color="#969696" mt="2px">
               Inpatient admissions evaluated
             </StatHelpText>
           </Stat>
         </Box>
-        <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" p="14px">
+        <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="14px">
           <Stat>
-            <StatLabel color="#7f8c9b" fontSize="11px" fontWeight="600" textTransform="uppercase" letterSpacing="0.05em">
+            <StatLabel color="#969696" fontSize="11px" fontWeight="600" textTransform="uppercase" letterSpacing="0.05em">
               Fully Cleared (Ready)
             </StatLabel>
             <StatNumber fontSize="20px" fontWeight="700" color="#16a34a" mt="2px">
               {fullyClearedCount}
             </StatNumber>
-            <StatHelpText mb={0} fontSize="11px" color="#7f8c9b" mt="2px">
+            <StatHelpText mb={0} fontSize="11px" color="#969696" mt="2px">
               All departments approved
             </StatHelpText>
           </Stat>
         </Box>
-        <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" p="14px">
+        <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="14px">
           <Stat>
-            <StatLabel color="#7f8c9b" fontSize="11px" fontWeight="600" textTransform="uppercase" letterSpacing="0.05em">
+            <StatLabel color="#969696" fontSize="11px" fontWeight="600" textTransform="uppercase" letterSpacing="0.05em">
               Pending Approvals
             </StatLabel>
             <StatNumber fontSize="20px" fontWeight="700" color="#d97706" mt="2px">
               {pendingClearanceCount}
             </StatNumber>
-            <StatHelpText mb={0} fontSize="11px" color="#7f8c9b" mt="2px">
+            <StatHelpText mb={0} fontSize="11px" color="#969696" mt="2px">
               Awaiting department sign-off
             </StatHelpText>
           </Stat>
         </Box>
-        <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" p="14px">
+        <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="14px">
           <Stat>
-            <StatLabel color="#7f8c9b" fontSize="11px" fontWeight="600" textTransform="uppercase" letterSpacing="0.05em">
+            <StatLabel color="#969696" fontSize="11px" fontWeight="600" textTransform="uppercase" letterSpacing="0.05em">
               Pending Billing / Balance
             </StatLabel>
             <StatNumber fontSize="20px" fontWeight="700" color="#e53e3e" mt="2px">
               {pendingBillingCount}
             </StatNumber>
-            <StatHelpText mb={0} fontSize="11px" color="#7f8c9b" mt="2px">
+            <StatHelpText mb={0} fontSize="11px" color="#969696" mt="2px">
               Outstanding dues or unbilled items
             </StatHelpText>
           </Stat>
@@ -445,7 +445,7 @@ const IPDDischargeClearance = () => {
         gap="12px"
         align="center"
         bg="white"
-        border="1px solid #e8ecf1"
+        border="1px solid #EFEFEF"
         borderRadius="8px"
         px="14px"
         py="10px"
@@ -459,7 +459,7 @@ const IPDDischargeClearance = () => {
             onChange={(e) => setSearchQuery(e.target.value)}
             variant="unstyled"
             fontSize="12.5px"
-            color="#2c3e50"
+            color="#161616"
             _placeholder={{ color: "#b0b8c4" }}
             flex="1"
           />
@@ -469,8 +469,8 @@ const IPDDischargeClearance = () => {
               w="16px"
               h="16px"
               borderRadius="4px"
-              bg="#e8ecf1"
-              color="#7f8c9b"
+              bg="#EFEFEF"
+              color="#969696"
               fontSize="10px"
               fontWeight="700"
               display="flex"
@@ -495,9 +495,9 @@ const IPDDischargeClearance = () => {
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
             borderRadius="6px"
-            borderColor="#e8ecf1"
+            borderColor="#EFEFEF"
             fontSize="12px"
-            color="#2c3e50"
+            color="#161616"
           >
             <option value="admitted">Currently Admitted</option>
             <option value="discharged">Discharged Patients</option>
@@ -510,9 +510,9 @@ const IPDDischargeClearance = () => {
             borderRadius="6px"
             fontSize="12px"
             fontWeight="500"
-            bg="#1a73e8"
+            bg="#111111"
             color="white"
-            _hover={{ bg: "#1557b0" }}
+            _hover={{ bg: "#262629" }}
             onClick={handleSearch}
           >
             Filter
@@ -525,8 +525,8 @@ const IPDDischargeClearance = () => {
               borderRadius="6px"
               fontSize="12px"
               variant="outline"
-              borderColor="#e8ecf1"
-              color="#7f8c9b"
+              borderColor="#EFEFEF"
+              color="#969696"
               onClick={() => {
                 setSearchQuery("");
                 setStatusFilter("admitted");
@@ -539,22 +539,22 @@ const IPDDischargeClearance = () => {
       </Flex>
 
       {/* ── Clearances Census Table ── */}
-      <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" overflow="hidden">
+      <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" overflow="hidden">
         {loading ? (
           <Flex justify="center" align="center" h="300px">
             <VStack spacing={3}>
               <Box
                 w="24px"
                 h="24px"
-                border="2.5px solid #e8ecf1"
-                borderTopColor="#1a73e8"
+                border="2.5px solid #EFEFEF"
+                borderTopColor="#111111"
                 borderRadius="50%"
                 animation="spin 0.6s linear infinite"
                 sx={{
                   "@keyframes spin": { to: { transform: "rotate(360deg)" } },
                 }}
               />
-              <Text fontSize="12px" color="#7f8c9b">
+              <Text fontSize="12px" color="#969696">
                 Loading discharge clearances…
               </Text>
             </VStack>
@@ -562,10 +562,10 @@ const IPDDischargeClearance = () => {
         ) : admissions.length === 0 ? (
           <Flex justify="center" align="center" h="300px" p={6}>
             <VStack spacing={3}>
-              <Text fontSize="14px" fontWeight="600" color="#2c3e50">
+              <Text fontSize="14px" fontWeight="600" color="#161616">
                 No Inpatients Pending Clearance
               </Text>
-              <Text fontSize="12px" color="#7f8c9b" maxW="420px" textAlign="center">
+              <Text fontSize="12px" color="#969696" maxW="420px" textAlign="center">
                 There are no patients currently under discharge clearance evaluation.
               </Text>
               <Button
@@ -575,9 +575,9 @@ const IPDDischargeClearance = () => {
                 borderRadius="6px"
                 fontSize="12px"
                 fontWeight="500"
-                bg="#1a73e8"
+                bg="#111111"
                 color="white"
-                _hover={{ bg: "#1557b0" }}
+                _hover={{ bg: "#262629" }}
                 onClick={() => navigate("/ipd/patients")}
                 mt={2}
               >
@@ -590,14 +590,14 @@ const IPDDischargeClearance = () => {
             <Table variant="simple" size="sm">
               <Thead bg="#fafbfc">
                 <Tr>
-                  <Th py="10px" pl="16px" fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">Patient & Admission</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">Bed / Ward</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">Doctor</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">Stay (LOS)</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">Department Clearances Matrix</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">Clearance Progress</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">Balance Due</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1" textAlign="center" w="180px">Actions</Th>
+                  <Th py="10px" pl="16px" fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Patient & Admission</Th>
+                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Bed / Ward</Th>
+                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Doctor</Th>
+                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Stay (LOS)</Th>
+                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Department Clearances Matrix</Th>
+                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Clearance Progress</Th>
+                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Balance Due</Th>
+                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF" textAlign="center" w="180px">Actions</Th>
                 </Tr>
               </Thead>
               <Tbody>
@@ -608,28 +608,28 @@ const IPDDischargeClearance = () => {
                   const percent = Math.round((clearedCount / totalDepts) * 100);
 
                   return (
-                    <Tr key={adm.admission_id} _hover={{ bg: "#f8f9fb" }} transition="background 0.1s" borderBottom="1px solid #f0f2f5">
+                    <Tr key={adm.admission_id} _hover={{ bg: "#F1F1F1" }} transition="background 0.1s" borderBottom="1px solid #f0f2f5">
                       <Td py="10px" pl="16px">
-                        <Text fontWeight="500" fontSize="12.5px" color="#2c3e50" lineHeight="1.3">
+                        <Text fontWeight="500" fontSize="12.5px" color="#161616" lineHeight="1.3">
                           {adm.patient_first_name} {adm.patient_last_name}
                         </Text>
-                        <HStack spacing={1} fontSize="11px" color="#7f8c9b">
+                        <HStack spacing={1} fontSize="11px" color="#969696">
                           <Text>UMR: {adm.umr_no || "N/A"}</Text>
                           <Text>•</Text>
-                          <Text color="#1a73e8">
+                          <Text color="#111111">
                             {adm.admission_number || `ADM-${adm.admission_id}`}
                           </Text>
                         </HStack>
                       </Td>
                       <Td py="10px" fontSize="12px">
-                        <Text fontWeight="500" color="#2c3e50">
+                        <Text fontWeight="500" color="#161616">
                           {adm.bed_number ? `Bed ${adm.bed_number}` : "Unassigned"}
                         </Text>
                         <HStack spacing={1} fontSize="11px" wrap="wrap">
-                          <Text color="#7f8c9b">{adm.ward_name || adm.bed_type || ""}</Text>
+                          <Text color="#969696">{adm.ward_name || adm.bed_type || ""}</Text>
                           {adm.bed_hourly_rate > 0 && (
                             <>
-                              <Text color="#7f8c9b">•</Text>
+                              <Text color="#969696">•</Text>
                               <Badge colorScheme="teal" variant="subtle" fontSize="10px" px={1.5} py={0} borderRadius="3px">
                                 ₹{parseFloat(adm.bed_hourly_rate).toFixed(0)}/hr
                               </Badge>
@@ -644,7 +644,7 @@ const IPDDischargeClearance = () => {
                         <Badge bg="#f3e8ff" color="#7e22ce" fontSize="11px" borderRadius="4px" px="6px" py="1px" fontWeight="600">
                           {adm.stay_duration_hours || Math.round((adm.length_of_stay_days || 0) * 24)} hrs
                         </Badge>
-                        <Text fontSize="10.5px" color="#7f8c9b" mt={0.5}>
+                        <Text fontSize="10.5px" color="#969696" mt={0.5}>
                           ({adm.length_of_stay_days || 0} days)
                         </Text>
                       </Td>
@@ -683,7 +683,7 @@ const IPDDischargeClearance = () => {
                             borderRadius="full"
                             flex="1"
                           />
-                          <Text fontSize="11px" fontWeight="600" color="#2c3e50">
+                          <Text fontSize="11px" fontWeight="600" color="#161616">
                             {clearedCount}/{totalDepts}
                           </Text>
                         </HStack>
@@ -708,9 +708,9 @@ const IPDDischargeClearance = () => {
                             borderRadius="5px"
                             fontSize="11px"
                             variant="outline"
-                            borderColor="#e8ecf1"
-                            color="#1a73e8"
-                            _hover={{ bg: "#f0f4fa", borderColor: "#1a73e8" }}
+                            borderColor="#EFEFEF"
+                            color="#111111"
+                            _hover={{ bg: "#f0f4fa", borderColor: "#111111" }}
                             onClick={() => handleOpenManage(adm)}
                           >
                             Manage Clearances
@@ -793,7 +793,7 @@ const IPDDischargeClearance = () => {
 
                 {/* Bed Stay & Hourly Bill Breakdown Card */}
                 <Box
-                  bg="#f0fdfa"
+                  bg="#EAF9E7"
                   p={4}
                   borderRadius="md"
                   border="1px solid #99f6e4"
@@ -801,8 +801,8 @@ const IPDDischargeClearance = () => {
                 >
                   <Flex justify="space-between" align="center" wrap="wrap" gap={3} mb={3}>
                     <HStack spacing={2}>
-                      <Bed size={18} color="#0f766e" />
-                      <Text fontWeight="700" fontSize="13px" color="#0f766e">
+                      <Bed size={18} color="#14532D" />
+                      <Text fontWeight="700" fontSize="13px" color="#14532D">
                         Bed Stay Duration & Hourly Bill Calculation
                       </Text>
                     </HStack>
@@ -830,12 +830,12 @@ const IPDDischargeClearance = () => {
                       <Text
                         fontSize="10.5px"
                         fontWeight="600"
-                        color="#64748b"
+                        color="#969696"
                         textTransform="uppercase"
                       >
                         Admitted At
                       </Text>
-                      <Text fontSize="12px" fontWeight="600" color="#1e293b" mt={0.5}>
+                      <Text fontSize="12px" fontWeight="600" color="#161616" mt={0.5}>
                         {selectedAdmission.admission_time
                           ? new Date(selectedAdmission.admission_time).toLocaleString(
                               "en-US",
@@ -854,12 +854,12 @@ const IPDDischargeClearance = () => {
                       <Text
                         fontSize="10.5px"
                         fontWeight="600"
-                        color="#64748b"
+                        color="#969696"
                         textTransform="uppercase"
                       >
                         Discharge / Current
                       </Text>
-                      <Text fontSize="12px" fontWeight="600" color="#1e293b" mt={0.5}>
+                      <Text fontSize="12px" fontWeight="600" color="#161616" mt={0.5}>
                         {stayDetails?.discharge_time
                           ? new Date(stayDetails.discharge_time).toLocaleString(
                               "en-US",
@@ -883,7 +883,7 @@ const IPDDischargeClearance = () => {
                       <Text
                         fontSize="10.5px"
                         fontWeight="600"
-                        color="#64748b"
+                        color="#969696"
                         textTransform="uppercase"
                       >
                         Stay Hours
@@ -908,12 +908,12 @@ const IPDDischargeClearance = () => {
                       <Text
                         fontSize="10.5px"
                         fontWeight="600"
-                        color="#64748b"
+                        color="#969696"
                         textTransform="uppercase"
                       >
                         Bed Hourly Rate
                       </Text>
-                      <Text fontSize="12px" fontWeight="700" color="#0f766e" mt={0.5}>
+                      <Text fontSize="12px" fontWeight="700" color="#14532D" mt={0.5}>
                         ₹
                         {parseFloat(
                           stayDetails?.hourly_rate ||
@@ -935,7 +935,7 @@ const IPDDischargeClearance = () => {
                     wrap="wrap"
                     gap={2}
                   >
-                    <HStack spacing={2} fontSize="12px" color="#0f766e">
+                    <HStack spacing={2} fontSize="12px" color="#14532D">
                       <Text fontWeight="500">Bill Formula:</Text>
                       <Text
                         fontWeight="700"
@@ -958,10 +958,10 @@ const IPDDischargeClearance = () => {
                     </HStack>
 
                     <HStack spacing={2} align="center">
-                      <Text fontSize="12px" fontWeight="600" color="#0f766e">
+                      <Text fontSize="12px" fontWeight="600" color="#14532D">
                         Total Bed Accommodation Bill:
                       </Text>
-                      <Text fontSize="15px" fontWeight="800" color="#0f766e">
+                      <Text fontSize="15px" fontWeight="800" color="#14532D">
                         ₹
                         {parseFloat(
                           stayDetails?.calculated_bed_charges ||

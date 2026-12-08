@@ -38,12 +38,12 @@ function ContactInfo() {
   const inputStyle = {
     h: "36px",
     fontSize: "14px",
-    color: "#2c3e50",
-    borderColor: "#cedae7",
+    color: "#161616",
+    borderColor: "#E5E5E5",
     borderRadius: "6px",
     bg: "white",
     _hover: { borderColor: "#d0d5dd" },
-    _focus: { borderColor: "#1763ce", boxShadow: "0 0 0 1px #1763ce" },
+    _focus: { borderColor: "#A39AF5", boxShadow: "0 0 0 1px #A39AF5" },
   };
 
   const labelStyle = {
@@ -56,7 +56,7 @@ function ContactInfo() {
   return (
     <Box>
       <Box mb="18px">
-        <Text fontSize="15px" fontWeight="650" color="#233b59" mb="12px">
+        <Text fontSize="15px" fontWeight="650" color="#161616" mb="12px">
           Contact & Communication Details
         </Text>
 
@@ -215,7 +215,7 @@ function ContactInfo() {
         )}
 
         <Button
-          bg="#1a73e8"
+          bg="#111111"
           color="white"
           size="sm"
           h="32px"
@@ -224,8 +224,8 @@ function ContactInfo() {
           fontSize="12px"
           fontWeight="500"
           rightIcon={<FaArrowRight fontSize="10px" />}
-          _hover={{ bg: "#1557b0" }}
-          _active={{ bg: "#0d47a1" }}
+          _hover={{ bg: "#262629" }}
+          _active={{ bg: "#111111" }}
           transition="background 0.1s"
           onClick={handleNext}
         >

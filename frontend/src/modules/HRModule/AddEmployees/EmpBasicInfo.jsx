@@ -130,12 +130,12 @@ export function EmpBasicInfo() {
   const inputStyle = {
     h: "34px",
     fontSize: "12.5px",
-    color: "#2c3e50",
-    borderColor: "#e8ecf1",
+    color: "#161616",
+    borderColor: "#EFEFEF",
     borderRadius: "6px",
     bg: "white",
     _hover: { borderColor: "#d0d5dd" },
-    _focus: { borderColor: "#1a73e8", boxShadow: "none" },
+    _focus: { borderColor: "#111111", boxShadow: "none" },
   };
 
   const labelStyle = {
@@ -148,7 +148,7 @@ export function EmpBasicInfo() {
   return (
     <Box>
       <Box mb="24px">
-        <Text fontSize="13px" fontWeight="600" color="#2c3e50" mb="16px">
+        <Text fontSize="13px" fontWeight="600" color="#161616" mb="16px">
           Personal & Professional Information
         </Text>
 
@@ -187,11 +187,11 @@ export function EmpBasicInfo() {
           <FormControl isInvalid={!!errors.role} isRequired>
             <FormLabel sx={labelStyle}>Assigned Role(s)</FormLabel>
             <Box
-              border="1px solid #e8ecf1"
+              border="1px solid #EFEFEF"
               borderRadius="6px"
               bg="white"
               _hover={{ borderColor: "#d0d5dd" }}
-              _focusWithin={{ borderColor: "#1a73e8" }}
+              _focusWithin={{ borderColor: "#111111" }}
             >
               <MultiSelect
                 name="role"
@@ -378,15 +378,15 @@ export function EmpBasicInfo() {
                 src={photoPreview}
                 cursor="pointer"
                 onClick={triggerFileInput}
-                bg="#1a73e8"
+                bg="#111111"
                 color="white"
-                border="1px solid #e8ecf1"
+                border="1px solid #EFEFEF"
               >
                 <AvatarBadge
                   as={IconButton}
                   size="xs"
                   rounded="full"
-                  bg="#1a73e8"
+                  bg="#111111"
                   color="white"
                   aria-label="Upload Photo"
                   icon={<FaCamera fontSize="8px" />}
@@ -423,8 +423,8 @@ export function EmpBasicInfo() {
 
                   <Button
                     leftIcon={<FaCamera fontSize="10px" />}
-                    bg="#e8f0fe"
-                    color="#1a73e8"
+                    bg="#F0EEFE"
+                    color="#111111"
                     size="sm"
                     h="30px"
                     px="12px"
@@ -437,7 +437,7 @@ export function EmpBasicInfo() {
                     Capture (Auto-Blink)
                   </Button>
                 </HStack>
-                <Text fontSize="10px" color="#7f8c9b">
+                <Text fontSize="10px" color="#969696">
                   JPG, PNG • Upload or take photo with blink detection
                 </Text>
               </Box>
@@ -454,14 +454,14 @@ export function EmpBasicInfo() {
                 cursor="pointer"
                 onClick={triggerSignatureInput}
                 bg="#f0f2f5"
-                color="#7f8c9b"
-                border="1px solid #e8ecf1"
+                color="#969696"
+                border="1px solid #EFEFEF"
               >
                 <AvatarBadge
                   as={IconButton}
                   size="xs"
                   rounded="full"
-                  bg="#7c3aed"
+                  bg="#4A3FD1"
                   color="white"
                   aria-label="Upload Signature"
                   icon={<FaPenFancy fontSize="8px" />}
@@ -494,7 +494,7 @@ export function EmpBasicInfo() {
                 >
                   Upload Signature
                 </Button>
-                <Text fontSize="10px" color="#7f8c9b" mt="3px">
+                <Text fontSize="10px" color="#969696" mt="3px">
                   JPG, PNG • Max 2MB
                 </Text>
               </Box>
@@ -508,7 +508,7 @@ export function EmpBasicInfo() {
         justify="space-between"
         align="center"
         pt="16px"
-        borderTop="1px solid #e8ecf1"
+        borderTop="1px solid #EFEFEF"
       >
         <Box />
 
@@ -519,7 +519,7 @@ export function EmpBasicInfo() {
         )}
 
         <Button
-          bg="#1a73e8"
+          bg="#111111"
           color="white"
           size="sm"
           h="32px"
@@ -528,8 +528,8 @@ export function EmpBasicInfo() {
           fontSize="12px"
           fontWeight="500"
           rightIcon={<FaArrowRight fontSize="10px" />}
-          _hover={{ bg: "#1557b0" }}
-          _active={{ bg: "#0d47a1" }}
+          _hover={{ bg: "#262629" }}
+          _active={{ bg: "#111111" }}
           transition="background 0.1s"
           onClick={handleNext}
         >

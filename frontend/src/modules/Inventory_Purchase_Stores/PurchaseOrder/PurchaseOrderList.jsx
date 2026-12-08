@@ -566,11 +566,11 @@ const PurchaseOrderList = () => {
                                         <Box
                                             maxH="420px"
                                             overflowY="auto"
-                                            border="1px solid #e2e8f0"
+                                            border="1px solid #E5E5E5"
                                             borderRadius="md"
                                         >
                                             <Table variant="simple" size="sm">
-                                                <Thead bg="#f8fafc" position="sticky" top={0} zIndex={5} boxShadow="sm">
+                                                <Thead bg="#F1F1F1" position="sticky" top={0} zIndex={5} boxShadow="sm">
                                                     <Tr>
                                                         <Th w="50px" textAlign="center">#</Th>
                                                         <Th minW="250px">Item</Th>

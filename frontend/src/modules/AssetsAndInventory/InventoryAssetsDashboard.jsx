@@ -227,29 +227,29 @@ const InventoryAssetsDashboard = () => {
         align="center"
         mb="20px"
         pb="16px"
-        borderBottom="1px solid #e8ecf1"
+        borderBottom="1px solid #EFEFEF"
         flexWrap="wrap"
         gap="12px"
       >
         <Box>
           <Flex align="center" gap="10px" mb="4px">
-            <Heading fontSize="18px" fontWeight="600" color="#2c3e50" lineHeight="1.2">
+            <Heading fontSize="18px" fontWeight="600" color="#161616" lineHeight="1.2">
               Assets & Inventory Executive Dashboard
             </Heading>
             <Flex
-              bg="#e8f0fe"
+              bg="#F0EEFE"
               borderRadius="6px"
               px="8px"
               py="2px"
               align="center"
               h="20px"
             >
-              <Text fontSize="11px" fontWeight="600" color="#1a73e8">
+              <Text fontSize="11px" fontWeight="600" color="#111111">
                 Hospital #{hospital_id}
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#7f8c9b">
+          <Text fontSize="12px" color="#969696">
             Real-time asset fleet valuation, inventory stock health, bed tracking, and inward procurement metrics
           </Text>
         </Box>
@@ -266,7 +266,7 @@ const InventoryAssetsDashboard = () => {
             borderColor="#d0d5dd"
             borderRadius="6px"
             fontSize="12px"
-            color="#2c3e50"
+            color="#161616"
           >
             <option value="all">All Stores & Warehouses</option>
             {stores.map((s) => (
@@ -331,7 +331,7 @@ const InventoryAssetsDashboard = () => {
           </Button>
 
           <Button
-            bg="#1a73e8"
+            bg="#111111"
             color="white"
             size="sm"
             h="32px"
@@ -340,8 +340,8 @@ const InventoryAssetsDashboard = () => {
             fontSize="12px"
             fontWeight="500"
             leftIcon={<FaRedo fontSize="10px" />}
-            _hover={{ bg: "#1557b0" }}
-            _active={{ bg: "#0d47a1" }}
+            _hover={{ bg: "#262629" }}
+            _active={{ bg: "#111111" }}
             transition="background 0.1s"
             isLoading={loading}
             onClick={fetchDashboardData}
@@ -355,7 +355,7 @@ const InventoryAssetsDashboard = () => {
       <Flex
         mb="20px"
         bg="white"
-        border="1px solid #e8ecf1"
+        border="1px solid #EFEFEF"
         borderRadius="8px"
         p="14px 18px"
         align="center"
@@ -367,29 +367,29 @@ const InventoryAssetsDashboard = () => {
           {/* Total Assets */}
           <Box>
             <Flex align="center" gap="4px">
-              <Box w="4px" h="4px" borderRadius="50%" bg="#1a73e8" />
-              <Text fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.04em">
+              <Box w="4px" h="4px" borderRadius="50%" bg="#111111" />
+              <Text fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.04em">
                 Total Assets
               </Text>
             </Flex>
-            <Text fontSize="15px" fontWeight="600" color="#2c3e50" lineHeight="1.3">
+            <Text fontSize="15px" fontWeight="600" color="#161616" lineHeight="1.3">
               {summary.assets.total_assets.toLocaleString()}
             </Text>
           </Box>
 
-          <Box w="1px" h="26px" bg="#e8ecf1" />
+          <Box w="1px" h="26px" bg="#EFEFEF" />
 
           {/* Asset Valuation */}
           <Box>
-            <Text fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.04em">
+            <Text fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.04em">
               Asset Valuation
             </Text>
-            <Text fontSize="15px" fontWeight="600" color="#1a73e8" lineHeight="1.3">
+            <Text fontSize="15px" fontWeight="600" color="#111111" lineHeight="1.3">
               {formatINR(summary.assets.total_valuation)}
             </Text>
           </Box>
 
-          <Box w="1px" h="26px" bg="#e8ecf1" />
+          <Box w="1px" h="26px" bg="#EFEFEF" />
 
           {/* Stock Units */}
           <Box>
@@ -399,16 +399,16 @@ const InventoryAssetsDashboard = () => {
                 Stock Units
               </Text>
             </Flex>
-            <Text fontSize="15px" fontWeight="600" color="#2c3e50" lineHeight="1.3">
+            <Text fontSize="15px" fontWeight="600" color="#161616" lineHeight="1.3">
               {summary.inventory_stock.total_stock_units.toLocaleString()}
             </Text>
           </Box>
 
-          <Box w="1px" h="26px" bg="#e8ecf1" />
+          <Box w="1px" h="26px" bg="#EFEFEF" />
 
           {/* Inventory Valuation */}
           <Box>
-            <Text fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.04em">
+            <Text fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.04em">
               Stock Valuation
             </Text>
             <Text fontSize="15px" fontWeight="600" color="#15803d" lineHeight="1.3">
@@ -416,27 +416,27 @@ const InventoryAssetsDashboard = () => {
             </Text>
           </Box>
 
-          <Box w="1px" h="26px" bg="#e8ecf1" />
+          <Box w="1px" h="26px" bg="#EFEFEF" />
 
           {/* Bed Occupancy */}
           <Box>
             <Flex align="center" gap="4px">
-              <Box w="4px" h="4px" borderRadius="50%" bg="#7c3aed" />
-              <Text fontSize="10px" fontWeight="600" color="#7c3aed" textTransform="uppercase" letterSpacing="0.04em">
+              <Box w="4px" h="4px" borderRadius="50%" bg="#4A3FD1" />
+              <Text fontSize="10px" fontWeight="600" color="#4A3FD1" textTransform="uppercase" letterSpacing="0.04em">
                 Hospital Beds
               </Text>
             </Flex>
             <HStack spacing="4px">
-              <Text fontSize="15px" fontWeight="600" color="#2c3e50" lineHeight="1.3">
+              <Text fontSize="15px" fontWeight="600" color="#161616" lineHeight="1.3">
                 {summary.locations_and_beds.total_beds}
               </Text>
-              <Text fontSize="11px" color="#7f8c9b">
+              <Text fontSize="11px" color="#969696">
                 ({summary.locations_and_beds.occupancy_rate}% Occupied)
               </Text>
             </HStack>
           </Box>
 
-          <Box w="1px" h="26px" bg="#e8ecf1" />
+          <Box w="1px" h="26px" bg="#EFEFEF" />
 
           {/* Critical Alerts */}
           <Box>
@@ -446,7 +446,7 @@ const InventoryAssetsDashboard = () => {
                 Alerts & Risks
               </Text>
             </Flex>
-            <Text fontSize="15px" fontWeight="600" color={alerts.total_alerts > 0 ? "#dc2626" : "#2c3e50"} lineHeight="1.3">
+            <Text fontSize="15px" fontWeight="600" color={alerts.total_alerts > 0 ? "#dc2626" : "#161616"} lineHeight="1.3">
               {alerts.total_alerts} Pending
             </Text>
           </Box>
@@ -456,7 +456,7 @@ const InventoryAssetsDashboard = () => {
           <Badge bg="#f1f3f4" color="#5f6368" fontSize="11px" px="8px" py="3px" borderRadius="4px">
             Stores: {summary.operations.active_stores}
           </Badge>
-          <Badge bg="#e8f0fe" color="#1a73e8" fontSize="11px" px="8px" py="3px" borderRadius="4px">
+          <Badge bg="#F0EEFE" color="#111111" fontSize="11px" px="8px" py="3px" borderRadius="4px">
             Movements: {summary.operations.total_movements}
           </Badge>
           <Badge bg="#e6f4ea" color="#137333" fontSize="11px" px="8px" py="3px" borderRadius="4px">
@@ -468,11 +468,11 @@ const InventoryAssetsDashboard = () => {
       {/* ── Main Analytical Grid ── */}
       <SimpleGrid columns={{ base: 1, lg: 3 }} spacing="16px" mb="20px">
         {/* Card 1: Asset Fleet Status */}
-        <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" p="16px">
+        <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="16px">
           <Flex justify="space-between" align="center" mb="12px" pb="8px" borderBottom="1px solid #f0f2f5">
             <HStack spacing="8px">
-              <FaCube color="#1a73e8" fontSize="13px" />
-              <Heading fontSize="13px" fontWeight="600" color="#2c3e50">
+              <FaCube color="#111111" fontSize="13px" />
+              <Heading fontSize="13px" fontWeight="600" color="#161616">
                 Asset Status Fleet
               </Heading>
             </HStack>
@@ -481,7 +481,7 @@ const InventoryAssetsDashboard = () => {
               to="/inventory/assets"
               size="xs"
               variant="link"
-              color="#1a73e8"
+              color="#111111"
               fontSize="11.5px"
             >
               View Assets &rarr;
@@ -501,7 +501,7 @@ const InventoryAssetsDashboard = () => {
                     : "gray";
                 const dotColor =
                   item.status === "ASSIGNED"
-                    ? "#1a73e8"
+                    ? "#111111"
                     : item.status === "IN_STORE"
                     ? "#16a34a"
                     : item.status === "IN_MAINTENANCE"
@@ -522,17 +522,17 @@ const InventoryAssetsDashboard = () => {
                     <Flex justify="space-between" fontSize="11.5px" mb="4px">
                       <HStack spacing="5px">
                         <Box w="3px" h="3px" borderRadius="50%" bg={dotColor} />
-                        <Text fontWeight="500" color="#2c3e50">
+                        <Text fontWeight="500" color="#161616">
                           {label}
                         </Text>
                       </HStack>
                       <HStack spacing="8px">
-                        <Text fontSize="10.5px" color="#7f8c9b">
+                        <Text fontSize="10.5px" color="#969696">
                           {formatINR(item.total_valuation)}
                         </Text>
-                        <Text fontWeight="600" color="#2c3e50">
+                        <Text fontWeight="600" color="#161616">
                           {item.count}{" "}
-                          <Text as="span" color="#7f8c9b" fontWeight="400">
+                          <Text as="span" color="#969696" fontWeight="400">
                             ({item.percentage}%)
                           </Text>
                         </Text>
@@ -548,26 +548,26 @@ const InventoryAssetsDashboard = () => {
                 );
               })
             ) : (
-              <Box py="10px" textAlign="center" color="#7f8c9b" fontSize="11.5px">
+              <Box py="10px" textAlign="center" color="#969696" fontSize="11.5px">
                 No asset status data recorded yet.
               </Box>
             )}
           </VStack>
 
           <Flex justify="space-between" align="center" mt="14px" pt="10px" borderTop="1px solid #f0f2f5" fontSize="11.5px">
-            <Text color="#7f8c9b">Total Fleet Value:</Text>
-            <Text fontWeight="600" color="#1a73e8">
+            <Text color="#969696">Total Fleet Value:</Text>
+            <Text fontWeight="600" color="#111111">
               {formatINR(summary.assets.total_valuation)}
             </Text>
           </Flex>
         </Box>
 
         {/* Card 2: Bed Tracking & Location Hierarchy */}
-        <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" p="16px">
+        <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="16px">
           <Flex justify="space-between" align="center" mb="12px" pb="8px" borderBottom="1px solid #f0f2f5">
             <HStack spacing="8px">
-              <FaBed color="#7c3aed" fontSize="13px" />
-              <Heading fontSize="13px" fontWeight="600" color="#2c3e50">
+              <FaBed color="#4A3FD1" fontSize="13px" />
+              <Heading fontSize="13px" fontWeight="600" color="#161616">
                 Bed Capacity & Location Levels
               </Heading>
             </HStack>
@@ -576,7 +576,7 @@ const InventoryAssetsDashboard = () => {
               to="/inventory/assets/movement"
               size="xs"
               variant="link"
-              color="#1a73e8"
+              color="#111111"
               fontSize="11.5px"
             >
               Movements &rarr;
@@ -584,12 +584,12 @@ const InventoryAssetsDashboard = () => {
           </Flex>
 
           {/* Bed Occupancy Meter */}
-          <Box mb="14px" p="10px 12px" bg="#fafbfc" border="1px solid #e8ecf1" borderRadius="6px">
+          <Box mb="14px" p="10px 12px" bg="#fafbfc" border="1px solid #EFEFEF" borderRadius="6px">
             <Flex justify="space-between" align="center" mb="6px">
-              <Text fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase">
+              <Text fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase">
                 Bed Occupancy Rate
               </Text>
-              <Text fontSize="13px" fontWeight="700" color="#7c3aed">
+              <Text fontSize="13px" fontWeight="700" color="#4A3FD1">
                 {summary.locations_and_beds.occupancy_rate}%
               </Text>
             </Flex>
@@ -607,42 +607,42 @@ const InventoryAssetsDashboard = () => {
           </Box>
 
           {/* Location Assignment Levels */}
-          <Text fontSize="10.5px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" mb="6px">
+          <Text fontSize="10.5px" fontWeight="600" color="#969696" textTransform="uppercase" mb="6px">
             Active Assignments by Level
           </Text>
           <VStack spacing="6px" align="stretch">
-            <Flex justify="space-between" align="center" p="6px 8px" bg="#f8f9fb" borderRadius="4px">
+            <Flex justify="space-between" align="center" p="6px 8px" bg="#F1F1F1" borderRadius="4px">
               <HStack spacing="6px">
                 <Box w="3px" h="3px" borderRadius="50%" bg="#2563eb" />
-                <Text fontSize="11.5px" color="#2c3e50">
+                <Text fontSize="11.5px" color="#161616">
                   Room Level Assignments
                 </Text>
               </HStack>
-              <Text fontSize="12px" fontWeight="600" color="#2c3e50">
+              <Text fontSize="12px" fontWeight="600" color="#161616">
                 {summary.locations_and_beds.room_level}
               </Text>
             </Flex>
 
-            <Flex justify="space-between" align="center" p="6px 8px" bg="#f8f9fb" borderRadius="4px">
+            <Flex justify="space-between" align="center" p="6px 8px" bg="#F1F1F1" borderRadius="4px">
               <HStack spacing="6px">
-                <Box w="3px" h="3px" borderRadius="50%" bg="#0d9488" />
-                <Text fontSize="11.5px" color="#2c3e50">
+                <Box w="3px" h="3px" borderRadius="50%" bg="#166534" />
+                <Text fontSize="11.5px" color="#161616">
                   Ward Level Assignments
                 </Text>
               </HStack>
-              <Text fontSize="12px" fontWeight="600" color="#2c3e50">
+              <Text fontSize="12px" fontWeight="600" color="#161616">
                 {summary.locations_and_beds.ward_level}
               </Text>
             </Flex>
 
-            <Flex justify="space-between" align="center" p="6px 8px" bg="#f8f9fb" borderRadius="4px">
+            <Flex justify="space-between" align="center" p="6px 8px" bg="#F1F1F1" borderRadius="4px">
               <HStack spacing="6px">
                 <Box w="3px" h="3px" borderRadius="50%" bg="#6366f1" />
-                <Text fontSize="11.5px" color="#2c3e50">
+                <Text fontSize="11.5px" color="#161616">
                   Floor Level Assignments
                 </Text>
               </HStack>
-              <Text fontSize="12px" fontWeight="600" color="#2c3e50">
+              <Text fontSize="12px" fontWeight="600" color="#161616">
                 {summary.locations_and_beds.floor_level}
               </Text>
             </Flex>
@@ -650,11 +650,11 @@ const InventoryAssetsDashboard = () => {
         </Box>
 
         {/* Card 3: Inventory Health & Stock Risk */}
-        <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" p="16px">
+        <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="16px">
           <Flex justify="space-between" align="center" mb="12px" pb="8px" borderBottom="1px solid #f0f2f5">
             <HStack spacing="8px">
               <FaBoxes color="#16a34a" fontSize="13px" />
-              <Heading fontSize="13px" fontWeight="600" color="#2c3e50">
+              <Heading fontSize="13px" fontWeight="600" color="#161616">
                 Inventory Stock Health
               </Heading>
             </HStack>
@@ -663,7 +663,7 @@ const InventoryAssetsDashboard = () => {
               to="/inventory/stock"
               size="xs"
               variant="link"
-              color="#1a73e8"
+              color="#111111"
               fontSize="11.5px"
             >
               Stock Ledger &rarr;
@@ -709,7 +709,7 @@ const InventoryAssetsDashboard = () => {
 
             <Flex justify="space-between" p="8px 10px" bg="#faf5ff" border="1px solid #e9d5ff" borderRadius="6px">
               <HStack spacing="6px">
-                <FaHistory color="#7c3aed" fontSize="12px" />
+                <FaHistory color="#4A3FD1" fontSize="12px" />
                 <Text fontSize="11.5px" fontWeight="500" color="#6b21a8">
                   Expiring in Next 60 Days
                 </Text>
@@ -721,7 +721,7 @@ const InventoryAssetsDashboard = () => {
           </VStack>
 
           <Flex justify="space-between" align="center" mt="12px" pt="8px" borderTop="1px solid #f0f2f5" fontSize="11.5px">
-            <Text color="#7f8c9b">Total Stock Value:</Text>
+            <Text color="#969696">Total Stock Value:</Text>
             <Text fontWeight="600" color="#15803d">
               {formatINR(summary.inventory_stock.estimated_stock_valuation)}
             </Text>
@@ -732,12 +732,12 @@ const InventoryAssetsDashboard = () => {
       {/* ── Mid Section: Category Distribution & Store-wise Allocation ── */}
       <SimpleGrid columns={{ base: 1, lg: 2 }} spacing="16px" mb="20px">
         {/* Category Valuation Breakdown */}
-        <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" p="16px">
-          <Flex justify="space-between" align="center" mb="12px" pb="8px" borderBottom="1px solid #e8ecf1">
-            <Heading fontSize="13px" fontWeight="600" color="#2c3e50">
+        <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="16px">
+          <Flex justify="space-between" align="center" mb="12px" pb="8px" borderBottom="1px solid #EFEFEF">
+            <Heading fontSize="13px" fontWeight="600" color="#161616">
               Category Distribution (Assets & Inventory)
             </Heading>
-            <Text fontSize="11px" color="#7f8c9b">
+            <Text fontSize="11px" color="#969696">
               {categoryBreakdown.length} Categories
             </Text>
           </Flex>
@@ -746,32 +746,32 @@ const InventoryAssetsDashboard = () => {
             <Table variant="simple" size="sm">
               <Thead bg="#fafbfc">
                 <Tr>
-                  <Th fontSize="10px" color="#7f8c9b" textTransform="uppercase">Category</Th>
-                  <Th fontSize="10px" color="#7f8c9b" textTransform="uppercase" textAlign="center">Assets</Th>
-                  <Th fontSize="10px" color="#7f8c9b" textTransform="uppercase" textAlign="center">Stock Units</Th>
-                  <Th fontSize="10px" color="#7f8c9b" textTransform="uppercase" textAlign="right">Valuation</Th>
+                  <Th fontSize="10px" color="#969696" textTransform="uppercase">Category</Th>
+                  <Th fontSize="10px" color="#969696" textTransform="uppercase" textAlign="center">Assets</Th>
+                  <Th fontSize="10px" color="#969696" textTransform="uppercase" textAlign="center">Stock Units</Th>
+                  <Th fontSize="10px" color="#969696" textTransform="uppercase" textAlign="right">Valuation</Th>
                 </Tr>
               </Thead>
               <Tbody>
                 {categoryBreakdown.length === 0 ? (
                   <Tr>
-                    <Td colSpan={4} textAlign="center" py="16px" fontSize="11.5px" color="#7f8c9b">
+                    <Td colSpan={4} textAlign="center" py="16px" fontSize="11.5px" color="#969696">
                       No category data available.
                     </Td>
                   </Tr>
                 ) : (
                   categoryBreakdown.map((c) => (
-                    <Tr key={c.category_id || c.category_name} _hover={{ bg: "#f8f9fb" }}>
-                      <Td fontSize="12px" fontWeight="500" color="#2c3e50">
+                    <Tr key={c.category_id || c.category_name} _hover={{ bg: "#F1F1F1" }}>
+                      <Td fontSize="12px" fontWeight="500" color="#161616">
                         {c.category_name}
                       </Td>
-                      <Td fontSize="11.5px" color="#1a73e8" fontWeight="600" textAlign="center">
+                      <Td fontSize="11.5px" color="#111111" fontWeight="600" textAlign="center">
                         {c.total_assets}
                       </Td>
                       <Td fontSize="11.5px" color="#16a34a" fontWeight="600" textAlign="center">
                         {c.total_stock_units}
                       </Td>
-                      <Td fontSize="12px" fontWeight="600" color="#2c3e50" textAlign="right">
+                      <Td fontSize="12px" fontWeight="600" color="#161616" textAlign="right">
                         {formatINR(c.combined_valuation)}
                       </Td>
                     </Tr>
@@ -783,15 +783,15 @@ const InventoryAssetsDashboard = () => {
         </Box>
 
         {/* Store-wise Allocation */}
-        <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" p="16px">
-          <Flex justify="space-between" align="center" mb="12px" pb="8px" borderBottom="1px solid #e8ecf1">
+        <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="16px">
+          <Flex justify="space-between" align="center" mb="12px" pb="8px" borderBottom="1px solid #EFEFEF">
             <HStack spacing="6px">
-              <FaWarehouse fontSize="12px" color="#1a73e8" />
-              <Heading fontSize="13px" fontWeight="600" color="#2c3e50">
+              <FaWarehouse fontSize="12px" color="#111111" />
+              <Heading fontSize="13px" fontWeight="600" color="#161616">
                 Store & Warehouse Allocation
               </Heading>
             </HStack>
-            <Text fontSize="11px" color="#7f8c9b">
+            <Text fontSize="11px" color="#969696">
               {storeAllocation.length} Stores
             </Text>
           </Flex>
@@ -800,27 +800,27 @@ const InventoryAssetsDashboard = () => {
             <Table variant="simple" size="sm">
               <Thead bg="#fafbfc">
                 <Tr>
-                  <Th fontSize="10px" color="#7f8c9b" textTransform="uppercase">Store</Th>
-                  <Th fontSize="10px" color="#7f8c9b" textTransform="uppercase">Type</Th>
-                  <Th fontSize="10px" color="#7f8c9b" textTransform="uppercase" textAlign="center">Assets</Th>
-                  <Th fontSize="10px" color="#7f8c9b" textTransform="uppercase" textAlign="center">Stock</Th>
-                  <Th fontSize="10px" color="#7f8c9b" textTransform="uppercase" textAlign="right">Valuation</Th>
+                  <Th fontSize="10px" color="#969696" textTransform="uppercase">Store</Th>
+                  <Th fontSize="10px" color="#969696" textTransform="uppercase">Type</Th>
+                  <Th fontSize="10px" color="#969696" textTransform="uppercase" textAlign="center">Assets</Th>
+                  <Th fontSize="10px" color="#969696" textTransform="uppercase" textAlign="center">Stock</Th>
+                  <Th fontSize="10px" color="#969696" textTransform="uppercase" textAlign="right">Valuation</Th>
                 </Tr>
               </Thead>
               <Tbody>
                 {storeAllocation.length === 0 ? (
                   <Tr>
-                    <Td colSpan={5} textAlign="center" py="16px" fontSize="11.5px" color="#7f8c9b">
+                    <Td colSpan={5} textAlign="center" py="16px" fontSize="11.5px" color="#969696">
                       No stores registered.
                     </Td>
                   </Tr>
                 ) : (
                   storeAllocation.map((s) => (
-                    <Tr key={s.store_id} _hover={{ bg: "#f8f9fb" }}>
-                      <Td fontSize="12px" fontWeight="500" color="#2c3e50">
+                    <Tr key={s.store_id} _hover={{ bg: "#F1F1F1" }}>
+                      <Td fontSize="12px" fontWeight="500" color="#161616">
                         {s.store_name}
                         {s.store_code && (
-                          <Text as="span" fontSize="10.5px" color="#7f8c9b" ml="4px">
+                          <Text as="span" fontSize="10.5px" color="#969696" ml="4px">
                             ({s.store_code})
                           </Text>
                         )}
@@ -828,13 +828,13 @@ const InventoryAssetsDashboard = () => {
                       <Td fontSize="11px" color="#5f6b7a">
                         {s.store_type}
                       </Td>
-                      <Td fontSize="11.5px" color="#1a73e8" fontWeight="600" textAlign="center">
+                      <Td fontSize="11.5px" color="#111111" fontWeight="600" textAlign="center">
                         {s.total_assets}
                       </Td>
                       <Td fontSize="11.5px" color="#16a34a" fontWeight="600" textAlign="center">
                         {s.total_stock_units}
                       </Td>
-                      <Td fontSize="12px" fontWeight="600" color="#2c3e50" textAlign="right">
+                      <Td fontSize="12px" fontWeight="600" color="#161616" textAlign="right">
                         {formatINR(s.asset_valuation + s.stock_valuation)}
                       </Td>
                     </Tr>
@@ -849,11 +849,11 @@ const InventoryAssetsDashboard = () => {
       {/* ── Bottom Section: Recent Feeds & Critical Alerts ── */}
       <SimpleGrid columns={{ base: 1, lg: 3 }} spacing="16px">
         {/* Recent Asset Movements Feed */}
-        <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" p="16px">
-          <Flex justify="space-between" align="center" mb="12px" pb="8px" borderBottom="1px solid #e8ecf1">
+        <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="16px">
+          <Flex justify="space-between" align="center" mb="12px" pb="8px" borderBottom="1px solid #EFEFEF">
             <HStack spacing="6px">
-              <FaExchangeAlt fontSize="12px" color="#1a73e8" />
-              <Heading fontSize="13px" fontWeight="600" color="#2c3e50">
+              <FaExchangeAlt fontSize="12px" color="#111111" />
+              <Heading fontSize="13px" fontWeight="600" color="#161616">
                 Recent Asset Movements
               </Heading>
             </HStack>
@@ -862,7 +862,7 @@ const InventoryAssetsDashboard = () => {
               to="/inventory/assets/movement"
               size="xs"
               variant="link"
-              color="#1a73e8"
+              color="#111111"
               fontSize="11.5px"
             >
               All Movements &rarr;
@@ -871,7 +871,7 @@ const InventoryAssetsDashboard = () => {
 
           <VStack spacing="8px" align="stretch">
             {recentMovements.length === 0 ? (
-              <Box py="20px" textAlign="center" fontSize="12px" color="#7f8c9b">
+              <Box py="20px" textAlign="center" fontSize="12px" color="#969696">
                 No recent movements logged.
               </Box>
             ) : (
@@ -880,16 +880,16 @@ const InventoryAssetsDashboard = () => {
                   key={m.movement_id}
                   p="8px 10px"
                   bg="#fafbfc"
-                  border="1px solid #e8ecf1"
+                  border="1px solid #EFEFEF"
                   borderRadius="6px"
-                  _hover={{ bg: "#f0f7ff", borderColor: "#c2e0ff" }}
+                  _hover={{ bg: "#F0EEFE", borderColor: "#c2e0ff" }}
                   transition="all 0.1s"
                   cursor="pointer"
                   onClick={() => navigate(`/inventory/assets/movement?asset_id=${m.asset_id}&hospital_id=${hospital_id}`)}
                 >
                   <Flex justify="space-between" align="center">
                     <HStack spacing="6px">
-                      <Text fontSize="12px" fontWeight="600" color="#1a73e8">
+                      <Text fontSize="12px" fontWeight="600" color="#111111">
                         {m.asset_code}
                       </Text>
                       {m.is_bed && (
@@ -898,17 +898,17 @@ const InventoryAssetsDashboard = () => {
                         </Badge>
                       )}
                     </HStack>
-                    <Text fontSize="10.5px" color="#7f8c9b">
+                    <Text fontSize="10.5px" color="#969696">
                       {formatDate(m.created_at)}
                     </Text>
                   </Flex>
-                  <Text fontSize="11.5px" color="#2c3e50" mt="2px" noOfLines={1}>
+                  <Text fontSize="11.5px" color="#161616" mt="2px" noOfLines={1}>
                     {m.item_name}
                   </Text>
                   <HStack spacing="4px" mt="3px" fontSize="11px" color="#5f6b7a">
                     <Text noOfLines={1}>
                       {m.from_room || m.from_building || "Stock"} &rarr;{" "}
-                      <Text as="span" fontWeight="600" color="#2c3e50">
+                      <Text as="span" fontWeight="600" color="#161616">
                         {m.to_room || m.to_ward || m.to_building || "Unassigned"}
                       </Text>
                     </Text>
@@ -920,22 +920,22 @@ const InventoryAssetsDashboard = () => {
         </Box>
 
         {/* Recent GRN Inward Register */}
-        <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" p="16px">
-          <Flex justify="space-between" align="center" mb="12px" pb="8px" borderBottom="1px solid #e8ecf1">
+        <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="16px">
+          <Flex justify="space-between" align="center" mb="12px" pb="8px" borderBottom="1px solid #EFEFEF">
             <HStack spacing="6px">
               <FaFileInvoice fontSize="12px" color="#16a34a" />
-              <Heading fontSize="13px" fontWeight="600" color="#2c3e50">
+              <Heading fontSize="13px" fontWeight="600" color="#161616">
                 Recent Inward Receipts (GRN)
               </Heading>
             </HStack>
-            <Text fontSize="11px" color="#7f8c9b">
+            <Text fontSize="11px" color="#969696">
               Last {recentGRNs.length} Inwards
             </Text>
           </Flex>
 
           <VStack spacing="8px" align="stretch">
             {recentGRNs.length === 0 ? (
-              <Box py="20px" textAlign="center" fontSize="12px" color="#7f8c9b">
+              <Box py="20px" textAlign="center" fontSize="12px" color="#969696">
                 No GRN receipts found.
               </Box>
             ) : (
@@ -944,25 +944,25 @@ const InventoryAssetsDashboard = () => {
                   key={g.grn_id}
                   p="8px 10px"
                   bg="#fafbfc"
-                  border="1px solid #e8ecf1"
+                  border="1px solid #EFEFEF"
                   borderRadius="6px"
                 >
                   <Flex justify="space-between" align="center">
                     <Text fontSize="12px" fontWeight="600" color="#15803d">
                       {g.grn_id}
                     </Text>
-                    <Text fontSize="10.5px" color="#7f8c9b">
+                    <Text fontSize="10.5px" color="#969696">
                       {formatDate(g.grn_date || g.created_at)}
                     </Text>
                   </Flex>
-                  <Text fontSize="11.5px" color="#2c3e50" mt="2px">
+                  <Text fontSize="11.5px" color="#161616" mt="2px">
                     Vendor: {g.vendor_name || "Direct Purchase"}
                   </Text>
                   <Flex justify="space-between" align="center" mt="3px" fontSize="11px">
-                    <Text color="#7f8c9b">
+                    <Text color="#969696">
                       Inv #{g.invoice_number || "—"} ({g.line_items_count} items)
                     </Text>
-                    <Text fontWeight="600" color="#2c3e50">
+                    <Text fontWeight="600" color="#161616">
                       {formatINR(g.total_inward_amount)}
                     </Text>
                   </Flex>
@@ -973,11 +973,11 @@ const InventoryAssetsDashboard = () => {
         </Box>
 
         {/* Critical Alerts & Reorder Reminders */}
-        <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" p="16px">
-          <Flex justify="space-between" align="center" mb="12px" pb="8px" borderBottom="1px solid #e8ecf1">
+        <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="16px">
+          <Flex justify="space-between" align="center" mb="12px" pb="8px" borderBottom="1px solid #EFEFEF">
             <HStack spacing="6px">
               <FaExclamationTriangle fontSize="12px" color="#dc2626" />
-              <Heading fontSize="13px" fontWeight="600" color="#2c3e50">
+              <Heading fontSize="13px" fontWeight="600" color="#161616">
                 Critical Inventory Alerts
               </Heading>
             </HStack>

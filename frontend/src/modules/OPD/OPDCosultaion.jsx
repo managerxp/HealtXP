@@ -37,8 +37,8 @@ const getInitials = (name) => {
 };
 
 const getAvatarColor = (name) => {
-  if (!name) return '#7f8c9b';
-  const colors = ['#1a73e8', '#0d9488', '#7c3aed', '#0891b2', '#4f46e5', '#db2777'];
+  if (!name) return '#969696';
+  const colors = ['#111111', '#166534', '#4A3FD1', '#0891b2', '#4f46e5', '#db2777'];
   let hash = 0;
   for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
   return colors[Math.abs(hash) % colors.length];
@@ -198,10 +198,10 @@ const OPDConsultationPage = () => {
 
   if (authLoading) {
     return (
-      <Flex justify="center" align="center" minH="100vh" bg="#F8FAFC">
+      <Flex justify="center" align="center" minH="100vh" bg="#F1F1F1">
         <VStack spacing={4}>
-          <Spinner size="xl" color="#1a73e8" thickness="4px" />
-          <Text color="#7f8c9b" fontSize="12px">Verifying credentials...</Text>
+          <Spinner size="xl" color="#111111" thickness="4px" />
+          <Text color="#969696" fontSize="12px">Verifying credentials...</Text>
         </VStack>
       </Flex>
     );
@@ -209,7 +209,7 @@ const OPDConsultationPage = () => {
 
   if (!isAuthenticated) {
     return (
-      <Flex justify="center" align="center" minH="100vh" bg="#F8FAFC">
+      <Flex justify="center" align="center" minH="100vh" bg="#F1F1F1">
         <Alert status="warning" borderRadius="8px" maxW="md" border="1px solid #fef3c7" bg="#fffbeb">
           <AlertIcon color="#d97706" />
           <Text fontSize="12.5px" color="#5f6b7a">Please log in to access consultations</Text>
@@ -226,7 +226,7 @@ const OPDConsultationPage = () => {
       {/* ===== HEADER ===== */}
       <Box className="opd-header" 
         bg="white" 
-        borderBottom="1px solid #e8ecf1" 
+        borderBottom="1px solid #EFEFEF" 
         py="20px" 
         px="24px"
          
@@ -237,14 +237,14 @@ const OPDConsultationPage = () => {
           <Flex justify="space-between" align="center" mb="16px">
             <Box>
               <Flex align="center" gap="10px" mb="4px">
-                <Heading as="h1" fontSize="18px" fontWeight="600" color="#2c3e50" lineHeight="1.2">
+                <Heading as="h1" fontSize="18px" fontWeight="600" color="#161616" lineHeight="1.2">
                   OPD Consultation Queue
                 </Heading>
-                <Flex bg="#e8f0fe" borderRadius="6px" px="8px" py="2px" align="center" h="20px">
-                  <Text fontSize="11px" fontWeight="600" color="#1a73e8">{visits.length}</Text>
+                <Flex bg="#F0EEFE" borderRadius="6px" px="8px" py="2px" align="center" h="20px">
+                  <Text fontSize="11px" fontWeight="600" color="#111111">{visits.length}</Text>
                 </Flex>
               </Flex>
-              <Text fontSize="12px" color="#7f8c9b">Welcome back, Dr. {doctorName}. Manage your pending consultations below.</Text>
+              <Text fontSize="12px" color="#969696">Welcome back, Dr. {doctorName}. Manage your pending consultations below.</Text>
             </Box>
             <Button 
               variant="outline" 
@@ -254,8 +254,8 @@ const OPDConsultationPage = () => {
               borderRadius="6px" 
               fontSize="12px" 
               fontWeight="500" 
-              borderColor="#1a73e8" 
-              color="#1a73e8"
+              borderColor="#111111" 
+              color="#111111"
               _hover={{ bg: "#f5f7fa" }}
               onClick={refreshData}
               isLoading={loading}
@@ -266,7 +266,7 @@ const OPDConsultationPage = () => {
           </Flex>
 
           {/* Search Bar */}
-          <Flex gap="12px" align="center" bg="white" border="1px solid #e8ecf1" borderRadius="8px" px="14px" py="10px">
+          <Flex gap="12px" align="center" bg="white" border="1px solid #EFEFEF" borderRadius="8px" px="14px" py="10px">
             <Text fontSize="12px" color="#b0b8c4">⌕</Text>
             <Input
               placeholder="Search by Name, UMR, Visit ID, or Complaint..."
@@ -276,17 +276,17 @@ const OPDConsultationPage = () => {
               onBlur={() => setSearchFocused(false)}
               variant="unstyled"
               fontSize="12.5px"
-              color="#2c3e50"
+              color="#161616"
               _placeholder={{ color: "#b0b8c4" }}
               flex="1"
             />
             {searchTerm && (
-              <Box as="button" w="16px" h="16px" borderRadius="4px" bg="#e8ecf1" color="#7f8c9b" fontSize="10px" fontWeight="700" display="flex" alignItems="center" justifyContent="center" cursor="pointer" border="none" onClick={() => setSearchTerm("")} _hover={{ bg: "#d0d5dd" }}>
+              <Box as="button" w="16px" h="16px" borderRadius="4px" bg="#EFEFEF" color="#969696" fontSize="10px" fontWeight="700" display="flex" alignItems="center" justifyContent="center" cursor="pointer" border="none" onClick={() => setSearchTerm("")} _hover={{ bg: "#d0d5dd" }}>
                 ×
               </Box>
             )}
-            <Box w="1px" h="20px" bg="#e8ecf1" />
-            <Text fontSize="11px" color="#7f8c9b" whiteSpace="nowrap">{filteredVisits.length} of {visits.length}</Text>
+            <Box w="1px" h="20px" bg="#EFEFEF" />
+            <Text fontSize="11px" color="#969696" whiteSpace="nowrap">{filteredVisits.length} of {visits.length}</Text>
           </Flex>
         </Container>
       </Box>
@@ -301,13 +301,13 @@ const OPDConsultationPage = () => {
               <Flex justify="space-between" align="center" gap="12px" wrap="wrap">
                 <HStack spacing="12px">
                   <MiniStat icon={FiUser} label="Total" value={stats.total} color="#5f6b7a" />
-                  <MiniStat icon={FiActivity} label="New" value={stats.new} color="#1a73e8" />
-                  <MiniStat icon={FiClock} label="Follow-up" value={stats.followup} color="#7c3aed" />
-                  <MiniStat icon={FaNotesMedical} label="With Notes" value={stats.with_notes} color="#0d9488" />
+                  <MiniStat icon={FiActivity} label="New" value={stats.new} color="#111111" />
+                  <MiniStat icon={FiClock} label="Follow-up" value={stats.followup} color="#4A3FD1" />
+                  <MiniStat icon={FaNotesMedical} label="With Notes" value={stats.with_notes} color="#166534" />
                 </HStack>
                 
                 <HStack spacing="8px">
-                  <Text fontSize="11px" color="#7f8c9b" fontWeight="500">Sort by:</Text>
+                  <Text fontSize="11px" color="#969696" fontWeight="500">Sort by:</Text>
                   <SortButton active={sortBy === 'time'} onClick={() => setSortBy('time')}>Time</SortButton>
                   <SortButton active={sortBy === 'name'} onClick={() => setSortBy('name')}>Name</SortButton>
                   <SortButton active={sortBy === 'visit_type'} onClick={() => setSortBy('visit_type')}>Type</SortButton>
@@ -329,7 +329,7 @@ const OPDConsultationPage = () => {
           {loading && (
             <VStack spacing="12px" align="stretch">
               {[1, 2, 3, 4].map(i => (
-                <Box key={i} bg="white" border="1px solid #e8ecf1" borderRadius="8px" p="16px">
+                <Box key={i} bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="16px">
                   <Flex gap="12px" align="center">
                     <Skeleton borderRadius="6px" boxSize="40px" />
                     <Skeleton borderRadius="full" boxSize="40px" />
@@ -354,8 +354,8 @@ const OPDConsultationPage = () => {
 
           {/* Empty States */}
           {!loading && filteredVisits.length === 0 && (
-            <Flex direction="column" align="center" justify="center" py="80px" bg="white" border="1px solid #e8ecf1" borderRadius="8px">
-              <Box w="48px" h="48px" borderRadius="12px" bg="#f5f7fa" border="1px solid #e8ecf1" display="flex" alignItems="center" justifyContent="center" mb="12px">
+            <Flex direction="column" align="center" justify="center" py="80px" bg="white" border="1px solid #EFEFEF" borderRadius="8px">
+              <Box w="48px" h="48px" borderRadius="12px" bg="#f5f7fa" border="1px solid #EFEFEF" display="flex" alignItems="center" justifyContent="center" mb="12px">
                 <Icon as={searchTerm ? FiSearch : FaUserInjured} boxSize={5} color="#b0b8c4" />
               </Box>
               <Text fontSize="13px" fontWeight="500" color="#5f6b7a" mb="4px">
@@ -368,7 +368,7 @@ const OPDConsultationPage = () => {
                 }
               </Text>
               {searchTerm && (
-                <Button mt="16px" size="sm" h="32px" px="14px" variant="outline" borderColor="#1a73e8" color="#1a73e8" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#f5f7fa" }} onClick={() => setSearchTerm('')}>
+                <Button mt="16px" size="sm" h="32px" px="14px" variant="outline" borderColor="#111111" color="#111111" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#f5f7fa" }} onClick={() => setSearchTerm('')}>
                   Clear Search
                 </Button>
               )}
@@ -382,9 +382,9 @@ const OPDConsultationPage = () => {
 
 // --- Mini Stat Chip ---
 const MiniStat = ({ icon, label, value, color }) => (
-  <HStack spacing="8px" bg="white" px="12px" py="8px" borderRadius="6px" border="1px solid #e8ecf1" flexShrink="0">
+  <HStack spacing="8px" bg="white" px="12px" py="8px" borderRadius="6px" border="1px solid #EFEFEF" flexShrink="0">
     <Icon as={icon} size={12} color={color} />
-    <Text fontSize="10px" color="#7f8c9b" fontWeight="600" textTransform="uppercase">{label}</Text>
+    <Text fontSize="10px" color="#969696" fontWeight="600" textTransform="uppercase">{label}</Text>
     <Text fontSize="12px" color={color} fontWeight="700">{value}</Text>
   </HStack>
 );
@@ -396,13 +396,13 @@ const SortButton = ({ children, active, onClick }) => (
     h="28px"
     px="10px"
     variant={active ? 'solid' : 'outline'}
-    bg={active ? '#1a73e8' : 'white'}
+    bg={active ? '#111111' : 'white'}
     color={active ? 'white' : '#5f6b7a'}
-    borderColor={active ? '#1a73e8' : '#e8ecf1'}
+    borderColor={active ? '#111111' : '#EFEFEF'}
     borderRadius="6px"
     fontWeight="500"
     fontSize="11px"
-    _hover={active ? { bg: '#1557b0' } : { bg: '#f8f9fb' }}
+    _hover={active ? { bg: '#262629' } : { bg: '#f8f9fb' }}
     onClick={onClick}
   >
     {children}
@@ -423,7 +423,7 @@ const VisitCard = ({ item, index }) => {
       <Box
         bg="white"
         borderRadius="8px"
-        border="1px solid #e8ecf1"
+        border="1px solid #EFEFEF"
         overflow="hidden"
         transition="border-color 0.2s ease"
         _hover={{
@@ -448,17 +448,17 @@ const VisitCard = ({ item, index }) => {
 
           <Box flex="1" minW={0}>
             <Flex align="center" gap="8px" mb="4px" flexWrap="wrap">
-              <Text fontSize="12.5px" fontWeight="600" color="#2c3e50" noOfLines={1}>
+              <Text fontSize="12.5px" fontWeight="600" color="#161616" noOfLines={1}>
                 {patientName}
               </Text>
               <Flex 
-                bg={item.visit_type === 'new' ? '#e8f0fe' : '#f5f3ff'} 
+                bg={item.visit_type === 'new' ? '#F0EEFE' : '#f5f3ff'} 
                 borderRadius="4px" 
                 px="6px" 
                 py="2px" 
                 align="center"
               >
-                <Text fontSize="10px" fontWeight="600" color={item.visit_type === 'new' ? '#1a73e8' : '#7c3aed'}>
+                <Text fontSize="10px" fontWeight="600" color={item.visit_type === 'new' ? '#111111' : '#4A3FD1'}>
                   {item.visit_type?.toUpperCase() || 'NEW'}
                 </Text>
               </Flex>
@@ -469,13 +469,13 @@ const VisitCard = ({ item, index }) => {
                 py="2px" 
                 align="center"
               >
-                <Text fontSize="10px" fontWeight="600" color="#0d9488">
+                <Text fontSize="10px" fontWeight="600" color="#166534">
                   UMR: {item.umr_no || 'N/A'}
                 </Text>
               </Flex>
             </Flex>
 
-            <HStack spacing="6px" fontSize="11px" color="#7f8c9b" flexWrap="wrap">
+            <HStack spacing="6px" fontSize="11px" color="#969696" flexWrap="wrap">
               <Text fontWeight="500">ID: {item.visit_id}</Text>
               <Text color="#d0d5dd">•</Text>
               <Text>{item.age || '—'} yrs, {item.gender || '—'}</Text>
@@ -484,7 +484,7 @@ const VisitCard = ({ item, index }) => {
             </HStack>
 
             <Text fontSize="11.5px" color="#5f6b7a" mt="6px" noOfLines={1}>
-              <Text as="span" fontWeight="600" color="#7f8c9b">CC: </Text>
+              <Text as="span" fontWeight="600" color="#969696">CC: </Text>
               {item.cheif_complaint || 'No complaint recorded'}
             </Text>
           </Box>
@@ -493,14 +493,14 @@ const VisitCard = ({ item, index }) => {
           <VStack spacing="4px" align="flex-end" flexShrink="0">
             <HStack spacing="4px">
               <Icon as={FiClock} size={10} color="#b0b8c4" />
-              <Text fontSize="11px" color="#7f8c9b" fontWeight="500" whiteSpace="nowrap">
+              <Text fontSize="11px" color="#969696" fontWeight="500" whiteSpace="nowrap">
                 {formatTime(item.created_at)}
               </Text>
             </HStack>
             {hasNotes && (
               <HStack spacing="4px">
-                <Icon as={FaNotesMedical} size={10} color="#1a73e8" />
-                <Text fontSize="10px" color="#1a73e8" fontWeight="600">
+                <Icon as={FaNotesMedical} size={10} color="#111111" />
+                <Text fontSize="10px" color="#111111" fontWeight="600">
                   {item.nurse_notes.length} Note{item.nurse_notes.length > 1 ? 's' : ''}
                 </Text>
               </HStack>
@@ -521,7 +521,7 @@ const VisitCard = ({ item, index }) => {
           <Fade in>
             <Box
               bg="#fafbfc"
-              borderTop="1px solid #e8ecf1"
+              borderTop="1px solid #EFEFEF"
               px="20px"
               py="16px"
               onClick={(e) => e.stopPropagation()}
@@ -535,29 +535,29 @@ const VisitCard = ({ item, index }) => {
 
               {item.pre_diagnosis && (
                 <Box mb="12px">
-                  <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" mb="4px" fontWeight="600">Pre-Diagnosis</Text>
-                  <Text fontSize="12px" color="#2c3e50" bg="white" p="8px" borderRadius="6px" border="1px solid #e8ecf1">{item.pre_diagnosis}</Text>
+                  <Text fontSize="10px" color="#969696" textTransform="uppercase" letterSpacing="0.06em" mb="4px" fontWeight="600">Pre-Diagnosis</Text>
+                  <Text fontSize="12px" color="#161616" bg="white" p="8px" borderRadius="6px" border="1px solid #EFEFEF">{item.pre_diagnosis}</Text>
                 </Box>
               )}
 
               {item.diagnosis && (
                 <Box mb="12px">
-                  <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" mb="4px" fontWeight="600">Diagnosis</Text>
-                  <Text fontSize="12px" color="#2c3e50" bg="white" p="8px" borderRadius="6px" border="1px solid #e8ecf1">{item.diagnosis}</Text>
+                  <Text fontSize="10px" color="#969696" textTransform="uppercase" letterSpacing="0.06em" mb="4px" fontWeight="600">Diagnosis</Text>
+                  <Text fontSize="12px" color="#161616" bg="white" p="8px" borderRadius="6px" border="1px solid #EFEFEF">{item.diagnosis}</Text>
                 </Box>
               )}
 
               {latestNote && (
                 <Box
                   bg="white"
-                  border="1px solid #e8ecf1"
+                  border="1px solid #EFEFEF"
                   borderRadius="6px"
                   p="12px"
                   mb="16px"
                 >
                   <Flex align="center" gap="8px" mb="8px">
-                    <Icon as={FaNotesMedical} size={12} color="#1a73e8" />
-                    <Text fontSize="10px" fontWeight="600" color="#1a73e8" textTransform="uppercase" letterSpacing="0.06em">
+                    <Icon as={FaNotesMedical} size={12} color="#111111" />
+                    <Text fontSize="10px" fontWeight="600" color="#111111" textTransform="uppercase" letterSpacing="0.06em">
                       Latest Nurse Note
                     </Text>
                     <Text fontSize="10px" color="#b0b8c4" ml="auto">
@@ -572,12 +572,12 @@ const VisitCard = ({ item, index }) => {
 
               {hasNotes && item.nurse_notes.length > 1 && (
                 <Box mb="16px">
-                  <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" mb="8px" fontWeight="600">
+                  <Text fontSize="10px" color="#969696" textTransform="uppercase" letterSpacing="0.06em" mb="8px" fontWeight="600">
                     Previous Notes ({item.nurse_notes.length - 1})
                   </Text>
                   <VStack align="stretch" spacing="8px" maxH="140px" overflowY="auto" pr="4px">
                     {item.nurse_notes.slice(0, -1).map((note, i) => (
-                      <HStack key={i} spacing="8px" bg="white" p="8px" borderRadius="6px" border="1px solid #e8ecf1" align="start">
+                      <HStack key={i} spacing="8px" bg="white" p="8px" borderRadius="6px" border="1px solid #EFEFEF" align="start">
                         <Box w="4px" h="4px" borderRadius="50%" bg="#b0b8c4" flexShrink="0" mt="4px" />
                         <Text fontSize="11.5px" color="#5f6b7a" flex="1" noOfLines={2}>{note.text}</Text>
                         <Text fontSize="10px" color="#b0b8c4" flexShrink="0" whiteSpace="nowrap">
@@ -589,13 +589,13 @@ const VisitCard = ({ item, index }) => {
                 </Box>
               )}
 
-              <Flex justify="flex-end" gap="8px" pt="8px" borderTop="1px solid #e8ecf1">
+              <Flex justify="flex-end" gap="8px" pt="8px" borderTop="1px solid #EFEFEF">
                 <Button
                   size="sm"
                   h="32px"
                   px="14px"
                   variant="outline"
-                  borderColor="#e8ecf1"
+                  borderColor="#EFEFEF"
                   color="#5f6b7a"
                   borderRadius="6px"
                   fontSize="12px"
@@ -610,12 +610,12 @@ const VisitCard = ({ item, index }) => {
                   size="sm"
                   h="32px"
                   px="16px"
-                  bg="#1a73e8"
+                  bg="#111111"
                   color="white"
                   borderRadius="6px"
                   fontSize="12px"
                   fontWeight="500"
-                  _hover={{ bg: '#1557b0' }}
+                  _hover={{ bg: '#262629' }}
                   leftIcon={<Icon as={FaStethoscope} size={12} />}
                   onClick={() => navigate(`/OPD-start-examination/${item.visit_id}`)}
                 >
@@ -633,10 +633,10 @@ const VisitCard = ({ item, index }) => {
 // --- Info Block ---
 const InfoBlock = ({ label, value }) => (
   <Box>
-    <Text fontSize="10px" color="#7f8c9b" fontWeight="600" textTransform="uppercase" letterSpacing="0.06em" mb="4px">
+    <Text fontSize="10px" color="#969696" fontWeight="600" textTransform="uppercase" letterSpacing="0.06em" mb="4px">
       {label}
     </Text>
-    <Text fontSize="12px" color="#2c3e50" fontWeight="500">
+    <Text fontSize="12px" color="#161616" fontWeight="500">
       {value}
     </Text>
   </Box>

@@ -69,8 +69,8 @@ const AddEmployee = () => {
         <Box
           w="24px"
           h="24px"
-          border="2.5px solid #e8ecf1"
-          borderTopColor="#1a73e8"
+          border="2.5px solid #EFEFEF"
+          borderTopColor="#111111"
           borderRadius="50%"
           animation="spin 0.6s linear infinite"
           sx={{
@@ -89,32 +89,32 @@ const AddEmployee = () => {
         align="center"
         mb="20px"
         pb="16px"
-        borderBottom="1px solid #e8ecf1"
+        borderBottom="1px solid #EFEFEF"
       >
         <Box>
           <Flex align="center" gap="10px" mb="4px">
             <Heading
               fontSize="18px"
               fontWeight="600"
-              color="#2c3e50"
+              color="#161616"
               lineHeight="1.2"
             >
               Add New {role === "doctor" ? "Doctor" : "Staff Member"}
             </Heading>
             <Flex
-              bg="#e8f0fe"
+              bg="#F0EEFE"
               borderRadius="6px"
               px="8px"
               py="2px"
               align="center"
               h="20px"
             >
-              <Text fontSize="11px" fontWeight="600" color="#1a73e8">
+              <Text fontSize="11px" fontWeight="600" color="#111111">
                 Step {Math.max(1, currentStepIndex + 1)} of {steps.length}
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#7f8c9b">
+          <Text fontSize="12px" color="#969696">
             Register an employee record with employment details, roles, credentials, and banking data
           </Text>
         </Box>
@@ -142,7 +142,7 @@ const AddEmployee = () => {
       {/* ── Stepper Navigation ── */}
       <Box
         bg="white"
-        border="1px solid #e8ecf1"
+        border="1px solid #EFEFEF"
         borderRadius="8px"
         p="12px 16px"
         mb="20px"
@@ -163,10 +163,10 @@ const AddEmployee = () => {
                   py="4px"
                   px="8px"
                   borderRadius="6px"
-                  bg={isCurrent ? "#e8f0fe" : "transparent"}
+                  bg={isCurrent ? "#F0EEFE" : "transparent"}
                   transition="all 0.15s ease"
                   _hover={{
-                    bg: isCurrent ? "#e8f0fe" : "#f8f9fb",
+                    bg: isCurrent ? "#F0EEFE" : "#F1F1F1",
                   }}
                 >
                   <Flex
@@ -179,12 +179,12 @@ const AddEmployee = () => {
                     fontWeight="600"
                     bg={
                       isCurrent
-                        ? "#1a73e8"
+                        ? "#111111"
                         : isCompleted
                         ? "#27ae60"
                         : "#f0f2f5"
                     }
-                    color={isCurrent || isCompleted ? "white" : "#7f8c9b"}
+                    color={isCurrent || isCompleted ? "white" : "#969696"}
                     flexShrink={0}
                   >
                     {isCompleted ? (
@@ -199,10 +199,10 @@ const AddEmployee = () => {
                     fontWeight={isCurrent ? "600" : "500"}
                     color={
                       isCurrent
-                        ? "#1a73e8"
+                        ? "#111111"
                         : isCompleted
-                        ? "#2c3e50"
-                        : "#7f8c9b"
+                        ? "#161616"
+                        : "#969696"
                     }
                     whiteSpace="nowrap"
                     lineHeight="1.2"
@@ -216,7 +216,7 @@ const AddEmployee = () => {
                     flex="1"
                     h="1px"
                     mx="8px"
-                    bg={currentStepIndex > index ? "#27ae60" : "#e8ecf1"}
+                    bg={currentStepIndex > index ? "#27ae60" : "#EFEFEF"}
                     transition="background 0.2s"
                   />
                 )}
@@ -229,7 +229,7 @@ const AddEmployee = () => {
       {/* ── Step Content Card ── */}
       <Box
         bg="white"
-        border="1px solid #e8ecf1"
+        border="1px solid #EFEFEF"
         borderRadius="8px"
         p={{ base: "16px", md: "24px" }}
       >

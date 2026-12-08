@@ -463,7 +463,7 @@ export default function ScheduleProcedure() {
   if (loading) return <LoadingSpinner />;
 
   return (
-    <Box minH="100vh" bg="#F8FAFC">
+    <Box minH="100vh" bg="#F1F1F1">
       {/* Header */}
       <Box bg="white" borderBottom="1px solid" borderColor="gray.100" position="sticky" top={0} zIndex={10}>
         <Box maxW="1400px" mx="auto" px={6} py={6}>
@@ -544,7 +544,7 @@ export default function ScheduleProcedure() {
                               control: (base) => ({
                                 ...base,
                                 borderRadius: "12px",
-                                borderColor: "#E2E8F0",
+                                borderColor: "#E5E5E5",
                                 "&:hover": { borderColor: "#667eea" },
                               }),
                               menu: (base) => ({
@@ -719,7 +719,7 @@ export default function ScheduleProcedure() {
                                           control: (base) => ({
                                             ...base,
                                             borderRadius: "8px",
-                                            borderColor: "#E2E8F0",
+                                            borderColor: "#E5E5E5",
                                             minHeight: "32px",
                                             "&:hover": { borderColor: "#667eea" },
                                           }),
@@ -832,7 +832,7 @@ export default function ScheduleProcedure() {
                               control: (base) => ({
                                 ...base,
                                 borderRadius: "8px",
-                                borderColor: "#E2E8F0",
+                                borderColor: "#E5E5E5",
                                 minHeight: "36px",
                               }),
                               menu: (base) => ({
@@ -898,7 +898,7 @@ export default function ScheduleProcedure() {
 
           <ModalBody py={4}>
             <VStack spacing={4} align="stretch">
-              <Box bg="#F8FAFC" p={4} borderRadius="xl">
+              <Box bg="#F1F1F1" p={4} borderRadius="xl">
                 <Text fontSize="xs" fontWeight="600" color="gray.500" mb={3} letterSpacing="wider">
                   SESSION INFORMATION
                 </Text>
@@ -952,7 +952,7 @@ export default function ScheduleProcedure() {
                     control: (base) => ({
                       ...base,
                       borderRadius: "8px",
-                      borderColor: "#E2E8F0",
+                      borderColor: "#E5E5E5",
                     }),
                     menu: (base) => ({
                       ...base,

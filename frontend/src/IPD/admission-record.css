@@ -1,6 +1,400 @@
-.ir-layout{display:grid;grid-template-columns:166px minmax(0,1fr);align-items:start;gap:clamp(16px,2vw,32px);max-width:1700px;margin:auto}.ir-rail{position:sticky;top:88px;border-right:1px solid #dce4eb;padding:8px 10px 18px 0;display:grid;gap:4px}.ir-rail b{color:#647587;font-size:12px;margin:0 10px 9px}.ir-rail a{border-radius:7px;font-size:13px;padding:9px 10px;color:#354e62}.ir-rail [aria-current]{background:#e1f1ef;color:#115e5a;font-weight:650}
-.ir-page{min-width:0;color:#1d3143;font-family:Inter,"Segoe UI",sans-serif;font-size:14px}.ir-crumb{display:flex;align-items:center;flex-wrap:wrap;gap:9px;color:#5c7285;font-size:12px;margin:0 0 15px}.ir-page a{color:#196770}.ir-hero{background:#143f4b;color:white;border-radius:14px;padding:22px 24px 15px}.ir-identity,.ir-actions,.ir-tabs,.ir-bed,.ir-card header,.ir-form footer{display:flex;align-items:center}.ir-identity{gap:14px;flex-wrap:wrap}.ir-avatar{display:grid;place-items:center;width:54px;height:54px;border:1px solid #699295;background:#315e66;border-radius:14px;font-size:21px;font-weight:650}.ir-hero h1{font-size:clamp(23px,2.1vw,32px);font-weight:680;line-height:1.2;letter-spacing:-.8px}.ir-identity p{font-size:13px;color:#d3e4e6;margin-top:5px}.ir-actions{margin-left:auto;gap:10px}.ir-actions a,.ir-form button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:7px;padding:9px 13px;font-weight:650;font-size:13px}.ir-actions a{background:white;color:#164650}.ir-status{text-transform:capitalize;border:1px solid #73949b;color:#e5f4f2;border-radius:20px;padding:4px 9px;font-size:12px}
-.ir-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0}.ir-fields dt,.ir-muted,.ir-timeline small,.ir-bed small{color:#607486;font-size:12px}.ir-fields dd{font-weight:550;margin:3px 0 0;overflow-wrap:anywhere}.ir-hero .ir-fields{grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #476673;margin-top:18px;padding-top:12px}.ir-hero dt{color:#c0d7db}
-.ir-tabs{gap:18px;flex-wrap:wrap;margin:14px 0 18px;border-bottom:1px solid #d2dfe6}.ir-tabs a{padding:8px 0 10px;color:#536979;font-size:13px}.ir-tabs [aria-current]{border-bottom:3px solid #178184;font-weight:700;color:#12686c}.ir-tabs .ir-chart{margin-left:auto;color:#17646c}.ir-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}.ir-stack{display:grid;gap:15px}.ir-card{border:1px solid #dbe3ea;border-radius:12px;background:white;padding:18px 20px;box-shadow:0 1px 2px #153b4510}.ir-card header{gap:9px;margin-bottom:16px}.ir-card header svg{color:#147680}.ir-card h2{font-weight:650;font-size:16px;letter-spacing:-.3px}.ir-card header a{margin-left:auto;font-size:12px;font-weight:650}.ir-bed{gap:12px;background:#edf6f5;border-radius:8px;padding:13px}.ir-bed strong{background:white;color:#126e66;padding:6px 10px;border:1px solid #bddbd6;border-radius:7px}.ir-bed small,.ir-timeline small{display:block}.ir-muted{margin-top:9px}.ir-timeline{list-style:none;margin:0 0 0 5px;padding:0}.ir-timeline li{position:relative;border-left:1px solid #cbdfdb;padding:0 0 15px 18px}.ir-timeline li:last-child{padding-bottom:0;border-color:transparent}.ir-timeline li:before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#33857e;left:-5px;top:5px}.ir-timeline strong{font-size:13px}.ir-timeline p{overflow-wrap:anywhere}.ir-form,.ir-form label{display:grid;gap:13px}.ir-form label{gap:5px;font-weight:550;font-size:13px}.ir-form input,.ir-form select{min-width:0;width:100%;padding:9px 10px;border:1px solid #c9d5df;border-radius:6px;background:white}.ir-form footer{gap:14px;justify-content:flex-end;border-top:1px solid #e1e7ec;padding-top:12px}.ir-form button{background:#176b73;color:white}.ir-form button:disabled{opacity:.5}.ir-form [role=alert]{color:#a43737}.ip-census .chakra-table th{font-size:12px}
-@media(max-width:1050px){.ir-layout{grid-template-columns:minmax(0,1fr)}.ir-rail{display:none}}
-@media(max-width:760px){.ir-grid{grid-template-columns:1fr}.ir-card,.ir-hero{padding:16px}.ir-hero .ir-fields{grid-template-columns:1fr 1fr}.ir-actions{margin:0;width:100%}.ir-tabs{gap:12px}.ir-tabs .ir-chart{margin-left:0}}
+/* HealthXP Inpatient Admission Record Styles */
+.ir-layout {
+  display: grid;
+  grid-template-columns: 184px minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(16px, 2vw, 28px);
+  max-width: 1640px;
+  margin: auto;
+}
+
+.ir-rail {
+  position: sticky;
+  top: 90px;
+  background: #FFFFFF;
+  border: 1px solid #EFEFEF;
+  border-radius: 22px;
+  padding: 14px 10px;
+  display: grid;
+  gap: 4px;
+  box-shadow: 0 2px 10px rgba(13, 11, 22, 0.035);
+}
+
+.ir-rail b {
+  color: #969696;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 4px 10px 8px;
+}
+
+.ir-rail a {
+  border-radius: 12px;
+  font-size: 13px;
+  padding: 9px 12px;
+  color: #5C5C66;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.ir-rail a:hover {
+  background: #F7F7F9;
+  color: #161616;
+}
+
+.ir-rail [aria-current] {
+  background: #F0EEFE;
+  color: #4A3FD1;
+  font-weight: 700;
+}
+
+.ir-page {
+  min-width: 0;
+  color: #161616;
+  font-family: "Plus Jakarta Sans", Inter, "Segoe UI", sans-serif;
+  font-size: 13.5px;
+}
+
+.ir-crumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: #969696;
+  font-size: 12px;
+  margin: 0 0 14px;
+}
+
+.ir-page a {
+  color: #4A3FD1;
+}
+
+.ir-hero {
+  background: #0D0B16;
+  color: #FFFFFF;
+  border-radius: 26px;
+  padding: 24px 26px 18px;
+  box-shadow: 0 12px 32px rgba(13, 11, 22, 0.14);
+}
+
+.ir-identity,
+.ir-actions,
+.ir-tabs,
+.ir-bed,
+.ir-card header,
+.ir-form footer {
+  display: flex;
+  align-items: center;
+}
+
+.ir-identity {
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ir-avatar {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  background: #A39AF5;
+  color: #161616;
+  border-radius: 18px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.ir-hero h1 {
+  font-size: clamp(22px, 2.1vw, 28px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  color: #FFFFFF !important;
+}
+
+.ir-identity p {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.72);
+  margin-top: 4px;
+}
+
+.ir-actions {
+  margin-left: auto;
+  gap: 10px;
+}
+
+.ir-actions a,
+.ir-form button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-weight: 600;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.ir-actions a {
+  background: #FFFFFF;
+  color: #161616;
+}
+
+.ir-status {
+  text-transform: capitalize;
+  background: rgba(166, 232, 155, 0.2);
+  color: #A6E89B;
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ir-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+}
+
+.ir-fields dt,
+.ir-muted,
+.ir-timeline small,
+.ir-bed small {
+  color: #969696;
+  font-size: 12px;
+}
+
+.ir-fields dd {
+  font-weight: 600;
+  margin: 3px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.ir-hero .ir-fields {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  margin-top: 18px;
+  padding-top: 14px;
+}
+
+.ir-hero dt {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.ir-hero dd {
+  color: #FFFFFF;
+}
+
+.ir-tabs {
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 16px 0 20px;
+}
+
+.ir-tabs a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: #5C5C66;
+  font-size: 13px;
+  font-weight: 600;
+  background: #FFFFFF;
+  border: 1px solid #EFEFEF;
+  text-decoration: none;
+}
+
+.ir-tabs [aria-current] {
+  background: #111111;
+  color: #FFFFFF;
+  border-color: #111111;
+}
+
+.ir-tabs .ir-chart {
+  margin-left: auto;
+  color: #4A3FD1;
+  background: #F0EEFE;
+  border-color: transparent;
+}
+
+.ir-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.ir-stack {
+  display: grid;
+  gap: 18px;
+}
+
+.ir-card {
+  border: 1px solid #EFEFEF;
+  border-radius: 24px;
+  background: #FFFFFF;
+  padding: 20px 22px;
+  box-shadow: 0 2px 10px rgba(13, 11, 22, 0.035);
+}
+
+.ir-card header {
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.ir-card header svg {
+  color: #4A3FD1;
+}
+
+.ir-card h2 {
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  color: #161616;
+}
+
+.ir-card header a {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ir-bed {
+  gap: 12px;
+  background: #EAF9E7;
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.ir-bed strong {
+  background: #FFFFFF;
+  color: #166534;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+}
+
+.ir-bed small,
+.ir-timeline small {
+  display: block;
+}
+
+.ir-muted {
+  margin-top: 9px;
+}
+
+.ir-timeline {
+  list-style: none;
+  margin: 0 0 0 6px;
+  padding: 0;
+}
+
+.ir-timeline li {
+  position: relative;
+  border-left: 1px solid #E5E5E5;
+  padding: 0 0 16px 18px;
+}
+
+.ir-timeline li:last-child {
+  padding-bottom: 0;
+  border-color: transparent;
+}
+
+.ir-timeline li:before {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #A39AF5;
+  left: -5px;
+  top: 5px;
+}
+
+.ir-timeline strong {
+  font-size: 13px;
+}
+
+.ir-timeline p {
+  overflow-wrap: anywhere;
+}
+
+.ir-form,
+.ir-form label {
+  display: grid;
+  gap: 14px;
+}
+
+.ir-form label {
+  gap: 6px;
+  font-weight: 600;
+  font-size: 12.5px;
+  color: #4B4B55;
+}
+
+.ir-form input,
+.ir-form select {
+  min-width: 0;
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #E5E5E5;
+  border-radius: 12px;
+  background: #FFFFFF;
+}
+
+.ir-form footer {
+  gap: 12px;
+  justify-content: flex-end;
+  border-top: 1px solid #EFEFEF;
+  padding-top: 14px;
+}
+
+.ir-form button {
+  background: #111111;
+  color: #FFFFFF;
+  border: 0;
+}
+
+.ir-form button:disabled {
+  opacity: 0.5;
+}
+
+.ir-form [role="alert"] {
+  color: #DC2626;
+}
+
+.ip-census .chakra-table th {
+  font-size: 12px;
+}
+
+@media (max-width: 1050px) {
+  .ir-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ir-rail {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .ir-grid {
+    grid-template-columns: 1fr;
+  }
+  .ir-card,
+  .ir-hero {
+    padding: 18px;
+  }
+  .ir-hero .ir-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ir-actions {
+    margin: 0;
+    width: 100%;
+  }
+  .ir-tabs {
+    gap: 8px;
+  }
+  .ir-tabs .ir-chart {
+    margin-left: 0;
+  }
+}

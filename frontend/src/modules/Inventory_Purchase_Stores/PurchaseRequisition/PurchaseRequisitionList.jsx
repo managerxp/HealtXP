@@ -378,7 +378,7 @@ const PurchaseRequisitionList = () => {
                                 <Card shadow="sm" borderRadius="lg" bg="white">
                                     <CardBody p={0}>
 
-                                        <Box bg="#f8fafc" px={4} py={3} borderBottom="1px solid #e5e7eb">
+                                        <Box bg="#F1F1F1" px={4} py={3} borderBottom="1px solid #e5e7eb">
                                             <Text fontSize="lg" fontWeight="700">Item Details</Text>
                                         </Box>
 

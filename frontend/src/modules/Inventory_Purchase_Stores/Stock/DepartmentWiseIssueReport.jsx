@@ -226,7 +226,7 @@ const DepartmentWiseIssueReport = () => {
         <Box p={6} bg="gray.50" minH="100vh">
             {/* Header */}
             <Box
-                bg="linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%)"
+                bg="linear-gradient(135deg, #4F46E5 0%, #4A3FD1 100%)"
                 borderRadius="xl"
                 p={8}
                 mb={8}
@@ -422,7 +422,7 @@ const DepartmentWiseIssueReport = () => {
                                 options={departmentsList.map(d => ({ value: d.dept_id, label: d.department }))}
                                 styles={{
                                     control: (base) => ({
-                                        ...base, borderColor: "#E2E8F0", borderRadius: "8px",
+                                        ...base, borderColor: "#E5E5E5", borderRadius: "8px",
                                         minHeight: "40px", "&:hover": { borderColor: "#CBD5E0" }
                                     })
                                 }}
@@ -448,7 +448,7 @@ const DepartmentWiseIssueReport = () => {
                                 options={itemsList.map(it => ({ value: it.item_id, label: it.item_name }))}
                                 styles={{
                                     control: (base) => ({
-                                        ...base, borderColor: "#E2E8F0", borderRadius: "8px",
+                                        ...base, borderColor: "#E5E5E5", borderRadius: "8px",
                                         minHeight: "40px", "&:hover": { borderColor: "#CBD5E0" }
                                     })
                                 }}
@@ -474,7 +474,7 @@ const DepartmentWiseIssueReport = () => {
                                 options={storesList.map(s => ({ value: s.store_id, label: s.store_name }))}
                                 styles={{
                                     control: (base) => ({
-                                        ...base, borderColor: "#E2E8F0", borderRadius: "8px",
+                                        ...base, borderColor: "#E5E5E5", borderRadius: "8px",
                                         minHeight: "40px", "&:hover": { borderColor: "#CBD5E0" }
                                     })
                                 }}
@@ -496,7 +496,7 @@ const DepartmentWiseIssueReport = () => {
                             <Text fontSize="sm" fontWeight="medium" mb={2} color="gray.700">From Date</Text>
                             <InputGroup>
                                 <InputLeftElement><FiCalendar color="#718096" /></InputLeftElement>
-                                <Input type="date" bg="white" borderRadius="8px" borderColor="#E2E8F0"
+                                <Input type="date" bg="white" borderRadius="8px" borderColor="#E5E5E5"
                                     _hover={{ borderColor: "#CBD5E0" }}
                                     _focus={{ borderColor: "#3B82F6", boxShadow: "0 0 0 1px #3B82F6" }}
                                     value={filters.date_from}
@@ -508,7 +508,7 @@ const DepartmentWiseIssueReport = () => {
                             <Text fontSize="sm" fontWeight="medium" mb={2} color="gray.700">To Date</Text>
                             <InputGroup>
                                 <InputLeftElement><FiCalendar color="#718096" /></InputLeftElement>
-                                <Input type="date" bg="white" borderRadius="8px" borderColor="#E2E8F0"
+                                <Input type="date" bg="white" borderRadius="8px" borderColor="#E5E5E5"
                                     _hover={{ borderColor: "#CBD5E0" }}
                                     _focus={{ borderColor: "#3B82F6", boxShadow: "0 0 0 1px #3B82F6" }}
                                     value={filters.date_to}
@@ -524,7 +524,7 @@ const DepartmentWiseIssueReport = () => {
                                     placeholder="Search reference, remarks..."
                                     bg="white"
                                     borderRadius="8px"
-                                    borderColor="#E2E8F0"
+                                    borderColor="#E5E5E5"
                                     _hover={{ borderColor: "#CBD5E0" }}
                                     _focus={{ borderColor: "#3B82F6", boxShadow: "0 0 0 1px #3B82F6" }}
                                     value={filters.q}
@@ -758,7 +758,7 @@ const DepartmentWiseIssueReport = () => {
                                             onChange={(e) => changeLimit(Number(e.target.value))}
                                             style={{
                                                 padding: "6px 12px", borderRadius: "6px",
-                                                border: "1px solid #E2E8F0", background: "white",
+                                                border: "1px solid #E5E5E5", background: "white",
                                                 color: "#4A5568", fontSize: "14px"
                                             }}
                                         >

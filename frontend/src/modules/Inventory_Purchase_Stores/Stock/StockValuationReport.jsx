@@ -713,7 +713,7 @@ const StockValuationReport = () => {
                                 styles={{
                                     control: base => ({
                                         ...base,
-                                        borderColor: "#E2E8F0",
+                                        borderColor: "#E5E5E5",
                                         borderRadius: "8px",
                                         minHeight: "40px",
                                         "&:hover": { borderColor: "#CBD5E0" }
@@ -748,7 +748,7 @@ const StockValuationReport = () => {
                                 styles={{
                                     control: base => ({
                                         ...base,
-                                        borderColor: "#E2E8F0",
+                                        borderColor: "#E5E5E5",
                                         borderRadius: "8px",
                                         minHeight: "40px",
                                         "&:hover": { borderColor: "#CBD5E0" }
@@ -783,7 +783,7 @@ const StockValuationReport = () => {
                                 styles={{
                                     control: base => ({
                                         ...base,
-                                        borderColor: "#E2E8F0",
+                                        borderColor: "#E5E5E5",
                                         borderRadius: "8px",
                                         minHeight: "40px",
                                         "&:hover": { borderColor: "#CBD5E0" }
@@ -815,7 +815,7 @@ const StockValuationReport = () => {
                                     placeholder="Search item name / code..."
                                     bg="white"
                                     borderRadius="8px"
-                                    borderColor="#E2E8F0"
+                                    borderColor="#E5E5E5"
                                     _hover={{ borderColor: "#CBD5E0" }}
                                     _focus={{
                                         borderColor: "#3B82F6",
@@ -1149,7 +1149,7 @@ const StockValuationReport = () => {
                                             style={{
                                                 padding: "6px 12px",
                                                 borderRadius: "6px",
-                                                border: "1px solid #E2E8F0",
+                                                border: "1px solid #E5E5E5",
                                                 background: "white",
                                                 color: "#4A5568",
                                                 fontSize: "14px"

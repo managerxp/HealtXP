@@ -229,7 +229,7 @@ const CategoryMasterPage = () => {
                 </Tr>
               ) : (
                 paginated.map((c, idx) => (
-                  <Tr key={c.category_id} _hover={{ bg: "#f8fafc" }}>
+                  <Tr key={c.category_id} _hover={{ bg: "#F1F1F1" }}>
                     <Td>{(page - 1) * PAGE_SIZE + idx + 1}</Td>
                     <Td>
                       <Text fontWeight="600">{c.category_name}</Text>

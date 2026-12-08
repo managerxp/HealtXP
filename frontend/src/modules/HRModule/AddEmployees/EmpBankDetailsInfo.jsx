@@ -116,12 +116,12 @@ export function EmpBankDetailsInfo() {
   const inputStyle = {
     h: "34px",
     fontSize: "12.5px",
-    color: "#2c3e50",
-    borderColor: "#e8ecf1",
+    color: "#161616",
+    borderColor: "#EFEFEF",
     borderRadius: "6px",
     bg: "white",
     _hover: { borderColor: "#d0d5dd" },
-    _focus: { borderColor: "#1a73e8", boxShadow: "none" },
+    _focus: { borderColor: "#111111", boxShadow: "none" },
   };
 
   const labelStyle = {
@@ -134,7 +134,7 @@ export function EmpBankDetailsInfo() {
   return (
     <Box>
       <Box mb="24px">
-        <Text fontSize="13px" fontWeight="600" color="#2c3e50" mb="16px">
+        <Text fontSize="13px" fontWeight="600" color="#161616" mb="16px">
           Salary Disbursement & Banking Information
         </Text>
 
@@ -221,7 +221,7 @@ export function EmpBankDetailsInfo() {
         justify="space-between"
         align="center"
         pt="16px"
-        borderTop="1px solid #e8ecf1"
+        borderTop="1px solid #EFEFEF"
       >
         <HStack spacing="8px">
           <Button
@@ -264,7 +264,7 @@ export function EmpBankDetailsInfo() {
         </HStack>
 
         <Button
-          bg="#1a73e8"
+          bg="#111111"
           color="white"
           size="sm"
           h="32px"
@@ -275,8 +275,8 @@ export function EmpBankDetailsInfo() {
           rightIcon={<FaCheck fontSize="10px" />}
           isLoading={loading}
           loadingText="Registering Employee…"
-          _hover={{ bg: "#1557b0" }}
-          _active={{ bg: "#0d47a1" }}
+          _hover={{ bg: "#262629" }}
+          _active={{ bg: "#111111" }}
           transition="background 0.1s"
           onClick={handleSubmit}
         >

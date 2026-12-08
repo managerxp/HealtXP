@@ -734,7 +734,7 @@ export default function Execute() {
   if (loading) return <LoadingSpinner />;
 
   return (
-    <Box minH="100vh" bg="#F8FAFC">
+    <Box minH="100vh" bg="#F1F1F1">
       {/* Header Section */}
       <Box bg="white" borderBottom="1px solid" borderColor="gray.100" position="sticky" top={0} zIndex={10}>
         <Box maxW="1400px" mx="auto" px={6} py={6}>

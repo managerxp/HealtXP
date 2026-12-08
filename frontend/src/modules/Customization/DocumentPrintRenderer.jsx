@@ -57,8 +57,8 @@ const DocumentPrintRenderer = forwardRef(({
   onSelectElement = () => {},
   onElementPointerDown = () => {},
 }, ref) => {
-  const primaryColor = template.primary_color || (documentType === 'lab_report' ? '#1a73e8' : '#000000');
-  const secondaryColor = template.secondary_color || '#2c3e50';
+  const primaryColor = template.primary_color || (documentType === 'lab_report' ? '#111111' : '#000000');
+  const secondaryColor = template.secondary_color || '#161616';
   const fontFamily = template.font_family || (documentType === 'bill_receipt' ? "'Helvetica Neue', Arial, sans-serif" : "'Times New Roman', serif");
   const fontSizeBase = template.font_size_base || '12px';
 
@@ -93,7 +93,7 @@ const DocumentPrintRenderer = forwardRef(({
   const borderStyle = tableConfig.border_style || 'full_grid'; // full_grid | horizontal_lines | subtle_box | striped | minimal
   const borderColor = tableConfig.border_color || '#cbd5e1';
   const headerBg = tableConfig.header_bg || '#f1f5f9';
-  const headerTextColor = tableConfig.header_text_color || '#1e293b';
+  const headerTextColor = tableConfig.header_text_color || '#161616';
   const tableDensity = tableConfig.density || 'compact'; // compact (4px) | regular (7px) | comfortable (10px)
   const cellPaddingY = tableDensity === 'compact' ? '4px' : tableDensity === 'comfortable' ? '10px' : '7px';
   const abnormalStyle = tableConfig.abnormal_style || 'badge_pill'; // badge_pill | bold_red | highlight_row
@@ -348,7 +348,7 @@ const DocumentPrintRenderer = forwardRef(({
                   const isAbnormal = param.status === 'abnormal' || param.status === 'ABNORMAL';
                   const rowBg =
                     borderStyle === 'striped' && idx % 2 === 1
-                      ? '#f8fafc'
+                      ? '#F1F1F1'
                       : isAbnormal && abnormalStyle === 'highlight_row'
                       ? '#fef2f2'
                       : 'transparent';
@@ -455,7 +455,7 @@ const DocumentPrintRenderer = forwardRef(({
                 </Text>
               )}
               {parameters.filter(p => p.interpretation || p.recommendation).map((p, pIdx) => (
-                <Box key={pIdx} mt={1} pt={1} borderTop="1px dashed #e2e8f0" fontSize="10px">
+                <Box key={pIdx} mt={1} pt={1} borderTop="1px dashed #E5E5E5" fontSize="10px">
                   <Text fontWeight="bold" color="blue.700">{p.name}:</Text>
                   {p.interpretation && <Text color="gray.700">Interpretation: {p.interpretation}</Text>}
                   {p.recommendation && <Text color="teal.700">Recommendation: {p.recommendation}</Text>}
@@ -772,7 +772,7 @@ const DocumentPrintRenderer = forwardRef(({
             </Box>
             <Box p="8px" bg={patientCardBg}>
               <Text fontSize="9.5px" fontWeight="bold" mb="2px" textTransform="uppercase" borderBottom="1px solid #ccc" pb="1px">Other Details</Text>
-              <Text><strong>Status:</strong> <span style={{ color: '#0d9488', fontWeight: 'bold' }}>{data.payment_status || 'PAID'}</span></Text>
+              <Text><strong>Status:</strong> <span style={{ color: '#166534', fontWeight: 'bold' }}>{data.payment_status || 'PAID'}</span></Text>
               <Text><strong>Payment Mode:</strong> {data.payment_mode || 'Cash / UPI'}</Text>
               <Text><strong>Currency:</strong> INR (₹)</Text>
             </Box>
@@ -821,7 +821,7 @@ const DocumentPrintRenderer = forwardRef(({
               </Flex>
               <Flex justify="space-between" p="8px" border="1px solid #000" bg="#f0fdf4" fontSize="11.5px">
                 <Text fontWeight="bold">Grand Total:</Text>
-                <Text fontWeight="bold" color="#0d9488">₹{(Number(data.grand_total) || 2880).toFixed(2)}</Text>
+                <Text fontWeight="bold" color="#166534">₹{(Number(data.grand_total) || 2880).toFixed(2)}</Text>
               </Flex>
             </Box>
           </Flex>
@@ -1151,7 +1151,7 @@ const DocumentPrintRenderer = forwardRef(({
 
           {/* Discharge Vitals Box */}
           {Object.keys(vitals).length > 0 && (
-            <Box mb="8px" p="6px 8px" bg="#f8fafc" borderRadius="4px" border={`1px solid ${borderColor}`}>
+            <Box mb="8px" p="6px 8px" bg="#F1F1F1" borderRadius="4px" border={`1px solid ${borderColor}`}>
               <Text fontSize="8.5px" fontWeight="bold" color="gray.500" textTransform="uppercase" mb="4px">
                 Vitals Recorded at Discharge Clearance
               </Text>
@@ -1212,7 +1212,7 @@ const DocumentPrintRenderer = forwardRef(({
                 <Tbody>
                   {meds.length > 0 ? (
                     meds.map((m, idx) => (
-                      <Tr key={idx} borderBottom={`1px solid ${borderColor}`} bg={idx % 2 === 1 && borderStyle === 'striped' ? '#f8fafc' : 'transparent'}>
+                      <Tr key={idx} borderBottom={`1px solid ${borderColor}`} bg={idx % 2 === 1 && borderStyle === 'striped' ? '#F1F1F1' : 'transparent'}>
                         <Td py={cellPaddingY} px="6px" fontSize="10.5px" color="gray.500" borderRight={`1px solid ${borderColor}`}>{idx + 1}</Td>
                         <Td py={cellPaddingY} px="6px" fontSize="11px" fontWeight="bold" color="gray.900" borderRight={`1px solid ${borderColor}`}>
                           {m.medicine_name || m.name || '—'}
@@ -1239,7 +1239,7 @@ const DocumentPrintRenderer = forwardRef(({
           </Box>
 
           {/* Care Instructions, Follow-up & Red Flags */}
-          <Box mb="8px" p="6px 8px" bg="#f8fafc" borderRadius="4px" border={`1px solid ${borderColor}`} fontSize="10.5px">
+          <Box mb="8px" p="6px 8px" bg="#F1F1F1" borderRadius="4px" border={`1px solid ${borderColor}`} fontSize="10.5px">
             <SimpleGrid columns={3} spacing="6px">
               <Box>
                 <Text fontSize="8.5px" fontWeight="bold" color="gray.500" textTransform="uppercase">Diet & Nutrition</Text>

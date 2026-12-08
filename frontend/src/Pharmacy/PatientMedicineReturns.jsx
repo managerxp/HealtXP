@@ -277,22 +277,22 @@ const PatientMedicineReturns = () => {
         align="center"
         mb="20px"
         pb="16px"
-        borderBottom="1px solid #e8ecf1"
+        borderBottom="1px solid #EFEFEF"
         flexWrap="wrap"
         gap="12px"
       >
         <Box>
           <Flex align="center" gap="10px" mb="4px">
-            <Heading fontSize="18px" fontWeight="600" color="#2c3e50" lineHeight="1.2">
+            <Heading fontSize="18px" fontWeight="600" color="#161616" lineHeight="1.2">
               Patient Medicine Returns & Credit Notes
             </Heading>
-            <Flex bg="#e8f0fe" borderRadius="6px" px="8px" py="2px" align="center" h="20px">
-              <Text fontSize="11px" fontWeight="600" color="#1a73e8">
+            <Flex bg="#F0EEFE" borderRadius="6px" px="8px" py="2px" align="center" h="20px">
+              <Text fontSize="11px" fontWeight="600" color="#111111">
                 {returnsList.length} Returns
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#7f8c9b">
+          <Text fontSize="12px" color="#969696">
             Process patient returns, restore eligible inventory batches, and issue credit adjustments
           </Text>
         </Box>
@@ -322,7 +322,7 @@ const PatientMedicineReturns = () => {
               w="180px"
               fontSize="12px"
               borderRadius="6px"
-              borderColor="#e8ecf1"
+              borderColor="#EFEFEF"
               bg="white"
               value={selectedStoreId}
               onChange={(e) => setSelectedStoreId(e.target.value)}
@@ -335,7 +335,7 @@ const PatientMedicineReturns = () => {
           )}
 
           <Button
-            bg="#1a73e8"
+            bg="#111111"
             color="white"
             size="sm"
             h="32px"
@@ -345,8 +345,8 @@ const PatientMedicineReturns = () => {
             fontWeight="500"
             leftIcon={<FaPlus fontSize="10px" />}
             onClick={onReturnOpen}
-            _hover={{ bg: "#1557b0" }}
-            _active={{ bg: "#0d47a1" }}
+            _hover={{ bg: "#262629" }}
+            _active={{ bg: "#111111" }}
             transition="background 0.1s"
           >
             Process Return
@@ -360,7 +360,7 @@ const PatientMedicineReturns = () => {
         gap="12px"
         align="center"
         bg="white"
-        border="1px solid #e8ecf1"
+        border="1px solid #EFEFEF"
         borderRadius="8px"
         px="14px"
         py="10px"
@@ -372,7 +372,7 @@ const PatientMedicineReturns = () => {
           onChange={(e) => setSearchTerm(e.target.value)}
           variant="unstyled"
           fontSize="12.5px"
-          color="#2c3e50"
+          color="#161616"
           _placeholder={{ color: "#b0b8c4" }}
           flex="1"
         />
@@ -383,8 +383,8 @@ const PatientMedicineReturns = () => {
             w="16px"
             h="16px"
             borderRadius="4px"
-            bg="#e8ecf1"
-            color="#7f8c9b"
+            bg="#EFEFEF"
+            color="#969696"
             fontSize="10px"
             fontWeight="700"
             display="flex"
@@ -401,64 +401,64 @@ const PatientMedicineReturns = () => {
           </Box>
         )}
 
-        <Box w="1px" h="20px" bg="#e8ecf1" flexShrink={0} />
-        <Text fontSize="11px" color="#7f8c9b" flexShrink={0} whiteSpace="nowrap">
+        <Box w="1px" h="20px" bg="#EFEFEF" flexShrink={0} />
+        <Text fontSize="11px" color="#969696" flexShrink={0} whiteSpace="nowrap">
           {filteredReturns.length} of {returnsList.length}
         </Text>
       </Flex>
 
       {/* ── Returns History Table (Patients.jsx Style) ── */}
       {filteredReturns.length > 0 ? (
-        <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" overflow="hidden">
+        <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" overflow="hidden">
           <Table variant="simple" size="sm">
             <Thead>
               <Tr bg="#fafbfc">
-                <Th py="10px" pl="16px" fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">
+                <Th py="10px" pl="16px" fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
                   Return Ref #
                 </Th>
-                <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">
+                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
                   Dispense #
                 </Th>
-                <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">
+                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
                   Patient / UMR
                 </Th>
-                <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">
+                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
                   Return Reason
                 </Th>
-                <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">
+                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
                   Condition
                 </Th>
-                <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1" isNumeric>
+                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF" isNumeric>
                   Refund Amount
                 </Th>
-                <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">
+                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
                   Return Date
                 </Th>
-                <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1" textAlign="center" w="80px">
+                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF" textAlign="center" w="80px">
                   Slip
                 </Th>
               </Tr>
             </Thead>
             <Tbody>
               {filteredReturns.map((r) => (
-                <Tr key={r.return_id} _hover={{ bg: "#f8f9fb" }} transition="background 0.1s" borderBottom="1px solid #f0f2f5">
+                <Tr key={r.return_id} _hover={{ bg: "#F1F1F1" }} transition="background 0.1s" borderBottom="1px solid #f0f2f5">
                   <Td py="10px" pl="16px">
-                    <Text fontSize="12.5px" fontWeight="600" color="#1a73e8">
+                    <Text fontSize="12.5px" fontWeight="600" color="#111111">
                       {r.return_number}
                     </Text>
                   </Td>
 
                   <Td py="10px">
-                    <Text fontSize="12px" fontWeight="500" color="#2c3e50">
+                    <Text fontSize="12px" fontWeight="500" color="#161616">
                       {r.dispense_number}
                     </Text>
                   </Td>
 
                   <Td py="10px">
-                    <Text fontSize="12px" color="#2c3e50">
+                    <Text fontSize="12px" color="#161616">
                       {r.first_name ? `${r.first_name} ${r.last_name || ""}` : "OTC Walk-in"}
                     </Text>
-                    <Text fontSize="11px" color="#7f8c9b">
+                    <Text fontSize="11px" color="#969696">
                       UMR: {r.umr_no || "N/A"}
                     </Text>
                   </Td>
@@ -482,7 +482,7 @@ const PatientMedicineReturns = () => {
                   </Td>
 
                   <Td py="10px" isNumeric>
-                    <Text fontSize="12.5px" fontWeight="600" color="#1a73e8">
+                    <Text fontSize="12.5px" fontWeight="600" color="#111111">
                       ₹{parseFloat(r.total_refund_amount || 0).toFixed(2)}
                     </Text>
                   </Td>
@@ -501,9 +501,9 @@ const PatientMedicineReturns = () => {
                           h="28px"
                           minW="28px"
                           variant="ghost"
-                          color="#7f8c9b"
+                          color="#969696"
                           borderRadius="6px"
-                          _hover={{ bg: "#e8f0fe", color: "#1a73e8" }}
+                          _hover={{ bg: "#F0EEFE", color: "#111111" }}
                           onClick={() => {
                             setSelectedSlip(r);
                             onSlipOpen();
@@ -519,12 +519,12 @@ const PatientMedicineReturns = () => {
           </Table>
         </Box>
       ) : (
-        <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" textAlign="center" py="48px">
+        <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" textAlign="center" py="48px">
           <Icon as={FaUndoAlt} boxSize="36px" color="#d0d5dd" mb="12px" />
-          <Heading fontSize="14px" fontWeight="600" color="#2c3e50">
+          <Heading fontSize="14px" fontWeight="600" color="#161616">
             No Patient Medicine Returns Found
           </Heading>
-          <Text fontSize="12px" color="#7f8c9b" mt="4px">
+          <Text fontSize="12px" color="#969696" mt="4px">
             Return transactions will appear here. Click "Process Return" to begin.
           </Text>
         </Box>
@@ -534,18 +534,18 @@ const PatientMedicineReturns = () => {
       <Modal isOpen={isReturnOpen} onClose={onReturnClose} size="3xl">
         <ModalOverlay />
         <ModalContent borderRadius="8px">
-          <ModalHeader py="12px" px="16px" fontSize="14px" fontWeight="600" color="#2c3e50" borderBottom="1px solid #e8ecf1">
+          <ModalHeader py="12px" px="16px" fontSize="14px" fontWeight="600" color="#161616" borderBottom="1px solid #EFEFEF">
             Process Patient Medicine Return
           </ModalHeader>
           <ModalCloseButton />
           <ModalBody py="16px" px="16px">
             {/* Step 1: Lookup Dispense */}
-            <Text fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.05em" mb="6px">
+            <Text fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.05em" mb="6px">
               1. Lookup Original Dispensing Transaction
             </Text>
 
             <Flex gap="8px" mb="12px">
-              <Flex flex="1" gap="6px" align="center" border="1px solid #e8ecf1" borderRadius="6px" px="8px" py="4px">
+              <Flex flex="1" gap="6px" align="center" border="1px solid #EFEFEF" borderRadius="6px" px="8px" py="4px">
                 <Text fontSize="12px" color="#b0b8c4">⌕</Text>
                 <Input
                   variant="unstyled"
@@ -559,38 +559,38 @@ const PatientMedicineReturns = () => {
               <Button
                 size="sm"
                 h="32px"
-                bg="#1a73e8"
+                bg="#111111"
                 color="white"
                 fontSize="12px"
                 isLoading={lookupLoading}
                 onClick={handleSearchDispense}
-                _hover={{ bg: "#1557b0" }}
+                _hover={{ bg: "#262629" }}
               >
                 Find
               </Button>
             </Flex>
 
             {lookupResults.length > 0 && !selectedDispense && (
-              <Box border="1px solid #e8ecf1" borderRadius="6px" overflow="hidden" mb="16px">
+              <Box border="1px solid #EFEFEF" borderRadius="6px" overflow="hidden" mb="16px">
                 <Table size="sm" variant="simple">
                   <Thead bg="#fafbfc">
                     <Tr>
-                      <Th fontSize="10px" color="#7f8c9b">Dispense #</Th>
-                      <Th fontSize="10px" color="#7f8c9b">Patient / UMR</Th>
-                      <Th fontSize="10px" color="#7f8c9b">Invoice #</Th>
-                      <Th fontSize="10px" color="#7f8c9b" isNumeric>Net</Th>
-                      <Th fontSize="10px" color="#7f8c9b" textAlign="right"></Th>
+                      <Th fontSize="10px" color="#969696">Dispense #</Th>
+                      <Th fontSize="10px" color="#969696">Patient / UMR</Th>
+                      <Th fontSize="10px" color="#969696">Invoice #</Th>
+                      <Th fontSize="10px" color="#969696" isNumeric>Net</Th>
+                      <Th fontSize="10px" color="#969696" textAlign="right"></Th>
                     </Tr>
                   </Thead>
                   <Tbody>
                     {lookupResults.map((d) => (
-                      <Tr key={d.dispense_id} borderBottom="1px solid #f0f2f5" _hover={{ bg: "#f8f9fb" }}>
-                        <Td py="6px" fontSize="12px" fontWeight="600" color="#1a73e8">{d.dispense_number}</Td>
+                      <Tr key={d.dispense_id} borderBottom="1px solid #f0f2f5" _hover={{ bg: "#F1F1F1" }}>
+                        <Td py="6px" fontSize="12px" fontWeight="600" color="#111111">{d.dispense_number}</Td>
                         <Td py="6px" fontSize="11.5px">{d.patient_name || d.first_name || "OTC"} ({d.umr_no || "N/A"})</Td>
                         <Td py="6px" fontSize="11.5px">{d.invoice_number || "Direct OTC"}</Td>
                         <Td py="6px" isNumeric fontSize="11.5px" fontWeight="600">₹{parseFloat(d.net_amount || 0).toFixed(2)}</Td>
                         <Td py="6px" textAlign="right">
-                          <Button size="xs" h="22px" bg="#1a73e8" color="white" fontSize="10.5px" onClick={() => handleSelectDispense(d.dispense_id)}>
+                          <Button size="xs" h="22px" bg="#111111" color="white" fontSize="10.5px" onClick={() => handleSelectDispense(d.dispense_id)}>
                             Select
                           </Button>
                         </Td>
@@ -604,12 +604,12 @@ const PatientMedicineReturns = () => {
             {/* Step 2: Selected Dispense & Item Selection */}
             {selectedDispense && (
               <Box>
-                <Flex justify="space-between" align="center" mb="10px" p="8px 10px" bg="#fafbfc" borderRadius="6px" border="1px solid #e8ecf1">
+                <Flex justify="space-between" align="center" mb="10px" p="8px 10px" bg="#fafbfc" borderRadius="6px" border="1px solid #EFEFEF">
                   <Box>
-                    <Text fontSize="12px" fontWeight="600" color="#2c3e50">
+                    <Text fontSize="12px" fontWeight="600" color="#161616">
                       Dispense #{selectedDispense.dispense_number} — {selectedDispense.patient_name || selectedDispense.first_name || "OTC"}
                     </Text>
-                    <Text fontSize="11px" color="#7f8c9b">
+                    <Text fontSize="11px" color="#969696">
                       UMR: {selectedDispense.umr_no || "N/A"} | Invoice: {selectedDispense.invoice_number || "N/A"}
                     </Text>
                   </Box>
@@ -618,20 +618,20 @@ const PatientMedicineReturns = () => {
                   </Button>
                 </Flex>
 
-                <Text fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.05em" mb="6px">
+                <Text fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.05em" mb="6px">
                   2. Select Items to Return
                 </Text>
 
-                <Box border="1px solid #e8ecf1" borderRadius="6px" overflow="hidden" mb="14px">
+                <Box border="1px solid #EFEFEF" borderRadius="6px" overflow="hidden" mb="14px">
                   <Table size="sm" variant="simple">
                     <Thead bg="#fafbfc">
                       <Tr>
-                        <Th fontSize="10px" color="#7f8c9b" w="40px"></Th>
-                        <Th fontSize="10px" color="#7f8c9b">Medicine / Batch</Th>
-                        <Th fontSize="10px" color="#7f8c9b" isNumeric>Dispensed</Th>
-                        <Th fontSize="10px" color="#7f8c9b" w="100px">Return Qty</Th>
-                        <Th fontSize="10px" color="#7f8c9b" isNumeric>Refund Rate</Th>
-                        <Th fontSize="10px" color="#7f8c9b" isNumeric>Total</Th>
+                        <Th fontSize="10px" color="#969696" w="40px"></Th>
+                        <Th fontSize="10px" color="#969696">Medicine / Batch</Th>
+                        <Th fontSize="10px" color="#969696" isNumeric>Dispensed</Th>
+                        <Th fontSize="10px" color="#969696" w="100px">Return Qty</Th>
+                        <Th fontSize="10px" color="#969696" isNumeric>Refund Rate</Th>
+                        <Th fontSize="10px" color="#969696" isNumeric>Total</Th>
                       </Tr>
                     </Thead>
                     <Tbody>
@@ -642,7 +642,7 @@ const PatientMedicineReturns = () => {
                           </Td>
                           <Td py="6px">
                             <Text fontSize="12px" fontWeight="500">{item.item_name}</Text>
-                            <Text fontSize="10.5px" color="#7f8c9b">Batch: {item.batch_no}</Text>
+                            <Text fontSize="10.5px" color="#969696">Batch: {item.batch_no}</Text>
                           </Td>
                           <Td py="6px" isNumeric fontSize="11.5px" fontWeight="600">{item.dispensed_quantity}</Td>
                           <Td py="6px">
@@ -662,7 +662,7 @@ const PatientMedicineReturns = () => {
                             </NumberInput>
                           </Td>
                           <Td py="6px" isNumeric fontSize="11.5px">₹{item.unit_price.toFixed(2)}</Td>
-                          <Td py="6px" isNumeric fontSize="12px" fontWeight="600" color="#1a73e8">
+                          <Td py="6px" isNumeric fontSize="12px" fontWeight="600" color="#111111">
                             ₹{(item.selected ? item.return_quantity * item.unit_price : 0).toFixed(2)}
                           </Td>
                         </Tr>
@@ -674,13 +674,13 @@ const PatientMedicineReturns = () => {
                 {/* Return Settings */}
                 <SimpleGrid columns={{ base: 1, md: 2 }} spacing="12px" mb="12px">
                   <Box>
-                    <Text fontSize="11px" fontWeight="600" color="#7f8c9b" mb="4px">Return Reason *</Text>
+                    <Text fontSize="11px" fontWeight="600" color="#969696" mb="4px">Return Reason *</Text>
                     <Select
                       size="sm"
                       h="32px"
                       fontSize="12px"
                       borderRadius="6px"
-                      borderColor="#e8ecf1"
+                      borderColor="#EFEFEF"
                       value={returnReason}
                       onChange={(e) => setReturnReason(e.target.value)}
                     >
@@ -693,13 +693,13 @@ const PatientMedicineReturns = () => {
                   </Box>
 
                   <Box>
-                    <Text fontSize="11px" fontWeight="600" color="#7f8c9b" mb="4px">Product Condition *</Text>
+                    <Text fontSize="11px" fontWeight="600" color="#969696" mb="4px">Product Condition *</Text>
                     <Select
                       size="sm"
                       h="32px"
                       fontSize="12px"
                       borderRadius="6px"
-                      borderColor="#e8ecf1"
+                      borderColor="#EFEFEF"
                       value={productCondition}
                       onChange={(e) => setProductCondition(e.target.value)}
                     >
@@ -721,11 +721,11 @@ const PatientMedicineReturns = () => {
                 )}
 
                 <Box mb="12px">
-                  <Text fontSize="11px" fontWeight="600" color="#7f8c9b" mb="4px">Inspection Notes</Text>
+                  <Text fontSize="11px" fontWeight="600" color="#969696" mb="4px">Inspection Notes</Text>
                   <Textarea
                     fontSize="12px"
                     borderRadius="6px"
-                    borderColor="#e8ecf1"
+                    borderColor="#EFEFEF"
                     placeholder="Pharmacist remarks..."
                     value={returnNotes}
                     onChange={(e) => setReturnNotes(e.target.value)}
@@ -733,28 +733,28 @@ const PatientMedicineReturns = () => {
                   />
                 </Box>
 
-                <Flex justify="space-between" align="center" p="10px" bg="#fafbfc" borderRadius="6px" border="1px solid #e8ecf1">
-                  <Text fontSize="12.5px" fontWeight="600" color="#2c3e50">Total Bill Credit / Refund:</Text>
-                  <Heading fontSize="18px" fontWeight="700" color="#1a73e8">₹{totalRefund.toFixed(2)}</Heading>
+                <Flex justify="space-between" align="center" p="10px" bg="#fafbfc" borderRadius="6px" border="1px solid #EFEFEF">
+                  <Text fontSize="12.5px" fontWeight="600" color="#161616">Total Bill Credit / Refund:</Text>
+                  <Heading fontSize="18px" fontWeight="700" color="#111111">₹{totalRefund.toFixed(2)}</Heading>
                 </Flex>
               </Box>
             )}
           </ModalBody>
-          <ModalFooter py="12px" px="16px" borderTop="1px solid #e8ecf1">
+          <ModalFooter py="12px" px="16px" borderTop="1px solid #EFEFEF">
             <Button size="sm" h="30px" variant="ghost" fontSize="12px" mr="8px" onClick={onReturnClose}>
               Cancel
             </Button>
             <Button
               size="sm"
               h="30px"
-              bg="#1a73e8"
+              bg="#111111"
               color="white"
               fontSize="12px"
               fontWeight="500"
               isLoading={returnSubmitting}
               isDisabled={!selectedDispense || totalRefund <= 0}
               onClick={handleSubmitReturn}
-              _hover={{ bg: "#1557b0" }}
+              _hover={{ bg: "#262629" }}
             >
               Confirm Return & Credit Note
             </Button>
@@ -766,7 +766,7 @@ const PatientMedicineReturns = () => {
       <Modal isOpen={isSlipOpen} onClose={onSlipClose} size="md">
         <ModalOverlay />
         <ModalContent borderRadius="8px">
-          <ModalHeader py="12px" px="16px" fontSize="14px" fontWeight="600" color="#2c3e50" borderBottom="1px solid #e8ecf1">
+          <ModalHeader py="12px" px="16px" fontSize="14px" fontWeight="600" color="#161616" borderBottom="1px solid #EFEFEF">
             Medicine Return Credit Slip
           </ModalHeader>
           <ModalCloseButton />
@@ -774,16 +774,16 @@ const PatientMedicineReturns = () => {
             {selectedSlip && (
               <Box>
                 <Box textAlign="center" mb="16px">
-                  <Heading fontSize="15px" fontWeight="700" color="#2c3e50">PHARMACY CREDIT NOTE</Heading>
-                  <Text fontSize="12px" fontWeight="600" color="#1a73e8">{selectedSlip.return_number}</Text>
-                  <Text fontSize="11px" color="#7f8c9b">{new Date(selectedSlip.processed_at || selectedSlip.created_at).toLocaleString()}</Text>
+                  <Heading fontSize="15px" fontWeight="700" color="#161616">PHARMACY CREDIT NOTE</Heading>
+                  <Text fontSize="12px" fontWeight="600" color="#111111">{selectedSlip.return_number}</Text>
+                  <Text fontSize="11px" color="#969696">{new Date(selectedSlip.processed_at || selectedSlip.created_at).toLocaleString()}</Text>
                 </Box>
 
-                <SimpleGrid columns={2} spacing="8px" fontSize="12px" mb="16px" p="10px" bg="#fafbfc" borderRadius="6px" border="1px solid #e8ecf1">
-                  <Box><Text color="#7f8c9b" fontSize="11px">Patient</Text><Text fontWeight="600">{selectedSlip.patient_name || selectedSlip.first_name || "OTC"}</Text></Box>
-                  <Box><Text color="#7f8c9b" fontSize="11px">UMR #</Text><Text fontWeight="600">{selectedSlip.umr_no || "N/A"}</Text></Box>
-                  <Box><Text color="#7f8c9b" fontSize="11px">Dispense Ref</Text><Text fontWeight="600">{selectedSlip.dispense_number}</Text></Box>
-                  <Box><Text color="#7f8c9b" fontSize="11px">Reason</Text><Text fontWeight="600">{selectedSlip.return_reason}</Text></Box>
+                <SimpleGrid columns={2} spacing="8px" fontSize="12px" mb="16px" p="10px" bg="#fafbfc" borderRadius="6px" border="1px solid #EFEFEF">
+                  <Box><Text color="#969696" fontSize="11px">Patient</Text><Text fontWeight="600">{selectedSlip.patient_name || selectedSlip.first_name || "OTC"}</Text></Box>
+                  <Box><Text color="#969696" fontSize="11px">UMR #</Text><Text fontWeight="600">{selectedSlip.umr_no || "N/A"}</Text></Box>
+                  <Box><Text color="#969696" fontSize="11px">Dispense Ref</Text><Text fontWeight="600">{selectedSlip.dispense_number}</Text></Box>
+                  <Box><Text color="#969696" fontSize="11px">Reason</Text><Text fontWeight="600">{selectedSlip.return_reason}</Text></Box>
                 </SimpleGrid>
 
                 <Box p="12px" bg="#f0fdf4" borderRadius="6px" border="1px solid #bbf7d0" textAlign="center">
@@ -796,20 +796,20 @@ const PatientMedicineReturns = () => {
               </Box>
             )}
           </ModalBody>
-          <ModalFooter py="12px" px="16px" borderTop="1px solid #e8ecf1">
+          <ModalFooter py="12px" px="16px" borderTop="1px solid #EFEFEF">
             <Button size="sm" h="30px" variant="ghost" fontSize="12px" mr="8px" onClick={onSlipClose}>
               Close
             </Button>
             <Button
               size="sm"
               h="30px"
-              bg="#1a73e8"
+              bg="#111111"
               color="white"
               fontSize="12px"
               fontWeight="500"
               leftIcon={<FaPrint fontSize="10px" />}
               onClick={() => window.print()}
-              _hover={{ bg: "#1557b0" }}
+              _hover={{ bg: "#262629" }}
             >
               Print Credit Slip
             </Button>

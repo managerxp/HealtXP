@@ -733,10 +733,10 @@ const UnpaidInvoicesPage = () => {
 
   if (loading && activeTab === 0) {
     return (
-      <Flex justify="center" align="center" minH="100vh" bg="#F8FAFC">
+      <Flex justify="center" align="center" minH="100vh" bg="#F1F1F1">
         <VStack spacing={4}>
-          <Spinner size="xl" color="#1a73e8" thickness="4px" />
-          <Text color="#7f8c9b" fontSize="12px">Loading invoices...</Text>
+          <Spinner size="xl" color="#111111" thickness="4px" />
+          <Text color="#969696" fontSize="12px">Loading invoices...</Text>
         </VStack>
       </Flex>
     );
@@ -758,35 +758,35 @@ const UnpaidInvoicesPage = () => {
     const discountApplied = hasDiscountApplied(invoice);
     
     return (
-      <Tr key={invoice.invoice_id} _hover={{ bg: "#f8f9fb" }} borderBottom="1px solid #f0f2f5">
+      <Tr key={invoice.invoice_id} _hover={{ bg: "#F1F1F1" }} borderBottom="1px solid #f0f2f5">
         <Td>
-          <Flex bg="#e8f0fe" borderRadius="4px" px="6px" py="2px" display="inline-flex">
-            <Text fontSize="11px" fontWeight="600" color="#1a73e8">{invoice.invoice_number}</Text>
+          <Flex bg="#F0EEFE" borderRadius="4px" px="6px" py="2px" display="inline-flex">
+            <Text fontSize="11px" fontWeight="600" color="#111111">{invoice.invoice_number}</Text>
           </Flex>
         </Td>
         <Td>
-          <Text fontSize="12px" color="#2c3e50">{invoice.patient_name}</Text>
+          <Text fontSize="12px" color="#161616">{invoice.patient_name}</Text>
           <Text fontSize="11px" color="#b0b8c4">ID: {invoice.patient_id}</Text>
         </Td>
         <Td>
           <VStack align="start" spacing="4px">
-            <Flex bg="#f5f3ff" borderRadius="4px" px="6px" py="1px"><Text fontSize="10px" fontWeight="500" color="#7c3aed">UMR: {invoice.umr_number}</Text></Flex>
-            {invoice.visits_id && <Flex bg="#f0fdf4" borderRadius="4px" px="6px" py="1px"><Text fontSize="10px" fontWeight="500" color="#0d9488">Visit: {invoice.visits_id}</Text></Flex>}
+            <Flex bg="#f5f3ff" borderRadius="4px" px="6px" py="1px"><Text fontSize="10px" fontWeight="500" color="#4A3FD1">UMR: {invoice.umr_number}</Text></Flex>
+            {invoice.visits_id && <Flex bg="#f0fdf4" borderRadius="4px" px="6px" py="1px"><Text fontSize="10px" fontWeight="500" color="#166534">Visit: {invoice.visits_id}</Text></Flex>}
           </VStack>
         </Td>
         <Td>
           <VStack align="start" spacing="2px">
             {discountApplied ? (
               <>
-                <Text fontSize="11px" color="#7f8c9b" textDecoration="line-through">
+                <Text fontSize="11px" color="#969696" textDecoration="line-through">
                   ₹{formatCurrency(invoice.total_amount)}
                 </Text>
-                <Text fontSize="13px" fontWeight="700" color="#0d9488">
+                <Text fontSize="13px" fontWeight="700" color="#166534">
                   ₹{formatCurrency(effectiveAmount)}
                 </Text>
               </>
             ) : (
-              <Text fontSize="13px" fontWeight="700" color={invoice.is_paid ? "#0d9488" : "#dc2626"}>
+              <Text fontSize="13px" fontWeight="700" color={invoice.is_paid ? "#166534" : "#dc2626"}>
                 ₹{formatCurrency(effectiveAmount)}
               </Text>
             )}
@@ -795,7 +795,7 @@ const UnpaidInvoicesPage = () => {
         <Td>
           {discountApplied ? (
             <Flex bg="#f5f3ff" borderRadius="4px" px="6px" py="2px" display="inline-flex">
-              <Text fontSize="10px" fontWeight="600" color="#7c3aed">
+              <Text fontSize="10px" fontWeight="600" color="#4A3FD1">
                 {invoice.discount_code}
               </Text>
             </Flex>
@@ -804,8 +804,8 @@ const UnpaidInvoicesPage = () => {
           )}
         </Td>
         <Td>
-          <Flex bg="#e8f0fe" borderRadius="4px" px="6px" py="2px" display="inline-flex">
-            <Text fontSize="11px" fontWeight="500" color="#1a73e8">{invoice.invoice_items?.length || 0} items</Text>
+          <Flex bg="#F0EEFE" borderRadius="4px" px="6px" py="2px" display="inline-flex">
+            <Text fontSize="11px" fontWeight="500" color="#111111">{invoice.invoice_items?.length || 0} items</Text>
           </Flex>
         </Td>
         <Td fontSize="12px" color="#5f6b7a">{formatDate(invoice.invoice_date)}</Td>
@@ -815,12 +815,12 @@ const UnpaidInvoicesPage = () => {
             size="sm" 
             h="28px" 
             px="10px" 
-            bg="#1a73e8" 
+            bg="#111111" 
             color="white" 
             borderRadius="6px" 
             fontSize="11px" 
             fontWeight="500" 
-            _hover={{ bg: "#1557b0" }} 
+            _hover={{ bg: "#262629" }} 
             onClick={() => handleViewInvoice(invoice)}
           >
             View
@@ -831,22 +831,22 @@ const UnpaidInvoicesPage = () => {
   };
 
   return (
-    <Box bg="#F8FAFC" minH="100vh">
+    <Box bg="#F1F1F1" minH="100vh">
       <Container maxW="container.xl" px="24px" py="24px">
         <VStack spacing="16px" align="stretch">
           {/* Header */}
-          <Flex justify="space-between" align="center" mb="4px" pb="16px" borderBottom="1px solid #e8ecf1">
+          <Flex justify="space-between" align="center" mb="4px" pb="16px" borderBottom="1px solid #EFEFEF">
             <Box>
               <Flex align="center" gap="10px" mb="4px">
-                <Box bg="#e8f0fe" p="8px" borderRadius="6px"><FiFileText size={16} color="#1a73e8" /></Box>
-                <Heading fontSize="18px" fontWeight="600" color="#2c3e50">Billing & Invoices</Heading>
+                <Box bg="#F0EEFE" p="8px" borderRadius="6px"><FiFileText size={16} color="#111111" /></Box>
+                <Heading fontSize="18px" fontWeight="600" color="#161616">Billing & Invoices</Heading>
               </Flex>
-              <Text fontSize="12px" color="#7f8c9b">Manage patient invoices, payments, and discounts</Text>
+              <Text fontSize="12px" color="#969696">Manage patient invoices, payments, and discounts</Text>
             </Box>
             <HStack spacing="12px">
               <Button 
                 leftIcon={<FiPlus size={12} />} 
-                bg="#1a73e8" 
+                bg="#111111" 
                 color="white" 
                 onClick={handleOpenCreateModal} 
                 size="sm" 
@@ -855,7 +855,7 @@ const UnpaidInvoicesPage = () => {
                 borderRadius="6px" 
                 fontSize="12px" 
                 fontWeight="500" 
-                _hover={{ bg: "#1557b0" }}
+                _hover={{ bg: "#262629" }}
               >
                 Create Invoice
               </Button>
@@ -864,30 +864,30 @@ const UnpaidInvoicesPage = () => {
 
           {/* Stats */}
           <SimpleGrid columns={{ base: 1, md: 4 }} spacing="12px" mb="8px">
-            <Box bg="white" border="1px solid #e8ecf1" borderTop="3px solid #1a73e8" borderRadius="8px" p="14px">
-              <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">Total Invoices</Text>
-              <Text fontSize="18px" fontWeight="700" color="#2c3e50" mt="4px">{activeSummary.total_invoices}</Text>
+            <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #111111" borderRadius="8px" p="14px">
+              <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Total Invoices</Text>
+              <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{activeSummary.total_invoices}</Text>
               <Text fontSize="11px" color="#b0b8c4" mt="2px">{activeTab === 0 ? 'Unpaid' : 'Paid'} invoices</Text>
             </Box>
-            <Box bg="white" border="1px solid #e8ecf1" borderTop="3px solid #0d9488" borderRadius="8px" p="14px">
-              <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">Total Amount</Text>
-              <Text fontSize="18px" fontWeight="700" color="#2c3e50" mt="4px">₹{parseFloat(activeSummary.total_amount || 0).toFixed(2)}</Text>
+            <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #166534" borderRadius="8px" p="14px">
+              <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Total Amount</Text>
+              <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">₹{parseFloat(activeSummary.total_amount || 0).toFixed(2)}</Text>
               <Text fontSize="11px" color="#b0b8c4" mt="2px">{activeTab === 0 ? 'Outstanding balance' : 'Collected amount'}</Text>
             </Box>
-            <Box bg="white" border="1px solid #e8ecf1" borderTop="3px solid #7c3aed" borderRadius="8px" p="14px">
-              <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">Total Items</Text>
-              <Text fontSize="18px" fontWeight="700" color="#2c3e50" mt="4px">{activeSummary.total_items}</Text>
+            <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #4A3FD1" borderRadius="8px" p="14px">
+              <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Total Items</Text>
+              <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{activeSummary.total_items}</Text>
               <Text fontSize="11px" color="#b0b8c4" mt="2px">Services/products</Text>
             </Box>
-            <Box bg="white" border="1px solid #e8ecf1" borderTop="3px solid #ea580c" borderRadius="8px" p="14px">
-              <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">Unique Patients</Text>
-              <Text fontSize="18px" fontWeight="700" color="#2c3e50" mt="4px">{activeSummary.unique_patients}</Text>
+            <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #ea580c" borderRadius="8px" p="14px">
+              <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Unique Patients</Text>
+              <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{activeSummary.unique_patients}</Text>
               <Text fontSize="11px" color="#b0b8c4" mt="2px">Patients billed</Text>
             </Box>
           </SimpleGrid>
 
           {/* Search */}
-          <Flex mb="16px" gap="12px" align="center" bg="white" border="1px solid #e8ecf1" borderRadius="8px" px="14px" py="10px">
+          <Flex mb="16px" gap="12px" align="center" bg="white" border="1px solid #EFEFEF" borderRadius="8px" px="14px" py="10px">
             <FiSearch size={12} color="#b0b8c4" />
             <Input
               placeholder="Search invoice number, patient, UMR, or Visit ID..."
@@ -895,7 +895,7 @@ const UnpaidInvoicesPage = () => {
               onChange={(e) => setSearchTerm(e.target.value)}
               variant="unstyled"
               fontSize="12.5px"
-              color="#2c3e50"
+              color="#161616"
               _placeholder={{ color: "#b0b8c4" }}
               flex="1"
             />
@@ -903,22 +903,22 @@ const UnpaidInvoicesPage = () => {
 
           {/* Tabs for Unpaid and Paid */}
           <Tabs index={activeTab} onChange={handleTabChange} variant="unstyled">
-            <TabList borderBottom="1px solid #e8ecf1" mb="16px">
-              <Tab _selected={{ color: "#1a73e8", borderColor: "#1a73e8", borderBottom: "2px solid" }} color="#7f8c9b" fontWeight="500" fontSize="12.5px" py="10px" px="16px" borderBottom="2px solid transparent" mb="-1px">
+            <TabList borderBottom="1px solid #EFEFEF" mb="16px">
+              <Tab _selected={{ color: "#111111", borderColor: "#111111", borderBottom: "2px solid" }} color="#969696" fontWeight="500" fontSize="12.5px" py="10px" px="16px" borderBottom="2px solid transparent" mb="-1px">
                 Unpaid Invoices {summary.total_invoices > 0 && `(${summary.total_invoices})`}
               </Tab>
-              <Tab _selected={{ color: "#1a73e8", borderColor: "#1a73e8", borderBottom: "2px solid" }} color="#7f8c9b" fontWeight="500" fontSize="12.5px" py="10px" px="16px" borderBottom="2px solid transparent" mb="-1px">
+              <Tab _selected={{ color: "#111111", borderColor: "#111111", borderBottom: "2px solid" }} color="#969696" fontWeight="500" fontSize="12.5px" py="10px" px="16px" borderBottom="2px solid transparent" mb="-1px">
                 Paid Invoices {paidSummary.total_invoices > 0 && `(${paidSummary.total_invoices})`}
               </Tab>
             </TabList>
 
             <TabPanels>
               <TabPanel p={0}>
-                <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" overflow="hidden">
+                <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" overflow="hidden">
                   {filteredInvoices.length === 0 ? (
                     <Flex justify="center" align="center" h="250px" flexDirection="column">
                       <FiCheckCircle size={24} color="#b0b8c4" />
-                      <Text fontSize="13px" color="#7f8c9b" fontWeight="500" mt="8px">No unpaid invoices found</Text>
+                      <Text fontSize="13px" color="#969696" fontWeight="500" mt="8px">No unpaid invoices found</Text>
                       <Text fontSize="11px" color="#b0b8c4">All invoices have been paid</Text>
                     </Flex>
                   ) : (
@@ -926,14 +926,14 @@ const UnpaidInvoicesPage = () => {
                       <Table variant="simple" size="sm">
                         <Thead bg="#fafbfc">
                           <Tr>
-                            <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Invoice #</Th>
-                            <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Patient</Th>
-                            <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">UMR/Visit</Th>
-                            <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Amount</Th>
-                            <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Discount</Th>
-                            <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Items</Th>
-                            <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Date</Th>
-                            <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1" textAlign="right">Action</Th>
+                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Invoice #</Th>
+                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Patient</Th>
+                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">UMR/Visit</Th>
+                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Amount</Th>
+                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Discount</Th>
+                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Items</Th>
+                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Date</Th>
+                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="right">Action</Th>
                           </Tr>
                         </Thead>
                         <Tbody>
@@ -946,15 +946,15 @@ const UnpaidInvoicesPage = () => {
               </TabPanel>
 
               <TabPanel p={0}>
-                <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" overflow="hidden">
+                <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" overflow="hidden">
                   {loadingPaid ? (
                     <Flex justify="center" align="center" h="250px">
-                      <Spinner size="lg" color="#1a73e8" />
+                      <Spinner size="lg" color="#111111" />
                     </Flex>
                   ) : filteredPaidInvoices.length === 0 ? (
                     <Flex justify="center" align="center" h="250px" flexDirection="column">
                       <FiFileText size={24} color="#b0b8c4" />
-                      <Text fontSize="13px" color="#7f8c9b" fontWeight="500" mt="8px">No paid invoices found</Text>
+                      <Text fontSize="13px" color="#969696" fontWeight="500" mt="8px">No paid invoices found</Text>
                       <Text fontSize="11px" color="#b0b8c4">Invoices will appear here once paid</Text>
                     </Flex>
                   ) : (
@@ -962,14 +962,14 @@ const UnpaidInvoicesPage = () => {
                       <Table variant="simple" size="sm">
                         <Thead bg="#fafbfc">
                           <Tr>
-                            <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Invoice #</Th>
-                            <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Patient</Th>
-                            <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">UMR/Visit</Th>
-                            <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Amount</Th>
-                            <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Discount</Th>
-                            <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Items</Th>
-                            <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Date</Th>
-                            <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1" textAlign="right">Action</Th>
+                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Invoice #</Th>
+                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Patient</Th>
+                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">UMR/Visit</Th>
+                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Amount</Th>
+                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Discount</Th>
+                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Items</Th>
+                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Date</Th>
+                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="right">Action</Th>
                           </Tr>
                         </Thead>
                         <Tbody>
@@ -985,9 +985,9 @@ const UnpaidInvoicesPage = () => {
 
           {/* Pagination */}
           {totalPages > 1 && (
-            <Flex justify="center" align="center" p="12px" borderTop="1px solid #e8ecf1" mt="-16px">
+            <Flex justify="center" align="center" p="12px" borderTop="1px solid #EFEFEF" mt="-16px">
               <HStack spacing="4px">
-                <Button size="sm" h="30px" px="10px" variant="outline" borderColor="#e8ecf1" color="#5f6b7a" borderRadius="6px" fontSize="11px" _hover={{ bg: "#f8f9fb" }} isDisabled={currentPage === 1} onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}>
+                <Button size="sm" h="30px" px="10px" variant="outline" borderColor="#EFEFEF" color="#5f6b7a" borderRadius="6px" fontSize="11px" _hover={{ bg: "#F1F1F1" }} isDisabled={currentPage === 1} onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}>
                   Previous
                 </Button>
                 {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
@@ -997,12 +997,12 @@ const UnpaidInvoicesPage = () => {
                     if (pageNum > totalPages) pageNum = totalPages - 4 + i;
                   }
                   return (
-                    <Button key={pageNum} size="sm" h="30px" minW="30px" px="10px" variant={currentPage === pageNum ? "solid" : "outline"} bg={currentPage === pageNum ? "#1a73e8" : "white"} color={currentPage === pageNum ? "white" : "#5f6b7a"} borderColor={currentPage === pageNum ? "#1a73e8" : "#e8ecf1"} borderRadius="6px" fontSize="11px" _hover={currentPage === pageNum ? { bg: "#1557b0" } : { bg: "#f8f9fb" }} onClick={() => setCurrentPage(pageNum)}>
+                    <Button key={pageNum} size="sm" h="30px" minW="30px" px="10px" variant={currentPage === pageNum ? "solid" : "outline"} bg={currentPage === pageNum ? "#111111" : "white"} color={currentPage === pageNum ? "white" : "#5f6b7a"} borderColor={currentPage === pageNum ? "#111111" : "#EFEFEF"} borderRadius="6px" fontSize="11px" _hover={currentPage === pageNum ? { bg: "#262629" } : { bg: "#F1F1F1" }} onClick={() => setCurrentPage(pageNum)}>
                       {pageNum}
                     </Button>
                   );
                 })}
-                <Button size="sm" h="30px" px="10px" variant="outline" borderColor="#e8ecf1" color="#5f6b7a" borderRadius="6px" fontSize="11px" _hover={{ bg: "#f8f9fb" }} isDisabled={currentPage === totalPages} onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}>
+                <Button size="sm" h="30px" px="10px" variant="outline" borderColor="#EFEFEF" color="#5f6b7a" borderRadius="6px" fontSize="11px" _hover={{ bg: "#F1F1F1" }} isDisabled={currentPage === totalPages} onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}>
                   Next
                 </Button>
               </HStack>
@@ -1014,23 +1014,23 @@ const UnpaidInvoicesPage = () => {
       {/* Create Invoice Modal */}
       <Modal isOpen={isCreateOpen} onClose={onCreateClose} size="6xl" scrollBehavior="inside">
         <ModalOverlay backdropFilter="blur(4px)" bg="rgba(0,0,0,0.1)" />
-        <ModalContent borderRadius="8px" border="1px solid #e8ecf1" overflow="hidden">
-          <ModalHeader bg="white" borderBottom="1px solid #e8ecf1" py="16px" px="20px">
+        <ModalContent borderRadius="8px" border="1px solid #EFEFEF" overflow="hidden">
+          <ModalHeader bg="white" borderBottom="1px solid #EFEFEF" py="16px" px="20px">
             <Flex align="center" gap="8px">
-              <FiPlus size={14} color="#1a73e8" />
+              <FiPlus size={14} color="#111111" />
               <Box>
-                <Text fontSize="14px" fontWeight="600" color="#2c3e50">Create New Invoice</Text>
-                <Text fontSize="12px" color="#7f8c9b" mt="2px">Search patient and add services to generate invoice</Text>
+                <Text fontSize="14px" fontWeight="600" color="#161616">Create New Invoice</Text>
+                <Text fontSize="12px" color="#969696" mt="2px">Search patient and add services to generate invoice</Text>
               </Box>
             </Flex>
           </ModalHeader>
           <ModalCloseButton />
           
-          <ModalBody p="24px" bg="#F8FAFC" overflowY="auto">
+          <ModalBody p="24px" bg="#F1F1F1" overflowY="auto">
             <VStack spacing="20px" align="stretch">
               {!selectedPatient ? (
-                <Box bg="white" border="1px solid #e8ecf1" borderRadius="6px" p="16px">
-                  <Text fontSize="11px" color="#7f8c9b" textTransform="uppercase" fontWeight="600" mb="12px">Step 1: Select Patient</Text>
+                <Box bg="white" border="1px solid #EFEFEF" borderRadius="6px" p="16px">
+                  <Text fontSize="11px" color="#969696" textTransform="uppercase" fontWeight="600" mb="12px">Step 1: Select Patient</Text>
                   <InputGroup size="sm" mb="16px">
                     <InputLeftElement pointerEvents="none"><FiSearch size={12} color="#b0b8c4" /></InputLeftElement>
                     <Input
@@ -1038,12 +1038,12 @@ const UnpaidInvoicesPage = () => {
                       value={patientSearch}
                       onChange={(e) => setPatientSearch(e.target.value)}
                       bg="white"
-                      borderColor="#e8ecf1"
+                      borderColor="#EFEFEF"
                       borderRadius="6px"
                       fontSize="12px"
                       _placeholder={{ color: "#b0b8c4" }}
                       _hover={{ borderColor: "#d0d5dd" }}
-                      _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }}
+                      _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}
                     />
                   </InputGroup>
                   <Box maxH="300px" overflowY="auto" border="1px solid #f0f2f5" borderRadius="6px">
@@ -1053,73 +1053,73 @@ const UnpaidInvoicesPage = () => {
                           key={p.patient_id}
                           p="12px"
                           borderBottom="1px solid #f0f2f5"
-                          _hover={{ bg: "#f8f9fb", cursor: "pointer" }}
+                          _hover={{ bg: "#F1F1F1", cursor: "pointer" }}
                           onClick={() => setSelectedPatient(p)}
                           align="center"
                           justify="space-between"
                         >
                           <HStack spacing="12px">
-                            <Flex w="32px" h="32px" bg="#e8f0fe" borderRadius="6px" align="center" justify="center">
-                              <FiUser size={12} color="#1a73e8" />
+                            <Flex w="32px" h="32px" bg="#F0EEFE" borderRadius="6px" align="center" justify="center">
+                              <FiUser size={12} color="#111111" />
                             </Flex>
                             <Box>
-                              <Text fontSize="12px" color="#2c3e50" fontWeight="600">{p.first_name} {p.last_name}</Text>
+                              <Text fontSize="12px" color="#161616" fontWeight="600">{p.first_name} {p.last_name}</Text>
                               <Text fontSize="11px" color="#b0b8c4">ID: {p.patient_id} • {p.gender} • {p.age}y</Text>
                             </Box>
                           </HStack>
                           <Flex bg="#f5f3ff" borderRadius="4px" px="8px" py="4px">
-                            <Text fontSize="11px" color="#7c3aed" fontWeight="500">UMR: {p.umr_no}</Text>
+                            <Text fontSize="11px" color="#4A3FD1" fontWeight="500">UMR: {p.umr_no}</Text>
                           </Flex>
                         </Flex>
                       ))
                     ) : (
                       <Flex p="20px" justify="center" align="center" flexDirection="column">
                         <FiUser size={20} color="#b0b8c4" />
-                        <Text fontSize="12px" color="#7f8c9b" mt="8px">No patients found. Try a different search.</Text>
+                        <Text fontSize="12px" color="#969696" mt="8px">No patients found. Try a different search.</Text>
                       </Flex>
                     )}
                   </Box>
                 </Box>
               ) : (
-                <Box bg="white" border="1px solid #e8ecf1" borderLeft="3px solid #0d9488" borderRadius="6px" p="16px">
+                <Box bg="white" border="1px solid #EFEFEF" borderLeft="3px solid #166534" borderRadius="6px" p="16px">
                   <Flex justify="space-between" align="center">
                     <HStack spacing="12px">
-                      <Flex w="36px" h="36px" bg="#e8f0fe" borderRadius="6px" align="center" justify="center">
-                        <FiUser size={14} color="#1a73e8" />
+                      <Flex w="36px" h="36px" bg="#F0EEFE" borderRadius="6px" align="center" justify="center">
+                        <FiUser size={14} color="#111111" />
                       </Flex>
                       <Box>
-                        <Text fontSize="13px" color="#2c3e50" fontWeight="600">{selectedPatient.first_name} {selectedPatient.last_name}</Text>
-                        <Text fontSize="11px" color="#7f8c9b">ID: {selectedPatient.patient_id} • {selectedPatient.gender} • {selectedPatient.age}y</Text>
+                        <Text fontSize="13px" color="#161616" fontWeight="600">{selectedPatient.first_name} {selectedPatient.last_name}</Text>
+                        <Text fontSize="11px" color="#969696">ID: {selectedPatient.patient_id} • {selectedPatient.gender} • {selectedPatient.age}y</Text>
                       </Box>
                     </HStack>
                     <HStack spacing="12px">
-                      <Flex bg="#f5f3ff" borderRadius="4px" px="8px" py="4px"><Text fontSize="11px" color="#7c3aed" fontWeight="500">UMR: {selectedPatient.umr_no}</Text></Flex>
-                      <Button size="xs" h="24px" px="8px" variant="outline" borderColor="#e8ecf1" color="#5f6b7a" borderRadius="4px" fontSize="11px" onClick={() => setSelectedPatient(null)}>Change</Button>
+                      <Flex bg="#f5f3ff" borderRadius="4px" px="8px" py="4px"><Text fontSize="11px" color="#4A3FD1" fontWeight="500">UMR: {selectedPatient.umr_no}</Text></Flex>
+                      <Button size="xs" h="24px" px="8px" variant="outline" borderColor="#EFEFEF" color="#5f6b7a" borderRadius="4px" fontSize="11px" onClick={() => setSelectedPatient(null)}>Change</Button>
                     </HStack>
                   </Flex>
                 </Box>
               )}
 
               {selectedPatient && (
-                <Box bg="white" border="1px solid #e8ecf1" borderRadius="6px" p="16px">
-                  <Text fontSize="11px" color="#7f8c9b" textTransform="uppercase" fontWeight="600" mb="12px">Step 2: Add Services</Text>
+                <Box bg="white" border="1px solid #EFEFEF" borderRadius="6px" p="16px">
+                  <Text fontSize="11px" color="#969696" textTransform="uppercase" fontWeight="600" mb="12px">Step 2: Add Services</Text>
                   <TableContainer border="1px solid #f0f2f5" borderRadius="6px">
                     <Table variant="simple" size="sm">
                       <Thead bg="#fafbfc">
                         <Tr>
-                          <Th fontSize="10px" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Type</Th>
-                          <Th fontSize="10px" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Service Name</Th>
-                          <Th fontSize="10px" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1" textAlign="right">Qty</Th>
-                          <Th fontSize="10px" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1" textAlign="right">Rate</Th>
-                          <Th fontSize="10px" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1" textAlign="right">Amount</Th>
-                          <Th fontSize="10px" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1" textAlign="right">Action</Th>
+                          <Th fontSize="10px" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Type</Th>
+                          <Th fontSize="10px" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Service Name</Th>
+                          <Th fontSize="10px" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="right">Qty</Th>
+                          <Th fontSize="10px" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="right">Rate</Th>
+                          <Th fontSize="10px" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="right">Amount</Th>
+                          <Th fontSize="10px" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="right">Action</Th>
                         </Tr>
                       </Thead>
                       <Tbody>
                         {invoiceItems.map(item => (
-                          <Tr key={item.service_id} borderBottom="1px solid #f0f2f5" _hover={{ bg: "#f8f9fb" }}>
+                          <Tr key={item.service_id} borderBottom="1px solid #f0f2f5" _hover={{ bg: "#F1F1F1" }}>
                             <Td fontSize="12px" color="#5f6b7a">{item.service_type}</Td>
-                            <Td fontSize="12px" color="#2c3e50" fontWeight="500">{item.service_name}</Td>
+                            <Td fontSize="12px" color="#161616" fontWeight="500">{item.service_name}</Td>
                             <Td textAlign="right">
                               <Input
                                 type="number"
@@ -1129,12 +1129,12 @@ const UnpaidInvoicesPage = () => {
                                 w="60px"
                                 textAlign="right"
                                 bg="white"
-                                borderColor="#e8ecf1"
+                                borderColor="#EFEFEF"
                                 borderRadius="4px"
                               />
                             </Td>
                             <Td fontSize="12px" color="#5f6b7a" textAlign="right">₹{item.unit_price}</Td>
-                            <Td fontSize="12px" color="#2c3e50" fontWeight="600" textAlign="right">₹{item.total_price}</Td>
+                            <Td fontSize="12px" color="#161616" fontWeight="600" textAlign="right">₹{item.total_price}</Td>
                             <Td textAlign="right">
                               <IconButton
                                 icon={<FiTrash2 size={11} />}
@@ -1143,7 +1143,7 @@ const UnpaidInvoicesPage = () => {
                                 h="28px"
                                 minW="28px"
                                 variant="ghost"
-                                color="#7f8c9b"
+                                color="#969696"
                                 borderRadius="6px"
                                 _hover={{ bg: "#fef2f2", color: "#dc2626" }}
                                 onClick={() => handleRemoveItem(item.service_id)}
@@ -1153,7 +1153,7 @@ const UnpaidInvoicesPage = () => {
                           </Tr>
                         ))}
                         
-                        <Tr bg="#F8FAFC" borderBottom="1px solid #f0f2f5">
+                        <Tr bg="#F1F1F1" borderBottom="1px solid #f0f2f5">
                           <Td>
                             <Select
                               placeholder="Select Type"
@@ -1161,7 +1161,7 @@ const UnpaidInvoicesPage = () => {
                               onChange={(e) => { setNewServiceType(e.target.value); setNewServiceId(''); }}
                               size="xs"
                               bg="white"
-                              borderColor="#e8ecf1"
+                              borderColor="#EFEFEF"
                               borderRadius="4px"
                               fontSize="11px"
                             >
@@ -1175,7 +1175,7 @@ const UnpaidInvoicesPage = () => {
                               onChange={(e) => setNewServiceId(e.target.value)}
                               size="xs"
                               bg="white"
-                              borderColor="#e8ecf1"
+                              borderColor="#EFEFEF"
                               borderRadius="4px"
                               fontSize="11px"
                               isDisabled={!newServiceType}
@@ -1192,7 +1192,7 @@ const UnpaidInvoicesPage = () => {
                               w="60px"
                               textAlign="right"
                               bg="white"
-                              borderColor="#e8ecf1"
+                              borderColor="#EFEFEF"
                               borderRadius="4px"
                               fontSize="11px"
                               isDisabled={!newServiceId}
@@ -1201,13 +1201,13 @@ const UnpaidInvoicesPage = () => {
                           <Td fontSize="12px" color="#5f6b7a" textAlign="right">
                             ₹{newServiceId ? parseFloat(servicesList.find(s => s.service_id === parseInt(newServiceId))?.price || 0).toFixed(2) : '0.00'}
                           </Td>
-                          <Td fontSize="12px" color="#2c3e50" fontWeight="600" textAlign="right">
+                          <Td fontSize="12px" color="#161616" fontWeight="600" textAlign="right">
                             ₹{newServiceId && newQty ? (parseFloat(servicesList.find(s => s.service_id === parseInt(newServiceId))?.price || 0) * parseInt(newQty || 0)).toFixed(2) : '0.00'}
                           </Td>
                           <Td textAlign="right">
                             <Button
                               leftIcon={<FiPlus size={10} />}
-                              bg="#1a73e8"
+                              bg="#111111"
                               color="white"
                               onClick={handleAddServiceRow}
                               size="xs"
@@ -1225,18 +1225,18 @@ const UnpaidInvoicesPage = () => {
                     </Table>
                   </TableContainer>
                   
-                  <Flex justify="flex-end" align="center" width="100%" gap="12px" p="12px 16px" mt="8px" bg="#fafbfc" borderTop="1px solid #e8ecf1" borderRadius="6px">
+                  <Flex justify="flex-end" align="center" width="100%" gap="12px" p="12px 16px" mt="8px" bg="#fafbfc" borderTop="1px solid #EFEFEF" borderRadius="6px">
                     <Text fontSize="12px" fontWeight="600" color="#5f6b7a">Subtotal:</Text>
-                    <Text fontSize="16px" fontWeight="700" color="#2c3e50">₹{formatCurrency(totalAmount)}</Text>
+                    <Text fontSize="16px" fontWeight="700" color="#161616">₹{formatCurrency(totalAmount)}</Text>
                   </Flex>
                 </Box>
               )}
 
               {selectedPatient && invoiceItems.length > 0 && (
-                <Box bg="white" border="1px solid #e8ecf1" borderRadius="6px" p="16px">
+                <Box bg="white" border="1px solid #EFEFEF" borderRadius="6px" p="16px">
                   <Flex align="center" gap="8px" mb="12px">
-                    <FiTag size={16} color="#7c3aed" />
-                    <Text fontSize="13px" fontWeight="600" color="#2c3e50">Apply Discount (Optional)</Text>
+                    <FiTag size={16} color="#4A3FD1" />
+                    <Text fontSize="13px" fontWeight="600" color="#161616">Apply Discount (Optional)</Text>
                   </Flex>
                   
                   <Flex gap="12px" align="center" flexWrap="wrap">
@@ -1251,13 +1251,13 @@ const UnpaidInvoicesPage = () => {
                       }}
                       size="sm"
                       bg="white"
-                      borderColor="#e8ecf1"
+                      borderColor="#EFEFEF"
                       borderRadius="6px"
                       fontSize="12px"
                       minW="300px"
                       flex="1"
                       _hover={{ borderColor: "#d0d5dd" }}
-                      _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }}
+                      _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}
                     >
                       {createDiscountsList.filter(d => d.is_active).map((discount) => (
                         <option key={discount.discount_id} value={discount.discount_id}>
@@ -1288,9 +1288,9 @@ const UnpaidInvoicesPage = () => {
                   
                   {selectedCreateDiscount && (
                     <Alert status="info" borderRadius="6px" mt="12px" bg="#f5f3ff" border="1px solid #ddd6fe">
-                      <AlertIcon color="#7c3aed" />
+                      <AlertIcon color="#4A3FD1" />
                       <Box>
-                        <Text fontSize="12px" fontWeight="600" color="#2c3e50">
+                        <Text fontSize="12px" fontWeight="600" color="#161616">
                           {selectedCreateDiscount.discount_code} - {selectedCreateDiscount.discount_name}
                         </Text>
                         <Text fontSize="11px" color="#5f6b7a">
@@ -1302,7 +1302,7 @@ const UnpaidInvoicesPage = () => {
                             <> • Valid until {new Date(selectedCreateDiscount.valid_to).toLocaleDateString()}</>
                           )}
                         </Text>
-                        <Text fontSize="11px" color="#0d9488" fontWeight="500" mt="4px">
+                        <Text fontSize="11px" color="#166534" fontWeight="500" mt="4px">
                           Discount: ₹{formatCurrency(discountAmount)} • Final Amount: ₹{formatCurrency(finalAmount)}
                         </Text>
                       </Box>
@@ -1312,13 +1312,13 @@ const UnpaidInvoicesPage = () => {
                   {selectedCreateDiscount && (
                     <Flex justify="flex-end" align="center" width="100%" gap="16px" p="12px" mt="12px" bg="#f5f3ff" borderRadius="6px" border="1px solid #ddd6fe">
                       <VStack align="end" spacing="2px">
-                        <Text fontSize="11px" color="#7f8c9b" textDecoration="line-through">
+                        <Text fontSize="11px" color="#969696" textDecoration="line-through">
                           Subtotal: ₹{formatCurrency(totalAmount)}
                         </Text>
-                        <Text fontSize="11px" color="#7c3aed">
+                        <Text fontSize="11px" color="#4A3FD1">
                           Discount: -₹{formatCurrency(discountAmount)}
                         </Text>
-                        <Text fontSize="14px" fontWeight="700" color="#0d9488">
+                        <Text fontSize="14px" fontWeight="700" color="#166534">
                           Final Total: ₹{formatCurrency(finalAmount)}
                         </Text>
                       </VStack>
@@ -1329,7 +1329,7 @@ const UnpaidInvoicesPage = () => {
             </VStack>
           </ModalBody>
 
-          <ModalFooter bg="white" borderTop="1px solid #e8ecf1" py="12px">
+          <ModalFooter bg="white" borderTop="1px solid #EFEFEF" py="12px">
             <Flex justify="space-between" align="center" w="100%">
               <Button variant="ghost" onClick={onCreateClose} size="sm" h="32px" px="16px" borderRadius="6px" fontSize="12px" color="#5f6b7a" _hover={{ bg: "#f5f7fa" }}>
                 Close
@@ -1337,7 +1337,7 @@ const UnpaidInvoicesPage = () => {
               
               <HStack spacing="8px">
                 <Button
-                  bg="#1a73e8"
+                  bg="#111111"
                   color="white"
                   onClick={handleGenerateInvoice}
                   isLoading={submitting}
@@ -1348,7 +1348,7 @@ const UnpaidInvoicesPage = () => {
                   borderRadius="6px"
                   fontSize="12px"
                   fontWeight="500"
-                  _hover={{ bg: "#1557b0" }}
+                  _hover={{ bg: "#262629" }}
                   isDisabled={!selectedPatient || invoiceItems.length === 0}
                   leftIcon={<FiFileText size={12} />}
                 >
@@ -1356,7 +1356,7 @@ const UnpaidInvoicesPage = () => {
                 </Button>
 
                 <Button
-                  bg="#0d9488"
+                  bg="#166534"
                   color="white"
                   onClick={handleGenerateInvoiceWithPayment}
                   size="sm"
@@ -1365,7 +1365,7 @@ const UnpaidInvoicesPage = () => {
                   borderRadius="6px"
                   fontSize="12px"
                   fontWeight="500"
-                  _hover={{ bg: "#0f766e" }}
+                  _hover={{ bg: "#14532D" }}
                   isDisabled={!selectedPatient || invoiceItems.length === 0}
                   leftIcon={<FiCreditCard size={12} />}
                 >
@@ -1380,20 +1380,20 @@ const UnpaidInvoicesPage = () => {
       {/* Invoice Details Modal */}
       <Modal isOpen={isOpen} onClose={handleCloseModal} size="6xl" scrollBehavior="inside">
         <ModalOverlay backdropFilter="blur(4px)" bg="rgba(0,0,0,0.1)" />
-        <ModalContent borderRadius="8px" border="1px solid #e8ecf1" overflow="hidden">
-          <ModalHeader bg="white" borderBottom="1px solid #e8ecf1" py="16px" px="20px">
+        <ModalContent borderRadius="8px" border="1px solid #EFEFEF" overflow="hidden">
+          <ModalHeader bg="white" borderBottom="1px solid #EFEFEF" py="16px" px="20px">
             <Flex justify="space-between" align="center">
               <Flex align="center" gap="8px">
-                <FiFileText size={14} color="#1a73e8" />
+                <FiFileText size={14} color="#111111" />
                 <Box>
-                  <Text fontSize="14px" fontWeight="600" color="#2c3e50">Invoice Details</Text>
-                  <Text fontSize="12px" color="#7f8c9b" mt="2px">{selectedInvoice?.invoice_number}</Text>
+                  <Text fontSize="14px" fontWeight="600" color="#161616">Invoice Details</Text>
+                  <Text fontSize="12px" color="#969696" mt="2px">{selectedInvoice?.invoice_number}</Text>
                 </Box>
               </Flex>
               <HStack spacing="8px" className="no-print">
                 <Button
                   leftIcon={<FiPrinter size={12} />}
-                  bg="#1a73e8"
+                  bg="#111111"
                   color="white"
                   onClick={() => {
                     setCustomPrintInvoice(selectedInvoice);
@@ -1405,11 +1405,11 @@ const UnpaidInvoicesPage = () => {
                   borderRadius="6px"
                   fontSize="12px"
                   isDisabled={!selectedInvoice}
-                  _hover={{ bg: "#1557b0" }}
+                  _hover={{ bg: "#262629" }}
                 >
                   Print Custom Invoice
                 </Button>
-                <Button leftIcon={<FiDownload size={12} />} variant="outline" borderColor="#0d9488" color="#0d9488" onClick={handleDownloadPDF} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" isDisabled={!selectedInvoice} _hover={{ bg: "#f0fdfa" }}>
+                <Button leftIcon={<FiDownload size={12} />} variant="outline" borderColor="#166534" color="#166534" onClick={handleDownloadPDF} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" isDisabled={!selectedInvoice} _hover={{ bg: "#EAF9E7" }}>
                   Download PDF
                 </Button>
                 <Button leftIcon={<FiX size={12} />} variant="ghost" onClick={handleCloseModal} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" color="#5f6b7a" _hover={{ bg: "#f5f7fa" }}>
@@ -1419,30 +1419,30 @@ const UnpaidInvoicesPage = () => {
             </Flex>
           </ModalHeader>
           
-          <ModalBody p="24px" bg="#F8FAFC" overflowY="auto">
+          <ModalBody p="24px" bg="#F1F1F1" overflowY="auto">
             {selectedInvoice && (
               <VStack spacing="16px" align="stretch">
-                <Box bg="white" border="1px solid #e8ecf1" borderRadius="6px" p="16px">
+                <Box bg="white" border="1px solid #EFEFEF" borderRadius="6px" p="16px">
                   <SimpleGrid columns={{ base: 1, md: 2 }} spacing="16px">
                     <Box>
-                      <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600" mb="8px">Patient Information</Text>
+                      <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600" mb="8px">Patient Information</Text>
                       <VStack align="start" spacing="6px" fontSize="12px">
-                        <Box><Text color="#b0b8c4" fontSize="11px">Patient Name</Text><Text color="#2c3e50" fontWeight="500">{selectedInvoice.patient_name}</Text></Box>
-                        <Box><Text color="#b0b8c4" fontSize="11px">Patient ID</Text><Text color="#2c3e50" fontWeight="500">#{selectedInvoice.patient_id}</Text></Box>
-                        <Box><Text color="#b0b8c4" fontSize="11px">UMR Number</Text><Text color="#2c3e50" fontWeight="500">{selectedInvoice.umr_number}</Text></Box>
-                        <Box><Text color="#b0b8c4" fontSize="11px">Visit ID</Text><Text color="#2c3e50" fontWeight="500">{selectedInvoice.visits_id || 'N/A'}</Text></Box>
+                        <Box><Text color="#b0b8c4" fontSize="11px">Patient Name</Text><Text color="#161616" fontWeight="500">{selectedInvoice.patient_name}</Text></Box>
+                        <Box><Text color="#b0b8c4" fontSize="11px">Patient ID</Text><Text color="#161616" fontWeight="500">#{selectedInvoice.patient_id}</Text></Box>
+                        <Box><Text color="#b0b8c4" fontSize="11px">UMR Number</Text><Text color="#161616" fontWeight="500">{selectedInvoice.umr_number}</Text></Box>
+                        <Box><Text color="#b0b8c4" fontSize="11px">Visit ID</Text><Text color="#161616" fontWeight="500">{selectedInvoice.visits_id || 'N/A'}</Text></Box>
                       </VStack>
                     </Box>
                     <Box>
-                      <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600" mb="8px">Invoice Information</Text>
+                      <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600" mb="8px">Invoice Information</Text>
                       <VStack align="start" spacing="6px" fontSize="12px">
-                        <Box><Text color="#b0b8c4" fontSize="11px">Invoice Number</Text><Text color="#2c3e50" fontWeight="500">{selectedInvoice.invoice_number}</Text></Box>
-                        <Box><Text color="#b0b8c4" fontSize="11px">Invoice Date</Text><Text color="#2c3e50" fontWeight="500">{formatDate(selectedInvoice.invoice_date)}</Text></Box>
+                        <Box><Text color="#b0b8c4" fontSize="11px">Invoice Number</Text><Text color="#161616" fontWeight="500">{selectedInvoice.invoice_number}</Text></Box>
+                        <Box><Text color="#b0b8c4" fontSize="11px">Invoice Date</Text><Text color="#161616" fontWeight="500">{formatDate(selectedInvoice.invoice_date)}</Text></Box>
                         <Box>
                           <Text color="#b0b8c4" fontSize="11px">Status</Text>
                           {selectedInvoice.is_paid ? (
                             <Flex bg="#f0fdf4" borderRadius="4px" px="6px" py="2px" display="inline-flex">
-                              <Text fontSize="11px" fontWeight="500" color="#0d9488">PAID</Text>
+                              <Text fontSize="11px" fontWeight="500" color="#166534">PAID</Text>
                             </Flex>
                           ) : (
                             <Flex bg="#fef2f2" borderRadius="4px" px="6px" py="2px" display="inline-flex">
@@ -1452,21 +1452,21 @@ const UnpaidInvoicesPage = () => {
                         </Box>
                         <Box>
                           <Text color="#b0b8c4" fontSize="11px">Total Amount</Text>
-                          <Text fontSize="16px" fontWeight="700" color="#2c3e50">₹{formatCurrency(selectedInvoice.total_amount)}</Text>
+                          <Text fontSize="16px" fontWeight="700" color="#161616">₹{formatCurrency(selectedInvoice.total_amount)}</Text>
                         </Box>
                         {hasDiscountApplied(selectedInvoice) && selectedInvoice.final_amount && (
                           <>
                             <Box>
                               <Text color="#b0b8c4" fontSize="11px">Discount Applied</Text>
                               <Flex bg="#f5f3ff" borderRadius="4px" px="8px" py="4px" display="inline-flex">
-                                <Text fontSize="12px" fontWeight="600" color="#7c3aed">
+                                <Text fontSize="12px" fontWeight="600" color="#4A3FD1">
                                   {selectedInvoice.discount_code} ({selectedInvoice.discount_value}% OFF)
                                 </Text>
                               </Flex>
                             </Box>
                             <Box>
                               <Text color="#b0b8c4" fontSize="11px">Final Amount (After Discount)</Text>
-                              <Text fontSize="16px" fontWeight="700" color="#0d9488">₹{formatCurrency(selectedInvoice.final_amount)}</Text>
+                              <Text fontSize="16px" fontWeight="700" color="#166534">₹{formatCurrency(selectedInvoice.final_amount)}</Text>
                             </Box>
                           </>
                         )}
@@ -1477,11 +1477,11 @@ const UnpaidInvoicesPage = () => {
 
                 {/* Discount Section - Only show for unpaid invoices */}
                 {!selectedInvoice.is_paid && (
-                  <Box bg="white" border="1px solid #e8ecf1" borderRadius="6px" p="16px">
+                  <Box bg="white" border="1px solid #EFEFEF" borderRadius="6px" p="16px">
                     <Flex justify="space-between" align="center">
                       <Flex align="center" gap="8px">
-                        <FiTag size={16} color="#7c3aed" />
-                        <Text fontSize="13px" fontWeight="600" color="#2c3e50">Apply Discount</Text>
+                        <FiTag size={16} color="#4A3FD1" />
+                        <Text fontSize="13px" fontWeight="600" color="#161616">Apply Discount</Text>
                       </Flex>
                       {hasDiscountApplied(selectedInvoice) && (
                         <Badge colorScheme="purple" fontSize="11px" px="8px" py="4px" borderRadius="4px">
@@ -1500,14 +1500,14 @@ const UnpaidInvoicesPage = () => {
                         }}
                         size="sm"
                         bg="white"
-                        borderColor="#e8ecf1"
+                        borderColor="#EFEFEF"
                         borderRadius="6px"
                         fontSize="12px"
                         minW="250px"
                         flex="1"
                         isDisabled={hasDiscountApplied(selectedInvoice)}
                         _hover={{ borderColor: "#d0d5dd" }}
-                        _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }}
+                        _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}
                       >
                         {discountsList.filter(d => d.is_active).map((discount) => (
                           <option key={discount.discount_id} value={discount.discount_id}>
@@ -1519,7 +1519,7 @@ const UnpaidInvoicesPage = () => {
                       {selectedDiscount && !hasDiscountApplied(selectedInvoice) && (
                         <Button
                           size="sm"
-                          bg="#7c3aed"
+                          bg="#4A3FD1"
                           color="white"
                           onClick={handleApplyDiscount}
                           isLoading={applyingDiscount}
@@ -1554,9 +1554,9 @@ const UnpaidInvoicesPage = () => {
                     
                     {selectedDiscount && !hasDiscountApplied(selectedInvoice) && (
                       <Alert status="info" borderRadius="6px" mt="12px" bg="#f5f3ff" border="1px solid #ddd6fe">
-                        <AlertIcon color="#7c3aed" />
+                        <AlertIcon color="#4A3FD1" />
                         <Box>
-                          <Text fontSize="12px" fontWeight="600" color="#2c3e50">
+                          <Text fontSize="12px" fontWeight="600" color="#161616">
                             {selectedDiscount.discount_code} - {selectedDiscount.discount_name}
                           </Text>
                           <Text fontSize="11px" color="#5f6b7a">
@@ -1565,7 +1565,7 @@ const UnpaidInvoicesPage = () => {
                               <> • Valid until {new Date(selectedDiscount.valid_to).toLocaleDateString()}</>
                             )}
                           </Text>
-                          <Text fontSize="11px" color="#0d9488" fontWeight="500" mt="4px">
+                          <Text fontSize="11px" color="#166534" fontWeight="500" mt="4px">
                             You will save ₹{((parseFloat(selectedInvoice.total_amount) * parseFloat(selectedDiscount.discount_value)) / 100).toFixed(2)}
                           </Text>
                         </Box>
@@ -1574,51 +1574,51 @@ const UnpaidInvoicesPage = () => {
                   </Box>
                 )}
 
-                <Box bg="white" border="1px solid #e8ecf1" borderRadius="6px" overflow="hidden">
-                  <Flex px="16px" py="10px" bg="#fafbfc" borderBottom="1px solid #e8ecf1">
+                <Box bg="white" border="1px solid #EFEFEF" borderRadius="6px" overflow="hidden">
+                  <Flex px="16px" py="10px" bg="#fafbfc" borderBottom="1px solid #EFEFEF">
                     <Text fontSize="11px" fontWeight="600" color="#5f6b7a" textTransform="uppercase">Invoice Items</Text>
                   </Flex>
                   <TableContainer>
                     <Table variant="simple" size="sm">
                       <Thead bg="#fafbfc">
                         <Tr>
-                          <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">#</Th>
-                          <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Service Name</Th>
-                          <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1" textAlign="right">Qty</Th>
-                          <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1" textAlign="right">Unit Price</Th>
-                          <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1" textAlign="right">Total</Th>
+                          <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">#</Th>
+                          <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Service Name</Th>
+                          <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="right">Qty</Th>
+                          <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="right">Unit Price</Th>
+                          <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="right">Total</Th>
                         </Tr>
                       </Thead>
                       <Tbody>
                         {selectedInvoice.invoice_items && selectedInvoice.invoice_items.length > 0 ? (
                           selectedInvoice.invoice_items.map((item, index) => (
-                            <Tr key={item.item_id || index} _hover={{ bg: "#f8f9fb" }} borderBottom="1px solid #f0f2f5">
-                              <Td fontSize="12px" color="#7f8c9b">{index + 1}</Td>
-                              <Td fontSize="12px" color="#2c3e50">{item.service_name}</Td>
+                            <Tr key={item.item_id || index} _hover={{ bg: "#F1F1F1" }} borderBottom="1px solid #f0f2f5">
+                              <Td fontSize="12px" color="#969696">{index + 1}</Td>
+                              <Td fontSize="12px" color="#161616">{item.service_name}</Td>
                               <Td fontSize="12px" color="#5f6b7a" textAlign="right">{item.quantity}</Td>
                               <Td fontSize="12px" color="#5f6b7a" textAlign="right">₹{formatCurrency(item.unit_price)}</Td>
-                              <Td fontSize="12px" color="#2c3e50" fontWeight="600" textAlign="right">₹{formatCurrency(item.total_price)}</Td>
+                              <Td fontSize="12px" color="#161616" fontWeight="600" textAlign="right">₹{formatCurrency(item.total_price)}</Td>
                             </Tr>
                           ))
                         ) : (
-                          <Tr><Td colSpan={5} textAlign="center" py="16px"><Text fontSize="12px" color="#7f8c9b">No items found</Text></Td></Tr>
+                          <Tr><Td colSpan={5} textAlign="center" py="16px"><Text fontSize="12px" color="#969696">No items found</Text></Td></Tr>
                         )}
                       </Tbody>
                     </Table>
                   </TableContainer>
-                  <Flex justify="flex-end" align="center" width="100%" gap="12px" p="12px 16px" bg="#fafbfc" borderTop="1px solid #e8ecf1">
+                  <Flex justify="flex-end" align="center" width="100%" gap="12px" p="12px 16px" bg="#fafbfc" borderTop="1px solid #EFEFEF">
                     <Text fontSize="12px" fontWeight="600" color="#5f6b7a">Subtotal:</Text>
-                    <Text fontSize="14px" fontWeight="600" color="#2c3e50">₹{formatCurrency(selectedInvoice.total_amount)}</Text>
+                    <Text fontSize="14px" fontWeight="600" color="#161616">₹{formatCurrency(selectedInvoice.total_amount)}</Text>
                     {hasDiscountApplied(selectedInvoice) && selectedInvoice.final_amount && (
                       <>
-                        <Text fontSize="12px" fontWeight="600" color="#7c3aed">Discount:</Text>
-                        <Text fontSize="14px" fontWeight="600" color="#7c3aed">
+                        <Text fontSize="12px" fontWeight="600" color="#4A3FD1">Discount:</Text>
+                        <Text fontSize="14px" fontWeight="600" color="#4A3FD1">
                           -₹{(parseFloat(selectedInvoice.total_amount) - parseFloat(selectedInvoice.final_amount)).toFixed(2)}
                         </Text>
                       </>
                     )}
                     <Text fontSize="12px" fontWeight="600" color="#5f6b7a">Total:</Text>
-                    <Text fontSize="16px" fontWeight="700" color={hasDiscountApplied(selectedInvoice) ? "#0d9488" : (selectedInvoice.is_paid ? "#0d9488" : "#dc2626")}>
+                    <Text fontSize="16px" fontWeight="700" color={hasDiscountApplied(selectedInvoice) ? "#166534" : (selectedInvoice.is_paid ? "#166534" : "#dc2626")}>
                       ₹{formatCurrency(getEffectiveAmount(selectedInvoice))}
                     </Text>
                   </Flex>
@@ -1629,9 +1629,9 @@ const UnpaidInvoicesPage = () => {
             )}
           </ModalBody>
 
-          <ModalFooter borderTop="1px solid #e8ecf1" bg="white">
+          <ModalFooter borderTop="1px solid #EFEFEF" bg="white">
             {!selectedInvoice?.is_paid && (
-              <Button leftIcon={<FiCreditCard size={12} />} bg="#0d9488" color="white" onClick={handlePayInvoice} size="sm" h="32px" px="16px" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#0f766e" }} mr="8px">
+              <Button leftIcon={<FiCreditCard size={12} />} bg="#166534" color="white" onClick={handlePayInvoice} size="sm" h="32px" px="16px" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#14532D" }} mr="8px">
                 Pay Now
               </Button>
             )}
@@ -1645,15 +1645,15 @@ const UnpaidInvoicesPage = () => {
       {/* Payment Modal */}
       <Modal isOpen={isPaymentOpen} onClose={onPaymentClose} size="lg" scrollBehavior="inside">
         <ModalOverlay backdropFilter="blur(4px)" bg="rgba(0,0,0,0.1)" />
-        <ModalContent borderRadius="8px" border="1px solid #e8ecf1" overflow="hidden">
-          <ModalHeader bg="white" borderBottom="1px solid #e8ecf1" py="16px" px="20px">
+        <ModalContent borderRadius="8px" border="1px solid #EFEFEF" overflow="hidden">
+          <ModalHeader bg="white" borderBottom="1px solid #EFEFEF" py="16px" px="20px">
             <Flex align="center" gap="8px">
-              <FiCreditCard size={14} color="#0d9488" />
+              <FiCreditCard size={14} color="#166534" />
               <Box>
-                <Text fontSize="14px" fontWeight="600" color="#2c3e50">
+                <Text fontSize="14px" fontWeight="600" color="#161616">
                   {pendingInvoiceData ? 'New Invoice Payment' : 'Process Payment'}
                 </Text>
-                <Text fontSize="12px" color="#7f8c9b" mt="2px">
+                <Text fontSize="12px" color="#969696" mt="2px">
                   {pendingInvoiceData ? `Creating invoice for ${selectedPatient?.first_name} ${selectedPatient?.last_name}` : `Invoice: ${selectedInvoice?.invoice_number}`}
                 </Text>
               </Box>
@@ -1661,34 +1661,34 @@ const UnpaidInvoicesPage = () => {
             <ModalCloseButton />
           </ModalHeader>
           
-          <ModalBody p="24px" bg="#F8FAFC">
+          <ModalBody p="24px" bg="#F1F1F1">
             {pendingInvoiceData ? (
               <VStack spacing="16px" align="stretch">
-                <Box bg="white" border="1px solid #e8ecf1" borderRadius="6px" p="16px">
+                <Box bg="white" border="1px solid #EFEFEF" borderRadius="6px" p="16px">
                   <SimpleGrid columns={{ base: 1, md: 2 }} spacing="12px">
                     <Box>
                       <Text fontSize="10px" color="#b0b8c4">Patient</Text>
-                      <Text fontSize="12px" color="#2c3e50" fontWeight="500">{selectedPatient?.first_name} {selectedPatient?.last_name}</Text>
+                      <Text fontSize="12px" color="#161616" fontWeight="500">{selectedPatient?.first_name} {selectedPatient?.last_name}</Text>
                     </Box>
                     <Box>
                       <Text fontSize="10px" color="#b0b8c4">UMR Number</Text>
-                      <Text fontSize="12px" color="#2c3e50" fontWeight="500">{selectedPatient?.umr_no}</Text>
+                      <Text fontSize="12px" color="#161616" fontWeight="500">{selectedPatient?.umr_no}</Text>
                     </Box>
                     <Box>
                       <Text fontSize="10px" color="#b0b8c4">Total Items</Text>
-                      <Text fontSize="12px" color="#2c3e50" fontWeight="500">{invoiceItems.length}</Text>
+                      <Text fontSize="12px" color="#161616" fontWeight="500">{invoiceItems.length}</Text>
                     </Box>
                     <Box>
                       <Text fontSize="10px" color="#b0b8c4">Amount Due</Text>
                       <Text fontSize="16px" fontWeight="700" color="#dc2626">₹{formatCurrency(selectedCreateDiscount ? finalAmount : totalAmount)}</Text>
-                      {selectedCreateDiscount && <Text fontSize="11px" color="#7c3aed">(After {selectedCreateDiscount.discount_code} discount)</Text>}
+                      {selectedCreateDiscount && <Text fontSize="11px" color="#4A3FD1">(After {selectedCreateDiscount.discount_code} discount)</Text>}
                     </Box>
                   </SimpleGrid>
                 </Box>
 
                 <FormControl isRequired>
-                  <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" mb="4px">Payment Mode</FormLabel>
-                  <Select value={createPaymentData.payment_mode} onChange={(e) => setCreatePaymentData({ ...createPaymentData, payment_mode: e.target.value })} size="sm" bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }}>
+                  <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Payment Mode</FormLabel>
+                  <Select value={createPaymentData.payment_mode} onChange={(e) => setCreatePaymentData({ ...createPaymentData, payment_mode: e.target.value })} size="sm" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}>
                     <option value="cash">Cash</option>
                     <option value="card">Card</option>
                     <option value="upi">UPI</option>
@@ -1700,8 +1700,8 @@ const UnpaidInvoicesPage = () => {
 
                 {createPaymentData.payment_mode !== 'cash' && bankAccounts.length > 0 && (
                   <FormControl>
-                    <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" mb="4px">Deposit to Hospital Bank Account</FormLabel>
-                    <Select placeholder="Select Bank Account (Default if omitted)" value={createPaymentData.bank_account_id} onChange={(e) => setCreatePaymentData({ ...createPaymentData, bank_account_id: e.target.value })} size="sm" bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px">
+                    <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Deposit to Hospital Bank Account</FormLabel>
+                    <Select placeholder="Select Bank Account (Default if omitted)" value={createPaymentData.bank_account_id} onChange={(e) => setCreatePaymentData({ ...createPaymentData, bank_account_id: e.target.value })} size="sm" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px">
                       {bankAccounts.map((ba) => (
                         <option key={ba.bank_account_id} value={ba.bank_account_id}>
                           {ba.bank_name} - A/C {ba.account_number.slice(-4)} ({ba.account_type})
@@ -1712,14 +1712,14 @@ const UnpaidInvoicesPage = () => {
                 )}
 
                 <FormControl>
-                  <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" mb="4px">Payment Reference (Optional)</FormLabel>
-                  <Input value={createPaymentData.payment_reference} onChange={(e) => setCreatePaymentData({ ...createPaymentData, payment_reference: e.target.value })} placeholder="Transaction ID, Reference No, etc." size="sm" bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }} />
+                  <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Payment Reference (Optional)</FormLabel>
+                  <Input value={createPaymentData.payment_reference} onChange={(e) => setCreatePaymentData({ ...createPaymentData, payment_reference: e.target.value })} placeholder="Transaction ID, Reference No, etc." size="sm" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
                 </FormControl>
 
-                <Alert status="info" borderRadius="6px" bg="#eff6ff" border="1px solid #bfdbfe">
-                  <AlertIcon color="#1a73e8" />
+                <Alert status="info" borderRadius="6px" bg="#F0EEFE" border="1px solid #bfdbfe">
+                  <AlertIcon color="#111111" />
                   <Box>
-                    <Text fontSize="12px" fontWeight="600" color="#2c3e50">Payment Summary</Text>
+                    <Text fontSize="12px" fontWeight="600" color="#161616">Payment Summary</Text>
                     <Text fontSize="11px" color="#5f6b7a">You are about to create an invoice with payment of <strong>₹{formatCurrency(selectedCreateDiscount ? finalAmount : totalAmount)}</strong>.</Text>
                   </Box>
                 </Alert>
@@ -1727,22 +1727,22 @@ const UnpaidInvoicesPage = () => {
             ) : (
               selectedInvoice && (
                 <VStack spacing="16px" align="stretch">
-                  <Box bg="white" border="1px solid #e8ecf1" borderRadius="6px" p="16px">
+                  <Box bg="white" border="1px solid #EFEFEF" borderRadius="6px" p="16px">
                     <SimpleGrid columns={{ base: 1, md: 2 }} spacing="12px">
-                      <Box><Text fontSize="10px" color="#b0b8c4">Patient</Text><Text fontSize="12px" color="#2c3e50" fontWeight="500">{selectedInvoice.patient_name}</Text></Box>
-                      <Box><Text fontSize="10px" color="#b0b8c4">UMR Number</Text><Text fontSize="12px" color="#2c3e50" fontWeight="500">{selectedInvoice.umr_number}</Text></Box>
-                      <Box><Text fontSize="10px" color="#b0b8c4">Visit ID</Text><Text fontSize="12px" color="#2c3e50" fontWeight="500">{selectedInvoice.visits_id || 'N/A'}</Text></Box>
+                      <Box><Text fontSize="10px" color="#b0b8c4">Patient</Text><Text fontSize="12px" color="#161616" fontWeight="500">{selectedInvoice.patient_name}</Text></Box>
+                      <Box><Text fontSize="10px" color="#b0b8c4">UMR Number</Text><Text fontSize="12px" color="#161616" fontWeight="500">{selectedInvoice.umr_number}</Text></Box>
+                      <Box><Text fontSize="10px" color="#b0b8c4">Visit ID</Text><Text fontSize="12px" color="#161616" fontWeight="500">{selectedInvoice.visits_id || 'N/A'}</Text></Box>
                       <Box>
                         <Text fontSize="10px" color="#b0b8c4">Amount Due</Text>
                         <Text fontSize="16px" fontWeight="700" color="#dc2626">₹{formatCurrency(getEffectiveAmount(selectedInvoice))}</Text>
-                        {hasDiscountApplied(selectedInvoice) && <Text fontSize="11px" color="#7c3aed">(After {selectedInvoice.discount_code} discount)</Text>}
+                        {hasDiscountApplied(selectedInvoice) && <Text fontSize="11px" color="#4A3FD1">(After {selectedInvoice.discount_code} discount)</Text>}
                       </Box>
                     </SimpleGrid>
                   </Box>
 
                   <FormControl isRequired>
-                    <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" mb="4px">Payment Mode</FormLabel>
-                    <Select value={paymentData.payment_mode} onChange={(e) => setPaymentData({ ...paymentData, payment_mode: e.target.value })} size="sm" bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }}>
+                    <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Payment Mode</FormLabel>
+                    <Select value={paymentData.payment_mode} onChange={(e) => setPaymentData({ ...paymentData, payment_mode: e.target.value })} size="sm" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}>
                       <option value="cash">Cash</option>
                       <option value="card">Card</option>
                       <option value="upi">UPI</option>
@@ -1754,8 +1754,8 @@ const UnpaidInvoicesPage = () => {
 
                   {paymentData.payment_mode !== 'cash' && bankAccounts.length > 0 && (
                     <FormControl>
-                      <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" mb="4px">Deposit to Hospital Bank Account</FormLabel>
-                      <Select placeholder="Select Bank Account (Default if omitted)" value={paymentData.bank_account_id} onChange={(e) => setPaymentData({ ...paymentData, bank_account_id: e.target.value })} size="sm" bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px">
+                      <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Deposit to Hospital Bank Account</FormLabel>
+                      <Select placeholder="Select Bank Account (Default if omitted)" value={paymentData.bank_account_id} onChange={(e) => setPaymentData({ ...paymentData, bank_account_id: e.target.value })} size="sm" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px">
                         {bankAccounts.map((ba) => (
                           <option key={ba.bank_account_id} value={ba.bank_account_id}>
                             {ba.bank_name} - A/C {ba.account_number.slice(-4)} ({ba.account_type})
@@ -1766,14 +1766,14 @@ const UnpaidInvoicesPage = () => {
                   )}
 
                   <FormControl>
-                    <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" mb="4px">Payment Reference (Optional)</FormLabel>
-                    <Input value={paymentData.payment_reference} onChange={(e) => setPaymentData({ ...paymentData, payment_reference: e.target.value })} placeholder="Transaction ID, Reference No, etc." size="sm" bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }} />
+                    <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Payment Reference (Optional)</FormLabel>
+                    <Input value={paymentData.payment_reference} onChange={(e) => setPaymentData({ ...paymentData, payment_reference: e.target.value })} placeholder="Transaction ID, Reference No, etc." size="sm" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
                   </FormControl>
 
-                  <Alert status="info" borderRadius="6px" bg="#eff6ff" border="1px solid #bfdbfe">
-                    <AlertIcon color="#1a73e8" />
+                  <Alert status="info" borderRadius="6px" bg="#F0EEFE" border="1px solid #bfdbfe">
+                    <AlertIcon color="#111111" />
                     <Box>
-                      <Text fontSize="12px" fontWeight="600" color="#2c3e50">Payment Summary</Text>
+                      <Text fontSize="12px" fontWeight="600" color="#161616">Payment Summary</Text>
                       <Text fontSize="11px" color="#5f6b7a">You are about to receive a payment of <strong>₹{formatCurrency(getEffectiveAmount(selectedInvoice))}</strong> for invoice <strong>{selectedInvoice.invoice_number}</strong>.</Text>
                     </Box>
                   </Alert>
@@ -1782,11 +1782,11 @@ const UnpaidInvoicesPage = () => {
             )}
           </ModalBody>
 
-          <ModalFooter bg="white" borderTop="1px solid #e8ecf1">
+          <ModalFooter bg="white" borderTop="1px solid #EFEFEF">
             <Button variant="ghost" mr="8px" onClick={onPaymentClose} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" fontWeight="500" color="#5f6b7a" _hover={{ bg: "#f5f7fa" }}>
               Cancel
             </Button>
-            <Button leftIcon={<FiCheckCircle size={12} />} bg="#0d9488" color="white" onClick={pendingInvoiceData ? handleCreatePaymentSubmit : handlePaymentSubmit} isLoading={submitting} loadingText="Processing..." size="sm" h="32px" px="16px" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#0f766e" }}>
+            <Button leftIcon={<FiCheckCircle size={12} />} bg="#166534" color="white" onClick={pendingInvoiceData ? handleCreatePaymentSubmit : handlePaymentSubmit} isLoading={submitting} loadingText="Processing..." size="sm" h="32px" px="16px" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#14532D" }}>
               {pendingInvoiceData ? 'Create & Pay' : 'Confirm Payment'}
             </Button>
           </ModalFooter>
@@ -1823,7 +1823,7 @@ const UnpaidInvoicesPage = () => {
               </Box>
               <Box p="12px">
                 <Text fontSize="11px" fontWeight="bold" mb="6px" textTransform="uppercase" borderBottom="1px solid #ccc" pb="4px">Other Details</Text>
-                <Text fontSize="11px"><strong>Status:</strong> <span style={{ color: selectedInvoice.is_paid ? '#0d9488' : '#dc2626', fontWeight: 'bold' }}>{selectedInvoice.is_paid ? 'PAID' : 'UNPAID'}</span></Text>
+                <Text fontSize="11px"><strong>Status:</strong> <span style={{ color: selectedInvoice.is_paid ? '#166534' : '#dc2626', fontWeight: 'bold' }}>{selectedInvoice.is_paid ? 'PAID' : 'UNPAID'}</span></Text>
                 <Text fontSize="11px"><strong>Created By:</strong> {selectedInvoice.created_by_name || 'N/A'}</Text>
                 <Text fontSize="11px"><strong>Currency:</strong> INR (₹)</Text>
                 {hasDiscountApplied(selectedInvoice) && (
@@ -1872,13 +1872,13 @@ const UnpaidInvoicesPage = () => {
                 </Flex>
                 {hasDiscountApplied(selectedInvoice) && selectedInvoice.final_amount && (
                   <Flex justify="space-between" p="8px 12px" border="1px solid #000" borderBottom="none" bg="#f5f3ff">
-                    <Text fontSize="11px" fontWeight="medium" color="#7c3aed">Discount:</Text>
-                    <Text fontSize="11px" fontWeight="medium" color="#7c3aed">-₹{(parseFloat(selectedInvoice.total_amount) - parseFloat(selectedInvoice.final_amount)).toFixed(2)}</Text>
+                    <Text fontSize="11px" fontWeight="medium" color="#4A3FD1">Discount:</Text>
+                    <Text fontSize="11px" fontWeight="medium" color="#4A3FD1">-₹{(parseFloat(selectedInvoice.total_amount) - parseFloat(selectedInvoice.final_amount)).toFixed(2)}</Text>
                   </Flex>
                 )}
                 <Flex justify="space-between" p="12px" border="1px solid #000" bg={hasDiscountApplied(selectedInvoice) ? "#f0fdf4" : "#f0f0f0"}>
                   <Text fontSize="13px" fontWeight="bold">Grand Total:</Text>
-                  <Text fontSize="13px" fontWeight="bold" color={hasDiscountApplied(selectedInvoice) ? "#0d9488" : "#000"}>₹{formatCurrency(getEffectiveAmount(selectedInvoice))}</Text>
+                  <Text fontSize="13px" fontWeight="bold" color={hasDiscountApplied(selectedInvoice) ? "#166534" : "#000"}>₹{formatCurrency(getEffectiveAmount(selectedInvoice))}</Text>
                 </Flex>
               </VStack>
             </Flex>

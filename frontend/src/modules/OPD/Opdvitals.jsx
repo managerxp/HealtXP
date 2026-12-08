@@ -131,22 +131,22 @@ const OPDVisits = () => {
       <div hidden={isVitalsModalOpen || isNotesModalOpen}>
       <Box>
         {/* Page Header */}
-        <Flex className="opd-header" justify="space-between" align="center" mb="20px" pb="16px" borderBottom="1px solid #e8ecf1">
+        <Flex className="opd-header" justify="space-between" align="center" mb="20px" pb="16px" borderBottom="1px solid #EFEFEF">
           <Box>
             <Flex align="center" gap="10px" mb="4px">
-              <Heading as="h1" fontSize="18px" fontWeight="600" color="#2c3e50" lineHeight="1.2">
+              <Heading as="h1" fontSize="18px" fontWeight="600" color="#161616" lineHeight="1.2">
                 OPD Visits & Triage
               </Heading>
-              <Flex bg="#e8f0fe" borderRadius="6px" px="8px" py="2px" align="center" h="20px">
-                <Text fontSize="11px" fontWeight="600" color="#1a73e8">{visits.length}</Text>
+              <Flex bg="#F0EEFE" borderRadius="6px" px="8px" py="2px" align="center" h="20px">
+                <Text fontSize="11px" fontWeight="600" color="#111111">{visits.length}</Text>
               </Flex>
             </Flex>
-            <Text fontSize="12px" color="#7f8c9b">Manage patient visits, vitals, and nursing notes</Text>
+            <Text fontSize="12px" color="#969696">Manage patient visits, vitals, and nursing notes</Text>
           </Box>
         </Flex>
 
         {/* Search Bar */}
-        <Flex mb="16px" gap="12px" align="center" bg="white" border="1px solid #e8ecf1" borderRadius="8px" px="14px" py="10px">
+        <Flex mb="16px" gap="12px" align="center" bg="white" border="1px solid #EFEFEF" borderRadius="8px" px="14px" py="10px">
           <Text fontSize="12px" color="#b0b8c4">⌕</Text>
           <Input
             placeholder="Search by Visit ID, UMR No, or Patient Name..."
@@ -154,51 +154,51 @@ const OPDVisits = () => {
             onChange={(e) => setSearchQuery(e.target.value)}
             variant="unstyled"
             fontSize="12.5px"
-            color="#2c3e50"
+            color="#161616"
             _placeholder={{ color: "#b0b8c4" }}
             flex="1"
           />
           {searchQuery && (
-            <Box as="button" w="16px" h="16px" borderRadius="4px" bg="#e8ecf1" color="#7f8c9b" fontSize="10px" fontWeight="700" display="flex" alignItems="center" justifyContent="center" cursor="pointer" border="none" onClick={() => setSearchQuery("")} _hover={{ bg: "#d0d5dd" }}>
+            <Box as="button" w="16px" h="16px" borderRadius="4px" bg="#EFEFEF" color="#969696" fontSize="10px" fontWeight="700" display="flex" alignItems="center" justifyContent="center" cursor="pointer" border="none" onClick={() => setSearchQuery("")} _hover={{ bg: "#d0d5dd" }}>
               ×
             </Box>
           )}
-          <Box w="1px" h="20px" bg="#e8ecf1" />
-          <Text fontSize="11px" color="#7f8c9b" whiteSpace="nowrap">{filteredVisits.length} of {visits.length}</Text>
+          <Box w="1px" h="20px" bg="#EFEFEF" />
+          <Text fontSize="11px" color="#969696" whiteSpace="nowrap">{filteredVisits.length} of {visits.length}</Text>
         </Flex>
 
         {/* Stats Grid */}
         <SimpleGrid columns={{ base: 1, md: 3 }} spacing="12px" mb="16px">
-          <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" p="14px">
+          <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="14px">
             <HStack spacing="12px">
-              <Box bg="#f5f7fa" border="1px solid #e8ecf1" p="8px" borderRadius="6px">
-                <Icon as={User} size={16} color="#1a73e8" />
+              <Box bg="#f5f7fa" border="1px solid #EFEFEF" p="8px" borderRadius="6px">
+                <Icon as={User} size={16} color="#111111" />
               </Box>
               <Box>
-                <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">Total Patients</Text>
-                <Text fontSize="18px" fontWeight="700" color="#2c3e50">{visits.length}</Text>
+                <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Total Patients</Text>
+                <Text fontSize="18px" fontWeight="700" color="#161616">{visits.length}</Text>
               </Box>
             </HStack>
           </Box>
-          <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" p="14px">
+          <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="14px">
             <HStack spacing="12px">
-              <Box bg="#f5f7fa" border="1px solid #e8ecf1" p="8px" borderRadius="6px">
+              <Box bg="#f5f7fa" border="1px solid #EFEFEF" p="8px" borderRadius="6px">
                 <Icon as={Heart} size={16} color="#dc2626" />
               </Box>
               <Box>
-                <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">With Vitals</Text>
-                <Text fontSize="18px" fontWeight="700" color="#2c3e50">{visits.filter(v => v.vital_id).length}</Text>
+                <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">With Vitals</Text>
+                <Text fontSize="18px" fontWeight="700" color="#161616">{visits.filter(v => v.vital_id).length}</Text>
               </Box>
             </HStack>
           </Box>
-          <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" p="14px">
+          <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="14px">
             <HStack spacing="12px">
-              <Box bg="#f5f7fa" border="1px solid #e8ecf1" p="8px" borderRadius="6px">
-                <Icon as={FileText} size={16} color="#7c3aed" />
+              <Box bg="#f5f7fa" border="1px solid #EFEFEF" p="8px" borderRadius="6px">
+                <Icon as={FileText} size={16} color="#4A3FD1" />
               </Box>
               <Box>
-                <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">With Notes</Text>
-                <Text fontSize="18px" fontWeight="700" color="#2c3e50">{visits.filter(v => v.nurse_notes && v.nurse_notes.length > 0).length}</Text>
+                <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">With Notes</Text>
+                <Text fontSize="18px" fontWeight="700" color="#161616">{visits.filter(v => v.nurse_notes && v.nurse_notes.length > 0).length}</Text>
               </Box>
             </HStack>
           </Box>
@@ -208,14 +208,14 @@ const OPDVisits = () => {
         {loading ? (
           <Flex justify="center" align="center" h="300px">
             <VStack spacing={3}>
-              <Box w="24px" h="24px" border="2.5px solid #e8ecf1" borderTopColor="#1a73e8" borderRadius="50%" animation="spin 0.6s linear infinite" sx={{ "@keyframes spin": { to: { transform: "rotate(360deg)" } } }} />
-              <Text fontSize="12px" color="#7f8c9b">Loading patient records…</Text>
+              <Box w="24px" h="24px" border="2.5px solid #EFEFEF" borderTopColor="#111111" borderRadius="50%" animation="spin 0.6s linear infinite" sx={{ "@keyframes spin": { to: { transform: "rotate(360deg)" } } }} />
+              <Text fontSize="12px" color="#969696">Loading patient records…</Text>
             </VStack>
           </Flex>
         ) : filteredVisits.length === 0 ? (
-          <Flex justify="center" align="center" py="80px" bg="white" border="1px solid #e8ecf1" borderRadius="8px">
+          <Flex justify="center" align="center" py="80px" bg="white" border="1px solid #EFEFEF" borderRadius="8px">
             <VStack spacing="12px">
-              <Box w="48px" h="48px" borderRadius="12px" bg="#f5f7fa" border="1px solid #e8ecf1" display="flex" alignItems="center" justifyContent="center">
+              <Box w="48px" h="48px" borderRadius="12px" bg="#f5f7fa" border="1px solid #EFEFEF" display="flex" alignItems="center" justifyContent="center">
                 <Icon as={User} boxSize={5} color="#b0b8c4" />
               </Box>
               <Text fontSize="13px" fontWeight="500" color="#5f6b7a">
@@ -231,7 +231,7 @@ const OPDVisits = () => {
             {filteredVisits.map((visit) => (
               <AccordionItem
                 key={visit.visit_id}
-                border="1px solid #e8ecf1"
+                border="1px solid #EFEFEF"
                 borderRadius="8px"
                 mb="12px"
                 bg="white"
@@ -241,28 +241,28 @@ const OPDVisits = () => {
                   <Box flex="1" textAlign="left">
                     <HStack spacing="12px" wrap="wrap">
                       <VStack align="start" spacing="2px">
-                        <Text fontSize="12.5px" fontWeight="600" color="#2c3e50">{visit.patient_name}</Text>
-                        <Text fontSize="11px" color="#7f8c9b">Visit ID: {visit.visit_id}</Text>
+                        <Text fontSize="12.5px" fontWeight="600" color="#161616">{visit.patient_name}</Text>
+                        <Text fontSize="11px" color="#969696">Visit ID: {visit.visit_id}</Text>
                       </VStack>
                       
                       <Flex bg="#f5f7fa" borderRadius="4px" px="6px" py="2px" align="center" gap="4px">
-                        <Box w="3px" h="3px" borderRadius="50%" bg={visit.visit_type === 'new' ? "#27ae60" : "#7c3aed"} />
+                        <Box w="3px" h="3px" borderRadius="50%" bg={visit.visit_type === 'new' ? "#27ae60" : "#4A3FD1"} />
                         <Text fontSize="11px" fontWeight="500" color="#5f6b7a">{visit.visit_type?.toUpperCase()}</Text>
                       </Flex>
 
-                      <Flex bg="#e8f0fe" borderRadius="4px" px="6px" py="2px" align="center">
-                        <Text fontSize="11px" fontWeight="500" color="#1a73e8">UMR: {visit.umr_no}</Text>
+                      <Flex bg="#F0EEFE" borderRadius="4px" px="6px" py="2px" align="center">
+                        <Text fontSize="11px" fontWeight="500" color="#111111">UMR: {visit.umr_no}</Text>
                       </Flex>
 
                       {visit.preferred_department && (
                         <Flex bg="#e6f6f4" borderRadius="4px" px="6px" py="2px" align="center">
-                          <Text fontSize="11px" fontWeight="500" color="#0d9488">{visit.preferred_department.department_name}</Text>
+                          <Text fontSize="11px" fontWeight="500" color="#166534">{visit.preferred_department.department_name}</Text>
                         </Flex>
                       )}
 
                       <HStack spacing="4px">
                         <Icon as={Clock} size={12} color="#b0b8c4" />
-                        <Text fontSize="11px" color="#7f8c9b">{new Date(visit.visit_date).toLocaleTimeString()}</Text>
+                        <Text fontSize="11px" color="#969696">{new Date(visit.visit_date).toLocaleTimeString()}</Text>
                       </HStack>
                     </HStack>
                   </Box>
@@ -292,7 +292,7 @@ const OPDVisits = () => {
                       borderRadius="6px"
                       fontSize="11px"
                       fontWeight="500"
-                      _hover={{ bg: "#f5f3ff", color: "#7c3aed" }}
+                      _hover={{ bg: "#f5f3ff", color: "#4A3FD1" }}
                       leftIcon={<Icon as={FileText} size={12} />}
                       onClick={() => { setSelectedVisit(visit); setNotesForm({ nursing_notes: '' }); setIsNotesModalOpen(true); }}
                     >
@@ -301,25 +301,25 @@ const OPDVisits = () => {
                   </HStack>
                 </Flex>
 
-                <AccordionPanel py="16px" px="16px" bg="#fafbfc" borderTop="1px solid #e8ecf1">
+                <AccordionPanel py="16px" px="16px" bg="#fafbfc" borderTop="1px solid #EFEFEF">
                   <SimpleGrid columns={{ base: 1, md: 2 }} spacing="24px">
                     <Box>
-                      <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" mb="8px" fontWeight="600">Patient Details</Text>
+                      <Text fontSize="10px" color="#969696" textTransform="uppercase" letterSpacing="0.06em" mb="8px" fontWeight="600">Patient Details</Text>
                       <VStack align="start" spacing="6px">
-                        <HStack fontSize="12px"><Text color="#7f8c9b" w="80px">Name:</Text><Text color="#2c3e50" fontWeight="500">{visit.patient_name}</Text></HStack>
-                        <HStack fontSize="12px"><Text color="#7f8c9b" w="80px">Age:</Text><Text color="#2c3e50" fontWeight="500">{visit.age}</Text></HStack>
-                        <HStack fontSize="12px"><Text color="#7f8c9b" w="80px">Gender:</Text><Text color="#2c3e50" fontWeight="500">{visit.gender}</Text></HStack>
-                        <HStack fontSize="12px" align="start"><Text color="#7f8c9b" w="80px" flexShrink="0">Complaint:</Text><Text color="#2c3e50" fontWeight="500">{visit.cheif_complaint || 'N/A'}</Text></HStack>
+                        <HStack fontSize="12px"><Text color="#969696" w="80px">Name:</Text><Text color="#161616" fontWeight="500">{visit.patient_name}</Text></HStack>
+                        <HStack fontSize="12px"><Text color="#969696" w="80px">Age:</Text><Text color="#161616" fontWeight="500">{visit.age}</Text></HStack>
+                        <HStack fontSize="12px"><Text color="#969696" w="80px">Gender:</Text><Text color="#161616" fontWeight="500">{visit.gender}</Text></HStack>
+                        <HStack fontSize="12px" align="start"><Text color="#969696" w="80px" flexShrink="0">Complaint:</Text><Text color="#161616" fontWeight="500">{visit.cheif_complaint || 'N/A'}</Text></HStack>
                       </VStack>
                     </Box>
 
                     {visit.preferred_department && (
                       <Box>
-                        <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" mb="8px" fontWeight="600">Preferred Department</Text>
+                        <Text fontSize="10px" color="#969696" textTransform="uppercase" letterSpacing="0.06em" mb="8px" fontWeight="600">Preferred Department</Text>
                         <VStack align="start" spacing="6px">
-                          <HStack fontSize="12px"><Text color="#7f8c9b" w="80px">Dept:</Text><Text color="#2c3e50" fontWeight="500">{visit.preferred_department.department_name}</Text></HStack>
+                          <HStack fontSize="12px"><Text color="#969696" w="80px">Dept:</Text><Text color="#161616" fontWeight="500">{visit.preferred_department.department_name}</Text></HStack>
                           {visit.preferred_department.doctor && (
-                            <HStack fontSize="12px"><Text color="#7f8c9b" w="80px">Doctor:</Text><Text color="#2c3e50" fontWeight="500">{visit.preferred_department.doctor.name}</Text></HStack>
+                            <HStack fontSize="12px"><Text color="#969696" w="80px">Doctor:</Text><Text color="#161616" fontWeight="500">{visit.preferred_department.doctor.name}</Text></HStack>
                           )}
                         </VStack>
                       </Box>
@@ -327,14 +327,14 @@ const OPDVisits = () => {
 
                     {visit.nurse_notes && Array.isArray(visit.nurse_notes) && visit.nurse_notes.length > 0 && (
                       <Box gridColumn="1 / -1">
-                        <Divider mb="12px" borderColor="#e8ecf1" />
-                        <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" mb="8px" fontWeight="600">
+                        <Divider mb="12px" borderColor="#EFEFEF" />
+                        <Text fontSize="10px" color="#969696" textTransform="uppercase" letterSpacing="0.06em" mb="8px" fontWeight="600">
                           Nursing Notes ({visit.nurse_notes.length})
                         </Text>
                         <VStack align="start" spacing="8px" maxH="120px" overflowY="auto" pr="8px">
                           {visit.nurse_notes.slice(-3).map((note, idx) => (
-                            <Box key={idx} p="8px" bg="white" borderRadius="6px" w="100%" border="1px solid #e8ecf1">
-                              <Text fontSize="12px" color="#2c3e50">{note.text}</Text>
+                            <Box key={idx} p="8px" bg="white" borderRadius="6px" w="100%" border="1px solid #EFEFEF">
+                              <Text fontSize="12px" color="#161616">{note.text}</Text>
                               <Text fontSize="10px" color="#b0b8c4" mt="4px">{new Date(note.timestamp).toLocaleString()}</Text>
                             </Box>
                           ))}
@@ -352,103 +352,103 @@ const OPDVisits = () => {
       </div>
       {/* Vitals Modal */}
       {isVitalsModalOpen && <VisitWorkspace title="Record vitals" backLabel="Visits and triage" onBack={() => setIsVitalsModalOpen(false)}>
-          <Box bg="white" borderBottom="1px solid #e8ecf1" py="16px" px="20px">
-            <Text fontSize="12px" fontWeight="500" color="#7f8c9b" mt="4px">
+          <Box bg="white" borderBottom="1px solid #EFEFEF" py="16px" px="20px">
+            <Text fontSize="12px" fontWeight="500" color="#969696" mt="4px">
               {selectedVisit?.patient_name} • Visit: {selectedVisit?.visit_id}
             </Text>
           </Box>
           
-          <Box p="24px" bg="#F8FAFC">
+          <Box p="24px" bg="#F1F1F1">
             <Grid templateColumns={{ base: "1fr 1fr", md: "repeat(3, 1fr)" }} gap="16px">
               <FormControl>
-                <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase">Systolic</FormLabel>
+                <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase">Systolic</FormLabel>
                 <NumberInput value={vitalsForm.blood_pressure_systolic} onChange={(value) => setVitalsForm({ ...vitalsForm, blood_pressure_systolic: value })} min={0} max={300}>
-                  <NumberInputField placeholder="120" bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }} />
+                  <NumberInputField placeholder="120" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
                   <NumberInputStepper><NumberIncrementStepper /><NumberDecrementStepper /></NumberInputStepper>
                 </NumberInput>
               </FormControl>
 
               <FormControl>
-                <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase">Diastolic</FormLabel>
+                <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase">Diastolic</FormLabel>
                 <NumberInput value={vitalsForm.blood_pressure_diastolic} onChange={(value) => setVitalsForm({ ...vitalsForm, blood_pressure_diastolic: value })} min={0} max={300}>
-                  <NumberInputField placeholder="80" bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }} />
+                  <NumberInputField placeholder="80" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
                   <NumberInputStepper><NumberIncrementStepper /><NumberDecrementStepper /></NumberInputStepper>
                 </NumberInput>
               </FormControl>
 
               <FormControl>
-                <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase">Heart Rate</FormLabel>
+                <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase">Heart Rate</FormLabel>
                 <NumberInput value={vitalsForm.heart_rate} onChange={(value) => setVitalsForm({ ...vitalsForm, heart_rate: value })} min={0} max={300}>
-                  <NumberInputField placeholder="72" bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }} />
+                  <NumberInputField placeholder="72" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
                   <NumberInputStepper><NumberIncrementStepper /><NumberDecrementStepper /></NumberInputStepper>
                 </NumberInput>
               </FormControl>
 
               <FormControl>
-                <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase">Resp Rate</FormLabel>
+                <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase">Resp Rate</FormLabel>
                 <NumberInput value={vitalsForm.respiratory_rate} onChange={(value) => setVitalsForm({ ...vitalsForm, respiratory_rate: value })} min={0} max={60}>
-                  <NumberInputField placeholder="16" bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }} />
+                  <NumberInputField placeholder="16" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
                   <NumberInputStepper><NumberIncrementStepper /><NumberDecrementStepper /></NumberInputStepper>
                 </NumberInput>
               </FormControl>
 
               <FormControl>
-                <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase">SpO2 (%)</FormLabel>
+                <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase">SpO2 (%)</FormLabel>
                 <NumberInput value={vitalsForm.spO2} onChange={(value) => setVitalsForm({ ...vitalsForm, spO2: value })} min={0} max={100} precision={1} step={0.5}>
-                  <NumberInputField placeholder="98.5" bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }} />
+                  <NumberInputField placeholder="98.5" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
                   <NumberInputStepper><NumberIncrementStepper /><NumberDecrementStepper /></NumberInputStepper>
                 </NumberInput>
               </FormControl>
 
               <FormControl>
-                <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase">Temp (°F)</FormLabel>
+                <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase">Temp (°F)</FormLabel>
                 <NumberInput value={vitalsForm.temperature} onChange={(value) => setVitalsForm({ ...vitalsForm, temperature: value })} min={90} max={110} precision={1} step={0.1}>
-                  <NumberInputField placeholder="98.6" bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }} />
+                  <NumberInputField placeholder="98.6" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
                   <NumberInputStepper><NumberIncrementStepper /><NumberDecrementStepper /></NumberInputStepper>
                 </NumberInput>
               </FormControl>
 
               <FormControl>
-                <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase">Weight (kg)</FormLabel>
+                <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase">Weight (kg)</FormLabel>
                 <NumberInput value={vitalsForm.weight} onChange={(value) => setVitalsForm({ ...vitalsForm, weight: value })} min={0} max={500} precision={1} step={0.5}>
-                  <NumberInputField placeholder="72.5" bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }} />
+                  <NumberInputField placeholder="72.5" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
                   <NumberInputStepper><NumberIncrementStepper /><NumberDecrementStepper /></NumberInputStepper>
                 </NumberInput>
               </FormControl>
 
               <FormControl>
-                <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase">Height (cm)</FormLabel>
+                <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase">Height (cm)</FormLabel>
                 <NumberInput value={vitalsForm.height} onChange={(value) => setVitalsForm({ ...vitalsForm, height: value })} min={0} max={300}>
-                  <NumberInputField placeholder="175" bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }} />
+                  <NumberInputField placeholder="175" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
                   <NumberInputStepper><NumberIncrementStepper /><NumberDecrementStepper /></NumberInputStepper>
                 </NumberInput>
               </FormControl>
 
               <FormControl gridColumn="1 / -1">
-                <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase">Vitals Notes</FormLabel>
+                <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase">Vitals Notes</FormLabel>
                 <Textarea
                   value={vitalsForm.vitals_notes}
                   onChange={(e) => setVitalsForm({ ...vitalsForm, vitals_notes: e.target.value })}
                   placeholder="Any observations or notes about vitals..."
                   rows={2}
                   bg="white"
-                  borderColor="#e8ecf1"
+                  borderColor="#EFEFEF"
                   borderRadius="6px"
                   fontSize="12px"
-                  color="#2c3e50"
+                  color="#161616"
                   _hover={{ borderColor: "#d0d5dd" }}
-                  _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }}
+                  _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}
                 />
               </FormControl>
             </Grid>
           </Box>
 
-          <Flex className="opd-task-actions" bg="white" borderTop="1px solid #e8ecf1">
-            <Button variant="ghost" mr="8px" onClick={() => setIsVitalsModalOpen(false)} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" fontWeight="500" borderColor="#e8ecf1" color="#5f6b7a" _hover={{ bg: "#f5f7fa" }}>
+          <Flex className="opd-task-actions" bg="white" borderTop="1px solid #EFEFEF">
+            <Button variant="ghost" mr="8px" onClick={() => setIsVitalsModalOpen(false)} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" fontWeight="500" borderColor="#EFEFEF" color="#5f6b7a" _hover={{ bg: "#f5f7fa" }}>
               Cancel
             </Button>
             <Button
-              bg="#1a73e8"
+              bg="#111111"
               color="white"
               onClick={handleVitalsSubmit}
               isLoading={submitting}
@@ -459,7 +459,7 @@ const OPDVisits = () => {
               borderRadius="6px"
               fontSize="12px"
               fontWeight="500"
-              _hover={{ bg: "#1557b0" }}
+              _hover={{ bg: "#262629" }}
             >
               <Icon as={Heart} mr="8px" size={12} />
               Save Vitals
@@ -469,22 +469,22 @@ const OPDVisits = () => {
 
       {/* Nursing Notes Modal */}
       {isNotesModalOpen && <VisitWorkspace title="Nursing notes" backLabel="Visits and triage" onBack={() => setIsNotesModalOpen(false)}>
-          <Box bg="white" borderBottom="1px solid #e8ecf1" py="16px" px="20px">
-            <Text fontSize="12px" fontWeight="500" color="#7f8c9b" mt="4px">
+          <Box bg="white" borderBottom="1px solid #EFEFEF" py="16px" px="20px">
+            <Text fontSize="12px" fontWeight="500" color="#969696" mt="4px">
               {selectedVisit?.patient_name} • Visit: {selectedVisit?.visit_id}
             </Text>
           </Box>
           
-          <Box p="24px" bg="#F8FAFC">
+          <Box p="24px" bg="#F1F1F1">
             {selectedVisit?.nurse_notes && Array.isArray(selectedVisit.nurse_notes) && selectedVisit.nurse_notes.length > 0 && (
               <Box mb="16px">
-                <Text fontSize="11px" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" mb="8px" fontWeight="600">
+                <Text fontSize="11px" color="#969696" textTransform="uppercase" letterSpacing="0.06em" mb="8px" fontWeight="600">
                   Previous Notes ({selectedVisit.nurse_notes.length})
                 </Text>
-                <Box maxH="200px" overflowY="auto" p="8px" bg="white" borderRadius="6px" border="1px solid #e8ecf1">
+                <Box maxH="200px" overflowY="auto" p="8px" bg="white" borderRadius="6px" border="1px solid #EFEFEF">
                   {selectedVisit.nurse_notes.map((note, idx) => (
-                    <Box key={idx} mb="8px" p="10px" bg="#F8FAFC" borderRadius="6px" border="1px solid #e8ecf1">
-                      <Text fontSize="12px" color="#2c3e50">{note.text}</Text>
+                    <Box key={idx} mb="8px" p="10px" bg="#F1F1F1" borderRadius="6px" border="1px solid #EFEFEF">
+                      <Text fontSize="12px" color="#161616">{note.text}</Text>
                       <Text fontSize="10px" color="#b0b8c4" mt="4px">{new Date(note.timestamp).toLocaleString()}</Text>
                     </Box>
                   ))}
@@ -492,10 +492,10 @@ const OPDVisits = () => {
               </Box>
             )}
 
-            <Divider mb="16px" borderColor="#e8ecf1" />
+            <Divider mb="16px" borderColor="#EFEFEF" />
 
             <FormControl>
-              <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em">New Note</FormLabel>
+              <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em">New Note</FormLabel>
               <Textarea
                 value={notesForm.nursing_notes}
                 onChange={(e) => setNotesForm({ nursing_notes: e.target.value })}
@@ -503,22 +503,22 @@ const OPDVisits = () => {
                 rows={4}
                 size="lg"
                 bg="white"
-                borderColor="#e8ecf1"
+                borderColor="#EFEFEF"
                 borderRadius="6px"
                 fontSize="12px"
-                color="#2c3e50"
+                color="#161616"
                 _hover={{ borderColor: "#d0d5dd" }}
-                _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }}
+                _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}
               />
             </FormControl>
           </Box>
 
-          <Flex className="opd-task-actions" bg="white" borderTop="1px solid #e8ecf1">
-            <Button variant="ghost" mr="8px" onClick={() => setIsNotesModalOpen(false)} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" fontWeight="500" borderColor="#e8ecf1" color="#5f6b7a" _hover={{ bg: "#f5f7fa" }}>
+          <Flex className="opd-task-actions" bg="white" borderTop="1px solid #EFEFEF">
+            <Button variant="ghost" mr="8px" onClick={() => setIsNotesModalOpen(false)} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" fontWeight="500" borderColor="#EFEFEF" color="#5f6b7a" _hover={{ bg: "#f5f7fa" }}>
               Cancel
             </Button>
             <Button
-              bg="#7c3aed"
+              bg="#4A3FD1"
               color="white"
               onClick={handleNotesSubmit}
               isLoading={submitting}
@@ -530,7 +530,7 @@ const OPDVisits = () => {
               borderRadius="6px"
               fontSize="12px"
               fontWeight="500"
-              _hover={{ bg: "#5b21b6" }}
+              _hover={{ bg: "#372EB0" }}
             >
               <Icon as={FileText} mr="8px" size={12} />
               Add Note

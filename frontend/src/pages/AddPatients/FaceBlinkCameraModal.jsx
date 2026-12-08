@@ -367,13 +367,13 @@ const FaceBlinkCameraModal = ({ isOpen, onClose, onCapture }) => {
         <ModalHeader
           fontSize="14px"
           fontWeight="600"
-          color="#2c3e50"
+          color="#161616"
           pb="10px"
           borderBottom="1px solid #e8ecf1"
         >
           <Flex align="center" justify="space-between" pr="24px">
             <HStack spacing="8px">
-              <Icon as={FaCamera} color="#1a73e8" />
+              <Icon as={FaCamera} color="#111111" />
               <Text>Capture Patient Photo</Text>
             </HStack>
 
@@ -482,7 +482,7 @@ const FaceBlinkCameraModal = ({ isOpen, onClose, onCapture }) => {
                 justify="center"
                 zIndex={10}
               >
-                <Spinner size="lg" color="#1a73e8" thickness="3px" />
+                <Spinner size="lg" color="#111111" thickness="3px" />
                 <Text fontSize="12px" color="#94a3b8">
                   Accessing camera…
                 </Text>
@@ -596,9 +596,9 @@ const FaceBlinkCameraModal = ({ isOpen, onClose, onCapture }) => {
           <Button
             size="sm"
             h="32px"
-            bg="#1a73e8"
+            bg="#111111"
             color="white"
-            _hover={{ bg: "#1557b0" }}
+            _hover={{ bg: "#262629" }}
             leftIcon={<FaCamera fontSize="11px" />}
             onClick={triggerCapture}
             isDisabled={cameraLoading || !!cameraError || !!capturedImage}

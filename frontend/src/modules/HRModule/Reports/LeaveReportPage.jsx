@@ -83,9 +83,9 @@ function buildPrintHTML(rows, month, year, lopTotal, lopEmployees, totalNet) {
       p    { color: #718096; margin: 0 0 12px; font-size: 11px; }
       table{ width: 100%; border-collapse: collapse; }
       th   { background: #EDF2F7; padding: 5px 6px; text-align: left; border: 1px solid #CBD5E0; font-size: 9px; }
-      td   { padding: 4px 6px; border: 1px solid #E2E8F0; }
+      td   { padding: 4px 6px; border: 1px solid #E5E5E5; }
       tr:nth-child(even) { background: #F7FAFC; }
-      .summary { margin-top: 16px; font-size: 10px; color: #4A5568; border-top: 1px solid #E2E8F0; padding-top: 10px; }
+      .summary { margin-top: 16px; font-size: 10px; color: #4A5568; border-top: 1px solid #E5E5E5; padding-top: 10px; }
       .lop-note { color: red; font-weight: bold; }
     </style></head>
     <body>

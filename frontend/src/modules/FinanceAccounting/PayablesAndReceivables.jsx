@@ -166,14 +166,14 @@ const PayablesAndReceivables = () => {
       />
 
       <Tabs variant="line" colorScheme="blue">
-        <TabList borderBottom="1px solid #e8ecf1" mb="16px">
-          <Tab fontSize="12.5px" fontWeight="500" color="#5f6b7a" _selected={{ color: "#1a73e8", borderColor: "#1a73e8", fontWeight: "600" }}>
+        <TabList borderBottom="1px solid #EFEFEF" mb="16px">
+          <Tab fontSize="12.5px" fontWeight="500" color="#5f6b7a" _selected={{ color: "#111111", borderColor: "#111111", fontWeight: "600" }}>
             <FiTruck style={{ marginRight: 6 }} /> Supplier Bills & Payables ({filteredBills.length})
           </Tab>
-          <Tab fontSize="12.5px" fontWeight="500" color="#5f6b7a" _selected={{ color: "#1a73e8", borderColor: "#1a73e8", fontWeight: "600" }}>
+          <Tab fontSize="12.5px" fontWeight="500" color="#5f6b7a" _selected={{ color: "#111111", borderColor: "#111111", fontWeight: "600" }}>
             <FiDollarSign style={{ marginRight: 6 }} /> Supplier Payment History ({supplierPayments.length})
           </Tab>
-          <Tab fontSize="12.5px" fontWeight="500" color="#5f6b7a" _selected={{ color: "#1a73e8", borderColor: "#1a73e8", fontWeight: "600" }}>
+          <Tab fontSize="12.5px" fontWeight="500" color="#5f6b7a" _selected={{ color: "#111111", borderColor: "#111111", fontWeight: "600" }}>
             <FiUsers style={{ marginRight: 6 }} /> Patient Receivables ({filteredReceivables.length})
           </Tab>
         </TabList>
@@ -201,17 +201,17 @@ const PayablesAndReceivables = () => {
                   </Thead>
                   <Tbody>
                     {filteredBills.map((b) => (
-                      <Tr key={b.grn_id} _hover={{ bg: "#f8f9fb" }} borderBottom="1px solid #f0f2f5">
-                        <Td py="10px" pl="16px" fontSize="12px" fontWeight="500" color="#1a73e8">{b.grn_id}</Td>
-                        <Td py="10px" fontSize="12.5px" fontWeight="500" color="#2c3e50">{b.vendor_name}</Td>
+                      <Tr key={b.grn_id} _hover={{ bg: "#F1F1F1" }} borderBottom="1px solid #f0f2f5">
+                        <Td py="10px" pl="16px" fontSize="12px" fontWeight="500" color="#111111">{b.grn_id}</Td>
+                        <Td py="10px" fontSize="12.5px" fontWeight="500" color="#161616">{b.vendor_name}</Td>
                         <Td py="10px" fontSize="12px" color="#5f6b7a">{b.invoice_number}</Td>
                         <Td py="10px" fontSize="12px" color="#5f6b7a">
                           {new Date(b.invoice_date || b.grn_date).toLocaleDateString("en-IN")}{" "}
                           <StatusPill label={`${b.age_days}d`} tone={b.age_days > 60 ? "red" : b.age_days > 30 ? "amber" : "gray"} showDot={false} />
                         </Td>
                         <Td py="10px" isNumeric fontSize="12px">{formatINR(b.bill_amount)}</Td>
-                        <Td py="10px" isNumeric fontSize="12px" color="#0d9488">{formatINR(b.paid_amount)}</Td>
-                        <Td py="10px" isNumeric fontSize="12.5px" fontWeight="600" color={b.outstanding_amount > 0 ? "#dc2626" : "#0d9488"}>
+                        <Td py="10px" isNumeric fontSize="12px" color="#166534">{formatINR(b.paid_amount)}</Td>
+                        <Td py="10px" isNumeric fontSize="12.5px" fontWeight="600" color={b.outstanding_amount > 0 ? "#dc2626" : "#166534"}>
                           {formatINR(b.outstanding_amount)}
                         </Td>
                         <Td py="10px">
@@ -222,7 +222,7 @@ const PayablesAndReceivables = () => {
                         </Td>
                         <Td py="10px" pr="16px" textAlign="center">
                           {b.outstanding_amount > 0 && (
-                            <Button size="xs" h="26px" px="10px" borderRadius="6px" fontSize="11px" fontWeight="500" bg="#1a73e8" color="white" _hover={{ bg: "#1557b0" }} onClick={() => openPayModalForBill(b)}>
+                            <Button size="xs" h="26px" px="10px" borderRadius="6px" fontSize="11px" fontWeight="500" bg="#111111" color="white" _hover={{ bg: "#262629" }} onClick={() => openPayModalForBill(b)}>
                               Pay Supplier
                             </Button>
                           )}
@@ -255,17 +255,17 @@ const PayablesAndReceivables = () => {
                   </Thead>
                   <Tbody>
                     {supplierPayments.map((sp) => (
-                      <Tr key={sp.supplier_payment_id} _hover={{ bg: "#f8f9fb" }} borderBottom="1px solid #f0f2f5">
+                      <Tr key={sp.supplier_payment_id} _hover={{ bg: "#F1F1F1" }} borderBottom="1px solid #f0f2f5">
                         <Td py="10px" pl="16px" fontSize="12px" color="#5f6b7a">{new Date(sp.payment_date).toLocaleDateString("en-IN")}</Td>
-                        <Td py="10px" fontSize="12px" fontWeight="500" color="#2c3e50">{sp.payment_number}</Td>
-                        <Td py="10px" fontSize="12px" color="#1a73e8" fontWeight="500">{sp.voucher_number || "—"}</Td>
-                        <Td py="10px" fontSize="12.5px" fontWeight="500" color="#2c3e50">{sp.vendor_name}</Td>
+                        <Td py="10px" fontSize="12px" fontWeight="500" color="#161616">{sp.payment_number}</Td>
+                        <Td py="10px" fontSize="12px" color="#111111" fontWeight="500">{sp.voucher_number || "—"}</Td>
+                        <Td py="10px" fontSize="12.5px" fontWeight="500" color="#161616">{sp.vendor_name}</Td>
                         <Td py="10px" fontSize="12px" color="#5f6b7a">{sp.grn_id || "Advance"}</Td>
                         <Td py="10px">
                           <StatusPill label={sp.payment_mode} tone={sp.payment_mode === "CASH" ? "green" : "blue"} showDot={false} />
-                          {sp.bank_name && <Text fontSize="10.5px" color="#7f8c9b" mt="2px">{sp.bank_name} ({sp.account_number?.slice(-4)})</Text>}
+                          {sp.bank_name && <Text fontSize="10.5px" color="#969696" mt="2px">{sp.bank_name} ({sp.account_number?.slice(-4)})</Text>}
                         </Td>
-                        <Td py="10px" pr="16px" isNumeric fontSize="12.5px" fontWeight="600" color="#2c3e50">{formatINR(sp.amount)}</Td>
+                        <Td py="10px" pr="16px" isNumeric fontSize="12.5px" fontWeight="600" color="#161616">{formatINR(sp.amount)}</Td>
                       </Tr>
                     ))}
                   </Tbody>
@@ -294,19 +294,19 @@ const PayablesAndReceivables = () => {
                   </Thead>
                   <Tbody>
                     {filteredReceivables.map((r) => (
-                      <Tr key={r.invoice_id} _hover={{ bg: "#f8f9fb" }} borderBottom="1px solid #f0f2f5">
-                        <Td py="10px" pl="16px" fontSize="12px" fontWeight="500" color="#1a73e8">{r.invoice_number}</Td>
+                      <Tr key={r.invoice_id} _hover={{ bg: "#F1F1F1" }} borderBottom="1px solid #f0f2f5">
+                        <Td py="10px" pl="16px" fontSize="12px" fontWeight="500" color="#111111">{r.invoice_number}</Td>
                         <Td py="10px">
-                          <Text fontSize="12.5px" fontWeight="500" color="#2c3e50">{r.patient_name}</Text>
-                          <Text fontSize="11px" color="#7f8c9b">UMR {r.umr_no}</Text>
+                          <Text fontSize="12.5px" fontWeight="500" color="#161616">{r.patient_name}</Text>
+                          <Text fontSize="11px" color="#969696">UMR {r.umr_no}</Text>
                         </Td>
                         <Td py="10px" fontSize="12px" color="#5f6b7a">
                           {new Date(r.invoice_date).toLocaleDateString("en-IN")}{" "}
                           <StatusPill label={`${r.age_days}d`} tone={r.age_days > 30 ? "amber" : "gray"} showDot={false} />
                         </Td>
                         <Td py="10px" isNumeric fontSize="12px">{formatINR(r.net_amount)}</Td>
-                        <Td py="10px" isNumeric fontSize="12px" color="#0d9488">{formatINR(r.collected_amount)}</Td>
-                        <Td py="10px" isNumeric fontSize="12.5px" fontWeight="600" color={r.outstanding_amount > 0 ? "#dc2626" : "#0d9488"}>
+                        <Td py="10px" isNumeric fontSize="12px" color="#166534">{formatINR(r.collected_amount)}</Td>
+                        <Td py="10px" isNumeric fontSize="12.5px" fontWeight="600" color={r.outstanding_amount > 0 ? "#dc2626" : "#166534"}>
                           {formatINR(r.outstanding_amount)}
                         </Td>
                         <Td py="10px" pr="16px">
@@ -325,8 +325,8 @@ const PayablesAndReceivables = () => {
       {/* Supplier Payment Modal */}
       <Modal isOpen={payModal.isOpen} onClose={payModal.onClose} size="lg">
         <ModalOverlay bg="blackAlpha.200" />
-        <ModalContent borderRadius="10px" boxShadow="0 8px 32px rgba(0,0,0,0.12)" border="1px solid #e8ecf1">
-          <ModalHeader fontSize="14px" fontWeight="600" color="#2c3e50" borderBottom="1px solid #e8ecf1" py="12px">
+        <ModalContent borderRadius="10px" boxShadow="0 8px 32px rgba(0,0,0,0.12)" border="1px solid #EFEFEF">
+          <ModalHeader fontSize="14px" fontWeight="600" color="#161616" borderBottom="1px solid #EFEFEF" py="12px">
             Record Supplier Payment — {payForm.vendor_name}
           </ModalHeader>
           <ModalCloseButton />
@@ -334,18 +334,18 @@ const PayablesAndReceivables = () => {
             <VStack spacing="12px">
               <HStack w="100%">
                 <FormControl isRequired>
-                  <FormLabel fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase">Payment Date</FormLabel>
-                  <Input size="sm" borderRadius="6px" borderColor="#e8ecf1" type="date" value={payForm.payment_date} onChange={(e) => setPayForm({ ...payForm, payment_date: e.target.value })} />
+                  <FormLabel fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase">Payment Date</FormLabel>
+                  <Input size="sm" borderRadius="6px" borderColor="#EFEFEF" type="date" value={payForm.payment_date} onChange={(e) => setPayForm({ ...payForm, payment_date: e.target.value })} />
                 </FormControl>
                 <FormControl isRequired>
-                  <FormLabel fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase">Amount (₹)</FormLabel>
-                  <Input size="sm" borderRadius="6px" borderColor="#e8ecf1" type="number" value={payForm.amount} onChange={(e) => setPayForm({ ...payForm, amount: e.target.value })} />
+                  <FormLabel fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase">Amount (₹)</FormLabel>
+                  <Input size="sm" borderRadius="6px" borderColor="#EFEFEF" type="number" value={payForm.amount} onChange={(e) => setPayForm({ ...payForm, amount: e.target.value })} />
                 </FormControl>
               </HStack>
 
               <FormControl isRequired>
-                <FormLabel fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase">Payment Method</FormLabel>
-                <Select size="sm" borderRadius="6px" borderColor="#e8ecf1" value={payForm.payment_mode} onChange={(e) => setPayForm({ ...payForm, payment_mode: e.target.value })}>
+                <FormLabel fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase">Payment Method</FormLabel>
+                <Select size="sm" borderRadius="6px" borderColor="#EFEFEF" value={payForm.payment_mode} onChange={(e) => setPayForm({ ...payForm, payment_mode: e.target.value })}>
                   <option value="CASH">Cash (Decreases Cash in Hand)</option>
                   <option value="BANK_TRANSFER">Bank Transfer / NEFT / RTGS</option>
                   <option value="CHEQUE">Cheque</option>
@@ -355,8 +355,8 @@ const PayablesAndReceivables = () => {
 
               {payForm.payment_mode !== "CASH" && (
                 <FormControl isRequired>
-                  <FormLabel fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase">Select Bank Account</FormLabel>
-                  <Select size="sm" borderRadius="6px" borderColor="#e8ecf1" placeholder="Select Hospital Bank Account" value={payForm.bank_account_id} onChange={(e) => setPayForm({ ...payForm, bank_account_id: e.target.value })}>
+                  <FormLabel fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase">Select Bank Account</FormLabel>
+                  <Select size="sm" borderRadius="6px" borderColor="#EFEFEF" placeholder="Select Hospital Bank Account" value={payForm.bank_account_id} onChange={(e) => setPayForm({ ...payForm, bank_account_id: e.target.value })}>
                     {bankAccounts.map((ba) => (
                       <option key={ba.bank_account_id} value={ba.bank_account_id}>
                         {ba.bank_name} - {ba.account_number} (Bal: {formatINR(ba.current_balance)})
@@ -367,19 +367,19 @@ const PayablesAndReceivables = () => {
               )}
 
               <FormControl>
-                <FormLabel fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase">Payment / UTR / Cheque Reference</FormLabel>
-                <Input size="sm" borderRadius="6px" borderColor="#e8ecf1" placeholder="UTR / Cheque Number" value={payForm.payment_reference} onChange={(e) => setPayForm({ ...payForm, payment_reference: e.target.value })} />
+                <FormLabel fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase">Payment / UTR / Cheque Reference</FormLabel>
+                <Input size="sm" borderRadius="6px" borderColor="#EFEFEF" placeholder="UTR / Cheque Number" value={payForm.payment_reference} onChange={(e) => setPayForm({ ...payForm, payment_reference: e.target.value })} />
               </FormControl>
 
               <FormControl>
-                <FormLabel fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase">Remarks</FormLabel>
-                <Textarea size="sm" borderRadius="6px" borderColor="#e8ecf1" rows={2} value={payForm.remarks} onChange={(e) => setPayForm({ ...payForm, remarks: e.target.value })} />
+                <FormLabel fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase">Remarks</FormLabel>
+                <Textarea size="sm" borderRadius="6px" borderColor="#EFEFEF" rows={2} value={payForm.remarks} onChange={(e) => setPayForm({ ...payForm, remarks: e.target.value })} />
               </FormControl>
             </VStack>
           </ModalBody>
-          <ModalFooter borderTop="1px solid #e8ecf1" py="10px">
+          <ModalFooter borderTop="1px solid #EFEFEF" py="10px">
             <Button size="sm" h="30px" borderRadius="6px" fontSize="12px" variant="outline" borderColor="#d0d5dd" color="#5f6b7a" mr="8px" onClick={payModal.onClose}>Cancel</Button>
-            <Button size="sm" h="30px" borderRadius="6px" fontSize="12px" bg="#1a73e8" color="white" _hover={{ bg: "#1557b0" }} leftIcon={<FiCheckCircle />} isLoading={submitting} onClick={handleSubmitSupplierPayment}>
+            <Button size="sm" h="30px" borderRadius="6px" fontSize="12px" bg="#111111" color="white" _hover={{ bg: "#262629" }} leftIcon={<FiCheckCircle />} isLoading={submitting} onClick={handleSubmitSupplierPayment}>
               Post Payment Voucher
             </Button>
           </ModalFooter>

@@ -313,7 +313,7 @@ const ItemsMaster = () => {
 
   // Avatar initial color generator
   const getItemAvatar = (item) => {
-    const colors = ["#1a73e8", "#0d9488", "#7c3aed", "#ea580c", "#dc2626", "#0284c7"];
+    const colors = ["#111111", "#166534", "#4A3FD1", "#ea580c", "#dc2626", "#0284c7"];
     const color = colors[(item.item_id || 0) % colors.length];
     return (
       <Avatar
@@ -518,7 +518,7 @@ const ItemsMaster = () => {
       <Text
         fontSize="12px"
         fontWeight="500"
-        color="#7f8c9b"
+        color="#969696"
         flexShrink={0}
         mr="16px"
       >
@@ -527,7 +527,7 @@ const ItemsMaster = () => {
       <Text
         fontSize="13px"
         fontWeight="400"
-        color="#2c3e50"
+        color="#161616"
         textAlign="right"
         wordBreak="break-word"
         lineHeight="1.4"
@@ -547,7 +547,7 @@ const ItemsMaster = () => {
         letterSpacing="0.08em"
         mb="8px"
         pb="8px"
-        borderBottom="1px solid #e8ecf1"
+        borderBottom="1px solid #EFEFEF"
       >
         {label}
       </Text>
@@ -558,14 +558,14 @@ const ItemsMaster = () => {
   // Common input styles matching Patients.jsx & EditFormModal
   const inputStyles = {
     bg: "#fafbfc",
-    border: "1px solid #e8ecf1",
+    border: "1px solid #EFEFEF",
     borderRadius: "6px",
     fontSize: "13px",
-    color: "#2c3e50",
+    color: "#161616",
     h: "34px",
     _hover: { borderColor: "#d0d5dd" },
     _focus: {
-      borderColor: "#1a73e8",
+      borderColor: "#111111",
       boxShadow: "0 0 0 2px rgba(26,115,232,0.12)",
       bg: "white",
     },
@@ -573,14 +573,14 @@ const ItemsMaster = () => {
 
   const selectStyles = {
     bg: "#fafbfc",
-    border: "1px solid #e8ecf1",
+    border: "1px solid #EFEFEF",
     borderRadius: "6px",
     fontSize: "13px",
-    color: "#2c3e50",
+    color: "#161616",
     h: "34px",
     _hover: { borderColor: "#d0d5dd" },
     _focus: {
-      borderColor: "#1a73e8",
+      borderColor: "#111111",
       boxShadow: "0 0 0 2px rgba(26,115,232,0.12)",
       bg: "white",
     },
@@ -594,38 +594,38 @@ const ItemsMaster = () => {
         align="center"
         mb="20px"
         pb="16px"
-        borderBottom="1px solid #e8ecf1"
+        borderBottom="1px solid #EFEFEF"
       >
         <Box>
           <Flex align="center" gap="10px" mb="4px">
             <Heading
               fontSize="18px"
               fontWeight="600"
-              color="#2c3e50"
+              color="#161616"
               lineHeight="1.2"
             >
               Item Master
             </Heading>
             <Flex
-              bg="#e8f0fe"
+              bg="#F0EEFE"
               borderRadius="6px"
               px="8px"
               py="2px"
               align="center"
               h="20px"
             >
-              <Text fontSize="11px" fontWeight="600" color="#1a73e8">
+              <Text fontSize="11px" fontWeight="600" color="#111111">
                 {pagination.total || items.length}
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#7f8c9b">
+          <Text fontSize="12px" color="#969696">
             Manage inventory item catalog, categories, HSN codes, and units of measurement
           </Text>
         </Box>
 
         <Button
-          bg="#1a73e8"
+          bg="#111111"
           color="white"
           size="sm"
           h="32px"
@@ -634,8 +634,8 @@ const ItemsMaster = () => {
           fontSize="12px"
           fontWeight="500"
           leftIcon={<FaPlus fontSize="10px" />}
-          _hover={{ bg: "#1557b0" }}
-          _active={{ bg: "#0d47a1" }}
+          _hover={{ bg: "#262629" }}
+          _active={{ bg: "#111111" }}
           transition="background 0.1s"
           onClick={handleOpenCreateModal}
         >
@@ -649,7 +649,7 @@ const ItemsMaster = () => {
         gap="10px"
         align="center"
         bg="white"
-        border="1px solid #e8ecf1"
+        border="1px solid #EFEFEF"
         borderRadius="8px"
         px="14px"
         py="10px"
@@ -667,7 +667,7 @@ const ItemsMaster = () => {
           }}
           variant="unstyled"
           fontSize="12.5px"
-          color="#2c3e50"
+          color="#161616"
           _placeholder={{ color: "#b0b8c4" }}
           flex="1"
           minW="200px"
@@ -678,8 +678,8 @@ const ItemsMaster = () => {
             w="16px"
             h="16px"
             borderRadius="4px"
-            bg="#e8ecf1"
-            color="#7f8c9b"
+            bg="#EFEFEF"
+            color="#969696"
             fontSize="10px"
             fontWeight="700"
             display="flex"
@@ -696,7 +696,7 @@ const ItemsMaster = () => {
           </Box>
         )}
 
-        <Box w="1px" h="20px" bg="#e8ecf1" flexShrink={0} />
+        <Box w="1px" h="20px" bg="#EFEFEF" flexShrink={0} />
 
         {/* Category Filter */}
         <Select
@@ -704,8 +704,8 @@ const ItemsMaster = () => {
           w="160px"
           h="30px"
           fontSize="12px"
-          color="#2c3e50"
-          borderColor="#e8ecf1"
+          color="#161616"
+          borderColor="#EFEFEF"
           borderRadius="6px"
           bg="#fafbfc"
           value={categoryFilter}
@@ -729,8 +729,8 @@ const ItemsMaster = () => {
           w="160px"
           h="30px"
           fontSize="12px"
-          color="#2c3e50"
-          borderColor="#e8ecf1"
+          color="#161616"
+          borderColor="#EFEFEF"
           borderRadius="6px"
           bg="#fafbfc"
           value={subcategoryFilter}
@@ -753,8 +753,8 @@ const ItemsMaster = () => {
           w="140px"
           h="30px"
           fontSize="12px"
-          color="#2c3e50"
-          borderColor="#e8ecf1"
+          color="#161616"
+          borderColor="#EFEFEF"
           borderRadius="6px"
           bg="#fafbfc"
           value={uomFilter}
@@ -777,8 +777,8 @@ const ItemsMaster = () => {
           w="130px"
           h="30px"
           fontSize="12px"
-          color="#2c3e50"
-          borderColor="#e8ecf1"
+          color="#161616"
+          borderColor="#EFEFEF"
           borderRadius="6px"
           bg="#fafbfc"
           value={assetFilter}
@@ -798,8 +798,8 @@ const ItemsMaster = () => {
           w="135px"
           h="30px"
           fontSize="12px"
-          color="#2c3e50"
-          borderColor="#e8ecf1"
+          color="#161616"
+          borderColor="#EFEFEF"
           borderRadius="6px"
           bg="#fafbfc"
           value={issueableFilter}
@@ -828,11 +828,11 @@ const ItemsMaster = () => {
           </Button>
         )}
 
-        <Box w="1px" h="20px" bg="#e8ecf1" flexShrink={0} />
+        <Box w="1px" h="20px" bg="#EFEFEF" flexShrink={0} />
 
         <Text
           fontSize="11px"
-          color="#7f8c9b"
+          color="#969696"
           flexShrink={0}
           whiteSpace="nowrap"
         >
@@ -847,15 +847,15 @@ const ItemsMaster = () => {
             <Box
               w="24px"
               h="24px"
-              border="2.5px solid #e8ecf1"
-              borderTopColor="#1a73e8"
+              border="2.5px solid #EFEFEF"
+              borderTopColor="#111111"
               borderRadius="50%"
               animation="spin 0.6s linear infinite"
               sx={{
                 "@keyframes spin": { to: { transform: "rotate(360deg)" } },
               }}
             />
-            <Text fontSize="12px" color="#7f8c9b">
+            <Text fontSize="12px" color="#969696">
               Loading inventory items…
             </Text>
           </VStack>
@@ -864,7 +864,7 @@ const ItemsMaster = () => {
         /* ── Items Table ── */
         <Box
           bg="white"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           borderRadius="8px"
           overflow="hidden"
         >
@@ -876,80 +876,80 @@ const ItemsMaster = () => {
                   pl="16px"
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                 >
                   Item
                 </Th>
                 <Th
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                 >
                   Category / Subcategory
                 </Th>
                 <Th
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                 >
                   HSN Code
                 </Th>
                 <Th
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                 >
                   UOM / Unit
                 </Th>
                 <Th
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                 >
                   Asset / Issuance
                 </Th>
                 <Th
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                 >
                   Description
                 </Th>
                 <Th
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                 >
                   Created
                 </Th>
                 <Th
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                   w="100px"
                   textAlign="center"
                 >
@@ -961,7 +961,7 @@ const ItemsMaster = () => {
               {items.map((item) => (
                 <Tr
                   key={item.item_id}
-                  _hover={{ bg: "#f8f9fb" }}
+                  _hover={{ bg: "#F1F1F1" }}
                   transition="background 0.1s"
                   borderBottom="1px solid #f0f2f5"
                   cursor="pointer"
@@ -975,14 +975,14 @@ const ItemsMaster = () => {
                         <Text
                           fontSize="12.5px"
                           fontWeight="500"
-                          color="#2c3e50"
+                          color="#161616"
                           lineHeight="1.3"
                         >
                           {item.item_name}
                         </Text>
-                        <Text fontSize="11px" color="#7f8c9b" lineHeight="1.3">
+                        <Text fontSize="11px" color="#969696" lineHeight="1.3">
                           CODE:{" "}
-                          <Text as="span" fontWeight="600" color="#1a73e8">
+                          <Text as="span" fontWeight="600" color="#111111">
                             {item.item_code}
                           </Text>
                         </Text>
@@ -993,7 +993,7 @@ const ItemsMaster = () => {
                   {/* Category / Subcategory */}
                   <Td py="10px">
                     <Flex
-                      bg="#e8f0fe"
+                      bg="#F0EEFE"
                       borderRadius="4px"
                       px="6px"
                       py="2px"
@@ -1002,15 +1002,15 @@ const ItemsMaster = () => {
                       gap="4px"
                       mb="2px"
                     >
-                      <Box w="3px" h="3px" borderRadius="50%" bg="#1a73e8" />
-                      <Text fontSize="11px" fontWeight="500" color="#1a73e8">
+                      <Box w="3px" h="3px" borderRadius="50%" bg="#111111" />
+                      <Text fontSize="11px" fontWeight="500" color="#111111">
                         {item.category_name || "—"}
                       </Text>
                     </Flex>
                     {item.subcategory_name && (
                       <Text
                         fontSize="11px"
-                        color="#7f8c9b"
+                        color="#969696"
                         lineHeight="1.3"
                         noOfLines={1}
                       >
@@ -1039,11 +1039,11 @@ const ItemsMaster = () => {
                   {/* UOM / Unit */}
                   <Td py="10px">
                     <HStack spacing="4px">
-                      <Text fontSize="12px" color="#2c3e50" fontWeight="500">
+                      <Text fontSize="12px" color="#161616" fontWeight="500">
                         {item.uom_name || "—"}
                       </Text>
                       {item.unit && (
-                        <Text fontSize="11px" color="#7f8c9b">
+                        <Text fontSize="11px" color="#969696">
                           ({item.unit})
                         </Text>
                       )}
@@ -1056,7 +1056,7 @@ const ItemsMaster = () => {
                       {item.is_asset ? (
                         <Tag
                           size="sm"
-                          bg="#eff6ff"
+                          bg="#F0EEFE"
                           color="#1d4ed8"
                           border="1px solid #bfdbfe"
                           borderRadius="4px"
@@ -1070,9 +1070,9 @@ const ItemsMaster = () => {
                       ) : (
                         <Tag
                           size="sm"
-                          bg="#f8fafc"
-                          color="#64748b"
-                          border="1px solid #e2e8f0"
+                          bg="#F1F1F1"
+                          color="#969696"
+                          border="1px solid #E5E5E5"
                           borderRadius="4px"
                           px="6px"
                           py="1px"
@@ -1143,9 +1143,9 @@ const ItemsMaster = () => {
                           h="28px"
                           minW="28px"
                           variant="ghost"
-                          color="#7f8c9b"
+                          color="#969696"
                           borderRadius="6px"
-                          _hover={{ bg: "#e8f0fe", color: "#1a73e8" }}
+                          _hover={{ bg: "#F0EEFE", color: "#111111" }}
                           onClick={() => handleViewItem(item)}
                           aria-label="View"
                         />
@@ -1158,7 +1158,7 @@ const ItemsMaster = () => {
                           h="28px"
                           minW="28px"
                           variant="ghost"
-                          color="#7f8c9b"
+                          color="#969696"
                           borderRadius="6px"
                           _hover={{ bg: "#fef3c7", color: "#d97706" }}
                           onClick={() => handleOpenEditModal(item)}
@@ -1173,7 +1173,7 @@ const ItemsMaster = () => {
                           h="28px"
                           minW="28px"
                           variant="ghost"
-                          color="#7f8c9b"
+                          color="#969696"
                           borderRadius="6px"
                           _hover={{ bg: "#fef2f2", color: "#dc2626" }}
                           onClick={() => {
@@ -1196,11 +1196,11 @@ const ItemsMaster = () => {
             align="center"
             px="16px"
             py="10px"
-            borderTop="1px solid #e8ecf1"
+            borderTop="1px solid #EFEFEF"
             bg="#fafbfc"
           >
             <HStack spacing="12px">
-              <Text fontSize="11.5px" color="#7f8c9b">
+              <Text fontSize="11.5px" color="#969696">
                 Showing{" "}
                 {pagination.total > 0
                   ? (currentPage - 1) * itemsPerPage + 1
@@ -1211,7 +1211,7 @@ const ItemsMaster = () => {
               </Text>
 
               <HStack spacing="6px">
-                <Text fontSize="11px" color="#7f8c9b">
+                <Text fontSize="11px" color="#969696">
                   Rows:
                 </Text>
                 <Select
@@ -1220,7 +1220,7 @@ const ItemsMaster = () => {
                   h="24px"
                   fontSize="11px"
                   borderRadius="4px"
-                  borderColor="#e8ecf1"
+                  borderColor="#EFEFEF"
                   bg="white"
                   value={itemsPerPage}
                   onChange={(e) => {
@@ -1282,7 +1282,7 @@ const ItemsMaster = () => {
           align="center"
           py="80px"
           bg="white"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           borderRadius="8px"
         >
           <VStack spacing="12px">
@@ -1291,7 +1291,7 @@ const ItemsMaster = () => {
               h="48px"
               borderRadius="12px"
               bg="#f5f7fa"
-              border="1px solid #e8ecf1"
+              border="1px solid #EFEFEF"
               display="flex"
               alignItems="center"
               justifyContent="center"
@@ -1310,7 +1310,7 @@ const ItemsMaster = () => {
             </Text>
             {!hasActiveFilters && (
               <Button
-                bg="#1a73e8"
+                bg="#111111"
                 color="white"
                 size="sm"
                 h="30px"
@@ -1319,7 +1319,7 @@ const ItemsMaster = () => {
                 fontSize="12px"
                 fontWeight="500"
                 leftIcon={<FaPlus fontSize="10px" />}
-                _hover={{ bg: "#1557b0" }}
+                _hover={{ bg: "#262629" }}
                 mt="8px"
                 onClick={handleOpenCreateModal}
               >
@@ -1358,7 +1358,7 @@ const ItemsMaster = () => {
           bg="white"
           borderRadius="12px"
           boxShadow="0 16px 48px rgba(0,0,0,0.18)"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           maxW="800px"
           w="calc(100% - 48px)"
           maxH="calc(100vh - 80px)"
@@ -1368,7 +1368,7 @@ const ItemsMaster = () => {
           <Flex
             px="24px"
             py="16px"
-            borderBottom="1px solid #e8ecf1"
+            borderBottom="1px solid #EFEFEF"
             align="center"
             gap="14px"
           >
@@ -1377,16 +1377,16 @@ const ItemsMaster = () => {
               <Text
                 fontSize="16px"
                 fontWeight="600"
-                color="#2c3e50"
+                color="#161616"
                 lineHeight="1.3"
                 noOfLines={1}
               >
                 {selectedItem?.item_name || "Item Details"}
               </Text>
               {selectedItem && (
-                <Text fontSize="12px" color="#7f8c9b" lineHeight="1.3" mt="2px">
+                <Text fontSize="12px" color="#969696" lineHeight="1.3" mt="2px">
                   Item Code:{" "}
-                  <Text as="span" fontWeight="600" color="#1a73e8">
+                  <Text as="span" fontWeight="600" color="#111111">
                     {selectedItem.item_code}
                   </Text>
                 </Text>
@@ -1394,7 +1394,7 @@ const ItemsMaster = () => {
             </Box>
 
             <Flex
-              bg="#e8f0fe"
+              bg="#F0EEFE"
               borderRadius="6px"
               px="8px"
               py="3px"
@@ -1402,7 +1402,7 @@ const ItemsMaster = () => {
               gap="5px"
             >
               <Box w="6px" h="6px" borderRadius="50%" bg="#27ae60" />
-              <Text fontSize="11px" fontWeight="500" color="#1a73e8">
+              <Text fontSize="11px" fontWeight="500" color="#111111">
                 Active Item
               </Text>
             </Flex>
@@ -1413,9 +1413,9 @@ const ItemsMaster = () => {
               w="28px"
               h="28px"
               ml="8px"
-              color="#7f8c9b"
+              color="#969696"
               borderRadius="6px"
-              _hover={{ bg: "#f5f7fa", color: "#2c3e50" }}
+              _hover={{ bg: "#f5f7fa", color: "#161616" }}
             />
           </Flex>
 
@@ -1428,9 +1428,9 @@ const ItemsMaster = () => {
                   gap="20px"
                   px="16px"
                   py="12px"
-                  bg="#f8f9fb"
+                  bg="#F1F1F1"
                   borderRadius="8px"
-                  border="1px solid #e8ecf1"
+                  border="1px solid #EFEFEF"
                   align="center"
                   wrap="wrap"
                 >
@@ -1444,7 +1444,7 @@ const ItemsMaster = () => {
                     >
                       Category
                     </Text>
-                    <Text fontSize="13px" color="#2c3e50" fontWeight="500">
+                    <Text fontSize="13px" color="#161616" fontWeight="500">
                       {selectedItem.category_name || "—"}
                     </Text>
                   </Flex>
@@ -1459,7 +1459,7 @@ const ItemsMaster = () => {
                     >
                       Subcategory
                     </Text>
-                    <Text fontSize="13px" color="#2c3e50" fontWeight="500">
+                    <Text fontSize="13px" color="#161616" fontWeight="500">
                       {selectedItem.subcategory_name || "—"}
                     </Text>
                   </Flex>
@@ -1474,7 +1474,7 @@ const ItemsMaster = () => {
                     >
                       UOM
                     </Text>
-                    <Text fontSize="13px" color="#2c3e50" fontWeight="500">
+                    <Text fontSize="13px" color="#161616" fontWeight="500">
                       {selectedItem.uom_name || "—"}{" "}
                       {selectedItem.unit ? `(${selectedItem.unit})` : ""}
                     </Text>
@@ -1511,11 +1511,11 @@ const ItemsMaster = () => {
                       Type
                     </Text>
                     {selectedItem.is_asset ? (
-                      <Tag size="sm" bg="#eff6ff" color="#1d4ed8" border="1px solid #bfdbfe" borderRadius="4px" px="6px" py="1px" fontWeight="600">
+                      <Tag size="sm" bg="#F0EEFE" color="#1d4ed8" border="1px solid #bfdbfe" borderRadius="4px" px="6px" py="1px" fontWeight="600">
                         <TagLeftIcon as={FaCube} boxSize="10px" /> Asset Item
                       </Tag>
                     ) : (
-                      <Tag size="sm" bg="#f8fafc" color="#64748b" border="1px solid #e2e8f0" borderRadius="4px" px="6px" py="1px" fontWeight="500">
+                      <Tag size="sm" bg="#F1F1F1" color="#969696" border="1px solid #E5E5E5" borderRadius="4px" px="6px" py="1px" fontWeight="500">
                         Consumable
                       </Tag>
                     )}
@@ -1628,7 +1628,7 @@ const ItemsMaster = () => {
           <Flex
             px="24px"
             py="14px"
-            borderTop="1px solid #e8ecf1"
+            borderTop="1px solid #EFEFEF"
             justify="flex-end"
             gap="10px"
           >
@@ -1648,7 +1648,7 @@ const ItemsMaster = () => {
               Close
             </Button>
             <Button
-              bg="#1a73e8"
+              bg="#111111"
               color="white"
               size="sm"
               h="32px"
@@ -1656,8 +1656,8 @@ const ItemsMaster = () => {
               borderRadius="6px"
               fontSize="12px"
               fontWeight="500"
-              _hover={{ bg: "#1557b0" }}
-              _active={{ bg: "#0d47a1" }}
+              _hover={{ bg: "#262629" }}
+              _active={{ bg: "#111111" }}
               leftIcon={<FaEdit fontSize="11px" />}
               onClick={() => handleOpenEditModal(selectedItem)}
             >
@@ -1679,7 +1679,7 @@ const ItemsMaster = () => {
           bg="white"
           borderRadius="12px"
           boxShadow="0 16px 48px rgba(0,0,0,0.18)"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           maxW="680px"
           w="calc(100% - 48px)"
           overflow="hidden"
@@ -1688,7 +1688,7 @@ const ItemsMaster = () => {
           <Flex
             px="24px"
             py="16px"
-            borderBottom="1px solid #e8ecf1"
+            borderBottom="1px solid #EFEFEF"
             align="center"
             gap="14px"
           >
@@ -1696,8 +1696,8 @@ const ItemsMaster = () => {
               w="32px"
               h="32px"
               borderRadius="8px"
-              bg="#e8f0fe"
-              color="#1a73e8"
+              bg="#F0EEFE"
+              color="#111111"
               display="flex"
               alignItems="center"
               justifyContent="center"
@@ -1708,12 +1708,12 @@ const ItemsMaster = () => {
               <Text
                 fontSize="15px"
                 fontWeight="600"
-                color="#2c3e50"
+                color="#161616"
                 lineHeight="1.3"
               >
                 {isEditMode ? "Edit Item" : "New Item"}
               </Text>
-              <Text fontSize="11px" color="#7f8c9b" lineHeight="1.3" mt="2px">
+              <Text fontSize="11px" color="#969696" lineHeight="1.3" mt="2px">
                 {isEditMode
                   ? `Updating ${selectedItem?.item_name || "item"}`
                   : "Add a new inventory master record"}
@@ -1723,7 +1723,7 @@ const ItemsMaster = () => {
             <Text
               fontSize="10px"
               fontWeight="500"
-              color="#7f8c9b"
+              color="#969696"
               bg="#f0f2f5"
               borderRadius="4px"
               px="8px"
@@ -1738,9 +1738,9 @@ const ItemsMaster = () => {
               w="28px"
               h="28px"
               ml="8px"
-              color="#7f8c9b"
+              color="#969696"
               borderRadius="6px"
-              _hover={{ bg: "#f5f7fa", color: "#2c3e50" }}
+              _hover={{ bg: "#f5f7fa", color: "#161616" }}
             />
           </Flex>
 
@@ -1753,7 +1753,7 @@ const ItemsMaster = () => {
                   <FormLabel
                     fontSize="11.5px"
                     fontWeight="500"
-                    color="#7f8c9b"
+                    color="#969696"
                     mb="6px"
                   >
                     Item Code
@@ -1783,7 +1783,7 @@ const ItemsMaster = () => {
                   <FormLabel
                     fontSize="11.5px"
                     fontWeight="500"
-                    color="#7f8c9b"
+                    color="#969696"
                     mb="6px"
                   >
                     Item Name
@@ -1807,15 +1807,15 @@ const ItemsMaster = () => {
               {/* HSN Code Lookup & Selector (Free Harmonized System API) */}
               <GridItem colSpan={2}>
                 <Box
-                  bg="#f8f9fb"
-                  border="1px solid #e8ecf1"
+                  bg="#F1F1F1"
+                  border="1px solid #EFEFEF"
                   borderRadius="8px"
                   p="14px"
                 >
                   <Flex justify="space-between" align="center" mb="12px">
                     <HStack spacing="6px">
-                      <Icon as={FaTag} color="#1a73e8" fontSize="12px" />
-                      <Text fontSize="12px" fontWeight="600" color="#2c3e50">
+                      <Icon as={FaTag} color="#111111" fontSize="12px" />
+                      <Text fontSize="12px" fontWeight="600" color="#161616">
                         HSN / SAC Code Selection
                       </Text>
                     </HStack>
@@ -1826,7 +1826,7 @@ const ItemsMaster = () => {
                         borderRadius="50%"
                         bg={isHsnLoading ? "#f59e0b" : "#10b981"}
                       />
-                      <Text fontSize="10px" color="#7f8c9b" fontWeight="500">
+                      <Text fontSize="10px" color="#969696" fontWeight="500">
                         {isHsnLoading
                           ? "Connecting to HSN API…"
                           : "Free Harmonized System API"}
@@ -1950,7 +1950,7 @@ const ItemsMaster = () => {
                     <GridItem colSpan={1}>
                       {selectedHsnItem ? (
                         <Flex
-                          bg="#e8f0fe"
+                          bg="#F0EEFE"
                           border="1px solid #c2e7ff"
                           borderRadius="6px"
                           p="8px 12px"
@@ -1962,14 +1962,14 @@ const ItemsMaster = () => {
                             <Text
                               fontSize="10px"
                               fontWeight="700"
-                              color="#1a73e8"
+                              color="#111111"
                               letterSpacing="0.04em"
                             >
                               HSN {selectedHsnItem.code}
                             </Text>
                             <Text
                               fontSize="11.5px"
-                              color="#2c3e50"
+                              color="#161616"
                               lineHeight="1.3"
                               noOfLines={2}
                             >
@@ -1981,20 +1981,20 @@ const ItemsMaster = () => {
                             h="20px"
                             px="6px"
                             variant="ghost"
-                            color="#7f8c9b"
+                            color="#969696"
                             onClick={() => {
                               setSelectedHsnItem(null);
                               setSelectedHsnCode("");
                               setFormData((prev) => ({ ...prev, hsn_code: "" }));
                             }}
-                            _hover={{ bg: "#d0e1fd", color: "#1a73e8" }}
+                            _hover={{ bg: "#d0e1fd", color: "#111111" }}
                           >
                             ×
                           </Button>
                         </Flex>
                       ) : (
                         <Box mt={{ base: "2px", md: "20px" }}>
-                          <Text fontSize="11px" color="#7f8c9b">
+                          <Text fontSize="11px" color="#969696">
                             Choose an HSN category above to pick from official GST medical & inventory codes, or enter a custom code directly.
                           </Text>
                         </Box>
@@ -2010,7 +2010,7 @@ const ItemsMaster = () => {
                   <FormLabel
                     fontSize="11.5px"
                     fontWeight="500"
-                    color="#7f8c9b"
+                    color="#969696"
                     mb="6px"
                   >
                     Category
@@ -2047,7 +2047,7 @@ const ItemsMaster = () => {
                   <FormLabel
                     fontSize="11.5px"
                     fontWeight="500"
-                    color="#7f8c9b"
+                    color="#969696"
                     mb="6px"
                   >
                     Subcategory (Optional)
@@ -2083,7 +2083,7 @@ const ItemsMaster = () => {
                   <FormLabel
                     fontSize="11.5px"
                     fontWeight="500"
-                    color="#7f8c9b"
+                    color="#969696"
                     mb="6px"
                   >
                     Unit of Measurement (UOM)
@@ -2115,7 +2115,7 @@ const ItemsMaster = () => {
                 <Box
                   p="14px"
                   bg="#fafbfc"
-                  border="1px solid #e8ecf1"
+                  border="1px solid #EFEFEF"
                   borderRadius="8px"
                 >
                   <Text
@@ -2132,9 +2132,9 @@ const ItemsMaster = () => {
                     {/* Is Asset Checkbox Card */}
                     <Box
                       p="12px"
-                      bg={formData.is_asset ? "#eff6ff" : "white"}
+                      bg={formData.is_asset ? "#F0EEFE" : "white"}
                       border="1px solid"
-                      borderColor={formData.is_asset ? "#93c5fd" : "#e8ecf1"}
+                      borderColor={formData.is_asset ? "#93c5fd" : "#EFEFEF"}
                       borderRadius="6px"
                       cursor="pointer"
                       onClick={() =>
@@ -2151,7 +2151,7 @@ const ItemsMaster = () => {
                           <Text
                             fontSize="12.5px"
                             fontWeight="600"
-                            color={formData.is_asset ? "#1e40af" : "#2c3e50"}
+                            color={formData.is_asset ? "#1e40af" : "#161616"}
                           >
                             Fixed Asset Item
                           </Text>
@@ -2169,7 +2169,7 @@ const ItemsMaster = () => {
                           }}
                         />
                       </HStack>
-                      <Text fontSize="11px" color={formData.is_asset ? "#3b82f6" : "#7f8c9b"} lineHeight="1.3">
+                      <Text fontSize="11px" color={formData.is_asset ? "#3b82f6" : "#969696"} lineHeight="1.3">
                         On GRN entry, automatically registers unit records in the Assets register with unique asset codes.
                       </Text>
                     </Box>
@@ -2179,7 +2179,7 @@ const ItemsMaster = () => {
                       p="12px"
                       bg={formData.is_issueable ? "#f0fdf4" : "white"}
                       border="1px solid"
-                      borderColor={formData.is_issueable ? "#86efac" : "#e8ecf1"}
+                      borderColor={formData.is_issueable ? "#86efac" : "#EFEFEF"}
                       borderRadius="6px"
                       cursor="pointer"
                       onClick={() =>
@@ -2196,7 +2196,7 @@ const ItemsMaster = () => {
                           <Text
                             fontSize="12.5px"
                             fontWeight="600"
-                            color={formData.is_issueable ? "#14532d" : "#2c3e50"}
+                            color={formData.is_issueable ? "#14532d" : "#161616"}
                           >
                             Issueable Item
                           </Text>
@@ -2214,7 +2214,7 @@ const ItemsMaster = () => {
                           }}
                         />
                       </HStack>
-                      <Text fontSize="11px" color={formData.is_issueable ? "#16a34a" : "#7f8c9b"} lineHeight="1.3">
+                      <Text fontSize="11px" color={formData.is_issueable ? "#16a34a" : "#969696"} lineHeight="1.3">
                         Can be issued to hospital wards, clinical departments, and staff requisitions.
                       </Text>
                     </Box>
@@ -2228,7 +2228,7 @@ const ItemsMaster = () => {
                   <FormLabel
                     fontSize="11.5px"
                     fontWeight="500"
-                    color="#7f8c9b"
+                    color="#969696"
                     mb="6px"
                   >
                     Description
@@ -2241,13 +2241,13 @@ const ItemsMaster = () => {
                     }
                     rows={3}
                     bg="#fafbfc"
-                    border="1px solid #e8ecf1"
+                    border="1px solid #EFEFEF"
                     borderRadius="6px"
                     fontSize="13px"
-                    color="#2c3e50"
+                    color="#161616"
                     _hover={{ borderColor: "#d0d5dd" }}
                     _focus={{
-                      borderColor: "#1a73e8",
+                      borderColor: "#111111",
                       boxShadow: "0 0 0 2px rgba(26,115,232,0.12)",
                       bg: "white",
                     }}
@@ -2261,7 +2261,7 @@ const ItemsMaster = () => {
           <Flex
             px="24px"
             py="14px"
-            borderTop="1px solid #e8ecf1"
+            borderTop="1px solid #EFEFEF"
             justify="flex-end"
             gap="10px"
           >
@@ -2282,7 +2282,7 @@ const ItemsMaster = () => {
               Cancel
             </Button>
             <Button
-              bg="#1a73e8"
+              bg="#111111"
               color="white"
               size="sm"
               h="32px"
@@ -2290,8 +2290,8 @@ const ItemsMaster = () => {
               borderRadius="6px"
               fontSize="12px"
               fontWeight="500"
-              _hover={{ bg: "#1557b0" }}
-              _active={{ bg: "#0d47a1" }}
+              _hover={{ bg: "#262629" }}
+              _active={{ bg: "#111111" }}
               isLoading={submitting}
               loadingText={isEditMode ? "Saving…" : "Creating…"}
               onClick={handleSaveItem}
@@ -2312,12 +2312,12 @@ const ItemsMaster = () => {
           <AlertDialogContent
             borderRadius="10px"
             boxShadow="0 8px 32px rgba(0,0,0,0.12)"
-            border="1px solid #e8ecf1"
+            border="1px solid #EFEFEF"
           >
             <AlertDialogHeader
               fontSize="13px"
               fontWeight="600"
-              color="#2c3e50"
+              color="#161616"
               pb="8px"
             >
               Delete Item
@@ -2325,7 +2325,7 @@ const ItemsMaster = () => {
 
             <AlertDialogBody fontSize="12px" color="#5f6b7a" pb="4px">
               Are you sure you want to delete item{" "}
-              <Text as="span" fontWeight="600" color="#2c3e50">
+              <Text as="span" fontWeight="600" color="#161616">
                 "{deleteItemTarget?.item_name}"
               </Text>{" "}
               ({deleteItemTarget?.item_code})? This action cannot be undone.

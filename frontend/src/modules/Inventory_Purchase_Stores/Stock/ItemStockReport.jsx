@@ -300,7 +300,7 @@ const ItemStockReport = () => {
                                 control: (base) => ({
                                     ...base,
                                     backgroundColor: "white",
-                                    borderColor: "#E2E8F0",
+                                    borderColor: "#E5E5E5",
                                     minHeight: "40px"
                                 })
                             }}
@@ -327,7 +327,7 @@ const ItemStockReport = () => {
                                 control: (base) => ({
                                     ...base,
                                     backgroundColor: "white",
-                                    borderColor: "#E2E8F0",
+                                    borderColor: "#E5E5E5",
                                     minHeight: "40px"
                                 })
                             }}

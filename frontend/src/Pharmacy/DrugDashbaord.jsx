@@ -745,7 +745,7 @@ const MedicineDashboard = () => {
                         <RechartsTooltip 
                           contentStyle={{ 
                             backgroundColor: 'white',
-                            border: '1px solid #e2e8f0',
+                            border: '1px solid #E5E5E5',
                             borderRadius: '6px',
                             padding: '12px',
                             fontSize: '12px',
@@ -809,7 +809,7 @@ const MedicineDashboard = () => {
                         <RechartsTooltip 
                           contentStyle={{ 
                             backgroundColor: 'white',
-                            border: '1px solid #e2e8f0',
+                            border: '1px solid #E5E5E5',
                             borderRadius: '6px',
                             padding: '12px',
                             fontSize: '12px',

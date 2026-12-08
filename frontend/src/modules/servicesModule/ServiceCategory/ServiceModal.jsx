@@ -359,7 +359,7 @@ const ServiceModal = ({
       <ModalOverlay />
       <ModalContent borderRadius="10px" overflow="hidden">
         <ModalHeader
-          bg={serviceType === "bed" ? "#0f766e" : "#2c3e50"}
+          bg={serviceType === "bed" ? "#14532D" : "#161616"}
           color="white"
           py={4}
         >
@@ -383,10 +383,10 @@ const ServiceModal = ({
             <VStack spacing={4} align="stretch">
               {/* ── 1. Service Type Selector ── */}
               <Box
-                bg="#f8fafc"
+                bg="#F1F1F1"
                 p={3}
                 borderRadius="8px"
-                border="1px solid #e2e8f0"
+                border="1px solid #E5E5E5"
               >
                 <FormLabel fontSize="12px" fontWeight="600" color="#475569" mb={2}>
                   SERVICE TYPE
@@ -421,7 +421,7 @@ const ServiceModal = ({
                 <VStack spacing={4} align="stretch">
                   {/* Bed Selection Mode */}
                   <FormControl>
-                    <FormLabel fontSize="13px" fontWeight="600" color="#1e293b">
+                    <FormLabel fontSize="13px" fontWeight="600" color="#161616">
                       Bed Selection Method
                     </FormLabel>
                     <RadioGroup
@@ -450,12 +450,12 @@ const ServiceModal = ({
                   {bedPricingMode === "bed_type" && (
                     <Box
                       p={3.5}
-                      bg="#f0fdfa"
+                      bg="#EAF9E7"
                       border="1px solid #99f6e4"
                       borderRadius="8px"
                     >
                       <FormControl isRequired isInvalid={errors.bed_type}>
-                        <FormLabel fontSize="12.5px" fontWeight="600" color="#0f766e">
+                        <FormLabel fontSize="12.5px" fontWeight="600" color="#14532D">
                           Select Bed Type (Bulk Assignment)
                         </FormLabel>
                         <Select
@@ -479,7 +479,7 @@ const ServiceModal = ({
                                 .length}{" "}
                               Beds will be updated
                             </Badge>
-                            <Text fontSize="11px" color="#0d9488">
+                            <Text fontSize="11px" color="#166534">
                               All hospital beds of this type will have this hourly rate.
                             </Text>
                           </HStack>
@@ -493,7 +493,7 @@ const ServiceModal = ({
                   {bedPricingMode === "individual" && (
                     <Box
                       p={3.5}
-                      bg="#f8fafc"
+                      bg="#F1F1F1"
                       border="1px solid #cbd5e1"
                       borderRadius="8px"
                     >
@@ -501,7 +501,7 @@ const ServiceModal = ({
                         <FormLabel
                           fontSize="12.5px"
                           fontWeight="600"
-                          color="#1e293b"
+                          color="#161616"
                           mb={0}
                         >
                           Select Specific Beds ({selectedBedIds.length} selected)
@@ -540,7 +540,7 @@ const ServiceModal = ({
                         overflowY="auto"
                         p={2}
                         bg="white"
-                        border="1px solid #e2e8f0"
+                        border="1px solid #E5E5E5"
                         borderRadius="6px"
                       >
                         {filteredBeds.length === 0 ? (
@@ -558,7 +558,7 @@ const ServiceModal = ({
                                   borderRadius="6px"
                                   border="1px solid"
                                   borderColor={isChecked ? "teal.400" : "#f1f5f9"}
-                                  bg={isChecked ? "#f0fdfa" : "white"}
+                                  bg={isChecked ? "#EAF9E7" : "white"}
                                   cursor="pointer"
                                   onClick={() => handleToggleBed(b.bed_id)}
                                   transition="all 0.15s"
@@ -578,7 +578,7 @@ const ServiceModal = ({
                                       >
                                         {b.bed_number}
                                       </Text>
-                                      <HStack spacing={1} fontSize="10.5px" color="#64748b">
+                                      <HStack spacing={1} fontSize="10.5px" color="#969696">
                                         <Text>{b.bed_type}</Text>
                                         <Text>•</Text>
                                         <Text>
@@ -615,13 +615,13 @@ const ServiceModal = ({
 
                   {/* ── Hourly Price Input ── */}
                   <FormControl isRequired isInvalid={errors.hourly_rate}>
-                    <FormLabel fontSize="13px" fontWeight="600" color="#0f766e">
+                    <FormLabel fontSize="13px" fontWeight="600" color="#14532D">
                       Hourly Rate (₹ / Hour)
                     </FormLabel>
                     <InputGroup size="md">
                       <InputLeftElement
                         pointerEvents="none"
-                        color="#0f766e"
+                        color="#14532D"
                         fontWeight="bold"
                         fontSize="14px"
                       >
@@ -642,13 +642,13 @@ const ServiceModal = ({
                         pl="32px"
                         fontSize="14px"
                         fontWeight="600"
-                        color="#0f766e"
+                        color="#14532D"
                       />
-                      <InputRightAddon fontSize="12px" color="#64748b">
+                      <InputRightAddon fontSize="12px" color="#969696">
                         per hour
                       </InputRightAddon>
                     </InputGroup>
-                    <Text fontSize="11px" color="#64748b" mt={1}>
+                    <Text fontSize="11px" color="#969696" mt={1}>
                       Stay Bill = (Discharge Date/Time − Admitted Date/Time in hours) × Hourly Rate.
                     </Text>
                     <FormErrorMessage>{errors.hourly_rate}</FormErrorMessage>
@@ -787,7 +787,7 @@ const ServiceModal = ({
             </VStack>
           </ModalBody>
 
-          <ModalFooter bg="#f8fafc" borderTop="1px solid #e2e8f0" py={3}>
+          <ModalFooter bg="#F1F1F1" borderTop="1px solid #E5E5E5" py={3}>
             <Button variant="ghost" mr={3} onClick={onClose} size="sm">
               Cancel
             </Button>

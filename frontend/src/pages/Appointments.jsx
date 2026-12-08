@@ -514,7 +514,7 @@ const AppointmentsPage = () => {
           <Button
             size="xs"
             variant="ghost"
-            colorScheme="blue"
+            colorScheme="gray"
             onClick={() => setSelectedMonth(new Date())}
             height="28px"
           >
@@ -582,7 +582,7 @@ const AppointmentsPage = () => {
                     isSelected
                       ? `${statusColor}.700`
                       : isToday
-                        ? "blue.600"
+                        ? "#4A3FD1"
                         : "gray.700"
                   }
                   fontWeight={isToday ? "700" : "500"}
@@ -633,7 +633,7 @@ const AppointmentsPage = () => {
             </HStack>
             <HStack spacing={3}>
               <HStack spacing={1}>
-                <Box w="8px" h="8px" borderRadius="full" bg="blue.500" />
+                <Box w="8px" h="8px" borderRadius="full" bg="#111111" />
                 <Text fontSize="xs" color="gray.600">
                   Completed
                 </Text>
@@ -741,7 +741,7 @@ const AppointmentsPage = () => {
                     <Avatar
                       size="sm"
                       name={appointment.patientName}
-                      bg="blue.500"
+                      bg="#111111"
                     />
                   )}
                   <Box>
@@ -820,7 +820,7 @@ const AppointmentsPage = () => {
                 <Tag
                   size="sm"
                   variant="subtle"
-                  colorScheme="blue"
+                  colorScheme="gray"
                   borderRadius="full"
                   px={3}
                   py={1}
@@ -854,7 +854,7 @@ const AppointmentsPage = () => {
                     aria-label="View details"
                     size="sm"
                     variant="ghost"
-                    colorScheme="blue"
+                    colorScheme="gray"
                     leftIcon={<Eye size={16} />}
                     onClick={() => handleViewDetails(appointment)}
                     fontSize="xs"
@@ -903,7 +903,7 @@ const AppointmentsPage = () => {
             <Button
               size="sm"
               variant="outline"
-              colorScheme="blue"
+              colorScheme="gray"
               onClick={clearFilters}
               leftIcon={<Filter size={14} />}
             >
@@ -925,7 +925,7 @@ const AppointmentsPage = () => {
         justifyContent="center"
       >
         <VStack spacing={4}>
-          <Spinner size="xl" color="blue.500" thickness="4px" />
+          <Spinner size="xl" color="#111111" thickness="4px" />
           <Text color="gray.600" fontSize="lg">
             Loading appointments...
           </Text>
@@ -962,7 +962,7 @@ const AppointmentsPage = () => {
           <Button
             mt={6}
             onClick={handleRefresh}
-            colorScheme="blue"
+            colorScheme="gray"
             size="md"
             leftIcon={<RefreshCw size={16} />}
           >
@@ -1076,7 +1076,7 @@ const AppointmentsPage = () => {
                     bg="white"
                     borderColor="gray.200"
                     _hover={{ borderColor: "gray.300" }}
-                    _focus={{ borderColor: "blue.400", boxShadow: "none" }}
+                    _focus={{ borderColor: "#A39AF5", boxShadow: "none" }}
                     borderRadius="lg"
                   />
                   {searchTerm && (
@@ -1143,13 +1143,13 @@ const AppointmentsPage = () => {
                       width="100%"
                       variant="outline"
                       rightIcon={<CalendarIcon size={16} />}
-                      borderColor={selectedDate ? "blue.400" : "gray.200"}
-                      bg={selectedDate ? "blue.50" : "white"}
-                      color={selectedDate ? "blue.700" : "gray.700"}
+                      borderColor={selectedDate ? "#A39AF5" : "gray.200"}
+                      bg={selectedDate ? "#F0EEFE" : "white"}
+                      color={selectedDate ? "#161616" : "gray.700"}
                       justifyContent="space-between"
                       fontWeight="normal"
                       height="40px"
-                      _hover={{ bg: selectedDate ? "blue.100" : "gray.50" }}
+                      _hover={{ bg: selectedDate ? "#F0EEFE" : "gray.50" }}
                     >
                       {selectedDate
                         ? selectedDate.toLocaleDateString("en-US", {
@@ -1210,7 +1210,7 @@ const AppointmentsPage = () => {
                   variant="ghost"
                   size="md"
                   onClick={clearFilters}
-                  colorScheme="blue"
+                  colorScheme="gray"
                   mb="2px"
                 >
                   Clear All
@@ -1231,7 +1231,7 @@ const AppointmentsPage = () => {
         >
           <Tabs
             variant="soft-rounded"
-            colorScheme="blue"
+            colorScheme="gray"
             onChange={setTabIndex}
             index={tabIndex}
           >
@@ -1255,7 +1255,7 @@ const AppointmentsPage = () => {
                   py={2.5}
                   mr={2}
                   borderRadius="full"
-                  _selected={{ color: "blue.600", bg: "blue.50" }}
+                  _selected={{ color: "#4A3FD1", bg: "#F0EEFE" }}
                 >
                   ALL ({filterAppointments(appointments).length})
                 </Tab>
@@ -1277,7 +1277,7 @@ const AppointmentsPage = () => {
                   py={2.5}
                   mr={2}
                   borderRadius="full"
-                  _selected={{ color: "blue.600", bg: "blue.50" }}
+                  _selected={{ color: "#4A3FD1", bg: "#F0EEFE" }}
                 >
                   COMPLETED ({completedAppointments.length})
                 </Tab>
@@ -1341,7 +1341,7 @@ const AppointmentsPage = () => {
                   </Heading>
                   <Text fontSize="sm" color="gray.500" fontWeight="normal">
                     Booking No:{" "}
-                    <Text as="span" fontWeight="700" color="blue.600">
+                    <Text as="span" fontWeight="700" color="#4A3FD1">
                       {selectedAppointment?.bookingNumber}
                     </Text>
                   </Text>
@@ -1392,13 +1392,13 @@ const AppointmentsPage = () => {
                               borderRadius="full"
                               objectFit="cover"
                               border="2px solid"
-                              borderColor="blue.200"
+                              borderColor="#E5E5E5"
                             />
                           ) : (
                             <Avatar
                               name={selectedAppointment.patientName}
                               size="lg"
-                              bg="blue.500"
+                              bg="#111111"
                               width="60px"
                               height="60px"
                             />
@@ -1406,7 +1406,7 @@ const AppointmentsPage = () => {
                           <Box>
                             <Text
                               fontSize="xs"
-                              color="blue.600"
+                              color="#4A3FD1"
                               fontWeight="600"
                               mb={1}
                             >
@@ -1488,9 +1488,9 @@ const AppointmentsPage = () => {
                         <HStack spacing={3}>
                           <Box
                             p={2}
-                            bg="blue.50"
+                            bg="#F0EEFE"
                             borderRadius="lg"
-                            color="blue.500"
+                            color="#111111"
                           >
                             <Icon as={Calendar} size={20} />
                           </Box>
@@ -1541,7 +1541,7 @@ const AppointmentsPage = () => {
                             </Text>
                             <Tag
                               size="md"
-                              colorScheme="blue"
+                              colorScheme="gray"
                               variant="subtle"
                               borderRadius="full"
                               px={3}
@@ -1590,7 +1590,7 @@ const AppointmentsPage = () => {
                                 bg="gray.50"
                                 borderRadius="lg"
                                 borderLeft="4px solid"
-                                borderLeftColor="blue.400"
+                                borderLeftColor="#A39AF5"
                               >
                                 <Text
                                   fontSize="sm"

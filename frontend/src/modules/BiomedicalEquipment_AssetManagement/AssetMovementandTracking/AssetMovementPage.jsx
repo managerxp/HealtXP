@@ -112,7 +112,7 @@ const AssetMovementPage = () => {
     const customSelectStyles = {
         control: (provided, state) => ({
             ...provided,
-            borderColor: state.isFocused ? "#3182CE" : "#E2E8F0",
+            borderColor: state.isFocused ? "#3182CE" : "#E5E5E5",
             borderWidth: "2px",
             borderRadius: "8px",
             minHeight: "44px",
@@ -127,7 +127,7 @@ const AssetMovementPage = () => {
             zIndex: 9999,
             borderRadius: "8px",
             boxShadow: "0 10px 40px rgba(0,0,0,0.1)",
-            border: "1px solid #E2E8F0",
+            border: "1px solid #E5E5E5",
         }),
         menuPortal: (provided) => ({
             ...provided,

@@ -540,7 +540,7 @@ const IPDDoctorRounds = () => {
   };
 
   return (
-    <Box p={{ base: "14px", md: "20px" }} bg="#f8f9fb" minH="calc(100vh - 70px)">
+    <Box p={{ base: "14px", md: "20px" }} bg="#F1F1F1" minH="calc(100vh - 70px)">
       {/* ── 1. HEADER SECTION ── */}
       <Flex
         direction={{ base: "column", lg: "row" }}
@@ -548,21 +548,21 @@ const IPDDoctorRounds = () => {
         align={{ base: "flex-start", lg: "center" }}
         mb="16px"
         pb="14px"
-        borderBottom="1px solid #e8ecf1"
+        borderBottom="1px solid #EFEFEF"
         gap="14px"
       >
         <Box>
           <Flex align="center" gap="10px" mb="4px">
-            <Heading fontSize="18px" fontWeight="600" color="#2c3e50" lineHeight="1.2">
+            <Heading fontSize="18px" fontWeight="600" color="#161616" lineHeight="1.2">
               Doctor Daily Rounds & Clinical Investigations
             </Heading>
-            <Flex bg="#e8f0fe" borderRadius="6px" px="8px" py="2px" align="center" h="20px">
-              <Text fontSize="11px" fontWeight="600" color="#1a73e8">
+            <Flex bg="#F0EEFE" borderRadius="6px" px="8px" py="2px" align="center" h="20px">
+              <Text fontSize="11px" fontWeight="600" color="#111111">
                 {rounds.length} Total Rounds
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#7f8c9b">
+          <Text fontSize="12px" color="#969696">
             Comprehensive inpatient physician rounds, diagnostic investigations, clinical SOAP assessments, and automated pharmacy ward indents
           </Text>
         </Box>
@@ -571,9 +571,9 @@ const IPDDoctorRounds = () => {
         <HStack spacing="10px" flexWrap="wrap">
           <Button
             leftIcon={<Plus size={14} />}
-            bg="#1a73e8"
+            bg="#111111"
             color="white"
-            _hover={{ bg: "#1557b0" }}
+            _hover={{ bg: "#262629" }}
             size="sm"
             h="32px"
             px="14px"
@@ -588,10 +588,10 @@ const IPDDoctorRounds = () => {
           <Button
             leftIcon={<Bed size={14} />}
             variant="outline"
-            borderColor="#e8ecf1"
+            borderColor="#EFEFEF"
             bg="white"
-            color="#2c3e50"
-            _hover={{ bg: "#f8f9fb" }}
+            color="#161616"
+            _hover={{ bg: "#F1F1F1" }}
             size="sm"
             h="32px"
             px="12px"
@@ -606,10 +606,10 @@ const IPDDoctorRounds = () => {
           <Button
             leftIcon={<User size={14} />}
             variant="outline"
-            borderColor="#e8ecf1"
+            borderColor="#EFEFEF"
             bg="white"
-            color="#2c3e50"
-            _hover={{ bg: "#f8f9fb" }}
+            color="#161616"
+            _hover={{ bg: "#F1F1F1" }}
             size="sm"
             h="32px"
             px="12px"
@@ -627,10 +627,10 @@ const IPDDoctorRounds = () => {
             h="32px"
             w="32px"
             variant="outline"
-            borderColor="#e8ecf1"
+            borderColor="#EFEFEF"
             bg="white"
             color="#5f6b7a"
-            _hover={{ bg: "#f8f9fb" }}
+            _hover={{ bg: "#F1F1F1" }}
             isLoading={loading}
             onClick={fetchData}
             title="Refresh Rounds"
@@ -642,26 +642,26 @@ const IPDDoctorRounds = () => {
 
       {/* ── 2. KPI SUMMARY METRICS STRIP ── */}
       <SimpleGrid columns={{ base: 2, sm: 3, md: 5 }} spacing="12px" mb="14px">
-        <Box bg="white" p="12px 14px" borderRadius="10px" border="1px solid #e8ecf1" shadow="xs">
-          <Text fontSize="10.5px" color="#7f8c9b" fontWeight="600" textTransform="uppercase">
+        <Box bg="white" p="12px 14px" borderRadius="10px" border="1px solid #EFEFEF" shadow="xs">
+          <Text fontSize="10.5px" color="#969696" fontWeight="600" textTransform="uppercase">
             Total Rounds
           </Text>
-          <Heading size="md" color="#2c3e50" mt="2px">
+          <Heading size="md" color="#161616" mt="2px">
             {summaryStats.total}
           </Heading>
-          <Text fontSize="11px" color="#64748b" mt="2px">
+          <Text fontSize="11px" color="#969696" mt="2px">
             Recorded in Inpatient
           </Text>
         </Box>
 
-        <Box bg="white" p="12px 14px" borderRadius="10px" border="1px solid #bfdbfe" bgGradient="linear(to-br, white, #eff6ff)" shadow="xs">
+        <Box bg="white" p="12px 14px" borderRadius="10px" border="1px solid #bfdbfe" bgGradient="linear(to-br, white, #F0EEFE)" shadow="xs">
           <HStack justify="space-between">
             <Text fontSize="10.5px" color="#1e40af" fontWeight="600" textTransform="uppercase">
               Rounds Today
             </Text>
             <Badge colorScheme="blue" variant="solid" fontSize="9px" borderRadius="full">Active</Badge>
           </HStack>
-          <Heading size="md" color="#1a73e8" mt="2px">
+          <Heading size="md" color="#111111" mt="2px">
             {summaryStats.today}
           </Heading>
           <Text fontSize="11px" color="#3b82f6" mt="2px">
@@ -691,7 +691,7 @@ const IPDDoctorRounds = () => {
             </Text>
             <Badge colorScheme="purple" variant="solid" fontSize="9px" borderRadius="full">Surgical</Badge>
           </HStack>
-          <Heading size="md" color="#7c3aed" mt="2px">
+          <Heading size="md" color="#4A3FD1" mt="2px">
             {summaryStats.postOp}
           </Heading>
           <Text fontSize="11px" color="#8b5cf6" mt="2px">
@@ -716,7 +716,7 @@ const IPDDoctorRounds = () => {
       </SimpleGrid>
 
       {/* ── 3. FILTER & SEARCH CONTROLS ROW ── */}
-      <Box bg="white" p="14px 18px" borderRadius="10px" border="1px solid #e8ecf1" shadow="xs" mb="14px">
+      <Box bg="white" p="14px 18px" borderRadius="10px" border="1px solid #EFEFEF" shadow="xs" mb="14px">
         <Flex
           direction={{ base: "column", md: "row" }}
           gap="10px"
@@ -724,8 +724,8 @@ const IPDDoctorRounds = () => {
           flexWrap="wrap"
         >
           {/* Search Box */}
-          <HStack flex="1" minW={{ base: "100%", md: "260px" }} bg="#f8f9fb" border="1px solid #e8ecf1" borderRadius="6px" px="10px" h="32px">
-            <Search size={13} color="#7f8c9b" />
+          <HStack flex="1" minW={{ base: "100%", md: "260px" }} bg="#F1F1F1" border="1px solid #EFEFEF" borderRadius="6px" px="10px" h="32px">
+            <Search size={13} color="#969696" />
             <Input
               variant="unstyled"
               fontSize="12px"
@@ -741,10 +741,10 @@ const IPDDoctorRounds = () => {
             h="32px"
             maxW={{ base: "100%", md: "170px" }}
             borderRadius="6px"
-            borderColor="#e8ecf1"
+            borderColor="#EFEFEF"
             value={roundTypeFilter}
             onChange={(e) => setRoundTypeFilter(e.target.value)}
-            bg="#f8f9fb"
+            bg="#F1F1F1"
             fontSize="12px"
           >
             <option value="all">All Round Types</option>
@@ -761,10 +761,10 @@ const IPDDoctorRounds = () => {
             h="32px"
             maxW={{ base: "100%", md: "160px" }}
             borderRadius="6px"
-            borderColor="#e8ecf1"
+            borderColor="#EFEFEF"
             value={conditionFilter}
             onChange={(e) => setConditionFilter(e.target.value)}
-            bg="#f8f9fb"
+            bg="#F1F1F1"
             fontSize="12px"
           >
             <option value="all">All Conditions</option>
@@ -782,10 +782,10 @@ const IPDDoctorRounds = () => {
             h="32px"
             w={{ base: "100%", md: "140px" }}
             borderRadius="6px"
-            borderColor="#e8ecf1"
+            borderColor="#EFEFEF"
             value={dateFilter}
             onChange={(e) => setDateFilter(e.target.value)}
-            bg="#f8f9fb"
+            bg="#F1F1F1"
             fontSize="12px"
           />
 
@@ -815,28 +815,28 @@ const IPDDoctorRounds = () => {
       {loading ? (
         <Center py="80px">
           <VStack spacing="12px">
-            <Spinner size="xl" color="#1a73e8" thickness="4px" />
+            <Spinner size="xl" color="#111111" thickness="4px" />
             <Text fontSize="14px" color="#5f6b7a" fontWeight="500">
               Loading Inpatient Doctor Daily Rounds...
             </Text>
           </VStack>
         </Center>
       ) : rounds.length === 0 ? (
-        <Box bg="white" p="60px 20px" borderRadius="10px" border="1px solid #e8ecf1" textAlign="center">
+        <Box bg="white" p="60px 20px" borderRadius="10px" border="1px solid #EFEFEF" textAlign="center">
           <Center mb="12px">
             <FileText size={42} color="#94a3b8" />
           </Center>
-          <Heading size="md" color="#2c3e50" mb="6px">
+          <Heading size="md" color="#161616" mb="6px">
             No Doctor Daily Rounds Recorded
           </Heading>
-          <Text fontSize="13px" color="#7f8c9b" mb="18px">
+          <Text fontSize="13px" color="#969696" mb="18px">
             No rounds found matching the filters. Record physician rounds, investigations, and ward medicine indents.
           </Text>
           <Button
             size="sm"
-            bg="#1a73e8"
+            bg="#111111"
             color="white"
-            _hover={{ bg: "#1557b0" }}
+            _hover={{ bg: "#262629" }}
             leftIcon={<Plus size={14} />}
             onClick={handleOpenAdd}
           >
@@ -844,20 +844,20 @@ const IPDDoctorRounds = () => {
           </Button>
         </Box>
       ) : (
-        <Box bg="white" borderRadius="10px" border="1px solid #e8ecf1" shadow="sm" overflow="hidden">
+        <Box bg="white" borderRadius="10px" border="1px solid #EFEFEF" shadow="sm" overflow="hidden">
           <TableContainer>
             <Table variant="simple" size="sm">
-              <Thead bg="#fafbfc" borderBottom="1px solid #e8ecf1">
+              <Thead bg="#fafbfc" borderBottom="1px solid #EFEFEF">
                 <Tr>
-                  <Th color="#7f8c9b" fontSize="10.5px" py="12px">Date & Type</Th>
-                  <Th color="#7f8c9b" fontSize="10.5px">Inpatient Details</Th>
-                  <Th color="#7f8c9b" fontSize="10.5px">Attending Doctor</Th>
-                  <Th color="#7f8c9b" fontSize="10.5px">Condition</Th>
-                  <Th color="#7f8c9b" fontSize="10.5px">Vitals Snapshot</Th>
-                  <Th color="#7f8c9b" fontSize="10.5px">Clinical Assessment</Th>
-                  <Th color="#7f8c9b" fontSize="10.5px">Investigations</Th>
-                  <Th color="#7f8c9b" fontSize="10.5px">Pharmacy Ward Indent</Th>
-                  <Th color="#7f8c9b" fontSize="10.5px" textAlign="right">Actions</Th>
+                  <Th color="#969696" fontSize="10.5px" py="12px">Date & Type</Th>
+                  <Th color="#969696" fontSize="10.5px">Inpatient Details</Th>
+                  <Th color="#969696" fontSize="10.5px">Attending Doctor</Th>
+                  <Th color="#969696" fontSize="10.5px">Condition</Th>
+                  <Th color="#969696" fontSize="10.5px">Vitals Snapshot</Th>
+                  <Th color="#969696" fontSize="10.5px">Clinical Assessment</Th>
+                  <Th color="#969696" fontSize="10.5px">Investigations</Th>
+                  <Th color="#969696" fontSize="10.5px">Pharmacy Ward Indent</Th>
+                  <Th color="#969696" fontSize="10.5px" textAlign="right">Actions</Th>
                 </Tr>
               </Thead>
               <Tbody>
@@ -878,18 +878,18 @@ const IPDDoctorRounds = () => {
                   return (
                     <Tr
                       key={round.progress_id}
-                      _hover={{ bg: "#f8f9fb", cursor: "pointer" }}
+                      _hover={{ bg: "#F1F1F1", cursor: "pointer" }}
                       transition="background 0.15s ease"
                       onClick={() => handleOpenView(round)}
                     >
                       {/* Date & Round Type */}
                       <Td py="10px">
-                        <Text fontSize="12px" fontWeight="600" color="#2c3e50">
+                        <Text fontSize="12px" fontWeight="600" color="#161616">
                           {round.progress_date ? new Date(round.progress_date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "N/A"}
                         </Text>
                         <HStack spacing="4px" mt="2px">
-                          <Clock size={10} color="#7f8c9b" />
-                          <Text fontSize="10.5px" color="#7f8c9b">
+                          <Clock size={10} color="#969696" />
+                          <Text fontSize="10.5px" color="#969696">
                             {round.progress_date ? new Date(round.progress_date).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : ""}
                           </Text>
                         </HStack>
@@ -900,18 +900,18 @@ const IPDDoctorRounds = () => {
 
                       {/* Inpatient Details */}
                       <Td>
-                        <Text fontSize="13px" fontWeight="600" color="#2c3e50">
+                        <Text fontSize="13px" fontWeight="600" color="#161616">
                           {round.patient_first_name} {round.patient_last_name}
                         </Text>
                         <HStack spacing="6px" mt="2px">
                           <Badge colorScheme="gray" variant="outline" fontSize="9.5px">
                             {round.umr_no || "UMR-N/A"}
                           </Badge>
-                          <Text fontSize="11px" color="#7f8c9b">
+                          <Text fontSize="11px" color="#969696">
                             {round.gender || ""}{round.age ? `, ${round.age}y` : ""}
                           </Text>
                         </HStack>
-                        <Text fontSize="10.5px" color="#1a73e8" fontWeight="500" mt="1px">
+                        <Text fontSize="10.5px" color="#111111" fontWeight="500" mt="1px">
                           Bed {round.bed_number || "N/A"} • {round.ward_name || "General Ward"}
                         </Text>
                       </Td>
@@ -919,12 +919,12 @@ const IPDDoctorRounds = () => {
                       {/* Doctor */}
                       <Td>
                         <HStack spacing="6px">
-                          <Avatar size="xs" name={round.doctor_name || "Doctor"} bg="#1a73e8" color="white" />
+                          <Avatar size="xs" name={round.doctor_name || "Doctor"} bg="#111111" color="white" />
                           <Box>
-                            <Text fontSize="12px" fontWeight="600" color="#2c3e50">
+                            <Text fontSize="12px" fontWeight="600" color="#161616">
                               {round.doctor_name ? `Dr. ${round.doctor_name}` : "Attending Doctor"}
                             </Text>
-                            <Text fontSize="10.5px" color="#7f8c9b">
+                            <Text fontSize="10.5px" color="#969696">
                               {round.doctor_specialization || "Inpatient Care"}
                             </Text>
                           </Box>
@@ -960,10 +960,10 @@ const IPDDoctorRounds = () => {
 
                       {/* Clinical Assessment Preview */}
                       <Td maxW="200px">
-                        <Text fontSize="11.5px" color="#2c3e50" fontWeight="500" noOfLines={1}>
+                        <Text fontSize="11.5px" color="#161616" fontWeight="500" noOfLines={1}>
                           {round.assessment || round.subjective || "Clinical progress logged"}
                         </Text>
-                        <Text fontSize="10.5px" color="#7f8c9b" noOfLines={1} mt="2px">
+                        <Text fontSize="10.5px" color="#969696" noOfLines={1} mt="2px">
                           Plan: {round.plan || "Management as per protocol"}
                         </Text>
                       </Td>
@@ -972,7 +972,7 @@ const IPDDoctorRounds = () => {
                       <Td>
                         {invs.length > 0 ? (
                           <HStack spacing="4px">
-                            <FlaskConical size={12} color="#7c3aed" />
+                            <FlaskConical size={12} color="#4A3FD1" />
                             <Badge colorScheme="purple" variant="subtle" fontSize="10px" px="6px">
                               {invs.length} Ordered
                             </Badge>
@@ -989,7 +989,7 @@ const IPDDoctorRounds = () => {
                             <Badge colorScheme="green" variant="solid" fontSize="9px" px="5px" borderRadius="3px">
                               {round.pharmacy_request_number}
                             </Badge>
-                            <Text fontSize="10px" color="#64748b">
+                            <Text fontSize="10px" color="#969696">
                               {round.pharmacy_request_status || "PENDING"}
                             </Text>
                           </VStack>
@@ -1010,7 +1010,7 @@ const IPDDoctorRounds = () => {
                               size="xs"
                               icon={<Eye size={13} />}
                               variant="ghost"
-                              color="#1a73e8"
+                              color="#111111"
                               onClick={() => handleOpenView(round)}
                               aria-label="View Details"
                             />
@@ -1057,17 +1057,17 @@ const IPDDoctorRounds = () => {
         <ModalOverlay bg="blackAlpha.600" backdropFilter="blur(2px)" />
         <ModalContent borderRadius={isFullscreen ? "0" : "10px"} overflow="hidden" maxH="94vh">
           {/* Modal Header */}
-          <ModalHeader bg="#fafbfc" borderBottom="1px solid #e8ecf1" py="12px" px="18px">
+          <ModalHeader bg="#fafbfc" borderBottom="1px solid #EFEFEF" py="12px" px="18px">
             <Flex justify="space-between" align="center" pr="30px">
               <HStack spacing="10px">
-                <Box p="6px" bg="#eff6ff" borderRadius="6px" color="#1a73e8">
+                <Box p="6px" bg="#F0EEFE" borderRadius="6px" color="#111111">
                   <Stethoscope size={18} />
                 </Box>
                 <Box>
-                  <Heading fontSize="16px" fontWeight="600" color="#2c3e50">
+                  <Heading fontSize="16px" fontWeight="600" color="#161616">
                     {editingRoundId ? "Edit Doctor Daily Round" : "Record Doctor Daily Round & IP Investigation"}
                   </Heading>
-                  <Text fontSize="11px" color="#7f8c9b" fontWeight="normal">
+                  <Text fontSize="11px" color="#969696" fontWeight="normal">
                     Physician progress evaluation, systemic examination, diagnostic workup, and ward pharmacy request
                   </Text>
                 </Box>
@@ -1088,10 +1088,10 @@ const IPDDoctorRounds = () => {
           </ModalHeader>
           <ModalCloseButton />
 
-          <ModalBody p="0" bg="#f8f9fb">
+          <ModalBody p="0" bg="#F1F1F1">
             <form id="doctor-round-form" onSubmit={handleSubmit}>
               <Tabs isFitted variant="enclosed" colorScheme="blue">
-                <TabList bg="#fafbfc" borderBottom="1px solid #e8ecf1" px="16px">
+                <TabList bg="#fafbfc" borderBottom="1px solid #EFEFEF" px="16px">
                   <Tab fontSize="12px" fontWeight="600" py="10px">
                     <HStack spacing="6px">
                       <User size={13} />
@@ -1139,10 +1139,10 @@ const IPDDoctorRounds = () => {
                   <TabPanel p="0">
                     <VStack spacing="16px" align="stretch">
                       {/* Patient Selection Card */}
-                      <Box bg="white" p="16px" borderRadius="10px" border="1px solid #e8ecf1">
+                      <Box bg="white" p="16px" borderRadius="10px" border="1px solid #EFEFEF">
                         <SimpleGrid columns={{ base: 1, md: 2 }} spacing="14px">
                           <FormControl isRequired>
-                            <FormLabel fontSize="12px" fontWeight="600" color="#2c3e50">
+                            <FormLabel fontSize="12px" fontWeight="600" color="#161616">
                               Select Admitted Patient
                             </FormLabel>
                             <Select
@@ -1151,7 +1151,7 @@ const IPDDoctorRounds = () => {
                               value={formData.patient_id}
                               onChange={handlePatientSelect}
                               placeholder="-- Choose Admitted Patient --"
-                              bg="#f8f9fb"
+                              bg="#F1F1F1"
                             >
                               {admittedPatients.map((p) => (
                                 <option key={p.patient_id} value={p.patient_id}>
@@ -1159,13 +1159,13 @@ const IPDDoctorRounds = () => {
                                 </option>
                               ))}
                             </Select>
-                            <FormHelperText fontSize="11px" color="#7f8c9b">
+                            <FormHelperText fontSize="11px" color="#969696">
                               Listing all currently admitted patients across hospital wards
                             </FormHelperText>
                           </FormControl>
 
                           <FormControl isRequired>
-                            <FormLabel fontSize="12px" fontWeight="600" color="#2c3e50">
+                            <FormLabel fontSize="12px" fontWeight="600" color="#161616">
                               Attending / Rounding Physician
                             </FormLabel>
                             <Select
@@ -1173,7 +1173,7 @@ const IPDDoctorRounds = () => {
                               borderRadius="6px"
                               value={formData.doctor_id}
                               onChange={(e) => setFormData({ ...formData, doctor_id: e.target.value })}
-                              bg="#f8f9fb"
+                              bg="#F1F1F1"
                             >
                               {doctorsList.map((doc) => (
                                 <option key={doc.employee_id} value={doc.employee_id}>
@@ -1186,37 +1186,37 @@ const IPDDoctorRounds = () => {
 
                         {/* Selected Inpatient Quick Info Banner */}
                         {selectedPatientObj && (
-                          <Box mt="14px" p="12px 14px" bg="#f0f7ff" borderRadius="8px" border="1px solid #bfdbfe">
+                          <Box mt="14px" p="12px 14px" bg="#F0EEFE" borderRadius="8px" border="1px solid #bfdbfe">
                             <SimpleGrid columns={{ base: 2, sm: 3, md: 6 }} spacing="10px" fontSize="11.5px">
                               <Box>
-                                <Text color="#7f8c9b" fontSize="10px">Patient Name</Text>
-                                <Text fontWeight="700" color="#1a73e8">
+                                <Text color="#969696" fontSize="10px">Patient Name</Text>
+                                <Text fontWeight="700" color="#111111">
                                   {selectedPatientObj.first_name} {selectedPatientObj.last_name}
                                 </Text>
                               </Box>
                               <Box>
-                                <Text color="#7f8c9b" fontSize="10px">UMR Number</Text>
-                                <Text fontWeight="600" color="#2c3e50">{selectedPatientObj.umr_no}</Text>
+                                <Text color="#969696" fontSize="10px">UMR Number</Text>
+                                <Text fontWeight="600" color="#161616">{selectedPatientObj.umr_no}</Text>
                               </Box>
                               <Box>
-                                <Text color="#7f8c9b" fontSize="10px">Bed & Ward</Text>
-                                <Text fontWeight="600" color="#2c3e50">
+                                <Text color="#969696" fontSize="10px">Bed & Ward</Text>
+                                <Text fontWeight="600" color="#161616">
                                   Bed {selectedPatientObj.bed_number} ({selectedPatientObj.ward_name})
                                 </Text>
                               </Box>
                               <Box>
-                                <Text color="#7f8c9b" fontSize="10px">Age & Gender</Text>
-                                <Text fontWeight="600" color="#2c3e50">
+                                <Text color="#969696" fontSize="10px">Age & Gender</Text>
+                                <Text fontWeight="600" color="#161616">
                                   {selectedPatientObj.age}y / {selectedPatientObj.gender}
                                 </Text>
                               </Box>
                               <Box>
-                                <Text color="#7f8c9b" fontSize="10px">Blood Group</Text>
-                                <Text fontWeight="600" color="#2c3e50">{selectedPatientObj.blood_group || "O+"}</Text>
+                                <Text color="#969696" fontSize="10px">Blood Group</Text>
+                                <Text fontWeight="600" color="#161616">{selectedPatientObj.blood_group || "O+"}</Text>
                               </Box>
                               <Box>
-                                <Text color="#7f8c9b" fontSize="10px">Admission #</Text>
-                                <Text fontWeight="600" color="#2c3e50">{selectedPatientObj.admission_number || "ADM-CURRENT"}</Text>
+                                <Text color="#969696" fontSize="10px">Admission #</Text>
+                                <Text fontWeight="600" color="#161616">{selectedPatientObj.admission_number || "ADM-CURRENT"}</Text>
                               </Box>
                             </SimpleGrid>
                           </Box>
@@ -1224,13 +1224,13 @@ const IPDDoctorRounds = () => {
                       </Box>
 
                       {/* Round Timing & Clinical Status */}
-                      <Box bg="white" p="16px" borderRadius="10px" border="1px solid #e8ecf1">
-                        <Heading size="xs" color="#2c3e50" mb="12px" textTransform="uppercase" letterSpacing="0.5px">
+                      <Box bg="white" p="16px" borderRadius="10px" border="1px solid #EFEFEF">
+                        <Heading size="xs" color="#161616" mb="12px" textTransform="uppercase" letterSpacing="0.5px">
                           Round Classification & Patient Acuity
                         </Heading>
                         <SimpleGrid columns={{ base: 1, md: 3 }} spacing="14px">
                           <FormControl isRequired>
-                            <FormLabel fontSize="12px" fontWeight="600" color="#2c3e50">
+                            <FormLabel fontSize="12px" fontWeight="600" color="#161616">
                               Round Date & Time
                             </FormLabel>
                             <Input
@@ -1239,12 +1239,12 @@ const IPDDoctorRounds = () => {
                               borderRadius="6px"
                               value={formData.round_date}
                               onChange={(e) => setFormData({ ...formData, round_date: e.target.value })}
-                              bg="#f8f9fb"
+                              bg="#F1F1F1"
                             />
                           </FormControl>
 
                           <FormControl isRequired>
-                            <FormLabel fontSize="12px" fontWeight="600" color="#2c3e50">
+                            <FormLabel fontSize="12px" fontWeight="600" color="#161616">
                               Round Type / Shift
                             </FormLabel>
                             <Select
@@ -1252,7 +1252,7 @@ const IPDDoctorRounds = () => {
                               borderRadius="6px"
                               value={formData.round_type}
                               onChange={(e) => setFormData({ ...formData, round_type: e.target.value })}
-                              bg="#f8f9fb"
+                              bg="#F1F1F1"
                             >
                               <option value="Morning Round">Morning Round (Primary Consultant)</option>
                               <option value="Evening Round">Evening Round (Review)</option>
@@ -1263,7 +1263,7 @@ const IPDDoctorRounds = () => {
                           </FormControl>
 
                           <FormControl isRequired>
-                            <FormLabel fontSize="12px" fontWeight="600" color="#2c3e50">
+                            <FormLabel fontSize="12px" fontWeight="600" color="#161616">
                               Patient General Condition
                             </FormLabel>
                             <Select
@@ -1271,7 +1271,7 @@ const IPDDoctorRounds = () => {
                               borderRadius="6px"
                               value={formData.patient_condition}
                               onChange={(e) => setFormData({ ...formData, patient_condition: e.target.value })}
-                              bg="#f8f9fb"
+                              bg="#F1F1F1"
                             >
                               <option value="Stable">Stable (Routine Care)</option>
                               <option value="Improving">Improving (Resolving)</option>
@@ -1289,8 +1289,8 @@ const IPDDoctorRounds = () => {
                   <TabPanel p="0">
                     <VStack spacing="16px" align="stretch">
                       {/* Vitals Grid */}
-                      <Box bg="white" p="16px" borderRadius="10px" border="1px solid #e8ecf1">
-                        <Heading size="xs" color="#2c3e50" mb="12px" textTransform="uppercase" letterSpacing="0.5px">
+                      <Box bg="white" p="16px" borderRadius="10px" border="1px solid #EFEFEF">
+                        <Heading size="xs" color="#161616" mb="12px" textTransform="uppercase" letterSpacing="0.5px">
                           Clinical Vital Signs Recorded During Round
                         </Heading>
                         <SimpleGrid columns={{ base: 2, sm: 3, md: 4 }} spacing="12px">
@@ -1472,9 +1472,9 @@ const IPDDoctorRounds = () => {
                         </SimpleGrid>
 
                         {/* Pain Score Slider */}
-                        <Box mt="14px" p="10px 14px" bg="#f8f9fb" borderRadius="8px" border="1px solid #e8ecf1">
+                        <Box mt="14px" p="10px 14px" bg="#F1F1F1" borderRadius="8px" border="1px solid #EFEFEF">
                           <Flex justify="space-between" align="center" mb="6px">
-                            <Text fontSize="11.5px" fontWeight="600" color="#2c3e50">
+                            <Text fontSize="11.5px" fontWeight="600" color="#161616">
                               Pain Score (0 - 10 Numeric Rating Scale)
                             </Text>
                             <Badge
@@ -1505,22 +1505,22 @@ const IPDDoctorRounds = () => {
                               })
                             }
                           >
-                            <SliderTrack bg="#e2e8f0">
-                              <SliderFilledTrack bg="#1a73e8" />
+                            <SliderTrack bg="#E5E5E5">
+                              <SliderFilledTrack bg="#111111" />
                             </SliderTrack>
-                            <SliderThumb boxSize={4} bg="#1a73e8" />
+                            <SliderThumb boxSize={4} bg="#111111" />
                           </Slider>
                         </Box>
                       </Box>
 
                       {/* Systemic Physical Examination */}
-                      <Box bg="white" p="16px" borderRadius="10px" border="1px solid #e8ecf1">
-                        <Heading size="xs" color="#2c3e50" mb="12px" textTransform="uppercase" letterSpacing="0.5px">
+                      <Box bg="white" p="16px" borderRadius="10px" border="1px solid #EFEFEF">
+                        <Heading size="xs" color="#161616" mb="12px" textTransform="uppercase" letterSpacing="0.5px">
                           Systemic Physical Examination (Real Hospital Fields)
                         </Heading>
                         <SimpleGrid columns={{ base: 1, md: 2 }} spacing="12px">
                           <FormControl>
-                            <FormLabel fontSize="11.5px" fontWeight="600" color="#2c3e50">
+                            <FormLabel fontSize="11.5px" fontWeight="600" color="#161616">
                               Cardiovascular System (CVS)
                             </FormLabel>
                             <Input
@@ -1537,7 +1537,7 @@ const IPDDoctorRounds = () => {
                           </FormControl>
 
                           <FormControl>
-                            <FormLabel fontSize="11.5px" fontWeight="600" color="#2c3e50">
+                            <FormLabel fontSize="11.5px" fontWeight="600" color="#161616">
                               Respiratory System (RS / Chest)
                             </FormLabel>
                             <Input
@@ -1554,7 +1554,7 @@ const IPDDoctorRounds = () => {
                           </FormControl>
 
                           <FormControl>
-                            <FormLabel fontSize="11.5px" fontWeight="600" color="#2c3e50">
+                            <FormLabel fontSize="11.5px" fontWeight="600" color="#161616">
                               Abdomen & Gastrointestinal
                             </FormLabel>
                             <Input
@@ -1571,7 +1571,7 @@ const IPDDoctorRounds = () => {
                           </FormControl>
 
                           <FormControl>
-                            <FormLabel fontSize="11.5px" fontWeight="600" color="#2c3e50">
+                            <FormLabel fontSize="11.5px" fontWeight="600" color="#161616">
                               Central Nervous System (CNS)
                             </FormLabel>
                             <Input
@@ -1588,7 +1588,7 @@ const IPDDoctorRounds = () => {
                           </FormControl>
 
                           <FormControl gridColumn={{ base: "span 1", md: "span 2" }}>
-                            <FormLabel fontSize="11.5px" fontWeight="600" color="#2c3e50">
+                            <FormLabel fontSize="11.5px" fontWeight="600" color="#161616">
                               Surgical Site / Wound / Drain Output
                             </FormLabel>
                             <Input
@@ -1613,10 +1613,10 @@ const IPDDoctorRounds = () => {
                     <VStack spacing="14px" align="stretch">
                       {/* SOAP Notes */}
                       <SimpleGrid columns={{ base: 1, md: 2 }} spacing="14px">
-                        <Box bg="white" p="14px" borderRadius="10px" border="1px solid #e8ecf1">
+                        <Box bg="white" p="14px" borderRadius="10px" border="1px solid #EFEFEF">
                           <HStack spacing="6px" mb="6px">
                             <Badge colorScheme="blue" variant="solid" fontSize="10px">S</Badge>
-                            <Text fontSize="12px" fontWeight="700" color="#2c3e50">Subjective Complaints</Text>
+                            <Text fontSize="12px" fontWeight="700" color="#161616">Subjective Complaints</Text>
                           </HStack>
                           <Textarea
                             size="sm"
@@ -1628,10 +1628,10 @@ const IPDDoctorRounds = () => {
                           />
                         </Box>
 
-                        <Box bg="white" p="14px" borderRadius="10px" border="1px solid #e8ecf1">
+                        <Box bg="white" p="14px" borderRadius="10px" border="1px solid #EFEFEF">
                           <HStack spacing="6px" mb="6px">
                             <Badge colorScheme="teal" variant="solid" fontSize="10px">O</Badge>
-                            <Text fontSize="12px" fontWeight="700" color="#2c3e50">Objective Clinical Findings</Text>
+                            <Text fontSize="12px" fontWeight="700" color="#161616">Objective Clinical Findings</Text>
                           </HStack>
                           <Textarea
                             size="sm"
@@ -1643,10 +1643,10 @@ const IPDDoctorRounds = () => {
                           />
                         </Box>
 
-                        <Box bg="white" p="14px" borderRadius="10px" border="1px solid #e8ecf1">
+                        <Box bg="white" p="14px" borderRadius="10px" border="1px solid #EFEFEF">
                           <HStack spacing="6px" mb="6px">
                             <Badge colorScheme="purple" variant="solid" fontSize="10px">A</Badge>
-                            <Text fontSize="12px" fontWeight="700" color="#2c3e50">Assessment & Diagnosis Progression</Text>
+                            <Text fontSize="12px" fontWeight="700" color="#161616">Assessment & Diagnosis Progression</Text>
                           </HStack>
                           <Textarea
                             size="sm"
@@ -1658,10 +1658,10 @@ const IPDDoctorRounds = () => {
                           />
                         </Box>
 
-                        <Box bg="white" p="14px" borderRadius="10px" border="1px solid #e8ecf1">
+                        <Box bg="white" p="14px" borderRadius="10px" border="1px solid #EFEFEF">
                           <HStack spacing="6px" mb="6px">
                             <Badge colorScheme="green" variant="solid" fontSize="10px">P</Badge>
-                            <Text fontSize="12px" fontWeight="700" color="#2c3e50">Treatment Plan for Today</Text>
+                            <Text fontSize="12px" fontWeight="700" color="#161616">Treatment Plan for Today</Text>
                           </HStack>
                           <Textarea
                             size="sm"
@@ -1675,10 +1675,10 @@ const IPDDoctorRounds = () => {
                       </SimpleGrid>
 
                       {/* Diet & Nursing Instructions */}
-                      <Box bg="white" p="14px" borderRadius="10px" border="1px solid #e8ecf1">
+                      <Box bg="white" p="14px" borderRadius="10px" border="1px solid #EFEFEF">
                         <SimpleGrid columns={{ base: 1, md: 2 }} spacing="14px">
                           <FormControl>
-                            <FormLabel fontSize="12px" fontWeight="600" color="#2c3e50">
+                            <FormLabel fontSize="12px" fontWeight="600" color="#161616">
                               Diet Orders
                             </FormLabel>
                             <Select
@@ -1698,7 +1698,7 @@ const IPDDoctorRounds = () => {
                           </FormControl>
 
                           <FormControl>
-                            <FormLabel fontSize="12px" fontWeight="600" color="#2c3e50">
+                            <FormLabel fontSize="12px" fontWeight="600" color="#161616">
                               Special Nursing Instructions
                             </FormLabel>
                             <Input
@@ -1718,13 +1718,13 @@ const IPDDoctorRounds = () => {
                   <TabPanel p="0">
                     <VStack spacing="16px" align="stretch">
                       {/* Quick Pre-Set Investigation Chips */}
-                      <Box bg="white" p="14px 16px" borderRadius="10px" border="1px solid #e8ecf1">
+                      <Box bg="white" p="14px 16px" borderRadius="10px" border="1px solid #EFEFEF">
                         <HStack spacing="6px" mb="8px">
-                          <FlaskConical size={14} color="#1a73e8" />
-                          <Text fontSize="12px" fontWeight="700" color="#2c3e50">
+                          <FlaskConical size={14} color="#111111" />
+                          <Text fontSize="12px" fontWeight="700" color="#161616">
                             Quick-Add Common Hospital Investigations
                           </Text>
-                          <Text fontSize="11px" color="#7f8c9b">(Click to add test)</Text>
+                          <Text fontSize="11px" color="#969696">(Click to add test)</Text>
                         </HStack>
                         <Flex flexWrap="wrap" gap="6px">
                           {QUICK_INVESTIGATIONS.map((q, idx) => (
@@ -1732,10 +1732,10 @@ const IPDDoctorRounds = () => {
                               key={idx}
                               size="xs"
                               variant="outline"
-                              borderColor="#e8ecf1"
-                              bg="#f8f9fb"
-                              color="#2c3e50"
-                              _hover={{ bg: "#eff6ff", borderColor: "#bfdbfe", color: "#1a73e8" }}
+                              borderColor="#EFEFEF"
+                              bg="#F1F1F1"
+                              color="#161616"
+                              _hover={{ bg: "#F0EEFE", borderColor: "#bfdbfe", color: "#111111" }}
                               borderRadius="6px"
                               leftIcon={<Plus size={10} />}
                               onClick={() => handleAddInvestigation(q)}
@@ -1747,17 +1747,17 @@ const IPDDoctorRounds = () => {
                       </Box>
 
                       {/* Investigations Order Table */}
-                      <Box bg="white" p="16px" borderRadius="10px" border="1px solid #e8ecf1">
+                      <Box bg="white" p="16px" borderRadius="10px" border="1px solid #EFEFEF">
                         <Flex justify="space-between" align="center" mb="12px">
-                          <Heading size="xs" color="#2c3e50" textTransform="uppercase" letterSpacing="0.5px">
+                          <Heading size="xs" color="#161616" textTransform="uppercase" letterSpacing="0.5px">
                             Ordered Diagnostic Investigations ({formData.investigations_ordered.length})
                           </Heading>
                           <Button
                             size="xs"
                             leftIcon={<Plus size={12} />}
-                            bg="#1a73e8"
+                            bg="#111111"
                             color="white"
-                            _hover={{ bg: "#1557b0" }}
+                            _hover={{ bg: "#262629" }}
                             onClick={() =>
                               handleAddInvestigation({
                                 category: "Laboratory",
@@ -1772,15 +1772,15 @@ const IPDDoctorRounds = () => {
                         </Flex>
 
                         {formData.investigations_ordered.length === 0 ? (
-                          <Box p="24px" textAlign="center" bg="#f8f9fb" borderRadius="8px" border="1px dashed #cbd5e1">
-                            <Text fontSize="12px" color="#7f8c9b">
+                          <Box p="24px" textAlign="center" bg="#F1F1F1" borderRadius="8px" border="1px dashed #cbd5e1">
+                            <Text fontSize="12px" color="#969696">
                               No investigations ordered yet. Click any quick-add chip above or add a custom test.
                             </Text>
                           </Box>
                         ) : (
                           <TableContainer>
                             <Table variant="simple" size="sm">
-                              <Thead bg="#f8f9fb">
+                              <Thead bg="#F1F1F1">
                                 <Tr>
                                   <Th fontSize="10px">Category</Th>
                                   <Th fontSize="10px">Test Name</Th>
@@ -1868,8 +1868,8 @@ const IPDDoctorRounds = () => {
                       </Box>
 
                       {/* Diagnostic Review & Findings Text */}
-                      <Box bg="white" p="16px" borderRadius="10px" border="1px solid #e8ecf1">
-                        <FormLabel fontSize="12px" fontWeight="600" color="#2c3e50">
+                      <Box bg="white" p="16px" borderRadius="10px" border="1px solid #EFEFEF">
+                        <FormLabel fontSize="12px" fontWeight="600" color="#161616">
                           Diagnostic Findings & Investigation Review Notes
                         </FormLabel>
                         <Textarea
@@ -1888,8 +1888,8 @@ const IPDDoctorRounds = () => {
                   <TabPanel p="0">
                     <VStack spacing="14px" align="stretch">
                       {/* Notice Banner */}
-                      <Alert status="info" borderRadius="8px" fontSize="12px" bg="#eff6ff" borderColor="#bfdbfe" borderWidth="1px">
-                        <AlertIcon as={ShoppingCart} color="#1a73e8" />
+                      <Alert status="info" borderRadius="8px" fontSize="12px" bg="#F0EEFE" borderColor="#bfdbfe" borderWidth="1px">
+                        <AlertIcon as={ShoppingCart} color="#111111" />
                         <Box>
                           <Text fontWeight="600" color="#1e40af">
                             Automated Pharmacy Ward Indent Generation
@@ -1901,10 +1901,10 @@ const IPDDoctorRounds = () => {
                       </Alert>
 
                       {/* Store & Priority Selection */}
-                      <Box bg="white" p="14px 16px" borderRadius="10px" border="1px solid #e8ecf1">
+                      <Box bg="white" p="14px 16px" borderRadius="10px" border="1px solid #EFEFEF">
                         <SimpleGrid columns={{ base: 1, md: 2 }} spacing="14px">
                           <FormControl isRequired>
-                            <FormLabel fontSize="12px" fontWeight="600" color="#2c3e50">
+                            <FormLabel fontSize="12px" fontWeight="600" color="#161616">
                               Destination Pharmacy Store
                             </FormLabel>
                             <Select
@@ -1912,7 +1912,7 @@ const IPDDoctorRounds = () => {
                               borderRadius="6px"
                               value={formData.pharmacy_store_id}
                               onChange={(e) => setFormData({ ...formData, pharmacy_store_id: e.target.value })}
-                              bg="#f8f9fb"
+                              bg="#F1F1F1"
                             >
                               {pharmacyStores.map((store) => (
                                 <option key={store.store_id} value={store.store_id}>
@@ -1920,13 +1920,13 @@ const IPDDoctorRounds = () => {
                                 </option>
                               ))}
                             </Select>
-                            <FormHelperText fontSize="11px" color="#7f8c9b">
+                            <FormHelperText fontSize="11px" color="#969696">
                               Store that will dispense the medicine indent for this inpatient ward
                             </FormHelperText>
                           </FormControl>
 
                           <FormControl isRequired>
-                            <FormLabel fontSize="12px" fontWeight="600" color="#2c3e50">
+                            <FormLabel fontSize="12px" fontWeight="600" color="#161616">
                               Ward Indent Priority
                             </FormLabel>
                             <Select
@@ -1934,7 +1934,7 @@ const IPDDoctorRounds = () => {
                               borderRadius="6px"
                               value={formData.pharmacy_priority}
                               onChange={(e) => setFormData({ ...formData, pharmacy_priority: e.target.value })}
-                              bg="#f8f9fb"
+                              bg="#F1F1F1"
                             >
                               <option value="NORMAL">Normal Ward Order</option>
                               <option value="URGENT">Urgent / Priority</option>
@@ -1945,8 +1945,8 @@ const IPDDoctorRounds = () => {
                       </Box>
 
                       {/* Medicine Search & Autocomplete Row */}
-                      <Box bg="white" p="14px 16px" borderRadius="10px" border="1px solid #e8ecf1" position="relative">
-                        <FormLabel fontSize="12px" fontWeight="600" color="#2c3e50" mb="6px">
+                      <Box bg="white" p="14px 16px" borderRadius="10px" border="1px solid #EFEFEF" position="relative">
+                        <FormLabel fontSize="12px" fontWeight="600" color="#161616" mb="6px">
                           Search Pharmacy Stock / Drug Master
                         </FormLabel>
                         <HStack spacing="10px">
@@ -1957,7 +1957,7 @@ const IPDDoctorRounds = () => {
                               placeholder="Type medicine name (e.g. Paracetamol, Ceftriaxone, Pantoprazole)..."
                               value={medQuery}
                               onChange={(e) => setMedQuery(e.target.value)}
-                              bg="#f8f9fb"
+                              bg="#F1F1F1"
                             />
                             {/* Autocomplete Dropdown */}
                             {medSuggestions.length > 0 && (
@@ -1970,7 +1970,7 @@ const IPDDoctorRounds = () => {
                                 bg="white"
                                 borderRadius="6px"
                                 shadow="md"
-                                border="1px solid #e8ecf1"
+                                border="1px solid #EFEFEF"
                                 mt="2px"
                                 maxH="180px"
                                 overflowY="auto"
@@ -1979,7 +1979,7 @@ const IPDDoctorRounds = () => {
                                   <Box
                                     key={med.item_id}
                                     p="8px 12px"
-                                    _hover={{ bg: "#f0f7ff", cursor: "pointer" }}
+                                    _hover={{ bg: "#F0EEFE", cursor: "pointer" }}
                                     borderBottom="1px solid #f1f5f9"
                                     onClick={() => {
                                       handleAddMedicationRow({
@@ -1997,10 +1997,10 @@ const IPDDoctorRounds = () => {
                                   >
                                     <Flex justify="space-between" align="center">
                                       <Box>
-                                        <Text fontSize="12px" fontWeight="600" color="#1a73e8">
+                                        <Text fontSize="12px" fontWeight="600" color="#111111">
                                           {med.item_name}
                                         </Text>
-                                        <Text fontSize="10px" color="#7f8c9b">
+                                        <Text fontSize="10px" color="#969696">
                                           Code: {med.item_code}
                                         </Text>
                                       </Box>
@@ -2017,9 +2017,9 @@ const IPDDoctorRounds = () => {
                           <Button
                             size="sm"
                             leftIcon={<Plus size={13} />}
-                            bg="#1a73e8"
+                            bg="#111111"
                             color="white"
-                            _hover={{ bg: "#1557b0" }}
+                            _hover={{ bg: "#262629" }}
                             onClick={() => handleAddMedicationRow()}
                           >
                             Add Custom Drug
@@ -2028,23 +2028,23 @@ const IPDDoctorRounds = () => {
                       </Box>
 
                       {/* Medication Prescribed Table */}
-                      <Box bg="white" p="16px" borderRadius="10px" border="1px solid #e8ecf1">
+                      <Box bg="white" p="16px" borderRadius="10px" border="1px solid #EFEFEF">
                         <Flex justify="space-between" align="center" mb="12px">
-                          <Heading size="xs" color="#2c3e50" textTransform="uppercase" letterSpacing="0.5px">
+                          <Heading size="xs" color="#161616" textTransform="uppercase" letterSpacing="0.5px">
                             Prescribed Medication Orders ({formData.medications_prescribed.length})
                           </Heading>
                         </Flex>
 
                         {formData.medications_prescribed.length === 0 ? (
-                          <Box p="24px" textAlign="center" bg="#f8f9fb" borderRadius="8px" border="1px dashed #cbd5e1">
-                            <Text fontSize="12px" color="#7f8c9b">
+                          <Box p="24px" textAlign="center" bg="#F1F1F1" borderRadius="8px" border="1px dashed #cbd5e1">
+                            <Text fontSize="12px" color="#969696">
                               No medications added for this round. Search stock above or click Add Custom Drug.
                             </Text>
                           </Box>
                         ) : (
                           <TableContainer>
                             <Table variant="simple" size="sm">
-                              <Thead bg="#f8f9fb">
+                              <Thead bg="#F1F1F1">
                                 <Tr>
                                   <Th fontSize="10px">Drug / Medicine Name</Th>
                                   <Th fontSize="10px">Form</Th>
@@ -2176,15 +2176,15 @@ const IPDDoctorRounds = () => {
           </ModalBody>
 
           {/* Modal Footer */}
-          <ModalFooter bg="#fafbfc" borderTop="1px solid #e8ecf1" py="12px" px="18px">
+          <ModalFooter bg="#fafbfc" borderTop="1px solid #EFEFEF" py="12px" px="18px">
             <HStack spacing="10px">
               <Button
                 variant="outline"
                 size="sm"
                 borderRadius="6px"
-                borderColor="#e8ecf1"
+                borderColor="#EFEFEF"
                 color="#5f6b7a"
-                _hover={{ bg: "#f8f9fb" }}
+                _hover={{ bg: "#F1F1F1" }}
                 onClick={onAddClose}
               >
                 Cancel
@@ -2192,9 +2192,9 @@ const IPDDoctorRounds = () => {
               <Button
                 type="submit"
                 form="doctor-round-form"
-                bg="#1a73e8"
+                bg="#111111"
                 color="white"
-                _hover={{ bg: "#1557b0" }}
+                _hover={{ bg: "#262629" }}
                 size="sm"
                 borderRadius="6px"
                 isLoading={submitting}
@@ -2214,13 +2214,13 @@ const IPDDoctorRounds = () => {
         <Modal isOpen={isViewOpen} onClose={onViewClose} size="4xl" isCentered scrollBehavior="inside">
           <ModalOverlay bg="blackAlpha.600" backdropFilter="blur(2px)" />
           <ModalContent borderRadius="10px" overflow="hidden">
-            <ModalHeader bg="#fafbfc" borderBottom="1px solid #e8ecf1" py="14px" px="20px">
+            <ModalHeader bg="#fafbfc" borderBottom="1px solid #EFEFEF" py="14px" px="20px">
               <Flex justify="space-between" align="center" pr="24px">
                 <HStack spacing="10px">
-                  <Avatar size="sm" name={selectedRound.patient_first_name} bg="#1a73e8" color="white" />
+                  <Avatar size="sm" name={selectedRound.patient_first_name} bg="#111111" color="white" />
                   <Box>
                     <HStack spacing="6px">
-                      <Heading fontSize="16px" fontWeight="700" color="#2c3e50">
+                      <Heading fontSize="16px" fontWeight="700" color="#161616">
                         {selectedRound.patient_first_name} {selectedRound.patient_last_name}
                       </Heading>
                       <Badge colorScheme="blue" variant="subtle">
@@ -2228,7 +2228,7 @@ const IPDDoctorRounds = () => {
                       </Badge>
                       {renderConditionBadge(selectedRound.patient_condition)}
                     </HStack>
-                    <Text fontSize="11px" color="#7f8c9b">
+                    <Text fontSize="11px" color="#969696">
                       Bed {selectedRound.bed_number} ({selectedRound.ward_name}) • {selectedRound.round_type} on{" "}
                       {new Date(selectedRound.progress_date).toLocaleString()}
                     </Text>
@@ -2238,22 +2238,22 @@ const IPDDoctorRounds = () => {
             </ModalHeader>
             <ModalCloseButton />
 
-            <ModalBody p="20px" bg="#f8f9fb">
+            <ModalBody p="20px" bg="#F1F1F1">
               <VStack spacing="14px" align="stretch">
                 {/* Attending Physician & Pharmacy Indent Alert */}
                 <Flex
                   p="10px 14px"
                   bg="white"
                   borderRadius="8px"
-                  border="1px solid #e8ecf1"
+                  border="1px solid #EFEFEF"
                   justify="space-between"
                   align="center"
                   flexWrap="wrap"
                   gap="10px"
                 >
                   <HStack spacing="8px">
-                    <Stethoscope size={16} color="#1a73e8" />
-                    <Text fontSize="12px" color="#2c3e50">
+                    <Stethoscope size={16} color="#111111" />
+                    <Text fontSize="12px" color="#161616">
                       Rounding Physician: <strong>Dr. {selectedRound.doctor_name || "Doctor"}</strong> (
                       {selectedRound.doctor_specialization || "Consultant"})
                     </Text>
@@ -2274,8 +2274,8 @@ const IPDDoctorRounds = () => {
 
                 {/* Vitals Summary Strip */}
                 {selectedRound.vital_signs && (
-                  <Box bg="white" p="14px" borderRadius="8px" border="1px solid #e8ecf1">
-                    <Heading size="xs" color="#2c3e50" mb="8px" textTransform="uppercase">
+                  <Box bg="white" p="14px" borderRadius="8px" border="1px solid #EFEFEF">
+                    <Heading size="xs" color="#161616" mb="8px" textTransform="uppercase">
                       Vital Signs Recorded
                     </Heading>
                     <SimpleGrid columns={{ base: 2, sm: 4, md: 6 }} spacing="10px" fontSize="12px">
@@ -2286,50 +2286,50 @@ const IPDDoctorRounds = () => {
                         } catch (e) {}
                         return (
                           <>
-                            <Box p="6px 8px" bg="#f8f9fb" borderRadius="6px">
-                              <Text color="#7f8c9b" fontSize="10px">Blood Pressure</Text>
-                              <Text fontWeight="700" color="#2c3e50">
+                            <Box p="6px 8px" bg="#F1F1F1" borderRadius="6px">
+                              <Text color="#969696" fontSize="10px">Blood Pressure</Text>
+                              <Text fontWeight="700" color="#161616">
                                 {v.bp_systolic && v.bp_diastolic ? `${v.bp_systolic}/${v.bp_diastolic} mmHg` : "-"}
                               </Text>
                             </Box>
-                            <Box p="6px 8px" bg="#f8f9fb" borderRadius="6px">
-                              <Text color="#7f8c9b" fontSize="10px">Heart Rate</Text>
-                              <Text fontWeight="700" color="#2c3e50">
+                            <Box p="6px 8px" bg="#F1F1F1" borderRadius="6px">
+                              <Text color="#969696" fontSize="10px">Heart Rate</Text>
+                              <Text fontWeight="700" color="#161616">
                                 {v.pulse ? `${v.pulse} bpm` : "-"}
                               </Text>
                             </Box>
-                            <Box p="6px 8px" bg="#f8f9fb" borderRadius="6px">
-                              <Text color="#7f8c9b" fontSize="10px">Temperature</Text>
-                              <Text fontWeight="700" color="#2c3e50">
+                            <Box p="6px 8px" bg="#F1F1F1" borderRadius="6px">
+                              <Text color="#969696" fontSize="10px">Temperature</Text>
+                              <Text fontWeight="700" color="#161616">
                                 {v.temperature ? `${v.temperature} °F` : "-"}
                               </Text>
                             </Box>
-                            <Box p="6px 8px" bg="#f8f9fb" borderRadius="6px">
-                              <Text color="#7f8c9b" fontSize="10px">Oxygen Saturation</Text>
-                              <Text fontWeight="700" color="#2c3e50">
+                            <Box p="6px 8px" bg="#F1F1F1" borderRadius="6px">
+                              <Text color="#969696" fontSize="10px">Oxygen Saturation</Text>
+                              <Text fontWeight="700" color="#161616">
                                 {v.spo2 ? `${v.spo2} %` : "-"}
                               </Text>
                             </Box>
-                            <Box p="6px 8px" bg="#f8f9fb" borderRadius="6px">
-                              <Text color="#7f8c9b" fontSize="10px">Resp Rate</Text>
-                              <Text fontWeight="700" color="#2c3e50">
+                            <Box p="6px 8px" bg="#F1F1F1" borderRadius="6px">
+                              <Text color="#969696" fontSize="10px">Resp Rate</Text>
+                              <Text fontWeight="700" color="#161616">
                                 {v.respiratory_rate ? `${v.respiratory_rate} /min` : "-"}
                               </Text>
                             </Box>
-                            <Box p="6px 8px" bg="#f8f9fb" borderRadius="6px">
-                              <Text color="#7f8c9b" fontSize="10px">Blood Glucose</Text>
-                              <Text fontWeight="700" color="#2c3e50">
+                            <Box p="6px 8px" bg="#F1F1F1" borderRadius="6px">
+                              <Text color="#969696" fontSize="10px">Blood Glucose</Text>
+                              <Text fontWeight="700" color="#161616">
                                 {v.blood_glucose ? `${v.blood_glucose} mg/dL` : "-"}
                               </Text>
                             </Box>
-                            <Box p="6px 8px" bg="#f8f9fb" borderRadius="6px">
-                              <Text color="#7f8c9b" fontSize="10px">Body Weight</Text>
+                            <Box p="6px 8px" bg="#F1F1F1" borderRadius="6px">
+                              <Text color="#969696" fontSize="10px">Body Weight</Text>
                               <Text fontWeight="700" color="#0284c7">
                                 {v.weight_kg || v.weight ? `${v.weight_kg || v.weight} kg` : "-"}
                               </Text>
                             </Box>
-                            <Box p="6px 8px" bg="#f8f9fb" borderRadius="6px">
-                              <Text color="#7f8c9b" fontSize="10px">Height</Text>
+                            <Box p="6px 8px" bg="#F1F1F1" borderRadius="6px">
+                              <Text color="#969696" fontSize="10px">Height</Text>
                               <Text fontWeight="700" color="#0284c7">
                                 {v.height_cm || v.height ? `${v.height_cm || v.height} cm` : "-"}
                               </Text>
@@ -2343,40 +2343,40 @@ const IPDDoctorRounds = () => {
 
                 {/* SOAP Note Blocks */}
                 <SimpleGrid columns={{ base: 1, md: 2 }} spacing="12px">
-                  <Box bg="white" p="12px 14px" borderRadius="8px" border="1px solid #e8ecf1">
+                  <Box bg="white" p="12px 14px" borderRadius="8px" border="1px solid #EFEFEF">
                     <HStack spacing="6px" mb="4px">
                       <Badge colorScheme="blue" variant="solid" fontSize="9px">S</Badge>
-                      <Text fontSize="11.5px" fontWeight="700" color="#2c3e50">Subjective Complaints</Text>
+                      <Text fontSize="11.5px" fontWeight="700" color="#161616">Subjective Complaints</Text>
                     </HStack>
                     <Text fontSize="12px" color="#475569" whiteSpace="pre-wrap">
                       {selectedRound.subjective || "No complaints reported"}
                     </Text>
                   </Box>
 
-                  <Box bg="white" p="12px 14px" borderRadius="8px" border="1px solid #e8ecf1">
+                  <Box bg="white" p="12px 14px" borderRadius="8px" border="1px solid #EFEFEF">
                     <HStack spacing="6px" mb="4px">
                       <Badge colorScheme="teal" variant="solid" fontSize="9px">O</Badge>
-                      <Text fontSize="11.5px" fontWeight="700" color="#2c3e50">Objective Examination</Text>
+                      <Text fontSize="11.5px" fontWeight="700" color="#161616">Objective Examination</Text>
                     </HStack>
                     <Text fontSize="12px" color="#475569" whiteSpace="pre-wrap">
                       {selectedRound.objective || "Clinical examination documented"}
                     </Text>
                   </Box>
 
-                  <Box bg="white" p="12px 14px" borderRadius="8px" border="1px solid #e8ecf1">
+                  <Box bg="white" p="12px 14px" borderRadius="8px" border="1px solid #EFEFEF">
                     <HStack spacing="6px" mb="4px">
                       <Badge colorScheme="purple" variant="solid" fontSize="9px">A</Badge>
-                      <Text fontSize="11.5px" fontWeight="700" color="#2c3e50">Assessment & Diagnosis</Text>
+                      <Text fontSize="11.5px" fontWeight="700" color="#161616">Assessment & Diagnosis</Text>
                     </HStack>
                     <Text fontSize="12px" color="#475569" whiteSpace="pre-wrap">
                       {selectedRound.assessment || "Clinical trajectory documented"}
                     </Text>
                   </Box>
 
-                  <Box bg="white" p="12px 14px" borderRadius="8px" border="1px solid #e8ecf1">
+                  <Box bg="white" p="12px 14px" borderRadius="8px" border="1px solid #EFEFEF">
                     <HStack spacing="6px" mb="4px">
                       <Badge colorScheme="green" variant="solid" fontSize="9px">P</Badge>
-                      <Text fontSize="11.5px" fontWeight="700" color="#2c3e50">Treatment Plan</Text>
+                      <Text fontSize="11.5px" fontWeight="700" color="#161616">Treatment Plan</Text>
                     </HStack>
                     <Text fontSize="12px" color="#475569" whiteSpace="pre-wrap">
                       {selectedRound.plan || "Continue current management"}
@@ -2392,8 +2392,8 @@ const IPDDoctorRounds = () => {
                   } catch (e) {}
                   if (invList.length === 0 && !selectedRound.investigation_findings) return null;
                   return (
-                    <Box bg="white" p="14px" borderRadius="8px" border="1px solid #e8ecf1">
-                      <Heading size="xs" color="#2c3e50" mb="8px" textTransform="uppercase">
+                    <Box bg="white" p="14px" borderRadius="8px" border="1px solid #EFEFEF">
+                      <Heading size="xs" color="#161616" mb="8px" textTransform="uppercase">
                         Diagnostic Investigations & Workup
                       </Heading>
                       {invList.length > 0 && (
@@ -2428,9 +2428,9 @@ const IPDDoctorRounds = () => {
                   } catch (e) {}
                   if (medList.length === 0) return null;
                   return (
-                    <Box bg="white" p="14px" borderRadius="8px" border="1px solid #e8ecf1">
+                    <Box bg="white" p="14px" borderRadius="8px" border="1px solid #EFEFEF">
                       <Flex justify="space-between" align="center" mb="8px">
-                        <Heading size="xs" color="#2c3e50" textTransform="uppercase">
+                        <Heading size="xs" color="#161616" textTransform="uppercase">
                           Prescribed Inpatient Medications ({medList.length})
                         </Heading>
                         {selectedRound.pharmacy_request_number && (
@@ -2441,7 +2441,7 @@ const IPDDoctorRounds = () => {
                       </Flex>
                       <TableContainer>
                         <Table variant="simple" size="sm">
-                          <Thead bg="#f8f9fb">
+                          <Thead bg="#F1F1F1">
                             <Tr>
                               <Th fontSize="10px">Medicine</Th>
                               <Th fontSize="10px">Form</Th>
@@ -2456,14 +2456,14 @@ const IPDDoctorRounds = () => {
                           <Tbody>
                             {medList.map((m, idx) => (
                               <Tr key={idx}>
-                                <Td fontSize="11.5px" fontWeight="600" color="#1a73e8">{m.item_name}</Td>
+                                <Td fontSize="11.5px" fontWeight="600" color="#111111">{m.item_name}</Td>
                                 <Td fontSize="11px">{m.form}</Td>
                                 <Td fontSize="11px">{m.dosage}</Td>
                                 <Td fontSize="11px">{m.route}</Td>
                                 <Td fontSize="11px" fontWeight="600">{m.frequency}</Td>
                                 <Td fontSize="11px">{m.duration}</Td>
                                 <Td fontSize="11px">{m.quantity}</Td>
-                                <Td fontSize="11px" color="#64748b">{m.instructions || "-"}</Td>
+                                <Td fontSize="11px" color="#969696">{m.instructions || "-"}</Td>
                               </Tr>
                             ))}
                           </Tbody>
@@ -2474,23 +2474,23 @@ const IPDDoctorRounds = () => {
                 })()}
 
                 {/* Diet & Nursing Instructions */}
-                <Box bg="white" p="12px 14px" borderRadius="8px" border="1px solid #e8ecf1">
+                <Box bg="white" p="12px 14px" borderRadius="8px" border="1px solid #EFEFEF">
                   <SimpleGrid columns={{ base: 1, md: 2 }} spacing="10px" fontSize="11.5px">
                     <Box>
-                      <Text color="#7f8c9b" fontSize="10.5px">Diet Order</Text>
-                      <Text fontWeight="600" color="#2c3e50">{selectedRound.diet_advice || "Normal Diet"}</Text>
+                      <Text color="#969696" fontSize="10.5px">Diet Order</Text>
+                      <Text fontWeight="600" color="#161616">{selectedRound.diet_advice || "Normal Diet"}</Text>
                     </Box>
                     <Box>
-                      <Text color="#7f8c9b" fontSize="10.5px">Nursing Care Directives</Text>
-                      <Text fontWeight="600" color="#2c3e50">{selectedRound.nursing_instructions || "Standard monitoring"}</Text>
+                      <Text color="#969696" fontSize="10.5px">Nursing Care Directives</Text>
+                      <Text fontWeight="600" color="#161616">{selectedRound.nursing_instructions || "Standard monitoring"}</Text>
                     </Box>
                   </SimpleGrid>
                 </Box>
               </VStack>
             </ModalBody>
 
-            <ModalFooter bg="#fafbfc" borderTop="1px solid #e8ecf1" py="10px" px="18px">
-              <Button size="sm" variant="outline" borderColor="#e8ecf1" onClick={onViewClose}>
+            <ModalFooter bg="#fafbfc" borderTop="1px solid #EFEFEF" py="10px" px="18px">
+              <Button size="sm" variant="outline" borderColor="#EFEFEF" onClick={onViewClose}>
                 Close
               </Button>
             </ModalFooter>

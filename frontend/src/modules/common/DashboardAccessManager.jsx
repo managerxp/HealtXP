@@ -239,11 +239,11 @@ const DashboardAccessManager = () => {
     let bg = '', color = '';
     switch (status) {
       case 'Valid':
-        bg = '#f0fdf4'; color = '#0d9488'; break;
+        bg = '#f0fdf4'; color = '#166534'; break;
       case 'Expired':
         bg = '#fef2f2'; color = '#dc2626'; break;
       case 'Never expires':
-        bg = '#e8f0fe'; color = '#1a73e8'; break;
+        bg = '#F0EEFE'; color = '#111111'; break;
       default:
         bg = '#f5f7fa'; color = '#5f6b7a'; break;
     }
@@ -274,22 +274,22 @@ const DashboardAccessManager = () => {
   }, [hospitalId, filterRole, filterDashboard]);
 
   return (
-    <Box bg="#F8FAFC" minH="100vh">
+    <Box bg="#F1F1F1" minH="100vh">
       <Container maxW="container.xl" px="24px" py="24px">
         {/* Header */}
-        <Flex justify="space-between" align="center" mb="20px" pb="16px" borderBottom="1px solid #e8ecf1">
+        <Flex justify="space-between" align="center" mb="20px" pb="16px" borderBottom="1px solid #EFEFEF">
           <Box>
             <Flex align="center" gap="10px" mb="4px">
-              <Box bg="#e8f0fe" p="8px" borderRadius="6px"><FiShield size={16} color="#1a73e8" /></Box>
-              <Heading fontSize="18px" fontWeight="600" color="#2c3e50">Dashboard Access Management</Heading>
+              <Box bg="#F0EEFE" p="8px" borderRadius="6px"><FiShield size={16} color="#111111" /></Box>
+              <Heading fontSize="18px" fontWeight="600" color="#161616">Dashboard Access Management</Heading>
             </Flex>
-            <Text fontSize="12px" color="#7f8c9b">Configure which roles have access to different dashboards</Text>
+            <Text fontSize="12px" color="#969696">Configure which roles have access to different dashboards</Text>
           </Box>
           <HStack spacing="8px">
-            <Button leftIcon={<FiRefreshCw size={12} />} variant="outline" borderColor="#e8ecf1" color="#5f6b7a" onClick={fetchAccessData} isLoading={loading} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" _hover={{ bg: "#f5f7fa" }}>
+            <Button leftIcon={<FiRefreshCw size={12} />} variant="outline" borderColor="#EFEFEF" color="#5f6b7a" onClick={fetchAccessData} isLoading={loading} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" _hover={{ bg: "#f5f7fa" }}>
               Refresh
             </Button>
-            <Button leftIcon={<FiPlus size={12} />} bg="#1a73e8" color="white" onClick={() => { resetForm(); onOpen(); }} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#1557b0" }}>
+            <Button leftIcon={<FiPlus size={12} />} bg="#111111" color="white" onClick={() => { resetForm(); onOpen(); }} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#262629" }}>
               Add Access
             </Button>
           </HStack>
@@ -297,38 +297,38 @@ const DashboardAccessManager = () => {
 
         {/* Summary Cards */}
         <SimpleGrid columns={{ base: 2, md: 4 }} spacing="12px" mb="16px">
-          <Box bg="white" border="1px solid #e8ecf1" borderTop="3px solid #1a73e8" borderRadius="8px" p="14px">
-            <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">Total Access</Text>
-            <Text fontSize="18px" fontWeight="700" color="#2c3e50" mt="4px">{summary.total_access || 0}</Text>
+          <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #111111" borderRadius="8px" p="14px">
+            <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Total Access</Text>
+            <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{summary.total_access || 0}</Text>
           </Box>
-          <Box bg="white" border="1px solid #e8ecf1" borderTop="3px solid #7c3aed" borderRadius="8px" p="14px">
-            <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">Unique Roles</Text>
-            <Text fontSize="18px" fontWeight="700" color="#2c3e50" mt="4px">{summary.unique_roles || 0}</Text>
+          <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #4A3FD1" borderRadius="8px" p="14px">
+            <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Unique Roles</Text>
+            <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{summary.unique_roles || 0}</Text>
           </Box>
-          <Box bg="white" border="1px solid #e8ecf1" borderTop="3px solid #0d9488" borderRadius="8px" p="14px">
-            <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">Never Expires</Text>
-            <Text fontSize="18px" fontWeight="700" color="#0d9488" mt="4px">{summary.never_expires || 0}</Text>
+          <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #166534" borderRadius="8px" p="14px">
+            <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Never Expires</Text>
+            <Text fontSize="18px" fontWeight="700" color="#166534" mt="4px">{summary.never_expires || 0}</Text>
           </Box>
-          <Box bg="white" border="1px solid #e8ecf1" borderTop="3px solid #dc2626" borderRadius="8px" p="14px">
-            <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">Expired</Text>
+          <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #dc2626" borderRadius="8px" p="14px">
+            <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Expired</Text>
             <Text fontSize="18px" fontWeight="700" color="#dc2626" mt="4px">{summary.expired || 0}</Text>
           </Box>
         </SimpleGrid>
 
         {/* Filters */}
-        <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" p="16px" mb="16px">
+        <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="16px" mb="16px">
           <Grid templateColumns={{ base: '1fr', md: '1fr 1fr' }} gap="16px">
             <FormControl>
-              <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" mb="4px">Filter by Role</FormLabel>
-              <Select placeholder="All Roles" value={filterRole} onChange={(e) => setFilterRole(e.target.value)} size="sm" bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }}>
+              <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Filter by Role</FormLabel>
+              <Select placeholder="All Roles" value={filterRole} onChange={(e) => setFilterRole(e.target.value)} size="sm" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}>
                 {roles.map((role) => (
                   <option key={role.rid} value={role.role}>{role.role}</option>
                 ))}
               </Select>
             </FormControl>
             <FormControl>
-              <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" mb="4px">Filter by Dashboard</FormLabel>
-              <Select placeholder="All Dashboards" value={filterDashboard} onChange={(e) => setFilterDashboard(e.target.value)} size="sm" bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }}>
+              <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Filter by Dashboard</FormLabel>
+              <Select placeholder="All Dashboards" value={filterDashboard} onChange={(e) => setFilterDashboard(e.target.value)} size="sm" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}>
                 {dashboardOptions.map((option) => (
                   <option key={option.value} value={option.value}>{option.label}</option>
                 ))}
@@ -338,20 +338,20 @@ const DashboardAccessManager = () => {
         </Box>
 
         {/* Table */}
-        <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" overflow="hidden">
-          <Flex justify="space-between" align="center" px="16px" py="10px" bg="#fafbfc" borderBottom="1px solid #e8ecf1">
-            <Text fontSize="12.5px" fontWeight="600" color="#2c3e50">Configured Access Roles</Text>
+        <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" overflow="hidden">
+          <Flex justify="space-between" align="center" px="16px" py="10px" bg="#fafbfc" borderBottom="1px solid #EFEFEF">
+            <Text fontSize="12.5px" fontWeight="600" color="#161616">Configured Access Roles</Text>
           </Flex>
           
           {loading ? (
             <Flex justify="center" align="center" h="200px">
-              <Spinner size="lg" color="#1a73e8" />
+              <Spinner size="lg" color="#111111" />
             </Flex>
           ) : accessData.length === 0 ? (
             <Flex justify="center" align="center" h="250px" flexDirection="column">
               <FiSearch size={24} color="#b0b8c4" />
-              <Text fontSize="13px" color="#7f8c9b" fontWeight="500" mt="8px">No dashboard access configured yet</Text>
-              <Button mt="12px" leftIcon={<FiPlus size={12} />} bg="#1a73e8" color="white" onClick={() => { resetForm(); onOpen(); }} size="sm" h="28px" px="12px" borderRadius="6px" fontSize="11px" fontWeight="500" _hover={{ bg: "#1557b0" }}>
+              <Text fontSize="13px" color="#969696" fontWeight="500" mt="8px">No dashboard access configured yet</Text>
+              <Button mt="12px" leftIcon={<FiPlus size={12} />} bg="#111111" color="white" onClick={() => { resetForm(); onOpen(); }} size="sm" h="28px" px="12px" borderRadius="6px" fontSize="11px" fontWeight="500" _hover={{ bg: "#262629" }}>
                 Add First Access
               </Button>
             </Flex>
@@ -360,30 +360,30 @@ const DashboardAccessManager = () => {
               <Table variant="simple" size="sm">
                 <Thead bg="#fafbfc">
                   <Tr>
-                    <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Dashboard</Th>
-                    <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Role</Th>
-                    <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Status</Th>
-                    <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Valid Until</Th>
-                    <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Created At</Th>
-                    <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1" textAlign="right">Actions</Th>
+                    <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Dashboard</Th>
+                    <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Role</Th>
+                    <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Status</Th>
+                    <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Valid Until</Th>
+                    <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Created At</Th>
+                    <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="right">Actions</Th>
                   </Tr>
                 </Thead>
                 <Tbody>
                   {accessData.map((item) => {
                     const DashboardIcon = getDashboardIcon(item.dashboard_name);
                     return (
-                      <Tr key={item.access_id} _hover={{ bg: "#f8f9fb" }} borderBottom="1px solid #f0f2f5">
+                      <Tr key={item.access_id} _hover={{ bg: "#F1F1F1" }} borderBottom="1px solid #f0f2f5">
                         <Td>
                           <HStack spacing="8px">
-                            <Flex w="28px" h="28px" bg="#e8f0fe" borderRadius="6px" align="center" justify="center">
-                              <DashboardIcon size={12} color="#1a73e8" />
+                            <Flex w="28px" h="28px" bg="#F0EEFE" borderRadius="6px" align="center" justify="center">
+                              <DashboardIcon size={12} color="#111111" />
                             </Flex>
-                            <Text fontSize="12px" fontWeight="500" color="#2c3e50">{getDashboardLabel(item.dashboard_name)}</Text>
+                            <Text fontSize="12px" fontWeight="500" color="#161616">{getDashboardLabel(item.dashboard_name)}</Text>
                           </HStack>
                         </Td>
                         <Td>
                           <Flex bg="#f5f3ff" borderRadius="4px" px="8px" py="4px" display="inline-flex">
-                            <Text fontSize="11px" fontWeight="500" color="#7c3aed">{item.role}</Text>
+                            <Text fontSize="11px" fontWeight="500" color="#4A3FD1">{item.role}</Text>
                           </Flex>
                         </Td>
                         <Td>{getStatusBadge(item.status)}</Td>
@@ -394,7 +394,7 @@ const DashboardAccessManager = () => {
                               <Text fontSize="12px" color="#5f6b7a">{item.valid_until_formatted}</Text>
                               {item.days_until_expiry !== null && (
                                 <Flex bg={item.days_until_expiry < 7 ? '#fef2f2' : '#f0fdf4'} borderRadius="4px" px="6px" py="2px" display="inline-flex">
-                                  <Text fontSize="11px" fontWeight="500" color={item.days_until_expiry < 7 ? '#dc2626' : '#0d9488'}>
+                                  <Text fontSize="11px" fontWeight="500" color={item.days_until_expiry < 7 ? '#dc2626' : '#166534'}>
                                     {item.days_until_expiry} days
                                   </Text>
                                 </Flex>
@@ -408,10 +408,10 @@ const DashboardAccessManager = () => {
                         <Td>
                           <HStack spacing="2px" justify="flex-end">
                             <Tooltip label="Edit" placement="top">
-                              <IconButton icon={<FiEdit2 size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#7f8c9b" borderRadius="6px" _hover={{ bg: "#e8f0fe", color: "#1a73e8" }} onClick={() => handleEdit(item)} aria-label="Edit" />
+                              <IconButton icon={<FiEdit2 size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#969696" borderRadius="6px" _hover={{ bg: "#F0EEFE", color: "#111111" }} onClick={() => handleEdit(item)} aria-label="Edit" />
                             </Tooltip>
                             <Tooltip label="Delete" placement="top">
-                              <IconButton icon={<FiTrash2 size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#7f8c9b" borderRadius="6px" _hover={{ bg: "#fef2f2", color: "#dc2626" }} onClick={() => handleDelete(item.access_id)} aria-label="Delete" />
+                              <IconButton icon={<FiTrash2 size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#969696" borderRadius="6px" _hover={{ bg: "#fef2f2", color: "#dc2626" }} onClick={() => handleDelete(item.access_id)} aria-label="Delete" />
                             </Tooltip>
                           </HStack>
                         </Td>
@@ -428,16 +428,16 @@ const DashboardAccessManager = () => {
       {/* Create/Edit Modal */}
       <Modal isOpen={isOpen} onClose={onClose} size="lg">
         <ModalOverlay backdropFilter="blur(4px)" bg="rgba(0,0,0,0.1)" />
-        <ModalContent borderRadius="8px" border="1px solid #e8ecf1" overflow="hidden">
-          <ModalHeader bg="white" borderBottom="1px solid #e8ecf1" py="16px" px="20px">
-            <Text fontSize="14px" fontWeight="600" color="#2c3e50">{editingId ? 'Edit Dashboard Access' : 'Add New Dashboard Access'}</Text>
+        <ModalContent borderRadius="8px" border="1px solid #EFEFEF" overflow="hidden">
+          <ModalHeader bg="white" borderBottom="1px solid #EFEFEF" py="16px" px="20px">
+            <Text fontSize="14px" fontWeight="600" color="#161616">{editingId ? 'Edit Dashboard Access' : 'Add New Dashboard Access'}</Text>
           </ModalHeader>
           <ModalCloseButton />
-          <ModalBody p="24px" bg="#F8FAFC">
+          <ModalBody p="24px" bg="#F1F1F1">
             <VStack spacing="16px" align="stretch">
               <FormControl isRequired>
-                <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" mb="4px">Select Role</FormLabel>
-                <Select placeholder="Choose a role" value={selectedRole} onChange={(e) => setSelectedRole(e.target.value)} size="sm" bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }}>
+                <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Select Role</FormLabel>
+                <Select placeholder="Choose a role" value={selectedRole} onChange={(e) => setSelectedRole(e.target.value)} size="sm" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}>
                   {roles.map((role) => (
                     <option key={role.rid} value={role.role}>{role.role}</option>
                   ))}
@@ -445,8 +445,8 @@ const DashboardAccessManager = () => {
               </FormControl>
 
               <FormControl isRequired>
-                <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" mb="4px">Select Dashboard</FormLabel>
-                <Select placeholder="Choose a dashboard" value={selectedDashboard} onChange={(e) => setSelectedDashboard(e.target.value)} size="sm" bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }}>
+                <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Select Dashboard</FormLabel>
+                <Select placeholder="Choose a dashboard" value={selectedDashboard} onChange={(e) => setSelectedDashboard(e.target.value)} size="sm" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}>
                   {dashboardOptions.map((option) => (
                     <option key={option.value} value={option.value}>{option.label}</option>
                   ))}
@@ -454,16 +454,16 @@ const DashboardAccessManager = () => {
               </FormControl>
 
               <FormControl>
-                <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" mb="4px">Valid Until (Optional)</FormLabel>
-                <Input type="date" value={validUntil} onChange={(e) => setValidUntil(e.target.value)} min={new Date().toISOString().split('T')[0]} size="sm" bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }} />
+                <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Valid Until (Optional)</FormLabel>
+                <Input type="date" value={validUntil} onChange={(e) => setValidUntil(e.target.value)} min={new Date().toISOString().split('T')[0]} size="sm" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
                 <Text fontSize="11px" color="#b0b8c4" mt="4px">Leave empty for never expires</Text>
               </FormControl>
 
               {selectedDashboard && selectedRole && (
-                <Alert status="info" borderRadius="6px" bg="#eff6ff" border="1px solid #bfdbfe" py="10px">
-                  <AlertIcon color="#1a73e8" />
+                <Alert status="info" borderRadius="6px" bg="#F0EEFE" border="1px solid #bfdbfe" py="10px">
+                  <AlertIcon color="#111111" />
                   <Box>
-                    <AlertTitle fontSize="12px" color="#2c3e50">Summary</AlertTitle>
+                    <AlertTitle fontSize="12px" color="#161616">Summary</AlertTitle>
                     <AlertDescription fontSize="11px" color="#5f6b7a">
                       Role <strong>{selectedRole}</strong> will have access to <strong>{getDashboardLabel(selectedDashboard)}</strong>
                       {validUntil ? ` until ${new Date(validUntil).toLocaleDateString()}` : ' indefinitely'}
@@ -474,9 +474,9 @@ const DashboardAccessManager = () => {
             </VStack>
           </ModalBody>
 
-          <ModalFooter bg="white" borderTop="1px solid #e8ecf1">
+          <ModalFooter bg="white" borderTop="1px solid #EFEFEF">
             <Button variant="ghost" onClick={onClose} mr="8px" size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" color="#5f6b7a" _hover={{ bg: "#f5f7fa" }}>Cancel</Button>
-            <Button bg="#1a73e8" color="white" onClick={handleSubmit} isLoading={loading} loadingText="Saving..." size="sm" h="32px" px="16px" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#1557b0" }}>
+            <Button bg="#111111" color="white" onClick={handleSubmit} isLoading={loading} loadingText="Saving..." size="sm" h="32px" px="16px" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#262629" }}>
               {editingId ? 'Update' : 'Create'}
             </Button>
           </ModalFooter>

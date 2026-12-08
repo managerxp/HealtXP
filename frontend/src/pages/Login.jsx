@@ -1,15 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { Navigate } from "react-router-dom";
-import {
-  Box, Container, VStack, HStack, Heading, Text, Input, Button,
-  Alert, AlertIcon, Flex, Icon, Divider, Badge, FormControl, FormLabel,
-  InputGroup, InputLeftElement, useToast, Image
-} from "@chakra-ui/react";
-import { FiMail, FiLock } from "react-icons/fi";
-import { FaUserMd } from "react-icons/fa";
+import { Alert, AlertIcon, Text, useToast } from "@chakra-ui/react";
+import { ArrowRight, Lock, Mail, ShieldCheck } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
-import Logo from "../assets/white_logo.png"; 
-import ColorLogo from "../assets/VGHIMS_Logo.png";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -21,7 +14,6 @@ const Login = () => {
   const toast = useToast();
 
   useEffect(() => {
-    // Pre-fill admin credentials for demo
     setEmail("");
     setPassword("");
   }, []);
@@ -44,7 +36,7 @@ const Login = () => {
       if (result.success) {
         toast({
           title: "Login Successful",
-          description: "Welcome to EMR Dashboard",
+          description: "Welcome to HealthXP Workspace",
           status: "success",
           duration: 3000,
           isClosable: true,
@@ -52,11 +44,11 @@ const Login = () => {
       } else {
         setError(result.error);
       }
-    } catch (error) {
-      console.error("Login error:", error);
+    } catch (err) {
+      console.error("Login error:", err);
       setError(
-        error.response?.data?.message ||
-          error.message ||
+        err.response?.data?.message ||
+          err.message ||
           "Something went wrong. Please try again."
       );
     } finally {
@@ -65,181 +57,261 @@ const Login = () => {
   };
 
   return (
-    <Flex minH="100vh" bg="#F8FAFC">
-      {/* Left Branding Panel - Hidden on mobile */}
-      <Flex 
-        display={{ base: "none", lg: "flex" }} 
-        w="50%" 
-        bg="#1a73e8" 
-        direction="column" 
-        justify="center" 
-        px="48px"
-        position="relative"
-        overflow="hidden"
+    <div
+      style={{
+        minHeight: "100vh",
+        background: "#F1F1F1",
+        padding: "20px",
+        display: "grid",
+        placeItems: "center",
+        fontFamily: '"Plus Jakarta Sans", Inter, sans-serif',
+      }}
+    >
+      <div
+        style={{
+          width: "min(1040px, 100%)",
+          background: "#FFFFFF",
+          borderRadius: "32px",
+          border: "1px solid #EFEFEF",
+          padding: "16px",
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+          gap: "24px",
+          boxShadow: "0 20px 50px rgba(13, 11, 22, 0.06)",
+        }}
       >
-        {/* Decorative Background Elements */}
-        <Box position="absolute" top="-50px" left="-50px" w="300px" h="300px" borderRadius="50%" bg="whiteAlpha.100" />
-        <Box position="absolute" bottom="-100px" right="-100px" w="400px" h="400px" borderRadius="50%" bg="whiteAlpha.100" />
-        
-        <VStack align="start" spacing="24px" position="relative" zIndex="1" color="white">
-          <HStack spacing="12px">
-            {/* Slightly increased logo size here (52px) */}
-            <Image src={Logo} alt="VGHIMS EMR Logo" htmlWidth="52px" htmlHeight="52px" objectFit="contain" />
-            <Heading as="h1" size="2xl" fontWeight="700" letterSpacing="-0.5px">
-              VGHIMS 
-            </Heading>
-          </HStack>
-          
-          <Text fontSize="md" color="whiteAlpha.800" maxW="400px">
-            Comprehensive HIMS System. Secure, efficient, and built for modern healthcare professionals.
-          </Text>
-          
-          <Badge 
-            bg="whiteAlpha.200" 
-            color="white" 
-            px="12px" 
-            py="6px" 
-            borderRadius="6px" 
-            textTransform="uppercase" 
-            fontSize="11px" 
-            fontWeight="600"
-            letterSpacing="0.05em"
-          >
-            Hospital Staff Portal
-          </Badge>
+        {/* Left Dark Brand Panel (#0D0B16) with Pastel Green & Lavender Accents */}
+        <section
+          style={{
+            background: "#0D0B16",
+            borderRadius: "24px",
+            padding: "40px 36px",
+            color: "#FFFFFF",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            minHeight: "480px",
+            position: "relative",
+            overflow: "hidden",
+          }}
+        >
+          <div>
+            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+              <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <rect
+                  x="5"
+                  y="13"
+                  width="12"
+                  height="7"
+                  rx="3.5"
+                  transform="rotate(-38 5 13)"
+                  fill="#A39AF5"
+                />
+                <rect
+                  x="12"
+                  y="20"
+                  width="14"
+                  height="7"
+                  rx="3.5"
+                  transform="rotate(-38 12 20)"
+                  fill="#FFFFFF"
+                />
+                <circle cx="9.5" cy="9.5" r="2.2" fill="#A6E89B" />
+              </svg>
+              <span style={{ fontSize: "22px", fontWeight: 700, letterSpacing: "-0.03em" }}>
+                HealthXP
+              </span>
+            </div>
 
-          <Box mt="40px">
-            <Text fontSize="11px" color="whiteAlpha.600" letterSpacing="0.05em">
-              © 2026 VGHIMS  System
-            </Text>
-          </Box>
-        </VStack>
-      </Flex>
+            <h1
+              style={{
+                margin: "36px 0 12px",
+                fontSize: "32px",
+                fontWeight: 700,
+                lineHeight: 1.18,
+                letterSpacing: "-0.04em",
+              }}
+            >
+              Unified Hospital Operations & Clinical Care.
+            </h1>
+            <p
+              style={{
+                margin: 0,
+                fontSize: "14px",
+                lineHeight: 1.6,
+                color: "rgba(255, 255, 255, 0.68)",
+                maxWidth: "380px",
+              }}
+            >
+              Streamline outpatient check-ins, inpatient rounds, diagnostics, pharmacy dispensing, and revenue workflows in one calm workspace.
+            </p>
+          </div>
 
-      {/* Right Login Form Panel */}
-      <Flex 
-        w={{ base: "100%", lg: "50%" }} 
-        align="center" 
-        justify="center" 
-        p="24px"
-      >
-        <Container maxW="400px" p={0}>
-          <VStack spacing="24px" align="stretch">
-            {/* Mobile Logo (Visible only on small screens) */}
-            <VStack spacing="8px" align="center" display={{ base: "flex", lg: "none" }} mb="16px">
-              {/* Slightly increased logo size here (44px) and fixed src to use Logo import */}
-              <Image src={ColorLogo} alt="VGHIMS EMR ColorLogo" htmlWidth="44px" htmlHeight="44px" objectFit="contain" />
-              <Heading fontSize="20px" fontWeight="700" color="#2c3e50">VGHIMS </Heading>
-            </VStack>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", marginTop: "32px" }}>
+            <div
+              style={{
+                background: "#A6E89B",
+                color: "#161616",
+                borderRadius: "20px",
+                padding: "16px",
+              }}
+            >
+              <div style={{ fontSize: "11px", fontWeight: 700, textTransform: "uppercase", opacity: 0.7 }}>
+                OPD & IPD
+              </div>
+              <div style={{ fontSize: "15px", fontWeight: 700, marginTop: "6px" }}>
+                Real-Time Care
+              </div>
+            </div>
+            <div
+              style={{
+                background: "#A39AF5",
+                color: "#161616",
+                borderRadius: "20px",
+                padding: "16px",
+              }}
+            >
+              <div style={{ fontSize: "11px", fontWeight: 700, textTransform: "uppercase", opacity: 0.7 }}>
+                LAB & PHARMACY
+              </div>
+              <div style={{ fontSize: "15px", fontWeight: 700, marginTop: "6px" }}>
+                Connected Orders
+              </div>
+            </div>
+          </div>
+        </section>
 
-            {/* Form Header */}
-            <VStack spacing="8px" align="start">
-              <HStack spacing="10px">
-                <Icon as={FaUserMd} boxSize={6} color="#1a73e8" />
-                <Heading fontSize="20px" fontWeight="600" color="#2c3e50">
-                  Hospital Staff Login
-                </Heading>
-              </HStack>
-              <Text fontSize="13px" color="#7f8c9b">
-                Sign in to access the EMR dashboard
-              </Text>
-            </VStack>
+        {/* Right Clean Sign-in Form */}
+        <section
+          style={{
+            padding: "36px 28px",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+          }}
+        >
+          <div style={{ maxWidth: "380px", width: "100%", margin: "0 auto" }}>
+            <div
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "8px",
+                padding: "6px 12px",
+                borderRadius: "999px",
+                background: "#F0EEFE",
+                color: "#4A3FD1",
+                fontSize: "12px",
+                fontWeight: 600,
+                marginBottom: "18px",
+              }}
+            >
+              <ShieldCheck size={15} />
+              Hospital Staff Portal
+            </div>
+
+            <h2
+              style={{
+                margin: "0 0 6px",
+                fontSize: "26px",
+                fontWeight: 700,
+                letterSpacing: "-0.03em",
+                color: "#161616",
+              }}
+            >
+              Welcome back
+            </h2>
+            <p style={{ margin: "0 0 24px", fontSize: "13.5px", color: "#969696" }}>
+              Sign in with your HealthXP staff credentials to continue.
+            </p>
 
             {error && (
-              <Alert status="error" borderRadius="6px" py="10px" px="12px" bg="#fef2f2" border="1px solid #fed7d7">
-                <AlertIcon color="#dc2626" boxSize={4} />
-                <Text fontSize="12px" color="#dc2626">{error}</Text>
+              <Alert
+                status="error"
+                borderRadius="14px"
+                py="10px"
+                px="14px"
+                mb="18px"
+                bg="#FEF2F2"
+                border="1px solid #FECACA"
+              >
+                <AlertIcon color="#DC2626" boxSize={4} />
+                <Text fontSize="12.5px" color="#DC2626" fontWeight="500">
+                  {error}
+                </Text>
               </Alert>
             )}
 
-            {/* Login Form */}
-            <Box as="form" onSubmit={handleSubmit} w="full">
-              <VStack spacing="20px" align="stretch">
-                <FormControl isRequired>
-                  <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" mb="6px">
-                    Email Address
-                  </FormLabel>
-                  <InputGroup size="md">
-                    <InputLeftElement pointerEvents="none">
-                      <Icon as={FiMail} color="#b0b8c4" size={14} />
-                    </InputLeftElement>
-                    <Input
-                      type="email"
-                      placeholder="e.g., doctor@hospital.com"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      bg="white"
-                      border="1px solid"
-                      borderColor="#e8ecf1"
-                      borderRadius="6px"
-                      fontSize="13px"
-                      color="#2c3e50"
-                      h="42px"
-                      _placeholder={{ color: "#b0b8c4" }}
-                      _hover={{ borderColor: "#d0d5dd" }}
-                      _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8", bg: "white" }}
-                    />
-                  </InputGroup>
-                </FormControl>
-
-                <FormControl isRequired>
-                  <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" mb="6px">
-                    Password
-                  </FormLabel>
-                  <InputGroup size="md">
-                    <InputLeftElement pointerEvents="none">
-                      <Icon as={FiLock} color="#b0b8c4" size={14} />
-                    </InputLeftElement>
-                    <Input
-                      type="password"
-                      placeholder="Enter your password"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      bg="white"
-                      border="1px solid"
-                      borderColor="#e8ecf1"
-                      borderRadius="6px"
-                      fontSize="13px"
-                      color="#2c3e50"
-                      h="42px"
-                      _placeholder={{ color: "#b0b8c4" }}
-                      _hover={{ borderColor: "#d0d5dd" }}
-                      _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8", bg: "white" }}
-                    />
-                  </InputGroup>
-                </FormControl>
-
-                <Button
-                  type="submit"
-                  size="md"
-                  w="full"
-                  bg="#1a73e8"
-                  color="white"
-                  h="42px"
-                  borderRadius="6px"
-                  fontSize="13px"
-                  fontWeight="600"
-                  _hover={{ bg: "#1557b0" }}
-                  _active={{ bg: "#0d47a1" }}
-                  transition="background 0.2s ease"
-                  isLoading={isLoading}
-                  loadingText="Signing in..."
-                  mt="8px"
+            <form onSubmit={handleSubmit} style={{ display: "grid", gap: "18px" }}>
+              <div>
+                <label
+                  htmlFor="login-email"
+                  style={{
+                    display: "block",
+                    fontSize: "12px",
+                    fontWeight: 600,
+                    color: "#4B4B55",
+                    marginBottom: "6px",
+                  }}
                 >
-                  Sign In
-                </Button>
-              </VStack>
-            </Box>
+                  Email Address
+                </label>
+                <div className="hxp-search-box" style={{ height: "44px" }}>
+                  <Mail size={16} color="#969696" />
+                  <input
+                    id="login-email"
+                    type="email"
+                    required
+                    placeholder="doctor@hospital.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
+                </div>
+              </div>
 
-            <Divider borderColor="#e8ecf1" />
+              <div>
+                <label
+                  htmlFor="login-password"
+                  style={{
+                    display: "block",
+                    fontSize: "12px",
+                    fontWeight: 600,
+                    color: "#4B4B55",
+                    marginBottom: "6px",
+                  }}
+                >
+                  Password
+                </label>
+                <div className="hxp-search-box" style={{ height: "44px" }}>
+                  <Lock size={16} color="#969696" />
+                  <input
+                    id="login-password"
+                    type="password"
+                    required
+                    placeholder="Enter your password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                  />
+                </div>
+              </div>
 
-            <Text fontSize="11px" color="#b0b8c4" textAlign="center">
-              Secure & Professional Healthcare Management
-            </Text>
-          </VStack>
-        </Container>
-      </Flex>
-    </Flex>
+              <button
+                type="submit"
+                disabled={isLoading}
+                className="hxp-pill-btn"
+                style={{ width: "100%", height: "46px", marginTop: "6px" }}
+              >
+                <span>{isLoading ? "Signing in..." : "Sign in to workspace"}</span>
+                {!isLoading && <ArrowRight size={16} />}
+              </button>
+            </form>
+
+            <p style={{ margin: "24px 0 0", fontSize: "12px", color: "#969696", textAlign: "center" }}>
+              Protected HealthXP Clinical Workspace
+            </p>
+          </div>
+        </section>
+      </div>
+    </div>
   );
 };
 

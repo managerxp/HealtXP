@@ -381,14 +381,14 @@ const PMScheduleSetup = () => {
     control: (base) => ({
       ...base,
       minHeight: "44px",
-      borderColor: "#E2E8F0",
+      borderColor: "#E5E5E5",
       "&:hover": {
         borderColor: "#3182CE",
       },
     }),
     option: (base, state) => ({
       ...base,
-      backgroundColor: state.isSelected ? "#3182CE" : state.isFocused ? "#E2E8F0" : "white",
+      backgroundColor: state.isSelected ? "#3182CE" : state.isFocused ? "#E5E5E5" : "white",
       color: state.isSelected ? "white" : "black",
       padding: "12px 16px",
     }),
@@ -651,7 +651,7 @@ const PMScheduleSetup = () => {
                           key={r.schedule_id}
                           _hover={{ bg: "gray.50" }}
                           transition="background 0.2s"
-                          borderBottom="1px solid #E2E8F0"
+                          borderBottom="1px solid #E5E5E5"
                         >
                           <Td py={4}>
                             <VStack align="start" spacing={1}>

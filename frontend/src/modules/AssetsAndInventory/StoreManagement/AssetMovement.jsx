@@ -418,7 +418,7 @@ const AssetMovement = () => {
     if (t === "UPDATE_LOCATION" || t === "RELOCATION") {
       return (
         <Flex
-          bg="#e8f0fe"
+          bg="#F0EEFE"
           borderRadius="4px"
           px="6px"
           py="2px"
@@ -426,8 +426,8 @@ const AssetMovement = () => {
           align="center"
           gap="4px"
         >
-          <Box w="3px" h="3px" borderRadius="50%" bg="#1a73e8" />
-          <Text fontSize="11px" fontWeight="500" color="#1a73e8">
+          <Box w="3px" h="3px" borderRadius="50%" bg="#111111" />
+          <Text fontSize="11px" fontWeight="500" color="#111111">
             Relocated
           </Text>
         </Flex>
@@ -494,13 +494,13 @@ const AssetMovement = () => {
       py="8px"
       borderBottom="1px solid #f0f2f5"
     >
-      <Text fontSize="12px" fontWeight="500" color="#7f8c9b" flexShrink={0} mr="16px">
+      <Text fontSize="12px" fontWeight="500" color="#969696" flexShrink={0} mr="16px">
         {label}
       </Text>
       <Text
         fontSize="12.5px"
         fontWeight={isHighlight ? "600" : "400"}
-        color={isHighlight ? "#1a73e8" : "#2c3e50"}
+        color={isHighlight ? "#111111" : "#161616"}
         textAlign="right"
         wordBreak="break-word"
       >
@@ -517,27 +517,27 @@ const AssetMovement = () => {
         align="center"
         mb="20px"
         pb="16px"
-        borderBottom="1px solid #e8ecf1"
+        borderBottom="1px solid #EFEFEF"
       >
         <Box>
           <Flex align="center" gap="10px" mb="4px">
-            <Heading fontSize="18px" fontWeight="600" color="#2c3e50" lineHeight="1.2">
+            <Heading fontSize="18px" fontWeight="600" color="#161616" lineHeight="1.2">
               Asset Movement & Location History
             </Heading>
             <Flex
-              bg="#e8f0fe"
+              bg="#F0EEFE"
               borderRadius="6px"
               px="8px"
               py="2px"
               align="center"
               h="20px"
             >
-              <Text fontSize="11px" fontWeight="600" color="#1a73e8">
+              <Text fontSize="11px" fontWeight="600" color="#111111">
                 {totalRecords}
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#7f8c9b">
+          <Text fontSize="12px" color="#969696">
             Track asset transfers, room relocations, ward movements, and bed history
           </Text>
         </Box>
@@ -548,7 +548,7 @@ const AssetMovement = () => {
             to="/inventory/dashboard"
             variant="outline"
             borderColor="#d0d5dd"
-            color="#1a73e8"
+            color="#111111"
             size="sm"
             h="32px"
             px="12px"
@@ -556,7 +556,7 @@ const AssetMovement = () => {
             fontSize="12px"
             fontWeight="500"
             leftIcon={<FaChartPie fontSize="11px" />}
-            _hover={{ bg: "#e8f0fe" }}
+            _hover={{ bg: "#F0EEFE" }}
           >
             Dashboard
           </Button>
@@ -598,7 +598,7 @@ const AssetMovement = () => {
           </Button>
 
           <Button
-            bg="#1a73e8"
+            bg="#111111"
             color="white"
             size="sm"
             h="32px"
@@ -607,8 +607,8 @@ const AssetMovement = () => {
             fontSize="12px"
             fontWeight="500"
             leftIcon={<FaRedo fontSize="10px" />}
-            _hover={{ bg: "#1557b0" }}
-            _active={{ bg: "#0d47a1" }}
+            _hover={{ bg: "#262629" }}
+            _active={{ bg: "#111111" }}
             transition="background 0.1s"
             isLoading={loading}
             onClick={fetchMovements}
@@ -622,7 +622,7 @@ const AssetMovement = () => {
       <Flex
         mb="16px"
         bg="white"
-        border="1px solid #e8ecf1"
+        border="1px solid #EFEFEF"
         borderRadius="8px"
         p="12px 16px"
         align="center"
@@ -633,30 +633,30 @@ const AssetMovement = () => {
         <HStack spacing="18px" flexWrap="wrap">
           {/* Total Movements */}
           <Box>
-            <Text fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.04em">
+            <Text fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.04em">
               Total Movements
             </Text>
-            <Text fontSize="14px" fontWeight="600" color="#2c3e50" lineHeight="1.3">
+            <Text fontSize="14px" fontWeight="600" color="#161616" lineHeight="1.3">
               {summary.total_movements || 0}
             </Text>
           </Box>
 
-          <Box w="1px" h="24px" bg="#e8ecf1" />
+          <Box w="1px" h="24px" bg="#EFEFEF" />
 
           {/* Relocations */}
           <Box>
             <Flex align="center" gap="4px">
-              <Box w="4px" h="4px" borderRadius="50%" bg="#1a73e8" />
-              <Text fontSize="10px" fontWeight="600" color="#1a73e8" textTransform="uppercase">
+              <Box w="4px" h="4px" borderRadius="50%" bg="#111111" />
+              <Text fontSize="10px" fontWeight="600" color="#111111" textTransform="uppercase">
                 Relocations
               </Text>
             </Flex>
-            <Text fontSize="14px" fontWeight="600" color="#2c3e50" lineHeight="1.3">
+            <Text fontSize="14px" fontWeight="600" color="#161616" lineHeight="1.3">
               {summary.total_relocations || 0}
             </Text>
           </Box>
 
-          <Box w="1px" h="24px" bg="#e8ecf1" />
+          <Box w="1px" h="24px" bg="#EFEFEF" />
 
           {/* Initial Assigned */}
           <Box>
@@ -666,27 +666,27 @@ const AssetMovement = () => {
                 Initial Assigned
               </Text>
             </Flex>
-            <Text fontSize="14px" fontWeight="600" color="#2c3e50" lineHeight="1.3">
+            <Text fontSize="14px" fontWeight="600" color="#161616" lineHeight="1.3">
               {summary.total_initial_assignments || 0}
             </Text>
           </Box>
 
-          <Box w="1px" h="24px" bg="#e8ecf1" />
+          <Box w="1px" h="24px" bg="#EFEFEF" />
 
           {/* Bed Movements */}
           <Box>
             <Flex align="center" gap="4px">
-              <Box w="4px" h="4px" borderRadius="50%" bg="#7c3aed" />
-              <Text fontSize="10px" fontWeight="600" color="#7c3aed" textTransform="uppercase">
+              <Box w="4px" h="4px" borderRadius="50%" bg="#4A3FD1" />
+              <Text fontSize="10px" fontWeight="600" color="#4A3FD1" textTransform="uppercase">
                 Bed Moves
               </Text>
             </Flex>
-            <Text fontSize="14px" fontWeight="600" color="#2c3e50" lineHeight="1.3">
+            <Text fontSize="14px" fontWeight="600" color="#161616" lineHeight="1.3">
               {summary.total_bed_movements || 0}
             </Text>
           </Box>
 
-          <Box w="1px" h="24px" bg="#e8ecf1" />
+          <Box w="1px" h="24px" bg="#EFEFEF" />
 
           {/* Unassigned */}
           <Box>
@@ -696,19 +696,19 @@ const AssetMovement = () => {
                 Unassigned
               </Text>
             </Flex>
-            <Text fontSize="14px" fontWeight="600" color="#2c3e50" lineHeight="1.3">
+            <Text fontSize="14px" fontWeight="600" color="#161616" lineHeight="1.3">
               {summary.total_unassignments || 0}
             </Text>
           </Box>
 
-          <Box w="1px" h="24px" bg="#e8ecf1" />
+          <Box w="1px" h="24px" bg="#EFEFEF" />
 
           {/* Assets Tracked */}
           <Box>
-            <Text fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.04em">
+            <Text fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.04em">
               Assets Tracked
             </Text>
-            <Text fontSize="14px" fontWeight="600" color="#2c3e50" lineHeight="1.3">
+            <Text fontSize="14px" fontWeight="600" color="#161616" lineHeight="1.3">
               {summary.unique_assets_moved || 0}
             </Text>
           </Box>
@@ -723,7 +723,7 @@ const AssetMovement = () => {
             borderRadius="4px"
             variant={viewMode === "table" ? "solid" : "ghost"}
             bg={viewMode === "table" ? "white" : "transparent"}
-            color={viewMode === "table" ? "#1a73e8" : "#5f6368"}
+            color={viewMode === "table" ? "#111111" : "#5f6368"}
             boxShadow={viewMode === "table" ? "0 1px 2px rgba(0,0,0,0.06)" : "none"}
             fontSize="11.5px"
             fontWeight="500"
@@ -739,7 +739,7 @@ const AssetMovement = () => {
             borderRadius="4px"
             variant={viewMode === "timeline" ? "solid" : "ghost"}
             bg={viewMode === "timeline" ? "white" : "transparent"}
-            color={viewMode === "timeline" ? "#1a73e8" : "#5f6368"}
+            color={viewMode === "timeline" ? "#111111" : "#5f6368"}
             boxShadow={viewMode === "timeline" ? "0 1px 2px rgba(0,0,0,0.06)" : "none"}
             fontSize="11.5px"
             fontWeight="500"
@@ -755,7 +755,7 @@ const AssetMovement = () => {
       <Box
         mb="16px"
         bg="white"
-        border="1px solid #e8ecf1"
+        border="1px solid #EFEFEF"
         borderRadius="8px"
         p="12px 16px"
       >
@@ -770,8 +770,8 @@ const AssetMovement = () => {
               w="32px"
               h="32px"
               borderRadius="6px"
-              bg="#e8f0fe"
-              color="#1a73e8"
+              bg="#F0EEFE"
+              color="#111111"
               display="flex"
               alignItems="center"
               justifyContent="center"
@@ -780,7 +780,7 @@ const AssetMovement = () => {
               <FaCube fontSize="14px" />
             </Box>
             <Box flex="1">
-              <Text fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" mb="2px">
+              <Text fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="2px">
                 Filter by Specific Asset
               </Text>
               <Select
@@ -793,7 +793,7 @@ const AssetMovement = () => {
                 borderColor="#d0d5dd"
                 borderRadius="6px"
                 fontSize="12px"
-                color="#2c3e50"
+                color="#161616"
                 maxW={{ base: "100%", md: "460px" }}
               >
                 <option value="all">All Assets (View Entire Hospital History)</option>
@@ -836,7 +836,7 @@ const AssetMovement = () => {
           >
             <Box>
               <HStack spacing="8px">
-                <Text fontSize="13px" fontWeight="600" color="#1a73e8">
+                <Text fontSize="13px" fontWeight="600" color="#111111">
                   {selectedAssetSpotlight.asset_code}
                 </Text>
                 <Badge
@@ -853,10 +853,10 @@ const AssetMovement = () => {
                   </Badge>
                 )}
               </HStack>
-              <Text fontSize="12px" color="#2c3e50" mt="2px">
+              <Text fontSize="12px" color="#161616" mt="2px">
                 {selectedAssetSpotlight.item_name}{" "}
                 {selectedAssetSpotlight.item_code && (
-                  <Text as="span" color="#7f8c9b">
+                  <Text as="span" color="#969696">
                     ({selectedAssetSpotlight.item_code})
                   </Text>
                 )}
@@ -864,19 +864,19 @@ const AssetMovement = () => {
             </Box>
 
             <Box
-              bg="#f8f9fb"
-              border="1px solid #e8ecf1"
+              bg="#F1F1F1"
+              border="1px solid #EFEFEF"
               borderRadius="6px"
               px="12px"
               py="6px"
               minW="220px"
             >
-              <Text fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase">
+              <Text fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase">
                 Current Location
               </Text>
               <HStack spacing="5px" mt="2px">
                 <Box w="3px" h="3px" borderRadius="50%" bg="#ef4444" />
-                <Text fontSize="11.5px" fontWeight="500" color="#2c3e50">
+                <Text fontSize="11.5px" fontWeight="500" color="#161616">
                   {selectedAssetSpotlight.current_building_name ? (
                     <>
                       {selectedAssetSpotlight.current_building_name}
@@ -900,7 +900,7 @@ const AssetMovement = () => {
         gap="10px"
         align="center"
         bg="white"
-        border="1px solid #e8ecf1"
+        border="1px solid #EFEFEF"
         borderRadius="8px"
         px="14px"
         py="8px"
@@ -917,7 +917,7 @@ const AssetMovement = () => {
             onChange={(e) => setSearchTerm(e.target.value)}
             variant="unstyled"
             fontSize="12.5px"
-            color="#2c3e50"
+            color="#161616"
             _placeholder={{ color: "#b0b8c4" }}
           />
           {searchTerm && (
@@ -926,8 +926,8 @@ const AssetMovement = () => {
               w="16px"
               h="16px"
               borderRadius="4px"
-              bg="#e8ecf1"
-              color="#7f8c9b"
+              bg="#EFEFEF"
+              color="#969696"
               fontSize="10px"
               fontWeight="700"
               display="flex"
@@ -946,7 +946,7 @@ const AssetMovement = () => {
           )}
         </Flex>
 
-        <Box w="1px" h="20px" bg="#e8ecf1" flexShrink={0} display={{ base: "none", sm: "block" }} />
+        <Box w="1px" h="20px" bg="#EFEFEF" flexShrink={0} display={{ base: "none", sm: "block" }} />
 
         {/* Movement Type Filter */}
         <Select
@@ -959,8 +959,8 @@ const AssetMovement = () => {
             setCurrentPage(1);
           }}
           fontSize="11.5px"
-          color="#2c3e50"
-          border="1px solid #e8ecf1"
+          color="#161616"
+          border="1px solid #EFEFEF"
           borderRadius="6px"
           bg="#fafbfc"
         >
@@ -981,8 +981,8 @@ const AssetMovement = () => {
             setCurrentPage(1);
           }}
           fontSize="11.5px"
-          color="#2c3e50"
-          border="1px solid #e8ecf1"
+          color="#161616"
+          border="1px solid #EFEFEF"
           borderRadius="6px"
           bg="#fafbfc"
         >
@@ -1003,8 +1003,8 @@ const AssetMovement = () => {
             setCurrentPage(1);
           }}
           fontSize="11.5px"
-          color="#2c3e50"
-          border="1px solid #e8ecf1"
+          color="#161616"
+          border="1px solid #EFEFEF"
           borderRadius="6px"
           bg="#fafbfc"
         />
@@ -1021,8 +1021,8 @@ const AssetMovement = () => {
             setCurrentPage(1);
           }}
           fontSize="11.5px"
-          color="#2c3e50"
-          border="1px solid #e8ecf1"
+          color="#161616"
+          border="1px solid #EFEFEF"
           borderRadius="6px"
           bg="#fafbfc"
         />
@@ -1042,9 +1042,9 @@ const AssetMovement = () => {
           </Button>
         )}
 
-        <Box w="1px" h="20px" bg="#e8ecf1" flexShrink={0} />
+        <Box w="1px" h="20px" bg="#EFEFEF" flexShrink={0} />
 
-        <Text fontSize="11px" color="#7f8c9b" flexShrink={0} whiteSpace="nowrap">
+        <Text fontSize="11px" color="#969696" flexShrink={0} whiteSpace="nowrap">
           {movements.length} of {totalRecords}
         </Text>
       </Flex>
@@ -1057,15 +1057,15 @@ const AssetMovement = () => {
             <Box
               w="24px"
               h="24px"
-              border="2.5px solid #e8ecf1"
-              borderTopColor="#1a73e8"
+              border="2.5px solid #EFEFEF"
+              borderTopColor="#111111"
               borderRadius="50%"
               animation="spin 0.6s linear infinite"
               sx={{
                 "@keyframes spin": { to: { transform: "rotate(360deg)" } },
               }}
             />
-            <Text fontSize="12px" color="#7f8c9b">
+            <Text fontSize="12px" color="#969696">
               Loading movement audit records…
             </Text>
           </VStack>
@@ -1077,7 +1077,7 @@ const AssetMovement = () => {
           align="center"
           py="80px"
           bg="white"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           borderRadius="8px"
         >
           <VStack spacing="12px">
@@ -1086,7 +1086,7 @@ const AssetMovement = () => {
               h="48px"
               borderRadius="12px"
               bg="#f5f7fa"
-              border="1px solid #e8ecf1"
+              border="1px solid #EFEFEF"
               display="flex"
               alignItems="center"
               justifyContent="center"
@@ -1104,7 +1104,7 @@ const AssetMovement = () => {
                 : "Location movements will appear here automatically upon assignment"}
             </Text>
             <Button
-              bg="#1a73e8"
+              bg="#111111"
               color="white"
               size="sm"
               h="30px"
@@ -1112,7 +1112,7 @@ const AssetMovement = () => {
               borderRadius="6px"
               fontSize="12px"
               fontWeight="500"
-              _hover={{ bg: "#1557b0" }}
+              _hover={{ bg: "#262629" }}
               mt="8px"
               onClick={handleResetFilters}
             >
@@ -1124,7 +1124,7 @@ const AssetMovement = () => {
         /* ── Patients.jsx Table Style ── */
         <Box
           bg="white"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           borderRadius="8px"
           overflow="hidden"
         >
@@ -1136,10 +1136,10 @@ const AssetMovement = () => {
                   pl="16px"
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                   cursor="pointer"
                   onClick={() => handleSortChange("movement_id")}
                 >
@@ -1157,10 +1157,10 @@ const AssetMovement = () => {
                   py="10px"
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                   cursor="pointer"
                   onClick={() => handleSortChange("asset_code")}
                 >
@@ -1178,10 +1178,10 @@ const AssetMovement = () => {
                   py="10px"
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                   cursor="pointer"
                   onClick={() => handleSortChange("movement_type")}
                 >
@@ -1199,10 +1199,10 @@ const AssetMovement = () => {
                   py="10px"
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                 >
                   Origin (From)
                 </Th>
@@ -1211,10 +1211,10 @@ const AssetMovement = () => {
                   py="10px"
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                 >
                   Destination (To)
                 </Th>
@@ -1223,10 +1223,10 @@ const AssetMovement = () => {
                   py="10px"
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                   cursor="pointer"
                   onClick={() => handleSortChange("created_at")}
                 >
@@ -1244,10 +1244,10 @@ const AssetMovement = () => {
                   py="10px"
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                   w="80px"
                   textAlign="center"
                 >
@@ -1259,7 +1259,7 @@ const AssetMovement = () => {
               {movements.map((m) => (
                 <Tr
                   key={m.movement_id}
-                  _hover={{ bg: "#f8f9fb" }}
+                  _hover={{ bg: "#F1F1F1" }}
                   transition="background 0.1s"
                   borderBottom="1px solid #f0f2f5"
                   cursor="pointer"
@@ -1267,7 +1267,7 @@ const AssetMovement = () => {
                 >
                   {/* ID */}
                   <Td py="10px" pl="16px">
-                    <Text fontSize="11.5px" fontWeight="600" color="#7f8c9b">
+                    <Text fontSize="11.5px" fontWeight="600" color="#969696">
                       #{m.movement_id}
                     </Text>
                   </Td>
@@ -1279,8 +1279,8 @@ const AssetMovement = () => {
                         w="28px"
                         h="28px"
                         borderRadius="6px"
-                        bg="#e8f0fe"
-                        color="#1a73e8"
+                        bg="#F0EEFE"
+                        color="#111111"
                         display="flex"
                         alignItems="center"
                         justifyContent="center"
@@ -1290,7 +1290,7 @@ const AssetMovement = () => {
                       </Box>
                       <Box>
                         <HStack spacing="6px">
-                          <Text fontSize="12.5px" fontWeight="600" color="#1a73e8" lineHeight="1.3">
+                          <Text fontSize="12.5px" fontWeight="600" color="#111111" lineHeight="1.3">
                             {m.asset_code}
                           </Text>
                           {m.is_bed && (
@@ -1302,18 +1302,18 @@ const AssetMovement = () => {
                               align="center"
                               gap="3px"
                             >
-                              <FaBed fontSize="9px" color="#7c3aed" />
-                              <Text fontSize="10px" fontWeight="600" color="#7c3aed">
+                              <FaBed fontSize="9px" color="#4A3FD1" />
+                              <Text fontSize="10px" fontWeight="600" color="#4A3FD1">
                                 Bed
                               </Text>
                             </Flex>
                           )}
                         </HStack>
-                        <Text fontSize="11px" color="#2c3e50" lineHeight="1.3" noOfLines={1}>
+                        <Text fontSize="11px" color="#161616" lineHeight="1.3" noOfLines={1}>
                           {m.item_name}
                         </Text>
                         {m.serial_number && (
-                          <Text fontSize="10px" color="#7f8c9b" lineHeight="1.2">
+                          <Text fontSize="10px" color="#969696" lineHeight="1.2">
                             SN: {m.serial_number}
                           </Text>
                         )}
@@ -1345,8 +1345,8 @@ const AssetMovement = () => {
                   {/* Destination (To) */}
                   <Td py="10px" maxW="240px">
                     <HStack spacing="4px">
-                      <Box w="3px" h="3px" borderRadius="50%" bg="#1a73e8" flexShrink={0} />
-                      <Text fontSize="12px" fontWeight="500" color="#2c3e50" lineHeight="1.3" noOfLines={2}>
+                      <Box w="3px" h="3px" borderRadius="50%" bg="#111111" flexShrink={0} />
+                      <Text fontSize="12px" fontWeight="500" color="#161616" lineHeight="1.3" noOfLines={2}>
                         {formatLocationPath(
                           m.to_building_name,
                           m.to_floor_name,
@@ -1357,7 +1357,7 @@ const AssetMovement = () => {
                       </Text>
                     </HStack>
                     {m.bed_number && (
-                      <Text fontSize="10.5px" color="#7c3aed" fontWeight="600" mt="2px">
+                      <Text fontSize="10.5px" color="#4A3FD1" fontWeight="600" mt="2px">
                         Bed: {m.bed_number}
                       </Text>
                     )}
@@ -1368,7 +1368,7 @@ const AssetMovement = () => {
                     <Text fontSize="11.5px" color="#5f6b7a" lineHeight="1.3">
                       {formatDate(m.created_at)}
                     </Text>
-                    <Text fontSize="10.5px" color="#7f8c9b" lineHeight="1.3">
+                    <Text fontSize="10.5px" color="#969696" lineHeight="1.3">
                       {m.moved_by_name ? `By: ${m.moved_by_name}` : "System"}
                     </Text>
                   </Td>
@@ -1384,9 +1384,9 @@ const AssetMovement = () => {
                           h="28px"
                           minW="28px"
                           variant="ghost"
-                          color="#7f8c9b"
+                          color="#969696"
                           borderRadius="6px"
-                          _hover={{ bg: "#e8f0fe", color: "#1a73e8" }}
+                          _hover={{ bg: "#F0EEFE", color: "#111111" }}
                           onClick={() => handleOpenDetailModal(m)}
                           aria-label="View Details"
                         />
@@ -1404,13 +1404,13 @@ const AssetMovement = () => {
           {movements.map((m, idx) => {
             const isInitial = String(m.movement_type).toUpperCase() === "INITIAL_ASSIGNMENT";
             const isUnassign = String(m.movement_type).toUpperCase() === "UNASSIGNMENT";
-            const nodeBg = isInitial ? "#16a34a" : isUnassign ? "#ea580c" : "#1a73e8";
+            const nodeBg = isInitial ? "#16a34a" : isUnassign ? "#ea580c" : "#111111";
 
             return (
               <Box
                 key={m.movement_id || idx}
                 bg="white"
-                border="1px solid #e8ecf1"
+                border="1px solid #EFEFEF"
                 borderRadius="8px"
                 p="14px 16px"
                 _hover={{ bg: "#fcfdfe" }}
@@ -1444,19 +1444,19 @@ const AssetMovement = () => {
                           align="center"
                           gap="3px"
                         >
-                          <FaBed fontSize="9px" color="#7c3aed" />
-                          <Text fontSize="10px" fontWeight="600" color="#7c3aed">
+                          <FaBed fontSize="9px" color="#4A3FD1" />
+                          <Text fontSize="10px" fontWeight="600" color="#4A3FD1">
                             Bed
                           </Text>
                         </Flex>
                       )}
-                      <Text fontSize="11px" color="#7f8c9b">
+                      <Text fontSize="11px" color="#969696">
                         Movement #{m.movement_id}
                       </Text>
                     </HStack>
                   </HStack>
 
-                  <HStack spacing="12px" fontSize="11.5px" color="#7f8c9b">
+                  <HStack spacing="12px" fontSize="11.5px" color="#969696">
                     <HStack spacing="4px">
                       <FaCalendarAlt fontSize="10px" />
                       <Text>{formatDateTime(m.created_at)}</Text>
@@ -1475,7 +1475,7 @@ const AssetMovement = () => {
                   <Flex
                     align="center"
                     bg="#fafbfc"
-                    border="1px solid #e8ecf1"
+                    border="1px solid #EFEFEF"
                     px="10px"
                     py="6px"
                     borderRadius="6px"
@@ -1483,15 +1483,15 @@ const AssetMovement = () => {
                     justify="space-between"
                   >
                     <HStack spacing="6px">
-                      <FaCube fontSize="11px" color="#1a73e8" />
-                      <Text fontSize="12px" fontWeight="600" color="#1a73e8">
+                      <FaCube fontSize="11px" color="#111111" />
+                      <Text fontSize="12px" fontWeight="600" color="#111111">
                         {m.asset_code}
                       </Text>
-                      <Text fontSize="11.5px" color="#2c3e50">
+                      <Text fontSize="11.5px" color="#161616">
                         — {m.item_name}
                       </Text>
                       {m.serial_number && (
-                        <Text fontSize="10.5px" color="#7f8c9b">
+                        <Text fontSize="10.5px" color="#969696">
                           (SN: {m.serial_number})
                         </Text>
                       )}
@@ -1500,7 +1500,7 @@ const AssetMovement = () => {
                       size="xs"
                       h="20px"
                       variant="link"
-                      color="#1a73e8"
+                      color="#111111"
                       fontSize="11px"
                       onClick={() => {
                         setSelectedAssetId(String(m.asset_id));
@@ -1517,11 +1517,11 @@ const AssetMovement = () => {
                   <Box
                     flex="1"
                     bg="#fafbfc"
-                    border="1px solid #e8ecf1"
+                    border="1px solid #EFEFEF"
                     borderRadius="6px"
                     p="10px 12px"
                   >
-                    <Text fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase">
+                    <Text fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase">
                       From Origin
                     </Text>
                     <Text fontSize="12px" color="#5f6b7a" mt="4px" fontWeight="500">
@@ -1537,15 +1537,15 @@ const AssetMovement = () => {
 
                   <Box
                     flex="1"
-                    bg="#e8f0fe"
+                    bg="#F0EEFE"
                     border="1px solid #d2e3fc"
                     borderRadius="6px"
                     p="10px 12px"
                   >
-                    <Text fontSize="10px" fontWeight="600" color="#1a73e8" textTransform="uppercase">
+                    <Text fontSize="10px" fontWeight="600" color="#111111" textTransform="uppercase">
                       To Destination
                     </Text>
-                    <Text fontSize="12px" color="#2c3e50" mt="4px" fontWeight="600">
+                    <Text fontSize="12px" color="#161616" mt="4px" fontWeight="600">
                       {formatLocationPath(
                         m.to_building_name,
                         m.to_floor_name,
@@ -1555,7 +1555,7 @@ const AssetMovement = () => {
                       )}
                     </Text>
                     {m.bed_number && (
-                      <Text fontSize="10.5px" color="#7c3aed" fontWeight="600" mt="2px">
+                      <Text fontSize="10.5px" color="#4A3FD1" fontWeight="600" mt="2px">
                         Bed: {m.bed_number}
                       </Text>
                     )}
@@ -1564,7 +1564,7 @@ const AssetMovement = () => {
 
                 {/* Reason Footer */}
                 <Flex justify="space-between" align="center" pt="6px">
-                  <Text fontSize="11px" color="#7f8c9b">
+                  <Text fontSize="11px" color="#969696">
                     <Text as="span" fontWeight="600" color="#5f6b7a">
                       Reason:
                     </Text>{" "}
@@ -1574,7 +1574,7 @@ const AssetMovement = () => {
                     size="xs"
                     h="22px"
                     variant="link"
-                    color="#1a73e8"
+                    color="#111111"
                     fontSize="11px"
                     onClick={() => handleOpenDetailModal(m)}
                   >
@@ -1594,29 +1594,29 @@ const AssetMovement = () => {
           align="center"
           mt="16px"
           pt="12px"
-          borderTop="1px solid #e8ecf1"
+          borderTop="1px solid #EFEFEF"
           flexWrap="wrap"
           gap="10px"
         >
           <HStack spacing="12px">
-            <Text fontSize="11.5px" color="#7f8c9b">
+            <Text fontSize="11.5px" color="#969696">
               Showing{" "}
-              <Text as="span" fontWeight="600" color="#2c3e50">
+              <Text as="span" fontWeight="600" color="#161616">
                 {(currentPage - 1) * pageSize + 1}
               </Text>{" "}
               –{" "}
-              <Text as="span" fontWeight="600" color="#2c3e50">
+              <Text as="span" fontWeight="600" color="#161616">
                 {Math.min(currentPage * pageSize, totalRecords)}
               </Text>{" "}
               of{" "}
-              <Text as="span" fontWeight="600" color="#2c3e50">
+              <Text as="span" fontWeight="600" color="#161616">
                 {totalRecords}
               </Text>{" "}
               records
             </Text>
 
             <HStack spacing="4px">
-              <Text fontSize="11px" color="#7f8c9b">
+              <Text fontSize="11px" color="#969696">
                 Per page:
               </Text>
               <Select
@@ -1657,7 +1657,7 @@ const AssetMovement = () => {
             >
               Previous
             </Button>
-            <Text fontSize="11px" fontWeight="600" color="#2c3e50" px="6px">
+            <Text fontSize="11px" fontWeight="600" color="#161616" px="6px">
               Page {currentPage} of {totalPages}
             </Text>
             <Button
@@ -1682,14 +1682,14 @@ const AssetMovement = () => {
       {/* ── Movement Details Dialog Modal (Patients.jsx DialogModal style) ── */}
       <Modal isOpen={detailModal.isOpen} onClose={detailModal.onClose} size="md" isCentered>
         <ModalOverlay bg="blackAlpha.300" backdropFilter="blur(2px)" />
-        <ModalContent borderRadius="8px" border="1px solid #e8ecf1">
+        <ModalContent borderRadius="8px" border="1px solid #EFEFEF">
           <ModalHeader
-            borderBottom="1px solid #e8ecf1"
+            borderBottom="1px solid #EFEFEF"
             py="12px"
             px="16px"
             fontSize="14px"
             fontWeight="600"
-            color="#2c3e50"
+            color="#161616"
           >
             Movement Audit Record #{activeMovement?.movement_id}
           </ModalHeader>
@@ -1698,18 +1698,18 @@ const AssetMovement = () => {
             {activeMovement && (
               <VStack spacing="14px" align="stretch">
                 {/* Status Row */}
-                <Flex justify="space-between" align="center" bg="#fafbfc" p="10px 12px" borderRadius="6px" border="1px solid #e8ecf1">
+                <Flex justify="space-between" align="center" bg="#fafbfc" p="10px 12px" borderRadius="6px" border="1px solid #EFEFEF">
                   <Box>
-                    <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">
+                    <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">
                       Classification
                     </Text>
                     <Box mt="2px">{renderMovementTypeBadge(activeMovement.movement_type)}</Box>
                   </Box>
                   <Box textAlign="right">
-                    <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">
+                    <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">
                       Timestamp
                     </Text>
-                    <Text fontSize="12px" fontWeight="500" color="#2c3e50" mt="2px">
+                    <Text fontSize="12px" fontWeight="500" color="#161616" mt="2px">
                       {formatDateTime(activeMovement.created_at)}
                     </Text>
                   </Box>
@@ -1717,10 +1717,10 @@ const AssetMovement = () => {
 
                 {/* Asset Details */}
                 <Box>
-                  <Text fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" mb="4px">
+                  <Text fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">
                     Asset Information
                   </Text>
-                  <Box border="1px solid #e8ecf1" borderRadius="6px" p="10px 12px" bg="white">
+                  <Box border="1px solid #EFEFEF" borderRadius="6px" p="10px 12px" bg="white">
                     <ModalFieldRow label="Asset Code" value={activeMovement.asset_code} isHighlight />
                     <ModalFieldRow label="Item Name" value={activeMovement.item_name} />
                     <ModalFieldRow label="Item Code" value={activeMovement.item_code} />
@@ -1731,10 +1731,10 @@ const AssetMovement = () => {
 
                 {/* Origin Location */}
                 <Box>
-                  <Text fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" mb="4px">
+                  <Text fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">
                     Source / Origin Location
                   </Text>
-                  <Box border="1px solid #e8ecf1" borderRadius="6px" p="10px 12px" bg="#fafbfc">
+                  <Box border="1px solid #EFEFEF" borderRadius="6px" p="10px 12px" bg="#fafbfc">
                     <ModalFieldRow label="Level" value={activeMovement.from_location_level || "Initial"} />
                     <ModalFieldRow label="Building" value={activeMovement.from_building_name} />
                     <ModalFieldRow label="Floor" value={activeMovement.from_floor_name} />
@@ -1745,10 +1745,10 @@ const AssetMovement = () => {
 
                 {/* Destination Location */}
                 <Box>
-                  <Text fontSize="11px" fontWeight="600" color="#1a73e8" textTransform="uppercase" mb="4px">
+                  <Text fontSize="11px" fontWeight="600" color="#111111" textTransform="uppercase" mb="4px">
                     Destination Location
                   </Text>
-                  <Box border="1px solid #d2e3fc" borderRadius="6px" p="10px 12px" bg="#e8f0fe">
+                  <Box border="1px solid #d2e3fc" borderRadius="6px" p="10px 12px" bg="#F0EEFE">
                     <ModalFieldRow label="Level" value={activeMovement.to_location_level || "Room Level"} />
                     <ModalFieldRow label="Building" value={activeMovement.to_building_name} />
                     <ModalFieldRow label="Floor" value={activeMovement.to_floor_name} />
@@ -1761,15 +1761,15 @@ const AssetMovement = () => {
                 </Box>
 
                 {/* Notes & Mover */}
-                <Box border="1px solid #e8ecf1" borderRadius="6px" p="10px 12px" bg="white">
+                <Box border="1px solid #EFEFEF" borderRadius="6px" p="10px 12px" bg="white">
                   <ModalFieldRow label="Moved By Employee" value={activeMovement.moved_by_name || "System"} />
                   <ModalFieldRow label="Reason / Notes" value={activeMovement.reason} />
                 </Box>
               </VStack>
             )}
           </ModalBody>
-          <ModalFooter borderTop="1px solid #e8ecf1" py="10px" px="16px">
-            <Button size="sm" h="30px" bg="#1a73e8" color="white" _hover={{ bg: "#1557b0" }} fontSize="12px" onClick={detailModal.onClose}>
+          <ModalFooter borderTop="1px solid #EFEFEF" py="10px" px="16px">
+            <Button size="sm" h="30px" bg="#111111" color="white" _hover={{ bg: "#262629" }} fontSize="12px" onClick={detailModal.onClose}>
               Close
             </Button>
           </ModalFooter>

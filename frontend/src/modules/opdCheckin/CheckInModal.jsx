@@ -59,14 +59,14 @@ var PaymentModal = function ({
 
   var inputStyles = {
     bg: "#fafbfc",
-    border: "1px solid #e8ecf1",
+    border: "1px solid #EFEFEF",
     borderRadius: "6px",
     fontSize: "13px",
-    color: "#2c3e50",
+    color: "#161616",
     h: "34px",
     _hover: { borderColor: "#d0d5dd" },
     _focus: {
-      borderColor: "#1a73e8",
+      borderColor: "#111111",
       boxShadow: "0 0 0 2px rgba(26,115,232,0.12)",
       bg: "white",
     },
@@ -81,20 +81,20 @@ var PaymentModal = function ({
               py="10px"
               bg="#f8f9fb"
               borderRadius="8px"
-              border="1px solid #e8ecf1"
+              border="1px solid #EFEFEF"
               justify="space-between"
               w="100%"
             >
-              <Text fontSize="12px" color="#7f8c9b" fontWeight="500">
+              <Text fontSize="12px" color="#969696" fontWeight="500">
                 Total Amount
               </Text>
-              <Text fontSize="16px" fontWeight="600" color="#1a73e8">
+              <Text fontSize="16px" fontWeight="600" color="#111111">
                 ₹{totalAmount.toFixed(2)}
               </Text>
             </Flex>
 
             <FormControl isRequired>
-              <FormLabel fontSize="11.5px" fontWeight="500" color="#7f8c9b" mb="6px">
+              <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">
                 Payment Mode
               </FormLabel>
               <Select
@@ -114,7 +114,7 @@ var PaymentModal = function ({
             </FormControl>
 
             <FormControl>
-              <FormLabel fontSize="11.5px" fontWeight="500" color="#7f8c9b" mb="6px">
+              <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">
                 Reference (Optional)
               </FormLabel>
               <Input
@@ -128,7 +128,7 @@ var PaymentModal = function ({
             </FormControl>
 
             <FormControl>
-              <FormLabel fontSize="11.5px" fontWeight="500" color="#7f8c9b" mb="6px">
+              <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">
                 Currency
               </FormLabel>
               <Select
@@ -150,7 +150,7 @@ var PaymentModal = function ({
         <Flex
           px="20px"
           py="12px"
-          borderTop="1px solid #e8ecf1"
+          borderTop="1px solid #EFEFEF"
           justify="flex-end"
           gap="8px"
         >
@@ -310,14 +310,14 @@ var CheckInModal = function ({
 
   var inputStyles = {
     bg: "#fafbfc",
-    border: "1px solid #e8ecf1",
+    border: "1px solid #EFEFEF",
     borderRadius: "6px",
     fontSize: "13px",
-    color: "#2c3e50",
+    color: "#161616",
     h: "34px",
     _hover: { borderColor: "#d0d5dd" },
     _focus: {
-      borderColor: "#1a73e8",
+      borderColor: "#111111",
       boxShadow: "0 0 0 2px rgba(26,115,232,0.12)",
       bg: "white",
     },
@@ -325,13 +325,13 @@ var CheckInModal = function ({
 
   var textAreaStyles = {
     bg: "#fafbfc",
-    border: "1px solid #e8ecf1",
+    border: "1px solid #EFEFEF",
     borderRadius: "6px",
     fontSize: "13px",
-    color: "#2c3e50",
+    color: "#161616",
     _hover: { borderColor: "#d0d5dd" },
     _focus: {
-      borderColor: "#1a73e8",
+      borderColor: "#111111",
       boxShadow: "0 0 0 2px rgba(26,115,232,0.12)",
       bg: "white",
     },
@@ -634,8 +634,8 @@ var CheckInModal = function ({
           <Box py="40px">
             <Flex justify="center" align="center">
               <VStack spacing={3}>
-                <Box w="24px" h="24px" border="2.5px solid #e8ecf1" borderTopColor="#1a73e8" borderRadius="50%" animation="cspin 0.6s linear infinite" sx={{ "@keyframes cspin": { to: { transform: "rotate(360deg)" } } }} />
-                <Text fontSize="12px" color="#7f8c9b">Loading patient information…</Text>
+                <Box w="24px" h="24px" border="2.5px solid #EFEFEF" borderTopColor="#111111" borderRadius="50%" animation="cspin 0.6s linear infinite" sx={{ "@keyframes cspin": { to: { transform: "rotate(360deg)" } } }} />
+                <Text fontSize="12px" color="#969696">Loading patient information…</Text>
               </VStack>
             </Flex>
           </Box>
@@ -645,7 +645,7 @@ var CheckInModal = function ({
 
   var sectionLabel = function (label) {
     return (
-      <Text fontSize="10px" fontWeight="600" color="#b0b8c4" textTransform="uppercase" letterSpacing="0.08em" mb="8px" pb="8px" borderBottom="1px solid #e8ecf1">
+      <Text fontSize="10px" fontWeight="600" color="#b0b8c4" textTransform="uppercase" letterSpacing="0.08em" mb="8px" pb="8px" borderBottom="1px solid #EFEFEF">
         {label}
       </Text>
     );
@@ -658,7 +658,7 @@ var CheckInModal = function ({
           <Flex
             px="24px"
             py="16px"
-            borderBottom="1px solid #e8ecf1"
+            borderBottom="1px solid #EFEFEF"
             align="center"
             gap="14px"
             flexShrink={0}
@@ -666,15 +666,15 @@ var CheckInModal = function ({
             <Avatar
               size="sm"
               name={getPatientFullName(selectedPatient)}
-              bg="#1a73e8"
+              bg="#111111"
               color="white"
               flexShrink={0}
             />
             <Box flex="1" minW="0">
-              <Text fontSize="15px" fontWeight="600" color="#2c3e50" lineHeight="1.3" noOfLines={1}>
+              <Text fontSize="15px" fontWeight="600" color="#161616" lineHeight="1.3" noOfLines={1}>
                 {isFollowUp ? "Follow-up" : selectedAppointment ? "Appointment Check-in" : "Patient Check-in"}
               </Text>
-              <Text fontSize="11px" color="#7f8c9b" lineHeight="1.3" mt="2px">
+              <Text fontSize="11px" color="#969696" lineHeight="1.3" mt="2px">
                 {getPatientFullName(selectedPatient)} · UMR {selectedPatient.umr_no || selectedPatient.patient_id}
               </Text>
             </Box>
@@ -708,20 +708,20 @@ var CheckInModal = function ({
                 py="10px"
                 bg="#f8f9fb"
                 borderRadius="8px"
-                border="1px solid #e8ecf1"
+                border="1px solid #EFEFEF"
                 align="center"
                 wrap="wrap"
               >
                 {selectedPatient.age && (
                   <Flex align="center" gap="6px">
                     <Text fontSize="10px" color="#b0b8c4" fontWeight="600" textTransform="uppercase" letterSpacing="0.04em">Age</Text>
-                    <Text fontSize="12px" color="#2c3e50" fontWeight="500">{selectedPatient.age}</Text>
+                    <Text fontSize="12px" color="#161616" fontWeight="500">{selectedPatient.age}</Text>
                   </Flex>
                 )}
                 {selectedPatient.gender && (
                   <Flex align="center" gap="6px">
                     <Text fontSize="10px" color="#b0b8c4" fontWeight="600" textTransform="uppercase" letterSpacing="0.04em">Gender</Text>
-                    <Text fontSize="12px" color="#2c3e50" fontWeight="500">{selectedPatient.gender}</Text>
+                    <Text fontSize="12px" color="#161616" fontWeight="500">{selectedPatient.gender}</Text>
                   </Flex>
                 )}
                 {selectedPatient.blood_group && (
@@ -736,13 +736,13 @@ var CheckInModal = function ({
                 {selectedPatient.phone_number && (
                   <Flex align="center" gap="6px">
                     <Text fontSize="10px" color="#b0b8c4" fontWeight="600" textTransform="uppercase" letterSpacing="0.04em">Phone</Text>
-                    <Text fontSize="12px" color="#2c3e50">{selectedPatient.phone_number || selectedPatient.phone}</Text>
+                    <Text fontSize="12px" color="#161616">{selectedPatient.phone_number || selectedPatient.phone}</Text>
                   </Flex>
                 )}
                 {selectedPatient.emergency_contact_no && (
                   <Flex align="center" gap="6px">
                     <Text fontSize="10px" color="#b0b8c4" fontWeight="600" textTransform="uppercase" letterSpacing="0.04em">Emergency</Text>
-                    <Text fontSize="12px" color="#2c3e50">{selectedPatient.emergency_contact_no}</Text>
+                    <Text fontSize="12px" color="#161616">{selectedPatient.emergency_contact_no}</Text>
                   </Flex>
                 )}
               </Flex>
@@ -798,7 +798,7 @@ var CheckInModal = function ({
               {/* Chief Complaint */}
               {sectionLabel("Check-in Details")}
               <FormControl isRequired>
-                <FormLabel fontSize="11.5px" fontWeight="500" color="#7f8c9b" mb="6px">Chief Complaint</FormLabel>
+                <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">Chief Complaint</FormLabel>
                 <Textarea
                   value={chiefComplaint}
                   onChange={function (e) { setChiefComplaint(e.target.value); }}
@@ -810,7 +810,7 @@ var CheckInModal = function ({
 
               <SimpleGrid columns={{ base: 1, md: 2 }} spacing="12px">
                 <FormControl isRequired>
-                  <FormLabel fontSize="11.5px" fontWeight="500" color="#7f8c9b" mb="6px">Department</FormLabel>
+                  <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">Department</FormLabel>
                   <Select
                     value={departmentName}
                     onChange={function (e) { handleDepartmentChange(e.target.value); }}
@@ -827,11 +827,11 @@ var CheckInModal = function ({
                 </FormControl>
 
                 <FormControl>
-                  <FormLabel fontSize="11.5px" fontWeight="500" color="#7f8c9b" mb="6px">Doctor</FormLabel>
+                  <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">Doctor</FormLabel>
                   {loadingDoctors ? (
-                    <Flex h="34px" align="center" px="10px" bg="#fafbfc" border="1px solid #e8ecf1" borderRadius="6px">
-                      <Box w="14px" h="14px" border="2px solid #e8ecf1" borderTopColor="#1a73e8" borderRadius="50%" animation="cspin 0.6s linear infinite" sx={{ "@keyframes cspin": { to: { transform: "rotate(360deg)" } } }} />
-                      <Text fontSize="11px" color="#7f8c9b" ml="8px">Loading…</Text>
+                    <Flex h="34px" align="center" px="10px" bg="#fafbfc" border="1px solid #EFEFEF" borderRadius="6px">
+                      <Box w="14px" h="14px" border="2px solid #EFEFEF" borderTopColor="#111111" borderRadius="50%" animation="cspin 0.6s linear infinite" sx={{ "@keyframes cspin": { to: { transform: "rotate(360deg)" } } }} />
+                      <Text fontSize="11px" color="#969696" ml="8px">Loading…</Text>
                     </Flex>
                   ) : departmentDoctors.length > 0 || selectedAppointment ? (
                     <Select
@@ -853,7 +853,7 @@ var CheckInModal = function ({
                       })}
                     </Select>
                   ) : (
-                    <Flex h="34px" align="center" px="10px" bg="#fafbfc" border="1px solid #e8ecf1" borderRadius="6px">
+                    <Flex h="34px" align="center" px="10px" bg="#fafbfc" border="1px solid #EFEFEF" borderRadius="6px">
                       <Text fontSize="11px" color="#b0b8c4">{departmentName ? "No doctors found" : "Select department first"}</Text>
                     </Flex>
                   )}
@@ -863,7 +863,7 @@ var CheckInModal = function ({
               {employeeId && (
                 <Flex align="center" gap="8px" px="2px">
                   <Box w="5px" h="5px" borderRadius="50%" bg="#27ae60" />
-                  <Text fontSize="11px" color="#7f8c9b">Employee ID: {employeeId}</Text>
+                  <Text fontSize="11px" color="#969696">Employee ID: {employeeId}</Text>
                 </Flex>
               )}
 
@@ -873,12 +873,12 @@ var CheckInModal = function ({
                   p="14px"
                   bg="#f8f9fb"
                   borderRadius="8px"
-                  border="1px solid #e8ecf1"
+                  border="1px solid #EFEFEF"
                 >
                   <Flex justify="space-between" align="center" mb="10px">
                     <Flex align="center" gap="6px">
-                      <Box w="6px" h="6px" borderRadius="50%" bg="#1a73e8" />
-                      <Text fontSize="11.5px" fontWeight="600" color="#2c3e50">
+                      <Box w="6px" h="6px" borderRadius="50%" bg="#111111" />
+                      <Text fontSize="11.5px" fontWeight="600" color="#161616">
                         Doctor's Today Time Slots
                       </Text>
                     </Flex>
@@ -891,7 +891,7 @@ var CheckInModal = function ({
                           </Text>
                         </Flex>
                         <Flex bg="#f1f5f9" borderRadius="4px" px="6px" py="1px" align="center" gap="3px">
-                          <Text fontSize="10px" color="#64748b">
+                          <Text fontSize="10px" color="#969696">
                             {doctorSlots.length} Total
                           </Text>
                         </Flex>
@@ -904,13 +904,13 @@ var CheckInModal = function ({
                       <Box
                         w="14px"
                         h="14px"
-                        border="2px solid #e8ecf1"
-                        borderTopColor="#1a73e8"
+                        border="2px solid #EFEFEF"
+                        borderTopColor="#111111"
                         borderRadius="50%"
                         animation="cspin 0.6s linear infinite"
                         sx={{ "@keyframes cspin": { to: { transform: "rotate(360deg)" } } }}
                       />
-                      <Text fontSize="11px" color="#7f8c9b">Fetching doctor's today slots…</Text>
+                      <Text fontSize="11px" color="#969696">Fetching doctor's today slots…</Text>
                     </Flex>
                   ) : doctorSlots.length > 0 ? (
                     <Box>
@@ -944,9 +944,9 @@ var CheckInModal = function ({
                               border="1px solid"
                               borderColor={
                                 isSelected
-                                  ? "#1a73e8"
+                                  ? "#111111"
                                   : isAvailable
-                                  ? "#e2e8f0"
+                                  ? "#E5E5E5"
                                   : "#f1f5f9"
                               }
                               bg={
@@ -954,7 +954,7 @@ var CheckInModal = function ({
                                   ? "#eff6ff"
                                   : isAvailable
                                   ? "white"
-                                  : "#f8fafc"
+                                  : "#F1F1F1"
                               }
                               opacity={isAvailable ? 1 : 0.6}
                               cursor={isAvailable ? "pointer" : "not-allowed"}
@@ -964,7 +964,7 @@ var CheckInModal = function ({
                                   ? { borderColor: "#93c5fd", bg: "#f0f7ff" }
                                   : {}
                               }
-                              boxShadow={isSelected ? "0 0 0 1px #1a73e8" : "none"}
+                              boxShadow={isSelected ? "0 0 0 1px #111111" : "none"}
                             >
                               <Flex justify="space-between" align="center" mb="2px">
                                 <Text fontSize="10px" fontWeight="600" color={isSelected ? "#1d4ed8" : isAvailable ? "#475569" : "#94a3b8"}>
@@ -984,7 +984,7 @@ var CheckInModal = function ({
                                   {isSelected ? "Selected ✓" : slot.status}
                                 </Text>
                               </Flex>
-                              <Text fontSize="11px" fontWeight={isSelected ? "600" : "500"} color={isSelected ? "#1e40af" : isAvailable ? "#1e293b" : "#94a3b8"}>
+                              <Text fontSize="11px" fontWeight={isSelected ? "600" : "500"} color={isSelected ? "#1e40af" : isAvailable ? "#161616" : "#94a3b8"}>
                                 {timeRange}
                               </Text>
                             </Box>
@@ -993,15 +993,15 @@ var CheckInModal = function ({
                       </SimpleGrid>
                       {selectedSlotTime && (
                         <Flex mt="8px" align="center" gap="6px" px="2px">
-                          <Box w="5px" h="5px" borderRadius="50%" bg="#1a73e8" />
-                          <Text fontSize="11px" color="#1a73e8" fontWeight="600">
+                          <Box w="5px" h="5px" borderRadius="50%" bg="#111111" />
+                          <Text fontSize="11px" color="#111111" fontWeight="600">
                             Selected Slot: #{selectedSlotNo} ({selectedSlotTime})
                           </Text>
                         </Flex>
                       )}
                     </Box>
                   ) : (
-                    <Flex p="10px" bg="white" borderRadius="6px" border="1px dashed #e2e8f0" align="center" justify="center">
+                    <Flex p="10px" bg="white" borderRadius="6px" border="1px dashed #E5E5E5" align="center" justify="center">
                       <Text fontSize="11px" color="#94a3b8">
                         No shifts/slots configured for this doctor today.
                       </Text>
@@ -1029,7 +1029,7 @@ var CheckInModal = function ({
               )}
 
               <FormControl>
-                <FormLabel fontSize="11.5px" fontWeight="500" color="#7f8c9b" mb="6px">Notes</FormLabel>
+                <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">Notes</FormLabel>
                 <Textarea
                   value={notes}
                   onChange={function (e) { setNotes(e.target.value); }}
@@ -1044,12 +1044,12 @@ var CheckInModal = function ({
                 {sectionLabel("Medical Info")}
                 <SimpleGrid columns={{ base: 1, md: 2 }} spacing="12px">
                   <Flex justify="space-between" py="6px" borderBottom="1px solid #f0f2f5">
-                    <Text fontSize="11.5px" fontWeight="500" color="#7f8c9b" mb="0">Blood Group</Text>
-                    <Text fontSize="12px" color="#2c3e50">{selectedPatient.blood_group || "—"}</Text>
+                    <Text fontSize="11.5px" fontWeight="500" color="#969696" mb="0">Blood Group</Text>
+                    <Text fontSize="12px" color="#161616">{selectedPatient.blood_group || "—"}</Text>
                   </Flex>
                   <Flex justify="space-between" py="6px" borderBottom="1px solid #f0f2f5">
-                    <Text fontSize="11.5px" fontWeight="500" color="#7f8c9b" mb="0">Allergies</Text>
-                    <Text fontSize="12px" color="#2c3e50" noOfLines={1}>{selectedPatient.allergies || "—"}</Text>
+                    <Text fontSize="11.5px" fontWeight="500" color="#969696" mb="0">Allergies</Text>
+                    <Text fontSize="12px" color="#161616" noOfLines={1}>{selectedPatient.allergies || "—"}</Text>
                   </Flex>
                 </SimpleGrid>
               </Box>
@@ -1058,7 +1058,7 @@ var CheckInModal = function ({
               <Box mt="4px">
                 {sectionLabel("Referral")}
                 <FormControl mb="10px">
-                  <FormLabel fontSize="11.5px" fontWeight="500" color="#7f8c9b" mb="6px">Do you have any referrals?</FormLabel>
+                  <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">Do you have any referrals?</FormLabel>
                   <RadioGroup value={referralRequired} onChange={setReferralRequired}>
                     <Stack direction="row" spacing="16px">
                       <Radio value="no" colorScheme="blue">No</Radio>
@@ -1070,7 +1070,7 @@ var CheckInModal = function ({
                 {referralRequired === "yes" && (
                   <>
                     <FormControl mb="10px">
-                      <FormLabel fontSize="11.5px" fontWeight="500" color="#7f8c9b" mb="6px">Referral Type</FormLabel>
+                      <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">Referral Type</FormLabel>
                       <RadioGroup value={referralType} onChange={handleReferralTypeChange}>
                         <Stack direction="row" spacing="16px">
                           <Radio value="external" colorScheme="blue">External Hospital</Radio>
@@ -1080,26 +1080,26 @@ var CheckInModal = function ({
                     </FormControl>
 
                     {referralType === "external" && (
-                      <Box bg="#fafbfc" borderRadius="8px" border="1px solid #e8ecf1" p="14px">
+                      <Box bg="#fafbfc" borderRadius="8px" border="1px solid #EFEFEF" p="14px">
                         <SimpleGrid columns={{ base: 1, md: 2 }} spacing="12px">
                           <FormControl isRequired>
-                            <FormLabel fontSize="11.5px" fontWeight="500" color="#7f8c9b" mb="6px">Physician Name</FormLabel>
+                            <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">Physician Name</FormLabel>
                             <Input value={referralData.referring_physician_name} onChange={function (e) { setReferralData(function (p) { return Object.assign({}, p, { referring_physician_name: e.target.value }); }); }} placeholder="Dr. Name" sx={inputStyles} />
                           </FormControl>
                           <FormControl>
-                            <FormLabel fontSize="11.5px" fontWeight="500" color="#7f8c9b" mb="6px">Hospital</FormLabel>
+                            <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">Hospital</FormLabel>
                             <Input value={referralData.referring_hospital_name} onChange={function (e) { setReferralData(function (p) { return Object.assign({}, p, { referring_hospital_name: e.target.value }); }); }} placeholder="Hospital name" sx={inputStyles} />
                           </FormControl>
                           <FormControl isRequired>
-                            <FormLabel fontSize="11.5px" fontWeight="500" color="#7f8c9b" mb="6px">Phone</FormLabel>
+                            <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">Phone</FormLabel>
                             <Input value={referralData.physician_phone_number} onChange={function (e) { setReferralData(function (p) { return Object.assign({}, p, { physician_phone_number: e.target.value }); }); }} placeholder="+91…" sx={inputStyles} />
                           </FormControl>
                           <FormControl>
-                            <FormLabel fontSize="11.5px" fontWeight="500" color="#7f8c9b" mb="6px">Email</FormLabel>
+                            <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">Email</FormLabel>
                             <Input value={referralData.physician_email} onChange={function (e) { setReferralData(function (p) { return Object.assign({}, p, { physician_email: e.target.value }); }); }} placeholder="email" sx={inputStyles} />
                           </FormControl>
                           <FormControl>
-                            <FormLabel fontSize="11.5px" fontWeight="500" color="#7f8c9b" mb="6px">Priority</FormLabel>
+                            <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">Priority</FormLabel>
                             <Select value={referralData.priority} onChange={function (e) { setReferralData(function (p) { return Object.assign({}, p, { priority: e.target.value }); }); }} sx={inputStyles}>
                               <option value="routine">Routine</option>
                               <option value="urgent">Urgent</option>
@@ -1107,12 +1107,12 @@ var CheckInModal = function ({
                             </Select>
                           </FormControl>
                           <FormControl>
-                            <FormLabel fontSize="11.5px" fontWeight="500" color="#7f8c9b" mb="6px">Reason</FormLabel>
+                            <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">Reason</FormLabel>
                             <Input value={referralData.reason_for_referral} onChange={function (e) { setReferralData(function (p) { return Object.assign({}, p, { reason_for_referral: e.target.value }); }); }} placeholder="Reason…" sx={inputStyles} />
                           </FormControl>
                         </SimpleGrid>
                         <FormControl mt="10px">
-                          <FormLabel fontSize="11.5px" fontWeight="500" color="#7f8c9b" mb="6px">Additional Notes</FormLabel>
+                          <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">Additional Notes</FormLabel>
                           <Textarea value={referralData.additional_notes} onChange={function (e) { setReferralData(function (p) { return Object.assign({}, p, { additional_notes: e.target.value }); }); }} placeholder="Notes…" rows={2} sx={textAreaStyles} />
                         </FormControl>
                       </Box>
@@ -1120,11 +1120,11 @@ var CheckInModal = function ({
 
                     {referralType === "internal" && (
                       <VStack spacing="12px" align="stretch">
-                        <Box bg="#fafbfc" borderRadius="8px" border="1px solid #e8ecf1" p="14px">
+                        <Box bg="#fafbfc" borderRadius="8px" border="1px solid #EFEFEF" p="14px">
                           <Text fontSize="11px" fontWeight="600" color="#5f6b7a" mb="10px">Add Internal Referral</Text>
                           <SimpleGrid columns={{ base: 1, md: 2 }} spacing="12px">
                             <FormControl isRequired>
-                              <FormLabel fontSize="11.5px" fontWeight="500" color="#7f8c9b" mb="6px">Department</FormLabel>
+                              <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">Department</FormLabel>
                               <Select value={currentInternalReferral.department} onChange={function (e) { handleInternalDepartmentChange(e.target.value); }} placeholder="Select" sx={inputStyles}>
                                 {departments.filter(function (d) { return d.is_active; }).map(function (dept) {
                                   return <option key={dept.dept_id} value={dept.department}>{dept.department}</option>;
@@ -1132,7 +1132,7 @@ var CheckInModal = function ({
                               </Select>
                             </FormControl>
                             <FormControl isRequired>
-                              <FormLabel fontSize="11.5px" fontWeight="500" color="#7f8c9b" mb="6px">Doctor</FormLabel>
+                              <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">Doctor</FormLabel>
                               <Select value={currentInternalReferral.emp_id} onChange={function (e) { handleInternalDoctorSelect(e.target.value); }} placeholder="Select" isDisabled={!currentInternalReferral.department} sx={inputStyles}>
                                 {doctors.filter(function (doc) { return doc.department === currentInternalReferral.department; }).map(function (doctor) {
                                   return <option key={doctor.employee_id} value={doctor.employee_id}>{"Dr. " + doctor.first_name + " " + doctor.last_name}</option>;
@@ -1141,7 +1141,7 @@ var CheckInModal = function ({
                             </FormControl>
                           </SimpleGrid>
                           <FormControl mt="10px">
-                            <FormLabel fontSize="11.5px" fontWeight="500" color="#7f8c9b" mb="6px">Notes</FormLabel>
+                            <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">Notes</FormLabel>
                             <Input value={currentInternalReferral.notes} onChange={function (e) { setCurrentInternalReferral(function (p) { return Object.assign({}, p, { notes: e.target.value }); }); }} placeholder="Referral notes…" sx={inputStyles} />
                           </FormControl>
                           <Button size="sm" h="28px" mt="8px" variant="outline" borderRadius="6px" fontSize="11.5px" fontWeight="500" borderColor="#d0d5dd" color="#5f6b7a" _hover={{ bg: "#f5f7fa" }} onClick={addInternalReferral} isDisabled={!currentInternalReferral.department || !currentInternalReferral.emp_id}>
@@ -1153,10 +1153,10 @@ var CheckInModal = function ({
                           <VStack spacing="6px" align="stretch">
                             {internalReferrals.map(function (referral) {
                               return (
-                                <Flex key={referral.id} px="12px" py="8px" bg="#f8f9fb" borderRadius="6px" border="1px solid #e8ecf1" align="center" justify="space-between">
+                                <Flex key={referral.id} px="12px" py="8px" bg="#f8f9fb" borderRadius="6px" border="1px solid #EFEFEF" align="center" justify="space-between">
                                   <Box>
-                                    <Text fontSize="12px" fontWeight="500" color="#2c3e50">{referral.department}</Text>
-                                    <Text fontSize="11px" color="#7f8c9b">{referral.doctor_name}</Text>
+                                    <Text fontSize="12px" fontWeight="500" color="#161616">{referral.department}</Text>
+                                    <Text fontSize="11px" color="#969696">{referral.doctor_name}</Text>
                                   </Box>
                                   <CloseButton size="sm" onClick={function () { removeInternalReferral(referral.id); }} />
                                 </Flex>
@@ -1192,7 +1192,7 @@ var CheckInModal = function ({
           <Flex
             px="24px"
             py="14px"
-            borderTop="1px solid #e8ecf1"
+            borderTop="1px solid #EFEFEF"
             justify="flex-end"
             gap="10px"
             flexShrink={0}
@@ -1213,7 +1213,7 @@ var CheckInModal = function ({
               Cancel
             </Button>
             <Button
-              bg={selectedAppointment ? "#16a34a" : "#1a73e8"}
+              bg={selectedAppointment ? "#16a34a" : "#111111"}
               color="white"
               size="sm"
               h="32px"
@@ -1221,8 +1221,8 @@ var CheckInModal = function ({
               borderRadius="6px"
               fontSize="12px"
               fontWeight="500"
-              _hover={{ bg: selectedAppointment ? "#15803d" : "#1557b0" }}
-              _active={{ bg: selectedAppointment ? "#166534" : "#0d47a1" }}
+              _hover={{ bg: selectedAppointment ? "#15803d" : "#262629" }}
+              _active={{ bg: selectedAppointment ? "#166534" : "#111111" }}
               onClick={handleCheckInClick}
               isDisabled={!isFormValid() || checkingIn}
             >

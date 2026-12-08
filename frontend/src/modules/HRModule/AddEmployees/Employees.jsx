@@ -134,12 +134,12 @@ function Employees() {
           size="sm"
           src={src}
           name={fullName}
-          bg="#1a73e8"
+          bg="#111111"
           color="white"
         />
       );
     }
-    const colors = ["#1a73e8", "#0d9488", "#7c3aed", "#ea580c", "#dc2626"];
+    const colors = ["#111111", "#166534", "#4A3FD1", "#ea580c", "#dc2626"];
     const color = colors[(emp.employee_id || 0) % colors.length];
     return (
       <Avatar
@@ -256,15 +256,15 @@ function Employees() {
           <Box
             w="24px"
             h="24px"
-            border="2.5px solid #e8ecf1"
-            borderTopColor="#1a73e8"
+            border="2.5px solid #EFEFEF"
+            borderTopColor="#111111"
             borderRadius="50%"
             animation="spin 0.6s linear infinite"
             sx={{
               "@keyframes spin": { to: { transform: "rotate(360deg)" } },
             }}
           />
-          <Text fontSize="12px" color="#7f8c9b">
+          <Text fontSize="12px" color="#969696">
             Loading employee directory…
           </Text>
         </VStack>
@@ -279,15 +279,15 @@ function Employees() {
           <Box
             w="24px"
             h="24px"
-            border="2.5px solid #e8ecf1"
-            borderTopColor="#1a73e8"
+            border="2.5px solid #EFEFEF"
+            borderTopColor="#111111"
             borderRadius="50%"
             animation="spin 0.6s linear infinite"
             sx={{
               "@keyframes spin": { to: { transform: "rotate(360deg)" } },
             }}
           />
-          <Text fontSize="12px" color="#7f8c9b">
+          <Text fontSize="12px" color="#969696">
             Loading employee details…
           </Text>
         </VStack>
@@ -340,32 +340,32 @@ function Employees() {
         align="center"
         mb="20px"
         pb="16px"
-        borderBottom="1px solid #e8ecf1"
+        borderBottom="1px solid #EFEFEF"
       >
         <Box>
           <Flex align="center" gap="10px" mb="4px">
             <Heading
               fontSize="18px"
               fontWeight="600"
-              color="#2c3e50"
+              color="#161616"
               lineHeight="1.2"
             >
               Employee Directory
             </Heading>
             <Flex
-              bg="#e8f0fe"
+              bg="#F0EEFE"
               borderRadius="6px"
               px="8px"
               py="2px"
               align="center"
               h="20px"
             >
-              <Text fontSize="11px" fontWeight="600" color="#1a73e8">
+              <Text fontSize="11px" fontWeight="600" color="#111111">
                 {employees.length}
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#7f8c9b">
+          <Text fontSize="12px" color="#969696">
             Manage and view all doctors, nurses, administrative, and clinical staff
           </Text>
         </Box>
@@ -373,7 +373,7 @@ function Employees() {
         <Button
           as={Link}
           to="/add-employee"
-          bg="#1a73e8"
+          bg="#111111"
           color="white"
           size="sm"
           h="32px"
@@ -382,8 +382,8 @@ function Employees() {
           fontSize="12px"
           fontWeight="500"
           leftIcon={<FaPlus fontSize="10px" />}
-          _hover={{ bg: "#1557b0" }}
-          _active={{ bg: "#0d47a1" }}
+          _hover={{ bg: "#262629" }}
+          _active={{ bg: "#111111" }}
           transition="background 0.1s"
         >
           New Employee
@@ -396,7 +396,7 @@ function Employees() {
         gap="12px"
         align="center"
         bg="white"
-        border="1px solid #e8ecf1"
+        border="1px solid #EFEFEF"
         borderRadius="8px"
         px="14px"
         py="10px"
@@ -410,7 +410,7 @@ function Employees() {
           onChange={(e) => setSearchTerm(e.target.value)}
           variant="unstyled"
           fontSize="12.5px"
-          color="#2c3e50"
+          color="#161616"
           _placeholder={{ color: "#b0b8c4" }}
           flex="1"
         />
@@ -421,8 +421,8 @@ function Employees() {
             w="16px"
             h="16px"
             borderRadius="4px"
-            bg="#e8ecf1"
-            color="#7f8c9b"
+            bg="#EFEFEF"
+            color="#969696"
             fontSize="10px"
             fontWeight="700"
             display="flex"
@@ -439,7 +439,7 @@ function Employees() {
           </Box>
         )}
 
-        <Box w="1px" h="20px" bg="#e8ecf1" flexShrink={0} />
+        <Box w="1px" h="20px" bg="#EFEFEF" flexShrink={0} />
 
         {/* Department Filter */}
         {departmentsList.length > 0 && (
@@ -450,11 +450,11 @@ function Employees() {
                 value={departmentFilter}
                 onChange={(e) => setDepartmentFilter(e.target.value)}
                 fontSize="12px"
-                color="#2c3e50"
+                color="#161616"
                 borderRadius="6px"
-                borderColor="#e8ecf1"
+                borderColor="#EFEFEF"
                 _hover={{ borderColor: "#d0d5dd" }}
-                _focus={{ borderColor: "#1a73e8", boxShadow: "none" }}
+                _focus={{ borderColor: "#111111", boxShadow: "none" }}
                 h="28px"
                 w="160px"
               >
@@ -466,13 +466,13 @@ function Employees() {
                 ))}
               </Select>
             </Box>
-            <Box w="1px" h="20px" bg="#e8ecf1" flexShrink={0} />
+            <Box w="1px" h="20px" bg="#EFEFEF" flexShrink={0} />
           </>
         )}
 
         <Text
           fontSize="11px"
-          color="#7f8c9b"
+          color="#969696"
           flexShrink={0}
           whiteSpace="nowrap"
         >
@@ -484,7 +484,7 @@ function Employees() {
       {filteredEmployees.length > 0 ? (
         <Box
           bg="white"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           borderRadius="8px"
           overflow="hidden"
         >
@@ -496,60 +496,60 @@ function Employees() {
                   pl="16px"
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                 >
                   Employee
                 </Th>
                 <Th
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                 >
                   Department & Role
                 </Th>
                 <Th
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                 >
                   Contact
                 </Th>
                 <Th
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                 >
                   Qualifications
                 </Th>
                 <Th
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                 >
                   Registered
                 </Th>
                 <Th
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                   w="100px"
                   textAlign="center"
                 >
@@ -567,7 +567,7 @@ function Employees() {
                 return (
                   <Tr
                     key={emp.employee_id}
-                    _hover={{ bg: "#f8f9fb" }}
+                    _hover={{ bg: "#F1F1F1" }}
                     transition="background 0.1s"
                     borderBottom="1px solid #f0f2f5"
                     cursor="pointer"
@@ -581,12 +581,12 @@ function Employees() {
                           <Text
                             fontSize="12.5px"
                             fontWeight="500"
-                            color="#2c3e50"
+                            color="#161616"
                             lineHeight="1.3"
                           >
                             {emp.first_name} {emp.last_name}
                           </Text>
-                          <Text fontSize="11px" color="#7f8c9b" lineHeight="1.3">
+                          <Text fontSize="11px" color="#969696" lineHeight="1.3">
                             {emp.designation || emp.role || "Staff"} • ID #{emp.employee_id}
                           </Text>
                         </Box>
@@ -596,7 +596,7 @@ function Employees() {
                     {/* Department & Role */}
                     <Td py="10px">
                       <Flex
-                        bg={isDoctor ? "#e8f0fe" : "#f5f3ff"}
+                        bg={isDoctor ? "#F0EEFE" : "#f5f3ff"}
                         borderRadius="4px"
                         px="6px"
                         py="2px"
@@ -609,18 +609,18 @@ function Employees() {
                           w="4px"
                           h="4px"
                           borderRadius="50%"
-                          bg={isDoctor ? "#1a73e8" : "#7c3aed"}
+                          bg={isDoctor ? "#111111" : "#4A3FD1"}
                         />
                         <Text
                           fontSize="11px"
                           fontWeight="500"
-                          color={isDoctor ? "#1a73e8" : "#7c3aed"}
+                          color={isDoctor ? "#111111" : "#4A3FD1"}
                         >
                           {emp.department || emp.role || "General"}
                         </Text>
                       </Flex>
                       {emp.specialization && (
-                        <Text fontSize="10.5px" color="#7f8c9b" noOfLines={1}>
+                        <Text fontSize="10.5px" color="#969696" noOfLines={1}>
                           {emp.specialization}
                         </Text>
                       )}
@@ -653,13 +653,13 @@ function Employees() {
 
                     {/* Qualifications & Experience */}
                     <Td py="10px">
-                      <Text fontSize="12px" color="#2c3e50" lineHeight="1.3">
+                      <Text fontSize="12px" color="#161616" lineHeight="1.3">
                         {emp.experience_years !== undefined && emp.experience_years !== null
                           ? `${emp.experience_years} yrs exp`
                           : "Fresher"}
                       </Text>
                       {emp.qualification && (
-                        <Text fontSize="11px" color="#7f8c9b" lineHeight="1.3" noOfLines={1}>
+                        <Text fontSize="11px" color="#969696" lineHeight="1.3" noOfLines={1}>
                           {emp.qualification}
                         </Text>
                       )}
@@ -677,7 +677,7 @@ function Employees() {
                           borderRadius="50%"
                           bg={isActive ? "#27ae60" : "#b0b8c4"}
                         />
-                        <Text fontSize="10px" color="#7f8c9b">
+                        <Text fontSize="10px" color="#969696">
                           {isActive ? "Active" : "Inactive"}
                         </Text>
                       </Flex>
@@ -694,9 +694,9 @@ function Employees() {
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#7f8c9b"
+                            color="#969696"
                             borderRadius="6px"
-                            _hover={{ bg: "#e8f0fe", color: "#1a73e8" }}
+                            _hover={{ bg: "#F0EEFE", color: "#111111" }}
                             onClick={() => viewEmployee(emp.employee_id)}
                             aria-label="View"
                           />
@@ -709,7 +709,7 @@ function Employees() {
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#7f8c9b"
+                            color="#969696"
                             borderRadius="6px"
                             _hover={{ bg: "#fef3c7", color: "#d97706" }}
                             onClick={() => handleEditEmployee(emp.employee_id)}
@@ -724,7 +724,7 @@ function Employees() {
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#7f8c9b"
+                            color="#969696"
                             borderRadius="6px"
                             _hover={{ bg: "#fef2f2", color: "#dc2626" }}
                             onClick={() => {
@@ -749,7 +749,7 @@ function Employees() {
           align="center"
           py="80px"
           bg="white"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           borderRadius="8px"
         >
           <VStack spacing="12px">
@@ -758,7 +758,7 @@ function Employees() {
               h="48px"
               borderRadius="12px"
               bg="#f5f7fa"
-              border="1px solid #e8ecf1"
+              border="1px solid #EFEFEF"
               display="flex"
               alignItems="center"
               justifyContent="center"
@@ -779,7 +779,7 @@ function Employees() {
               <Button
                 as={Link}
                 to="/add-employee"
-                bg="#1a73e8"
+                bg="#111111"
                 color="white"
                 size="sm"
                 h="30px"
@@ -788,7 +788,7 @@ function Employees() {
                 fontSize="12px"
                 fontWeight="500"
                 leftIcon={<FaPlus fontSize="10px" />}
-                _hover={{ bg: "#1557b0" }}
+                _hover={{ bg: "#262629" }}
                 mt="8px"
               >
                 New Employee
@@ -808,12 +808,12 @@ function Employees() {
           <AlertDialogContent
             borderRadius="10px"
             boxShadow="0 8px 32px rgba(0,0,0,0.12)"
-            border="1px solid #e8ecf1"
+            border="1px solid #EFEFEF"
           >
             <AlertDialogHeader
               fontSize="13px"
               fontWeight="600"
-              color="#2c3e50"
+              color="#161616"
               pb="8px"
             >
               Delete Employee Record

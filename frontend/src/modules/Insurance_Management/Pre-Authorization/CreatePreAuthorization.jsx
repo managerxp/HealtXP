@@ -249,7 +249,7 @@ const CreatePreAuthorization = () => {
   const selectStyles = {
     control: (provided, state) => ({
       ...provided,
-      borderColor: state.isFocused ? "#3182CE" : "#E2E8F0",
+      borderColor: state.isFocused ? "#3182CE" : "#E5E5E5",
       borderRadius: "8px",
       minHeight: "42px",
       boxShadow: state.isFocused ? "0 0 0 1px #3182CE" : "none",

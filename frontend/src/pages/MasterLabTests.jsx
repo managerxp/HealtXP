@@ -227,20 +227,20 @@ const MasterLabTests = () => {
   };
 
   return (
-    <Box bg="#F8FAFC" minH="100vh">
+    <Box bg="#F1F1F1" minH="100vh">
       <Container maxW="container.xl" px="24px" py="24px">
         {/* Header */}
-        <Flex justify="space-between" align="center" mb="20px" pb="16px" borderBottom="1px solid #e8ecf1">
+        <Flex justify="space-between" align="center" mb="20px" pb="16px" borderBottom="1px solid #EFEFEF">
           <Box>
             <Flex align="center" gap="10px" mb="4px">
-              <Box bg="#e8f0fe" p="8px" borderRadius="6px"><FaFlask size={16} color="#1a73e8" /></Box>
-              <Heading fontSize="18px" fontWeight="600" color="#2c3e50">Master Lab Tests</Heading>
+              <Box bg="#F0EEFE" p="8px" borderRadius="6px"><FaFlask size={16} color="#111111" /></Box>
+              <Heading fontSize="18px" fontWeight="600" color="#161616">Master Lab Tests</Heading>
             </Flex>
-            <Text fontSize="12px" color="#7f8c9b">Manage laboratory tests and their parameters</Text>
+            <Text fontSize="12px" color="#969696">Manage laboratory tests and their parameters</Text>
           </Box>
           <Button
             leftIcon={<AddIcon size={12} />}
-            bg="#1a73e8"
+            bg="#111111"
             color="white"
             size="sm"
             h="32px"
@@ -248,7 +248,7 @@ const MasterLabTests = () => {
             borderRadius="6px"
             fontSize="12px"
             fontWeight="500"
-            _hover={{ bg: "#1557b0" }}
+            _hover={{ bg: "#262629" }}
             onClick={() => navigate('/lab-data')}
           >
             Add New Test
@@ -256,7 +256,7 @@ const MasterLabTests = () => {
         </Flex>
 
         {/* Search */}
-        <Flex mb="16px" gap="12px" align="center" bg="white" border="1px solid #e8ecf1" borderRadius="8px" px="14px" py="10px">
+        <Flex mb="16px" gap="12px" align="center" bg="white" border="1px solid #EFEFEF" borderRadius="8px" px="14px" py="10px">
           <Text fontSize="12px" color="#b0b8c4">⌕</Text>
           <Input
             placeholder="Search tests by name..."
@@ -264,19 +264,19 @@ const MasterLabTests = () => {
             onChange={(e) => setSearchTerm(e.target.value)}
             variant="unstyled"
             fontSize="12.5px"
-            color="#2c3e50"
+            color="#161616"
             _placeholder={{ color: "#b0b8c4" }}
             flex="1"
           />
         </Flex>
 
         {/* Tests Table */}
-        <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" overflow="hidden">
+        <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" overflow="hidden">
           {loading ? (
             <Flex justify="center" align="center" h="300px">
               <VStack spacing={3}>
-                <Box w="24px" h="24px" border="2.5px solid #e8ecf1" borderTopColor="#1a73e8" borderRadius="50%" animation="spin 0.6s linear infinite" sx={{ "@keyframes spin": { to: { transform: "rotate(360deg)" } } }} />
-                <Text fontSize="12px" color="#7f8c9b">Loading tests…</Text>
+                <Box w="24px" h="24px" border="2.5px solid #EFEFEF" borderTopColor="#111111" borderRadius="50%" animation="spin 0.6s linear infinite" sx={{ "@keyframes spin": { to: { transform: "rotate(360deg)" } } }} />
+                <Text fontSize="12px" color="#969696">Loading tests…</Text>
               </VStack>
             </Flex>
           ) : tests.length === 0 ? (
@@ -290,31 +290,31 @@ const MasterLabTests = () => {
                 <Table variant="simple" size="sm">
                   <Thead bg="#fafbfc">
                     <Tr>
-                      <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Test ID</Th>
-                      <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Test Name</Th>
-                      <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Category</Th>
-                      <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Parameters</Th>
-                      <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Created Date</Th>
-                      <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1" textAlign="right">Actions</Th>
+                      <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Test ID</Th>
+                      <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Test Name</Th>
+                      <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Category</Th>
+                      <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Parameters</Th>
+                      <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Created Date</Th>
+                      <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="right">Actions</Th>
                     </Tr>
                   </Thead>
                   <Tbody>
                     {tests.map((test) => (
-                      <Tr key={test.test_id} _hover={{ bg: "#f8f9fb" }} borderBottom="1px solid #f0f2f5">
-                        <Td fontSize="12px" color="#7f8c9b">#{test.test_id}</Td>
-                        <Td fontSize="12px" fontWeight="600" color="#2c3e50">{test.test_name}</Td>
+                      <Tr key={test.test_id} _hover={{ bg: "#F1F1F1" }} borderBottom="1px solid #f0f2f5">
+                        <Td fontSize="12px" color="#969696">#{test.test_id}</Td>
+                        <Td fontSize="12px" fontWeight="600" color="#161616">{test.test_name}</Td>
                         <Td>
                           {test.category_id ? (
                             <Flex bg="#f5f3ff" borderRadius="4px" px="6px" py="2px" display="inline-flex">
-                              <Text fontSize="11px" fontWeight="500" color="#7c3aed">
+                              <Text fontSize="11px" fontWeight="500" color="#4A3FD1">
                                 {categories.find(c => c.category_id === test.category_id)?.category_name || 'N/A'}
                               </Text>
                             </Flex>
                           ) : <Text fontSize="12px" color="#b0b8c4">—</Text>}
                         </Td>
                         <Td>
-                          <Flex bg="#e8f0fe" borderRadius="4px" px="6px" py="2px" display="inline-flex">
-                            <Text fontSize="11px" fontWeight="500" color="#1a73e8">
+                          <Flex bg="#F0EEFE" borderRadius="4px" px="6px" py="2px" display="inline-flex">
+                            <Text fontSize="11px" fontWeight="500" color="#111111">
                               {(test.parameters && test.parameters.length) || 0} Params
                             </Text>
                           </Flex>
@@ -322,9 +322,9 @@ const MasterLabTests = () => {
                         <Td fontSize="12px" color="#5f6b7a">{test.created_at ? new Date(test.created_at).toLocaleDateString() : '—'}</Td>
                         <Td>
                           <HStack spacing="2px" justify="flex-end">
-                            <IconButton icon={<ViewIcon size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#7f8c9b" borderRadius="6px" _hover={{ bg: "#e8f0fe", color: "#1a73e8" }} onClick={() => openViewModal(test)} aria-label="View" />
-                            <IconButton icon={<EditIcon size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#7f8c9b" borderRadius="6px" _hover={{ bg: "#f0fdf4", color: "#0d9488" }} onClick={() => openEditModal(test)} aria-label="Edit" />
-                            <IconButton icon={<DeleteIcon size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#7f8c9b" borderRadius="6px" _hover={{ bg: "#fef2f2", color: "#dc2626" }} onClick={() => deleteTest(test.test_id)} aria-label="Delete" />
+                            <IconButton icon={<ViewIcon size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#969696" borderRadius="6px" _hover={{ bg: "#F0EEFE", color: "#111111" }} onClick={() => openViewModal(test)} aria-label="View" />
+                            <IconButton icon={<EditIcon size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#969696" borderRadius="6px" _hover={{ bg: "#f0fdf4", color: "#166534" }} onClick={() => openEditModal(test)} aria-label="Edit" />
+                            <IconButton icon={<DeleteIcon size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#969696" borderRadius="6px" _hover={{ bg: "#fef2f2", color: "#dc2626" }} onClick={() => deleteTest(test.test_id)} aria-label="Delete" />
                           </HStack>
                         </Td>
                       </Tr>
@@ -334,11 +334,11 @@ const MasterLabTests = () => {
               </Box>
 
               {tests.length > 0 && (
-                <Flex p="16px" justify="space-between" align="center" flexWrap="wrap" gap="8px" borderTop="1px solid #e8ecf1">
-                  <Text fontSize="11px" color="#7f8c9b">Page {currentPage} of {totalPages}</Text>
+                <Flex p="16px" justify="space-between" align="center" flexWrap="wrap" gap="8px" borderTop="1px solid #EFEFEF">
+                  <Text fontSize="11px" color="#969696">Page {currentPage} of {totalPages}</Text>
                   <HStack spacing="8px">
-                    <Button size="sm" h="30px" px="12px" variant="outline" borderColor="#e8ecf1" color="#5f6b7a" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#f8f9fb" }} isDisabled={currentPage === 1} onClick={() => fetchTests(currentPage - 1)}>Previous</Button>
-                    <Button size="sm" h="30px" px="12px" variant="outline" borderColor="#e8ecf1" color="#5f6b7a" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#f8f9fb" }} isDisabled={currentPage === totalPages} onClick={() => fetchTests(currentPage + 1)}>Next</Button>
+                    <Button size="sm" h="30px" px="12px" variant="outline" borderColor="#EFEFEF" color="#5f6b7a" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#F1F1F1" }} isDisabled={currentPage === 1} onClick={() => fetchTests(currentPage - 1)}>Previous</Button>
+                    <Button size="sm" h="30px" px="12px" variant="outline" borderColor="#EFEFEF" color="#5f6b7a" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#F1F1F1" }} isDisabled={currentPage === totalPages} onClick={() => fetchTests(currentPage + 1)}>Next</Button>
                   </HStack>
                 </Flex>
               )}
@@ -349,54 +349,54 @@ const MasterLabTests = () => {
         {/* Edit Test Modal */}
         <Modal isOpen={isEditOpen} onClose={onEditClose} size="4xl">
           <ModalOverlay backdropFilter="blur(4px)" bg="rgba(0,0,0,0.1)" />
-          <ModalContent borderRadius="8px" border="1px solid #e8ecf1" overflow="hidden">
-            <ModalHeader bg="white" borderBottom="1px solid #e8ecf1" py="16px" px="20px">
-              <Text fontSize="14px" fontWeight="600" color="#2c3e50">Edit Lab Test</Text>
+          <ModalContent borderRadius="8px" border="1px solid #EFEFEF" overflow="hidden">
+            <ModalHeader bg="white" borderBottom="1px solid #EFEFEF" py="16px" px="20px">
+              <Text fontSize="14px" fontWeight="600" color="#161616">Edit Lab Test</Text>
             </ModalHeader>
             <ModalCloseButton />
-            <ModalBody p="24px" bg="#F8FAFC" maxH="70vh" overflowY="auto">
+            <ModalBody p="24px" bg="#F1F1F1" maxH="70vh" overflowY="auto">
               <VStack spacing="20px" align="stretch">
                 <Grid templateColumns="repeat(2, 1fr)" gap="16px">
                   <GridItem colSpan={2}>
                     <FormControl isRequired>
-                      <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" mb="4px">Test Name</FormLabel>
-                      <Input value={formData.test_name} onChange={(e) => setFormData(prev => ({ ...prev, test_name: e.target.value }))} bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }} />
+                      <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Test Name</FormLabel>
+                      <Input value={formData.test_name} onChange={(e) => setFormData(prev => ({ ...prev, test_name: e.target.value }))} bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
                     </FormControl>
                   </GridItem>
                   <GridItem colSpan={2}>
                     <FormControl>
-                      <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" mb="4px">Test Category</FormLabel>
-                      <Select value={formData.category_id} onChange={(e) => setFormData(prev => ({ ...prev, category_id: e.target.value }))} placeholder="Select a category" bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }}>
+                      <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Test Category</FormLabel>
+                      <Select value={formData.category_id} onChange={(e) => setFormData(prev => ({ ...prev, category_id: e.target.value }))} placeholder="Select a category" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}>
                         {categories.map((category) => <option key={category.category_id} value={category.category_id}>{category.category_name}</option>)}
                       </Select>
                     </FormControl>
                   </GridItem>
                 </Grid>
 
-                <Divider borderColor="#e8ecf1" />
+                <Divider borderColor="#EFEFEF" />
 
                 <Box>
-                  <Text fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" mb="12px">Parameter Configuration</Text>
-                  <Box bg="white" border="1px solid #e8ecf1" borderRadius="6px" p="16px">
+                  <Text fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="12px">Parameter Configuration</Text>
+                  <Box bg="white" border="1px solid #EFEFEF" borderRadius="6px" p="16px">
                     <VStack spacing="16px" align="stretch">
                       <Grid templateColumns="repeat(2, 1fr)" gap="12px">
                         <FormControl isRequired>
-                          <FormLabel fontSize="10px" color="#7f8c9b" mb="4px">Parameter Name</FormLabel>
-                          <Input value={currentParameter.name} onChange={(e) => setCurrentParameter(prev => ({ ...prev, name: e.target.value }))} placeholder="e.g., Hemoglobin" size="sm" bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }} />
+                          <FormLabel fontSize="10px" color="#969696" mb="4px">Parameter Name</FormLabel>
+                          <Input value={currentParameter.name} onChange={(e) => setCurrentParameter(prev => ({ ...prev, name: e.target.value }))} placeholder="e.g., Hemoglobin" size="sm" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
                         </FormControl>
                         <FormControl>
-                          <FormLabel fontSize="10px" color="#7f8c9b" mb="4px">Unit</FormLabel>
-                          <Input value={currentParameter.unit} onChange={(e) => setCurrentParameter(prev => ({ ...prev, unit: e.target.value }))} placeholder="e.g., g/dL" size="sm" bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }} />
+                          <FormLabel fontSize="10px" color="#969696" mb="4px">Unit</FormLabel>
+                          <Input value={currentParameter.unit} onChange={(e) => setCurrentParameter(prev => ({ ...prev, unit: e.target.value }))} placeholder="e.g., g/dL" size="sm" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
                         </FormControl>
                         <FormControl>
-                          <FormLabel fontSize="10px" color="#7f8c9b" mb="4px">LOINC Code</FormLabel>
-                          <Select value={currentParameter.loincCode} onChange={(e) => setCurrentParameter(prev => ({ ...prev, loincCode: e.target.value }))} placeholder="Select LOINC code" size="sm" bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }}>
+                          <FormLabel fontSize="10px" color="#969696" mb="4px">LOINC Code</FormLabel>
+                          <Select value={currentParameter.loincCode} onChange={(e) => setCurrentParameter(prev => ({ ...prev, loincCode: e.target.value }))} placeholder="Select LOINC code" size="sm" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}>
                             {lonicCodes.map((code) => <option key={code.lonic_id} value={code.code}>{code.code} - {code.short_name || code.long_name}</option>)}
                           </Select>
                         </FormControl>
                         <FormControl isRequired>
-                          <FormLabel fontSize="10px" color="#7f8c9b" mb="4px">Parameter Type</FormLabel>
-                          <Select value={currentParameter.type} onChange={(e) => setCurrentParameter(prev => ({ ...prev, type: e.target.value, qualitativeOptions: [], categoricalOptions: [], semiQuantitativeOptions: [] }))} size="sm" bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }}>
+                          <FormLabel fontSize="10px" color="#969696" mb="4px">Parameter Type</FormLabel>
+                          <Select value={currentParameter.type} onChange={(e) => setCurrentParameter(prev => ({ ...prev, type: e.target.value, qualitativeOptions: [], categoricalOptions: [], semiQuantitativeOptions: [] }))} size="sm" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}>
                             {parameterTypes.map((type) => <option key={type.value} value={type.value}>{type.label}</option>)}
                           </Select>
                         </FormControl>
@@ -410,12 +410,12 @@ const MasterLabTests = () => {
                           {currentParameter.ranges?.useSameRange ? (
                             <Grid templateColumns="repeat(2, 1fr)" gap="12px">
                               <FormControl>
-                                <FormLabel fontSize="10px" color="#7f8c9b" mb="4px">Min Value</FormLabel>
-                                <Input size="sm" value={currentParameter.ranges?.adultMale?.min || ''} onChange={(e) => setCurrentParameter(prev => ({ ...prev, ranges: { ...prev.ranges, adultMale: { ...prev.ranges.adultMale, min: e.target.value } } }))} bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }} />
+                                <FormLabel fontSize="10px" color="#969696" mb="4px">Min Value</FormLabel>
+                                <Input size="sm" value={currentParameter.ranges?.adultMale?.min || ''} onChange={(e) => setCurrentParameter(prev => ({ ...prev, ranges: { ...prev.ranges, adultMale: { ...prev.ranges.adultMale, min: e.target.value } } }))} bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
                               </FormControl>
                               <FormControl>
-                                <FormLabel fontSize="10px" color="#7f8c9b" mb="4px">Max Value</FormLabel>
-                                <Input size="sm" value={currentParameter.ranges?.adultMale?.max || ''} onChange={(e) => setCurrentParameter(prev => ({ ...prev, ranges: { ...prev.ranges, adultMale: { ...prev.ranges.adultMale, max: e.target.value } } }))} bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }} />
+                                <FormLabel fontSize="10px" color="#969696" mb="4px">Max Value</FormLabel>
+                                <Input size="sm" value={currentParameter.ranges?.adultMale?.max || ''} onChange={(e) => setCurrentParameter(prev => ({ ...prev, ranges: { ...prev.ranges, adultMale: { ...prev.ranges.adultMale, max: e.target.value } } }))} bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
                               </FormControl>
                             </Grid>
                           ) : (
@@ -430,12 +430,12 @@ const MasterLabTests = () => {
                                   <TabPanel key={rangeKey} p="8px">
                                     <Grid templateColumns="repeat(2, 1fr)" gap="12px">
                                       <FormControl>
-                                        <FormLabel fontSize="10px" color="#7f8c9b" mb="4px">Min</FormLabel>
-                                        <Input size="sm" value={currentParameter.ranges?.[rangeKey]?.min || ''} onChange={(e) => setCurrentParameter(prev => ({ ...prev, ranges: { ...prev.ranges, [rangeKey]: { ...prev.ranges[rangeKey], min: e.target.value } } }))} bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }} />
+                                        <FormLabel fontSize="10px" color="#969696" mb="4px">Min</FormLabel>
+                                        <Input size="sm" value={currentParameter.ranges?.[rangeKey]?.min || ''} onChange={(e) => setCurrentParameter(prev => ({ ...prev, ranges: { ...prev.ranges, [rangeKey]: { ...prev.ranges[rangeKey], min: e.target.value } } }))} bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
                                       </FormControl>
                                       <FormControl>
-                                        <FormLabel fontSize="10px" color="#7f8c9b" mb="4px">Max</FormLabel>
-                                        <Input size="sm" value={currentParameter.ranges?.[rangeKey]?.max || ''} onChange={(e) => setCurrentParameter(prev => ({ ...prev, ranges: { ...prev.ranges, [rangeKey]: { ...prev.ranges[rangeKey], max: e.target.value } } }))} bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }} />
+                                        <FormLabel fontSize="10px" color="#969696" mb="4px">Max</FormLabel>
+                                        <Input size="sm" value={currentParameter.ranges?.[rangeKey]?.max || ''} onChange={(e) => setCurrentParameter(prev => ({ ...prev, ranges: { ...prev.ranges, [rangeKey]: { ...prev.ranges[rangeKey], max: e.target.value } } }))} bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
                                       </FormControl>
                                     </Grid>
                                   </TabPanel>
@@ -448,10 +448,10 @@ const MasterLabTests = () => {
 
                       {(currentParameter.type === 'qualitative' || currentParameter.type === 'semi-quantitative' || currentParameter.type === 'categorical') && (
                         <Box>
-                          <FormLabel fontSize="10px" color="#7f8c9b" mb="4px">{currentParameter.type === 'qualitative' ? 'Qualitative Options' : currentParameter.type === 'semi-quantitative' ? 'Semi-Quantitative Options' : 'Categorical Options'}</FormLabel>
+                          <FormLabel fontSize="10px" color="#969696" mb="4px">{currentParameter.type === 'qualitative' ? 'Qualitative Options' : currentParameter.type === 'semi-quantitative' ? 'Semi-Quantitative Options' : 'Categorical Options'}</FormLabel>
                           <HStack>
-                            <Input placeholder="Add option" value={currentParameter.newOption || ''} onChange={(e) => setCurrentParameter(prev => ({ ...prev, newOption: e.target.value }))} size="sm" bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }} />
-                            <Button size="sm" h="30px" px="12px" variant="outline" borderColor="#1a73e8" color="#1a73e8" borderRadius="6px" fontSize="12px" _hover={{ bg: "#eff6ff" }} onClick={() => {
+                            <Input placeholder="Add option" value={currentParameter.newOption || ''} onChange={(e) => setCurrentParameter(prev => ({ ...prev, newOption: e.target.value }))} size="sm" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
+                            <Button size="sm" h="30px" px="12px" variant="outline" borderColor="#111111" color="#111111" borderRadius="6px" fontSize="12px" _hover={{ bg: "#F0EEFE" }} onClick={() => {
                               if (currentParameter.newOption) {
                                 const key = currentParameter.type === 'qualitative' ? 'qualitativeOptions' : currentParameter.type === 'semi-quantitative' ? 'semiQuantitativeOptions' : 'categoricalOptions';
                                 setCurrentParameter(prev => ({ ...prev, [key]: [...(prev[key] || []), prev.newOption], newOption: '' }));
@@ -461,7 +461,7 @@ const MasterLabTests = () => {
                           <HStack mt="8px" spacing="6px" flexWrap="wrap">
                             {(currentParameter.type === 'qualitative' ? currentParameter.qualitativeOptions : currentParameter.type === 'semi-quantitative' ? currentParameter.semiQuantitativeOptions : currentParameter.categoricalOptions)?.map((option, idx) => (
                               <Flex key={idx} align="center" bg="#f5f7fa" borderRadius="4px" pl="8px" pr="4px" py="2px">
-                                <Text fontSize="11px" color="#2c3e50">{option}</Text>
+                                <Text fontSize="11px" color="#161616">{option}</Text>
                                 <IconButton icon={<FaTimes size={9} />} size="xs" w="16px" h="16px" minW="16px" ml="4px" variant="ghost" color="#b0b8c4" _hover={{ color: "#dc2626" }} onClick={() => {
                                   const key = currentParameter.type === 'qualitative' ? 'qualitativeOptions' : currentParameter.type === 'semi-quantitative' ? 'semiQuantitativeOptions' : 'categoricalOptions';
                                   setCurrentParameter(prev => ({ ...prev, [key]: prev[key].filter((_, i) => i !== idx) }));
@@ -474,11 +474,11 @@ const MasterLabTests = () => {
 
                       <HStack pt="4px">
                         {editingParameterIndex === null ? (
-                          <Button leftIcon={<AddIcon size={12} />} variant="outline" borderColor="#1a73e8" color="#1a73e8" _hover={{ bg: "#eff6ff" }} onClick={addParameter} size="sm" h="30px" px="12px" borderRadius="6px" fontSize="12px" fontWeight="500">Add Parameter</Button>
+                          <Button leftIcon={<AddIcon size={12} />} variant="outline" borderColor="#111111" color="#111111" _hover={{ bg: "#F0EEFE" }} onClick={addParameter} size="sm" h="30px" px="12px" borderRadius="6px" fontSize="12px" fontWeight="500">Add Parameter</Button>
                         ) : (
                           <>
-                            <Button bg="#0d9488" color="white" _hover={{ bg: "#0f766e" }} onClick={updateParameter} size="sm" h="30px" px="12px" borderRadius="6px" fontSize="12px" fontWeight="500">Update Parameter</Button>
-                            <Button variant="outline" borderColor="#e8ecf1" color="#5f6b7a" _hover={{ bg: "#f8f9fb" }} onClick={cancelEditParameter} size="sm" h="30px" px="12px" borderRadius="6px" fontSize="12px" fontWeight="500">Cancel</Button>
+                            <Button bg="#166534" color="white" _hover={{ bg: "#14532D" }} onClick={updateParameter} size="sm" h="30px" px="12px" borderRadius="6px" fontSize="12px" fontWeight="500">Update Parameter</Button>
+                            <Button variant="outline" borderColor="#EFEFEF" color="#5f6b7a" _hover={{ bg: "#F1F1F1" }} onClick={cancelEditParameter} size="sm" h="30px" px="12px" borderRadius="6px" fontSize="12px" fontWeight="500">Cancel</Button>
                           </>
                         )}
                       </HStack>
@@ -487,16 +487,16 @@ const MasterLabTests = () => {
 
                   {formData.parameters.length > 0 && (
                     <Box mt="16px">
-                      <Text fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" mb="8px">Current Parameters ({formData.parameters.length}):</Text>
+                      <Text fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="8px">Current Parameters ({formData.parameters.length}):</Text>
                       <VStack spacing="6px" align="stretch">
                         {formData.parameters.map((param, index) => (
-                          <Flex key={index} align="center" justify="space-between" p="8px" bg={editingParameterIndex === index ? "#f0fdf4" : "#f8f9fb"} border="1px solid" borderColor={editingParameterIndex === index ? "#bbf7d0" : "#e8ecf1"} borderRadius="6px">
-                            <Text fontSize="12px" color="#2c3e50">
+                          <Flex key={index} align="center" justify="space-between" p="8px" bg={editingParameterIndex === index ? "#f0fdf4" : "#F1F1F1"} border="1px solid" borderColor={editingParameterIndex === index ? "#bbf7d0" : "#EFEFEF"} borderRadius="6px">
+                            <Text fontSize="12px" color="#161616">
                               <strong>{param.name}</strong>{param.unit && ` (${param.unit})`}{param.type && ` - ${param.type}`}{param.loincCode && ` [${param.loincCode}]`}
                             </Text>
                             <HStack spacing="2px">
-                              <IconButton icon={<EditIcon size={10} />} size="xs" w="20px" h="20px" minW="20px" variant="ghost" color="#7f8c9b" _hover={{ bg: "#e8f0fe", color: "#1a73e8" }} onClick={() => editParameter(index)} aria-label="Edit" />
-                              <IconButton icon={<DeleteIcon size={10} />} size="xs" w="20px" h="20px" minW="20px" variant="ghost" color="#7f8c9b" _hover={{ bg: "#fef2f2", color: "#dc2626" }} onClick={() => removeParameter(index)} aria-label="Delete" />
+                              <IconButton icon={<EditIcon size={10} />} size="xs" w="20px" h="20px" minW="20px" variant="ghost" color="#969696" _hover={{ bg: "#F0EEFE", color: "#111111" }} onClick={() => editParameter(index)} aria-label="Edit" />
+                              <IconButton icon={<DeleteIcon size={10} />} size="xs" w="20px" h="20px" minW="20px" variant="ghost" color="#969696" _hover={{ bg: "#fef2f2", color: "#dc2626" }} onClick={() => removeParameter(index)} aria-label="Delete" />
                             </HStack>
                           </Flex>
                         ))}
@@ -506,9 +506,9 @@ const MasterLabTests = () => {
                 </Box>
               </VStack>
             </ModalBody>
-            <ModalFooter bg="white" borderTop="1px solid #e8ecf1">
+            <ModalFooter bg="white" borderTop="1px solid #EFEFEF">
               <Button variant="ghost" mr="8px" onClick={onEditClose} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" fontWeight="500" color="#5f6b7a" _hover={{ bg: "#f5f7fa" }}>Cancel</Button>
-              <Button bg="#1a73e8" color="white" onClick={updateTest} size="sm" h="32px" px="16px" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#1557b0" }}>Update Test</Button>
+              <Button bg="#111111" color="white" onClick={updateTest} size="sm" h="32px" px="16px" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#262629" }}>Update Test</Button>
             </ModalFooter>
           </ModalContent>
         </Modal>
@@ -516,39 +516,39 @@ const MasterLabTests = () => {
         {/* View Test Modal */}
         <Modal isOpen={isViewOpen} onClose={onViewClose} size="2xl">
           <ModalOverlay backdropFilter="blur(4px)" bg="rgba(0,0,0,0.1)" />
-          <ModalContent borderRadius="8px" border="1px solid #e8ecf1" overflow="hidden">
-            <ModalHeader bg="white" borderBottom="1px solid #e8ecf1" py="16px" px="20px">
-              <Text fontSize="14px" fontWeight="600" color="#2c3e50">Test Details</Text>
+          <ModalContent borderRadius="8px" border="1px solid #EFEFEF" overflow="hidden">
+            <ModalHeader bg="white" borderBottom="1px solid #EFEFEF" py="16px" px="20px">
+              <Text fontSize="14px" fontWeight="600" color="#161616">Test Details</Text>
             </ModalHeader>
             <ModalCloseButton />
-            <ModalBody p="24px" bg="#F8FAFC">
+            <ModalBody p="24px" bg="#F1F1F1">
               {editingTest && (
                 <Stack spacing="16px">
                   <Box>
-                    <Text fontSize="16px" fontWeight="700" color="#2c3e50" mb="4px">{editingTest.test_name}</Text>
-                    <HStack spacing="12px" fontSize="12px" color="#7f8c9b">
+                    <Text fontSize="16px" fontWeight="700" color="#161616" mb="4px">{editingTest.test_name}</Text>
+                    <HStack spacing="12px" fontSize="12px" color="#969696">
                       <Text>Test ID: <strong>#{editingTest.test_id}</strong></Text>
                       {editingTest.category_id && <Text>Category: <strong>{categories.find(c => c.category_id === editingTest.category_id)?.category_name || 'N/A'}</strong></Text>}
                       <Text>Created: <strong>{editingTest.created_at ? new Date(editingTest.created_at).toLocaleDateString() : 'N/A'}</strong></Text>
                     </HStack>
                   </Box>
                   
-                  <Divider borderColor="#e8ecf1" />
+                  <Divider borderColor="#EFEFEF" />
                   
                   <Box>
-                    <Text fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" mb="12px">Parameters</Text>
+                    <Text fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="12px">Parameters</Text>
                     <VStack spacing="12px" align="stretch">
                       {editingTest.parameters && editingTest.parameters.length > 0 ? (
                         editingTest.parameters.map((param, index) => (
-                          <Box key={index} bg="white" border="1px solid #e8ecf1" borderRadius="6px" p="12px">
+                          <Box key={index} bg="white" border="1px solid #EFEFEF" borderRadius="6px" p="12px">
                             <VStack align="stretch" spacing="8px">
                               <Flex justify="space-between" align="center">
                                 <Box>
-                                  <Text fontSize="13px" fontWeight="600" color="#2c3e50">{param.name}</Text>
+                                  <Text fontSize="13px" fontWeight="600" color="#161616">{param.name}</Text>
                                   <HStack mt="4px" spacing="8px">
-                                    {param.unit && <Flex bg="#e8f0fe" borderRadius="4px" px="6px" py="1px"><Text fontSize="10px" color="#1a73e8" fontWeight="500">Unit: {param.unit}</Text></Flex>}
-                                    {param.type && <Flex bg="#f5f3ff" borderRadius="4px" px="6px" py="1px"><Text fontSize="10px" color="#7c3aed" fontWeight="500">Type: {param.type}</Text></Flex>}
-                                    {param.loincCode && <Flex bg="#e6f6f4" borderRadius="4px" px="6px" py="1px"><Text fontSize="10px" color="#0d9488" fontWeight="500">LOINC: {param.loincCode}</Text></Flex>}
+                                    {param.unit && <Flex bg="#F0EEFE" borderRadius="4px" px="6px" py="1px"><Text fontSize="10px" color="#111111" fontWeight="500">Unit: {param.unit}</Text></Flex>}
+                                    {param.type && <Flex bg="#f5f3ff" borderRadius="4px" px="6px" py="1px"><Text fontSize="10px" color="#4A3FD1" fontWeight="500">Type: {param.type}</Text></Flex>}
+                                    {param.loincCode && <Flex bg="#e6f6f4" borderRadius="4px" px="6px" py="1px"><Text fontSize="10px" color="#166534" fontWeight="500">LOINC: {param.loincCode}</Text></Flex>}
                                   </HStack>
                                 </Box>
                                 <Text fontSize="10px" color="#b0b8c4">#{index + 1}</Text>
@@ -556,16 +556,16 @@ const MasterLabTests = () => {
                               
                               {param.type === 'quantitative' && param.ranges && (
                                 <Box mt="4px">
-                                  <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600" mb="4px">Reference Ranges</Text>
+                                  <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600" mb="4px">Reference Ranges</Text>
                                   <SimpleGrid columns={2} spacing="6px">
-                                    {param.ranges.newborn && (param.ranges.newborn.min || param.ranges.newborn.max) && <Flex justify="space-between" bg="#F8FAFC" p="6px" borderRadius="4px" border="1px solid #e8ecf1"><Text fontSize="11px" color="#7f8c9b">Newborn</Text><Text fontSize="11px" color="#2c3e50" fontWeight="500">{param.ranges.newborn.min || '—'} - {param.ranges.newborn.max || '—'}</Text></Flex>}
-                                    {param.ranges.childMale && (param.ranges.childMale.min || param.ranges.childMale.max) && <Flex justify="space-between" bg="#F8FAFC" p="6px" borderRadius="4px" border="1px solid #e8ecf1"><Text fontSize="11px" color="#7f8c9b">Child Male</Text><Text fontSize="11px" color="#2c3e50" fontWeight="500">{param.ranges.childMale.min || '—'} - {param.ranges.childMale.max || '—'}</Text></Flex>}
-                                    {param.ranges.childFemale && (param.ranges.childFemale.min || param.ranges.childFemale.max) && <Flex justify="space-between" bg="#F8FAFC" p="6px" borderRadius="4px" border="1px solid #e8ecf1"><Text fontSize="11px" color="#7f8c9b">Child Female</Text><Text fontSize="11px" color="#2c3e50" fontWeight="500">{param.ranges.childFemale.min || '—'} - {param.ranges.childFemale.max || '—'}</Text></Flex>}
-                                    {param.ranges.adultMale && (param.ranges.adultMale.min || param.ranges.adultMale.max) && <Flex justify="space-between" bg="#F8FAFC" p="6px" borderRadius="4px" border="1px solid #e8ecf1"><Text fontSize="11px" color="#7f8c9b">Adult Male</Text><Text fontSize="11px" color="#2c3e50" fontWeight="500">{param.ranges.adultMale.min || '—'} - {param.ranges.adultMale.max || '—'}</Text></Flex>}
-                                    {param.ranges.adultFemale && (param.ranges.adultFemale.min || param.ranges.adultFemale.max) && <Flex justify="space-between" bg="#F8FAFC" p="6px" borderRadius="4px" border="1px solid #e8ecf1"><Text fontSize="11px" color="#7f8c9b">Adult Female</Text><Text fontSize="11px" color="#2c3e50" fontWeight="500">{param.ranges.adultFemale.min || '—'} - {param.ranges.adultFemale.max || '—'}</Text></Flex>}
-                                    {param.ranges.pregnantWomen && (param.ranges.pregnantWomen.min || param.ranges.pregnantWomen.max) && <Flex justify="space-between" bg="#F8FAFC" p="6px" borderRadius="4px" border="1px solid #e8ecf1"><Text fontSize="11px" color="#7f8c9b">Pregnant</Text><Text fontSize="11px" color="#2c3e50" fontWeight="500">{param.ranges.pregnantWomen.min || '—'} - {param.ranges.pregnantWomen.max || '—'}</Text></Flex>}
-                                    {param.ranges.seniorCitizenMale && (param.ranges.seniorCitizenMale.min || param.ranges.seniorCitizenMale.max) && <Flex justify="space-between" bg="#F8FAFC" p="6px" borderRadius="4px" border="1px solid #e8ecf1"><Text fontSize="11px" color="#7f8c9b">Senior Male</Text><Text fontSize="11px" color="#2c3e50" fontWeight="500">{param.ranges.seniorCitizenMale.min || '—'} - {param.ranges.seniorCitizenMale.max || '—'}</Text></Flex>}
-                                    {param.ranges.seniorCitizenFemale && (param.ranges.seniorCitizenFemale.min || param.ranges.seniorCitizenFemale.max) && <Flex justify="space-between" bg="#F8FAFC" p="6px" borderRadius="4px" border="1px solid #e8ecf1"><Text fontSize="11px" color="#7f8c9b">Senior Female</Text><Text fontSize="11px" color="#2c3e50" fontWeight="500">{param.ranges.seniorCitizenFemale.min || '—'} - {param.ranges.seniorCitizenFemale.max || '—'}</Text></Flex>}
+                                    {param.ranges.newborn && (param.ranges.newborn.min || param.ranges.newborn.max) && <Flex justify="space-between" bg="#F1F1F1" p="6px" borderRadius="4px" border="1px solid #EFEFEF"><Text fontSize="11px" color="#969696">Newborn</Text><Text fontSize="11px" color="#161616" fontWeight="500">{param.ranges.newborn.min || '—'} - {param.ranges.newborn.max || '—'}</Text></Flex>}
+                                    {param.ranges.childMale && (param.ranges.childMale.min || param.ranges.childMale.max) && <Flex justify="space-between" bg="#F1F1F1" p="6px" borderRadius="4px" border="1px solid #EFEFEF"><Text fontSize="11px" color="#969696">Child Male</Text><Text fontSize="11px" color="#161616" fontWeight="500">{param.ranges.childMale.min || '—'} - {param.ranges.childMale.max || '—'}</Text></Flex>}
+                                    {param.ranges.childFemale && (param.ranges.childFemale.min || param.ranges.childFemale.max) && <Flex justify="space-between" bg="#F1F1F1" p="6px" borderRadius="4px" border="1px solid #EFEFEF"><Text fontSize="11px" color="#969696">Child Female</Text><Text fontSize="11px" color="#161616" fontWeight="500">{param.ranges.childFemale.min || '—'} - {param.ranges.childFemale.max || '—'}</Text></Flex>}
+                                    {param.ranges.adultMale && (param.ranges.adultMale.min || param.ranges.adultMale.max) && <Flex justify="space-between" bg="#F1F1F1" p="6px" borderRadius="4px" border="1px solid #EFEFEF"><Text fontSize="11px" color="#969696">Adult Male</Text><Text fontSize="11px" color="#161616" fontWeight="500">{param.ranges.adultMale.min || '—'} - {param.ranges.adultMale.max || '—'}</Text></Flex>}
+                                    {param.ranges.adultFemale && (param.ranges.adultFemale.min || param.ranges.adultFemale.max) && <Flex justify="space-between" bg="#F1F1F1" p="6px" borderRadius="4px" border="1px solid #EFEFEF"><Text fontSize="11px" color="#969696">Adult Female</Text><Text fontSize="11px" color="#161616" fontWeight="500">{param.ranges.adultFemale.min || '—'} - {param.ranges.adultFemale.max || '—'}</Text></Flex>}
+                                    {param.ranges.pregnantWomen && (param.ranges.pregnantWomen.min || param.ranges.pregnantWomen.max) && <Flex justify="space-between" bg="#F1F1F1" p="6px" borderRadius="4px" border="1px solid #EFEFEF"><Text fontSize="11px" color="#969696">Pregnant</Text><Text fontSize="11px" color="#161616" fontWeight="500">{param.ranges.pregnantWomen.min || '—'} - {param.ranges.pregnantWomen.max || '—'}</Text></Flex>}
+                                    {param.ranges.seniorCitizenMale && (param.ranges.seniorCitizenMale.min || param.ranges.seniorCitizenMale.max) && <Flex justify="space-between" bg="#F1F1F1" p="6px" borderRadius="4px" border="1px solid #EFEFEF"><Text fontSize="11px" color="#969696">Senior Male</Text><Text fontSize="11px" color="#161616" fontWeight="500">{param.ranges.seniorCitizenMale.min || '—'} - {param.ranges.seniorCitizenMale.max || '—'}</Text></Flex>}
+                                    {param.ranges.seniorCitizenFemale && (param.ranges.seniorCitizenFemale.min || param.ranges.seniorCitizenFemale.max) && <Flex justify="space-between" bg="#F1F1F1" p="6px" borderRadius="4px" border="1px solid #EFEFEF"><Text fontSize="11px" color="#969696">Senior Female</Text><Text fontSize="11px" color="#161616" fontWeight="500">{param.ranges.seniorCitizenFemale.min || '—'} - {param.ranges.seniorCitizenFemale.max || '—'}</Text></Flex>}
                                   </SimpleGrid>
                                   {param.ranges.useSameRange && <Text fontSize="10px" color="#b0b8c4" fontStyle="italic" mt="4px">* Same range used for all demographics</Text>}
                                 </Box>
@@ -573,16 +573,16 @@ const MasterLabTests = () => {
                               
                               {param.type === 'qualitative' && param.qualitativeOptions && param.qualitativeOptions.length > 0 && (
                                 <Box mt="4px">
-                                  <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600" mb="4px">Options</Text>
+                                  <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600" mb="4px">Options</Text>
                                   <HStack spacing="6px" flexWrap="wrap">
-                                    {param.qualitativeOptions.map((option, idx) => <Flex key={idx} bg="#f0fdf4" borderRadius="4px" px="8px" py="2px"><Text fontSize="11px" color="#0d9488" fontWeight="500">{option}</Text></Flex>)}
+                                    {param.qualitativeOptions.map((option, idx) => <Flex key={idx} bg="#f0fdf4" borderRadius="4px" px="8px" py="2px"><Text fontSize="11px" color="#166534" fontWeight="500">{option}</Text></Flex>)}
                                   </HStack>
                                 </Box>
                               )}
                               
                               {param.type === 'semi-quantitative' && param.semiQuantitativeOptions && param.semiQuantitativeOptions.length > 0 && (
                                 <Box mt="4px">
-                                  <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600" mb="4px">Options</Text>
+                                  <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600" mb="4px">Options</Text>
                                   <HStack spacing="6px" flexWrap="wrap">
                                     {param.semiQuantitativeOptions.map((option, idx) => <Flex key={idx} bg="#fff7ed" borderRadius="4px" px="8px" py="2px"><Text fontSize="11px" color="#ea580c" fontWeight="500">{option}</Text></Flex>)}
                                   </HStack>
@@ -591,9 +591,9 @@ const MasterLabTests = () => {
                               
                               {param.type === 'categorical' && param.categoricalOptions && param.categoricalOptions.length > 0 && (
                                 <Box mt="4px">
-                                  <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600" mb="4px">Options</Text>
+                                  <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600" mb="4px">Options</Text>
                                   <HStack spacing="6px" flexWrap="wrap">
-                                    {param.categoricalOptions.map((option, idx) => <Flex key={idx} bg="#f5f3ff" borderRadius="4px" px="8px" py="2px"><Text fontSize="11px" color="#7c3aed" fontWeight="500">{option}</Text></Flex>)}
+                                    {param.categoricalOptions.map((option, idx) => <Flex key={idx} bg="#f5f3ff" borderRadius="4px" px="8px" py="2px"><Text fontSize="11px" color="#4A3FD1" fontWeight="500">{option}</Text></Flex>)}
                                   </HStack>
                                 </Box>
                               )}
@@ -601,15 +601,15 @@ const MasterLabTests = () => {
                           </Box>
                         ))
                       ) : (
-                        <Text color="#7f8c9b" fontSize="12px" textAlign="center" py="16px">No parameters defined</Text>
+                        <Text color="#969696" fontSize="12px" textAlign="center" py="16px">No parameters defined</Text>
                       )}
                     </VStack>
                   </Box>
                 </Stack>
               )}
             </ModalBody>
-            <ModalFooter bg="white" borderTop="1px solid #e8ecf1">
-              <Button bg="#1a73e8" color="white" onClick={onViewClose} size="sm" h="32px" px="16px" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#1557b0" }}>Close</Button>
+            <ModalFooter bg="white" borderTop="1px solid #EFEFEF">
+              <Button bg="#111111" color="white" onClick={onViewClose} size="sm" h="32px" px="16px" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#262629" }}>Close</Button>
             </ModalFooter>
           </ModalContent>
         </Modal>

@@ -346,7 +346,7 @@ const ReorderLevelReport = () => {
                                 options={itemsList.map(it => ({ value: it.item_id, label: it.item_name }))}
                                 styles={{
                                     control: (base) => ({
-                                        ...base, borderColor: "#E2E8F0", borderRadius: "8px",
+                                        ...base, borderColor: "#E5E5E5", borderRadius: "8px",
                                         "&:hover": { borderColor: "#CBD5E0" }
                                     })
                                 }}
@@ -372,7 +372,7 @@ const ReorderLevelReport = () => {
                                 options={storesList.map(s => ({ value: s.store_id, label: s.store_name }))}
                                 styles={{
                                     control: (base) => ({
-                                        ...base, borderColor: "#E2E8F0", borderRadius: "8px",
+                                        ...base, borderColor: "#E5E5E5", borderRadius: "8px",
                                         "&:hover": { borderColor: "#CBD5E0" }
                                     })
                                 }}
@@ -398,7 +398,7 @@ const ReorderLevelReport = () => {
                                     placeholder="Search by item name or code..."
                                     bg="white"
                                     borderRadius="8px"
-                                    borderColor="#E2E8F0"
+                                    borderColor="#E5E5E5"
                                     _hover={{ borderColor: "#CBD5E0" }}
                                     _focus={{ borderColor: "#3B82F6", boxShadow: "0 0 0 1px #3B82F6" }}
                                     value={filters.q}
@@ -672,7 +672,7 @@ const ReorderLevelReport = () => {
                                             style={{
                                                 padding: "6px 12px",
                                                 borderRadius: "6px",
-                                                border: "1px solid #E2E8F0",
+                                                border: "1px solid #E5E5E5",
                                                 background: "white",
                                                 color: "#4A5568",
                                                 fontSize: "14px"

@@ -1,0 +1,497 @@
+/* Unified HealthXP Page-Level Styles inside .ws-main */
+.ws-main {
+  --page-accent: #A39AF5;
+  --page-accent-dark: #4A3FD1;
+  --page-accent-soft: #F0EEFE;
+  --page-green: #A6E89B;
+  --page-cream: #F3F4E3;
+  --page-ink: #161616;
+  --page-muted: #969696;
+  --page-border: #E5E5E5;
+  --page-surface: #FFFFFF;
+  min-width: 0;
+  min-height: calc(100vh - 76px);
+  padding: 20px clamp(16px, 2.5vw, 36px) 36px;
+  color: var(--page-ink);
+  font-family: "Plus Jakarta Sans", Inter, "Segoe UI", sans-serif;
+  font-size: 13.5px;
+  line-height: 1.5;
+  background: #F1F1F1;
+}
+
+.ws-main :where(*, *::before, *::after) {
+  box-sizing: border-box;
+}
+
+.ws-main h1,
+.ws-main h1.chakra-heading {
+  color: #161616;
+  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+  font-size: clamp(22px, 2.1vw, 28px) !important;
+  font-weight: 700 !important;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+
+.ws-main h2,
+.ws-main h2.chakra-heading,
+.ws-main .chakra-heading {
+  color: #161616;
+  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em;
+}
+
+.ws-main h3,
+.ws-main h4 {
+  color: #161616;
+  font-weight: 600 !important;
+  line-height: 1.4;
+}
+
+.ws-main :where(p, label, small, th, td, input, select, textarea, button) {
+  font-family: inherit;
+}
+
+/* Pill-shaped buttons across Chakra / MUI / native */
+.ws-main button:not(.hxp-unstyled):not(.ws-icon-button):not(.hxp-circle-btn):not(.hxp-filter-pill):not(.pt-more):not(.pt-identity),
+.ws-main .chakra-button,
+.ws-main .MuiButton-root {
+  min-height: 36px;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  font-family: inherit;
+  font-size: 13px !important;
+  font-weight: 600;
+  transform: none !important;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.ws-main .chakra-button[data-active],
+.ws-main .chakra-button:hover {
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* Primary solid Chakra buttons -> #111111 pill */
+.ws-main .chakra-button[class*="css-"]:not([data-variant="outline"]):not([data-variant="ghost"]):not([data-variant="link"]) {
+  /* preserve semantic colors like red/green if explicitly set via colorScheme, otherwise dark */
+}
+
+/* Compact, clean form inputs */
+.ws-main input:not([type="checkbox"]):not([type="radio"]):not(.hxp-search-bare),
+.ws-main select,
+.ws-main textarea,
+.ws-main .chakra-input,
+.ws-main .chakra-select,
+.ws-main .chakra-textarea {
+  min-height: 38px !important;
+  padding: 8px 12px;
+  color: #161616 !important;
+  background: #FFFFFF !important;
+  border: 1px solid #E5E5E5 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  font-family: inherit;
+  font-size: 13px !important;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.ws-main textarea,
+.ws-main .chakra-textarea {
+  min-height: 84px !important;
+}
+
+.ws-main input:not([type="checkbox"]):not([type="radio"]):focus,
+.ws-main select:focus,
+.ws-main textarea:focus,
+.ws-main .chakra-input:focus,
+.ws-main .chakra-select:focus,
+.ws-main .chakra-textarea:focus {
+  border-color: #A39AF5 !important;
+  box-shadow: 0 0 0 3px rgba(163, 154, 245, 0.18) !important;
+  outline: 0;
+}
+
+.ws-main .chakra-form-control {
+  min-width: 0;
+}
+
+.ws-main .chakra-form__label {
+  margin-bottom: 5px;
+  color: #4B4B55;
+  font-size: 12px !important;
+  font-weight: 600;
+}
+
+.ws-main .chakra-form__error-message,
+.ws-main .chakra-form__helper-text {
+  margin-top: 4px;
+  font-size: 11.5px;
+}
+
+.ws-main :where(button, [role="button"], a):focus-visible {
+  outline: 2px solid #A39AF5;
+  outline-offset: 2px;
+}
+
+/* Tables */
+.ws-main table,
+.ws-main .chakra-table {
+  color: #161616;
+  font-size: 13px;
+}
+
+.ws-main .chakra-table thead th,
+.ws-main table thead th {
+  padding: 11px 14px;
+  color: #666670;
+  background: #F7F7F9;
+  border-bottom: 1px solid #EFEFEF;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ws-main .chakra-table tbody td,
+.ws-main table tbody td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #EFEFEF;
+  vertical-align: middle;
+}
+
+.ws-main .chakra-table tbody tr:hover,
+.ws-main table tbody tr:hover {
+  background-color: #FAFAFC;
+}
+
+.ws-main .chakra-table__container {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Rounded Cards & Surfaces */
+.ws-main .chakra-card,
+.ws-main .chakra-accordion__item,
+.ws-main .MuiPaper-root {
+  background: #FFFFFF;
+  border: 1px solid #EFEFEF !important;
+  border-radius: 22px !important;
+  box-shadow: 0 2px 10px rgba(13, 11, 22, 0.035) !important;
+}
+
+/* Tabs -> Pill / clean bottom indicator */
+.ws-main .chakra-tabs__tablist {
+  border-bottom-color: #E5E5E5;
+  gap: 6px;
+}
+
+.ws-main .chakra-tabs__tab {
+  min-height: 36px;
+  padding-inline: 14px;
+  color: #7A7A85;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 999px !important;
+}
+
+.ws-main .chakra-tabs__tab[aria-selected="true"] {
+  color: #111111;
+  background: #FFFFFF;
+  border-color: #111111;
+  box-shadow: 0 1px 4px rgba(13, 11, 22, 0.06);
+}
+
+.ws-main .chakra-breadcrumb__link {
+  color: #969696;
+}
+
+.ws-main .chakra-breadcrumb__link:hover {
+  color: #161616;
+}
+
+.ws-main .MuiOutlinedInput-root {
+  min-height: 38px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  font-size: 13px;
+}
+
+.ws-main .MuiOutlinedInput-notchedOutline {
+  border-color: #E5E5E5;
+}
+
+.ws-main .MuiInputLabel-root {
+  color: #666670;
+  font-size: 13px;
+}
+
+/* Legacy dashboard/hero/panel overrides so every existing page fits HealthXP */
+.ws-main .hd-dashboard {
+  min-height: calc(100vh - 76px);
+  background: transparent !important;
+}
+
+.ws-main .ws-overview {
+  display: grid;
+  gap: 20px;
+}
+
+.ws-main .ws-welcome,
+.ws-main .hd-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 24px 28px;
+  margin: 0;
+  border: 1px solid #EFEFEF;
+  border-radius: 24px;
+  background: #FFFFFF;
+  box-shadow: 0 2px 10px rgba(13, 11, 22, 0.035);
+}
+
+.ws-main .ws-welcome::before,
+.ws-main .hd-hero::before {
+  display: none;
+}
+
+.ws-main .ws-welcome h1,
+.ws-main .hd-hero h1 {
+  margin: 6px 0 4px;
+  color: #161616;
+  font-size: clamp(22px, 2vw, 28px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.04em;
+}
+
+.ws-main .ws-welcome p,
+.ws-main .ws-crumb,
+.ws-main .hd-hero p,
+.ws-main .hd-hero .ws-crumb {
+  margin: 0;
+  color: #969696;
+  font-size: 12.5px;
+}
+
+.ws-main .ws-crumb b,
+.ws-main .hd-hero .ws-crumb b {
+  color: #4A3FD1;
+}
+
+.ws-main .ws-primary,
+.ws-main .hd-hero .ws-primary {
+  background: #111111 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #111111 !important;
+  border-radius: 999px !important;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ws-main .ws-primary:hover,
+.ws-main .hd-hero .ws-primary:hover {
+  background: #262629 !important;
+}
+
+.ws-main .ws-secondary {
+  background: #FFFFFF;
+  color: #161616;
+  border: 1px solid #E5E5E5;
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ws-main .ws-secondary:hover {
+  background: #F7F7F9;
+}
+
+.ws-main .hd-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ws-main .hd-metric-card {
+  position: relative;
+  min-height: 132px;
+  padding: 20px;
+  border: 1px solid #EFEFEF;
+  border-radius: 24px;
+  background: #FFFFFF;
+  box-shadow: 0 2px 10px rgba(13, 11, 22, 0.035);
+}
+
+.ws-main .hd-metric-card:nth-child(4n + 1) {
+  background: #A6E89B;
+  border-color: transparent;
+}
+
+.ws-main .hd-metric-card:nth-child(4n + 2) {
+  background: #EAE8FF;
+  border-color: transparent;
+}
+
+.ws-main .hd-metric-card:nth-child(4n + 3) {
+  background: #F3F4E3;
+  border-color: transparent;
+}
+
+.ws-main .hd-metric-card:nth-child(4n) {
+  background: #FFFFFF;
+}
+
+.ws-main .hd-card,
+.ws-main .ws-panel,
+.ws-main .ws-metric {
+  border: 1px solid #EFEFEF !important;
+  border-radius: 24px !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 2px 10px rgba(13, 11, 22, 0.035) !important;
+}
+
+.ws-main .hd-loading {
+  min-height: 52vh !important;
+  border: 1px solid #EFEFEF;
+  border-radius: 24px;
+  background: #FFFFFF;
+}
+
+/* Modals & Drawers */
+.chakra-modal__overlay,
+.chakra-alertdialog__overlay {
+  background: rgba(13, 11, 22, 0.42) !important;
+  backdrop-filter: blur(4px);
+}
+
+.chakra-modal__content,
+.chakra-alertdialog__content,
+.MuiDialog-paper {
+  overflow: hidden;
+  max-height: calc(100dvh - 32px);
+  margin: 16px;
+  border: 1px solid #E5E5E5 !important;
+  border-radius: 24px !important;
+  background: #FFFFFF;
+  box-shadow: 0 24px 60px rgba(13, 11, 22, 0.18) !important;
+  color: #161616;
+  font-family: "Plus Jakarta Sans", Inter, "Segoe UI", sans-serif;
+}
+
+.chakra-modal__header,
+.chakra-alertdialog__header,
+.MuiDialogTitle-root {
+  padding: 20px 24px !important;
+  border-bottom: 1px solid #EFEFEF;
+  color: #161616;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em;
+}
+
+.chakra-modal__body,
+.chakra-alertdialog__body,
+.MuiDialogContent-root {
+  padding: 22px 24px !important;
+  color: #3D3D46;
+  font-size: 13.5px;
+}
+
+.chakra-modal__footer,
+.chakra-alertdialog__footer,
+.MuiDialogActions-root {
+  gap: 10px;
+  padding: 16px 24px !important;
+  border-top: 1px solid #EFEFEF;
+}
+
+.chakra-modal__content .chakra-button,
+.chakra-alertdialog__content .chakra-button {
+  min-height: 38px;
+  border-radius: 999px !important;
+  box-shadow: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.chakra-modal__content input:not([type="checkbox"]):not([type="radio"]),
+.chakra-modal__content select,
+.chakra-modal__content textarea,
+.chakra-alertdialog__content input:not([type="checkbox"]):not([type="radio"]),
+.chakra-alertdialog__content select,
+.chakra-alertdialog__content textarea {
+  min-height: 38px;
+  border: 1px solid #E5E5E5;
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: #161616;
+  font-size: 13px;
+}
+
+.chakra-modal__content input:focus,
+.chakra-modal__content select:focus,
+.chakra-modal__content textarea:focus {
+  border-color: #A39AF5;
+  box-shadow: 0 0 0 3px rgba(163, 154, 245, 0.18);
+  outline: 0;
+}
+
+@media (max-width: 1050px) {
+  .ws-main .hd-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .ws-main {
+    min-height: calc(100vh - 58px);
+    padding: 16px 14px 28px;
+    font-size: 12.5px;
+  }
+
+  .ws-main .hd-hero {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 18px;
+  }
+
+  .chakra-modal__content,
+  .chakra-alertdialog__content {
+    max-height: calc(100dvh - 16px);
+    margin: 8px;
+    width: calc(100% - 16px) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .ws-main .hd-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-main :where(*) {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .ws-main {
+    min-height: 0;
+    color: #000;
+    background: #fff;
+    font-family: Arial, sans-serif;
+  }
+}

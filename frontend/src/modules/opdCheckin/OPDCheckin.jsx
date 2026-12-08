@@ -662,20 +662,20 @@ const PatientCheckInPage = () => {
         align="center"
         mb="20px"
         pb="16px"
-        borderBottom="1px solid #e8ecf1"
+        borderBottom="1px solid #EFEFEF"
       >
         <Box>
           <Flex align="center" gap="10px" mb="4px">
             <Text as="h1"
               fontSize="18px"
               fontWeight="600"
-              color="#2c3e50"
+              color="#161616"
               lineHeight="1.2"
             >
               OPD Check-in
             </Text>
           </Flex>
-          <Text fontSize="12px" color="#7f8c9b">
+          <Text fontSize="12px" color="#969696">
             Manage patient arrivals and check-ins
           </Text>
         </Box>
@@ -687,15 +687,15 @@ const PatientCheckInPage = () => {
             gap="6px"
             bg="#f8f9fb"
             borderRadius="6px"
-            border="1px solid #e8ecf1"
+            border="1px solid #EFEFEF"
             px="12px"
             py="6px"
           >
             <Box w="6px" h="6px" borderRadius="50%" bg="#f59e0b" />
-            <Text fontSize="11px" color="#7f8c9b">
+            <Text fontSize="11px" color="#969696">
               Pending
             </Text>
-            <Text fontSize="13px" fontWeight="600" color="#2c3e50">
+            <Text fontSize="13px" fontWeight="600" color="#161616">
               {pendingCheckIns.length}
             </Text>
           </Flex>
@@ -704,15 +704,15 @@ const PatientCheckInPage = () => {
             gap="6px"
             bg="#f8f9fb"
             borderRadius="6px"
-            border="1px solid #e8ecf1"
+            border="1px solid #EFEFEF"
             px="12px"
             py="6px"
           >
             <Box w="6px" h="6px" borderRadius="50%" bg="#27ae60" />
-            <Text fontSize="11px" color="#7f8c9b">
+            <Text fontSize="11px" color="#969696">
               Active
             </Text>
-            <Text fontSize="13px" fontWeight="600" color="#2c3e50">
+            <Text fontSize="13px" fontWeight="600" color="#161616">
               {activeVisits.length}
             </Text>
           </Flex>
@@ -727,29 +727,30 @@ const PatientCheckInPage = () => {
         >
           <TabList
             bg="white"
-            border="1px solid #e8ecf1"
-            borderRadius="8px"
-            p="4px"
-            gap="4px"
-            mb="16px"
+            border="1px solid #EFEFEF"
+            borderRadius="999px"
+            p="5px"
+            gap="6px"
+            mb="18px"
+            display="inline-flex"
           >
             <Tab
-              borderRadius="6px"
-              px="14px"
-              py="7px"
-              fontSize="12px"
-              fontWeight="500"
-              color="#5f6b7a"
+              borderRadius="999px"
+              px="18px"
+              py="8px"
+              fontSize="13px"
+              fontWeight="600"
+              color="#969696"
               _selected={{
-                bg: "#1a73e8",
+                bg: "#111111",
                 color: "white",
               }}
               _hover={{
                 bg: "transparent",
-                color: "#2c3e50",
+                color: "#161616",
               }}
               _selectedHover={{
-                bg: "#1557b0",
+                bg: "#262629",
                 color: "white",
               }}
               transition="all 0.15s ease"
@@ -780,15 +781,15 @@ const PatientCheckInPage = () => {
               fontWeight="500"
               color="#5f6b7a"
               _selected={{
-                bg: "#1a73e8",
+                bg: "#111111",
                 color: "white",
               }}
               _hover={{
                 bg: "transparent",
-                color: "#2c3e50",
+                color: "#161616",
               }}
               _selectedHover={{
-                bg: "#1557b0",
+                bg: "#262629",
                 color: "white",
               }}
               transition="all 0.15s ease"

@@ -32,18 +32,18 @@ import { useAuth } from "../../context/AuthContext";
 import { financeGet, financePost, formatINR } from "./financeApi";
 import { CleanTh, EmptyStateCard, PageHeader, PageLoader, StatusPill, TableCard } from "./financeUi";
 
-const KPICard = ({ label, value, subtext, icon, accentColor = "#1a73e8", bg = "#e8f0fe" }) => (
-  <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" p="16px">
+const KPICard = ({ label, value, subtext, icon, accentColor = "#111111", bg = "#F0EEFE" }) => (
+  <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="16px">
     <Flex justify="space-between" align="flex-start">
       <Box>
-        <Text fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em">
+        <Text fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em">
           {label}
         </Text>
-        <Text fontSize="20px" fontWeight="600" color="#2c3e50" mt="6px" lineHeight="1.2">
+        <Text fontSize="20px" fontWeight="600" color="#161616" mt="6px" lineHeight="1.2">
           {value}
         </Text>
         {subtext && (
-          <Text fontSize="11px" color="#7f8c9b" mt="4px">
+          <Text fontSize="11px" color="#969696" mt="4px">
             {subtext}
           </Text>
         )}
@@ -133,9 +133,9 @@ const AccountingDashboard = () => {
               fontSize="12px"
               fontWeight="500"
               variant="outline"
-              borderColor="#e8ecf1"
+              borderColor="#EFEFEF"
               bg="white"
-              color="#2c3e50"
+              color="#161616"
               _hover={{ bg: "#f5f7fa" }}
               leftIcon={<FiRefreshCw size={12} />}
               onClick={handleSyncExistingTransactions}
@@ -151,9 +151,9 @@ const AccountingDashboard = () => {
               borderRadius="6px"
               fontSize="12px"
               fontWeight="500"
-              bg="#1a73e8"
+              bg="#111111"
               color="white"
-              _hover={{ bg: "#1557b0" }}
+              _hover={{ bg: "#262629" }}
               leftIcon={<FiFileText size={12} />}
               onClick={() => navigate("/finance/vouchers")}
             >
@@ -169,7 +169,7 @@ const AccountingDashboard = () => {
           value={formatINR(kpis.cash_in_hand)}
           subtext="Cash Asset Ledger"
           icon={FiDollarSign}
-          accentColor="#0d9488"
+          accentColor="#166534"
           bg="#f0fdf4"
         />
         <KPICard
@@ -177,8 +177,8 @@ const AccountingDashboard = () => {
           value={formatINR(kpis.total_bank_balance)}
           subtext={`${banks.length} Bank Account(s)`}
           icon={FiCreditCard}
-          accentColor="#1a73e8"
-          bg="#e8f0fe"
+          accentColor="#111111"
+          bg="#F0EEFE"
         />
         <KPICard
           label="Patient Receivables"
@@ -199,21 +199,21 @@ const AccountingDashboard = () => {
       </SimpleGrid>
 
       <SimpleGrid columns={{ base: 1, md: 3 }} spacing="12px" mb="20px">
-        <KPICard label="Operating Income" value={formatINR(kpis.total_income)} icon={FiTrendingUp} accentColor="#0d9488" bg="#f0fdf4" />
+        <KPICard label="Operating Income" value={formatINR(kpis.total_income)} icon={FiTrendingUp} accentColor="#166534" bg="#f0fdf4" />
         <KPICard label="Operating Expenses" value={formatINR(kpis.total_expense)} icon={FiTrendingDown} accentColor="#dc2626" bg="#fef2f2" />
         <KPICard
           label="Net Profit / Loss"
           value={formatINR(kpis.net_profit)}
           subtext={kpis.net_profit >= 0 ? "Surplus" : "Deficit"}
           icon={FiBarChart2}
-          accentColor={kpis.net_profit >= 0 ? "#0d9488" : "#dc2626"}
+          accentColor={kpis.net_profit >= 0 ? "#166534" : "#dc2626"}
           bg="#f5f7fa"
         />
       </SimpleGrid>
 
       <SimpleGrid columns={{ base: 1, lg: 3 }} spacing="16px" mb="20px">
-        <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" p="16px">
-          <Text fontSize="10px" fontWeight="600" color="#7f8c9b" mb="10px" textTransform="uppercase" letterSpacing="0.06em">
+        <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="16px">
+          <Text fontSize="10px" fontWeight="600" color="#969696" mb="10px" textTransform="uppercase" letterSpacing="0.06em">
             Gateway Navigation
           </Text>
           <VStack spacing="4px" align="stretch">
@@ -232,10 +232,10 @@ const AccountingDashboard = () => {
                 variant="ghost"
                 fontSize="12.5px"
                 fontWeight="500"
-                color="#2c3e50"
+                color="#161616"
                 borderRadius="6px"
-                _hover={{ bg: "#e8f0fe", color: "#1a73e8" }}
-                leftIcon={<Icon as={nav.icon} boxSize="13px" color="#7f8c9b" />}
+                _hover={{ bg: "#F0EEFE", color: "#111111" }}
+                leftIcon={<Icon as={nav.icon} boxSize="13px" color="#969696" />}
                 onClick={() => navigate(nav.path)}
               >
                 {nav.label}
@@ -246,16 +246,16 @@ const AccountingDashboard = () => {
 
         <Box gridColumn={{ lg: "span 2" }}>
           <TableCard>
-            <Flex justify="space-between" align="center" px="16px" py="12px" borderBottom="1px solid #e8ecf1">
-              <Text fontSize="12.5px" fontWeight="600" color="#2c3e50">
+            <Flex justify="space-between" align="center" px="16px" py="12px" borderBottom="1px solid #EFEFEF">
+              <Text fontSize="12.5px" fontWeight="600" color="#161616">
                 Bank Accounts (Independent Balances)
               </Text>
-              <Button size="xs" variant="link" color="#1a73e8" fontSize="11.5px" onClick={() => navigate("/finance/chart-of-accounts")}>
+              <Button size="xs" variant="link" color="#111111" fontSize="11.5px" onClick={() => navigate("/finance/chart-of-accounts")}>
                 Manage Bank Accounts →
               </Button>
             </Flex>
             {banks.length === 0 ? (
-              <Flex direction="column" align="center" py="42px" color="#7f8c9b">
+              <Flex direction="column" align="center" py="42px" color="#969696">
                 <Icon as={FiShield} boxSize="22px" color="#b0b8c4" mb="8px" />
                 <Text fontSize="12.5px" fontWeight="500" color="#5f6b7a">
                   No Hospital Bank Accounts configured yet
@@ -276,8 +276,8 @@ const AccountingDashboard = () => {
                 </Thead>
                 <Tbody>
                   {banks.map((b) => (
-                    <Tr key={b.bank_account_id} _hover={{ bg: "#f8f9fb" }} borderBottom="1px solid #f0f2f5">
-                      <Td py="10px" pl="16px" fontSize="12.5px" fontWeight="500" color="#2c3e50">
+                    <Tr key={b.bank_account_id} _hover={{ bg: "#F1F1F1" }} borderBottom="1px solid #f0f2f5">
+                      <Td py="10px" pl="16px" fontSize="12.5px" fontWeight="500" color="#161616">
                         {b.bank_name}{" "}
                         {b.is_default && <StatusPill label="Default" tone="blue" showDot={false} />}
                       </Td>
@@ -287,7 +287,7 @@ const AccountingDashboard = () => {
                       <Td py="10px">
                         <StatusPill label={b.account_type} tone="gray" showDot={false} />
                       </Td>
-                      <Td py="10px" pr="16px" isNumeric fontSize="12.5px" fontWeight="600" color={Number(b.current_balance) >= 0 ? "#0d9488" : "#dc2626"}>
+                      <Td py="10px" pr="16px" isNumeric fontSize="12.5px" fontWeight="600" color={Number(b.current_balance) >= 0 ? "#166534" : "#dc2626"}>
                         {formatINR(b.current_balance)}
                       </Td>
                     </Tr>
@@ -301,10 +301,10 @@ const AccountingDashboard = () => {
 
       <Box mb="12px">
         <Flex justify="space-between" align="center" mb="10px">
-          <Text fontSize="13px" fontWeight="600" color="#2c3e50">
+          <Text fontSize="13px" fontWeight="600" color="#161616">
             Recent Accounting Vouchers
           </Text>
-          <Button size="xs" variant="link" color="#1a73e8" fontSize="11.5px" onClick={() => navigate("/finance/vouchers")}>
+          <Button size="xs" variant="link" color="#111111" fontSize="11.5px" onClick={() => navigate("/finance/vouchers")}>
             Open Full Day Book →
           </Button>
         </Flex>
@@ -332,7 +332,7 @@ const AccountingDashboard = () => {
                 {recentVouchers.map((v) => (
                   <Tr
                     key={v.voucher_id}
-                    _hover={{ bg: "#f8f9fb" }}
+                    _hover={{ bg: "#F1F1F1" }}
                     borderBottom="1px solid #f0f2f5"
                     cursor="pointer"
                     onClick={() => navigate("/finance/vouchers")}
@@ -340,7 +340,7 @@ const AccountingDashboard = () => {
                     <Td py="10px" pl="16px" fontSize="12px" color="#5f6b7a">
                       {new Date(v.voucher_date).toLocaleDateString("en-IN")}
                     </Td>
-                    <Td py="10px" fontSize="12.5px" fontWeight="500" color="#1a73e8">
+                    <Td py="10px" fontSize="12.5px" fontWeight="500" color="#111111">
                       {v.voucher_number}
                     </Td>
                     <Td py="10px">
@@ -349,10 +349,10 @@ const AccountingDashboard = () => {
                     <Td py="10px" fontSize="11.5px" color="#5f6b7a">
                       {v.source_module}
                     </Td>
-                    <Td py="10px" fontSize="12px" color="#2c3e50">
+                    <Td py="10px" fontSize="12px" color="#161616">
                       {v.reference_number || "—"}
                     </Td>
-                    <Td py="10px" isNumeric fontSize="12.5px" fontWeight="600" color="#2c3e50">
+                    <Td py="10px" isNumeric fontSize="12.5px" fontWeight="600" color="#161616">
                       {formatINR(v.total_debit)}
                     </Td>
                     <Td py="10px" pr="16px">

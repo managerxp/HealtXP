@@ -551,7 +551,7 @@ const InsurancePlanMaster = () => {
   const selectStyles = {
     control: (provided, state) => ({
       ...provided,
-      borderColor: errors.insurance_id ? '#E53E3E' : '#E2E8F0',
+      borderColor: errors.insurance_id ? '#E53E3E' : '#E5E5E5',
       borderRadius: '0.5rem',
       minHeight: '40px',
       boxShadow: state.isFocused ? '0 0 0 1px #3182CE' : 'none',
@@ -872,7 +872,7 @@ const InsurancePlanMaster = () => {
                     style={{
                       padding: '8px 12px',
                       borderRadius: '0.5rem',
-                      border: '1px solid #E2E8F0',
+                      border: '1px solid #E5E5E5',
                       backgroundColor: 'white',
                       fontSize: '14px',
                       cursor: 'pointer',
@@ -979,7 +979,7 @@ const InsurancePlanMaster = () => {
                 style={{
                   padding: '4px 8px',
                   borderRadius: '0.5rem',
-                  border: '1px solid #E2E8F0',
+                  border: '1px solid #E5E5E5',
                   backgroundColor: 'white',
                   fontSize: '14px',
                   cursor: 'pointer',

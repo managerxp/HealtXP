@@ -263,18 +263,18 @@ const OPDPrescriptions = () => {
             direction={{ base: 'column', md: 'row' }}
             gap="12px"
             pb="16px"
-            borderBottom="1px solid #e2e8f0"
+            borderBottom="1px solid #E5E5E5"
           >
             <Box>
               <Flex align="center" gap="10px" mb="4px">
                 <Box bg="#eff6ff" p="8px" borderRadius="8px">
                   <FaNotesMedical size={18} color="#2563eb" />
                 </Box>
-                <Heading as="h1" fontSize="20px" fontWeight="700" color="#1e293b">
+                <Heading as="h1" fontSize="20px" fontWeight="700" color="#161616">
                   OPD Prescriptions
                 </Heading>
               </Flex>
-              <Text fontSize="13px" color="#64748b">
+              <Text fontSize="13px" color="#969696">
                 View, manage, and print all outpatient prescriptions & clinical records
               </Text>
             </Box>
@@ -299,29 +299,29 @@ const OPDPrescriptions = () => {
 
           {/* Quick Metrics Bar */}
           <SimpleGrid columns={{ base: 2, md: 4 }} spacing="14px">
-            <Box bg="white" p="16px" borderRadius="10px" border="1px solid #e2e8f0" boxShadow="sm">
+            <Box bg="white" p="16px" borderRadius="10px" border="1px solid #E5E5E5" boxShadow="sm">
               <HStack spacing="12px">
                 <Box bg="#eff6ff" p="10px" borderRadius="8px">
                   <FiFileText size={20} color="#2563eb" />
                 </Box>
                 <Box>
-                  <Text fontSize="11px" color="#64748b" fontWeight="600" textTransform="uppercase">
+                  <Text fontSize="11px" color="#969696" fontWeight="600" textTransform="uppercase">
                     Total Prescriptions
                   </Text>
-                  <Heading fontSize="22px" color="#1e293b" fontWeight="700">
+                  <Heading fontSize="22px" color="#161616" fontWeight="700">
                     {metrics.total}
                   </Heading>
                 </Box>
               </HStack>
             </Box>
 
-            <Box bg="white" p="16px" borderRadius="10px" border="1px solid #e2e8f0" boxShadow="sm">
+            <Box bg="white" p="16px" borderRadius="10px" border="1px solid #E5E5E5" boxShadow="sm">
               <HStack spacing="12px">
                 <Box bg="#f0fdf4" p="10px" borderRadius="8px">
                   <FiClock size={20} color="#16a34a" />
                 </Box>
                 <Box>
-                  <Text fontSize="11px" color="#64748b" fontWeight="600" textTransform="uppercase">
+                  <Text fontSize="11px" color="#969696" fontWeight="600" textTransform="uppercase">
                     Issued Today
                   </Text>
                   <Heading fontSize="22px" color="#16a34a" fontWeight="700">
@@ -331,13 +331,13 @@ const OPDPrescriptions = () => {
               </HStack>
             </Box>
 
-            <Box bg="white" p="16px" borderRadius="10px" border="1px solid #e2e8f0" boxShadow="sm">
+            <Box bg="white" p="16px" borderRadius="10px" border="1px solid #E5E5E5" boxShadow="sm">
               <HStack spacing="12px">
                 <Box bg="#faf5ff" p="10px" borderRadius="8px">
                   <FaPills size={20} color="#9333ea" />
                 </Box>
                 <Box>
-                  <Text fontSize="11px" color="#64748b" fontWeight="600" textTransform="uppercase">
+                  <Text fontSize="11px" color="#969696" fontWeight="600" textTransform="uppercase">
                     Medicines Prescribed
                   </Text>
                   <Heading fontSize="22px" color="#9333ea" fontWeight="700">
@@ -347,13 +347,13 @@ const OPDPrescriptions = () => {
               </HStack>
             </Box>
 
-            <Box bg="white" p="16px" borderRadius="10px" border="1px solid #e2e8f0" boxShadow="sm">
+            <Box bg="white" p="16px" borderRadius="10px" border="1px solid #E5E5E5" boxShadow="sm">
               <HStack spacing="12px">
                 <Box bg="#fff7ed" p="10px" borderRadius="8px">
                   <FaStethoscope size={20} color="#ea580c" />
                 </Box>
                 <Box>
-                  <Text fontSize="11px" color="#64748b" fontWeight="600" textTransform="uppercase">
+                  <Text fontSize="11px" color="#969696" fontWeight="600" textTransform="uppercase">
                     Consulting Doctors
                   </Text>
                   <Heading fontSize="22px" color="#ea580c" fontWeight="700">
@@ -369,7 +369,7 @@ const OPDPrescriptions = () => {
             bg="white"
             p="14px"
             borderRadius="10px"
-            border="1px solid #e2e8f0"
+            border="1px solid #E5E5E5"
             boxShadow="sm"
             gap="12px"
             align="center"
@@ -383,7 +383,7 @@ const OPDPrescriptions = () => {
                 placeholder="Search Patient, UMR, Prescription ID, Medicine..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                bg="#f8fafc"
+                bg="#F1F1F1"
                 borderRadius="8px"
                 fontSize="13px"
                 border="1px solid #cbd5e1"
@@ -395,7 +395,7 @@ const OPDPrescriptions = () => {
               maxW={{ base: '100%', md: '200px' }}
               value={selectedDoctor}
               onChange={(e) => setSelectedDoctor(e.target.value)}
-              bg="#f8fafc"
+              bg="#F1F1F1"
               borderRadius="8px"
               fontSize="13px"
               border="1px solid #cbd5e1"
@@ -412,7 +412,7 @@ const OPDPrescriptions = () => {
               maxW={{ base: '100%', md: '160px' }}
               value={dateFilter}
               onChange={(e) => setDateFilter(e.target.value)}
-              bg="#f8fafc"
+              bg="#F1F1F1"
               borderRadius="8px"
               fontSize="13px"
               border="1px solid #cbd5e1"
@@ -425,12 +425,12 @@ const OPDPrescriptions = () => {
           </Flex>
 
           {/* Prescriptions Table */}
-          <Box bg="white" borderRadius="10px" border="1px solid #e2e8f0" boxShadow="sm" overflow="hidden">
+          <Box bg="white" borderRadius="10px" border="1px solid #E5E5E5" boxShadow="sm" overflow="hidden">
             {loading ? (
               <Flex justify="center" align="center" minH="300px">
                 <VStack spacing={3}>
                   <Spinner size="lg" color="#2563eb" thickness="3px" />
-                  <Text fontSize="13px" color="#64748b">
+                  <Text fontSize="13px" color="#969696">
                     Loading OPD prescriptions...
                   </Text>
                 </VStack>
@@ -441,10 +441,10 @@ const OPDPrescriptions = () => {
                   <Box bg="#f1f5f9" p="16px" borderRadius="full">
                     <FiFileText size={36} color="#94a3b8" />
                   </Box>
-                  <Heading fontSize="16px" color="#1e293b">
+                  <Heading fontSize="16px" color="#161616">
                     No Prescriptions Found
                   </Heading>
-                  <Text fontSize="13px" color="#64748b" maxW="420px">
+                  <Text fontSize="13px" color="#969696" maxW="420px">
                     {searchTerm || selectedDoctor !== 'ALL' || dateFilter !== 'ALL'
                       ? 'No prescriptions matched your search filters. Try clearing your filters.'
                       : 'No OPD prescriptions have been created yet.'}
@@ -455,7 +455,7 @@ const OPDPrescriptions = () => {
               <>
                 <TableContainer>
                   <Table variant="simple" size="sm">
-                    <Thead bg="#f8fafc" borderBottom="1px solid #e2e8f0">
+                    <Thead bg="#F1F1F1" borderBottom="1px solid #E5E5E5">
                       <Tr>
                         <Th fontSize="11px" color="#475569" py="12px">Prescription ID / Date</Th>
                         <Th fontSize="11px" color="#475569" py="12px">Patient Info</Th>
@@ -473,7 +473,7 @@ const OPDPrescriptions = () => {
                         const rxDate = new Date(rx.prescription_date || rx.created_at);
 
                         return (
-                          <Tr key={rx.prescription_id} _hover={{ bg: '#f8fafc' }} transition="all 0.15s">
+                          <Tr key={rx.prescription_id} _hover={{ bg: '#F1F1F1' }} transition="all 0.15s">
                             {/* Prescription ID & Date */}
                             <Td py="12px" verticalAlign="top">
                               <HStack spacing="6px" mb="2px">
@@ -481,7 +481,7 @@ const OPDPrescriptions = () => {
                                   #{rx.prescription_id}
                                 </Badge>
                               </HStack>
-                              <Text fontSize="11px" color="#64748b">
+                              <Text fontSize="11px" color="#969696">
                                 Visit: <strong>{rx.visit_id}</strong>
                               </Text>
                               <Text fontSize="11px" color="#94a3b8" mt="2px">
@@ -497,7 +497,7 @@ const OPDPrescriptions = () => {
 
                             {/* Patient Info */}
                             <Td py="12px" verticalAlign="top">
-                              <Text fontSize="13px" fontWeight="600" color="#1e293b">
+                              <Text fontSize="13px" fontWeight="600" color="#161616">
                                 {rx.patient_name || 'Patient'}
                               </Text>
                               <HStack spacing="6px" mt="2px" wrap="wrap">
@@ -505,7 +505,7 @@ const OPDPrescriptions = () => {
                                   UMR: {rx.umr_no || 'N/A'}
                                 </Badge>
                                 {(rx.age || rx.gender) && (
-                                  <Text fontSize="11px" color="#64748b">
+                                  <Text fontSize="11px" color="#969696">
                                     {rx.age ? `${rx.age}y` : ''} {rx.gender ? `(${rx.gender})` : ''}
                                   </Text>
                                 )}
@@ -522,10 +522,10 @@ const OPDPrescriptions = () => {
                                   color="#3730a3"
                                 />
                                 <Box>
-                                  <Text fontSize="12px" fontWeight="600" color="#1e293b">
+                                  <Text fontSize="12px" fontWeight="600" color="#161616">
                                     Dr. {rx.prescribed_by_name || 'Attending Physician'}
                                   </Text>
-                                  <Text fontSize="11px" color="#64748b">
+                                  <Text fontSize="11px" color="#969696">
                                     {rx.doctor_specialization || rx.doctor_designation || 'General OPD'}
                                   </Text>
                                 </Box>
@@ -535,11 +535,11 @@ const OPDPrescriptions = () => {
                             {/* Diagnosis & Findings */}
                             <Td py="12px" verticalAlign="top" maxW="240px">
                               {rx.pre_diagnosis && (
-                                <Text fontSize="11px" color="#64748b" mb="2px">
+                                <Text fontSize="11px" color="#969696" mb="2px">
                                   <strong>Pre:</strong> {rx.pre_diagnosis}
                                 </Text>
                               )}
-                              <Text fontSize="12px" color="#1e293b" fontWeight="500">
+                              <Text fontSize="12px" color="#161616" fontWeight="500">
                                 {rx.diagnosis || rx.cheif_complaint || rx.examinations || 'Routine Consultation'}
                               </Text>
                             </Td>
@@ -553,7 +553,7 @@ const OPDPrescriptions = () => {
                                       key={`med-${mIdx}`}
                                       bg="#f1f5f9"
                                       color="#334155"
-                                      border="1px solid #e2e8f0"
+                                      border="1px solid #E5E5E5"
                                       px="6px"
                                       py="2px"
                                       borderRadius="4px"
@@ -565,8 +565,8 @@ const OPDPrescriptions = () => {
                                   {investigations.slice(0, 2).map((inv, iIdx) => (
                                     <Badge
                                       key={`inv-${iIdx}`}
-                                      bg="#f0fdfa"
-                                      color="#0d9488"
+                                      bg="#EAF9E7"
+                                      color="#166534"
                                       border="1px solid #ccfbf1"
                                       px="6px"
                                       py="2px"
@@ -619,12 +619,12 @@ const OPDPrescriptions = () => {
                   justify="space-between"
                   align="center"
                   p="14px 20px"
-                  borderTop="1px solid #e2e8f0"
-                  bg="#f8fafc"
+                  borderTop="1px solid #E5E5E5"
+                  bg="#F1F1F1"
                   wrap="wrap"
                   gap="12px"
                 >
-                  <Text fontSize="12px" color="#64748b">
+                  <Text fontSize="12px" color="#969696">
                     Showing {(page - 1) * limit + 1} to{' '}
                     {Math.min(page * limit, pagination.total || filteredPrescriptions.length)} of{' '}
                     {pagination.total || filteredPrescriptions.length} prescriptions
@@ -643,7 +643,7 @@ const OPDPrescriptions = () => {
                     >
                       Previous
                     </Button>
-                    <Text fontSize="12px" fontWeight="600" color="#1e293b" px="6px">
+                    <Text fontSize="12px" fontWeight="600" color="#161616" px="6px">
                       Page {page} of {pagination.pages || 1}
                     </Text>
                     <Button

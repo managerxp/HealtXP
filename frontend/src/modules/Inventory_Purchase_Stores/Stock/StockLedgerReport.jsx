@@ -300,7 +300,7 @@ const StockLedgerReport = () => {
                             styles={{
                                 control: (base) => ({
                                     ...base, backgroundColor: "white",
-                                    borderColor: "#E2E8F0", minHeight: "40px"
+                                    borderColor: "#E5E5E5", minHeight: "40px"
                                 })
                             }}
                             menuPortalTarget={document.body}
@@ -322,7 +322,7 @@ const StockLedgerReport = () => {
                             styles={{
                                 control: (base) => ({
                                     ...base, backgroundColor: "white",
-                                    borderColor: "#E2E8F0", minHeight: "40px"
+                                    borderColor: "#E5E5E5", minHeight: "40px"
                                 })
                             }}
                             menuPortalTarget={document.body}

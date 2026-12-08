@@ -300,7 +300,7 @@ const PurchaseRequisitionApproval = () => {
                                             </Tr>
                                         ) : (
                                             paginated.map((p, idx) => (
-                                                <Tr key={p.pr_id} _hover={{ bg: "#f8fafc" }}>
+                                                <Tr key={p.pr_id} _hover={{ bg: "#F1F1F1" }}>
                                                     <Td>{(page - 1) * PAGE_SIZE + idx + 1}</Td>
                                                     <Td fontWeight="600">{p.pr_no}</Td>
                                                     <Td>{p.department_name}</Td>
@@ -424,7 +424,7 @@ const PurchaseRequisitionApproval = () => {
 
                                 <Card shadow="sm" borderRadius="lg" bg="white">
                                     <CardBody p={0}>
-                                        <Box px={4} py={3} bg="#f8fafc" borderBottom="1px solid #e5e7eb">
+                                        <Box px={4} py={3} bg="#F1F1F1" borderBottom="1px solid #e5e7eb">
                                             <Text fontSize="lg" fontWeight="700">Item Details</Text>
                                         </Box>
 

@@ -224,7 +224,7 @@ const AssetMasterPage = () => {
       ...base,
       minHeight: "42px",
       borderRadius: "8px",
-      borderColor: state.isFocused ? "#3182ce" : "#e2e8f0",
+      borderColor: state.isFocused ? "#3182ce" : "#E5E5E5",
       boxShadow: state.isFocused ? "0 0 0 1px #3182ce" : "none",
       backgroundColor: cardBg,
       "&:hover": {

@@ -185,7 +185,7 @@ const AssetManagementPage = () => {
 
   // ── Avatar Color Generator ──
   const getAssetAvatar = (asset) => {
-    const colors = ["#1a73e8", "#0d9488", "#7c3aed", "#ea580c", "#2563eb", "#059669"];
+    const colors = ["#111111", "#166534", "#4A3FD1", "#ea580c", "#2563eb", "#059669"];
     const color = colors[(asset?.asset_id || 1) % colors.length];
     return (
       <Flex
@@ -230,7 +230,7 @@ const AssetManagementPage = () => {
       case "ASSIGNED":
         return (
           <Flex
-            bg="#eff6ff"
+            bg="#F0EEFE"
             borderRadius="4px"
             px="6px"
             py="2px"
@@ -289,7 +289,7 @@ const AssetManagementPage = () => {
             align="center"
             gap="4px"
           >
-            <Box w="4px" h="4px" borderRadius="50%" bg="#7f8c9b" />
+            <Box w="4px" h="4px" borderRadius="50%" bg="#969696" />
             <Text fontSize="11px" fontWeight="500" color="#5f6b7a">
               {s || "Unknown"}
             </Text>
@@ -853,13 +853,13 @@ const AssetManagementPage = () => {
       py="8px"
       borderBottom="1px solid #f0f2f5"
     >
-      <Text fontSize="12px" fontWeight="500" color="#7f8c9b" flexShrink={0} mr="16px">
+      <Text fontSize="12px" fontWeight="500" color="#969696" flexShrink={0} mr="16px">
         {label}
       </Text>
       <Text
         fontSize="12.5px"
         fontWeight="400"
-        color="#2c3e50"
+        color="#161616"
         textAlign="right"
         wordBreak="break-word"
         lineHeight="1.4"
@@ -880,7 +880,7 @@ const AssetManagementPage = () => {
         letterSpacing="0.08em"
         mb="4px"
         pb="6px"
-        borderBottom="1px solid #e8ecf1"
+        borderBottom="1px solid #EFEFEF"
       >
         {title}
       </Text>
@@ -896,15 +896,15 @@ const AssetManagementPage = () => {
           <Box
             w="24px"
             h="24px"
-            border="2.5px solid #e8ecf1"
-            borderTopColor="#1a73e8"
+            border="2.5px solid #EFEFEF"
+            borderTopColor="#111111"
             borderRadius="50%"
             animation="spin 0.6s linear infinite"
             sx={{
               "@keyframes spin": { to: { transform: "rotate(360deg)" } },
             }}
           />
-          <Text fontSize="12px" color="#7f8c9b">
+          <Text fontSize="12px" color="#969696">
             Loading asset records…
           </Text>
         </VStack>
@@ -920,27 +920,27 @@ const AssetManagementPage = () => {
         align="center"
         mb="20px"
         pb="16px"
-        borderBottom="1px solid #e8ecf1"
+        borderBottom="1px solid #EFEFEF"
       >
         <Box>
           <Flex align="center" gap="10px" mb="4px">
-            <Heading fontSize="18px" fontWeight="600" color="#2c3e50" lineHeight="1.2">
+            <Heading fontSize="18px" fontWeight="600" color="#161616" lineHeight="1.2">
               Asset Registry
             </Heading>
             <Flex
-              bg="#e8f0fe"
+              bg="#F0EEFE"
               borderRadius="6px"
               px="8px"
               py="2px"
               align="center"
               h="20px"
             >
-              <Text fontSize="11px" fontWeight="600" color="#1a73e8">
+              <Text fontSize="11px" fontWeight="600" color="#111111">
                 {totalRecords}
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#7f8c9b">
+          <Text fontSize="12px" color="#969696">
             Assign asset locations at Floor, Ward, or Room level and register hospital beds
           </Text>
         </Box>
@@ -988,7 +988,7 @@ const AssetManagementPage = () => {
           <Button
             variant="outline"
             borderColor="#d0d5dd"
-            color="#1a73e8"
+            color="#111111"
             size="sm"
             h="32px"
             px="12px"
@@ -996,7 +996,7 @@ const AssetManagementPage = () => {
             fontSize="12px"
             fontWeight="500"
             leftIcon={<FaChartPie fontSize="11px" />}
-            _hover={{ bg: "#e8f0fe" }}
+            _hover={{ bg: "#F0EEFE" }}
             onClick={() => navigate(`/inventory/dashboard?hospital_id=${hospital_id}`)}
           >
             Dashboard
@@ -1005,7 +1005,7 @@ const AssetManagementPage = () => {
           <Button
             variant="outline"
             borderColor="#d0d5dd"
-            color="#1a73e8"
+            color="#111111"
             size="sm"
             h="32px"
             px="12px"
@@ -1013,7 +1013,7 @@ const AssetManagementPage = () => {
             fontSize="12px"
             fontWeight="500"
             leftIcon={<FaHistory fontSize="11px" />}
-            _hover={{ bg: "#e8f0fe" }}
+            _hover={{ bg: "#F0EEFE" }}
             onClick={() => navigate(`/inventory/assets/movement?hospital_id=${hospital_id}`)}
           >
             Movement History
@@ -1038,7 +1038,7 @@ const AssetManagementPage = () => {
           </Button>
 
           <Button
-            bg={selectedAssetIds.length > 0 ? "white" : "#1a73e8"}
+            bg={selectedAssetIds.length > 0 ? "white" : "#111111"}
             color={selectedAssetIds.length > 0 ? "#5f6b7a" : "white"}
             variant={selectedAssetIds.length > 0 ? "outline" : "solid"}
             borderColor="#d0d5dd"
@@ -1049,7 +1049,7 @@ const AssetManagementPage = () => {
             fontSize="12px"
             fontWeight="500"
             leftIcon={<FaRedo fontSize="10px" />}
-            _hover={selectedAssetIds.length > 0 ? { bg: "#f5f7fa" } : { bg: "#1557b0" }}
+            _hover={selectedAssetIds.length > 0 ? { bg: "#f5f7fa" } : { bg: "#262629" }}
             transition="background 0.1s"
             isLoading={isRefreshing}
             onClick={handleRefresh}
@@ -1063,7 +1063,7 @@ const AssetManagementPage = () => {
       <Flex
         mb="16px"
         bg="white"
-        border="1px solid #e8ecf1"
+        border="1px solid #EFEFEF"
         borderRadius="8px"
         p="12px 16px"
         align="center"
@@ -1074,15 +1074,15 @@ const AssetManagementPage = () => {
         <HStack spacing="18px" flexWrap="wrap">
           {/* Total Assets */}
           <Box>
-            <Text fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.04em">
+            <Text fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.04em">
               Total Assets
             </Text>
-            <Text fontSize="14px" fontWeight="600" color="#2c3e50" lineHeight="1.3">
+            <Text fontSize="14px" fontWeight="600" color="#161616" lineHeight="1.3">
               {summary.total_assets.toLocaleString()}
             </Text>
           </Box>
 
-          <Box w="1px" h="24px" bg="#e8ecf1" />
+          <Box w="1px" h="24px" bg="#EFEFEF" />
 
           {/* In Store */}
           <Box>
@@ -1092,12 +1092,12 @@ const AssetManagementPage = () => {
                 In Store
               </Text>
             </Flex>
-            <Text fontSize="14px" fontWeight="600" color="#2c3e50" lineHeight="1.3">
+            <Text fontSize="14px" fontWeight="600" color="#161616" lineHeight="1.3">
               {summary.in_store.toLocaleString()}
             </Text>
           </Box>
 
-          <Box w="1px" h="24px" bg="#e8ecf1" />
+          <Box w="1px" h="24px" bg="#EFEFEF" />
 
           {/* Assigned */}
           <Box>
@@ -1107,12 +1107,12 @@ const AssetManagementPage = () => {
                 Assigned
               </Text>
             </Flex>
-            <Text fontSize="14px" fontWeight="600" color="#2c3e50" lineHeight="1.3">
+            <Text fontSize="14px" fontWeight="600" color="#161616" lineHeight="1.3">
               {summary.assigned.toLocaleString()}
             </Text>
           </Box>
 
-          <Box w="1px" h="24px" bg="#e8ecf1" />
+          <Box w="1px" h="24px" bg="#EFEFEF" />
 
           {/* Maintenance */}
           <Box>
@@ -1122,12 +1122,12 @@ const AssetManagementPage = () => {
                 Maintenance
               </Text>
             </Flex>
-            <Text fontSize="14px" fontWeight="600" color="#2c3e50" lineHeight="1.3">
+            <Text fontSize="14px" fontWeight="600" color="#161616" lineHeight="1.3">
               {summary.maintenance.toLocaleString()}
             </Text>
           </Box>
 
-          <Box w="1px" h="24px" bg="#e8ecf1" />
+          <Box w="1px" h="24px" bg="#EFEFEF" />
 
           {/* Disposed */}
           <Box>
@@ -1137,7 +1137,7 @@ const AssetManagementPage = () => {
                 Disposed
               </Text>
             </Flex>
-            <Text fontSize="14px" fontWeight="600" color="#2c3e50" lineHeight="1.3">
+            <Text fontSize="14px" fontWeight="600" color="#161616" lineHeight="1.3">
               {summary.disposed.toLocaleString()}
             </Text>
           </Box>
@@ -1145,10 +1145,10 @@ const AssetManagementPage = () => {
 
         {/* Total Valuation */}
         <Box textAlign={{ base: "left", md: "right" }}>
-          <Text fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.04em">
+          <Text fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.04em">
             Total Valuation
           </Text>
-          <Text fontSize="14px" fontWeight="700" color="#1a73e8" lineHeight="1.3">
+          <Text fontSize="14px" fontWeight="700" color="#111111" lineHeight="1.3">
             {formatINR(summary.total_valuation)}
           </Text>
         </Box>
@@ -1160,7 +1160,7 @@ const AssetManagementPage = () => {
         gap="10px"
         align="center"
         bg="white"
-        border="1px solid #e8ecf1"
+        border="1px solid #EFEFEF"
         borderRadius="8px"
         px="14px"
         py="8px"
@@ -1180,7 +1180,7 @@ const AssetManagementPage = () => {
             }}
             variant="unstyled"
             fontSize="12.5px"
-            color="#2c3e50"
+            color="#161616"
             _placeholder={{ color: "#b0b8c4" }}
           />
           {searchTerm && (
@@ -1189,8 +1189,8 @@ const AssetManagementPage = () => {
               w="16px"
               h="16px"
               borderRadius="4px"
-              bg="#e8ecf1"
-              color="#7f8c9b"
+              bg="#EFEFEF"
+              color="#969696"
               fontSize="10px"
               fontWeight="700"
               display="flex"
@@ -1211,7 +1211,7 @@ const AssetManagementPage = () => {
           )}
         </Flex>
 
-        <Box w="1px" h="20px" bg="#e8ecf1" flexShrink={0} display={{ base: "none", md: "block" }} />
+        <Box w="1px" h="20px" bg="#EFEFEF" flexShrink={0} display={{ base: "none", md: "block" }} />
 
         {/* Item Dropdown Filter */}
         <Select
@@ -1235,7 +1235,7 @@ const AssetManagementPage = () => {
           ))}
         </Select>
 
-        <Box w="1px" h="20px" bg="#e8ecf1" flexShrink={0} display={{ base: "none", md: "block" }} />
+        <Box w="1px" h="20px" bg="#EFEFEF" flexShrink={0} display={{ base: "none", md: "block" }} />
 
         {/* Store Dropdown */}
         <Select
@@ -1259,7 +1259,7 @@ const AssetManagementPage = () => {
           ))}
         </Select>
 
-        <Box w="1px" h="20px" bg="#e8ecf1" flexShrink={0} display={{ base: "none", md: "block" }} />
+        <Box w="1px" h="20px" bg="#EFEFEF" flexShrink={0} display={{ base: "none", md: "block" }} />
 
         {/* Category Dropdown */}
         <Select
@@ -1283,7 +1283,7 @@ const AssetManagementPage = () => {
           ))}
         </Select>
 
-        <Box w="1px" h="20px" bg="#e8ecf1" flexShrink={0} display={{ base: "none", md: "block" }} />
+        <Box w="1px" h="20px" bg="#EFEFEF" flexShrink={0} display={{ base: "none", md: "block" }} />
 
         {/* Status Dropdown */}
         <Select
@@ -1306,7 +1306,7 @@ const AssetManagementPage = () => {
           <option value="DISPOSED">Disposed</option>
         </Select>
 
-        <Box w="1px" h="20px" bg="#e8ecf1" flexShrink={0} display={{ base: "none", md: "block" }} />
+        <Box w="1px" h="20px" bg="#EFEFEF" flexShrink={0} display={{ base: "none", md: "block" }} />
 
         {/* Sort Order */}
         <Select
@@ -1332,10 +1332,10 @@ const AssetManagementPage = () => {
           <option value="unit_price:ASC">Price: Low-High</option>
         </Select>
 
-        <Box w="1px" h="20px" bg="#e8ecf1" flexShrink={0} />
+        <Box w="1px" h="20px" bg="#EFEFEF" flexShrink={0} />
 
         {/* Counter */}
-        <Text fontSize="11px" color="#7f8c9b" flexShrink={0} whiteSpace="nowrap">
+        <Text fontSize="11px" color="#969696" flexShrink={0} whiteSpace="nowrap">
           {assets.length} of {totalRecords}
         </Text>
 
@@ -1348,12 +1348,12 @@ const AssetManagementPage = () => {
           <Button
             size="xs"
             variant="ghost"
-            color="#7f8c9b"
+            color="#969696"
             h="22px"
             px="6px"
             fontSize="11px"
             onClick={handleResetFilters}
-            _hover={{ bg: "#f5f7fa", color: "#2c3e50" }}
+            _hover={{ bg: "#f5f7fa", color: "#161616" }}
           >
             Reset
           </Button>
@@ -1459,7 +1459,7 @@ const AssetManagementPage = () => {
       {assets.length > 0 ? (
         <Box
           bg="white"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           borderRadius="8px"
           overflow="hidden"
         >
@@ -1474,7 +1474,7 @@ const AssetManagementPage = () => {
                     py="10px"
                     pl="12px"
                     pr="4px"
-                    borderBottom="1px solid #e8ecf1"
+                    borderBottom="1px solid #EFEFEF"
                   >
                     <Flex align="center" justify="center" gap="2px">
                       <Checkbox
@@ -1494,8 +1494,8 @@ const AssetManagementPage = () => {
                           h="16px"
                           minW="16px"
                           variant="ghost"
-                          color="#7f8c9b"
-                          _hover={{ bg: "#e8ecf1" }}
+                          color="#969696"
+                          _hover={{ bg: "#EFEFEF" }}
                           aria-label="Selection options"
                         />
                         <MenuList fontSize="11px" minW="170px" zIndex={20}>
@@ -1517,10 +1517,10 @@ const AssetManagementPage = () => {
                     py="10px"
                     fontSize="10px"
                     fontWeight="600"
-                    color="#7f8c9b"
+                    color="#969696"
                     textTransform="uppercase"
                     letterSpacing="0.06em"
-                    borderBottom="1px solid #e8ecf1"
+                    borderBottom="1px solid #EFEFEF"
                   >
                     Asset
                   </Th>
@@ -1528,10 +1528,10 @@ const AssetManagementPage = () => {
                     py="10px"
                     fontSize="10px"
                     fontWeight="600"
-                    color="#7f8c9b"
+                    color="#969696"
                     textTransform="uppercase"
                     letterSpacing="0.06em"
-                    borderBottom="1px solid #e8ecf1"
+                    borderBottom="1px solid #EFEFEF"
                   >
                     Item & Variant
                   </Th>
@@ -1539,10 +1539,10 @@ const AssetManagementPage = () => {
                     py="10px"
                     fontSize="10px"
                     fontWeight="600"
-                    color="#7f8c9b"
+                    color="#969696"
                     textTransform="uppercase"
                     letterSpacing="0.06em"
-                    borderBottom="1px solid #e8ecf1"
+                    borderBottom="1px solid #EFEFEF"
                   >
                     Location / Bed
                   </Th>
@@ -1550,10 +1550,10 @@ const AssetManagementPage = () => {
                     py="10px"
                     fontSize="10px"
                     fontWeight="600"
-                    color="#7f8c9b"
+                    color="#969696"
                     textTransform="uppercase"
                     letterSpacing="0.06em"
-                    borderBottom="1px solid #e8ecf1"
+                    borderBottom="1px solid #EFEFEF"
                   >
                     Serial / Batch
                   </Th>
@@ -1561,10 +1561,10 @@ const AssetManagementPage = () => {
                     py="10px"
                     fontSize="10px"
                     fontWeight="600"
-                    color="#7f8c9b"
+                    color="#969696"
                     textTransform="uppercase"
                     letterSpacing="0.06em"
-                    borderBottom="1px solid #e8ecf1"
+                    borderBottom="1px solid #EFEFEF"
                   >
                     Store
                   </Th>
@@ -1572,10 +1572,10 @@ const AssetManagementPage = () => {
                     py="10px"
                     fontSize="10px"
                     fontWeight="600"
-                    color="#7f8c9b"
+                    color="#969696"
                     textTransform="uppercase"
                     letterSpacing="0.06em"
-                    borderBottom="1px solid #e8ecf1"
+                    borderBottom="1px solid #EFEFEF"
                   >
                     GRN Ref
                   </Th>
@@ -1583,10 +1583,10 @@ const AssetManagementPage = () => {
                     py="10px"
                     fontSize="10px"
                     fontWeight="600"
-                    color="#7f8c9b"
+                    color="#969696"
                     textTransform="uppercase"
                     letterSpacing="0.06em"
-                    borderBottom="1px solid #e8ecf1"
+                    borderBottom="1px solid #EFEFEF"
                     isNumeric
                   >
                     Unit Price
@@ -1595,10 +1595,10 @@ const AssetManagementPage = () => {
                     py="10px"
                     fontSize="10px"
                     fontWeight="600"
-                    color="#7f8c9b"
+                    color="#969696"
                     textTransform="uppercase"
                     letterSpacing="0.06em"
-                    borderBottom="1px solid #e8ecf1"
+                    borderBottom="1px solid #EFEFEF"
                   >
                     Status
                   </Th>
@@ -1606,10 +1606,10 @@ const AssetManagementPage = () => {
                     py="10px"
                     fontSize="10px"
                     fontWeight="600"
-                    color="#7f8c9b"
+                    color="#969696"
                     textTransform="uppercase"
                     letterSpacing="0.06em"
-                    borderBottom="1px solid #e8ecf1"
+                    borderBottom="1px solid #EFEFEF"
                     w="130px"
                     textAlign="center"
                   >
@@ -1631,7 +1631,7 @@ const AssetManagementPage = () => {
                     <Tr
                       key={asset.asset_id}
                       bg={isSelected ? "#f0fdf4" : "white"}
-                      _hover={{ bg: isSelected ? "#e6f9ed" : "#f8f9fb" }}
+                      _hover={{ bg: isSelected ? "#e6f9ed" : "#F1F1F1" }}
                       transition="background 0.1s"
                       borderBottom="1px solid #f0f2f5"
                       cursor="pointer"
@@ -1663,13 +1663,13 @@ const AssetManagementPage = () => {
                             <Text
                               fontSize="12.5px"
                               fontWeight="600"
-                              color="#1a73e8"
+                              color="#111111"
                               fontFamily="mono"
                               lineHeight="1.3"
                             >
                               {asset.asset_code}
                             </Text>
-                            <Text fontSize="11px" color="#7f8c9b" lineHeight="1.3">
+                            <Text fontSize="11px" color="#969696" lineHeight="1.3">
                               ID #{asset.asset_id}
                             </Text>
                           </Box>
@@ -1681,14 +1681,14 @@ const AssetManagementPage = () => {
                         <Text
                           fontSize="12px"
                           fontWeight="500"
-                          color="#2c3e50"
+                          color="#161616"
                           lineHeight="1.3"
                           noOfLines={1}
                         >
                           {asset.item_name || "—"}
                         </Text>
                         <HStack spacing="6px" mt="2px">
-                          <Text fontSize="11px" color="#7f8c9b" fontFamily="mono" lineHeight="1.3">
+                          <Text fontSize="11px" color="#969696" fontFamily="mono" lineHeight="1.3">
                             {asset.item_code}
                           </Text>
                           {asset.category_name && (
@@ -1711,7 +1711,7 @@ const AssetManagementPage = () => {
                               <Text
                                 fontSize="12px"
                                 fontWeight="600"
-                                color="#2c3e50"
+                                color="#161616"
                                 lineHeight="1.3"
                                 noOfLines={1}
                               >
@@ -1743,7 +1743,7 @@ const AssetManagementPage = () => {
 
                               {/* Floor name if not floor-level already */}
                               {!isFloorLevel && asset.floor_name && (
-                                <Text fontSize="11px" color="#64748b" lineHeight="1.2">
+                                <Text fontSize="11px" color="#969696" lineHeight="1.2">
                                   {asset.floor_name}
                                 </Text>
                               )}
@@ -1782,8 +1782,8 @@ const AssetManagementPage = () => {
                         <VStack align="start" spacing="2px">
                           {asset.serial_number ? (
                             <HStack spacing="4px">
-                              <Box w="3px" h="3px" borderRadius="50%" bg="#0d9488" flexShrink={0} />
-                              <Text fontSize="11.5px" color="#0f766e" fontWeight="500" noOfLines={1}>
+                              <Box w="3px" h="3px" borderRadius="50%" bg="#166534" flexShrink={0} />
+                              <Text fontSize="11.5px" color="#14532D" fontWeight="500" noOfLines={1}>
                                 SN: {asset.serial_number}
                               </Text>
                             </HStack>
@@ -1793,7 +1793,7 @@ const AssetManagementPage = () => {
                             </Text>
                           )}
                           {asset.batch_no && (
-                            <Text fontSize="11px" color="#7f8c9b" noOfLines={1}>
+                            <Text fontSize="11px" color="#969696" noOfLines={1}>
                               Batch: {asset.batch_no}
                             </Text>
                           )}
@@ -1802,11 +1802,11 @@ const AssetManagementPage = () => {
 
                       {/* Store */}
                       <Td py="10px">
-                        <Text fontSize="12px" color="#2c3e50" lineHeight="1.3">
+                        <Text fontSize="12px" color="#161616" lineHeight="1.3">
                           {asset.store_name || "—"}
                         </Text>
                         {asset.store_type && (
-                          <Text fontSize="11px" color="#7f8c9b" lineHeight="1.3">
+                          <Text fontSize="11px" color="#969696" lineHeight="1.3">
                             {asset.store_type}
                           </Text>
                         )}
@@ -1826,7 +1826,7 @@ const AssetManagementPage = () => {
                               {asset.grn_id}
                             </Text>
                             {asset.vendor_name && (
-                              <Text fontSize="11px" color="#7f8c9b" maxW="120px" noOfLines={1} title={asset.vendor_name}>
+                              <Text fontSize="11px" color="#969696" maxW="120px" noOfLines={1} title={asset.vendor_name}>
                                 {asset.vendor_name}
                               </Text>
                             )}
@@ -1840,7 +1840,7 @@ const AssetManagementPage = () => {
 
                       {/* Unit Price */}
                       <Td py="10px" isNumeric>
-                        <Text fontSize="12px" fontWeight="600" color="#2c3e50">
+                        <Text fontSize="12px" fontWeight="600" color="#161616">
                           {formatINR(asset.unit_price)}
                         </Text>
                       </Td>
@@ -1897,7 +1897,7 @@ const AssetManagementPage = () => {
                               variant="ghost"
                               color={
                                 asset.building_name || asset.floor_name || asset.asset_location_id
-                                  ? "#7c3aed"
+                                  ? "#4A3FD1"
                                   : "#2563eb"
                               }
                               borderRadius="6px"
@@ -1905,7 +1905,7 @@ const AssetManagementPage = () => {
                                 bg:
                                   asset.building_name || asset.floor_name || asset.asset_location_id
                                     ? "#f5f3ff"
-                                    : "#eff6ff",
+                                    : "#F0EEFE",
                                 color:
                                   asset.building_name || asset.floor_name || asset.asset_location_id
                                     ? "#6d28d9"
@@ -1929,9 +1929,9 @@ const AssetManagementPage = () => {
                               h="28px"
                               minW="28px"
                               variant="ghost"
-                              color="#7f8c9b"
+                              color="#969696"
                               borderRadius="6px"
-                              _hover={{ bg: "#e8f0fe", color: "#1a73e8" }}
+                              _hover={{ bg: "#F0EEFE", color: "#111111" }}
                               onClick={() => handleViewAsset(asset)}
                               aria-label="View Details"
                             />
@@ -1946,7 +1946,7 @@ const AssetManagementPage = () => {
                               h="28px"
                               minW="28px"
                               variant="ghost"
-                              color="#7f8c9b"
+                              color="#969696"
                               borderRadius="6px"
                               _hover={{ bg: "#f3e8ff", color: "#805ad5" }}
                               onClick={() =>
@@ -1973,9 +1973,9 @@ const AssetManagementPage = () => {
                               h="28px"
                               minW="28px"
                               variant="ghost"
-                              color="#7f8c9b"
+                              color="#969696"
                               borderRadius="6px"
-                              _hover={{ bg: "#e8f0fe", color: "#1a73e8" }}
+                              _hover={{ bg: "#F0EEFE", color: "#111111" }}
                               onClick={() => handleCopy(asset.asset_code, "Asset Code")}
                               aria-label="Copy Code"
                             />
@@ -1993,24 +1993,24 @@ const AssetManagementPage = () => {
           <Flex
             px="16px"
             py="10px"
-            borderTop="1px solid #e8ecf1"
+            borderTop="1px solid #EFEFEF"
             bg="#fafbfc"
             justify="space-between"
             align="center"
             flexWrap="wrap"
             gap="10px"
           >
-            <HStack spacing="12px" fontSize="11px" color="#7f8c9b">
+            <HStack spacing="12px" fontSize="11px" color="#969696">
               <Text>
                 Showing{" "}
-                <strong style={{ color: "#2c3e50" }}>
+                <strong style={{ color: "#161616" }}>
                   {(currentPage - 1) * (pageSize === "all" ? totalRecords : pageSize) + 1}
                 </strong>{" "}
                 to{" "}
-                <strong style={{ color: "#2c3e50" }}>
+                <strong style={{ color: "#161616" }}>
                   {pageSize === "all" ? totalRecords : Math.min(currentPage * pageSize, totalRecords)}
                 </strong>{" "}
-                of <strong style={{ color: "#2c3e50" }}>{totalRecords}</strong> assets
+                of <strong style={{ color: "#161616" }}>{totalRecords}</strong> assets
               </Text>
 
               <HStack spacing="4px">
@@ -2020,7 +2020,7 @@ const AssetManagementPage = () => {
                   w="65px"
                   variant="unstyled"
                   fontSize="11px"
-                  color="#2c3e50"
+                  color="#161616"
                   cursor="pointer"
                   value={pageSize}
                   onChange={(e) => {
@@ -2046,7 +2046,7 @@ const AssetManagementPage = () => {
                   px="8px"
                   borderRadius="4px"
                   variant="outline"
-                  borderColor="#e8ecf1"
+                  borderColor="#EFEFEF"
                   color="#5f6b7a"
                   fontSize="11px"
                   isDisabled={currentPage <= 1 || loading}
@@ -2077,11 +2077,11 @@ const AssetManagementPage = () => {
                       borderRadius="4px"
                       fontSize="11px"
                       fontWeight={isCurrent ? "600" : "400"}
-                      bg={isCurrent ? "#1a73e8" : "transparent"}
+                      bg={isCurrent ? "#111111" : "transparent"}
                       color={isCurrent ? "white" : "#5f6b7a"}
-                      border={isCurrent ? "none" : "1px solid #e8ecf1"}
+                      border={isCurrent ? "none" : "1px solid #EFEFEF"}
                       onClick={() => setCurrentPage(pageNumber)}
-                      _hover={isCurrent ? { bg: "#1557b0" } : { bg: "#f5f7fa" }}
+                      _hover={isCurrent ? { bg: "#262629" } : { bg: "#f5f7fa" }}
                     >
                       {pageNumber}
                     </Button>
@@ -2094,7 +2094,7 @@ const AssetManagementPage = () => {
                   px="8px"
                   borderRadius="4px"
                   variant="outline"
-                  borderColor="#e8ecf1"
+                  borderColor="#EFEFEF"
                   color="#5f6b7a"
                   fontSize="11px"
                   isDisabled={currentPage >= totalPages || loading}
@@ -2114,7 +2114,7 @@ const AssetManagementPage = () => {
           align="center"
           py="80px"
           bg="white"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           borderRadius="8px"
         >
           <VStack spacing="12px">
@@ -2123,7 +2123,7 @@ const AssetManagementPage = () => {
               h="48px"
               borderRadius="12px"
               bg="#f5f7fa"
-              border="1px solid #e8ecf1"
+              border="1px solid #EFEFEF"
               display="flex"
               alignItems="center"
               justifyContent="center"
@@ -2154,7 +2154,7 @@ const AssetManagementPage = () => {
               selectedItem !== "all" ||
               selectedStatus !== "all") && (
               <Button
-                bg="#1a73e8"
+                bg="#111111"
                 color="white"
                 size="sm"
                 h="30px"
@@ -2162,7 +2162,7 @@ const AssetManagementPage = () => {
                 borderRadius="6px"
                 fontSize="12px"
                 fontWeight="500"
-                _hover={{ bg: "#1557b0" }}
+                _hover={{ bg: "#262629" }}
                 mt="8px"
                 onClick={handleResetFilters}
               >
@@ -2193,12 +2193,12 @@ const AssetManagementPage = () => {
               bg="white"
               borderRadius="12px"
               boxShadow="0 10px 35px rgba(0,0,0,0.15)"
-              border="1px solid #e8ecf1"
+              border="1px solid #EFEFEF"
               overflow="hidden"
             >
               <ModalHeader
                 pb="12px"
-                borderBottom="1px solid #e8ecf1"
+                borderBottom="1px solid #EFEFEF"
                 display="flex"
                 justifyContent="space-between"
                 alignItems="center"
@@ -2208,8 +2208,8 @@ const AssetManagementPage = () => {
                     w="34px"
                     h="34px"
                     borderRadius="8px"
-                    bg={isAlreadyAssigned ? "#f5f3ff" : isBedSelected ? "#dcfce7" : "#eff6ff"}
-                    color={isAlreadyAssigned ? "#7c3aed" : isBedSelected ? "#15803d" : "#2563eb"}
+                    bg={isAlreadyAssigned ? "#f5f3ff" : isBedSelected ? "#dcfce7" : "#F0EEFE"}
+                    color={isAlreadyAssigned ? "#4A3FD1" : isBedSelected ? "#15803d" : "#2563eb"}
                     align="center"
                     justify="center"
                   >
@@ -2220,7 +2220,7 @@ const AssetManagementPage = () => {
                   </Flex>
                   <Box>
                     <HStack spacing="8px">
-                      <Heading fontSize="15px" fontWeight="600" color="#1e293b">
+                      <Heading fontSize="15px" fontWeight="600" color="#161616">
                         {isAlreadyAssigned
                           ? isBedSelected
                             ? "Update Bed Location"
@@ -2242,7 +2242,7 @@ const AssetManagementPage = () => {
                           : `${locationLevel} Level Assignment`}
                       </Badge>
                     </HStack>
-                    <Text fontSize="11px" color="#64748b">
+                    <Text fontSize="11px" color="#969696">
                       {isAlreadyAssigned
                         ? `Relocating / updating location for ${assigningAssets.length} item${
                             assigningAssets.length > 1 ? "s" : ""
@@ -2259,9 +2259,9 @@ const AssetManagementPage = () => {
           <ModalBody py="18px">
             <VStack spacing="16px" align="stretch">
               {/* Target Assets Summary Banner */}
-              <Box bg="#f8fafc" p="10px 14px" borderRadius="8px" border="1px solid #e2e8f0">
+              <Box bg="#F1F1F1" p="10px 14px" borderRadius="8px" border="1px solid #E5E5E5">
                 <HStack justify="space-between" mb="6px">
-                  <Text fontSize="11px" fontWeight="600" color="#64748b" textTransform="uppercase" letterSpacing="0.04em">
+                  <Text fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.04em">
                     Selected Items ({assigningAssets.length})
                   </Text>
                   {isBedSelected && (
@@ -2303,7 +2303,7 @@ const AssetManagementPage = () => {
                     h="30px"
                     borderRadius="6px"
                     bg={locationLevel === "FLOOR" ? "white" : "transparent"}
-                    color={locationLevel === "FLOOR" ? "#2563eb" : "#64748b"}
+                    color={locationLevel === "FLOOR" ? "#2563eb" : "#969696"}
                     boxShadow={locationLevel === "FLOOR" ? "0 1px 3px rgba(0,0,0,0.1)" : "none"}
                     fontWeight={locationLevel === "FLOOR" ? "600" : "500"}
                     onClick={() => {
@@ -2320,7 +2320,7 @@ const AssetManagementPage = () => {
                     h="30px"
                     borderRadius="6px"
                     bg={locationLevel === "WARD" ? "white" : "transparent"}
-                    color={locationLevel === "WARD" ? "#2563eb" : "#64748b"}
+                    color={locationLevel === "WARD" ? "#2563eb" : "#969696"}
                     boxShadow={locationLevel === "WARD" ? "0 1px 3px rgba(0,0,0,0.1)" : "none"}
                     fontWeight={locationLevel === "WARD" ? "600" : "500"}
                     onClick={() => {
@@ -2336,7 +2336,7 @@ const AssetManagementPage = () => {
                     h="30px"
                     borderRadius="6px"
                     bg={locationLevel === "ROOM" ? "white" : "transparent"}
-                    color={locationLevel === "ROOM" ? "#2563eb" : "#64748b"}
+                    color={locationLevel === "ROOM" ? "#2563eb" : "#969696"}
                     boxShadow={locationLevel === "ROOM" ? "0 1px 3px rgba(0,0,0,0.1)" : "none"}
                     fontWeight={locationLevel === "ROOM" ? "600" : "500"}
                     onClick={() => setLocationLevel("ROOM")}
@@ -2345,7 +2345,7 @@ const AssetManagementPage = () => {
                   </Button>
                 </Flex>
 
-                <Text fontSize="11px" color="#64748b" mt="5px">
+                <Text fontSize="11px" color="#969696" mt="5px">
                   {locationLevel === "FLOOR" &&
                     "🏢 Floor Level: Asset will be assigned to building and floor. Ward ID and Room ID will be empty (null)."}
                   {locationLevel === "WARD" &&
@@ -2358,9 +2358,9 @@ const AssetManagementPage = () => {
               {/* SELECT AS BED FEATURE SECTION */}
               <Box
                 p="12px 14px"
-                bg={isBedSelected ? "#f0fdf4" : "#f8fafc"}
+                bg={isBedSelected ? "#f0fdf4" : "#F1F1F1"}
                 border="1.5px solid"
-                borderColor={isBedSelected ? "#86efac" : "#e2e8f0"}
+                borderColor={isBedSelected ? "#86efac" : "#E5E5E5"}
                 borderRadius="8px"
                 transition="all 0.2s"
               >
@@ -2370,8 +2370,8 @@ const AssetManagementPage = () => {
                       w="28px"
                       h="28px"
                       borderRadius="6px"
-                      bg={isBedSelected ? "#dcfce7" : "#e2e8f0"}
-                      color={isBedSelected ? "#15803d" : "#64748b"}
+                      bg={isBedSelected ? "#dcfce7" : "#E5E5E5"}
+                      color={isBedSelected ? "#15803d" : "#969696"}
                       align="center"
                       justify="center"
                     >
@@ -2382,7 +2382,7 @@ const AssetManagementPage = () => {
                         <Text
                           fontSize="13px"
                           fontWeight="600"
-                          color={isBedSelected ? "#166534" : "#1e293b"}
+                          color={isBedSelected ? "#166534" : "#161616"}
                         >
                           Select as Bed (Register in Beds Master)
                         </Text>
@@ -2392,7 +2392,7 @@ const AssetManagementPage = () => {
                           </Badge>
                         )}
                       </HStack>
-                      <Text fontSize="11px" color={isBedSelected ? "#15803d" : "#64748b"}>
+                      <Text fontSize="11px" color={isBedSelected ? "#15803d" : "#969696"}>
                         {hasExistingBed
                           ? "This asset is already registered in Beds Master and cannot be toggled off."
                           : "Auto-inserts each selected item into the hospital beds table with its location."}
@@ -2413,7 +2413,7 @@ const AssetManagementPage = () => {
                 </Flex>
 
                 {hasExistingBed && (
-                  <Text fontSize="10.5px" color="#7c3aed" fontWeight="600" mt="6px">
+                  <Text fontSize="10.5px" color="#4A3FD1" fontWeight="600" mt="6px">
                     🔒 Bed status is permanent for registered beds and will be preserved during relocation.
                   </Text>
                 )}
@@ -2471,12 +2471,12 @@ const AssetManagementPage = () => {
               {isAlreadyAssigned && (
                 <Box p="10px 14px" bg="#f5f3ff" borderRadius="8px" border="1px solid #ddd6fe">
                   <HStack spacing="8px" align="start">
-                    <Icon as={FaExchangeAlt} color="#7c3aed" fontSize="13px" mt="2px" flexShrink={0} />
+                    <Icon as={FaExchangeAlt} color="#4A3FD1" fontSize="13px" mt="2px" flexShrink={0} />
                     <Box>
                       <Text fontSize="12px" fontWeight="600" color="#6d28d9">
                         Update Location & Relocate
                       </Text>
-                      <Text fontSize="11px" color="#7c3aed" lineHeight="1.3">
+                      <Text fontSize="11px" color="#4A3FD1" lineHeight="1.3">
                         Change the Building, Floor, Ward, or Room below. The previous location will automatically be archived into <strong>Asset Movement History</strong>.
                       </Text>
                     </Box>
@@ -2641,7 +2641,7 @@ const AssetManagementPage = () => {
             </VStack>
           </ModalBody>
 
-          <ModalFooter borderTop="1px solid #e8ecf1" pt="12px" bg="#fafbfc">
+          <ModalFooter borderTop="1px solid #EFEFEF" pt="12px" bg="#fafbfc">
             <Button
               size="sm"
               h="32px"
@@ -2659,7 +2659,7 @@ const AssetManagementPage = () => {
               Cancel
             </Button>
             <Button
-              bg={isBedSelected ? "#16a34a" : isAlreadyAssigned ? "#7c3aed" : "#2563eb"}
+              bg={isBedSelected ? "#16a34a" : isAlreadyAssigned ? "#4A3FD1" : "#2563eb"}
               color="white"
               size="sm"
               h="32px"
@@ -2668,7 +2668,7 @@ const AssetManagementPage = () => {
               fontSize="12px"
               fontWeight="600"
               _hover={{ bg: isBedSelected ? "#15803d" : isAlreadyAssigned ? "#6d28d9" : "#1d4ed8" }}
-              _active={{ bg: isBedSelected ? "#166534" : isAlreadyAssigned ? "#5b21b6" : "#1e40af" }}
+              _active={{ bg: isBedSelected ? "#166534" : isAlreadyAssigned ? "#372EB0" : "#1e40af" }}
               isLoading={isSubmittingLocation}
               loadingText={isAlreadyAssigned ? "Updating Location..." : "Assigning..."}
               onClick={handleAssignLocationSubmit}
@@ -2709,12 +2709,12 @@ const AssetManagementPage = () => {
           bg="white"
           borderRadius="12px"
           boxShadow="0 8px 32px rgba(0,0,0,0.12)"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           overflow="hidden"
         >
           <ModalHeader
             pb="12px"
-            borderBottom="1px solid #e8ecf1"
+            borderBottom="1px solid #EFEFEF"
             display="flex"
             justifyContent="space-between"
             alignItems="center"
@@ -2723,12 +2723,12 @@ const AssetManagementPage = () => {
               {selectedAsset && getAssetAvatar(selectedAsset)}
               <Box>
                 <HStack spacing="8px">
-                  <Text fontSize="14px" fontWeight="600" color="#2c3e50" fontFamily="mono">
+                  <Text fontSize="14px" fontWeight="600" color="#161616" fontFamily="mono">
                     {selectedAsset?.asset_code}
                   </Text>
                   {selectedAsset && getStatusBadge(selectedAsset.status)}
                 </HStack>
-                <Text fontSize="11px" color="#7f8c9b">
+                <Text fontSize="11px" color="#969696">
                   Asset ID #{selectedAsset?.asset_id} • Created {formatDate(selectedAsset?.created_at)}
                 </Text>
               </Box>
@@ -2742,7 +2742,7 @@ const AssetManagementPage = () => {
                 {/* Barcode Visual Strip */}
                 <Box
                   p="10px"
-                  bg="#f8f9fb"
+                  bg="#F1F1F1"
                   borderRadius="6px"
                   border="1px dashed #d0d5dd"
                   textAlign="center"
@@ -2753,13 +2753,13 @@ const AssetManagementPage = () => {
                     fontFamily="monospace"
                     letterSpacing="4px"
                     fontWeight="700"
-                    color="#2c3e50"
+                    color="#161616"
                     lineHeight="1"
                     mb="4px"
                   >
                     ||| | |||| | ||| || ||||
                   </Text>
-                  <Text fontSize="12px" fontWeight="600" fontFamily="mono" color="#1a73e8">
+                  <Text fontSize="12px" fontWeight="600" fontFamily="mono" color="#111111">
                     {selectedAsset.asset_code}
                   </Text>
                 </Box>
@@ -2885,7 +2885,7 @@ const AssetManagementPage = () => {
                   {loadingMovements ? (
                     <Flex justify="center" py="14px">
                       <Spinner size="sm" color="#2563eb" mr="8px" />
-                      <Text fontSize="12px" color="#64748b">
+                      <Text fontSize="12px" color="#969696">
                         Loading movement records...
                       </Text>
                     </Flex>
@@ -2902,8 +2902,8 @@ const AssetManagementPage = () => {
                           key={m.movement_id || idx}
                           p="10px 12px"
                           borderRadius="6px"
-                          border="1px solid #e2e8f0"
-                          bg="#f8fafc"
+                          border="1px solid #E5E5E5"
+                          bg="#F1F1F1"
                         >
                           <Flex justify="space-between" align="center" mb="6px">
                             <HStack spacing="6px">
@@ -2931,7 +2931,7 @@ const AssetManagementPage = () => {
                                 </Badge>
                               )}
                             </HStack>
-                            <Text fontSize="10.5px" color="#64748b" fontFamily="mono">
+                            <Text fontSize="10.5px" color="#969696" fontFamily="mono">
                               {formatDateTime(m.created_at)}
                             </Text>
                           </Flex>
@@ -2944,7 +2944,7 @@ const AssetManagementPage = () => {
                               bg="white"
                               p="6px 8px"
                               borderRadius="4px"
-                              border="1px solid #e2e8f0"
+                              border="1px solid #E5E5E5"
                             >
                               <Text fontSize="9.5px" color="#94a3b8" fontWeight="600" textTransform="uppercase">
                                 From
@@ -2971,7 +2971,7 @@ const AssetManagementPage = () => {
                               bg="white"
                               p="6px 8px"
                               borderRadius="4px"
-                              border="1px solid #e2e8f0"
+                              border="1px solid #E5E5E5"
                             >
                               <Text fontSize="9.5px" color="#94a3b8" fontWeight="600" textTransform="uppercase">
                                 To
@@ -2992,7 +2992,7 @@ const AssetManagementPage = () => {
                           </Flex>
 
                           {/* Reason / Moved by */}
-                          <Flex justify="space-between" mt="4px" fontSize="10.5px" color="#64748b">
+                          <Flex justify="space-between" mt="4px" fontSize="10.5px" color="#969696">
                             <Text noOfLines={1}>Note: {m.reason || "Location updated"}</Text>
                             {m.moved_by_first_name && (
                               <Text>
@@ -3015,7 +3015,7 @@ const AssetManagementPage = () => {
             )}
           </ModalBody>
 
-          <ModalFooter borderTop="1px solid #e8ecf1" pt="10px">
+          <ModalFooter borderTop="1px solid #EFEFEF" pt="10px">
             <Button
               size="sm"
               h="30px"
@@ -3040,8 +3040,8 @@ const AssetManagementPage = () => {
               borderRadius="6px"
               fontSize="12px"
               fontWeight="500"
-              bg={selectedAsset?.building_name ? "#f5f3ff" : "#eff6ff"}
-              color={selectedAsset?.building_name ? "#7c3aed" : "#2563eb"}
+              bg={selectedAsset?.building_name ? "#f5f3ff" : "#F0EEFE"}
+              color={selectedAsset?.building_name ? "#4A3FD1" : "#2563eb"}
               _hover={{ bg: selectedAsset?.building_name ? "#ede9fe" : "#dbeafe" }}
               mr="8px"
               onClick={() => {
@@ -3075,14 +3075,14 @@ const AssetManagementPage = () => {
               Copy Code
             </Button>
             <Button
-              bg="#1a73e8"
+              bg="#111111"
               color="white"
               size="sm"
               h="30px"
               borderRadius="6px"
               fontSize="12px"
               fontWeight="500"
-              _hover={{ bg: "#1557b0" }}
+              _hover={{ bg: "#262629" }}
               onClick={detailModal.onClose}
             >
               Close

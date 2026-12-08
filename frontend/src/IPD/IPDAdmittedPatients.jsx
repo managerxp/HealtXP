@@ -118,29 +118,29 @@ const IPDAdmittedPatients = () => {
         align="center"
         mb="20px"
         pb="16px"
-        borderBottom="1px solid #e8ecf1"
+        borderBottom="1px solid #EFEFEF"
         flexWrap="wrap"
         gap="12px"
       >
         <Box>
           <Flex align="center" gap="10px" mb="4px">
-            <Heading fontSize="18px" fontWeight="600" color="#2c3e50" lineHeight="1.2">
+            <Heading fontSize="18px" fontWeight="600" color="#161616" lineHeight="1.2">
               Admitted patients
             </Heading>
             <Flex
-              bg="#e8f0fe"
+              bg="#F0EEFE"
               borderRadius="6px"
               px="8px"
               py="2px"
               align="center"
               h="20px"
             >
-              <Text fontSize="11px" fontWeight="600" color="#1a73e8">
+              <Text fontSize="11px" fontWeight="600" color="#111111">
                 {pagination.total} {statusFilter === "admitted" ? "Inpatients" : "Records"}
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#7f8c9b">
+          <Text fontSize="12px" color="#969696">
             Active hospitalization records, bed allocation tracking, clinical history, and billing overview
           </Text>
         </Box>
@@ -156,10 +156,10 @@ const IPDAdmittedPatients = () => {
             borderRadius="6px"
             fontSize="12px"
             fontWeight="500"
-            bg="#1a73e8"
+            bg="#111111"
             color="white"
-            _hover={{ bg: "#1557b0" }}
-            _active={{ bg: "#0d47a1" }}
+            _hover={{ bg: "#262629" }}
+            _active={{ bg: "#111111" }}
           >
             Admit Patient
           </Button>
@@ -174,10 +174,10 @@ const IPDAdmittedPatients = () => {
             fontSize="12px"
             fontWeight="500"
             variant="outline"
-            borderColor="#e8ecf1"
+            borderColor="#EFEFEF"
             bg="white"
-            color="#2c3e50"
-            _hover={{ bg: "#f8f9fb" }}
+            color="#161616"
+            _hover={{ bg: "#F1F1F1" }}
           >
             Bed Chart
           </Button>
@@ -187,10 +187,10 @@ const IPDAdmittedPatients = () => {
             h="32px"
             w="32px"
             variant="outline"
-            borderColor="#e8ecf1"
+            borderColor="#EFEFEF"
             bg="white"
             color="#5f6b7a"
-            _hover={{ bg: "#f8f9fb" }}
+            _hover={{ bg: "#F1F1F1" }}
             onClick={() => fetchPatients()}
             isLoading={loading}
             aria-label="Refresh"
@@ -206,7 +206,7 @@ const IPDAdmittedPatients = () => {
         gap="12px"
         align="center"
         bg="white"
-        border="1px solid #e8ecf1"
+        border="1px solid #EFEFEF"
         borderRadius="8px"
         px="14px"
         py="10px"
@@ -221,7 +221,7 @@ const IPDAdmittedPatients = () => {
             onKeyDown={(e) => e.key === "Enter" && handleSearchSubmit(e)}
             variant="unstyled"
             fontSize="12.5px"
-            color="#2c3e50"
+            color="#161616"
             _placeholder={{ color: "#b0b8c4" }}
             flex="1"
           />
@@ -231,8 +231,8 @@ const IPDAdmittedPatients = () => {
               w="16px"
               h="16px"
               borderRadius="4px"
-              bg="#e8ecf1"
-              color="#7f8c9b"
+              bg="#EFEFEF"
+              color="#969696"
               fontSize="10px"
               fontWeight="700"
               display="flex"
@@ -261,8 +261,8 @@ const IPDAdmittedPatients = () => {
             w="180px"
             borderRadius="6px"
             fontSize="12px"
-            borderColor="#e8ecf1"
-            color="#2c3e50"
+            borderColor="#EFEFEF"
+            color="#161616"
             value={statusFilter}
             onChange={(e) => {
               setStatusFilter(e.target.value);
@@ -280,8 +280,8 @@ const IPDAdmittedPatients = () => {
             w="170px"
             borderRadius="6px"
             fontSize="12px"
-            borderColor="#e8ecf1"
-            color="#2c3e50"
+            borderColor="#EFEFEF"
+            color="#161616"
             value={departmentFilter}
             placeholder="All Departments"
             onChange={(e) => {
@@ -300,41 +300,41 @@ const IPDAdmittedPatients = () => {
             size="sm"
             h="32px"
             px="14px"
-            bg="#1a73e8"
+            bg="#111111"
             color="white"
             fontSize="12px"
             fontWeight="500"
             borderRadius="6px"
-            _hover={{ bg: "#1557b0" }}
+            _hover={{ bg: "#262629" }}
             onClick={handleSearchSubmit}
           >
             Filter
           </Button>
 
-          <Box w="1px" h="20px" bg="#e8ecf1" flexShrink={0} />
-          <Text fontSize="11px" color="#7f8c9b" flexShrink={0} whiteSpace="nowrap">
+          <Box w="1px" h="20px" bg="#EFEFEF" flexShrink={0} />
+          <Text fontSize="11px" color="#969696" flexShrink={0} whiteSpace="nowrap">
             {patients.length} of {pagination.total}
           </Text>
         </HStack>
       </Flex>
 
       {/* ── ADMITTED PATIENTS TABLE (matching Patients.jsx) ── */}
-      <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" overflow="hidden">
+      <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" overflow="hidden">
         {loading ? (
           <Flex justify="center" align="center" h="300px">
             <VStack spacing={3}>
               <Box
                 w="24px"
                 h="24px"
-                border="2.5px solid #e8ecf1"
-                borderTopColor="#1a73e8"
+                border="2.5px solid #EFEFEF"
+                borderTopColor="#111111"
                 borderRadius="50%"
                 animation="spin 0.6s linear infinite"
                 sx={{
                   "@keyframes spin": { to: { transform: "rotate(360deg)" } },
                 }}
               />
-              <Text fontSize="12px" color="#7f8c9b">
+              <Text fontSize="12px" color="#969696">
                 Loading inpatient records…
               </Text>
             </VStack>
@@ -344,21 +344,21 @@ const IPDAdmittedPatients = () => {
             <Table variant="simple" size="sm">
               <Thead bg="#fafbfc">
                 <Tr>
-                  <Th py="10px" pl="16px" fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">Patient Information</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">Admission # & Date</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">Bed & Location</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">Consultant Doctor</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">Type & Diagnosis</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">Stay (LOS)</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">Status</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1" textAlign="center" w="140px">Actions</Th>
+                  <Th py="10px" pl="16px" fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Patient Information</Th>
+                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Admission # & Date</Th>
+                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Bed & Location</Th>
+                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Consultant Doctor</Th>
+                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Type & Diagnosis</Th>
+                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Stay (LOS)</Th>
+                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Status</Th>
+                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF" textAlign="center" w="140px">Actions</Th>
                 </Tr>
               </Thead>
               <Tbody>
                 {patients.map((p) => (
                   <Tr
                     key={p.admission_id}
-                    _hover={{ bg: "#f8f9fb" }}
+                    _hover={{ bg: "#F1F1F1" }}
                     transition="background 0.1s"
                     borderBottom="1px solid #f0f2f5"
                     cursor="pointer"
@@ -372,15 +372,15 @@ const IPDAdmittedPatients = () => {
                         <Avatar
                           size="sm"
                           name={p.patient_name}
-                          bg="#1a73e8"
+                          bg="#111111"
                           color="white"
                           fontSize="11px"
                         />
                         <Box>
-                          <Text fontSize="12.5px" fontWeight="500" color="#2c3e50" lineHeight="1.3">
+                          <Text fontSize="12.5px" fontWeight="500" color="#161616" lineHeight="1.3">
                             {p.patient_name}
                           </Text>
-                          <Text fontSize="11px" color="#7f8c9b" lineHeight="1.3">
+                          <Text fontSize="11px" color="#969696" lineHeight="1.3">
                             UMR: {p.umr_no || "N/A"} · {p.gender || "—"}, {p.age ? `${p.age} yrs` : "—"}
                           </Text>
                         </Box>
@@ -389,10 +389,10 @@ const IPDAdmittedPatients = () => {
 
                     {/* Admission # & Date */}
                     <Td py="10px">
-                      <Text fontSize="12px" fontWeight="600" color="#1a73e8">
+                      <Text fontSize="12px" fontWeight="600" color="#111111">
                         {p.admission_number || `#${p.admission_id}`}
                       </Text>
-                      <Text fontSize="11px" color="#7f8c9b">
+                      <Text fontSize="11px" color="#969696">
                         {new Date(p.admission_time).toLocaleString(undefined, {
                           dateStyle: "short",
                           timeStyle: "short",
@@ -405,24 +405,24 @@ const IPDAdmittedPatients = () => {
                       <Badge bg="#f3e8ff" color="#7e22ce" fontSize="10.5px" px="6px" py="1px" borderRadius="4px" mb="2px" fontWeight="600">
                         Bed {p.bed_number || "—"} ({p.bed_type || "General"})
                       </Badge>
-                      <Text fontSize="11px" color="#7f8c9b" noOfLines={1} title={p.location_hierarchy}>
+                      <Text fontSize="11px" color="#969696" noOfLines={1} title={p.location_hierarchy}>
                         {p.location_hierarchy || "Location not assigned"}
                       </Text>
                     </Td>
 
                     {/* Doctor & Dept */}
                     <Td py="10px">
-                      <Text fontSize="12px" fontWeight="500" color="#2c3e50">
+                      <Text fontSize="12px" fontWeight="500" color="#161616">
                         Dr. {p.doctor_name || "Assigned Doctor"}
                       </Text>
-                      <Text fontSize="11px" color="#7f8c9b">
+                      <Text fontSize="11px" color="#969696">
                         {p.department_name || p.doctor_specialization || "Inpatient"}
                       </Text>
                     </Td>
 
                     {/* Type & Diagnosis */}
                     <Td py="10px">
-                      <Badge bg="#e8f0fe" color="#1a73e8" fontSize="10px" mb="2px" px="6px" py="1px" borderRadius="4px" fontWeight="600">
+                      <Badge bg="#F0EEFE" color="#111111" fontSize="10px" mb="2px" px="6px" py="1px" borderRadius="4px" fontWeight="600">
                         {p.admission_type || "Planned"}
                       </Badge>
                       <Text fontSize="11px" color="#5f6b7a" maxW="180px" isTruncated title={p.diagnosis}>
@@ -435,7 +435,7 @@ const IPDAdmittedPatients = () => {
                       <Text fontSize="12px" fontWeight="600" color="#15803d">
                         {p.length_of_stay_days || 0} Days
                       </Text>
-                      <Text fontSize="10px" color="#7f8c9b">
+                      <Text fontSize="10px" color="#969696">
                         Admitted stay
                       </Text>
                     </Td>
@@ -444,7 +444,7 @@ const IPDAdmittedPatients = () => {
                     <Td py="10px">
                       <Badge
                         bg={p.admission_status === "admitted" ? "#dcfce7" : "#f1f5f9"}
-                        color={p.admission_status === "admitted" ? "#15803d" : "#64748b"}
+                        color={p.admission_status === "admitted" ? "#15803d" : "#969696"}
                         fontSize="10px"
                         px="6px"
                         py="2px"
@@ -466,9 +466,9 @@ const IPDAdmittedPatients = () => {
                             w="26px"
                             borderRadius="5px"
                             variant="outline"
-                            borderColor="#e8ecf1"
+                            borderColor="#EFEFEF"
                             color="#5f6b7a"
-                            _hover={{ bg: "#f0f4fa", color: "#1a73e8", borderColor: "#1a73e8" }}
+                            _hover={{ bg: "#f0f4fa", color: "#111111", borderColor: "#111111" }}
                             onClick={() => {
                               openRecord(p);
                             }}
@@ -482,9 +482,9 @@ const IPDAdmittedPatients = () => {
                             h="26px"
                             w="26px"
                             borderRadius="5px"
-                            bg="#1a73e8"
+                            bg="#111111"
                             color="white"
-                            _hover={{ bg: "#1557b0" }}
+                            _hover={{ bg: "#262629" }}
                             onClick={() => navigate(`/ipd/patient/${p.admission_id}`)}
                             aria-label="Inpatient Chart"
                           />
@@ -498,9 +498,9 @@ const IPDAdmittedPatients = () => {
                               w="26px"
                               borderRadius="5px"
                               variant="outline"
-                              borderColor="#e8ecf1"
+                              borderColor="#EFEFEF"
                               color="#5f6b7a"
-                              _hover={{ bg: "#f0f4fa", color: "#1a73e8", borderColor: "#1a73e8" }}
+                              _hover={{ bg: "#f0f4fa", color: "#111111", borderColor: "#111111" }}
                               onClick={() => openRecord(p, true)}
                               aria-label="Transfer Bed"
                             />
@@ -516,10 +516,10 @@ const IPDAdmittedPatients = () => {
         ) : (
           <Flex justify="center" align="center" h="300px" p={6}>
             <VStack spacing={3}>
-              <Text fontSize="14px" fontWeight="600" color="#2c3e50">
+              <Text fontSize="14px" fontWeight="600" color="#161616">
                 No Hospitalized Patients Found
               </Text>
-              <Text fontSize="12px" color="#7f8c9b" maxW="400px" textAlign="center">
+              <Text fontSize="12px" color="#969696" maxW="400px" textAlign="center">
                 {searchTerm ? "No patient matches your filter criteria." : "Admit a patient to populate the inpatient census."}
               </Text>
               <Button
@@ -532,9 +532,9 @@ const IPDAdmittedPatients = () => {
                 borderRadius="6px"
                 fontSize="12px"
                 fontWeight="500"
-                bg="#1a73e8"
+                bg="#111111"
                 color="white"
-                _hover={{ bg: "#1557b0" }}
+                _hover={{ bg: "#262629" }}
                 mt={2}
               >
                 Admit Patient
@@ -545,8 +545,8 @@ const IPDAdmittedPatients = () => {
 
         {/* ── PAGINATION ── */}
         {pagination.total_pages > 1 && (
-          <Flex justify="space-between" align="center" p="10px 16px" borderTop="1px solid #e8ecf1" bg="#fafbfc">
-            <Text fontSize="11.5px" color="#7f8c9b">
+          <Flex justify="space-between" align="center" p="10px 16px" borderTop="1px solid #EFEFEF" bg="#fafbfc">
+            <Text fontSize="11.5px" color="#969696">
               Showing page {pagination.page} of {pagination.total_pages} ({pagination.total} records)
             </Text>
             <HStack spacing="6px">
@@ -555,7 +555,7 @@ const IPDAdmittedPatients = () => {
                 h="26px"
                 borderRadius="5px"
                 variant="outline"
-                borderColor="#e8ecf1"
+                borderColor="#EFEFEF"
                 isDisabled={pagination.page <= 1}
                 onClick={() => setPagination({ ...pagination, page: pagination.page - 1 })}
               >
@@ -566,7 +566,7 @@ const IPDAdmittedPatients = () => {
                 h="26px"
                 borderRadius="5px"
                 variant="outline"
-                borderColor="#e8ecf1"
+                borderColor="#EFEFEF"
                 isDisabled={pagination.page >= pagination.total_pages}
                 onClick={() => setPagination({ ...pagination, page: pagination.page + 1 })}
               >

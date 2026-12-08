@@ -162,14 +162,14 @@ const SampleCollectionFormPage = () => {
     switch (priority?.toLowerCase()) {
       case 'stat': return { bg: '#fef2f2', color: '#dc2626' };
       case 'urgent': return { bg: '#fff7ed', color: '#ea580c' };
-      case 'routine': return { bg: '#e8f0fe', color: '#1a73e8' };
+      case 'routine': return { bg: '#F0EEFE', color: '#111111' };
       default: return { bg: '#f5f7fa', color: '#5f6b7a' };
     }
   };
 
   const getStatusColors = (status) => {
     switch (status?.toLowerCase()) {
-      case 'collected': return { bg: '#f0fdf4', color: '#0d9488' };
+      case 'collected': return { bg: '#f0fdf4', color: '#166534' };
       case 'pending': return { bg: '#fffbeb', color: '#d97706' };
       case 'rejected': return { bg: '#fef2f2', color: '#dc2626' };
       default: return { bg: '#f5f7fa', color: '#5f6b7a' };
@@ -178,60 +178,60 @@ const SampleCollectionFormPage = () => {
 
   if (!selectedTest) {
     return (
-      <Flex justify="center" align="center" minH="100vh" bg="#F8FAFC">
-        <Spinner size="xl" color="#1a73e8" thickness="4px" />
+      <Flex justify="center" align="center" minH="100vh" bg="#F1F1F1">
+        <Spinner size="xl" color="#111111" thickness="4px" />
       </Flex>
     );
   }
 
   return (
-    <Box bg="#F8FAFC" minH="100vh">
+    <Box bg="#F1F1F1" minH="100vh">
       <Box maxW="container.lg" mx="auto" px="24px" py="24px">
         {/* Header */}
-        <Flex justify="space-between" align="center" mb="20px" pb="16px" borderBottom="1px solid #e8ecf1">
+        <Flex justify="space-between" align="center" mb="20px" pb="16px" borderBottom="1px solid #EFEFEF">
           <Box>
             <Flex align="center" gap="10px" mb="4px">
-              <Box bg="#e8f0fe" p="8px" borderRadius="6px"><FaVial size={16} color="#1a73e8" /></Box>
-              <Heading fontSize="18px" fontWeight="600" color="#2c3e50">Sample Collection Form</Heading>
+              <Box bg="#F0EEFE" p="8px" borderRadius="6px"><FaVial size={16} color="#111111" /></Box>
+              <Heading fontSize="18px" fontWeight="600" color="#161616">Sample Collection Form</Heading>
             </Flex>
-            <Text fontSize="12px" color="#7f8c9b">Create sample collection record for: {selectedTest.test_name}</Text>
+            <Text fontSize="12px" color="#969696">Create sample collection record for: {selectedTest.test_name}</Text>
           </Box>
-          <Button leftIcon={<MdArrowBack size={12} />} variant="outline" size="sm" h="32px" px="14px" borderColor="#e8ecf1" color="#5f6b7a" borderRadius="6px" fontSize="12px" _hover={{ bg: "#f5f7fa" }} onClick={() => navigate('/sample-collection')}>Back</Button>
+          <Button leftIcon={<MdArrowBack size={12} />} variant="outline" size="sm" h="32px" px="14px" borderColor="#EFEFEF" color="#5f6b7a" borderRadius="6px" fontSize="12px" _hover={{ bg: "#f5f7fa" }} onClick={() => navigate('/sample-collection')}>Back</Button>
         </Flex>
 
         {/* Test Info */}
-        <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" p="16px" mb="20px">
+        <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="16px" mb="20px">
           <SimpleGrid columns={{ base: 2, md: 4 }} spacing="16px">
             <Box>
-              <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600" mb="4px">Test Name</Text>
-              <Text fontSize="12px" fontWeight="600" color="#2c3e50">{selectedTest.test_name}</Text>
+              <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600" mb="4px">Test Name</Text>
+              <Text fontSize="12px" fontWeight="600" color="#161616">{selectedTest.test_name}</Text>
             </Box>
             <Box>
-              <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600" mb="4px">Order ID</Text>
-              <Flex bg="#e8f0fe" borderRadius="4px" px="6px" py="2px" display="inline-flex"><Text fontSize="11px" fontWeight="500" color="#1a73e8">#{formData.test_order_id}</Text></Flex>
+              <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600" mb="4px">Order ID</Text>
+              <Flex bg="#F0EEFE" borderRadius="4px" px="6px" py="2px" display="inline-flex"><Text fontSize="11px" fontWeight="500" color="#111111">#{formData.test_order_id}</Text></Flex>
             </Box>
             <Box>
-              <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600" mb="4px">Patient</Text>
-              <Text fontSize="12px" fontWeight="500" color="#2c3e50">{selectedTest.patient_name}</Text>
+              <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600" mb="4px">Patient</Text>
+              <Text fontSize="12px" fontWeight="500" color="#161616">{selectedTest.patient_name}</Text>
             </Box>
             <Box>
-              <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600" mb="4px">UMR No</Text>
+              <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600" mb="4px">UMR No</Text>
               <Text fontSize="12px" color="#5f6b7a">{formData.umr_no || '—'}</Text>
             </Box>
           </SimpleGrid>
         </Box>
 
         {/* Collection Details Form */}
-        <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" overflow="hidden" mb="20px">
-          <Flex px="16px" py="10px" bg="#fafbfc" borderBottom="1px solid #e8ecf1">
+        <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" overflow="hidden" mb="20px">
+          <Flex px="16px" py="10px" bg="#fafbfc" borderBottom="1px solid #EFEFEF">
             <Text fontSize="11px" fontWeight="600" color="#5f6b7a" textTransform="uppercase">Collection Details</Text>
           </Flex>
           <Box p="20px">
             <Grid templateColumns={{ base: "1fr", md: "repeat(2, 1fr)" }} gap="16px">
               <GridItem colSpan={{ base: 1, md: 2 }}>
                 <FormControl isRequired>
-                  <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" mb="4px">Sample Type</FormLabel>
-                  <Select name="sample_type" value={formData.sample_type} onChange={handleInputChange} placeholder="Select sample type" size="sm" bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }}>
+                  <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Sample Type</FormLabel>
+                  <Select name="sample_type" value={formData.sample_type} onChange={handleInputChange} placeholder="Select sample type" size="sm" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}>
                     <option value="Blood">Blood</option>
                     <option value="Urine">Urine</option>
                     <option value="Stool">Stool</option>
@@ -245,35 +245,35 @@ const SampleCollectionFormPage = () => {
               </GridItem>
 
               <FormControl>
-                <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" mb="4px">Container Type</FormLabel>
-                <Input name="container_type" value={formData.container_type} onChange={handleInputChange} placeholder="Auto-filled from label" size="sm" bg="#f5f7fa" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" isReadOnly />
+                <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Container Type</FormLabel>
+                <Input name="container_type" value={formData.container_type} onChange={handleInputChange} placeholder="Auto-filled from label" size="sm" bg="#f5f7fa" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" isReadOnly />
                 <Text fontSize="10px" color="#b0b8c4" mt="4px">Auto-filled when label is selected</Text>
               </FormControl>
 
               <FormControl>
-                <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" mb="4px">Search Label ID</FormLabel>
+                <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Search Label ID</FormLabel>
                 <InputGroup size="sm">
-                  <Input placeholder="Type label ID..." value={labelSearch} onChange={(e) => setLabelSearch(e.target.value)} bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }} />
+                  <Input placeholder="Type label ID..." value={labelSearch} onChange={(e) => setLabelSearch(e.target.value)} bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
                   <InputRightElement><Icon as={FaSearch} color="#b0b8c4" /></InputRightElement>
                 </InputGroup>
               </FormControl>
 
               {labelSearch && (
                 <GridItem colSpan={{ base: 1, md: 2 }}>
-                  <Box border="1px solid #e8ecf1" borderRadius="6px" maxH="160px" overflowY="auto" bg="white">
+                  <Box border="1px solid #EFEFEF" borderRadius="6px" maxH="160px" overflowY="auto" bg="white">
                     {loadingLabels ? (
-                      <Flex p="12px" justify="center" align="center"><Spinner size="sm" color="#1a73e8" /> <Text fontSize="11px" color="#7f8c9b" ml="8px">Loading...</Text></Flex>
+                      <Flex p="12px" justify="center" align="center"><Spinner size="sm" color="#111111" /> <Text fontSize="11px" color="#969696" ml="8px">Loading...</Text></Flex>
                     ) : labelNotFound ? (
-                      <Text p="12px" fontSize="11px" color="#7f8c9b" textAlign="center">No matching labels found</Text>
+                      <Text p="12px" fontSize="11px" color="#969696" textAlign="center">No matching labels found</Text>
                     ) : (
                       filteredLabels.map((label) => (
-                        <Box key={label.label_id} p="10px" borderBottom="1px solid #f0f2f5" cursor="pointer" _hover={{ bg: "#f8f9fb" }} onClick={() => handleLabelSelect(label.label_id)}>
+                        <Box key={label.label_id} p="10px" borderBottom="1px solid #f0f2f5" cursor="pointer" _hover={{ bg: "#F1F1F1" }} onClick={() => handleLabelSelect(label.label_id)}>
                           <HStack justify="space-between">
                             <Box>
-                              <Text fontSize="12px" fontWeight="600" color="#2c3e50">{label.label_id}</Text>
-                              <Text fontSize="11px" color="#7f8c9b">{label.container_type}</Text>
+                              <Text fontSize="12px" fontWeight="600" color="#161616">{label.label_id}</Text>
+                              <Text fontSize="11px" color="#969696">{label.container_type}</Text>
                             </Box>
-                            <Flex bg="#f0fdf4" borderRadius="4px" px="6px" py="2px"><Text fontSize="10px" fontWeight="500" color="#0d9488">Available</Text></Flex>
+                            <Flex bg="#f0fdf4" borderRadius="4px" px="6px" py="2px"><Text fontSize="10px" fontWeight="500" color="#166534">Available</Text></Flex>
                           </HStack>
                         </Box>
                       ))
@@ -286,8 +286,8 @@ const SampleCollectionFormPage = () => {
                 <GridItem colSpan={{ base: 1, md: 2 }}>
                   <Flex p="12px" bg="#f0fdf4" borderRadius="6px" border="1px solid #bbf7d0" justify="space-between" align="center">
                     <Box>
-                      <Text fontSize="10px" color="#0d9488" textTransform="uppercase" fontWeight="600">Selected Label</Text>
-                      <Text fontSize="12px" fontWeight="600" color="#2c3e50" mt="2px">{formData.label_id}</Text>
+                      <Text fontSize="10px" color="#166534" textTransform="uppercase" fontWeight="600">Selected Label</Text>
+                      <Text fontSize="12px" fontWeight="600" color="#161616" mt="2px">{formData.label_id}</Text>
                       <Text fontSize="11px" color="#5f6b7a">Container: {formData.container_type}</Text>
                     </Box>
                     <Button size="xs" h="24px" variant="ghost" color="#dc2626" _hover={{ bg: "#fef2f2" }} onClick={() => { setFormData(prev => ({ ...prev, label_id: '', container_type: '' })); toast({ title: 'Label Removed', status: 'info', duration: 2000 }); }}>Remove</Button>
@@ -296,19 +296,19 @@ const SampleCollectionFormPage = () => {
               )}
 
               <FormControl isRequired>
-                <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" mb="4px">UMR No</FormLabel>
-                <Input name="umr_no" value={formData.umr_no} onChange={handleInputChange} size="sm" bg="#f5f7fa" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" isReadOnly />
+                <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">UMR No</FormLabel>
+                <Input name="umr_no" value={formData.umr_no} onChange={handleInputChange} size="sm" bg="#f5f7fa" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" isReadOnly />
               </FormControl>
 
               <FormControl>
-                <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" mb="4px">Visit ID (Optional)</FormLabel>
-                <Input name="visit_id" value={formData.visit_id} onChange={handleInputChange} placeholder="Enter visit ID or leave empty" size="sm" bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }} />
+                <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Visit ID (Optional)</FormLabel>
+                <Input name="visit_id" value={formData.visit_id} onChange={handleInputChange} placeholder="Enter visit ID or leave empty" size="sm" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
                 <Text fontSize="10px" color="#b0b8c4" mt="4px">Optional - can be left empty</Text>
               </FormControl>
 
               <GridItem colSpan={{ base: 1, md: 2 }}>
                 <FormControl>
-                  <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" mb="6px">Collection Priority</FormLabel>
+                  <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="6px">Collection Priority</FormLabel>
                   <RadioGroup name="priority" value={formData.priority} onChange={(value) => setFormData((prev) => ({ ...prev, priority: value }))}>
                     <Stack direction="row" spacing="16px">
                       <Radio value="Routine" colorScheme="blue" fontSize="12px">Routine</Radio>
@@ -321,15 +321,15 @@ const SampleCollectionFormPage = () => {
 
               <GridItem colSpan={{ base: 1, md: 2 }}>
                 <FormControl>
-                  <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" mb="4px">Rejection Reason (Optional)</FormLabel>
-                  <Textarea name="rejection_reason" value={formData.rejection_reason} onChange={handleInputChange} placeholder="If sample is rejected, provide reason..." size="sm" rows={2} bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }} />
+                  <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Rejection Reason (Optional)</FormLabel>
+                  <Textarea name="rejection_reason" value={formData.rejection_reason} onChange={handleInputChange} placeholder="If sample is rejected, provide reason..." size="sm" rows={2} bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
                 </FormControl>
               </GridItem>
 
               <GridItem colSpan={{ base: 1, md: 2 }}>
                 <FormControl>
-                  <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" mb="4px">Remarks</FormLabel>
-                  <Textarea name="remarks" value={formData.remarks} onChange={handleInputChange} placeholder="Any special instructions or notes..." size="sm" rows={3} bg="white" borderColor="#e8ecf1" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }} />
+                  <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Remarks</FormLabel>
+                  <Textarea name="remarks" value={formData.remarks} onChange={handleInputChange} placeholder="Any special instructions or notes..." size="sm" rows={3} bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
                 </FormControl>
               </GridItem>
             </Grid>
@@ -338,24 +338,24 @@ const SampleCollectionFormPage = () => {
 
         {/* Test Parameters */}
         {testParameters.length > 0 && (
-          <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" overflow="hidden" mb="20px">
-            <Flex px="16px" py="10px" bg="#fafbfc" borderBottom="1px solid #e8ecf1">
+          <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" overflow="hidden" mb="20px">
+            <Flex px="16px" py="10px" bg="#fafbfc" borderBottom="1px solid #EFEFEF">
               <Text fontSize="11px" fontWeight="600" color="#5f6b7a" textTransform="uppercase">Test Parameters</Text>
             </Flex>
             <Box p="16px">
               <SimpleGrid columns={{ base: 1, md: 2 }} spacing="12px">
                 {testParameters.map((param, index) => (
-                  <Box key={index} p="12px" bg="#F8FAFC" border="1px solid #e8ecf1" borderRadius="6px">
+                  <Box key={index} p="12px" bg="#F1F1F1" border="1px solid #EFEFEF" borderRadius="6px">
                     <Flex justify="space-between" align="center">
                       <Box>
                         <Flex align="center" gap="6px">
-                          <FaInfoCircle size={10} color="#1a73e8" />
-                          <Text fontSize="12px" fontWeight="600" color="#2c3e50">{param.name}</Text>
+                          <FaInfoCircle size={10} color="#111111" />
+                          <Text fontSize="12px" fontWeight="600" color="#161616">{param.name}</Text>
                         </Flex>
-                        {param.unit && <Text fontSize="11px" color="#7f8c9b" mt="4px">Unit: {param.unit}</Text>}
+                        {param.unit && <Text fontSize="11px" color="#969696" mt="4px">Unit: {param.unit}</Text>}
                       </Box>
                       {param.min_range && param.max_range && (
-                        <Flex bg="#f0fdf4" borderRadius="4px" px="6px" py="2px"><Text fontSize="11px" fontWeight="500" color="#0d9488">{param.min_range} - {param.max_range}</Text></Flex>
+                        <Flex bg="#f0fdf4" borderRadius="4px" px="6px" py="2px"><Text fontSize="11px" fontWeight="500" color="#166534">{param.min_range} - {param.max_range}</Text></Flex>
                       )}
                     </Flex>
                   </Box>
@@ -366,21 +366,21 @@ const SampleCollectionFormPage = () => {
         )}
 
         {/* Submission Summary */}
-        <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" overflow="hidden" mb="20px">
-          <Flex px="16px" py="10px" bg="#fafbfc" borderBottom="1px solid #e8ecf1">
+        <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" overflow="hidden" mb="20px">
+          <Flex px="16px" py="10px" bg="#fafbfc" borderBottom="1px solid #EFEFEF">
             <Text fontSize="11px" fontWeight="600" color="#5f6b7a" textTransform="uppercase">Submission Summary</Text>
           </Flex>
           <Box p="16px">
             <SimpleGrid columns={{ base: 2, md: 4 }} spacing="16px">
-              <Box><Text fontSize="10px" color="#7f8c9b" mb="4px">Order ID</Text><Text fontSize="12px" fontWeight="600" color="#2c3e50">#{formData.test_order_id}</Text></Box>
-              <Box><Text fontSize="10px" color="#7f8c9b" mb="4px">Sample Type</Text><Text fontSize="12px" fontWeight="600" color="#2c3e50">{formData.sample_type || '—'}</Text></Box>
+              <Box><Text fontSize="10px" color="#969696" mb="4px">Order ID</Text><Text fontSize="12px" fontWeight="600" color="#161616">#{formData.test_order_id}</Text></Box>
+              <Box><Text fontSize="10px" color="#969696" mb="4px">Sample Type</Text><Text fontSize="12px" fontWeight="600" color="#161616">{formData.sample_type || '—'}</Text></Box>
               <Box>
-                <Text fontSize="10px" color="#7f8c9b" mb="4px">Priority</Text>
+                <Text fontSize="10px" color="#969696" mb="4px">Priority</Text>
                 <Flex bg={getPriorityColors(formData.priority).bg} borderRadius="4px" px="6px" py="2px" display="inline-flex"><Text fontSize="11px" fontWeight="500" color={getPriorityColors(formData.priority).color}>{formData.priority}</Text></Flex>
               </Box>
               <Box>
-                <Text fontSize="10px" color="#7f8c9b" mb="4px">Status</Text>
-                <Flex bg="#f0fdf4" borderRadius="4px" px="6px" py="2px" display="inline-flex"><Text fontSize="11px" fontWeight="500" color="#0d9488">Collected</Text></Flex>
+                <Text fontSize="10px" color="#969696" mb="4px">Status</Text>
+                <Flex bg="#f0fdf4" borderRadius="4px" px="6px" py="2px" display="inline-flex"><Text fontSize="11px" fontWeight="500" color="#166534">Collected</Text></Flex>
               </Box>
             </SimpleGrid>
           </Box>
@@ -388,8 +388,8 @@ const SampleCollectionFormPage = () => {
 
         {/* Form Actions */}
         <Flex justify="flex-end" gap="8px" mt="24px">
-          <Button variant="outline" onClick={() => navigate('/sample-collection')} isDisabled={submitting} size="sm" h="32px" px="14px" borderColor="#e8ecf1" color="#5f6b7a" borderRadius="6px" fontSize="12px" _hover={{ bg: "#f5f7fa" }}>Cancel</Button>
-          <Button bg="#1a73e8" color="white" onClick={handleSubmit} isLoading={submitting} loadingText="Creating..." size="sm" h="32px" px="16px" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#1557b0" }} isDisabled={!formData.sample_type || !formData.test_order_id}>Create Collection Record</Button>
+          <Button variant="outline" onClick={() => navigate('/sample-collection')} isDisabled={submitting} size="sm" h="32px" px="14px" borderColor="#EFEFEF" color="#5f6b7a" borderRadius="6px" fontSize="12px" _hover={{ bg: "#f5f7fa" }}>Cancel</Button>
+          <Button bg="#111111" color="white" onClick={handleSubmit} isLoading={submitting} loadingText="Creating..." size="sm" h="32px" px="16px" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#262629" }} isDisabled={!formData.sample_type || !formData.test_order_id}>Create Collection Record</Button>
         </Flex>
       </Box>
     </Box>

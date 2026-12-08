@@ -108,7 +108,7 @@ const DocumentPrintModal = ({
       <ModalOverlay backdropFilter="blur(4px)" bg="rgba(0,0,0,0.3)" />
       <ModalContent borderRadius="xl" border="1px solid #cbd5e1" overflow="hidden" maxW="1100px">
         {/* Header */}
-        <ModalHeader bg="white" borderBottom="1px solid #e2e8f0" py={3} px={5}>
+        <ModalHeader bg="white" borderBottom="1px solid #E5E5E5" py={3} px={5}>
           <Flex justify="space-between" align="center" wrap="wrap" gap={3}>
             <HStack spacing={2.5}>
               <Badge colorScheme="blue" fontSize="11px" px={2} py={0.5} borderRadius="md">
@@ -126,7 +126,7 @@ const DocumentPrintModal = ({
                 size="sm"
                 borderColor="#cbd5e1"
                 color="#475569"
-                _hover={{ bg: "#f1f5f9", borderColor: "#1a73e8", color: "#1a73e8" }}
+                _hover={{ bg: "#f1f5f9", borderColor: "#111111", color: "#111111" }}
                 onClick={() => {
                   onClose();
                   navigate(`/customization/${documentType.replace('_', '-')}`);
@@ -156,7 +156,7 @@ const DocumentPrintModal = ({
         </ModalHeader>
 
         {/* Body */}
-        <ModalBody p={{ base: 3, md: 6 }} bg="#e2e8f0" display="flex" justifyContent="center">
+        <ModalBody p={{ base: 3, md: 6 }} bg="#E5E5E5" display="flex" justifyContent="center">
           {loading ? (
             <Flex justify="center" align="center" minH="350px" w="100%">
               <Spinner size="xl" color="blue.500" />

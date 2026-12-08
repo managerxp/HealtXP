@@ -246,7 +246,7 @@ const POCreate = () => {
           {loading ? (
             <Center py={12}><Spinner size="xl" /></Center>
           ) : (
-            <Box overflowX="auto" maxH="480px" border="1px solid #e2e8f0" borderRadius="md">
+            <Box overflowX="auto" maxH="480px" border="1px solid #E5E5E5" borderRadius="md">
               <Table size="sm" variant="striped">
 
                 <Thead bg="#eef2f7" position="sticky" top={0} zIndex={10}>

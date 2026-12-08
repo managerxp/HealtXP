@@ -146,7 +146,7 @@ const PrescriptionManagement = () => {
 
   const getPatientAvatar = (p) => {
     const name = `${p.first_name || ""} ${p.last_name || ""}`.trim() || p.umr_no || "P";
-    const colors = ["#1a73e8", "#0d9488", "#7c3aed", "#ea580c", "#dc2626"];
+    const colors = ["#111111", "#166534", "#4A3FD1", "#ea580c", "#dc2626"];
     const color = colors[(p.prescription_id || 1) % colors.length];
     return <Avatar size="sm" name={name} bg={color} color="white" />;
   };
@@ -168,13 +168,13 @@ const PrescriptionManagement = () => {
           <Box
             w="24px"
             h="24px"
-            border="2.5px solid #e8ecf1"
-            borderTopColor="#1a73e8"
+            border="2.5px solid #EFEFEF"
+            borderTopColor="#111111"
             borderRadius="50%"
             animation="spin 0.6s linear infinite"
             sx={{ "@keyframes spin": { to: { transform: "rotate(360deg)" } } }}
           />
-          <Text fontSize="12px" color="#7f8c9b">Loading doctor prescriptions…</Text>
+          <Text fontSize="12px" color="#969696">Loading doctor prescriptions…</Text>
         </VStack>
       </Flex>
     );
@@ -188,22 +188,22 @@ const PrescriptionManagement = () => {
         align="center"
         mb="20px"
         pb="16px"
-        borderBottom="1px solid #e8ecf1"
+        borderBottom="1px solid #EFEFEF"
         flexWrap="wrap"
         gap="12px"
       >
         <Box>
           <Flex align="center" gap="10px" mb="4px">
-            <Heading fontSize="18px" fontWeight="600" color="#2c3e50" lineHeight="1.2">
+            <Heading fontSize="18px" fontWeight="600" color="#161616" lineHeight="1.2">
               Prescription Management
             </Heading>
-            <Flex bg="#e8f0fe" borderRadius="6px" px="8px" py="2px" align="center" h="20px">
-              <Text fontSize="11px" fontWeight="600" color="#1a73e8">
+            <Flex bg="#F0EEFE" borderRadius="6px" px="8px" py="2px" align="center" h="20px">
+              <Text fontSize="11px" fontWeight="600" color="#111111">
                 {prescriptions.length} Records
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#7f8c9b">
+          <Text fontSize="12px" color="#969696">
             Review prescriptions from OPD, IPD & Emergency and verify stock availability before dispensing
           </Text>
         </Box>
@@ -233,7 +233,7 @@ const PrescriptionManagement = () => {
               w="180px"
               fontSize="12px"
               borderRadius="6px"
-              borderColor="#e8ecf1"
+              borderColor="#EFEFEF"
               bg="white"
               value={selectedStoreId}
               onChange={(e) => setSelectedStoreId(e.target.value)}
@@ -250,7 +250,7 @@ const PrescriptionManagement = () => {
           <Button
             as={Link}
             to="/pharmacy/dispense"
-            bg="#1a73e8"
+            bg="#111111"
             color="white"
             size="sm"
             h="32px"
@@ -259,8 +259,8 @@ const PrescriptionManagement = () => {
             fontSize="12px"
             fontWeight="500"
             leftIcon={<FaPills fontSize="10px" />}
-            _hover={{ bg: "#1557b0" }}
-            _active={{ bg: "#0d47a1" }}
+            _hover={{ bg: "#262629" }}
+            _active={{ bg: "#111111" }}
             transition="background 0.1s"
           >
             Direct Dispense
@@ -274,7 +274,7 @@ const PrescriptionManagement = () => {
         gap="12px"
         align="center"
         bg="white"
-        border="1px solid #e8ecf1"
+        border="1px solid #EFEFEF"
         borderRadius="8px"
         px="14px"
         py="10px"
@@ -287,7 +287,7 @@ const PrescriptionManagement = () => {
           onChange={(e) => setSearchTerm(e.target.value)}
           variant="unstyled"
           fontSize="12.5px"
-          color="#2c3e50"
+          color="#161616"
           _placeholder={{ color: "#b0b8c4" }}
           flex="1"
           minW="220px"
@@ -299,8 +299,8 @@ const PrescriptionManagement = () => {
             w="16px"
             h="16px"
             borderRadius="4px"
-            bg="#e8ecf1"
-            color="#7f8c9b"
+            bg="#EFEFEF"
+            color="#969696"
             fontSize="10px"
             fontWeight="700"
             display="flex"
@@ -317,14 +317,14 @@ const PrescriptionManagement = () => {
           </Box>
         )}
 
-        <Box w="1px" h="20px" bg="#e8ecf1" flexShrink={0} />
+        <Box w="1px" h="20px" bg="#EFEFEF" flexShrink={0} />
 
         <Select
           size="sm"
           w="150px"
           fontSize="12px"
           borderRadius="6px"
-          borderColor="#e8ecf1"
+          borderColor="#EFEFEF"
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
         >
@@ -333,37 +333,37 @@ const PrescriptionManagement = () => {
           <option value="DISPENSED">Fulfilled / Dispensed</option>
         </Select>
 
-        <Box w="1px" h="20px" bg="#e8ecf1" flexShrink={0} />
-        <Text fontSize="11px" color="#7f8c9b" flexShrink={0} whiteSpace="nowrap">
+        <Box w="1px" h="20px" bg="#EFEFEF" flexShrink={0} />
+        <Text fontSize="11px" color="#969696" flexShrink={0} whiteSpace="nowrap">
           {filteredPrescriptions.length} of {prescriptions.length}
         </Text>
       </Flex>
 
       {/* ── Prescriptions Table (Patients.jsx Style) ── */}
       {filteredPrescriptions.length > 0 ? (
-        <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" overflow="hidden">
+        <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" overflow="hidden">
           <Table variant="simple" size="sm">
             <Thead>
               <Tr bg="#fafbfc">
-                <Th py="10px" pl="16px" fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">
+                <Th py="10px" pl="16px" fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
                   Prescription
                 </Th>
-                <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">
+                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
                   Patient
                 </Th>
-                <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">
+                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
                   Prescribed By
                 </Th>
-                <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">
+                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
                   Medicines
                 </Th>
-                <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">
+                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
                   Status
                 </Th>
-                <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">
+                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
                   Date
                 </Th>
-                <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1" textAlign="center" w="110px">
+                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF" textAlign="center" w="110px">
                   Actions
                 </Th>
               </Tr>
@@ -376,16 +376,16 @@ const PrescriptionManagement = () => {
                 return (
                   <Tr
                     key={p.prescription_id}
-                    _hover={{ bg: "#f8f9fb" }}
+                    _hover={{ bg: "#F1F1F1" }}
                     transition="background 0.1s"
                     borderBottom="1px solid #f0f2f5"
                   >
                     {/* Prescription ID */}
                     <Td py="10px" pl="16px">
-                      <Text fontSize="12.5px" fontWeight="600" color="#1a73e8">
+                      <Text fontSize="12.5px" fontWeight="600" color="#111111">
                         #{p.prescription_id}
                       </Text>
-                      <Text fontSize="11px" color="#7f8c9b">
+                      <Text fontSize="11px" color="#969696">
                         Visit ID: {p.visit_id || "Direct"}
                       </Text>
                     </Td>
@@ -395,10 +395,10 @@ const PrescriptionManagement = () => {
                       <HStack spacing="10px">
                         {getPatientAvatar(p)}
                         <Box>
-                          <Text fontSize="12.5px" fontWeight="500" color="#2c3e50" lineHeight="1.3">
+                          <Text fontSize="12.5px" fontWeight="500" color="#161616" lineHeight="1.3">
                             {p.first_name ? `${p.first_name} ${p.last_name || ""}` : `Patient #${p.umr_no}`}
                           </Text>
-                          <Text fontSize="11px" color="#7f8c9b" lineHeight="1.3">
+                          <Text fontSize="11px" color="#969696" lineHeight="1.3">
                             UMR {p.umr_no || "N/A"}
                           </Text>
                           {p.allergies && (
@@ -415,17 +415,17 @@ const PrescriptionManagement = () => {
 
                     {/* Doctor */}
                     <Td py="10px">
-                      <Text fontSize="12px" fontWeight="500" color="#2c3e50">
+                      <Text fontSize="12px" fontWeight="500" color="#161616">
                         {p.doctor_name || "Prescribing Doctor"}
                       </Text>
-                      <Text fontSize="11px" color="#7f8c9b">
+                      <Text fontSize="11px" color="#969696">
                         {p.doctor_specialization || "Clinical Consultation"}
                       </Text>
                     </Td>
 
                     {/* Medicines List summary */}
                     <Td py="10px">
-                      <Flex bg="#eff6ff" borderRadius="4px" px="6px" py="2px" display="inline-flex" align="center" gap="4px">
+                      <Flex bg="#F0EEFE" borderRadius="4px" px="6px" py="2px" display="inline-flex" align="center" gap="4px">
                         <Icon as={FaPills} fontSize="10px" color="#2563eb" />
                         <Text fontSize="11px" fontWeight="500" color="#1d4ed8">
                           {medicines.length} Prescribed
@@ -471,9 +471,9 @@ const PrescriptionManagement = () => {
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#7f8c9b"
+                            color="#969696"
                             borderRadius="6px"
-                            _hover={{ bg: "#e8f0fe", color: "#1a73e8" }}
+                            _hover={{ bg: "#F0EEFE", color: "#111111" }}
                             onClick={() => handleCheckStockAvailability(p.prescription_id)}
                             aria-label="Check Stock"
                           />
@@ -488,9 +488,9 @@ const PrescriptionManagement = () => {
                               h="28px"
                               minW="28px"
                               variant="ghost"
-                              color="#1a73e8"
+                              color="#111111"
                               borderRadius="6px"
-                              _hover={{ bg: "#1a73e8", color: "white" }}
+                              _hover={{ bg: "#111111", color: "white" }}
                               onClick={() => handleProceedToDispense(p)}
                               aria-label="Dispense"
                             />
@@ -505,12 +505,12 @@ const PrescriptionManagement = () => {
           </Table>
         </Box>
       ) : (
-        <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" textAlign="center" py="48px">
+        <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" textAlign="center" py="48px">
           <Icon as={FaPrescriptionBottleAlt} boxSize="36px" color="#d0d5dd" mb="12px" />
-          <Heading fontSize="14px" fontWeight="600" color="#2c3e50">
+          <Heading fontSize="14px" fontWeight="600" color="#161616">
             No Prescriptions Found
           </Heading>
-          <Text fontSize="12px" color="#7f8c9b" mt="4px">
+          <Text fontSize="12px" color="#969696" mt="4px">
             Clinical doctor prescriptions matching your filter will appear here.
           </Text>
         </Box>
@@ -520,24 +520,24 @@ const PrescriptionManagement = () => {
       <Modal isOpen={isOpen} onClose={onClose} size="2xl">
         <ModalOverlay />
         <ModalContent borderRadius="8px">
-          <ModalHeader py="12px" px="16px" fontSize="14px" fontWeight="600" color="#2c3e50" borderBottom="1px solid #e8ecf1">
+          <ModalHeader py="12px" px="16px" fontSize="14px" fontWeight="600" color="#161616" borderBottom="1px solid #EFEFEF">
             Prescription Stock Availability #{selectedRxAvailability?.prescription_id}
           </ModalHeader>
           <ModalCloseButton />
           <ModalBody py="16px" px="16px">
             {availLoading || !selectedRxAvailability ? (
               <Flex justify="center" align="center" py="32px">
-                <Spinner color="#1a73e8" size="md" />
+                <Spinner color="#111111" size="md" />
               </Flex>
             ) : (
               <Box>
                 {/* Patient Summary */}
-                <Flex justify="space-between" align="center" mb="12px" p="10px" bg="#fafbfc" borderRadius="6px" border="1px solid #e8ecf1">
+                <Flex justify="space-between" align="center" mb="12px" p="10px" bg="#fafbfc" borderRadius="6px" border="1px solid #EFEFEF">
                   <Box>
-                    <Text fontSize="12px" fontWeight="600" color="#2c3e50">
+                    <Text fontSize="12px" fontWeight="600" color="#161616">
                       {selectedRxAvailability.patient?.name}
                     </Text>
-                    <Text fontSize="11px" color="#7f8c9b">
+                    <Text fontSize="11px" color="#969696">
                       UMR: {selectedRxAvailability.patient?.umr_no || "N/A"} | Doctor: {selectedRxAvailability.doctor_name || "Doctor"}
                     </Text>
                   </Box>
@@ -552,29 +552,29 @@ const PrescriptionManagement = () => {
                 </Flex>
 
                 {/* Medicines List */}
-                <Text fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.05em" mb="8px">
+                <Text fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.05em" mb="8px">
                   Prescribed Medicines & Eligible Batches
                 </Text>
 
-                <Box border="1px solid #e8ecf1" borderRadius="6px" overflow="hidden">
+                <Box border="1px solid #EFEFEF" borderRadius="6px" overflow="hidden">
                   <Table size="sm" variant="simple">
                     <Thead bg="#fafbfc">
                       <Tr>
-                        <Th fontSize="10px" color="#7f8c9b" borderBottom="1px solid #e8ecf1">Medicine</Th>
-                        <Th fontSize="10px" color="#7f8c9b" borderBottom="1px solid #e8ecf1" isNumeric>Req Qty</Th>
-                        <Th fontSize="10px" color="#7f8c9b" borderBottom="1px solid #e8ecf1" isNumeric>Store Stock</Th>
-                        <Th fontSize="10px" color="#7f8c9b" borderBottom="1px solid #e8ecf1">Status</Th>
-                        <Th fontSize="10px" color="#7f8c9b" borderBottom="1px solid #e8ecf1">Earliest Expiry Batch</Th>
+                        <Th fontSize="10px" color="#969696" borderBottom="1px solid #EFEFEF">Medicine</Th>
+                        <Th fontSize="10px" color="#969696" borderBottom="1px solid #EFEFEF" isNumeric>Req Qty</Th>
+                        <Th fontSize="10px" color="#969696" borderBottom="1px solid #EFEFEF" isNumeric>Store Stock</Th>
+                        <Th fontSize="10px" color="#969696" borderBottom="1px solid #EFEFEF">Status</Th>
+                        <Th fontSize="10px" color="#969696" borderBottom="1px solid #EFEFEF">Earliest Expiry Batch</Th>
                       </Tr>
                     </Thead>
                     <Tbody>
                       {selectedRxAvailability.medicines?.map((med, idx) => (
                         <Tr key={idx} borderBottom="1px solid #f0f2f5">
                           <Td py="8px">
-                            <Text fontSize="12px" fontWeight="500" color="#2c3e50">
+                            <Text fontSize="12px" fontWeight="500" color="#161616">
                               {med.drug_name}
                             </Text>
-                            <Text fontSize="10.5px" color="#7f8c9b">
+                            <Text fontSize="10.5px" color="#969696">
                               {med.dosage} {med.frequency} {med.duration ? `x ${med.duration}` : ""}
                             </Text>
                           </Td>
@@ -614,19 +614,19 @@ const PrescriptionManagement = () => {
               </Box>
             )}
           </ModalBody>
-          <ModalFooter py="12px" px="16px" borderTop="1px solid #e8ecf1">
+          <ModalFooter py="12px" px="16px" borderTop="1px solid #EFEFEF">
             <Button size="sm" h="30px" variant="ghost" fontSize="12px" mr="8px" onClick={onClose}>
               Close
             </Button>
             <Button
               size="sm"
               h="30px"
-              bg="#1a73e8"
+              bg="#111111"
               color="white"
               fontSize="12px"
               fontWeight="500"
               leftIcon={<FaPills fontSize="10px" />}
-              _hover={{ bg: "#1557b0" }}
+              _hover={{ bg: "#262629" }}
               onClick={() => {
                 onClose();
                 handleProceedToDispense(prescriptions.find((p) => p.prescription_id === selectedRxAvailability?.prescription_id));

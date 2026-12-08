@@ -109,18 +109,18 @@ const LonicCodesMaster = () => {
   const indexOfFirstItem = indexOfLastItem - itemsPerPage + 1;
 
   return (
-    <Box bg="#F8FAFC" minH="100vh">
+    <Box bg="#F1F1F1" minH="100vh">
       <Container maxW="container.xl" px="24px" py="24px">
         {/* Header */}
-        <Flex justify="space-between" align="center" mb="20px" pb="16px" borderBottom="1px solid #e8ecf1">
+        <Flex justify="space-between" align="center" mb="20px" pb="16px" borderBottom="1px solid #EFEFEF">
           <Box>
             <Flex align="center" gap="10px" mb="4px">
-              <Box bg="#e8f0fe" p="8px" borderRadius="6px">
-                <FiDatabase size={16} color="#1a73e8" />
+              <Box bg="#F0EEFE" p="8px" borderRadius="6px">
+                <FiDatabase size={16} color="#111111" />
               </Box>
-              <Heading fontSize="18px" fontWeight="600" color="#2c3e50">LOINC Codes Master</Heading>
+              <Heading fontSize="18px" fontWeight="600" color="#161616">LOINC Codes Master</Heading>
             </Flex>
-            <Text fontSize="12px" color="#7f8c9b">Manage and view all Logical Observation Identifiers Names and Codes</Text>
+            <Text fontSize="12px" color="#969696">Manage and view all Logical Observation Identifiers Names and Codes</Text>
           </Box>
           <Button 
             onClick={() => fetchCodes()} 
@@ -132,8 +132,8 @@ const LonicCodesMaster = () => {
             borderRadius="6px" 
             fontSize="12px" 
             fontWeight="500" 
-            borderColor="#1a73e8" 
-            color="#1a73e8"
+            borderColor="#111111" 
+            color="#111111"
             _hover={{ bg: "#f5f7fa" }}
             leftIcon={<FiRefreshCw size={12} />}
           >
@@ -143,19 +143,19 @@ const LonicCodesMaster = () => {
 
         {/* Statistics Cards */}
         <SimpleGrid columns={{ base: 1, md: 3 }} spacing="12px" mb="16px">
-          <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" p="14px">
-            <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">Total Records</Text>
-            <Text fontSize="18px" fontWeight="700" color="#1a73e8" mt="4px">{totalRecords.toLocaleString()}</Text>
+          <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="14px">
+            <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Total Records</Text>
+            <Text fontSize="18px" fontWeight="700" color="#111111" mt="4px">{totalRecords.toLocaleString()}</Text>
             <Text fontSize="11px" color="#b0b8c4" mt="2px">LOINC Codes in Database</Text>
           </Box>
-          <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" p="14px">
-            <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">Current Page</Text>
-            <Text fontSize="18px" fontWeight="700" color="#0d9488" mt="4px">{currentPage} / {totalPages}</Text>
+          <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="14px">
+            <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Current Page</Text>
+            <Text fontSize="18px" fontWeight="700" color="#166534" mt="4px">{currentPage} / {totalPages}</Text>
             <Text fontSize="11px" color="#b0b8c4" mt="2px">Viewing {itemsPerPage} per page</Text>
           </Box>
-          <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" p="14px">
-            <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">Showing Records</Text>
-            <Text fontSize="18px" fontWeight="700" color="#7c3aed" mt="4px">
+          <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="14px">
+            <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Showing Records</Text>
+            <Text fontSize="18px" fontWeight="700" color="#4A3FD1" mt="4px">
               {codes.length > 0 ? indexOfFirstItem : 0} - {Math.min(indexOfLastItem, totalRecords)}
             </Text>
             <Text fontSize="11px" color="#b0b8c4" mt="2px">{classFilter ? `Class: ${classFilter}` : "All Classes"}</Text>
@@ -163,15 +163,15 @@ const LonicCodesMaster = () => {
         </SimpleGrid>
 
         {/* Search and Filter Section */}
-        <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" overflow="hidden" mb="16px">
-          <Flex bg="#fafbfc" px="16px" py="10px" borderBottom="1px solid #e8ecf1" align="center" gap="6px">
-            <FiFilter size={12} color="#7f8c9b" />
+        <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" overflow="hidden" mb="16px">
+          <Flex bg="#fafbfc" px="16px" py="10px" borderBottom="1px solid #EFEFEF" align="center" gap="6px">
+            <FiFilter size={12} color="#969696" />
             <Text fontSize="11px" fontWeight="600" color="#5f6b7a" textTransform="uppercase">Search & Filter</Text>
           </Flex>
           <Box p="16px">
             <SimpleGrid columns={{ base: 1, md: 3 }} spacing="12px">
               <FormControl>
-                <FormLabel fontSize="11px" fontWeight="500" color="#7f8c9b" mb="4px">Search</FormLabel>
+                <FormLabel fontSize="11px" fontWeight="500" color="#969696" mb="4px">Search</FormLabel>
                 <Input
                   placeholder="Code, component, name..."
                   value={searchTerm}
@@ -179,30 +179,30 @@ const LonicCodesMaster = () => {
                   onKeyPress={handleKeyPress}
                   size="sm"
                   bg="white"
-                  borderColor="#e8ecf1"
+                  borderColor="#EFEFEF"
                   borderRadius="6px"
                   fontSize="12px"
-                  color="#2c3e50"
+                  color="#161616"
                   _placeholder={{ color: "#b0b8c4" }}
                   _hover={{ borderColor: "#d0d5dd" }}
-                  _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }}
+                  _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}
                 />
               </FormControl>
 
               <FormControl>
-                <FormLabel fontSize="11px" fontWeight="500" color="#7f8c9b" mb="4px">Filter by Class</FormLabel>
+                <FormLabel fontSize="11px" fontWeight="500" color="#969696" mb="4px">Filter by Class</FormLabel>
                 <Select
                   placeholder="All Classes"
                   value={classFilter}
                   onChange={(e) => setClassFilter(e.target.value)}
                   size="sm"
                   bg="white"
-                  borderColor="#e8ecf1"
+                  borderColor="#EFEFEF"
                   borderRadius="6px"
                   fontSize="12px"
-                  color="#2c3e50"
+                  color="#161616"
                   _hover={{ borderColor: "#d0d5dd" }}
-                  _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }}
+                  _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}
                 >
                   {classList.map((cls) => (
                     <option key={cls} value={cls}>{cls}</option>
@@ -211,18 +211,18 @@ const LonicCodesMaster = () => {
               </FormControl>
 
               <FormControl>
-                <FormLabel fontSize="11px" fontWeight="500" color="#7f8c9b" mb="4px">Records per page</FormLabel>
+                <FormLabel fontSize="11px" fontWeight="500" color="#969696" mb="4px">Records per page</FormLabel>
                 <Select 
                   size="sm" 
                   value={itemsPerPage} 
                   onChange={handlePageSizeChange}
                   bg="white"
-                  borderColor="#e8ecf1"
+                  borderColor="#EFEFEF"
                   borderRadius="6px"
                   fontSize="12px"
-                  color="#2c3e50"
+                  color="#161616"
                   _hover={{ borderColor: "#d0d5dd" }}
-                  _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }}
+                  _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}
                 >
                   <option value={25}>25</option>
                   <option value={50}>50</option>
@@ -237,12 +237,12 @@ const LonicCodesMaster = () => {
                 size="sm"
                 h="30px"
                 px="12px"
-                bg="#1a73e8"
+                bg="#111111"
                 color="white"
                 borderRadius="6px"
                 fontSize="12px"
                 fontWeight="500"
-                _hover={{ bg: "#1557b0" }}
+                _hover={{ bg: "#262629" }}
                 leftIcon={<FiSearch size={12} />}
                 onClick={handleSearch}
                 isLoading={loading}
@@ -254,12 +254,12 @@ const LonicCodesMaster = () => {
                 h="30px"
                 px="12px"
                 variant="outline"
-                borderColor="#e8ecf1"
+                borderColor="#EFEFEF"
                 color="#5f6b7a"
                 borderRadius="6px"
                 fontSize="12px"
                 fontWeight="500"
-                _hover={{ bg: "#f8f9fb" }}
+                _hover={{ bg: "#F1F1F1" }}
                 leftIcon={<FiX size={12} />}
                 onClick={handleClearFilters}
               >
@@ -270,26 +270,26 @@ const LonicCodesMaster = () => {
         </Box>
 
         {/* LOINC Codes Table */}
-        <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" overflow="hidden">
-          <Flex justify="space-between" align="center" px="16px" py="10px" bg="#fafbfc" borderBottom="1px solid #e8ecf1">
-            <Text fontSize="12.5px" fontWeight="600" color="#2c3e50">LOINC Codes</Text>
-            <Flex bg="#e8f0fe" borderRadius="4px" px="6px" py="2px">
-              <Text fontSize="11px" fontWeight="500" color="#1a73e8">{codes.length} displayed</Text>
+        <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" overflow="hidden">
+          <Flex justify="space-between" align="center" px="16px" py="10px" bg="#fafbfc" borderBottom="1px solid #EFEFEF">
+            <Text fontSize="12.5px" fontWeight="600" color="#161616">LOINC Codes</Text>
+            <Flex bg="#F0EEFE" borderRadius="4px" px="6px" py="2px">
+              <Text fontSize="11px" fontWeight="500" color="#111111">{codes.length} displayed</Text>
             </Flex>
           </Flex>
           
           {loading ? (
             <Flex justify="center" align="center" h="300px">
               <VStack spacing={3}>
-                <Box w="24px" h="24px" border="2.5px solid #e8ecf1" borderTopColor="#1a73e8" borderRadius="50%" animation="spin 0.6s linear infinite" sx={{ "@keyframes spin": { to: { transform: "rotate(360deg)" } } }} />
-                <Text fontSize="12px" color="#7f8c9b">Loading LOINC codes…</Text>
+                <Box w="24px" h="24px" border="2.5px solid #EFEFEF" borderTopColor="#111111" borderRadius="50%" animation="spin 0.6s linear infinite" sx={{ "@keyframes spin": { to: { transform: "rotate(360deg)" } } }} />
+                <Text fontSize="12px" color="#969696">Loading LOINC codes…</Text>
               </VStack>
             </Flex>
           ) : codes.length === 0 ? (
             <Flex justify="center" align="center" h="300px">
               <VStack spacing="8px">
                 <FiDatabase size={24} color="#b0b8c4" />
-                <Text fontSize="12px" color="#7f8c9b" fontWeight="500">No codes found</Text>
+                <Text fontSize="12px" color="#969696" fontWeight="500">No codes found</Text>
                 <Text fontSize="11px" color="#b0b8c4">Try adjusting your search or filter criteria</Text>
               </VStack>
             </Flex>
@@ -299,29 +299,29 @@ const LonicCodesMaster = () => {
                 <Table variant="simple" size="sm">
                   <Thead bg="#fafbfc">
                     <Tr>
-                      <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">S.No</Th>
-                      <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Code</Th>
-                      <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Component</Th>
-                      <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Property</Th>
-                      <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Method</Th>
-                      <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Class</Th>
-                      <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Long Name</Th>
-                      <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Short Name</Th>
-                      <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1"></Th>
+                      <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">S.No</Th>
+                      <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Code</Th>
+                      <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Component</Th>
+                      <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Property</Th>
+                      <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Method</Th>
+                      <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Class</Th>
+                      <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Long Name</Th>
+                      <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Short Name</Th>
+                      <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF"></Th>
                     </Tr>
                   </Thead>
                   <Tbody>
                     {codes.map((code, index) => (
-                      <Tr key={code.lonic_id} _hover={{ bg: "#f8f9fb" }} borderBottom="1px solid #f0f2f5">
-                        <Td fontSize="12px" color="#7f8c9b">{indexOfFirstItem + index}</Td>
-                        <Td fontSize="12px" fontWeight="600" color="#1a73e8">{code.code}</Td>
-                        <Td fontSize="12px" color="#2c3e50" maxW="200px" isTruncated>{code.componets || "—"}</Td>
+                      <Tr key={code.lonic_id} _hover={{ bg: "#F1F1F1" }} borderBottom="1px solid #f0f2f5">
+                        <Td fontSize="12px" color="#969696">{indexOfFirstItem + index}</Td>
+                        <Td fontSize="12px" fontWeight="600" color="#111111">{code.code}</Td>
+                        <Td fontSize="12px" color="#161616" maxW="200px" isTruncated>{code.componets || "—"}</Td>
                         <Td fontSize="12px" color="#5f6b7a">{code.property || "—"}</Td>
                         <Td fontSize="12px" color="#5f6b7a">{code.method || "—"}</Td>
                         <Td>
                           {code.class ? (
                             <Flex bg="#f5f3ff" borderRadius="4px" px="6px" py="2px" display="inline-flex">
-                              <Text fontSize="11px" fontWeight="500" color="#7c3aed">{code.class}</Text>
+                              <Text fontSize="11px" fontWeight="500" color="#4A3FD1">{code.class}</Text>
                             </Flex>
                           ) : "—"}
                         </Td>
@@ -336,9 +336,9 @@ const LonicCodesMaster = () => {
                               h="28px"
                               minW="28px"
                               variant="ghost"
-                              color="#7f8c9b"
+                              color="#969696"
                               borderRadius="6px"
-                              _hover={{ bg: "#e8f0fe", color: "#1a73e8" }}
+                              _hover={{ bg: "#F0EEFE", color: "#111111" }}
                               onClick={() => setSelectedCode(code)}
                               aria-label="View details"
                             />
@@ -351,8 +351,8 @@ const LonicCodesMaster = () => {
               </Box>
 
               {totalPages > 1 && (
-                <Flex mt="12px" p="16px" justify="space-between" align="center" flexWrap="wrap" gap="8px" borderTop="1px solid #e8ecf1">
-                  <Text fontSize="11px" color="#7f8c9b">
+                <Flex mt="12px" p="16px" justify="space-between" align="center" flexWrap="wrap" gap="8px" borderTop="1px solid #EFEFEF">
+                  <Text fontSize="11px" color="#969696">
                     Showing {indexOfFirstItem} to {Math.min(indexOfLastItem, totalRecords)} of {totalRecords.toLocaleString()} entries
                   </Text>
                   <HStack spacing="8px">
@@ -361,18 +361,18 @@ const LonicCodesMaster = () => {
                       h="30px"
                       px="12px"
                       variant="outline"
-                      borderColor="#e8ecf1"
+                      borderColor="#EFEFEF"
                       color="#5f6b7a"
                       borderRadius="6px"
                       fontSize="12px"
                       fontWeight="500"
-                      _hover={{ bg: "#f8f9fb" }}
+                      _hover={{ bg: "#F1F1F1" }}
                       onClick={handlePrevPage}
                       isDisabled={currentPage === 1 || loading}
                     >
                       Previous
                     </Button>
-                    <Text fontSize="12px" px="4px" fontWeight="600" color="#2c3e50">
+                    <Text fontSize="12px" px="4px" fontWeight="600" color="#161616">
                       Page {currentPage} of {totalPages}
                     </Text>
                     <Button
@@ -380,12 +380,12 @@ const LonicCodesMaster = () => {
                       h="30px"
                       px="12px"
                       variant="outline"
-                      borderColor="#e8ecf1"
+                      borderColor="#EFEFEF"
                       color="#5f6b7a"
                       borderRadius="6px"
                       fontSize="12px"
                       fontWeight="500"
-                      _hover={{ bg: "#f8f9fb" }}
+                      _hover={{ bg: "#F1F1F1" }}
                       onClick={handleNextPage}
                       isDisabled={currentPage === totalPages || loading}
                     >
@@ -400,9 +400,9 @@ const LonicCodesMaster = () => {
 
         {/* Details Section */}
         {selectedCode && (
-          <Box mt="16px" bg="white" border="1px solid #1a73e8" borderRadius="8px" overflow="hidden">
-            <Flex justify="space-between" align="center" px="16px" py="10px" bg="#e8f0fe" borderBottom="1px solid #e8ecf1">
-              <Text fontSize="12.5px" fontWeight="600" color="#1a73e8">LOINC Code Details</Text>
+          <Box mt="16px" bg="white" border="1px solid #111111" borderRadius="8px" overflow="hidden">
+            <Flex justify="space-between" align="center" px="16px" py="10px" bg="#F0EEFE" borderBottom="1px solid #EFEFEF">
+              <Text fontSize="12.5px" fontWeight="600" color="#111111">LOINC Code Details</Text>
               <IconButton
                 icon={<FiX size={12} />}
                 size="sm"
@@ -420,36 +420,36 @@ const LonicCodesMaster = () => {
             <Box p="20px">
               <SimpleGrid columns={{ base: 1, md: 2 }} spacing="16px">
                 <Box>
-                  <Text fontSize="10px" color="#7f8c9b" fontWeight="600" textTransform="uppercase" mb="4px">Code</Text>
-                  <Text fontSize="14px" fontWeight="600" color="#1a73e8">{selectedCode.code}</Text>
+                  <Text fontSize="10px" color="#969696" fontWeight="600" textTransform="uppercase" mb="4px">Code</Text>
+                  <Text fontSize="14px" fontWeight="600" color="#111111">{selectedCode.code}</Text>
                 </Box>
                 <Box>
-                  <Text fontSize="10px" color="#7f8c9b" fontWeight="600" textTransform="uppercase" mb="4px">Class</Text>
+                  <Text fontSize="10px" color="#969696" fontWeight="600" textTransform="uppercase" mb="4px">Class</Text>
                   {selectedCode.class ? (
                     <Flex bg="#f5f3ff" borderRadius="4px" px="6px" py="2px" display="inline-flex">
-                      <Text fontSize="12px" fontWeight="500" color="#7c3aed">{selectedCode.class}</Text>
+                      <Text fontSize="12px" fontWeight="500" color="#4A3FD1">{selectedCode.class}</Text>
                     </Flex>
                   ) : "—"}
                 </Box>
                 <Box gridColumn={{ base: "1", md: "1 / -1" }}>
-                  <Text fontSize="10px" color="#7f8c9b" fontWeight="600" textTransform="uppercase" mb="4px">Component</Text>
-                  <Text fontSize="12px" color="#2c3e50">{selectedCode.componets || "—"}</Text>
+                  <Text fontSize="10px" color="#969696" fontWeight="600" textTransform="uppercase" mb="4px">Component</Text>
+                  <Text fontSize="12px" color="#161616">{selectedCode.componets || "—"}</Text>
                 </Box>
                 <Box>
-                  <Text fontSize="10px" color="#7f8c9b" fontWeight="600" textTransform="uppercase" mb="4px">Property</Text>
-                  <Text fontSize="12px" color="#2c3e50">{selectedCode.property || "—"}</Text>
+                  <Text fontSize="10px" color="#969696" fontWeight="600" textTransform="uppercase" mb="4px">Property</Text>
+                  <Text fontSize="12px" color="#161616">{selectedCode.property || "—"}</Text>
                 </Box>
                 <Box>
-                  <Text fontSize="10px" color="#7f8c9b" fontWeight="600" textTransform="uppercase" mb="4px">Method</Text>
-                  <Text fontSize="12px" color="#2c3e50">{selectedCode.method || "—"}</Text>
+                  <Text fontSize="10px" color="#969696" fontWeight="600" textTransform="uppercase" mb="4px">Method</Text>
+                  <Text fontSize="12px" color="#161616">{selectedCode.method || "—"}</Text>
                 </Box>
                 <Box gridColumn={{ base: "1", md: "1 / -1" }}>
-                  <Text fontSize="10px" color="#7f8c9b" fontWeight="600" textTransform="uppercase" mb="4px">Long Name</Text>
-                  <Text fontSize="12px" color="#2c3e50">{selectedCode.long_name || "—"}</Text>
+                  <Text fontSize="10px" color="#969696" fontWeight="600" textTransform="uppercase" mb="4px">Long Name</Text>
+                  <Text fontSize="12px" color="#161616">{selectedCode.long_name || "—"}</Text>
                 </Box>
                 <Box gridColumn={{ base: "1", md: "1 / -1" }}>
-                  <Text fontSize="10px" color="#7f8c9b" fontWeight="600" textTransform="uppercase" mb="4px">Short Name</Text>
-                  <Text fontSize="12px" color="#2c3e50">{selectedCode.short_name || "—"}</Text>
+                  <Text fontSize="10px" color="#969696" fontWeight="600" textTransform="uppercase" mb="4px">Short Name</Text>
+                  <Text fontSize="12px" color="#161616">{selectedCode.short_name || "—"}</Text>
                 </Box>
               </SimpleGrid>
             </Box>

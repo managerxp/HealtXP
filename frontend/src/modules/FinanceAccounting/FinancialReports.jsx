@@ -91,12 +91,12 @@ const FinancialReports = () => {
         subtitle="Audited financial statements computed strictly from posted double-entry transactions"
         actions={
           <HStack spacing="8px">
-            <Input size="sm" h="32px" w="140px" borderRadius="6px" borderColor="#e8ecf1" bg="white" type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
-            <Input size="sm" h="32px" w="140px" borderRadius="6px" borderColor="#e8ecf1" bg="white" type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} />
-            <Button size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" fontWeight="500" bg="#1a73e8" color="white" _hover={{ bg: "#1557b0" }} onClick={loadReports}>
+            <Input size="sm" h="32px" w="140px" borderRadius="6px" borderColor="#EFEFEF" bg="white" type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
+            <Input size="sm" h="32px" w="140px" borderRadius="6px" borderColor="#EFEFEF" bg="white" type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} />
+            <Button size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" fontWeight="500" bg="#111111" color="white" _hover={{ bg: "#262629" }} onClick={loadReports}>
               Refresh
             </Button>
-            <Button size="sm" h="32px" px="12px" borderRadius="6px" fontSize="12px" fontWeight="500" variant="outline" borderColor="#e8ecf1" bg="white" color="#2c3e50" _hover={{ bg: "#f5f7fa" }} leftIcon={<FiPrinter size={12} />} onClick={() => window.print()}>
+            <Button size="sm" h="32px" px="12px" borderRadius="6px" fontSize="12px" fontWeight="500" variant="outline" borderColor="#EFEFEF" bg="white" color="#161616" _hover={{ bg: "#f5f7fa" }} leftIcon={<FiPrinter size={12} />} onClick={() => window.print()}>
               Print
             </Button>
           </HStack>
@@ -104,20 +104,20 @@ const FinancialReports = () => {
       />
 
       <Tabs variant="line" colorScheme="blue">
-        <TabList borderBottom="1px solid #e8ecf1" mb="16px">
-          <Tab fontSize="12.5px" fontWeight="500" color="#5f6b7a" _selected={{ color: "#1a73e8", borderColor: "#1a73e8", fontWeight: "600" }}>
+        <TabList borderBottom="1px solid #EFEFEF" mb="16px">
+          <Tab fontSize="12.5px" fontWeight="500" color="#5f6b7a" _selected={{ color: "#111111", borderColor: "#111111", fontWeight: "600" }}>
             <FiBarChart2 style={{ marginRight: 6 }} /> Trial Balance
           </Tab>
-          <Tab fontSize="12.5px" fontWeight="500" color="#5f6b7a" _selected={{ color: "#1a73e8", borderColor: "#1a73e8", fontWeight: "600" }}>
+          <Tab fontSize="12.5px" fontWeight="500" color="#5f6b7a" _selected={{ color: "#111111", borderColor: "#111111", fontWeight: "600" }}>
             Profit & Loss A/C
           </Tab>
-          <Tab fontSize="12.5px" fontWeight="500" color="#5f6b7a" _selected={{ color: "#1a73e8", borderColor: "#1a73e8", fontWeight: "600" }}>
+          <Tab fontSize="12.5px" fontWeight="500" color="#5f6b7a" _selected={{ color: "#111111", borderColor: "#111111", fontWeight: "600" }}>
             Balance Sheet
           </Tab>
-          <Tab fontSize="12.5px" fontWeight="500" color="#5f6b7a" _selected={{ color: "#1a73e8", borderColor: "#1a73e8", fontWeight: "600" }}>
+          <Tab fontSize="12.5px" fontWeight="500" color="#5f6b7a" _selected={{ color: "#111111", borderColor: "#111111", fontWeight: "600" }}>
             Cash Flow Statement
           </Tab>
-          <Tab fontSize="12.5px" fontWeight="500" color="#5f6b7a" _selected={{ color: "#1a73e8", borderColor: "#1a73e8", fontWeight: "600" }}>
+          <Tab fontSize="12.5px" fontWeight="500" color="#5f6b7a" _selected={{ color: "#111111", borderColor: "#111111", fontWeight: "600" }}>
             <FiCalendar style={{ marginRight: 6 }} /> Financial Periods
           </Tab>
         </TabList>
@@ -126,7 +126,7 @@ const FinancialReports = () => {
           {/* TAB 1: Trial Balance */}
           <TabPanel p="0">
             <Flex justify="space-between" mb="12px" align="center">
-              <Text fontSize="13px" fontWeight="600" color="#2c3e50">Trial Balance</Text>
+              <Text fontSize="13px" fontWeight="600" color="#161616">Trial Balance</Text>
               <StatusPill
                 label={trialBalance?.totals?.is_balanced ? "Balanced (Dr = Cr)" : "Out of Balance"}
                 tone={trialBalance?.totals?.is_balanced ? "green" : "red"}
@@ -148,19 +148,19 @@ const FinancialReports = () => {
                 </Thead>
                 <Tbody>
                   {(trialBalance?.lines || []).map((l) => (
-                    <Tr key={l.ledger_id} _hover={{ bg: "#f8f9fb" }} borderBottom="1px solid #f0f2f5">
-                      <Td py="9px" pl="16px" fontSize="12.5px" fontWeight="500" color="#2c3e50">{l.ledger_name}</Td>
-                      <Td py="9px" fontSize="11.5px" color="#7f8c9b">{l.group_name}</Td>
+                    <Tr key={l.ledger_id} _hover={{ bg: "#F1F1F1" }} borderBottom="1px solid #f0f2f5">
+                      <Td py="9px" pl="16px" fontSize="12.5px" fontWeight="500" color="#161616">{l.ledger_name}</Td>
+                      <Td py="9px" fontSize="11.5px" color="#969696">{l.group_name}</Td>
                       <Td py="9px" isNumeric fontSize="12px">{l.opening_debit > 0 ? formatINR(l.opening_debit) : ""}</Td>
                       <Td py="9px" isNumeric fontSize="12px">{l.opening_credit > 0 ? formatINR(l.opening_credit) : ""}</Td>
                       <Td py="9px" isNumeric fontSize="12px">{l.tx_debit > 0 ? formatINR(l.tx_debit) : ""}</Td>
                       <Td py="9px" isNumeric fontSize="12px">{l.tx_credit > 0 ? formatINR(l.tx_credit) : ""}</Td>
-                      <Td py="9px" isNumeric fontSize="12px" fontWeight="600" color="#0d9488">{l.closing_debit > 0 ? formatINR(l.closing_debit) : ""}</Td>
+                      <Td py="9px" isNumeric fontSize="12px" fontWeight="600" color="#166534">{l.closing_debit > 0 ? formatINR(l.closing_debit) : ""}</Td>
                       <Td py="9px" pr="16px" isNumeric fontSize="12px" fontWeight="600" color="#dc2626">{l.closing_credit > 0 ? formatINR(l.closing_credit) : ""}</Td>
                     </Tr>
                   ))}
                   <Tr bg="#fafbfc" fontWeight="700">
-                    <Td py="10px" pl="16px" colSpan={2} fontSize="12px" color="#2c3e50">GRAND TOTAL</Td>
+                    <Td py="10px" pl="16px" colSpan={2} fontSize="12px" color="#161616">GRAND TOTAL</Td>
                     <Td py="10px" isNumeric fontSize="12px">{formatINR(trialBalance?.totals?.opening_debit)}</Td>
                     <Td py="10px" isNumeric fontSize="12px">{formatINR(trialBalance?.totals?.opening_credit)}</Td>
                     <Td py="10px" isNumeric fontSize="12px">{formatINR(trialBalance?.totals?.tx_debit)}</Td>
@@ -177,20 +177,20 @@ const FinancialReports = () => {
           <TabPanel p="0">
             <SimpleGrid columns={{ base: 1, md: 2 }} spacing="16px">
               <TableCard>
-                <Box px="16px" py="12px" borderBottom="1px solid #e8ecf1" bg="#fafbfc">
+                <Box px="16px" py="12px" borderBottom="1px solid #EFEFEF" bg="#fafbfc">
                   <Text fontSize="12.5px" fontWeight="600" color="#dc2626">Expenses</Text>
                 </Box>
                 <Table size="sm" variant="simple">
                   <Tbody>
                     {(pnl?.direct_expenses || []).map((e) => (
                       <Tr key={e.ledger_id} borderBottom="1px solid #f0f2f5">
-                        <Td py="9px" pl="16px" fontSize="12px" color="#2c3e50">{e.ledger_name} (Direct)</Td>
+                        <Td py="9px" pl="16px" fontSize="12px" color="#161616">{e.ledger_name} (Direct)</Td>
                         <Td py="9px" pr="16px" isNumeric fontSize="12px">{formatINR(e.amount)}</Td>
                       </Tr>
                     ))}
                     {(pnl?.operating_expenses || []).map((e) => (
                       <Tr key={e.ledger_id} borderBottom="1px solid #f0f2f5">
-                        <Td py="9px" pl="16px" fontSize="12px" color="#2c3e50">{e.ledger_name}</Td>
+                        <Td py="9px" pl="16px" fontSize="12px" color="#161616">{e.ledger_name}</Td>
                         <Td py="9px" pr="16px" isNumeric fontSize="12px">{formatINR(e.amount)}</Td>
                       </Tr>
                     ))}
@@ -203,29 +203,29 @@ const FinancialReports = () => {
               </TableCard>
 
               <TableCard>
-                <Box px="16px" py="12px" borderBottom="1px solid #e8ecf1" bg="#fafbfc">
-                  <Text fontSize="12.5px" fontWeight="600" color="#0d9488">Income / Revenue</Text>
+                <Box px="16px" py="12px" borderBottom="1px solid #EFEFEF" bg="#fafbfc">
+                  <Text fontSize="12.5px" fontWeight="600" color="#166534">Income / Revenue</Text>
                 </Box>
                 <Table size="sm" variant="simple">
                   <Tbody>
                     {(pnl?.income || []).map((inc) => (
                       <Tr key={inc.ledger_id} borderBottom="1px solid #f0f2f5">
-                        <Td py="9px" pl="16px" fontSize="12px" color="#2c3e50">{inc.ledger_name}</Td>
+                        <Td py="9px" pl="16px" fontSize="12px" color="#161616">{inc.ledger_name}</Td>
                         <Td py="9px" pr="16px" isNumeric fontSize="12px">{formatINR(inc.amount)}</Td>
                       </Tr>
                     ))}
                     <Tr bg="#f0fdf4" fontWeight="600">
-                      <Td py="10px" pl="16px" fontSize="12px" color="#0d9488">Total Income</Td>
-                      <Td py="10px" pr="16px" isNumeric fontSize="12px" color="#0d9488">{formatINR(pnl?.summary?.total_income)}</Td>
+                      <Td py="10px" pl="16px" fontSize="12px" color="#166534">Total Income</Td>
+                      <Td py="10px" pr="16px" isNumeric fontSize="12px" color="#166534">{formatINR(pnl?.summary?.total_income)}</Td>
                     </Tr>
                   </Tbody>
                 </Table>
               </TableCard>
             </SimpleGrid>
 
-            <Flex mt="16px" p="14px 16px" bg="white" border="1px solid #e8ecf1" borderRadius="8px" justify="space-between" align="center">
+            <Flex mt="16px" p="14px 16px" bg="white" border="1px solid #EFEFEF" borderRadius="8px" justify="space-between" align="center">
               <Text fontSize="12.5px" fontWeight="600" color="#5f6b7a">Net Result for Period</Text>
-              <Text fontSize="16px" fontWeight="700" color={Number(pnl?.summary?.net_profit) >= 0 ? "#0d9488" : "#dc2626"}>
+              <Text fontSize="16px" fontWeight="700" color={Number(pnl?.summary?.net_profit) >= 0 ? "#166534" : "#dc2626"}>
                 Net {Number(pnl?.summary?.net_profit) >= 0 ? "Profit (Surplus)" : "Loss (Deficit)"}: {formatINR(Math.abs(pnl?.summary?.net_profit || 0))}
               </Text>
             </Flex>
@@ -234,7 +234,7 @@ const FinancialReports = () => {
           {/* TAB 3: Balance Sheet */}
           <TabPanel p="0">
             <Flex justify="space-between" mb="12px" align="center">
-              <Text fontSize="13px" fontWeight="600" color="#2c3e50">Balance Sheet</Text>
+              <Text fontSize="13px" fontWeight="600" color="#161616">Balance Sheet</Text>
               <StatusPill
                 label={balanceSheet?.totals?.is_balanced ? "Assets = Liabilities + Equity" : "Unbalanced"}
                 tone={balanceSheet?.totals?.is_balanced ? "green" : "red"}
@@ -242,8 +242,8 @@ const FinancialReports = () => {
             </Flex>
             <SimpleGrid columns={{ base: 1, md: 2 }} spacing="16px">
               <TableCard>
-                <Box px="16px" py="12px" borderBottom="1px solid #e8ecf1" bg="#fafbfc">
-                  <Text fontSize="12.5px" fontWeight="600" color="#2c3e50">Liabilities & Capital</Text>
+                <Box px="16px" py="12px" borderBottom="1px solid #EFEFEF" bg="#fafbfc">
+                  <Text fontSize="12.5px" fontWeight="600" color="#161616">Liabilities & Capital</Text>
                 </Box>
                 <Table size="sm" variant="simple">
                   <Tbody>
@@ -272,8 +272,8 @@ const FinancialReports = () => {
               </TableCard>
 
               <TableCard>
-                <Box px="16px" py="12px" borderBottom="1px solid #e8ecf1" bg="#fafbfc">
-                  <Text fontSize="12.5px" fontWeight="600" color="#2c3e50">Assets</Text>
+                <Box px="16px" py="12px" borderBottom="1px solid #EFEFEF" bg="#fafbfc">
+                  <Text fontSize="12.5px" fontWeight="600" color="#161616">Assets</Text>
                 </Box>
                 <Table size="sm" variant="simple">
                   <Tbody>
@@ -304,13 +304,13 @@ const FinancialReports = () => {
                   </Tr>
                 </Thead>
                 <Tbody>
-                  <Tr borderBottom="1px solid #f0f2f5"><Td py="9px" pl="16px" fontSize="12px">Cash Inflows from Operating Activities</Td><Td py="9px" pr="16px" isNumeric fontSize="12px" color="#0d9488">{formatINR(cashFlow?.operating_activities?.inflow)}</Td></Tr>
+                  <Tr borderBottom="1px solid #f0f2f5"><Td py="9px" pl="16px" fontSize="12px">Cash Inflows from Operating Activities</Td><Td py="9px" pr="16px" isNumeric fontSize="12px" color="#166534">{formatINR(cashFlow?.operating_activities?.inflow)}</Td></Tr>
                   <Tr borderBottom="1px solid #f0f2f5"><Td py="9px" pl="16px" fontSize="12px">Cash Outflows from Operating Activities</Td><Td py="9px" pr="16px" isNumeric fontSize="12px" color="#dc2626">({formatINR(cashFlow?.operating_activities?.outflow)})</Td></Tr>
-                  <Tr fontWeight="600" bg="#fafbfc" borderBottom="1px solid #e8ecf1"><Td py="10px" pl="16px" fontSize="12px">Net Cash from Operating Activities</Td><Td py="10px" pr="16px" isNumeric fontSize="12px">{formatINR(cashFlow?.operating_activities?.net_operating_cash)}</Td></Tr>
+                  <Tr fontWeight="600" bg="#fafbfc" borderBottom="1px solid #EFEFEF"><Td py="10px" pl="16px" fontSize="12px">Net Cash from Operating Activities</Td><Td py="10px" pr="16px" isNumeric fontSize="12px">{formatINR(cashFlow?.operating_activities?.net_operating_cash)}</Td></Tr>
                   <Tr borderBottom="1px solid #f0f2f5"><Td py="9px" pl="16px" fontSize="12px">Net Cash from Investing Activities</Td><Td py="9px" pr="16px" isNumeric fontSize="12px">{formatINR(cashFlow?.investing_activities?.net_investing_cash)}</Td></Tr>
                   <Tr borderBottom="1px solid #f0f2f5"><Td py="9px" pl="16px" fontSize="12px">Net Cash from Financing Activities</Td><Td py="9px" pr="16px" isNumeric fontSize="12px">{formatINR(cashFlow?.financing_activities?.net_financing_cash)}</Td></Tr>
                   <Tr borderBottom="1px solid #f0f2f5"><Td py="9px" pl="16px" fontSize="12px" fontWeight="500">Opening Cash & Bank Equivalents</Td><Td py="9px" pr="16px" isNumeric fontSize="12px">{formatINR(cashFlow?.opening_cash_and_equivalents)}</Td></Tr>
-                  <Tr bg="#e8f0fe" fontWeight="700"><Td py="10px" pl="16px" fontSize="12.5px" color="#1a73e8">Closing Cash & Bank Equivalents</Td><Td py="10px" pr="16px" isNumeric fontSize="12.5px" color="#1a73e8">{formatINR(cashFlow?.closing_cash_and_equivalents)}</Td></Tr>
+                  <Tr bg="#F0EEFE" fontWeight="700"><Td py="10px" pl="16px" fontSize="12.5px" color="#111111">Closing Cash & Bank Equivalents</Td><Td py="10px" pr="16px" isNumeric fontSize="12.5px" color="#111111">{formatINR(cashFlow?.closing_cash_and_equivalents)}</Td></Tr>
                 </Tbody>
               </Table>
             </TableCard>
@@ -331,13 +331,13 @@ const FinancialReports = () => {
                 </Thead>
                 <Tbody>
                   {periods.map((p) => (
-                    <Tr key={p.period_id} _hover={{ bg: "#f8f9fb" }} borderBottom="1px solid #f0f2f5">
-                      <Td py="10px" pl="16px" fontWeight="500" fontSize="12.5px" color="#2c3e50">{p.period_name}</Td>
+                    <Tr key={p.period_id} _hover={{ bg: "#F1F1F1" }} borderBottom="1px solid #f0f2f5">
+                      <Td py="10px" pl="16px" fontWeight="500" fontSize="12.5px" color="#161616">{p.period_name}</Td>
                       <Td py="10px" fontSize="12px" color="#5f6b7a">{new Date(p.start_date).toLocaleDateString("en-IN")}</Td>
                       <Td py="10px" fontSize="12px" color="#5f6b7a">{new Date(p.end_date).toLocaleDateString("en-IN")}</Td>
                       <Td py="10px"><StatusPill label={p.is_locked ? "LOCKED" : "OPEN"} tone={p.is_locked ? "red" : "green"} /></Td>
                       <Td py="10px" pr="16px" textAlign="center">
-                        <Button size="xs" h="26px" px="10px" borderRadius="6px" fontSize="11px" leftIcon={p.is_locked ? <FiUnlock /> : <FiLock />} color={p.is_locked ? "#0d9488" : "#dc2626"} borderColor={p.is_locked ? "#bbf7d0" : "#fecaca"} variant="outline" onClick={() => handleToggleLock(p)}>
+                        <Button size="xs" h="26px" px="10px" borderRadius="6px" fontSize="11px" leftIcon={p.is_locked ? <FiUnlock /> : <FiLock />} color={p.is_locked ? "#166534" : "#dc2626"} borderColor={p.is_locked ? "#bbf7d0" : "#fecaca"} variant="outline" onClick={() => handleToggleLock(p)}>
                           {p.is_locked ? "Unlock" : "Lock Period"}
                         </Button>
                       </Td>

@@ -60,9 +60,9 @@ import DocumentPrintRenderer from './DocumentPrintRenderer';
 const BaseUrl = import.meta.env.VITE_API_URL || 'http://localhost:6100/api';
 
 const PRESET_BADGES = [
-  { id: 'badge-nabh', type: 'nabh', title: 'NABH Accredited Hospital', badge_text: 'NABH', color: '#0d9488', width: 140, height: 42 },
+  { id: 'badge-nabh', type: 'nabh', title: 'NABH Accredited Hospital', badge_text: 'NABH', color: '#166534', width: 140, height: 42 },
   { id: 'badge-nabl', type: 'nabl', title: 'NABL Accredited Laboratory', badge_text: 'NABL', color: '#2563eb', width: 140, height: 42 },
-  { id: 'badge-iso', type: 'iso', title: 'ISO 15189:2022 Certified', badge_text: 'ISO 15189', color: '#7c3aed', width: 140, height: 42 },
+  { id: 'badge-iso', type: 'iso', title: 'ISO 15189:2022 Certified', badge_text: 'ISO 15189', color: '#4A3FD1', width: 140, height: 42 },
 ];
 
 const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Report Layout Customizer', icon = null }) => {
@@ -262,7 +262,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
       badgeType: preset.type || 'nabh',
       title: preset.title || 'NABH Accredited',
       badge_text: preset.badge_text || 'NABH',
-      color: preset.color || '#0d9488',
+      color: preset.color || '#166534',
       width: 140,
       height: 42,
     };
@@ -280,7 +280,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
       content: '24x7 Emergency Helpline: 108',
       fontSize: 11,
       fontWeight: 'bold',
-      color: '#1a73e8',
+      color: '#111111',
       textAlign: 'center',
       width: 280,
     };
@@ -467,7 +467,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
   const footerConfig = template.footer_format_config || {};
 
   return (
-    <Box bg="#f8fafc" minH="calc(100vh - 70px)" pb="40px">
+    <Box bg="#F1F1F1" minH="calc(100vh - 70px)" pb="40px">
       {/* Top Action Bar */}
       <Box bg="white" borderBottom="1px solid" borderColor="gray.200" px={{ base: 4, md: 6 }} py={3} sticky="top" zIndex={15}>
         <Flex justify="space-between" align="center" wrap="wrap" gap={4}>
@@ -1176,12 +1176,12 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                                       w="36px"
                                       h="28px"
                                       p={0.5}
-                                      value={template.watermark_color || '#1a73e8'}
+                                      value={template.watermark_color || '#111111'}
                                       onChange={(e) => updateField('watermark_color', e.target.value)}
                                     />
                                     <Input
                                       size="xs"
-                                      value={template.watermark_color || '#1a73e8'}
+                                      value={template.watermark_color || '#111111'}
                                       onChange={(e) => updateField('watermark_color', e.target.value)}
                                     />
                                   </Flex>

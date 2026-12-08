@@ -209,9 +209,9 @@ const ItemSpecsParameterPage = () => {
 
   const getParamAvatar = (param) => {
     const colors = [
-      "#1a73e8",
-      "#0d9488",
-      "#7c3aed",
+      "#111111",
+      "#166534",
+      "#4A3FD1",
       "#ea580c",
       "#dc2626",
       "#0284c7",
@@ -383,14 +383,14 @@ const ItemSpecsParameterPage = () => {
   // UI styling tokens matching Patients.jsx
   const inputStyles = {
     bg: "#fafbfc",
-    border: "1px solid #e8ecf1",
+    border: "1px solid #EFEFEF",
     borderRadius: "6px",
     fontSize: "12.5px",
-    color: "#2c3e50",
+    color: "#161616",
     h: "34px",
     _hover: { borderColor: "#d0d5dd" },
     _focus: {
-      borderColor: "#1a73e8",
+      borderColor: "#111111",
       boxShadow: "0 0 0 2px rgba(26,115,232,0.12)",
       bg: "white",
     },
@@ -404,39 +404,39 @@ const ItemSpecsParameterPage = () => {
         align="center"
         mb="20px"
         pb="16px"
-        borderBottom="1px solid #e8ecf1"
+        borderBottom="1px solid #EFEFEF"
       >
         <Box>
           <Flex align="center" gap="10px" mb="4px">
             <Heading
               fontSize="18px"
               fontWeight="600"
-              color="#2c3e50"
+              color="#161616"
               lineHeight="1.2"
             >
               Specification Parameters
             </Heading>
             <Flex
-              bg="#e8f0fe"
+              bg="#F0EEFE"
               borderRadius="6px"
               px="8px"
               py="2px"
               align="center"
               h="20px"
             >
-              <Text fontSize="11px" fontWeight="600" color="#1a73e8">
+              <Text fontSize="11px" fontWeight="600" color="#111111">
                 {pagination.total}
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#7f8c9b">
+          <Text fontSize="12px" color="#969696">
             Manage technical specifications and measurement parameters for
             items and equipment
           </Text>
         </Box>
 
         <Button
-          bg="#1a73e8"
+          bg="#111111"
           color="white"
           size="sm"
           h="32px"
@@ -445,8 +445,8 @@ const ItemSpecsParameterPage = () => {
           fontSize="12px"
           fontWeight="500"
           leftIcon={<FaPlus fontSize="10px" />}
-          _hover={{ bg: "#1557b0" }}
-          _active={{ bg: "#0d47a1" }}
+          _hover={{ bg: "#262629" }}
+          _active={{ bg: "#111111" }}
           transition="background 0.1s"
           onClick={handleOpenAdd}
         >
@@ -460,7 +460,7 @@ const ItemSpecsParameterPage = () => {
         gap="12px"
         align="center"
         bg="white"
-        border="1px solid #e8ecf1"
+        border="1px solid #EFEFEF"
         borderRadius="8px"
         px="14px"
         py="10px"
@@ -475,7 +475,7 @@ const ItemSpecsParameterPage = () => {
           onChange={(e) => setSearchTerm(e.target.value)}
           variant="unstyled"
           fontSize="12.5px"
-          color="#2c3e50"
+          color="#161616"
           _placeholder={{ color: "#b0b8c4" }}
           flex="1"
           minW="240px"
@@ -487,8 +487,8 @@ const ItemSpecsParameterPage = () => {
             w="16px"
             h="16px"
             borderRadius="4px"
-            bg="#e8ecf1"
-            color="#7f8c9b"
+            bg="#EFEFEF"
+            color="#969696"
             fontSize="10px"
             fontWeight="700"
             display="flex"
@@ -508,14 +508,14 @@ const ItemSpecsParameterPage = () => {
         <Box
           w="1px"
           h="20px"
-          bg="#e8ecf1"
+          bg="#EFEFEF"
           flexShrink={0}
           display={{ base: "none", md: "block" }}
         />
 
         <Text
           fontSize="11px"
-          color="#7f8c9b"
+          color="#969696"
           flexShrink={0}
           whiteSpace="nowrap"
         >
@@ -530,15 +530,15 @@ const ItemSpecsParameterPage = () => {
             <Box
               w="24px"
               h="24px"
-              border="2.5px solid #e8ecf1"
-              borderTopColor="#1a73e8"
+              border="2.5px solid #EFEFEF"
+              borderTopColor="#111111"
               borderRadius="50%"
               animation="spin 0.6s linear infinite"
               sx={{
                 "@keyframes spin": { to: { transform: "rotate(360deg)" } },
               }}
             />
-            <Text fontSize="12px" color="#7f8c9b">
+            <Text fontSize="12px" color="#969696">
               Loading specification parameters…
             </Text>
           </VStack>
@@ -546,7 +546,7 @@ const ItemSpecsParameterPage = () => {
       ) : parameters.length > 0 ? (
         <Box
           bg="white"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           borderRadius="8px"
           overflow="hidden"
         >
@@ -558,20 +558,20 @@ const ItemSpecsParameterPage = () => {
                   pl="16px"
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                 >
                   Parameter Name
                 </Th>
                 <Th
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                   w="150px"
                 >
                   Measurement Unit
@@ -579,20 +579,20 @@ const ItemSpecsParameterPage = () => {
                 <Th
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                 >
                   Description
                 </Th>
                 <Th
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                   w="160px"
                 >
                   Facility
@@ -600,10 +600,10 @@ const ItemSpecsParameterPage = () => {
                 <Th
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                   w="120px"
                 >
                   Created Date
@@ -611,10 +611,10 @@ const ItemSpecsParameterPage = () => {
                 <Th
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                   w="110px"
                   textAlign="center"
                 >
@@ -627,7 +627,7 @@ const ItemSpecsParameterPage = () => {
                 return (
                   <Tr
                     key={param.id}
-                    _hover={{ bg: "#f8f9fb" }}
+                    _hover={{ bg: "#F1F1F1" }}
                     transition="background 0.1s"
                     borderBottom="1px solid #f0f2f5"
                     cursor="pointer"
@@ -641,7 +641,7 @@ const ItemSpecsParameterPage = () => {
                           <Text
                             fontSize="12.5px"
                             fontWeight="500"
-                            color="#2c3e50"
+                            color="#161616"
                             lineHeight="1.3"
                             noOfLines={1}
                           >
@@ -649,7 +649,7 @@ const ItemSpecsParameterPage = () => {
                           </Text>
                           <Text
                             fontSize="11px"
-                            color="#7f8c9b"
+                            color="#969696"
                             lineHeight="1.3"
                             fontFamily="mono"
                           >
@@ -663,7 +663,7 @@ const ItemSpecsParameterPage = () => {
                     <Td py="10px">
                       <Flex
                         bg="#f1f5f9"
-                        border="1px solid #e2e8f0"
+                        border="1px solid #E5E5E5"
                         borderRadius="4px"
                         px="8px"
                         py="2px"
@@ -696,11 +696,11 @@ const ItemSpecsParameterPage = () => {
 
                     {/* Facility */}
                     <Td py="10px">
-                      <Text fontSize="12px" color="#2c3e50" lineHeight="1.3" noOfLines={1}>
+                      <Text fontSize="12px" color="#161616" lineHeight="1.3" noOfLines={1}>
                         {param.hospital_name || `Hospital #${param.hospital_id}`}
                       </Text>
                       {param.hospital_code && (
-                        <Text fontSize="10.5px" color="#7f8c9b" fontFamily="mono">
+                        <Text fontSize="10.5px" color="#969696" fontFamily="mono">
                           {param.hospital_code}
                         </Text>
                       )}
@@ -724,9 +724,9 @@ const ItemSpecsParameterPage = () => {
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#7f8c9b"
+                            color="#969696"
                             borderRadius="6px"
-                            _hover={{ bg: "#e8f0fe", color: "#1a73e8" }}
+                            _hover={{ bg: "#F0EEFE", color: "#111111" }}
                             onClick={() => handleViewParam(param)}
                             aria-label="View Details"
                           />
@@ -740,7 +740,7 @@ const ItemSpecsParameterPage = () => {
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#7f8c9b"
+                            color="#969696"
                             borderRadius="6px"
                             _hover={{ bg: "#fef3c7", color: "#d97706" }}
                             onClick={() => handleOpenEdit(param)}
@@ -756,7 +756,7 @@ const ItemSpecsParameterPage = () => {
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#7f8c9b"
+                            color="#969696"
                             borderRadius="6px"
                             _hover={{ bg: "#fef2f2", color: "#dc2626" }}
                             onClick={() => handleConfirmDelete(param)}
@@ -775,7 +775,7 @@ const ItemSpecsParameterPage = () => {
           <Flex
             px="16px"
             py="12px"
-            borderTop="1px solid #e8ecf1"
+            borderTop="1px solid #EFEFEF"
             bg="#fafbfc"
             justify="space-between"
             align="center"
@@ -783,13 +783,13 @@ const ItemSpecsParameterPage = () => {
             gap="8px"
           >
             <HStack spacing="8px">
-              <Text fontSize="11.5px" color="#7f8c9b">
+              <Text fontSize="11.5px" color="#969696">
                 Page {pagination.page} of {pagination.pages || 1}
               </Text>
               <Text fontSize="11px" color="#cbd5e1">
                 •
               </Text>
-              <Text fontSize="11.5px" color="#7f8c9b">
+              <Text fontSize="11.5px" color="#969696">
                 Showing {parameters.length} parameters
               </Text>
             </HStack>
@@ -833,9 +833,9 @@ const ItemSpecsParameterPage = () => {
                         borderRadius="5px"
                         fontSize="11.5px"
                         variant={page === pNum ? "solid" : "ghost"}
-                        bg={page === pNum ? "#1a73e8" : "transparent"}
+                        bg={page === pNum ? "#111111" : "transparent"}
                         color={page === pNum ? "white" : "#5f6b7a"}
-                        _hover={{ bg: page === pNum ? "#1557b0" : "#f1f5f9" }}
+                        _hover={{ bg: page === pNum ? "#262629" : "#f1f5f9" }}
                         onClick={() => setPage(pNum)}
                       >
                         {pNum}
@@ -872,7 +872,7 @@ const ItemSpecsParameterPage = () => {
           align="center"
           py="80px"
           bg="white"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           borderRadius="8px"
         >
           <VStack spacing="12px">
@@ -881,7 +881,7 @@ const ItemSpecsParameterPage = () => {
               h="48px"
               borderRadius="12px"
               bg="#f5f7fa"
-              border="1px solid #e8ecf1"
+              border="1px solid #EFEFEF"
               display="flex"
               alignItems="center"
               justifyContent="center"
@@ -900,7 +900,7 @@ const ItemSpecsParameterPage = () => {
             </Text>
             {!searchTerm && (
               <Button
-                bg="#1a73e8"
+                bg="#111111"
                 color="white"
                 size="sm"
                 h="30px"
@@ -909,7 +909,7 @@ const ItemSpecsParameterPage = () => {
                 fontSize="12px"
                 fontWeight="500"
                 leftIcon={<FaPlus fontSize="10px" />}
-                _hover={{ bg: "#1557b0" }}
+                _hover={{ bg: "#262629" }}
                 mt="8px"
                 onClick={handleOpenAdd}
               >
@@ -934,7 +934,7 @@ const ItemSpecsParameterPage = () => {
           bg="white"
           borderRadius="12px"
           boxShadow="0 16px 48px rgba(0,0,0,0.18)"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           maxW="680px"
           w="calc(100% - 48px)"
           maxH="calc(100vh - 80px)"
@@ -945,7 +945,7 @@ const ItemSpecsParameterPage = () => {
           <Flex
             px="24px"
             py="16px"
-            borderBottom="1px solid #e8ecf1"
+            borderBottom="1px solid #EFEFEF"
             align="center"
             gap="14px"
             flexShrink={0}
@@ -956,15 +956,15 @@ const ItemSpecsParameterPage = () => {
               <Text
                 fontSize="18px"
                 fontWeight="600"
-                color="#2c3e50"
+                color="#161616"
                 lineHeight="1.3"
                 noOfLines={1}
               >
                 {selectedParam?.parameter_name || "Parameter Details"}
               </Text>
-              <Text fontSize="12px" color="#7f8c9b" lineHeight="1.3" mt="2px">
+              <Text fontSize="12px" color="#969696" lineHeight="1.3" mt="2px">
                 Measurement Unit:{" "}
-                <Text as="span" fontWeight="600" color="#1a73e8" fontFamily="mono">
+                <Text as="span" fontWeight="600" color="#111111" fontFamily="mono">
                   {selectedParam?.parameter_unit}
                 </Text>{" "}
                 • ID #{selectedParam?.id}
@@ -977,9 +977,9 @@ const ItemSpecsParameterPage = () => {
               w="28px"
               h="28px"
               ml="8px"
-              color="#7f8c9b"
+              color="#969696"
               borderRadius="6px"
-              _hover={{ bg: "#f5f7fa", color: "#2c3e50" }}
+              _hover={{ bg: "#f5f7fa", color: "#161616" }}
             />
           </Flex>
 
@@ -1006,9 +1006,9 @@ const ItemSpecsParameterPage = () => {
                   gap="24px"
                   px="16px"
                   py="12px"
-                  bg="#f8f9fb"
+                  bg="#F1F1F1"
                   borderRadius="8px"
-                  border="1px solid #e8ecf1"
+                  border="1px solid #EFEFEF"
                   align="center"
                   wrap="wrap"
                 >
@@ -1042,7 +1042,7 @@ const ItemSpecsParameterPage = () => {
                     >
                       Facility
                     </Text>
-                    <Text fontSize="13px" color="#2c3e50" fontWeight="500">
+                    <Text fontSize="13px" color="#161616" fontWeight="500">
                       {selectedParam.hospital_name || `#${selectedParam.hospital_id}`}
                     </Text>
                   </Flex>
@@ -1057,7 +1057,7 @@ const ItemSpecsParameterPage = () => {
                     >
                       Created
                     </Text>
-                    <Text fontSize="13px" color="#2c3e50" fontWeight="400">
+                    <Text fontSize="13px" color="#161616" fontWeight="400">
                       {formatDate(selectedParam.created_at)}
                     </Text>
                   </Flex>
@@ -1074,7 +1074,7 @@ const ItemSpecsParameterPage = () => {
                       letterSpacing="0.08em"
                       mb="8px"
                       pb="8px"
-                      borderBottom="1px solid #e8ecf1"
+                      borderBottom="1px solid #EFEFEF"
                     >
                       Specification Information
                     </Text>
@@ -1084,10 +1084,10 @@ const ItemSpecsParameterPage = () => {
                         py="8px"
                         borderBottom="1px solid #f0f2f5"
                       >
-                        <Text fontSize="12px" fontWeight="500" color="#7f8c9b">
+                        <Text fontSize="12px" fontWeight="500" color="#969696">
                           Parameter Name
                         </Text>
-                        <Text fontSize="13px" color="#2c3e50" fontWeight="500">
+                        <Text fontSize="13px" color="#161616" fontWeight="500">
                           {selectedParam.parameter_name}
                         </Text>
                       </Flex>
@@ -1096,12 +1096,12 @@ const ItemSpecsParameterPage = () => {
                         py="8px"
                         borderBottom="1px solid #f0f2f5"
                       >
-                        <Text fontSize="12px" fontWeight="500" color="#7f8c9b">
+                        <Text fontSize="12px" fontWeight="500" color="#969696">
                           Measurement Unit
                         </Text>
                         <Text
                           fontSize="13px"
-                          color="#2c3e50"
+                          color="#161616"
                           fontFamily="mono"
                           fontWeight="600"
                         >
@@ -1113,10 +1113,10 @@ const ItemSpecsParameterPage = () => {
                         py="8px"
                         borderBottom="1px solid #f0f2f5"
                       >
-                        <Text fontSize="12px" fontWeight="500" color="#7f8c9b">
+                        <Text fontSize="12px" fontWeight="500" color="#969696">
                           Parameter ID
                         </Text>
-                        <Text fontSize="13px" color="#2c3e50" fontFamily="mono">
+                        <Text fontSize="13px" color="#161616" fontFamily="mono">
                           #{selectedParam.id}
                         </Text>
                       </Flex>
@@ -1132,19 +1132,19 @@ const ItemSpecsParameterPage = () => {
                       letterSpacing="0.08em"
                       mb="8px"
                       pb="8px"
-                      borderBottom="1px solid #e8ecf1"
+                      borderBottom="1px solid #EFEFEF"
                     >
                       Description & Notes
                     </Text>
                     <Box
                       p="12px"
                       bg="#fafbfc"
-                      border="1px solid #e8ecf1"
+                      border="1px solid #EFEFEF"
                       borderRadius="6px"
                     >
                       <Text
                         fontSize="12.5px"
-                        color={selectedParam.description ? "#2c3e50" : "#94a3b8"}
+                        color={selectedParam.description ? "#161616" : "#94a3b8"}
                         lineHeight="1.5"
                       >
                         {selectedParam.description ||
@@ -1162,7 +1162,7 @@ const ItemSpecsParameterPage = () => {
                       letterSpacing="0.08em"
                       mb="8px"
                       pb="8px"
-                      borderBottom="1px solid #e8ecf1"
+                      borderBottom="1px solid #EFEFEF"
                     >
                       System & Audit Details
                     </Text>
@@ -1172,10 +1172,10 @@ const ItemSpecsParameterPage = () => {
                         py="8px"
                         borderBottom="1px solid #f0f2f5"
                       >
-                        <Text fontSize="12px" fontWeight="500" color="#7f8c9b">
+                        <Text fontSize="12px" fontWeight="500" color="#969696">
                           Hospital / Organization
                         </Text>
-                        <Text fontSize="13px" color="#2c3e50">
+                        <Text fontSize="13px" color="#161616">
                           {selectedParam.hospital_name ||
                             `Hospital ID #${selectedParam.hospital_id}`}
                         </Text>
@@ -1185,10 +1185,10 @@ const ItemSpecsParameterPage = () => {
                         py="8px"
                         borderBottom="1px solid #f0f2f5"
                       >
-                        <Text fontSize="12px" fontWeight="500" color="#7f8c9b">
+                        <Text fontSize="12px" fontWeight="500" color="#969696">
                           Last Updated
                         </Text>
-                        <Text fontSize="13px" color="#2c3e50">
+                        <Text fontSize="13px" color="#161616">
                           {formatDate(
                             selectedParam.updated_at || selectedParam.created_at
                           )}
@@ -1205,7 +1205,7 @@ const ItemSpecsParameterPage = () => {
           <Flex
             px="24px"
             py="14px"
-            borderTop="1px solid #e8ecf1"
+            borderTop="1px solid #EFEFEF"
             justify="flex-end"
             gap="10px"
             flexShrink={0}
@@ -1226,7 +1226,7 @@ const ItemSpecsParameterPage = () => {
               Close
             </Button>
             <Button
-              bg="#1a73e8"
+              bg="#111111"
               color="white"
               size="sm"
               h="32px"
@@ -1234,8 +1234,8 @@ const ItemSpecsParameterPage = () => {
               borderRadius="6px"
               fontSize="12px"
               fontWeight="500"
-              _hover={{ bg: "#1557b0" }}
-              _active={{ bg: "#0d47a1" }}
+              _hover={{ bg: "#262629" }}
+              _active={{ bg: "#111111" }}
               onClick={() => handleOpenEdit(selectedParam)}
             >
               Edit Parameter
@@ -1258,7 +1258,7 @@ const ItemSpecsParameterPage = () => {
           bg="white"
           borderRadius="12px"
           boxShadow="0 16px 48px rgba(0,0,0,0.18)"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           maxW="640px"
           w="calc(100% - 48px)"
           maxH="calc(100vh - 80px)"
@@ -1269,14 +1269,14 @@ const ItemSpecsParameterPage = () => {
           <Flex
             px="24px"
             py="16px"
-            borderBottom="1px solid #e8ecf1"
+            borderBottom="1px solid #EFEFEF"
             align="center"
             gap="14px"
             flexShrink={0}
           >
             <Avatar
               size="sm"
-              bg="#1a73e8"
+              bg="#111111"
               color="white"
               icon={<FaSlidersH fontSize="13px" />}
             />
@@ -1284,14 +1284,14 @@ const ItemSpecsParameterPage = () => {
               <Text
                 fontSize="16px"
                 fontWeight="600"
-                color="#2c3e50"
+                color="#161616"
                 lineHeight="1.3"
               >
                 {isEditing
                   ? "Edit Specification Parameter"
                   : "New Specification Parameter"}
               </Text>
-              <Text fontSize="11.5px" color="#7f8c9b" lineHeight="1.3" mt="2px">
+              <Text fontSize="11.5px" color="#969696" lineHeight="1.3" mt="2px">
                 {isEditing
                   ? `Editing details for ${selectedParam?.parameter_name}`
                   : "Define technical measurement parameter name and standard unit"}
@@ -1299,8 +1299,8 @@ const ItemSpecsParameterPage = () => {
             </Box>
 
             <Badge
-              bg={isEditing ? "#fef3c7" : "#e8f0fe"}
-              color={isEditing ? "#d97706" : "#1a73e8"}
+              bg={isEditing ? "#fef3c7" : "#F0EEFE"}
+              color={isEditing ? "#d97706" : "#111111"}
               borderRadius="4px"
               px="8px"
               py="3px"
@@ -1317,9 +1317,9 @@ const ItemSpecsParameterPage = () => {
               w="28px"
               h="28px"
               ml="8px"
-              color="#7f8c9b"
+              color="#969696"
               borderRadius="6px"
-              _hover={{ bg: "#f5f7fa", color: "#2c3e50" }}
+              _hover={{ bg: "#f5f7fa", color: "#161616" }}
             />
           </Flex>
 
@@ -1345,7 +1345,7 @@ const ItemSpecsParameterPage = () => {
                 <FormLabel
                   fontSize="11.5px"
                   fontWeight="500"
-                  color="#7f8c9b"
+                  color="#969696"
                   mb="4px"
                 >
                   Parameter Name
@@ -1375,7 +1375,7 @@ const ItemSpecsParameterPage = () => {
                 <FormLabel
                   fontSize="11.5px"
                   fontWeight="500"
-                  color="#7f8c9b"
+                  color="#969696"
                   mb="4px"
                 >
                   Measurement Unit
@@ -1397,7 +1397,7 @@ const ItemSpecsParameterPage = () => {
 
                 {/* Quick Unit Presets */}
                 <Box mt="8px">
-                  <Text fontSize="10.5px" color="#7f8c9b" mb="6px">
+                  <Text fontSize="10.5px" color="#969696" mb="6px">
                     Quick suggestions:
                   </Text>
                   <Wrap spacing="5px">
@@ -1413,17 +1413,17 @@ const ItemSpecsParameterPage = () => {
                           variant="outline"
                           borderColor={
                             formData.parameter_unit === unit
-                              ? "#1a73e8"
-                              : "#e2e8f0"
+                              ? "#111111"
+                              : "#E5E5E5"
                           }
                           bg={
                             formData.parameter_unit === unit
-                              ? "#e8f0fe"
-                              : "#f8f9fb"
+                              ? "#F0EEFE"
+                              : "#F1F1F1"
                           }
                           color={
                             formData.parameter_unit === unit
-                              ? "#1a73e8"
+                              ? "#111111"
                               : "#475569"
                           }
                           onClick={() => handleFormChange("parameter_unit", unit)}
@@ -1442,7 +1442,7 @@ const ItemSpecsParameterPage = () => {
                 <FormLabel
                   fontSize="11.5px"
                   fontWeight="500"
-                  color="#7f8c9b"
+                  color="#969696"
                   mb="4px"
                 >
                   Description (Optional)
@@ -1455,13 +1455,13 @@ const ItemSpecsParameterPage = () => {
                   }
                   rows={3}
                   bg="#fafbfc"
-                  border="1px solid #e8ecf1"
+                  border="1px solid #EFEFEF"
                   borderRadius="6px"
                   fontSize="12.5px"
-                  color="#2c3e50"
+                  color="#161616"
                   _hover={{ borderColor: "#d0d5dd" }}
                   _focus={{
-                    borderColor: "#1a73e8",
+                    borderColor: "#111111",
                     boxShadow: "0 0 0 2px rgba(26,115,232,0.12)",
                     bg: "white",
                   }}
@@ -1474,7 +1474,7 @@ const ItemSpecsParameterPage = () => {
           <Flex
             px="24px"
             py="14px"
-            borderTop="1px solid #e8ecf1"
+            borderTop="1px solid #EFEFEF"
             justify="flex-end"
             gap="10px"
             flexShrink={0}
@@ -1495,7 +1495,7 @@ const ItemSpecsParameterPage = () => {
               Cancel
             </Button>
             <Button
-              bg="#1a73e8"
+              bg="#111111"
               color="white"
               size="sm"
               h="32px"
@@ -1503,8 +1503,8 @@ const ItemSpecsParameterPage = () => {
               borderRadius="6px"
               fontSize="12px"
               fontWeight="500"
-              _hover={{ bg: "#1557b0" }}
-              _active={{ bg: "#0d47a1" }}
+              _hover={{ bg: "#262629" }}
+              _active={{ bg: "#111111" }}
               isLoading={isSubmitting}
               loadingText="Saving…"
               onClick={handleSaveParameter}
@@ -1527,12 +1527,12 @@ const ItemSpecsParameterPage = () => {
           <AlertDialogContent
             borderRadius="10px"
             boxShadow="0 8px 32px rgba(0,0,0,0.12)"
-            border="1px solid #e8ecf1"
+            border="1px solid #EFEFEF"
           >
             <AlertDialogHeader
               fontSize="13px"
               fontWeight="600"
-              color="#2c3e50"
+              color="#161616"
               pb="8px"
             >
               Delete Specification Parameter
@@ -1540,7 +1540,7 @@ const ItemSpecsParameterPage = () => {
 
             <AlertDialogBody fontSize="12px" color="#5f6b7a" pb="4px">
               Are you sure you want to delete parameter{" "}
-              <Text as="span" fontWeight="600" color="#2c3e50">
+              <Text as="span" fontWeight="600" color="#161616">
                 "{deleteTarget?.parameter_name}"
               </Text>
               ? This action cannot be undone and will permanently remove this

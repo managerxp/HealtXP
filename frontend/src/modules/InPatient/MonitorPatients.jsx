@@ -139,22 +139,22 @@ const ActivePatientListPage = () => {
                 <VStack spacing="16px" align="stretch">
                     
                     {/* Header */}
-                    <Flex className="opd-header" justify="space-between" align="center" mb="4px" pb="16px" borderBottom="1px solid #e8ecf1">
+                    <Flex className="opd-header" justify="space-between" align="center" mb="4px" pb="16px" borderBottom="1px solid #EFEFEF">
                         <Box>
                             <Breadcrumb spacing="4px" separator={<ChevronRightIcon color="#b0b8c4" size="12px" />} fontSize="11px" mb="8px">
-                                <BreadcrumbItem><BreadcrumbLink color="#7f8c9b" href="/">Dashboard</BreadcrumbLink></BreadcrumbItem>
+                                <BreadcrumbItem><BreadcrumbLink color="#969696" href="/">Dashboard</BreadcrumbLink></BreadcrumbItem>
                                 <BreadcrumbItem isCurrentPage><BreadcrumbLink color="#5f6b7a" fontWeight="500">Patient Registry</BreadcrumbLink></BreadcrumbItem>
                             </Breadcrumb>
                             <Flex align="center" gap="10px" mb="4px">
-                                <Box bg="#e8f0fe" p="8px" borderRadius="6px"><Users size={16} color="#1a73e8" /></Box>
-                                <Heading as="h1" fontSize="18px" fontWeight="600" color="#2c3e50">Patient Registry</Heading>
+                                <Box bg="#F0EEFE" p="8px" borderRadius="6px"><Users size={16} color="#111111" /></Box>
+                                <Heading as="h1" fontSize="18px" fontWeight="600" color="#161616">Patient Registry</Heading>
                             </Flex>
-                            <Text fontSize="12px" color="#7f8c9b">Select a patient to view monitoring dashboard</Text>
+                            <Text fontSize="12px" color="#969696">Select a patient to view monitoring dashboard</Text>
                         </Box>
                         <Button 
                             leftIcon={<RepeatIcon size={12} />} 
                             variant="outline" 
-                            borderColor="#e8ecf1" 
+                            borderColor="#EFEFEF" 
                             color="#5f6b7a" 
                             onClick={fetchPatients} 
                             isLoading={loading} 
@@ -171,28 +171,28 @@ const ActivePatientListPage = () => {
 
                     {/* Stats Cards */}
                     <SimpleGrid columns={{ base: 2, md: 4 }} spacing="12px" mb="8px">
-                        <Box bg="white" border="1px solid #e8ecf1" borderTop="3px solid #1a73e8" borderRadius="8px" p="14px">
-                            <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">Total Patients</Text>
-                            <Text fontSize="18px" fontWeight="700" color="#2c3e50" mt="4px">{patients.length}</Text>
+                        <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #111111" borderRadius="8px" p="14px">
+                            <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Total Patients</Text>
+                            <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{patients.length}</Text>
                         </Box>
-                        <Box bg="white" border="1px solid #e8ecf1" borderTop="3px solid #0d9488" borderRadius="8px" p="14px">
-                            <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">Male Patients</Text>
-                            <Text fontSize="18px" fontWeight="700" color="#2c3e50" mt="4px">{patients.filter(p => p.gender === 'male').length}</Text>
+                        <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #166534" borderRadius="8px" p="14px">
+                            <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Male Patients</Text>
+                            <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{patients.filter(p => p.gender === 'male').length}</Text>
                         </Box>
-                        <Box bg="white" border="1px solid #e8ecf1" borderTop="3px solid #7c3aed" borderRadius="8px" p="14px">
-                            <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">Female Patients</Text>
-                            <Text fontSize="18px" fontWeight="700" color="#2c3e50" mt="4px">{patients.filter(p => p.gender === 'female').length}</Text>
+                        <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #4A3FD1" borderRadius="8px" p="14px">
+                            <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Female Patients</Text>
+                            <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{patients.filter(p => p.gender === 'female').length}</Text>
                         </Box>
-                        <Box bg="white" border="1px solid #e8ecf1" borderTop="3px solid #ea580c" borderRadius="8px" p="14px">
-                            <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">Registered Today</Text>
-                            <Text fontSize="18px" fontWeight="700" color="#2c3e50" mt="4px">
+                        <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #ea580c" borderRadius="8px" p="14px">
+                            <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Registered Today</Text>
+                            <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">
                                 {patients.filter(p => new Date(p.created_at).toDateString() === new Date().toDateString()).length}
                             </Text>
                         </Box>
                     </SimpleGrid>
 
                     {/* Search Bar with QR Scanner */}
-                    <Flex mb="16px" gap="12px" align="center" bg="white" border="1px solid #e8ecf1" borderRadius="8px" px="14px" py="10px">
+                    <Flex mb="16px" gap="12px" align="center" bg="white" border="1px solid #EFEFEF" borderRadius="8px" px="14px" py="10px">
                         <SearchIcon size={12} color="#b0b8c4" />
                         <Input
                             placeholder="Search by UMR No, Patient ID, Name, or Phone..."
@@ -200,14 +200,14 @@ const ActivePatientListPage = () => {
                             onChange={(e) => setSearchTerm(e.target.value)}
                             variant="unstyled"
                             fontSize="12.5px"
-                            color="#2c3e50"
+                            color="#161616"
                             _placeholder={{ color: "#b0b8c4" }}
                             flex="1"
                         />
                         <HStack spacing="8px">
                             {searchTerm && (
                                 <Flex 
-                                    bg="#e8ecf1" 
+                                    bg="#EFEFEF" 
                                     borderRadius="4px" 
                                     px="8px" 
                                     py="4px" 
@@ -223,8 +223,8 @@ const ActivePatientListPage = () => {
                                     icon={<Scan size={16} />}
                                     size="sm"
                                     variant="ghost"
-                                    color="#1a73e8"
-                                    _hover={{ bg: "#e8f0fe" }}
+                                    color="#111111"
+                                    _hover={{ bg: "#F0EEFE" }}
                                     onClick={onQrOpen}
                                     aria-label="Scan QR Code"
                                 />
@@ -233,25 +233,25 @@ const ActivePatientListPage = () => {
                     </Flex>
 
                     {/* Patients Table */}
-                    <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" overflow="hidden">
-                        <Flex justify="space-between" align="center" px="16px" py="10px" bg="#fafbfc" borderBottom="1px solid #e8ecf1">
-                            <Text fontSize="12.5px" fontWeight="600" color="#2c3e50">Patient List</Text>
-                            <Flex bg="#e8f0fe" borderRadius="4px" px="8px" py="4px" align="center">
-                                <Text fontSize="11px" fontWeight="600" color="#1a73e8">{filteredPatients.length} Records</Text>
+                    <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" overflow="hidden">
+                        <Flex justify="space-between" align="center" px="16px" py="10px" bg="#fafbfc" borderBottom="1px solid #EFEFEF">
+                            <Text fontSize="12.5px" fontWeight="600" color="#161616">Patient List</Text>
+                            <Flex bg="#F0EEFE" borderRadius="4px" px="8px" py="4px" align="center">
+                                <Text fontSize="11px" fontWeight="600" color="#111111">{filteredPatients.length} Records</Text>
                             </Flex>
                         </Flex>
 
                         {loading ? (
                             <Flex justify="center" align="center" h="300px">
                                 <VStack spacing={3}>
-                                    <Spinner size="lg" color="#1a73e8" thickness="4px" />
-                                    <Text fontSize="12px" color="#7f8c9b">Loading patients...</Text>
+                                    <Spinner size="lg" color="#111111" thickness="4px" />
+                                    <Text fontSize="12px" color="#969696">Loading patients...</Text>
                                 </VStack>
                             </Flex>
                         ) : filteredPatients.length === 0 ? (
                             <Flex justify="center" align="center" h="300px" flexDirection="column">
                                 <Users size={24} color="#b0b8c4" />
-                                <Text fontSize="13px" color="#7f8c9b" fontWeight="500" mt="8px">No patients found</Text>
+                                <Text fontSize="13px" color="#969696" fontWeight="500" mt="8px">No patients found</Text>
                                 <Text fontSize="11px" color="#b0b8c4">
                                     {searchTerm ? 'Try adjusting your search terms' : 'No patients are currently registered'}
                                 </Text>
@@ -261,26 +261,26 @@ const ActivePatientListPage = () => {
                                 <Table variant="simple" size="sm">
                                     <Thead bg="#fafbfc">
                                         <Tr>
-                                            <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Patient Information</Th>
-                                            <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">UMR & Contact</Th>
-                                            <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Address</Th>
-                                            <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Registered Date</Th>
-                                            <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1" textAlign="right">Action</Th>
+                                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Patient Information</Th>
+                                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">UMR & Contact</Th>
+                                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Address</Th>
+                                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Registered Date</Th>
+                                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="right">Action</Th>
                                         </Tr>
                                     </Thead>
                                     <Tbody>
                                         {filteredPatients.map((patient) => (
-                                            <Tr key={patient.patient_id} _hover={{ bg: "#f8f9fb" }} borderBottom="1px solid #f0f2f5">
+                                            <Tr key={patient.patient_id} _hover={{ bg: "#F1F1F1" }} borderBottom="1px solid #f0f2f5">
                                                 <Td py="10px">
                                                     <HStack spacing="12px">
                                                         <Avatar
                                                             size="sm"
                                                             name={`${patient.first_name} ${patient.last_name}`}
-                                                            bg="#e8f0fe"
-                                                            color="#1a73e8"
+                                                            bg="#F0EEFE"
+                                                            color="#111111"
                                                         />
                                                         <Box>
-                                                            <Text fontSize="12.5px" fontWeight="600" color="#2c3e50">
+                                                            <Text fontSize="12.5px" fontWeight="600" color="#161616">
                                                                 {patient.first_name} {patient.last_name}
                                                             </Text>
                                                             <HStack spacing="6px" mt="2px">
@@ -300,7 +300,7 @@ const ActivePatientListPage = () => {
                                                 <Td py="10px">
                                                     <VStack align="start" spacing="2px">
                                                         <Flex bg="#f5f3ff" borderRadius="4px" px="6px" py="2px" display="inline-flex">
-                                                            <Text fontSize="11px" fontWeight="500" color="#7c3aed">UMR: {patient.umr_no}</Text>
+                                                            <Text fontSize="11px" fontWeight="500" color="#4A3FD1">UMR: {patient.umr_no}</Text>
                                                         </Flex>
                                                         <Text fontSize="11px" color="#5f6b7a">{patient.phone_number}</Text>
                                                     </VStack>
@@ -325,13 +325,13 @@ const ActivePatientListPage = () => {
                                                         size="sm"
                                                         h="28px"
                                                         px="12px"
-                                                        bg="#1a73e8"
+                                                        bg="#111111"
                                                         color="white"
                                                         borderRadius="6px"
                                                         fontSize="11px"
                                                         fontWeight="500"
                                                         rightIcon={<ArrowRight size={12} />}
-                                                        _hover={{ bg: "#1557b0" }}
+                                                        _hover={{ bg: "#262629" }}
                                                         onClick={() => handleSelectPatient(patient)}
                                                     >
                                                         Monitor

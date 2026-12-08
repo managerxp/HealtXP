@@ -269,14 +269,14 @@ const IPDAdmissionRegistration = () => {
   };
 
   return (
-    <Box p={{ base: "14px", md: "20px" }} bg="#f8f9fb" minH="calc(100vh - 70px)">
+    <Box p={{ base: "14px", md: "20px" }} bg="#F1F1F1" minH="calc(100vh - 70px)">
       {/* ── TOP HEADER ── */}
       <Flex
         justify="space-between"
         align="center"
         mb="20px"
         pb="14px"
-        borderBottom="1px solid #e8ecf1"
+        borderBottom="1px solid #EFEFEF"
         flexWrap="wrap"
         gap="12px"
       >
@@ -292,11 +292,11 @@ const IPDAdmissionRegistration = () => {
             >
               Back
             </Button>
-            <Heading fontSize="19px" fontWeight="700" color="#2c3e50">
+            <Heading fontSize="19px" fontWeight="700" color="#161616">
               Inpatient Admission & Bed Allocation
             </Heading>
           </HStack>
-          <Text fontSize="12.5px" color="#7f8c9b">
+          <Text fontSize="12.5px" color="#969696">
             Search an existing patient, specify clinical admission reason, and assign an available bed
           </Text>
         </Box>
@@ -307,10 +307,10 @@ const IPDAdmissionRegistration = () => {
           {/* ── LEFT COLUMN: PATIENT SELECTION & ADMISSION DETAILS (7 COLS) ── */}
           <Box gridColumn={{ base: "span 1", lg: "span 7" }}>
             {/* CARD 1: PATIENT SEARCH */}
-            <Box bg="white" p="16px" borderRadius="10px" border="1px solid #e8ecf1" shadow="xs" mb="16px">
+            <Box bg="white" p="16px" borderRadius="10px" border="1px solid #EFEFEF" shadow="xs" mb="16px">
               <HStack spacing="8px" mb="12px">
-                <Icon as={FaUserInjured} color="#1a73e8" boxSize="15px" />
-                <Text fontSize="13px" fontWeight="700" color="#2c3e50">
+                <Icon as={FaUserInjured} color="#111111" boxSize="15px" />
+                <Text fontSize="13px" fontWeight="700" color="#161616">
                   Step 1: Patient Selection (Reuse Patient Master)
                 </Text>
               </HStack>
@@ -318,17 +318,17 @@ const IPDAdmissionRegistration = () => {
               <Box position="relative">
                 <InputGroup size="sm">
                   <InputLeftElement pointerEvents="none">
-                    <FaSearch color="#7f8c9b" fontSize="11px" />
+                    <FaSearch color="#969696" fontSize="11px" />
                   </InputLeftElement>
                   <Input
                     placeholder="Search by Patient Name, UMR #, Phone, or Patient ID..."
                     value={patientSearch}
                     onChange={(e) => handleSearchPatients(e.target.value)}
                     borderRadius="6px"
-                    borderColor="#e8ecf1"
+                    borderColor="#EFEFEF"
                     bg="#fcfdfe"
                     fontSize="12px"
-                    _focus={{ borderColor: "#1a73e8" }}
+                    _focus={{ borderColor: "#111111" }}
                   />
                 </InputGroup>
 
@@ -355,7 +355,7 @@ const IPDAdmissionRegistration = () => {
                         align="center"
                         borderBottom="1px solid #f1f5f9"
                         cursor="pointer"
-                        _hover={{ bg: "#f0f7ff" }}
+                        _hover={{ bg: "#F0EEFE" }}
                         onClick={() => {
                           setSelectedPatient(p);
                           setSearchedPatients([]);
@@ -365,10 +365,10 @@ const IPDAdmissionRegistration = () => {
                         <HStack spacing="10px">
                           <Avatar size="xs" name={`${p.first_name} ${p.last_name}`} />
                           <Box>
-                            <Text fontSize="12.5px" fontWeight="600" color="#2c3e50">
+                            <Text fontSize="12.5px" fontWeight="600" color="#161616">
                               {p.first_name} {p.last_name}
                             </Text>
-                            <Text fontSize="10.5px" color="#7f8c9b">
+                            <Text fontSize="10.5px" color="#969696">
                               UMR: {p.umr_no || "N/A"} · {p.gender || "Gender"} · Age: {p.age || "N/A"}
                             </Text>
                           </Box>
@@ -382,7 +382,7 @@ const IPDAdmissionRegistration = () => {
 
               {/* Selected Patient Banner */}
               {selectedPatient ? (
-                <Box mt="14px" p="12px" borderRadius="8px" bg="#f0f7ff" border="1px solid #bfdbfe">
+                <Box mt="14px" p="12px" borderRadius="8px" bg="#F0EEFE" border="1px solid #bfdbfe">
                   <Flex justify="space-between" align="center" mb="8px">
                     <HStack spacing="10px">
                       <Avatar size="sm" name={`${selectedPatient.first_name} ${selectedPatient.last_name}`} />
@@ -407,26 +407,26 @@ const IPDAdmissionRegistration = () => {
 
                   <SimpleGrid columns={{ base: 2, sm: 4 }} spacing="8px" pt="6px" borderTop="1px dashed #bfdbfe">
                     <Box>
-                      <Text fontSize="9.5px" color="#64748b" textTransform="uppercase">Gender / Age</Text>
-                      <Text fontSize="11.5px" fontWeight="600" color="#1e293b">
+                      <Text fontSize="9.5px" color="#969696" textTransform="uppercase">Gender / Age</Text>
+                      <Text fontSize="11.5px" fontWeight="600" color="#161616">
                         {selectedPatient.gender || "—"} / {selectedPatient.age ? `${selectedPatient.age} yrs` : "—"}
                       </Text>
                     </Box>
                     <Box>
-                      <Text fontSize="9.5px" color="#64748b" textTransform="uppercase">Blood Group</Text>
-                      <Text fontSize="11.5px" fontWeight="600" color="#1e293b">
+                      <Text fontSize="9.5px" color="#969696" textTransform="uppercase">Blood Group</Text>
+                      <Text fontSize="11.5px" fontWeight="600" color="#161616">
                         {selectedPatient.blood_group || "—"}
                       </Text>
                     </Box>
                     <Box>
-                      <Text fontSize="9.5px" color="#64748b" textTransform="uppercase">Phone</Text>
-                      <Text fontSize="11.5px" fontWeight="600" color="#1e293b">
+                      <Text fontSize="9.5px" color="#969696" textTransform="uppercase">Phone</Text>
+                      <Text fontSize="11.5px" fontWeight="600" color="#161616">
                         {selectedPatient.phone_number || selectedPatient.attender_ph_no || "—"}
                       </Text>
                     </Box>
                     <Box>
-                      <Text fontSize="9.5px" color="#64748b" textTransform="uppercase">Allergies</Text>
-                      <Text fontSize="11.5px" fontWeight="600" color={selectedPatient.allergies ? "#dc2626" : "#64748b"}>
+                      <Text fontSize="9.5px" color="#969696" textTransform="uppercase">Allergies</Text>
+                      <Text fontSize="11.5px" fontWeight="600" color={selectedPatient.allergies ? "#dc2626" : "#969696"}>
                         {selectedPatient.allergies || "None reported"}
                       </Text>
                     </Box>
@@ -440,10 +440,10 @@ const IPDAdmissionRegistration = () => {
             </Box>
 
             {/* CARD 2: ADMISSION DETAILS */}
-            <Box bg="white" p="16px" borderRadius="10px" border="1px solid #e8ecf1" shadow="xs">
+            <Box bg="white" p="16px" borderRadius="10px" border="1px solid #EFEFEF" shadow="xs">
               <HStack spacing="8px" mb="12px">
-                <Icon as={FaStethoscope} color="#1a73e8" boxSize="15px" />
-                <Text fontSize="13px" fontWeight="700" color="#2c3e50">
+                <Icon as={FaStethoscope} color="#111111" boxSize="15px" />
+                <Text fontSize="13px" fontWeight="700" color="#161616">
                   Step 2: Admission & Clinical Metadata
                 </Text>
               </HStack>
@@ -557,10 +557,10 @@ const IPDAdmissionRegistration = () => {
           {/* ── RIGHT COLUMN: LOCATION & BED HIERARCHY + DEPOSIT (5 COLS) ── */}
           <Box gridColumn={{ base: "span 1", lg: "span 5" }}>
             {/* CARD 3: DEPENDENT BED SELECTION */}
-            <Box bg="white" p="16px" borderRadius="10px" border="1px solid #e8ecf1" shadow="xs" mb="16px">
+            <Box bg="white" p="16px" borderRadius="10px" border="1px solid #EFEFEF" shadow="xs" mb="16px">
               <HStack spacing="8px" mb="12px">
-                <Icon as={FaBed} color="#1a73e8" boxSize="15px" />
-                <Text fontSize="13px" fontWeight="700" color="#2c3e50">
+                <Icon as={FaBed} color="#111111" boxSize="15px" />
+                <Text fontSize="13px" fontWeight="700" color="#161616">
                   Step 3: Location Hierarchy & Bed Assignment
                 </Text>
               </HStack>
@@ -675,22 +675,22 @@ const IPDAdmissionRegistration = () => {
                             p="8px 10px"
                             borderRadius="6px"
                             border="1px solid"
-                            borderColor={isSelected ? "#1a73e8" : "#e2e8f0"}
-                            bg={isSelected ? "#eff6ff" : "white"}
+                            borderColor={isSelected ? "#111111" : "#E5E5E5"}
+                            bg={isSelected ? "#F0EEFE" : "white"}
                             cursor="pointer"
                             transition="all 0.15s ease"
                             onClick={() => setSelectedBedId(String(b.bed_id))}
-                            _hover={{ borderColor: "#1a73e8", shadow: "xs" }}
+                            _hover={{ borderColor: "#111111", shadow: "xs" }}
                           >
                             <Flex justify="space-between" align="center">
-                              <Text fontSize="12px" fontWeight="700" color={isSelected ? "#1a73e8" : "#2c3e50"}>
+                              <Text fontSize="12px" fontWeight="700" color={isSelected ? "#111111" : "#161616"}>
                                 Bed {b.bed_number}
                               </Text>
                               <Badge colorScheme={isSelected ? "blue" : "green"} fontSize="9px">
                                 {isSelected ? "Selected" : "Available"}
                               </Badge>
                             </Flex>
-                            <Text fontSize="10px" color="#64748b" mt="2px">
+                            <Text fontSize="10px" color="#969696" mt="2px">
                               Type: {b.bed_type || "General"}
                             </Text>
                           </Box>
@@ -698,7 +698,7 @@ const IPDAdmissionRegistration = () => {
                       })}
                     </SimpleGrid>
                   ) : (
-                    <Box p="10px" borderRadius="6px" bg="#f8f9fb" border="1px dashed #cbd5e1" textAlign="center">
+                    <Box p="10px" borderRadius="6px" bg="#F1F1F1" border="1px dashed #cbd5e1" textAlign="center">
                       <Text fontSize="11px" color="#94a3b8">
                         {selectedWardCode ? "No available beds found in this selection." : "Select Ward to view available beds."}
                       </Text>
@@ -709,10 +709,10 @@ const IPDAdmissionRegistration = () => {
             </Box>
 
             {/* CARD 4: INITIAL ADMISSION DEPOSIT (EXISTING BILLING INTEGRATION) */}
-            <Box bg="white" p="16px" borderRadius="10px" border="1px solid #e8ecf1" shadow="xs" mb="16px">
+            <Box bg="white" p="16px" borderRadius="10px" border="1px solid #EFEFEF" shadow="xs" mb="16px">
               <HStack spacing="8px" mb="12px">
                 <Icon as={FaMoneyBillWave} color="#15803d" boxSize="15px" />
-                <Text fontSize="13px" fontWeight="700" color="#2c3e50">
+                <Text fontSize="13px" fontWeight="700" color="#161616">
                   Step 4: Initial Deposit (Existing Billing Integration)
                 </Text>
               </HStack>
@@ -762,7 +762,7 @@ const IPDAdmissionRegistration = () => {
                   />
                 </FormControl>
               )}
-              <Text fontSize="10.5px" color="#7f8c9b">
+              <Text fontSize="10.5px" color="#969696">
                 * Deposits are stored in existing HIMS <code>advance_payments</code> and credited against the patient's interim and final hospital bill.
               </Text>
             </Box>
@@ -772,14 +772,14 @@ const IPDAdmissionRegistration = () => {
               type="submit"
               w="100%"
               h="42px"
-              bg="#1a73e8"
+              bg="#111111"
               color="white"
               fontSize="14px"
               fontWeight="600"
               isLoading={submitting}
               loadingText="Admitting Patient..."
               leftIcon={<FaCheckCircle fontSize="13px" />}
-              _hover={{ bg: "#1557b0" }}
+              _hover={{ bg: "#262629" }}
             >
               Confirm Patient Admission
             </Button>

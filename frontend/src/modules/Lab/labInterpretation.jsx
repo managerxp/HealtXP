@@ -21,7 +21,7 @@ const BaseUrl = import.meta.env.VITE_API_URL;
 // Helper functions for flat badge colors
 const getStatusColors = (status) => {
   switch (status) {
-    case 'normal': return { bg: '#f0fdf4', color: '#0d9488' };
+    case 'normal': return { bg: '#f0fdf4', color: '#166534' };
     case 'abnormal': return { bg: '#fef2f2', color: '#dc2626' };
     default: return { bg: '#f5f7fa', color: '#5f6b7a' };
   }
@@ -179,61 +179,61 @@ const LabInterpretationPage = () => {
 
   if (loading) {
     return (
-      <Flex justify="center" align="center" minH="100vh" bg="#F8FAFC">
+      <Flex justify="center" align="center" minH="100vh" bg="#F1F1F1">
         <VStack spacing={4}>
-          <Spinner size="xl" color="#1a73e8" thickness="4px" />
-          <Text color="#7f8c9b" fontSize="12px">Loading pending interpretations...</Text>
+          <Spinner size="xl" color="#111111" thickness="4px" />
+          <Text color="#969696" fontSize="12px">Loading pending interpretations...</Text>
         </VStack>
       </Flex>
     );
   }
 
   return (
-    <Box bg="#F8FAFC" minH="100vh">
+    <Box bg="#F1F1F1" minH="100vh">
       <Container maxW="container.xl" px="24px" py="24px">
         <VStack spacing="16px" align="stretch">
           {/* Header */}
-          <Flex justify="space-between" align="center" mb="4px" pb="16px" borderBottom="1px solid #e8ecf1">
+          <Flex justify="space-between" align="center" mb="4px" pb="16px" borderBottom="1px solid #EFEFEF">
             <Box>
               <Flex align="center" gap="10px" mb="4px">
-                <Box bg="#e8f0fe" p="8px" borderRadius="6px"><FaFlask size={16} color="#1a73e8" /></Box>
-                <Heading fontSize="18px" fontWeight="600" color="#2c3e50">Lab Result Interpretation</Heading>
+                <Box bg="#F0EEFE" p="8px" borderRadius="6px"><FaFlask size={16} color="#111111" /></Box>
+                <Heading fontSize="18px" fontWeight="600" color="#161616">Lab Result Interpretation</Heading>
               </Flex>
-              <Text fontSize="12px" color="#7f8c9b">Review and interpret pending lab test results</Text>
+              <Text fontSize="12px" color="#969696">Review and interpret pending lab test results</Text>
             </Box>
-            <Flex bg="#e8f0fe" borderRadius="6px" px="10px" py="6px" align="center">
-              <Text fontSize="12px" fontWeight="600" color="#1a73e8">{filteredResults.length} Pending</Text>
+            <Flex bg="#F0EEFE" borderRadius="6px" px="10px" py="6px" align="center">
+              <Text fontSize="12px" fontWeight="600" color="#111111">{filteredResults.length} Pending</Text>
             </Flex>
           </Flex>
 
           {/* Stats */}
           <SimpleGrid columns={{ base: 1, md: 4 }} spacing="12px" mb="8px">
-            <Box bg="white" border="1px solid #e8ecf1" borderTop="3px solid #1a73e8" borderRadius="8px" p="14px">
-              <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">Total Pending</Text>
-              <Text fontSize="18px" fontWeight="700" color="#2c3e50" mt="4px">{pendingResults.length}</Text>
+            <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #111111" borderRadius="8px" p="14px">
+              <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Total Pending</Text>
+              <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{pendingResults.length}</Text>
             </Box>
-            <Box bg="white" border="1px solid #e8ecf1" borderTop="3px solid #dc2626" borderRadius="8px" p="14px">
-              <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">Urgent (Abnormal)</Text>
-              <Text fontSize="18px" fontWeight="700" color="#2c3e50" mt="4px">
+            <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #dc2626" borderRadius="8px" p="14px">
+              <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Urgent (Abnormal)</Text>
+              <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">
                 {pendingResults.filter(r => r.result_data && Object.values(r.result_data).some(p => p.result === 'abnormal')).length}
               </Text>
             </Box>
-            <Box bg="white" border="1px solid #e8ecf1" borderTop="3px solid #0d9488" borderRadius="8px" p="14px">
-              <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">Normal</Text>
-              <Text fontSize="18px" fontWeight="700" color="#2c3e50" mt="4px">
+            <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #166534" borderRadius="8px" p="14px">
+              <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Normal</Text>
+              <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">
                 {pendingResults.filter(r => r.result_data && Object.values(r.result_data).every(p => p.result === 'normal')).length}
               </Text>
             </Box>
-            <Box bg="white" border="1px solid #e8ecf1" borderTop="3px solid #7c3aed" borderRadius="8px" p="14px">
-              <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">Patients</Text>
-              <Text fontSize="18px" fontWeight="700" color="#2c3e50" mt="4px">
+            <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #4A3FD1" borderRadius="8px" p="14px">
+              <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Patients</Text>
+              <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">
                 {new Set(pendingResults.map(r => r.patient_id)).size}
               </Text>
             </Box>
           </SimpleGrid>
 
           {/* Search */}
-          <Flex mb="16px" gap="12px" align="center" bg="white" border="1px solid #e8ecf1" borderRadius="8px" px="14px" py="10px">
+          <Flex mb="16px" gap="12px" align="center" bg="white" border="1px solid #EFEFEF" borderRadius="8px" px="14px" py="10px">
             <FiSearch size={12} color="#b0b8c4" />
             <Input
               placeholder="Search patient, test, UMR, or Visit ID..."
@@ -241,22 +241,22 @@ const LabInterpretationPage = () => {
               onChange={(e) => setSearchTerm(e.target.value)}
               variant="unstyled"
               fontSize="12.5px"
-              color="#2c3e50"
+              color="#161616"
               _placeholder={{ color: "#b0b8c4" }}
               flex="1"
             />
           </Flex>
 
           {/* Results Table */}
-          <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" overflow="hidden">
-            <Flex justify="space-between" align="center" px="16px" py="10px" bg="#fafbfc" borderBottom="1px solid #e8ecf1">
-              <Text fontSize="12.5px" fontWeight="600" color="#2c3e50">Pending Interpretations</Text>
+          <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" overflow="hidden">
+            <Flex justify="space-between" align="center" px="16px" py="10px" bg="#fafbfc" borderBottom="1px solid #EFEFEF">
+              <Text fontSize="12.5px" fontWeight="600" color="#161616">Pending Interpretations</Text>
             </Flex>
             
             {filteredResults.length === 0 ? (
               <Flex justify="center" align="center" h="250px" flexDirection="column">
                 <FiCheckCircle size={24} color="#b0b8c4" />
-                <Text fontSize="13px" color="#7f8c9b" fontWeight="500" mt="8px">No pending interpretations</Text>
+                <Text fontSize="13px" color="#969696" fontWeight="500" mt="8px">No pending interpretations</Text>
                 <Text fontSize="11px" color="#b0b8c4">All lab results have been interpreted</Text>
               </Flex>
             ) : (
@@ -265,49 +265,49 @@ const LabInterpretationPage = () => {
                   <Table variant="simple" size="sm">
                     <Thead bg="#fafbfc">
                       <Tr>
-                        <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Result ID</Th>
-                        <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Patient</Th>
-                        <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">UMR/Visit</Th>
-                        <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Test</Th>
-                        <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Parameters</Th>
-                        <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Status</Th>
-                        <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Date</Th>
-                        <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1" textAlign="right">Action</Th>
+                        <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Result ID</Th>
+                        <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Patient</Th>
+                        <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">UMR/Visit</Th>
+                        <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Test</Th>
+                        <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Parameters</Th>
+                        <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Status</Th>
+                        <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Date</Th>
+                        <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="right">Action</Th>
                       </Tr>
                     </Thead>
                     <Tbody>
                       {getPaginatedData().map((result) => {
                         const hasAbnormal = result.result_data ? Object.values(result.result_data).some(p => p.result === 'abnormal') : false;
                         return (
-                          <Tr key={result.result_id} _hover={{ bg: "#f8f9fb" }} borderBottom="1px solid #f0f2f5">
-                            <Td fontSize="12px" fontWeight="600" color="#2c3e50">#{result.result_id}</Td>
+                          <Tr key={result.result_id} _hover={{ bg: "#F1F1F1" }} borderBottom="1px solid #f0f2f5">
+                            <Td fontSize="12px" fontWeight="600" color="#161616">#{result.result_id}</Td>
                             <Td>
-                              <Text fontSize="12px" color="#2c3e50">{result.patient_first_name} {result.patient_last_name}</Text>
+                              <Text fontSize="12px" color="#161616">{result.patient_first_name} {result.patient_last_name}</Text>
                               <Text fontSize="11px" color="#b0b8c4">{calculateAge(result.date_of_birth)}y • {result.patient_gender || 'N/A'}</Text>
                             </Td>
                             <Td>
                               <VStack align="start" spacing="4px">
-                                <Flex bg="#f5f3ff" borderRadius="4px" px="6px" py="1px"><Text fontSize="10px" fontWeight="500" color="#7c3aed">UMR: {result.umr_no || 'N/A'}</Text></Flex>
-                                <Flex bg="#f0fdf4" borderRadius="4px" px="6px" py="1px"><Text fontSize="10px" fontWeight="500" color="#0d9488">Visit: {result.visit_id || 'N/A'}</Text></Flex>
+                                <Flex bg="#f5f3ff" borderRadius="4px" px="6px" py="1px"><Text fontSize="10px" fontWeight="500" color="#4A3FD1">UMR: {result.umr_no || 'N/A'}</Text></Flex>
+                                <Flex bg="#f0fdf4" borderRadius="4px" px="6px" py="1px"><Text fontSize="10px" fontWeight="500" color="#166534">Visit: {result.visit_id || 'N/A'}</Text></Flex>
                               </VStack>
                             </Td>
                             <Td>
-                              <Text fontSize="12px" color="#2c3e50">{result.test_name}</Text>
+                              <Text fontSize="12px" color="#161616">{result.test_name}</Text>
                               <Text fontSize="11px" color="#b0b8c4">Order #{result.test_order_id}</Text>
                             </Td>
                             <Td>
-                              <Flex bg="#e8f0fe" borderRadius="4px" px="6px" py="2px" display="inline-flex">
-                                <Text fontSize="11px" fontWeight="500" color="#1a73e8">{result.result_data ? Object.keys(result.result_data).length : 0} params</Text>
+                              <Flex bg="#F0EEFE" borderRadius="4px" px="6px" py="2px" display="inline-flex">
+                                <Text fontSize="11px" fontWeight="500" color="#111111">{result.result_data ? Object.keys(result.result_data).length : 0} params</Text>
                               </Flex>
                             </Td>
                             <Td>
                               <Flex bg={hasAbnormal ? "#fef2f2" : "#f0fdf4"} borderRadius="4px" px="6px" py="2px" display="inline-flex">
-                                <Text fontSize="11px" fontWeight="500" color={hasAbnormal ? "#dc2626" : "#0d9488"}>{hasAbnormal ? 'Abnormal' : 'Normal'}</Text>
+                                <Text fontSize="11px" fontWeight="500" color={hasAbnormal ? "#dc2626" : "#166534"}>{hasAbnormal ? 'Abnormal' : 'Normal'}</Text>
                               </Flex>
                             </Td>
                             <Td fontSize="12px" color="#5f6b7a">{formatDate(result.result_entry_date)}</Td>
                             <Td textAlign="right">
-                              <Button leftIcon={<FiEdit size={10} />} size="sm" h="28px" px="10px" bg="#1a73e8" color="white" borderRadius="6px" fontSize="11px" fontWeight="500" _hover={{ bg: "#1557b0" }} onClick={() => handleInterpret(result)}>Interpret</Button>
+                              <Button leftIcon={<FiEdit size={10} />} size="sm" h="28px" px="10px" bg="#111111" color="white" borderRadius="6px" fontSize="11px" fontWeight="500" _hover={{ bg: "#262629" }} onClick={() => handleInterpret(result)}>Interpret</Button>
                             </Td>
                           </Tr>
                         );
@@ -317,9 +317,9 @@ const LabInterpretationPage = () => {
                 </TableContainer>
 
                 {totalPages > 1 && (
-                  <Flex justify="center" align="center" p="12px" borderTop="1px solid #e8ecf1">
+                  <Flex justify="center" align="center" p="12px" borderTop="1px solid #EFEFEF">
                     <HStack spacing="4px">
-                      <Button size="sm" h="30px" px="10px" variant="outline" borderColor="#e8ecf1" color="#5f6b7a" borderRadius="6px" fontSize="11px" _hover={{ bg: "#f8f9fb" }} isDisabled={currentPage === 1} onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}>Previous</Button>
+                      <Button size="sm" h="30px" px="10px" variant="outline" borderColor="#EFEFEF" color="#5f6b7a" borderRadius="6px" fontSize="11px" _hover={{ bg: "#F1F1F1" }} isDisabled={currentPage === 1} onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}>Previous</Button>
                       {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
                         let pageNum = i + 1;
                         if (totalPages > 5 && currentPage > 3) {
@@ -327,10 +327,10 @@ const LabInterpretationPage = () => {
                           if (pageNum > totalPages) pageNum = totalPages - 4 + i;
                         }
                         return (
-                          <Button key={pageNum} size="sm" h="30px" minW="30px" px="10px" variant={currentPage === pageNum ? "solid" : "outline"} bg={currentPage === pageNum ? "#1a73e8" : "white"} color={currentPage === pageNum ? "white" : "#5f6b7a"} borderColor={currentPage === pageNum ? "#1a73e8" : "#e8ecf1"} borderRadius="6px" fontSize="11px" _hover={currentPage === pageNum ? { bg: "#1557b0" } : { bg: "#f8f9fb" }} onClick={() => setCurrentPage(pageNum)}>{pageNum}</Button>
+                          <Button key={pageNum} size="sm" h="30px" minW="30px" px="10px" variant={currentPage === pageNum ? "solid" : "outline"} bg={currentPage === pageNum ? "#111111" : "white"} color={currentPage === pageNum ? "white" : "#5f6b7a"} borderColor={currentPage === pageNum ? "#111111" : "#EFEFEF"} borderRadius="6px" fontSize="11px" _hover={currentPage === pageNum ? { bg: "#262629" } : { bg: "#F1F1F1" }} onClick={() => setCurrentPage(pageNum)}>{pageNum}</Button>
                         );
                       })}
-                      <Button size="sm" h="30px" px="10px" variant="outline" borderColor="#e8ecf1" color="#5f6b7a" borderRadius="6px" fontSize="11px" _hover={{ bg: "#f8f9fb" }} isDisabled={currentPage === totalPages} onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}>Next</Button>
+                      <Button size="sm" h="30px" px="10px" variant="outline" borderColor="#EFEFEF" color="#5f6b7a" borderRadius="6px" fontSize="11px" _hover={{ bg: "#F1F1F1" }} isDisabled={currentPage === totalPages} onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}>Next</Button>
                     </HStack>
                   </Flex>
                 )}
@@ -343,32 +343,32 @@ const LabInterpretationPage = () => {
       {/* Interpretation Modal */}
       <Modal isOpen={isOpen} onClose={onClose} size="4xl" scrollBehavior="inside">
         <ModalOverlay backdropFilter="blur(4px)" bg="rgba(0,0,0,0.1)" />
-        <ModalContent borderRadius="8px" border="1px solid #e8ecf1" overflow="hidden">
-          <ModalHeader bg="white" borderBottom="1px solid #e8ecf1" py="16px" px="20px">
+        <ModalContent borderRadius="8px" border="1px solid #EFEFEF" overflow="hidden">
+          <ModalHeader bg="white" borderBottom="1px solid #EFEFEF" py="16px" px="20px">
             <Flex align="center" gap="8px">
-              <FiEdit size={14} color="#1a73e8" />
+              <FiEdit size={14} color="#111111" />
               <Box>
-                <Text fontSize="14px" fontWeight="600" color="#2c3e50">Lab Result Interpretation</Text>
-                <Text fontSize="12px" color="#7f8c9b" mt="2px">Result #{selectedResult?.result_id} • {selectedResult?.test_name}</Text>
+                <Text fontSize="14px" fontWeight="600" color="#161616">Lab Result Interpretation</Text>
+                <Text fontSize="12px" color="#969696" mt="2px">Result #{selectedResult?.result_id} • {selectedResult?.test_name}</Text>
               </Box>
             </Flex>
           </ModalHeader>
           <ModalCloseButton />
           
-          <ModalBody p="24px" bg="#F8FAFC">
+          <ModalBody p="24px" bg="#F1F1F1">
             {selectedResult && (
               <VStack spacing="16px" align="stretch">
                 {/* Patient Info */}
-                <Box bg="white" border="1px solid #e8ecf1" borderRadius="6px" p="16px">
+                <Box bg="white" border="1px solid #EFEFEF" borderRadius="6px" p="16px">
                   <SimpleGrid columns={{ base: 1, md: 4 }} spacing="12px">
-                    <Box><Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600" mb="4px">Patient</Text><Text fontSize="12px" color="#2c3e50" fontWeight="500">{selectedResult.patient_first_name} {selectedResult.patient_last_name}</Text></Box>
-                    <Box><Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600" mb="4px">UMR No</Text><Text fontSize="12px" color="#2c3e50">{selectedResult.umr_no || 'N/A'}</Text></Box>
-                    <Box><Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600" mb="4px">Visit ID</Text><Text fontSize="12px" color="#2c3e50">{selectedResult.visit_id || 'N/A'}</Text></Box>
-                    <Box><Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600" mb="4px">Age/Gender</Text><Text fontSize="12px" color="#2c3e50">{calculateAge(selectedResult.date_of_birth)}y • {selectedResult.patient_gender || 'N/A'}</Text></Box>
+                    <Box><Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600" mb="4px">Patient</Text><Text fontSize="12px" color="#161616" fontWeight="500">{selectedResult.patient_first_name} {selectedResult.patient_last_name}</Text></Box>
+                    <Box><Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600" mb="4px">UMR No</Text><Text fontSize="12px" color="#161616">{selectedResult.umr_no || 'N/A'}</Text></Box>
+                    <Box><Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600" mb="4px">Visit ID</Text><Text fontSize="12px" color="#161616">{selectedResult.visit_id || 'N/A'}</Text></Box>
+                    <Box><Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600" mb="4px">Age/Gender</Text><Text fontSize="12px" color="#161616">{calculateAge(selectedResult.date_of_birth)}y • {selectedResult.patient_gender || 'N/A'}</Text></Box>
                   </SimpleGrid>
                 </Box>
 
-                <Text fontSize="12.5px" color="#2c3e50" fontWeight="600">Interpret Results</Text>
+                <Text fontSize="12.5px" color="#161616" fontWeight="600">Interpret Results</Text>
                 
                 {Object.entries(interpretationData).map(([paramName, data]) => {
                   const sColors = getStatusColors(data.result);
@@ -376,12 +376,12 @@ const LabInterpretationPage = () => {
                   const rangeData = selectedResult.ranges_data?.[paramName];
                   
                   return (
-                    <Box key={paramName} bg="white" border="1px solid #e8ecf1" borderRadius="6px" p="16px">
+                    <Box key={paramName} bg="white" border="1px solid #EFEFEF" borderRadius="6px" p="16px">
                       <VStack spacing="12px" align="stretch">
                         <Flex align="center" justify="space-between">
                           <HStack spacing="8px">
                             <Flex bg={sColors.bg} borderRadius="4px" px="6px" py="2px"><Text fontSize="11px" fontWeight="500" color={sColors.color}>{data.result?.toUpperCase()}</Text></Flex>
-                            <Text fontSize="13px" fontWeight="600" color="#2c3e50">{paramName}</Text>
+                            <Text fontSize="13px" fontWeight="600" color="#161616">{paramName}</Text>
                             <Text fontSize="12px" color="#5f6b7a">Value: {data.value}</Text>
                             {rangeData && <Text fontSize="12px" color="#5f6b7a">Range: {rangeData.min} - {rangeData.max} {rangeData.unit}</Text>}
                           </HStack>
@@ -389,34 +389,34 @@ const LabInterpretationPage = () => {
                         </Flex>
                         
                         <FormControl isRequired>
-                          <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" mb="4px">Interpretation</FormLabel>
+                          <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Interpretation</FormLabel>
                           <Textarea
                             value={data.interpretation}
                             onChange={(e) => handleInterpretationChange(paramName, 'interpretation', e.target.value)}
                             placeholder="Enter clinical interpretation for this parameter..."
                             rows={2}
                             bg="white"
-                            borderColor="#e8ecf1"
+                            borderColor="#EFEFEF"
                             borderRadius="6px"
                             fontSize="12px"
                             _hover={{ borderColor: "#d0d5dd" }}
-                            _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }}
+                            _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}
                           />
                         </FormControl>
                         
                         <FormControl>
-                          <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" mb="4px">Recommendation (Optional)</FormLabel>
+                          <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Recommendation (Optional)</FormLabel>
                           <Textarea
                             value={data.recommendation}
                             onChange={(e) => handleInterpretationChange(paramName, 'recommendation', e.target.value)}
                             placeholder="Recommendations based on this result..."
                             rows={2}
                             bg="white"
-                            borderColor="#e8ecf1"
+                            borderColor="#EFEFEF"
                             borderRadius="6px"
                             fontSize="12px"
                             _hover={{ borderColor: "#d0d5dd" }}
-                            _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }}
+                            _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}
                           />
                         </FormControl>
                       </VStack>
@@ -425,27 +425,27 @@ const LabInterpretationPage = () => {
                 })}
 
                 <FormControl>
-                  <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" mb="4px">Overall Remarks (Optional)</FormLabel>
+                  <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Overall Remarks (Optional)</FormLabel>
                   <Textarea
                     value={remarks}
                     onChange={(e) => setRemarks(e.target.value)}
                     placeholder="Additional clinical remarks or summary..."
                     rows={3}
                     bg="white"
-                    borderColor="#e8ecf1"
+                    borderColor="#EFEFEF"
                     borderRadius="6px"
                     fontSize="12px"
                     _hover={{ borderColor: "#d0d5dd" }}
-                    _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }}
+                    _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}
                   />
                 </FormControl>
               </VStack>
             )}
           </ModalBody>
 
-          <ModalFooter bg="white" borderTop="1px solid #e8ecf1">
+          <ModalFooter bg="white" borderTop="1px solid #EFEFEF">
             <Button variant="ghost" mr="8px" onClick={onClose} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" fontWeight="500" color="#5f6b7a" _hover={{ bg: "#f5f7fa" }}>Cancel</Button>
-            <Button leftIcon={<FiSave size={12} />} bg="#1a73e8" color="white" onClick={handleSubmitInterpretation} isLoading={submitting} loadingText="Saving..." size="sm" h="32px" px="16px" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#1557b0" }}>Save Interpretation</Button>
+            <Button leftIcon={<FiSave size={12} />} bg="#111111" color="white" onClick={handleSubmitInterpretation} isLoading={submitting} loadingText="Saving..." size="sm" h="32px" px="16px" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#262629" }}>Save Interpretation</Button>
           </ModalFooter>
         </ModalContent>
       </Modal>

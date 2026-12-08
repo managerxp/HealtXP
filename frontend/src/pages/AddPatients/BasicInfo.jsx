@@ -208,12 +208,12 @@ function BasicInfo() {
   const inputStyle = {
     h: "36px",
     fontSize: "14px",
-    color: "#2c3e50",
-    borderColor: "#cedae7",
+    color: "#161616",
+    borderColor: "#E5E5E5",
     borderRadius: "6px",
     bg: "white",
     _hover: { borderColor: "#d0d5dd" },
-    _focus: { borderColor: "#1763ce", boxShadow: "0 0 0 1px #1763ce" },
+    _focus: { borderColor: "#A39AF5", boxShadow: "0 0 0 1px #A39AF5" },
   };
 
   const labelStyle = {
@@ -229,8 +229,8 @@ function BasicInfo() {
       <Box
         mb="18px"
         p="16px"
-        bg="#f8fafd"
-        border="1px solid #e8f0fe"
+        bg="#F7F7F9"
+        border="1px solid #F0EEFE"
         borderRadius="8px"
       >
         <Flex
@@ -245,15 +245,15 @@ function BasicInfo() {
               w="28px"
               h="28px"
               borderRadius="6px"
-              bg="#e8f0fe"
-              color="#1a73e8"
+              bg="#F0EEFE"
+              color="#111111"
               align="center"
               justify="center"
             >
               <Icon as={FaUsers} fontSize="13px" />
             </Flex>
             <Box>
-              <Text fontSize="13px" fontWeight="600" color="#2c3e50">
+              <Text fontSize="13px" fontWeight="600" color="#161616">
                 Patient Account & Profile Type
               </Text>
               <Text fontSize="11px" color="#7f8c9b">
@@ -263,7 +263,7 @@ function BasicInfo() {
           </HStack>
 
           <Flex
-            bg={formData.is_main_profile ? "#e8f0fe" : "#f3e8ff"}
+            bg={formData.is_main_profile ? "#F0EEFE" : "#f3e8ff"}
             borderRadius="6px"
             px="8px"
             py="2px"
@@ -272,7 +272,7 @@ function BasicInfo() {
             <Text
               fontSize="11px"
               fontWeight="600"
-              color={formData.is_main_profile ? "#1a73e8" : "#7c3aed"}
+              color={formData.is_main_profile ? "#111111" : "#7c3aed"}
             >
               {formData.is_main_profile
                 ? "Primary Profile (Head)"
@@ -287,12 +287,12 @@ function BasicInfo() {
         >
           <Stack direction={{ base: "column", sm: "row" }} spacing={6}>
             <Radio value="main" colorScheme="blue" size="sm">
-              <Text fontSize="12px" fontWeight="500" color="#2c3e50">
+              <Text fontSize="12px" fontWeight="500" color="#161616">
                 Primary Profile (Main Account)
               </Text>
             </Radio>
             <Radio value="sub" colorScheme="purple" size="sm">
-              <Text fontSize="12px" fontWeight="500" color="#2c3e50">
+              <Text fontSize="12px" fontWeight="500" color="#161616">
                 Family Member / Sub-Profile
               </Text>
             </Radio>
@@ -354,13 +354,13 @@ function BasicInfo() {
               >
                 <Flex align="center" gap="6px" mb="8px">
                   <Flex
-                    bg="#e8f0fe"
+                    bg="#F0EEFE"
                     borderRadius="4px"
                     px="6px"
                     py="1px"
                     align="center"
                   >
-                    <Text fontSize="10px" fontWeight="600" color="#1a73e8">
+                    <Text fontSize="10px" fontWeight="600" color="#111111">
                       Auto-Linked
                     </Text>
                   </Flex>
@@ -376,19 +376,19 @@ function BasicInfo() {
                 >
                   <Box>
                     <Text fontSize="10px" color="#7f8c9b">Phone Number</Text>
-                    <Text fontWeight="500" color="#2c3e50">
+                    <Text fontWeight="500" color="#161616">
                       {selectedParentPatient.phone_number || "—"}
                     </Text>
                   </Box>
                   <Box>
                     <Text fontSize="10px" color="#7f8c9b">Email Address</Text>
-                    <Text fontWeight="500" color="#2c3e50">
+                    <Text fontWeight="500" color="#161616">
                       {selectedParentPatient.email_id || "—"}
                     </Text>
                   </Box>
                   <Box>
                     <Text fontSize="10px" color="#7f8c9b">Address</Text>
-                    <Text fontWeight="500" color="#2c3e50">
+                    <Text fontWeight="500" color="#161616">
                       {[
                         selectedParentPatient.address_line1,
                         selectedParentPatient.city,
@@ -408,7 +408,7 @@ function BasicInfo() {
 
       {/* ── Basic Information Form ── */}
       <Box mb="18px">
-        <Text fontSize="15px" fontWeight="650" color="#233b59" mb="12px">
+        <Text fontSize="15px" fontWeight="650" color="#161616" mb="12px">
           Demographic Information
         </Text>
 
@@ -555,7 +555,7 @@ function BasicInfo() {
                 src={photoPreview}
                 cursor="pointer"
                 onClick={triggerFileInput}
-                bg="#1a73e8"
+                bg="#111111"
                 color="white"
                 border="2px solid #e8ecf1"
               >
@@ -563,7 +563,7 @@ function BasicInfo() {
                   as={IconButton}
                   size="xs"
                   rounded="full"
-                  bg="#1a73e8"
+                  bg="#111111"
                   color="white"
                   aria-label="Upload Photo"
                   icon={<FaCamera fontSize="8px" />}
@@ -603,8 +603,8 @@ function BasicInfo() {
                   {/* Option 2: Live AI Camera Capture with Eye-Blink Detection */}
                   <Button
                     leftIcon={<FaCamera fontSize="10px" />}
-                    bg="#e8f0fe"
-                    color="#1a73e8"
+                    bg="#F0EEFE"
+                    color="#111111"
                     size="sm"
                     h="32px"
                     px="14px"
@@ -650,7 +650,7 @@ function BasicInfo() {
         )}
 
         <Button
-          bg="#1a73e8"
+          bg="#111111"
           color="white"
           size="sm"
           h="32px"
@@ -659,8 +659,8 @@ function BasicInfo() {
           fontSize="12px"
           fontWeight="500"
           rightIcon={<FaArrowRight fontSize="10px" />}
-          _hover={{ bg: "#1557b0" }}
-          _active={{ bg: "#0d47a1" }}
+          _hover={{ bg: "#262629" }}
+          _active={{ bg: "#111111" }}
           transition="background 0.1s"
           onClick={handleNext}
         >

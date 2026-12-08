@@ -384,36 +384,36 @@ const IPDNursingRounds = () => {
   const criticalCount = rounds.filter((r) => r.patient_condition?.toLowerCase() === "critical").length;
 
   return (
-    <Box p={{ base: "14px", md: "20px" }} bg="#f8f9fb" minH="calc(100vh - 70px)">
+    <Box p={{ base: "14px", md: "20px" }} bg="#F1F1F1" minH="calc(100vh - 70px)">
       {/* ── Page Header ── */}
       <Flex
         justify="space-between"
         align="center"
         mb="20px"
         pb="16px"
-        borderBottom="1px solid #e8ecf1"
+        borderBottom="1px solid #EFEFEF"
         direction={{ base: "column", md: "row" }}
         gap={4}
       >
         <Box>
           <Flex align="center" gap="10px" mb="4px">
-            <Heading fontSize="18px" fontWeight="600" color="#2c3e50" lineHeight="1.2">
+            <Heading fontSize="18px" fontWeight="600" color="#161616" lineHeight="1.2">
               Daily Nursing Rounds
             </Heading>
             <Flex
-              bg="#e8f0fe"
+              bg="#F0EEFE"
               borderRadius="6px"
               px="8px"
               py="2px"
               align="center"
               h="20px"
             >
-              <Text fontSize="11px" fontWeight="600" color="#1a73e8">
+              <Text fontSize="11px" fontWeight="600" color="#111111">
                 {totalRounds}
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#7f8c9b">
+          <Text fontSize="12px" color="#969696">
             Inpatient nursing shift observations, scheduled evaluations, and clinical care logs
           </Text>
         </Box>
@@ -426,10 +426,10 @@ const IPDNursingRounds = () => {
             borderRadius="6px"
             fontSize="12px"
             variant="outline"
-            borderColor="#e8ecf1"
+            borderColor="#EFEFEF"
             bg="white"
-            color="#2c3e50"
-            _hover={{ bg: "#f8f9fb" }}
+            color="#161616"
+            _hover={{ bg: "#F1F1F1" }}
             onClick={fetchData}
             isLoading={loading}
           >
@@ -443,10 +443,10 @@ const IPDNursingRounds = () => {
             borderRadius="6px"
             fontSize="12px"
             fontWeight="500"
-            bg="#1a73e8"
+            bg="#111111"
             color="white"
-            _hover={{ bg: "#1557b0" }}
-            _active={{ bg: "#0d47a1" }}
+            _hover={{ bg: "#262629" }}
+            _active={{ bg: "#111111" }}
             onClick={handleOpenAdd}
           >
             Record Nursing Round
@@ -456,67 +456,67 @@ const IPDNursingRounds = () => {
 
       {/* ── KPI Stat Cards ── */}
       <SimpleGrid columns={{ base: 1, sm: 2, md: 5 }} spacing="12px" mb="16px">
-        <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" p="14px">
+        <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="14px">
           <Stat>
-            <StatLabel color="#7f8c9b" fontSize="11px" fontWeight="600" textTransform="uppercase" letterSpacing="0.05em">
+            <StatLabel color="#969696" fontSize="11px" fontWeight="600" textTransform="uppercase" letterSpacing="0.05em">
               Total Logs
             </StatLabel>
-            <StatNumber fontSize="20px" fontWeight="700" color="#2c3e50" mt="2px">
+            <StatNumber fontSize="20px" fontWeight="700" color="#161616" mt="2px">
               {totalRounds}
             </StatNumber>
-            <StatHelpText mb={0} fontSize="11px" color="#7f8c9b" mt="2px">
+            <StatHelpText mb={0} fontSize="11px" color="#969696" mt="2px">
               Shift evaluations recorded
             </StatHelpText>
           </Stat>
         </Box>
-        <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" p="14px">
+        <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="14px">
           <Stat>
-            <StatLabel color="#7f8c9b" fontSize="11px" fontWeight="600" textTransform="uppercase" letterSpacing="0.05em">
+            <StatLabel color="#969696" fontSize="11px" fontWeight="600" textTransform="uppercase" letterSpacing="0.05em">
               Morning Shift
             </StatLabel>
-            <StatNumber fontSize="20px" fontWeight="700" color="#1a73e8" mt="2px">
+            <StatNumber fontSize="20px" fontWeight="700" color="#111111" mt="2px">
               {morningCount}
             </StatNumber>
-            <StatHelpText mb={0} fontSize="11px" color="#7f8c9b" mt="2px">
+            <StatHelpText mb={0} fontSize="11px" color="#969696" mt="2px">
               07:00 - 15:00
             </StatHelpText>
           </Stat>
         </Box>
-        <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" p="14px">
+        <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="14px">
           <Stat>
-            <StatLabel color="#7f8c9b" fontSize="11px" fontWeight="600" textTransform="uppercase" letterSpacing="0.05em">
+            <StatLabel color="#969696" fontSize="11px" fontWeight="600" textTransform="uppercase" letterSpacing="0.05em">
               Afternoon Shift
             </StatLabel>
             <StatNumber fontSize="20px" fontWeight="700" color="#d97706" mt="2px">
               {afternoonCount}
             </StatNumber>
-            <StatHelpText mb={0} fontSize="11px" color="#7f8c9b" mt="2px">
+            <StatHelpText mb={0} fontSize="11px" color="#969696" mt="2px">
               15:00 - 23:00
             </StatHelpText>
           </Stat>
         </Box>
-        <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" p="14px">
+        <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="14px">
           <Stat>
-            <StatLabel color="#7f8c9b" fontSize="11px" fontWeight="600" textTransform="uppercase" letterSpacing="0.05em">
+            <StatLabel color="#969696" fontSize="11px" fontWeight="600" textTransform="uppercase" letterSpacing="0.05em">
               Night Shift
             </StatLabel>
-            <StatNumber fontSize="20px" fontWeight="700" color="#7c3aed" mt="2px">
+            <StatNumber fontSize="20px" fontWeight="700" color="#4A3FD1" mt="2px">
               {nightCount}
             </StatNumber>
-            <StatHelpText mb={0} fontSize="11px" color="#7f8c9b" mt="2px">
+            <StatHelpText mb={0} fontSize="11px" color="#969696" mt="2px">
               23:00 - 07:00
             </StatHelpText>
           </Stat>
         </Box>
-        <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" p="14px">
+        <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="14px">
           <Stat>
-            <StatLabel color="#7f8c9b" fontSize="11px" fontWeight="600" textTransform="uppercase" letterSpacing="0.05em">
+            <StatLabel color="#969696" fontSize="11px" fontWeight="600" textTransform="uppercase" letterSpacing="0.05em">
               Critical Condition
             </StatLabel>
             <StatNumber fontSize="20px" fontWeight="700" color="#e53e3e" mt="2px">
               {criticalCount}
             </StatNumber>
-            <StatHelpText mb={0} fontSize="11px" color="#7f8c9b" mt="2px">
+            <StatHelpText mb={0} fontSize="11px" color="#969696" mt="2px">
               Requiring frequent checks
             </StatHelpText>
           </Stat>
@@ -529,7 +529,7 @@ const IPDNursingRounds = () => {
         gap="12px"
         align="center"
         bg="white"
-        border="1px solid #e8ecf1"
+        border="1px solid #EFEFEF"
         borderRadius="8px"
         px="14px"
         py="10px"
@@ -543,7 +543,7 @@ const IPDNursingRounds = () => {
             onChange={(e) => setSearchQuery(e.target.value)}
             variant="unstyled"
             fontSize="12.5px"
-            color="#2c3e50"
+            color="#161616"
             _placeholder={{ color: "#b0b8c4" }}
             flex="1"
           />
@@ -553,8 +553,8 @@ const IPDNursingRounds = () => {
               w="16px"
               h="16px"
               borderRadius="4px"
-              bg="#e8ecf1"
-              color="#7f8c9b"
+              bg="#EFEFEF"
+              color="#969696"
               fontSize="10px"
               fontWeight="700"
               display="flex"
@@ -579,9 +579,9 @@ const IPDNursingRounds = () => {
             value={shiftFilter}
             onChange={(e) => setShiftFilter(e.target.value)}
             borderRadius="6px"
-            borderColor="#e8ecf1"
+            borderColor="#EFEFEF"
             fontSize="12px"
-            color="#2c3e50"
+            color="#161616"
           >
             <option value="all">All Shifts</option>
             <option value="Morning">Morning Shift</option>
@@ -596,9 +596,9 @@ const IPDNursingRounds = () => {
             value={dateFilter}
             onChange={(e) => setDateFilter(e.target.value)}
             borderRadius="6px"
-            borderColor="#e8ecf1"
+            borderColor="#EFEFEF"
             fontSize="12px"
-            color="#2c3e50"
+            color="#161616"
           />
           <Button
             size="sm"
@@ -607,9 +607,9 @@ const IPDNursingRounds = () => {
             borderRadius="6px"
             fontSize="12px"
             fontWeight="500"
-            bg="#1a73e8"
+            bg="#111111"
             color="white"
-            _hover={{ bg: "#1557b0" }}
+            _hover={{ bg: "#262629" }}
             onClick={handleSearch}
           >
             Filter
@@ -622,8 +622,8 @@ const IPDNursingRounds = () => {
               borderRadius="6px"
               fontSize="12px"
               variant="outline"
-              borderColor="#e8ecf1"
-              color="#7f8c9b"
+              borderColor="#EFEFEF"
+              color="#969696"
               onClick={() => {
                 setSearchQuery("");
                 setShiftFilter("all");
@@ -637,22 +637,22 @@ const IPDNursingRounds = () => {
       </Flex>
 
       {/* ── Nursing Rounds Table ── */}
-      <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" overflow="hidden">
+      <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" overflow="hidden">
         {loading ? (
           <Flex justify="center" align="center" h="300px">
             <VStack spacing={3}>
               <Box
                 w="24px"
                 h="24px"
-                border="2.5px solid #e8ecf1"
-                borderTopColor="#1a73e8"
+                border="2.5px solid #EFEFEF"
+                borderTopColor="#111111"
                 borderRadius="50%"
                 animation="spin 0.6s linear infinite"
                 sx={{
                   "@keyframes spin": { to: { transform: "rotate(360deg)" } },
                 }}
               />
-              <Text fontSize="12px" color="#7f8c9b">
+              <Text fontSize="12px" color="#969696">
                 Loading daily nursing rounds…
               </Text>
             </VStack>
@@ -660,10 +660,10 @@ const IPDNursingRounds = () => {
         ) : rounds.length === 0 ? (
           <Flex justify="center" align="center" h="300px" p={6}>
             <VStack spacing={3}>
-              <Text fontSize="14px" fontWeight="600" color="#2c3e50">
+              <Text fontSize="14px" fontWeight="600" color="#161616">
                 No Daily Nursing Rounds Found
               </Text>
-              <Text fontSize="12px" color="#7f8c9b" maxW="400px" textAlign="center">
+              <Text fontSize="12px" color="#969696" maxW="400px" textAlign="center">
                 There are no nursing rounds matching your criteria. Record a new shift observation round for an admitted inpatient.
               </Text>
               <Button
@@ -674,9 +674,9 @@ const IPDNursingRounds = () => {
                 borderRadius="6px"
                 fontSize="12px"
                 fontWeight="500"
-                bg="#1a73e8"
+                bg="#111111"
                 color="white"
-                _hover={{ bg: "#1557b0" }}
+                _hover={{ bg: "#262629" }}
                 onClick={handleOpenAdd}
                 mt={2}
               >
@@ -689,15 +689,15 @@ const IPDNursingRounds = () => {
             <Table variant="simple" size="sm">
               <Thead bg="#fafbfc">
                 <Tr>
-                  <Th py="10px" pl="16px" fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">Date & Time</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">Patient</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">Bed / Ward</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">Shift</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">Condition</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">Vitals Summary</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">Observations</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1">Nurse</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #e8ecf1" textAlign="center" w="110px">Actions</Th>
+                  <Th py="10px" pl="16px" fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Date & Time</Th>
+                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Patient</Th>
+                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Bed / Ward</Th>
+                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Shift</Th>
+                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Condition</Th>
+                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Vitals Summary</Th>
+                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Observations</Th>
+                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Nurse</Th>
+                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF" textAlign="center" w="110px">Actions</Th>
                 </Tr>
               </Thead>
               <Tbody>
@@ -711,12 +711,12 @@ const IPDNursingRounds = () => {
                   } catch (e) {}
 
                   return (
-                    <Tr key={round.note_id} _hover={{ bg: "#f8f9fb" }} transition="background 0.1s" borderBottom="1px solid #f0f2f5">
+                    <Tr key={round.note_id} _hover={{ bg: "#F1F1F1" }} transition="background 0.1s" borderBottom="1px solid #f0f2f5">
                       <Td py="10px" pl="16px" fontSize="12px" whiteSpace="nowrap">
-                        <Text fontWeight="500" color="#2c3e50">
+                        <Text fontWeight="500" color="#161616">
                           {new Date(round.note_date || round.created_at).toLocaleDateString()}
                         </Text>
-                        <Text color="#7f8c9b" fontSize="11px">
+                        <Text color="#969696" fontSize="11px">
                           {new Date(round.note_date || round.created_at).toLocaleTimeString([], {
                             hour: "2-digit",
                             minute: "2-digit",
@@ -724,10 +724,10 @@ const IPDNursingRounds = () => {
                         </Text>
                       </Td>
                       <Td py="10px">
-                        <Text fontWeight="500" fontSize="12.5px" color="#2c3e50" lineHeight="1.3">
+                        <Text fontWeight="500" fontSize="12.5px" color="#161616" lineHeight="1.3">
                           {round.patient_first_name} {round.patient_last_name}
                         </Text>
-                        <HStack spacing={1} fontSize="11px" color="#7f8c9b">
+                        <HStack spacing={1} fontSize="11px" color="#969696">
                           <Text>UMR: {round.umr_no || "N/A"}</Text>
                           <Text>•</Text>
                           <Text>
@@ -737,13 +737,13 @@ const IPDNursingRounds = () => {
                       </Td>
                       <Td py="10px">
                         <HStack spacing={1}>
-                          <Bed size={13} color="#7f8c9b" />
-                          <Text fontWeight="500" fontSize="12px" color="#2c3e50">
+                          <Bed size={13} color="#969696" />
+                          <Text fontWeight="500" fontSize="12px" color="#161616">
                             {round.bed_number ? `Bed ${round.bed_number}` : "No Bed"}
                           </Text>
                         </HStack>
                         {round.ward_name && (
-                          <Text fontSize="11px" color="#7f8c9b">
+                          <Text fontSize="11px" color="#969696">
                             {round.ward_name}
                           </Text>
                         )}
@@ -753,10 +753,10 @@ const IPDNursingRounds = () => {
                       <Td py="10px" fontSize="12px">
                         {vitals.bp_systolic && vitals.bp_diastolic ? (
                           <HStack spacing={1}>
-                            <Text fontWeight="500" color="#2c3e50">
+                            <Text fontWeight="500" color="#161616">
                               {vitals.bp_systolic}/{vitals.bp_diastolic}
                             </Text>
-                            <Text color="#7f8c9b" fontSize="11px">mmHg</Text>
+                            <Text color="#969696" fontSize="11px">mmHg</Text>
                             {vitals.pulse && <Text color="#e53e3e" fontSize="11px" fontWeight="600">♥{vitals.pulse}</Text>}
                           </HStack>
                         ) : (
@@ -781,9 +781,9 @@ const IPDNursingRounds = () => {
                               w="26px"
                               borderRadius="5px"
                               variant="outline"
-                              borderColor="#e8ecf1"
+                              borderColor="#EFEFEF"
                               color="#5f6b7a"
-                              _hover={{ bg: "#f0f4fa", color: "#1a73e8", borderColor: "#1a73e8" }}
+                              _hover={{ bg: "#f0f4fa", color: "#111111", borderColor: "#111111" }}
                               onClick={() => handleOpenView(round)}
                             />
                           </Tooltip>
@@ -795,9 +795,9 @@ const IPDNursingRounds = () => {
                               w="26px"
                               borderRadius="5px"
                               variant="outline"
-                              borderColor="#e8ecf1"
+                              borderColor="#EFEFEF"
                               color="#5f6b7a"
-                              _hover={{ bg: "#f0f4fa", color: "#1a73e8", borderColor: "#1a73e8" }}
+                              _hover={{ bg: "#f0f4fa", color: "#111111", borderColor: "#111111" }}
                               onClick={() => handleOpenEdit(round)}
                             />
                           </Tooltip>
@@ -809,7 +809,7 @@ const IPDNursingRounds = () => {
                               w="26px"
                               borderRadius="5px"
                               variant="outline"
-                              borderColor="#e8ecf1"
+                              borderColor="#EFEFEF"
                               color="#e53e3e"
                               _hover={{ bg: "#fef2f2", color: "#dc2626", borderColor: "#fca5a5" }}
                               onClick={() => handleDelete(round.note_id)}
@@ -842,10 +842,10 @@ const IPDNursingRounds = () => {
         return (
           <Modal isOpen={isAddOpen} onClose={onAddClose} size="full" scrollBehavior="inside">
             <ModalOverlay bg="blackAlpha.700" backdropFilter="blur(3px)" />
-            <ModalContent m={0} borderRadius={0} minH="100vh" h="100vh" bg="#f8fafc" display="flex" flexDirection="column">
+            <ModalContent m={0} borderRadius={0} minH="100vh" h="100vh" bg="#F1F1F1" display="flex" flexDirection="column">
               <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", height: "100%", width: "100%", margin: 0 }}>
                 {/* ── FULL SCREEN HEADER ── */}
-                <ModalHeader bg="linear-gradient(135deg, #0d9488 0%, #115e59 100%)" color="white" py={3.5} px={6} shadow="sm">
+                <ModalHeader bg="linear-gradient(135deg, #166534 0%, #115e59 100%)" color="white" py={3.5} px={6} shadow="sm">
                   <Flex justify="space-between" align="center" pr={8}>
                     <HStack spacing={3}>
                       <Box p={2} bg="whiteAlpha.200" borderRadius="md">
@@ -905,7 +905,7 @@ const IPDNursingRounds = () => {
                 )}
 
                 {/* ── FULL SCREEN BODY WITH SPATIOUS MULTI-CARD GRID ── */}
-                <ModalBody flex="1" overflowY="auto" p={{ base: 4, md: 6 }} bg="#f8fafc">
+                <ModalBody flex="1" overflowY="auto" p={{ base: 4, md: 6 }} bg="#F1F1F1">
                   <SimpleGrid columns={{ base: 1, xl: 12 }} spacing={6}>
                     {/* LEFT COLUMN (5 COLS): CONTEXT & CLINICAL DOCUMENTATION */}
                     <Box gridColumn={{ base: "span 1", xl: "span 5" }}>
@@ -914,7 +914,7 @@ const IPDNursingRounds = () => {
                         <Card bg="white" shadow="xs" border="1px" borderColor="gray.200" borderRadius="lg">
                           <CardHeader pb={2} pt={4} px={5} borderBottom="1px solid" borderColor="gray.100">
                             <HStack spacing={2}>
-                              <User size={16} color="#0d9488" />
+                              <User size={16} color="#166534" />
                               <Heading size="xs" color="gray.700" textTransform="uppercase" letterSpacing="0.5px">
                                 1. Patient & Shift Information
                               </Heading>
@@ -1003,7 +1003,7 @@ const IPDNursingRounds = () => {
                         <Card bg="white" shadow="xs" border="1px" borderColor="gray.200" borderRadius="lg">
                           <CardHeader pb={2} pt={4} px={5} borderBottom="1px solid" borderColor="gray.100">
                             <HStack spacing={2}>
-                              <FileText size={16} color="#0d9488" />
+                              <FileText size={16} color="#166534" />
                               <Heading size="xs" color="gray.700" textTransform="uppercase" letterSpacing="0.5px">
                                 2. Clinical Observations & Nursing Care
                               </Heading>

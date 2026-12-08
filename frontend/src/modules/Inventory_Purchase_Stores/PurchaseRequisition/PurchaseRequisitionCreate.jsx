@@ -311,7 +311,7 @@ const PurchaseRequisitionCreate = () => {
               <Box
                 overflowX="auto"
                 overflowY="auto"
-                border="1px solid #e2e8f0"
+                border="1px solid #E5E5E5"
                 borderRadius="md"
                 maxH="420px"
               >

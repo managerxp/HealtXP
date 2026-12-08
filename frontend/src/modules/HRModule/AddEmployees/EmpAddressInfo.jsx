@@ -60,12 +60,12 @@ export function EmpAddressInfo() {
   const inputStyle = {
     h: "34px",
     fontSize: "12.5px",
-    color: "#2c3e50",
-    borderColor: "#e8ecf1",
+    color: "#161616",
+    borderColor: "#EFEFEF",
     borderRadius: "6px",
     bg: "white",
     _hover: { borderColor: "#d0d5dd" },
-    _focus: { borderColor: "#1a73e8", boxShadow: "none" },
+    _focus: { borderColor: "#111111", boxShadow: "none" },
   };
 
   const labelStyle = {
@@ -82,15 +82,15 @@ export function EmpAddressInfo() {
           <Box
             w="24px"
             h="24px"
-            border="2.5px solid #e8ecf1"
-            borderTopColor="#1a73e8"
+            border="2.5px solid #EFEFEF"
+            borderTopColor="#111111"
             borderRadius="50%"
             animation="spin 0.6s linear infinite"
             sx={{
               "@keyframes spin": { to: { transform: "rotate(360deg)" } },
             }}
           />
-          <Text fontSize="12px" color="#7f8c9b">
+          <Text fontSize="12px" color="#969696">
             Loading location data…
           </Text>
         </VStack>
@@ -101,7 +101,7 @@ export function EmpAddressInfo() {
   return (
     <Box>
       <Box mb="24px">
-        <Text fontSize="13px" fontWeight="600" color="#2c3e50" mb="16px">
+        <Text fontSize="13px" fontWeight="600" color="#161616" mb="16px">
           Residential & Location Details
         </Text>
 
@@ -247,7 +247,7 @@ export function EmpAddressInfo() {
         justify="space-between"
         align="center"
         pt="16px"
-        borderTop="1px solid #e8ecf1"
+        borderTop="1px solid #EFEFEF"
       >
         <Button
           as={Link}
@@ -275,7 +275,7 @@ export function EmpAddressInfo() {
         )}
 
         <Button
-          bg="#1a73e8"
+          bg="#111111"
           color="white"
           size="sm"
           h="32px"
@@ -284,8 +284,8 @@ export function EmpAddressInfo() {
           fontSize="12px"
           fontWeight="500"
           rightIcon={<FaArrowRight fontSize="10px" />}
-          _hover={{ bg: "#1557b0" }}
-          _active={{ bg: "#0d47a1" }}
+          _hover={{ bg: "#262629" }}
+          _active={{ bg: "#111111" }}
           transition="background 0.1s"
           onClick={handleNext}
         >

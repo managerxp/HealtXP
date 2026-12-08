@@ -101,12 +101,12 @@ function IdentificationInfo() {
   const inputStyle = {
     h: "36px",
     fontSize: "14px",
-    color: "#2c3e50",
-    borderColor: "#cedae7",
+    color: "#161616",
+    borderColor: "#E5E5E5",
     borderRadius: "6px",
     bg: "white",
     _hover: { borderColor: "#d0d5dd" },
-    _focus: { borderColor: "#1763ce", boxShadow: "0 0 0 1px #1763ce" },
+    _focus: { borderColor: "#A39AF5", boxShadow: "0 0 0 1px #A39AF5" },
   };
 
   const labelStyle = {
@@ -125,7 +125,7 @@ function IdentificationInfo() {
     <Box>
       {/* ── Government IDs ── */}
       <Box mb="18px">
-        <Text fontSize="15px" fontWeight="650" color="#233b59" mb="12px">
+        <Text fontSize="15px" fontWeight="650" color="#161616" mb="12px">
           Government & National Identity
         </Text>
 
@@ -179,8 +179,8 @@ function IdentificationInfo() {
       <Box
         mb="18px"
         p="16px"
-        bg="#f8fafd"
-        border="1px solid #e8f0fe"
+        bg="#F7F7F9"
+        border="1px solid #F0EEFE"
         borderRadius="8px"
       >
         <Flex justify="space-between" align="center" mb="12px">
@@ -189,15 +189,15 @@ function IdentificationInfo() {
               w="28px"
               h="28px"
               borderRadius="6px"
-              bg="#e8f0fe"
-              color="#1a73e8"
+              bg="#F0EEFE"
+              color="#111111"
               align="center"
               justify="center"
             >
               <Icon as={FaFileContract} fontSize="13px" />
             </Flex>
             <Box>
-              <Text fontSize="13px" fontWeight="600" color="#2c3e50">
+              <Text fontSize="13px" fontWeight="600" color="#161616">
                 Government Health Scheme
               </Text>
               <Text fontSize="11px" color="#7f8c9b">
@@ -227,10 +227,10 @@ function IdentificationInfo() {
           >
             <HStack spacing={6}>
               <Radio value="no" colorScheme="blue" size="sm">
-                <Text fontSize="12px" color="#2c3e50">No Scheme</Text>
+                <Text fontSize="12px" color="#161616">No Scheme</Text>
               </Radio>
               <Radio value="yes" colorScheme="blue" size="sm">
-                <Text fontSize="12px" color="#2c3e50">Yes, Has Health Scheme</Text>
+                <Text fontSize="12px" color="#161616">Yes, Has Health Scheme</Text>
               </Radio>
             </HStack>
           </RadioGroup>
@@ -248,7 +248,7 @@ function IdentificationInfo() {
               <HStack spacing="8px">
                 <Icon as={FaCheckCircle} color="#27ae60" fontSize="14px" />
                 <Box>
-                  <Text fontSize="12px" fontWeight="600" color="#2c3e50">
+                  <Text fontSize="12px" fontWeight="600" color="#161616">
                     {formData.scheme_id?.label || "Scheme Linked"}
                   </Text>
                   <Text fontSize="11px" color="#7f8c9b">
@@ -260,7 +260,7 @@ function IdentificationInfo() {
                 size="xs"
                 variant="outline"
                 borderColor="#d0d5dd"
-                color="#1a73e8"
+                color="#111111"
                 onClick={() => setOpenSchemeModal(true)}
               >
                 Edit Scheme
@@ -303,7 +303,7 @@ function IdentificationInfo() {
         )}
 
         <Button
-          bg="#1a73e8"
+          bg="#111111"
           color="white"
           size="sm"
           h="32px"
@@ -312,8 +312,8 @@ function IdentificationInfo() {
           fontSize="12px"
           fontWeight="500"
           rightIcon={<FaArrowRight fontSize="10px" />}
-          _hover={{ bg: "#1557b0" }}
-          _active={{ bg: "#0d47a1" }}
+          _hover={{ bg: "#262629" }}
+          _active={{ bg: "#111111" }}
           transition="background 0.1s"
           onClick={handleNext}
         >
@@ -342,7 +342,7 @@ function IdentificationInfo() {
           <ModalHeader
             fontSize="13px"
             fontWeight="600"
-            color="#2c3e50"
+            color="#161616"
             pb="8px"
             borderBottom="1px solid #e8ecf1"
           >
@@ -366,7 +366,7 @@ function IdentificationInfo() {
                       ...base,
                       minHeight: "34px",
                       fontSize: "14px",
-                      borderColor: "#cedae7",
+                      borderColor: "#E5E5E5",
                       borderRadius: "6px",
                     }),
                     menu: (base) => ({
@@ -478,14 +478,14 @@ function IdentificationInfo() {
             </Button>
 
             <Button
-              bg="#1a73e8"
+              bg="#111111"
               color="white"
               size="sm"
               h="30px"
               borderRadius="6px"
               fontSize="12px"
               fontWeight="500"
-              _hover={{ bg: "#1557b0" }}
+              _hover={{ bg: "#262629" }}
               isDisabled={!formData.scheme_id}
               onClick={() => {
                 setOpenSchemeModal(false);

@@ -105,7 +105,7 @@ const PendingPatientsList = ({ patients, onSelectPatient }) => {
 
     // Professional gradient backgrounds
     const gradients = {
-        card: 'linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%)',
+        card: 'linear-gradient(135deg, #FFFFFF 0%, #F1F1F1 100%)',
         header: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
         red: 'linear-gradient(135deg, #EF4444 0%, #DC2626 100%)',
         yellow: 'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)',

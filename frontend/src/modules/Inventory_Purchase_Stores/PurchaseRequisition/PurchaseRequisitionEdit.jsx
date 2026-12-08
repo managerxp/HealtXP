@@ -285,7 +285,7 @@ const PurchaseRequisitionEdit = () => {
                 )}
               </Flex>
 
-              <Box overflowX="auto" overflowY="auto" border="1px solid #e2e8f0" borderRadius="md" maxH="420px">
+              <Box overflowX="auto" overflowY="auto" border="1px solid #E5E5E5" borderRadius="md" maxH="420px">
                 <Table size="sm">
                   <Thead bg="#f1f5f9" position="sticky" top={0} zIndex={10}>
                     <Tr>

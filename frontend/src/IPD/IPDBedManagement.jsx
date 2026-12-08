@@ -1,52 +1,42 @@
-import React, { useState, useEffect, useMemo } from "react";
-import {
-  Box,
-  Heading,
-  Text,
-  Flex,
-  SimpleGrid,
-  Button,
-  Badge,
-  HStack,
-  VStack,
-  Icon,
-  Select,
-  Input,
-  InputGroup,
-  InputLeftElement,
-  Spinner,
-  Center,
-  useToast,
-  IconButton,
-} from "@chakra-ui/react";
-import {
-  FaBed,
-  FaSearch,
-  FaSyncAlt,
-  FaPlus,
-  FaCheck,
-  FaBroom,
-  FaUserInjured,
-  FaBuilding,
-  FaLayerGroup,
-  FaHospitalAlt,
-} from "react-icons/fa";
-import { Link, useNavigate } from "react-router-dom";
+import React, { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import axios from "axios";
+import {
+  BedDouble,
+  Building2,
+  CheckCircle2,
+  ClipboardCheck,
+  Plus,
+  RefreshCw,
+  Sparkles,
+  Users,
+} from "lucide-react";
+import { useToast } from "@chakra-ui/react";
 import { useAuth } from "../context/AuthContext";
+import {
+  FeatureCard,
+  FilterPills,
+  MetricCard,
+  PageHeader,
+  RightContextPanel,
+  SearchField,
+  StatusBadge,
+  SurfacePanel,
+} from "../components/hims";
 
 const BaseUrl = import.meta.env.VITE_API_URL;
 
 const IPDBedManagement = () => {
   const { user } = useAuth();
   const hospitalId = user?.hospital_id || 1;
-  const navigate = useNavigate();
   const toast = useToast();
 
   const [loading, setLoading] = useState(true);
   const [bedHierarchy, setBedHierarchy] = useState([]);
   const [statusFilter, setStatusFilter] = useState("all");
+  const [buildingFilter, setBuildingFilter] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
+  const [viewMode, setViewMode] = useState("layout"); // "layout" | "list"
   const [actionLoadingId, setActionLoadingId] = useState(null);
 
   const fetchHierarchy = async () => {
@@ -72,11 +62,12 @@ const IPDBedManagement = () => {
     fetchHierarchy();
   }, [hospitalId]);
 
-  // Release Cleaned Bed
   const handleMarkCleaned = async (bedId, bedNumber) => {
     try {
       setActionLoadingId(bedId);
-      const res = await axios.put(`${BaseUrl}/ipd/bed/${bedId}/mark-cleaned?hospital_id=${hospitalId}`);
+      const res = await axios.put(
+        `${BaseUrl}/ipd/bed/${bedId}/mark-cleaned?hospital_id=${hospitalId}`
+      );
       if (res.data?.success) {
         toast({
           title: "Bed Released",
@@ -96,7 +87,6 @@ const IPDBedManagement = () => {
     }
   };
 
-  // Flatten Beds for Filtering and Statistics
   const allBedsFlat = useMemo(() => {
     const list = [];
     bedHierarchy.forEach((bld) => {
@@ -128,10 +118,16 @@ const IPDBedManagement = () => {
     return list;
   }, [bedHierarchy]);
 
-  // Filtered Beds
+  const buildings = useMemo(
+    () => [...new Set(allBedsFlat.map((b) => b.building_name).filter(Boolean))],
+    [allBedsFlat]
+  );
+
   const filteredBeds = useMemo(() => {
     return allBedsFlat.filter((b) => {
-      const matchStatus = statusFilter === "all" || b.status?.toLowerCase() === statusFilter.toLowerCase();
+      const matchBuilding = buildingFilter === "all" || b.building_name === buildingFilter;
+      const matchStatus =
+        statusFilter === "all" || b.status?.toLowerCase() === statusFilter.toLowerCase();
       const q = searchQuery.toLowerCase().trim();
       const matchSearch =
         !q ||
@@ -140,341 +136,398 @@ const IPDBedManagement = () => {
         b.room_name?.toLowerCase().includes(q) ||
         b.building_name?.toLowerCase().includes(q) ||
         b.bed_type?.toLowerCase().includes(q);
-      return matchStatus && matchSearch;
+      return matchBuilding && matchStatus && matchSearch;
     });
-  }, [allBedsFlat, statusFilter, searchQuery]);
+  }, [allBedsFlat, buildingFilter, statusFilter, searchQuery]);
 
-  // Counts
-  const counts = useMemo(() => {
-    return {
+  const counts = useMemo(
+    () => ({
       total: allBedsFlat.length,
       available: allBedsFlat.filter((b) => b.status === "Available").length,
       occupied: allBedsFlat.filter((b) => b.status === "Occupied").length,
       cleaning: allBedsFlat.filter((b) => b.status === "Cleaning").length,
       reserved: allBedsFlat.filter((b) => b.status === "Reserved").length,
       maintenance: allBedsFlat.filter((b) => b.status === "Maintenance").length,
-    };
-  }, [allBedsFlat]);
+    }),
+    [allBedsFlat]
+  );
+
+  const occupancyPct = counts.total ? Math.round((100 * counts.occupied) / counts.total) : 0;
 
   return (
-    <Box p={{ base: "14px", md: "20px" }} bg="#f8f9fb" minH="calc(100vh - 70px)">
-      {/* ── TOP HEADER ── */}
-      <Flex
-        justify="space-between"
-        align="center"
-        mb="20px"
-        pb="14px"
-        borderBottom="1px solid #e8ecf1"
-        flexWrap="wrap"
-        gap="12px"
-      >
-        <Box>
-          <Flex align="center" gap="10px" mb="4px">
-            <Heading fontSize="19px" fontWeight="700" color="#2c3e50">
-              Hospital Location & Bed Management
-            </Heading>
-            <Badge colorScheme="blue" fontSize="11px" px="8px" py="2px" borderRadius="6px">
-              {counts.total} Beds Total
-            </Badge>
-          </Flex>
-          <Text fontSize="12.5px" color="#7f8c9b">
-            Building → Floor → Ward → Room → Bed live occupancy status and housekeeping release workflow
-          </Text>
-        </Box>
-
-        <HStack spacing="10px">
-          <Button
-            as={Link}
-            to="/ipd/admission"
-            leftIcon={<FaPlus fontSize="11px" />}
-            size="sm"
-            h="34px"
-            bg="#1a73e8"
-            color="white"
-            fontSize="12.5px"
-            fontWeight="600"
-            _hover={{ bg: "#1557b0" }}
-          >
-            Admit Patient
-          </Button>
-          <Button
-            as={Link}
-            to="/ipd/patients"
-            leftIcon={<FaUserInjured fontSize="11px" />}
-            size="sm"
-            h="34px"
-            variant="outline"
-            borderColor="#e8ecf1"
-            bg="white"
-            color="#2c3e50"
-            fontSize="12.5px"
-            _hover={{ bg: "#f0f4f8" }}
-          >
-            Admitted Patients
-          </Button>
-          <IconButton
-            icon={<FaSyncAlt fontSize="11px" />}
-            size="sm"
-            h="34px"
-            w="34px"
-            variant="outline"
-            borderColor="#e8ecf1"
-            bg="white"
-            color="#5f6b7a"
-            onClick={fetchHierarchy}
-            isLoading={loading}
-            aria-label="Refresh"
-            title="Refresh Hierarchy"
-          />
-        </HStack>
-      </Flex>
-
-      {/* ── STATUS STATS BAR ── */}
-      <SimpleGrid columns={{ base: 2, sm: 3, md: 6 }} spacing="10px" mb="18px">
-        <Box
-          p="12px"
-          borderRadius="8px"
-          bg={statusFilter === "all" ? "#f0f7ff" : "white"}
-          border="1px solid"
-          borderColor={statusFilter === "all" ? "#1a73e8" : "#e8ecf1"}
-          cursor="pointer"
-          onClick={() => setStatusFilter("all")}
-          textAlign="center"
-          shadow="xs"
-        >
-          <Text fontSize="10.5px" color="#64748b" fontWeight="600">All Beds</Text>
-          <Text fontSize="18px" fontWeight="700" color="#2c3e50">{counts.total}</Text>
-        </Box>
-        <Box
-          p="12px"
-          borderRadius="8px"
-          bg={statusFilter === "available" ? "#f0fdf4" : "white"}
-          border="1px solid"
-          borderColor={statusFilter === "available" ? "#15803d" : "#e8ecf1"}
-          cursor="pointer"
-          onClick={() => setStatusFilter("available")}
-          textAlign="center"
-          shadow="xs"
-        >
-          <Text fontSize="10.5px" color="#166534" fontWeight="600">Available</Text>
-          <Text fontSize="18px" fontWeight="700" color="#15803d">{counts.available}</Text>
-        </Box>
-        <Box
-          p="12px"
-          borderRadius="8px"
-          bg={statusFilter === "occupied" ? "#eff6ff" : "white"}
-          border="1px solid"
-          borderColor={statusFilter === "occupied" ? "#1a73e8" : "#e8ecf1"}
-          cursor="pointer"
-          onClick={() => setStatusFilter("occupied")}
-          textAlign="center"
-          shadow="xs"
-        >
-          <Text fontSize="10.5px" color="#1e40af" fontWeight="600">Occupied</Text>
-          <Text fontSize="18px" fontWeight="700" color="#1a73e8">{counts.occupied}</Text>
-        </Box>
-        <Box
-          p="12px"
-          borderRadius="8px"
-          bg={statusFilter === "cleaning" ? "#fff7ed" : "white"}
-          border="1px solid"
-          borderColor={statusFilter === "cleaning" ? "#c2410c" : "#e8ecf1"}
-          cursor="pointer"
-          onClick={() => setStatusFilter("cleaning")}
-          textAlign="center"
-          shadow="xs"
-        >
-          <Text fontSize="10.5px" color="#9a3412" fontWeight="600">Cleaning</Text>
-          <Text fontSize="18px" fontWeight="700" color="#c2410c">{counts.cleaning}</Text>
-        </Box>
-        <Box
-          p="12px"
-          borderRadius="8px"
-          bg={statusFilter === "reserved" ? "#fefce8" : "white"}
-          border="1px solid"
-          borderColor={statusFilter === "reserved" ? "#a16207" : "#e8ecf1"}
-          cursor="pointer"
-          onClick={() => setStatusFilter("reserved")}
-          textAlign="center"
-          shadow="xs"
-        >
-          <Text fontSize="10.5px" color="#854d0e" fontWeight="600">Reserved</Text>
-          <Text fontSize="18px" fontWeight="700" color="#a16207">{counts.reserved}</Text>
-        </Box>
-        <Box
-          p="12px"
-          borderRadius="8px"
-          bg={statusFilter === "maintenance" ? "#fef2f2" : "white"}
-          border="1px solid"
-          borderColor={statusFilter === "maintenance" ? "#dc2626" : "#e8ecf1"}
-          cursor="pointer"
-          onClick={() => setStatusFilter("maintenance")}
-          textAlign="center"
-          shadow="xs"
-        >
-          <Text fontSize="10.5px" color="#991b1b" fontWeight="600">Maintenance</Text>
-          <Text fontSize="18px" fontWeight="700" color="#dc2626">{counts.maintenance}</Text>
-        </Box>
-      </SimpleGrid>
-
-      {/* ── SEARCH BAR ── */}
-      <Box bg="white" p="12px 16px" borderRadius="10px" border="1px solid #e8ecf1" shadow="xs" mb="18px">
-        <InputGroup size="sm">
-          <InputLeftElement pointerEvents="none">
-            <FaSearch color="#7f8c9b" fontSize="11px" />
-          </InputLeftElement>
-          <Input
-            placeholder="Search beds by bed number, ward, room, building, or category (ICU, General, etc.)..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            borderRadius="6px"
-            borderColor="#e8ecf1"
-            fontSize="12px"
-            _focus={{ borderColor: "#1a73e8" }}
-          />
-        </InputGroup>
-      </Box>
-
-      {/* ── BEDS GRID ── */}
-      {loading ? (
-        <Center py="60px">
-          <Spinner color="#1a73e8" size="lg" />
-        </Center>
-      ) : filteredBeds.length > 0 ? (
-        <SimpleGrid columns={{ base: 1, sm: 2, md: 3, lg: 4 }} spacing="14px">
-          {filteredBeds.map((bed) => {
-            const isAvailable = bed.status === "Available";
-            const isOccupied = bed.status === "Occupied";
-            const isCleaning = bed.status === "Cleaning";
-            const isReserved = bed.status === "Reserved";
-
-            let borderColor = "#e8ecf1";
-            let bgHeader = "#f8f9fb";
-            let badgeColor = "gray";
-
-            if (isAvailable) {
-              borderColor = "#bbf7d0";
-              bgHeader = "#f0fdf4";
-              badgeColor = "green";
-            } else if (isOccupied) {
-              borderColor = "#bfdbfe";
-              bgHeader = "#eff6ff";
-              badgeColor = "blue";
-            } else if (isCleaning) {
-              borderColor = "#fed7aa";
-              bgHeader = "#fff7ed";
-              badgeColor = "orange";
-            } else if (isReserved) {
-              borderColor = "#fef08a";
-              bgHeader = "#fefce8";
-              badgeColor = "yellow";
-            }
-
-            return (
-              <Box
-                key={bed.bed_id}
-                borderRadius="10px"
-                border="1px solid"
-                borderColor={borderColor}
-                bg="white"
-                shadow="xs"
-                overflow="hidden"
-                transition="all 0.15s ease"
-                _hover={{ shadow: "sm", transform: "translateY(-1px)" }}
+    <div className="hxp-split-layout">
+      <div className="hxp-split-main">
+        <PageHeader
+          eyebrow="Inpatient / Bed management"
+          title="Bed management"
+          subtitle="Monitor ward occupancy, allocate beds, and release cleaned beds for admissions"
+          actions={
+            <>
+              <button
+                type="button"
+                className="hxp-circle-btn is-white"
+                onClick={fetchHierarchy}
+                aria-label="Refresh beds"
               >
-                {/* Bed Card Header */}
-                <Flex justify="space-between" align="center" p="10px 12px" bg={bgHeader} borderBottom="1px solid" borderColor={borderColor}>
-                  <HStack spacing="6px">
-                    <Icon as={FaBed} color={isAvailable ? "#15803d" : isOccupied ? "#1a73e8" : isCleaning ? "#c2410c" : "#64748b"} />
-                    <Text fontSize="13px" fontWeight="700" color="#2c3e50">
-                      Bed {bed.bed_number}
-                    </Text>
-                  </HStack>
-                  <Badge colorScheme={badgeColor} fontSize="9.5px">
-                    {bed.status}
-                  </Badge>
-                </Flex>
+                <RefreshCw size={16} />
+              </button>
+              <Link to="/ipd/admission" className="hxp-pill-btn">
+                <Plus size={16} />
+                <span>Allocate bed</span>
+              </Link>
+            </>
+          }
+        />
 
-                {/* Bed Card Body */}
-                <Box p="12px">
-                  <Text fontSize="11px" fontWeight="600" color="#64748b" mb="4px">
-                    Category: <strong style={{ color: "#2c3e50" }}>{bed.bed_type || "General Ward"}</strong>
-                  </Text>
-                  <Text fontSize="11px" color="#64748b" noOfLines={2} mb="8px">
-                    {bed.building_name} · {bed.floor_name} · {bed.ward_name} {bed.room_name ? `· Rm ${bed.room_name}` : ""}
-                  </Text>
+        {/* Pastel KPI Tiles */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(175px, 1fr))",
+            gap: "14px",
+          }}
+        >
+          <MetricCard
+            tone="cream"
+            icon={BedDouble}
+            label="Total beds"
+            value={counts.total}
+            detail="Configured capacity"
+            onClick={() => setStatusFilter("all")}
+          />
+          <MetricCard
+            tone="lavender"
+            icon={Users}
+            label="Occupied"
+            value={counts.occupied}
+            badge={`${occupancyPct}%`}
+            detail="Active inpatients"
+            onClick={() => setStatusFilter("occupied")}
+          />
+          <MetricCard
+            tone="green"
+            icon={CheckCircle2}
+            label="Available"
+            value={counts.available}
+            detail="Ready for admission"
+            onClick={() => setStatusFilter("available")}
+          />
+          <MetricCard
+            icon={Sparkles}
+            label="Cleaning & reserved"
+            value={counts.cleaning + counts.reserved}
+            detail={`${counts.cleaning} cleaning · ${counts.reserved} reserved`}
+            onClick={() => setStatusFilter("cleaning")}
+          />
+        </div>
 
-                  {/* Cleaning action button */}
-                  {isCleaning && (
-                    <Button
-                      size="xs"
-                      h="26px"
-                      w="100%"
-                      colorScheme="orange"
-                      leftIcon={<FaBroom fontSize="10px" />}
-                      isLoading={actionLoadingId === bed.bed_id}
-                      onClick={() => handleMarkCleaned(bed.bed_id, bed.bed_number)}
-                    >
-                      Mark Cleaned & Available
-                    </Button>
-                  )}
-
-                  {isAvailable && (
-                    <Button
-                      as={Link}
-                      to="/ipd/admission"
-                      size="xs"
-                      h="26px"
-                      w="100%"
-                      variant="outline"
-                      colorScheme="green"
-                      leftIcon={<FaPlus fontSize="9px" />}
-                    >
-                      Admit to this Bed
-                    </Button>
-                  )}
-
-                  {isOccupied && (
-                    <Button
-                      as={Link}
-                      to="/ipd/patients"
-                      size="xs"
-                      h="26px"
-                      w="100%"
-                      variant="ghost"
-                      color="#1a73e8"
-                    >
-                      View Admitted Patient
-                    </Button>
-                  )}
-                </Box>
-              </Box>
-            );
-          })}
-        </SimpleGrid>
-      ) : (
-        <Center py="60px" flexDirection="column" gap="10px">
-          <Icon as={FaBed} color="#cbd5e1" boxSize="40px" />
-          <Text fontSize="14px" fontWeight="600" color="#7f8c9b">
-            No beds found matching criteria
-          </Text>
-          <Text fontSize="12px" color="#94a3b8">
-            Create or configure buildings, floors, wards, and beds in Hospital Setup.
-          </Text>
-          <Button
-            as={Link}
-            to="/bed-master"
-            size="sm"
-            mt="4px"
-            bg="#1a73e8"
-            color="white"
-            fontSize="12px"
+        {/* Filters Panel */}
+        <SurfacePanel compact>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: "12px",
+              flexWrap: "wrap",
+            }}
           >
-            Configure Beds Master
-          </Button>
-        </Center>
-      )}
-    </Box>
+            <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap", flex: 1 }}>
+              <div style={{ width: "min(320px, 100%)" }}>
+                <SearchField
+                  value={searchQuery}
+                  onChange={setSearchQuery}
+                  placeholder="Search bed #, ward, room, or type..."
+                />
+              </div>
+
+              <select
+                aria-label="Building filter"
+                value={buildingFilter}
+                onChange={(e) => setBuildingFilter(e.target.value)}
+                style={{
+                  height: "44px",
+                  padding: "0 14px",
+                  borderRadius: "14px",
+                  border: "1px solid #E5E5E5",
+                  background: "#FFFFFF",
+                  fontSize: "13px",
+                  fontWeight: 600,
+                }}
+              >
+                <option value="all">All buildings</option>
+                {buildings.map((b) => (
+                  <option key={b} value={b}>
+                    {b}
+                  </option>
+                ))}
+              </select>
+
+              <select
+                aria-label="Bed status filter"
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+                style={{
+                  height: "44px",
+                  padding: "0 14px",
+                  borderRadius: "14px",
+                  border: "1px solid #E5E5E5",
+                  background: "#FFFFFF",
+                  fontSize: "13px",
+                  fontWeight: 600,
+                }}
+              >
+                <option value="all">All statuses</option>
+                <option value="available">Available</option>
+                <option value="occupied">Occupied</option>
+                <option value="cleaning">Cleaning</option>
+                <option value="reserved">Reserved</option>
+                <option value="maintenance">Maintenance</option>
+              </select>
+            </div>
+
+            <FilterPills
+              darkActive
+              value={viewMode}
+              onChange={setViewMode}
+              options={[
+                { value: "layout", label: "Layout" },
+                { value: "list", label: "List" },
+              ]}
+            />
+          </div>
+        </SurfacePanel>
+
+        {/* Ward Layout / List */}
+        <SurfacePanel
+          title={`Ward beds (${filteredBeds.length})`}
+          subtitle="Click a bed action to admit, view patient, or mark cleaned"
+        >
+          {loading ? (
+            <div style={{ padding: "40px", textAlign: "center", color: "#969696" }}>
+              Loading bed layout...
+            </div>
+          ) : filteredBeds.length === 0 ? (
+            <div style={{ padding: "40px", textAlign: "center", color: "#969696" }}>
+              No beds match the selected filters.
+            </div>
+          ) : viewMode === "layout" ? (
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fill, minmax(230px, 1fr))",
+                gap: "14px",
+              }}
+            >
+              {filteredBeds.map((bed) => {
+                const isAvailable = bed.status === "Available";
+                const isOccupied = bed.status === "Occupied";
+                const isCleaning = bed.status === "Cleaning";
+                const bgTop = isAvailable
+                  ? "#EAF9E7"
+                  : isOccupied
+                  ? "#FEF2F2"
+                  : isCleaning
+                  ? "#FFFBEB"
+                  : "#F0EEFE";
+
+                return (
+                  <article
+                    key={bed.bed_id}
+                    style={{
+                      borderRadius: "20px",
+                      border: "1px solid #EFEFEF",
+                      background: "#FFFFFF",
+                      overflow: "hidden",
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "space-between",
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        padding: "12px 14px",
+                        background: bgTop,
+                      }}
+                    >
+                      <span style={{ display: "flex", alignItems: "center", gap: "8px", fontWeight: 700 }}>
+                        <BedDouble size={16} />
+                        Bed {bed.bed_number}
+                      </span>
+                      <StatusBadge label={bed.status} />
+                    </div>
+
+                    <div style={{ padding: "14px", display: "grid", gap: "10px" }}>
+                      <div style={{ fontSize: "12px", color: "#5C5C66" }}>
+                        <strong style={{ color: "#161616" }}>
+                          {bed.bed_type || "General Ward"}
+                        </strong>
+                        <div style={{ marginTop: "3px", color: "#969696" }}>
+                          {[bed.building_name, bed.floor_name, bed.ward_name, bed.room_name]
+                            .filter(Boolean)
+                            .join(" · ")}
+                        </div>
+                      </div>
+
+                      {isCleaning && (
+                        <button
+                          type="button"
+                          className="hxp-pill-btn is-sm"
+                          disabled={actionLoadingId === bed.bed_id}
+                          onClick={() => handleMarkCleaned(bed.bed_id, bed.bed_number)}
+                        >
+                          {actionLoadingId === bed.bed_id ? "Updating..." : "Mark Cleaned"}
+                        </button>
+                      )}
+                      {isAvailable && (
+                        <Link
+                          to={`/ipd/admission?bed_id=${bed.bed_id}`}
+                          className="hxp-pill-btn is-secondary is-sm"
+                        >
+                          Admit to Bed
+                        </Link>
+                      )}
+                      {isOccupied && (
+                        <Link to="/ipd/patients" className="hxp-pill-btn is-secondary is-sm">
+                          View Patient
+                        </Link>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="hxp-table-wrap">
+              <table className="hxp-table">
+                <thead>
+                  <tr>
+                    <th>Bed</th>
+                    <th>Type</th>
+                    <th>Building / Floor / Ward</th>
+                    <th>Status</th>
+                    <th style={{ textAlign: "right" }}>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredBeds.map((bed) => (
+                    <tr key={bed.bed_id}>
+                      <td>
+                        <strong>{bed.bed_number}</strong>
+                      </td>
+                      <td>{bed.bed_type || "General"}</td>
+                      <td>
+                        {[bed.building_name, bed.floor_name, bed.ward_name, bed.room_name]
+                          .filter(Boolean)
+                          .join(" / ")}
+                      </td>
+                      <td>
+                        <StatusBadge label={bed.status} />
+                      </td>
+                      <td style={{ textAlign: "right" }}>
+                        {bed.status === "Cleaning" ? (
+                          <button
+                            type="button"
+                            className="hxp-pill-btn is-sm"
+                            onClick={() => handleMarkCleaned(bed.bed_id, bed.bed_number)}
+                          >
+                            Mark Cleaned
+                          </button>
+                        ) : bed.status === "Available" ? (
+                          <Link
+                            to={`/ipd/admission?bed_id=${bed.bed_id}`}
+                            className="hxp-pill-btn is-secondary is-sm"
+                          >
+                            Admit
+                          </Link>
+                        ) : (
+                          <Link to="/ipd/patients" className="hxp-pill-btn is-secondary is-sm">
+                            View
+                          </Link>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </SurfacePanel>
+      </div>
+
+      {/* Contextual Right Panel matching Bed Management Reference */}
+      <RightContextPanel
+        title="Bed occupancy"
+        subtitle="Live capacity distribution"
+        quickActions={[
+          { label: "Admit patient", icon: Plus, to: "/ipd/admission", primary: true },
+          { label: "Admitted patients", icon: Users, to: "/ipd/patients" },
+          { label: "Bed chart timeline", icon: Building2, to: "/ipd/bed-chart" },
+          { label: "Discharge clearance", icon: ClipboardCheck, to: "/ipd/clearance" },
+        ]}
+        footer={
+          <FeatureCard
+            tone="cream"
+            tag="HOUSEKEEPING"
+            title="Beds pending cleaning"
+            subtitle={`${counts.cleaning} beds awaiting housekeeping release`}
+            arrowVariant="up-right"
+            onClick={() => setStatusFilter("cleaning")}
+          />
+        }
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+          <div
+            style={{
+              width: "96px",
+              height: "96px",
+              borderRadius: "50%",
+              background: `conic-gradient(#111111 ${occupancyPct}%, #EFEFEF 0)`,
+              display: "grid",
+              placeItems: "center",
+              flexShrink: 0,
+            }}
+          >
+            <div
+              style={{
+                width: "68px",
+                height: "68px",
+                borderRadius: "50%",
+                background: "#FFFFFF",
+                display: "grid",
+                placeItems: "center",
+                textAlign: "center",
+                lineHeight: 1.1,
+              }}
+            >
+              <strong style={{ fontSize: "16px" }}>{occupancyPct}%</strong>
+            </div>
+          </div>
+
+          <div style={{ display: "grid", gap: "7px", fontSize: "12.5px", flex: 1 }}>
+            <div style={{ display: "flex", justifyContent: "space-between" }}>
+              <span>Occupied</span>
+              <strong>{counts.occupied}</strong>
+            </div>
+            <div style={{ display: "flex", justifyContent: "space-between" }}>
+              <span>Available</span>
+              <strong>{counts.available}</strong>
+            </div>
+            <div style={{ display: "flex", justifyContent: "space-between" }}>
+              <span>Cleaning</span>
+              <strong>{counts.cleaning}</strong>
+            </div>
+            <div style={{ display: "flex", justifyContent: "space-between" }}>
+              <span>Reserved</span>
+              <strong>{counts.reserved}</strong>
+            </div>
+          </div>
+        </div>
+      </RightContextPanel>
+    </div>
   );
 };
 

@@ -1,112 +1,177 @@
- import { extendTheme } from '@chakra-ui/react';
+import { extendTheme } from "@chakra-ui/react";
 import { MultiSelectTheme } from "chakra-multiselect";
 
 const theme = extendTheme({
   colors: {
     brand: {
-      50: '#e3f2fd',
-      100: '#bbdefb',
-      200: '#90caf9',
-      300: '#64b5f6',
-      400: '#42a5f5',
-      500: '#2196f3',
-      600: '#1e88e5',
-      700: '#1976d2',
-      800: '#1565c0',
-      900: '#0d47a1',
+      50: "#F0EEFE",
+      100: "#E1DDFD",
+      200: "#C8C1FA",
+      300: "#B2A8F7",
+      400: "#A39AF5",
+      500: "#111111",
+      600: "#1D1A2B",
+      700: "#0D0B16",
+      800: "#0D0B16",
+      900: "#07060D",
     },
     medical: {
-      50: '#f0f9ff',
-      100: '#e0f2fe',
-      200: '#bae6fd',
-      300: '#7dd3fc',
-      400: '#38bdf8',
-      500: '#0ea5e9',
-      600: '#0284c7',
-      700: '#0369a1',
-      800: '#075985',
-      900: '#0c4a6e',
-    }
+      50: "#EAF9E7",
+      100: "#D5F3CE",
+      200: "#BBEBAD",
+      300: "#A6E89B",
+      400: "#82DC74",
+      500: "#111111",
+      600: "#262629",
+      700: "#161616",
+      800: "#0D0B16",
+      900: "#07060D",
+    },
+    hxp: {
+      rail: "#0D0B16",
+      canvas: "#F1F1F1",
+      surface: "#FFFFFF",
+      primary: "#111111",
+      green: "#A6E89B",
+      lavender: "#A39AF5",
+      cream: "#F3F4E3",
+      ink: "#161616",
+      muted: "#969696",
+      border: "#E5E5E5",
+    },
   },
   fonts: {
-    heading: 'Inter, system-ui, sans-serif',
-    body: 'Inter, system-ui, sans-serif',
+    heading: '"Plus Jakarta Sans", Inter, system-ui, sans-serif',
+    body: '"Plus Jakarta Sans", Inter, system-ui, sans-serif',
+  },
+  radii: {
+    card: "24px",
+    panel: "24px",
+    control: "12px",
+    pill: "999px",
   },
   components: {
     Button: {
       defaultProps: {
-        colorScheme: 'medical',
+        colorScheme: "gray",
+      },
+      baseStyle: {
+        borderRadius: "999px",
+        fontWeight: "600",
+        fontFamily: '"Plus Jakarta Sans", Inter, system-ui, sans-serif',
       },
       variants: {
         solid: {
-          bg: 'medical.600',
-          color: 'white',
+          bg: "#111111",
+          color: "#FFFFFF",
           _hover: {
-            bg: 'medical.700',
-            transform: 'translateY(-2px)',
-            boxShadow: 'lg',
+            bg: "#262629",
+            _disabled: { bg: "#111111" },
           },
-          transition: 'all 0.2s',
+          transition: "background-color 0.16s ease",
         },
         outline: {
-          borderColor: 'medical.600',
-          color: 'medical.600',
+          bg: "#FFFFFF",
+          borderColor: "#E5E5E5",
+          color: "#161616",
           _hover: {
-            bg: 'medical.50',
-            transform: 'translateY(-2px)',
-            boxShadow: 'lg',
+            bg: "#F7F7F9",
           },
-          transition: 'all 0.2s',
-        }
-      }
+          transition: "background-color 0.16s ease",
+        },
+        ghost: {
+          color: "#161616",
+          _hover: {
+            bg: "#F7F7F9",
+          },
+        },
+      },
     },
     Card: {
       baseStyle: {
         container: {
-          borderRadius: 'xl',
-          boxShadow: 'lg',
-          overflow: 'hidden',
-          transition: 'all 0.2s',
-          _hover: {
-            transform: 'translateY(-4px)',
-            boxShadow: 'xl',
-          }
-        }
-      }
+          borderRadius: "24px",
+          border: "1px solid #EFEFEF",
+          bg: "#FFFFFF",
+          boxShadow: "0 2px 10px rgba(13, 11, 22, 0.035)",
+          overflow: "hidden",
+        },
+      },
     },
     Input: {
       variants: {
+        outline: {
+          field: {
+            bg: "#FFFFFF",
+            borderColor: "#E5E5E5",
+            borderRadius: "12px",
+            color: "#161616",
+            _hover: { borderColor: "#CFCFD6" },
+            _focus: {
+              borderColor: "#A39AF5",
+              boxShadow: "0 0 0 3px rgba(163, 154, 245, 0.18)",
+            },
+          },
+        },
         filled: {
           field: {
-            bg: 'gray.50',
-            border: '2px solid',
-            borderColor: 'transparent',
-            _hover: {
-              bg: 'gray.100',
-              borderColor: 'medical.300',
-            },
+            bg: "#F7F7F9",
+            border: "1px solid #E5E5E5",
+            borderRadius: "12px",
+            _hover: { bg: "#F3F3F6" },
             _focus: {
-              bg: 'white',
-              borderColor: 'medical.500',
-              boxShadow: '0 0 0 1px var(--chakra-colors-medical-500)',
-            }
-          }
-        }
+              bg: "#FFFFFF",
+              borderColor: "#A39AF5",
+              boxShadow: "0 0 0 3px rgba(163, 154, 245, 0.18)",
+            },
+          },
+        },
       },
       defaultProps: {
-        variant: 'filled',
-      }
+        variant: "outline",
+      },
     },
-    MultiSelect: MultiSelectTheme
+    Select: {
+      variants: {
+        outline: {
+          field: {
+            bg: "#FFFFFF",
+            borderColor: "#E5E5E5",
+            borderRadius: "12px",
+            color: "#161616",
+            _focus: {
+              borderColor: "#A39AF5",
+              boxShadow: "0 0 0 3px rgba(163, 154, 245, 0.18)",
+            },
+          },
+        },
+      },
+    },
+    Textarea: {
+      variants: {
+        outline: {
+          bg: "#FFFFFF",
+          borderColor: "#E5E5E5",
+          borderRadius: "12px",
+          color: "#161616",
+          _focus: {
+            borderColor: "#A39AF5",
+            boxShadow: "0 0 0 3px rgba(163, 154, 245, 0.18)",
+          },
+        },
+      },
+    },
+    MultiSelect: MultiSelectTheme,
   },
   styles: {
     global: {
       body: {
-        bg: 'gray.50',
-        color: 'gray.800',
-      }
-    }
-  }
+        bg: "#F1F1F1",
+        color: "#161616",
+        fontFamily: '"Plus Jakarta Sans", Inter, system-ui, sans-serif',
+      },
+    },
+  },
 });
 
 export default theme;

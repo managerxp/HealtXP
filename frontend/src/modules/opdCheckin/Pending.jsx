@@ -138,7 +138,7 @@ const PendingCheckInsTab = ({
         gap="12px"
         align="center"
         bg="white"
-        border="1px solid #e8ecf1"
+        border="1px solid #EFEFEF"
         borderRadius="8px"
         px="14px"
         py="10px"
@@ -154,7 +154,7 @@ const PendingCheckInsTab = ({
           }}
           variant="unstyled"
           fontSize="12.5px"
-          color="#2c3e50"
+          color="#161616"
           _placeholder={{ color: "#b0b8c4" }}
           flex="1"
         />
@@ -164,8 +164,8 @@ const PendingCheckInsTab = ({
             w="16px"
             h="16px"
             borderRadius="4px"
-            bg="#e8ecf1"
-            color="#7f8c9b"
+            bg="#EFEFEF"
+            color="#969696"
             fontSize="10px"
             fontWeight="700"
             display="flex"
@@ -183,10 +183,10 @@ const PendingCheckInsTab = ({
             ×
           </Box>
         )}
-        <Box w="1px" h="20px" bg="#e8ecf1" flexShrink={0} />
+        <Box w="1px" h="20px" bg="#EFEFEF" flexShrink={0} />
         <Text
           fontSize="11px"
-          color="#7f8c9b"
+          color="#969696"
           flexShrink={0}
           whiteSpace="nowrap"
         >
@@ -198,7 +198,7 @@ const PendingCheckInsTab = ({
       {filteredCheckIns.length > 0 ? (
         <Box
           bg="white"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           borderRadius="8px"
           overflow="hidden"
         >
@@ -210,50 +210,50 @@ const PendingCheckInsTab = ({
                   pl="16px"
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                 >
                   Patient
                 </Th>
                 <Th
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                 >
                   Contact
                 </Th>
                 <Th
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                 >
                   Appointment
                 </Th>
                 <Th
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                 >
                   Type
                 </Th>
                 <Th
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                   w="100px"
                   textAlign="center"
                 >
@@ -284,21 +284,21 @@ const PendingCheckInsTab = ({
                             patient.photo_url,
                             getPatientFullName(patient)
                           )}
-                          bg="#1a73e8"
+                          bg="#111111"
                           color="white"
                         />
                         <Box>
                           <Text
                             fontSize="12.5px"
                             fontWeight="500"
-                            color="#2c3e50"
+                            color="#161616"
                             lineHeight="1.3"
                           >
                             {getPatientFullName(patient)}
                           </Text>
                           <Text
                             fontSize="11px"
-                            color="#7f8c9b"
+                            color="#969696"
                             lineHeight="1.3"
                           >
                             UMR {patient.umr_no || patient.patient_id}
@@ -361,7 +361,7 @@ const PendingCheckInsTab = ({
                           <Text
                             fontSize="12px"
                             fontWeight="500"
-                            color="#2c3e50"
+                            color="#161616"
                             lineHeight="1.3"
                           >
                             {appointmentDetails
@@ -370,7 +370,7 @@ const PendingCheckInsTab = ({
                           </Text>
                           <Text
                             fontSize="11px"
-                            color="#7f8c9b"
+                            color="#969696"
                             lineHeight="1.3"
                           >
                             {appointmentDetails
@@ -416,7 +416,7 @@ const PendingCheckInsTab = ({
                         </Flex>
                       ) : (
                         <Flex
-                          bg="#e8f0fe"
+                          bg="#F0EEFE"
                           borderRadius="4px"
                           px="7px"
                           py="2px"
@@ -509,7 +509,7 @@ const PendingCheckInsTab = ({
           align="center"
           py="60px"
           bg="white"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           borderRadius="8px"
         >
           <VStack spacing="12px">
@@ -518,7 +518,7 @@ const PendingCheckInsTab = ({
               h="48px"
               borderRadius="12px"
               bg="#f5f7fa"
-              border="1px solid #e8ecf1"
+              border="1px solid #EFEFEF"
               display="flex"
               alignItems="center"
               justifyContent="center"

@@ -95,9 +95,9 @@ const ItemsSubcategoryMaster = () => {
 
   // Dynamic soft color palette matching Patients.jsx
   const subcategoryColors = [
-    "#1a73e8",
-    "#0d9488",
-    "#7c3aed",
+    "#111111",
+    "#166534",
+    "#4A3FD1",
     "#ea580c",
     "#dc2626",
     "#0284c7",
@@ -412,15 +412,15 @@ const ItemsSubcategoryMaster = () => {
           <Box
             w="24px"
             h="24px"
-            border="2.5px solid #e8ecf1"
-            borderTopColor="#1a73e8"
+            border="2.5px solid #EFEFEF"
+            borderTopColor="#111111"
             borderRadius="50%"
             animation="spin 0.6s linear infinite"
             sx={{
               "@keyframes spin": { to: { transform: "rotate(360deg)" } },
             }}
           />
-          <Text fontSize="12px" color="#7f8c9b">
+          <Text fontSize="12px" color="#969696">
             Loading subcategory records…
           </Text>
         </VStack>
@@ -436,38 +436,38 @@ const ItemsSubcategoryMaster = () => {
         align="center"
         mb="20px"
         pb="16px"
-        borderBottom="1px solid #e8ecf1"
+        borderBottom="1px solid #EFEFEF"
       >
         <Box>
           <Flex align="center" gap="10px" mb="4px">
             <Heading
               fontSize="18px"
               fontWeight="600"
-              color="#2c3e50"
+              color="#161616"
               lineHeight="1.2"
             >
               Items Subcategories
             </Heading>
             <Flex
-              bg="#e8f0fe"
+              bg="#F0EEFE"
               borderRadius="6px"
               px="8px"
               py="2px"
               align="center"
               h="20px"
             >
-              <Text fontSize="11px" fontWeight="600" color="#1a73e8">
+              <Text fontSize="11px" fontWeight="600" color="#111111">
                 {subcategories.length}
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#7f8c9b">
+          <Text fontSize="12px" color="#969696">
             Manage item subcategories and their parent classifications
           </Text>
         </Box>
 
         <Button
-          bg="#1a73e8"
+          bg="#111111"
           color="white"
           size="sm"
           h="32px"
@@ -476,8 +476,8 @@ const ItemsSubcategoryMaster = () => {
           fontSize="12px"
           fontWeight="500"
           leftIcon={<FaPlus fontSize="10px" />}
-          _hover={{ bg: "#1557b0" }}
-          _active={{ bg: "#0d47a1" }}
+          _hover={{ bg: "#262629" }}
+          _active={{ bg: "#111111" }}
           transition="background 0.1s"
           onClick={handleOpenCreate}
           isDisabled={!hospital_id}
@@ -492,7 +492,7 @@ const ItemsSubcategoryMaster = () => {
         gap="12px"
         align="center"
         bg="white"
-        border="1px solid #e8ecf1"
+        border="1px solid #EFEFEF"
         borderRadius="8px"
         px="14px"
         py="10px"
@@ -506,7 +506,7 @@ const ItemsSubcategoryMaster = () => {
           onChange={(e) => setSearchTerm(e.target.value)}
           variant="unstyled"
           fontSize="12.5px"
-          color="#2c3e50"
+          color="#161616"
           _placeholder={{ color: "#b0b8c4" }}
           flex="1"
         />
@@ -516,8 +516,8 @@ const ItemsSubcategoryMaster = () => {
             w="16px"
             h="16px"
             borderRadius="4px"
-            bg="#e8ecf1"
-            color="#7f8c9b"
+            bg="#EFEFEF"
+            color="#969696"
             fontSize="10px"
             fontWeight="700"
             display="flex"
@@ -533,7 +533,7 @@ const ItemsSubcategoryMaster = () => {
             ×
           </Box>
         )}
-        <Box w="1px" h="20px" bg="#e8ecf1" flexShrink={0} />
+        <Box w="1px" h="20px" bg="#EFEFEF" flexShrink={0} />
 
         {/* Category Filter */}
         <Select
@@ -542,11 +542,11 @@ const ItemsSubcategoryMaster = () => {
           h="26px"
           fontSize="11.5px"
           color="#5f6b7a"
-          borderColor="#e8ecf1"
+          borderColor="#EFEFEF"
           borderRadius="6px"
           value={selectedCategoryFilter}
           onChange={(e) => setSelectedCategoryFilter(e.target.value)}
-          _focus={{ borderColor: "#1a73e8" }}
+          _focus={{ borderColor: "#111111" }}
           cursor="pointer"
         >
           <option value="">All Categories</option>
@@ -557,10 +557,10 @@ const ItemsSubcategoryMaster = () => {
           ))}
         </Select>
 
-        <Box w="1px" h="20px" bg="#e8ecf1" flexShrink={0} />
+        <Box w="1px" h="20px" bg="#EFEFEF" flexShrink={0} />
         <Text
           fontSize="11px"
-          color="#7f8c9b"
+          color="#969696"
           flexShrink={0}
           whiteSpace="nowrap"
         >
@@ -572,7 +572,7 @@ const ItemsSubcategoryMaster = () => {
       {filteredSubcategories.length > 0 ? (
         <Box
           bg="white"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           borderRadius="8px"
           overflow="hidden"
         >
@@ -584,50 +584,50 @@ const ItemsSubcategoryMaster = () => {
                   pl="16px"
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                 >
                   Subcategory
                 </Th>
                 <Th
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                 >
                   Parent Category
                 </Th>
                 <Th
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                 >
                   Description
                 </Th>
                 <Th
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                 >
                   Created Date
                 </Th>
                 <Th
                   fontSize="10px"
                   fontWeight="600"
-                  color="#7f8c9b"
+                  color="#969696"
                   textTransform="uppercase"
                   letterSpacing="0.06em"
-                  borderBottom="1px solid #e8ecf1"
+                  borderBottom="1px solid #EFEFEF"
                   w="100px"
                   textAlign="center"
                 >
@@ -643,7 +643,7 @@ const ItemsSubcategoryMaster = () => {
                 return (
                   <Tr
                     key={subcategory.subcategory_id}
-                    _hover={{ bg: "#f8f9fb" }}
+                    _hover={{ bg: "#F1F1F1" }}
                     transition="background 0.1s"
                     borderBottom="1px solid #f0f2f5"
                     cursor="pointer"
@@ -668,12 +668,12 @@ const ItemsSubcategoryMaster = () => {
                           <Text
                             fontSize="12.5px"
                             fontWeight="500"
-                            color="#2c3e50"
+                            color="#161616"
                             lineHeight="1.3"
                           >
                             {subcategory.subcategory_name}
                           </Text>
-                          <Text fontSize="11px" color="#7f8c9b" lineHeight="1.3">
+                          <Text fontSize="11px" color="#969696" lineHeight="1.3">
                             ID #{subcategory.subcategory_id}
                           </Text>
                         </Box>
@@ -683,7 +683,7 @@ const ItemsSubcategoryMaster = () => {
                     {/* Parent Category */}
                     <Td py="10px">
                       <Flex
-                        bg="#e8f0fe"
+                        bg="#F0EEFE"
                         borderRadius="4px"
                         px="7px"
                         py="2px"
@@ -691,8 +691,8 @@ const ItemsSubcategoryMaster = () => {
                         align="center"
                         gap="4px"
                       >
-                        <Box w="3px" h="3px" borderRadius="50%" bg="#1a73e8" />
-                        <Text fontSize="11px" fontWeight="500" color="#1a73e8">
+                        <Box w="3px" h="3px" borderRadius="50%" bg="#111111" />
+                        <Text fontSize="11px" fontWeight="500" color="#111111">
                           {parentCatName}
                         </Text>
                       </Flex>
@@ -729,9 +729,9 @@ const ItemsSubcategoryMaster = () => {
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#7f8c9b"
+                            color="#969696"
                             borderRadius="6px"
-                            _hover={{ bg: "#e8f0fe", color: "#1a73e8" }}
+                            _hover={{ bg: "#F0EEFE", color: "#111111" }}
                             onClick={() => handleOpenView(subcategory)}
                             aria-label="View"
                           />
@@ -744,7 +744,7 @@ const ItemsSubcategoryMaster = () => {
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#7f8c9b"
+                            color="#969696"
                             borderRadius="6px"
                             _hover={{ bg: "#fef3c7", color: "#d97706" }}
                             onClick={() => handleOpenEdit(subcategory)}
@@ -759,7 +759,7 @@ const ItemsSubcategoryMaster = () => {
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#7f8c9b"
+                            color="#969696"
                             borderRadius="6px"
                             _hover={{ bg: "#fef2f2", color: "#dc2626" }}
                             onClick={() => handleOpenDelete(subcategory)}
@@ -781,7 +781,7 @@ const ItemsSubcategoryMaster = () => {
           align="center"
           py="80px"
           bg="white"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           borderRadius="8px"
         >
           <VStack spacing="12px">
@@ -790,7 +790,7 @@ const ItemsSubcategoryMaster = () => {
               h="48px"
               borderRadius="12px"
               bg="#f5f7fa"
-              border="1px solid #e8ecf1"
+              border="1px solid #EFEFEF"
               display="flex"
               alignItems="center"
               justifyContent="center"
@@ -810,7 +810,7 @@ const ItemsSubcategoryMaster = () => {
             {!searchTerm && !selectedCategoryFilter && (
               <Button
                 onClick={handleOpenCreate}
-                bg="#1a73e8"
+                bg="#111111"
                 color="white"
                 size="sm"
                 h="30px"
@@ -819,7 +819,7 @@ const ItemsSubcategoryMaster = () => {
                 fontSize="12px"
                 fontWeight="500"
                 leftIcon={<FaPlus fontSize="10px" />}
-                _hover={{ bg: "#1557b0" }}
+                _hover={{ bg: "#262629" }}
                 mt="8px"
               >
                 New Subcategory
@@ -836,7 +836,7 @@ const ItemsSubcategoryMaster = () => {
           bg="white"
           borderRadius="12px"
           boxShadow="0 16px 48px rgba(0,0,0,0.18)"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           overflow="hidden"
           maxW="560px"
           w="calc(100% - 32px)"
@@ -845,7 +845,7 @@ const ItemsSubcategoryMaster = () => {
           <Flex
             px="20px"
             py="16px"
-            borderBottom="1px solid #e8ecf1"
+            borderBottom="1px solid #EFEFEF"
             align="center"
             gap="12px"
           >
@@ -853,8 +853,8 @@ const ItemsSubcategoryMaster = () => {
               w="36px"
               h="36px"
               borderRadius="8px"
-              bg="#e8f0fe"
-              color="#1a73e8"
+              bg="#F0EEFE"
+              color="#111111"
               align="center"
               justify="center"
               flexShrink={0}
@@ -865,27 +865,27 @@ const ItemsSubcategoryMaster = () => {
               <Text
                 fontSize="15px"
                 fontWeight="600"
-                color="#2c3e50"
+                color="#161616"
                 lineHeight="1.3"
                 noOfLines={1}
               >
                 {selectedSubcategory?.subcategory_name || "Subcategory Details"}
               </Text>
-              <Text fontSize="11.5px" color="#7f8c9b" lineHeight="1.3" mt="2px">
+              <Text fontSize="11.5px" color="#969696" lineHeight="1.3" mt="2px">
                 ID #{selectedSubcategory?.subcategory_id}
               </Text>
             </Box>
 
             {selectedSubcategory && (
               <Flex
-                bg="#e8f0fe"
+                bg="#F0EEFE"
                 borderRadius="4px"
                 px="8px"
                 py="2px"
                 align="center"
                 gap="4px"
               >
-                <Text fontSize="11px" fontWeight="500" color="#1a73e8">
+                <Text fontSize="11px" fontWeight="500" color="#111111">
                   {getCategoryName(selectedSubcategory.category_id)}
                 </Text>
               </Flex>
@@ -897,9 +897,9 @@ const ItemsSubcategoryMaster = () => {
               w="28px"
               h="28px"
               ml="4px"
-              color="#7f8c9b"
+              color="#969696"
               borderRadius="6px"
-              _hover={{ bg: "#f5f7fa", color: "#2c3e50" }}
+              _hover={{ bg: "#f5f7fa", color: "#161616" }}
             />
           </Flex>
 
@@ -912,9 +912,9 @@ const ItemsSubcategoryMaster = () => {
                   gap="18px"
                   px="14px"
                   py="10px"
-                  bg="#f8f9fb"
+                  bg="#F1F1F1"
                   borderRadius="8px"
-                  border="1px solid #e8ecf1"
+                  border="1px solid #EFEFEF"
                   align="center"
                   wrap="wrap"
                 >
@@ -928,7 +928,7 @@ const ItemsSubcategoryMaster = () => {
                     >
                       Category
                     </Text>
-                    <Text fontSize="12px" color="#2c3e50" fontWeight="500">
+                    <Text fontSize="12px" color="#161616" fontWeight="500">
                       {getCategoryName(selectedSubcategory.category_id)}
                     </Text>
                   </Flex>
@@ -943,7 +943,7 @@ const ItemsSubcategoryMaster = () => {
                     >
                       Created
                     </Text>
-                    <Text fontSize="12px" color="#2c3e50" fontWeight="500">
+                    <Text fontSize="12px" color="#161616" fontWeight="500">
                       {formatDate(
                         selectedSubcategory.created_at ||
                           selectedSubcategory.CreatedAt
@@ -962,7 +962,7 @@ const ItemsSubcategoryMaster = () => {
                     letterSpacing="0.08em"
                     mb="6px"
                     pb="6px"
-                    borderBottom="1px solid #e8ecf1"
+                    borderBottom="1px solid #EFEFEF"
                   >
                     Information
                   </Text>
@@ -977,7 +977,7 @@ const ItemsSubcategoryMaster = () => {
                     <Text
                       fontSize="12px"
                       fontWeight="500"
-                      color="#7f8c9b"
+                      color="#969696"
                       flexShrink={0}
                       mr="16px"
                     >
@@ -986,7 +986,7 @@ const ItemsSubcategoryMaster = () => {
                     <Text
                       fontSize="12.5px"
                       fontWeight="500"
-                      color="#2c3e50"
+                      color="#161616"
                       textAlign="right"
                       wordBreak="break-word"
                     >
@@ -1004,7 +1004,7 @@ const ItemsSubcategoryMaster = () => {
                     <Text
                       fontSize="12px"
                       fontWeight="500"
-                      color="#7f8c9b"
+                      color="#969696"
                       flexShrink={0}
                       mr="16px"
                     >
@@ -1013,7 +1013,7 @@ const ItemsSubcategoryMaster = () => {
                     <Text
                       fontSize="12.5px"
                       fontWeight="500"
-                      color="#1a73e8"
+                      color="#111111"
                       textAlign="right"
                     >
                       {getCategoryName(selectedSubcategory.category_id)}
@@ -1030,7 +1030,7 @@ const ItemsSubcategoryMaster = () => {
                     <Text
                       fontSize="12px"
                       fontWeight="500"
-                      color="#7f8c9b"
+                      color="#969696"
                       flexShrink={0}
                       mr="16px"
                     >
@@ -1039,7 +1039,7 @@ const ItemsSubcategoryMaster = () => {
                     <Text
                       fontSize="12.5px"
                       fontWeight="400"
-                      color="#2c3e50"
+                      color="#161616"
                       textAlign="right"
                       wordBreak="break-word"
                       maxW="340px"
@@ -1058,7 +1058,7 @@ const ItemsSubcategoryMaster = () => {
                     <Text
                       fontSize="12px"
                       fontWeight="500"
-                      color="#7f8c9b"
+                      color="#969696"
                       flexShrink={0}
                       mr="16px"
                     >
@@ -1067,7 +1067,7 @@ const ItemsSubcategoryMaster = () => {
                     <Text
                       fontSize="12.5px"
                       fontWeight="400"
-                      color="#2c3e50"
+                      color="#161616"
                       textAlign="right"
                     >
                       #{selectedSubcategory.subcategory_id}
@@ -1082,7 +1082,7 @@ const ItemsSubcategoryMaster = () => {
           <Flex
             px="20px"
             py="12px"
-            borderTop="1px solid #e8ecf1"
+            borderTop="1px solid #EFEFEF"
             justify="flex-end"
             gap="8px"
           >
@@ -1102,7 +1102,7 @@ const ItemsSubcategoryMaster = () => {
               Close
             </Button>
             <Button
-              bg="#1a73e8"
+              bg="#111111"
               color="white"
               size="sm"
               h="30px"
@@ -1111,8 +1111,8 @@ const ItemsSubcategoryMaster = () => {
               fontSize="12px"
               fontWeight="500"
               leftIcon={<FaEdit fontSize="11px" />}
-              _hover={{ bg: "#1557b0" }}
-              _active={{ bg: "#0d47a1" }}
+              _hover={{ bg: "#262629" }}
+              _active={{ bg: "#111111" }}
               onClick={() => handleOpenEdit(selectedSubcategory)}
             >
               Edit Subcategory
@@ -1128,7 +1128,7 @@ const ItemsSubcategoryMaster = () => {
           bg="white"
           borderRadius="12px"
           boxShadow="0 16px 48px rgba(0,0,0,0.18)"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           overflow="hidden"
           maxW="500px"
           w="calc(100% - 32px)"
@@ -1137,11 +1137,11 @@ const ItemsSubcategoryMaster = () => {
           <Flex
             px="20px"
             py="14px"
-            borderBottom="1px solid #e8ecf1"
+            borderBottom="1px solid #EFEFEF"
             align="center"
             justify="space-between"
           >
-            <Text fontSize="14px" fontWeight="600" color="#2c3e50">
+            <Text fontSize="14px" fontWeight="600" color="#161616">
               {isEditing ? "Edit Subcategory" : "New Subcategory"}
             </Text>
             <ModalCloseButton
@@ -1149,9 +1149,9 @@ const ItemsSubcategoryMaster = () => {
               size="sm"
               w="26px"
               h="26px"
-              color="#7f8c9b"
+              color="#969696"
               borderRadius="6px"
-              _hover={{ bg: "#f5f7fa", color: "#2c3e50" }}
+              _hover={{ bg: "#f5f7fa", color: "#161616" }}
             />
           </Flex>
 
@@ -1179,8 +1179,8 @@ const ItemsSubcategoryMaster = () => {
                   borderRadius="6px"
                   borderColor={formErrors.category_id ? "#e53e3e" : "#d0d5dd"}
                   _focus={{
-                    borderColor: "#1a73e8",
-                    boxShadow: "0 0 0 1px #1a73e8",
+                    borderColor: "#111111",
+                    boxShadow: "0 0 0 1px #111111",
                   }}
                   cursor="pointer"
                 >
@@ -1225,8 +1225,8 @@ const ItemsSubcategoryMaster = () => {
                   }
                   _placeholder={{ color: "#b0b8c4" }}
                   _focus={{
-                    borderColor: "#1a73e8",
-                    boxShadow: "0 0 0 1px #1a73e8",
+                    borderColor: "#111111",
+                    boxShadow: "0 0 0 1px #111111",
                   }}
                   maxLength={150}
                 />
@@ -1267,8 +1267,8 @@ const ItemsSubcategoryMaster = () => {
                   rows={3}
                   _placeholder={{ color: "#b0b8c4" }}
                   _focus={{
-                    borderColor: "#1a73e8",
-                    boxShadow: "0 0 0 1px #1a73e8",
+                    borderColor: "#111111",
+                    boxShadow: "0 0 0 1px #111111",
                   }}
                 />
               </FormControl>
@@ -1279,7 +1279,7 @@ const ItemsSubcategoryMaster = () => {
           <Flex
             px="20px"
             py="12px"
-            borderTop="1px solid #e8ecf1"
+            borderTop="1px solid #EFEFEF"
             justify="flex-end"
             gap="8px"
           >
@@ -1299,7 +1299,7 @@ const ItemsSubcategoryMaster = () => {
               Cancel
             </Button>
             <Button
-              bg="#1a73e8"
+              bg="#111111"
               color="white"
               size="sm"
               h="30px"
@@ -1307,8 +1307,8 @@ const ItemsSubcategoryMaster = () => {
               borderRadius="6px"
               fontSize="12px"
               fontWeight="500"
-              _hover={{ bg: "#1557b0" }}
-              _active={{ bg: "#0d47a1" }}
+              _hover={{ bg: "#262629" }}
+              _active={{ bg: "#111111" }}
               onClick={handleSaveSubcategory}
               isLoading={formLoading}
             >
@@ -1328,12 +1328,12 @@ const ItemsSubcategoryMaster = () => {
           <AlertDialogContent
             borderRadius="10px"
             boxShadow="0 8px 32px rgba(0,0,0,0.12)"
-            border="1px solid #e8ecf1"
+            border="1px solid #EFEFEF"
           >
             <AlertDialogHeader
               fontSize="13px"
               fontWeight="600"
-              color="#2c3e50"
+              color="#161616"
               pb="8px"
             >
               Delete Subcategory

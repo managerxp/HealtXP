@@ -569,14 +569,14 @@ const ItemSpecsTemplateFieldsPage = () => {
 
   const inputStyles = {
     bg: "#fafbfc",
-    border: "1px solid #e8ecf1",
+    border: "1px solid #EFEFEF",
     borderRadius: "6px",
     fontSize: "12.5px",
-    color: "#2c3e50",
+    color: "#161616",
     h: "34px",
     _hover: { borderColor: "#d0d5dd" },
     _focus: {
-      borderColor: "#1a73e8",
+      borderColor: "#111111",
       boxShadow: "0 0 0 2px rgba(26,115,232,0.12)",
       bg: "white",
     },
@@ -590,38 +590,38 @@ const ItemSpecsTemplateFieldsPage = () => {
         align="center"
         mb="16px"
         pb="16px"
-        borderBottom="1px solid #e8ecf1"
+        borderBottom="1px solid #EFEFEF"
       >
         <Box>
           <Flex align="center" gap="10px" mb="4px">
             <Heading
               fontSize="18px"
               fontWeight="600"
-              color="#2c3e50"
+              color="#161616"
               lineHeight="1.2"
             >
               Template Fields
             </Heading>
             <Flex
-              bg="#e8f0fe"
+              bg="#F0EEFE"
               borderRadius="6px"
               px="8px"
               py="2px"
               align="center"
               h="20px"
             >
-              <Text fontSize="11px" fontWeight="600" color="#1a73e8">
+              <Text fontSize="11px" fontWeight="600" color="#111111">
                 {templateFields.length} Mappings
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#7f8c9b">
+          <Text fontSize="12px" color="#969696">
             Configure, group, and map specification parameters to item templates
           </Text>
         </Box>
 
         <Button
-          bg="#1a73e8"
+          bg="#111111"
           color="white"
           size="sm"
           h="32px"
@@ -630,8 +630,8 @@ const ItemSpecsTemplateFieldsPage = () => {
           fontSize="12px"
           fontWeight="500"
           leftIcon={<FaPlus fontSize="10px" />}
-          _hover={{ bg: "#1557b0" }}
-          _active={{ bg: "#0d47a1" }}
+          _hover={{ bg: "#262629" }}
+          _active={{ bg: "#111111" }}
           transition="background 0.1s"
           onClick={() => handleOpenAddMultiple()}
           isDisabled={templates.length === 0}
@@ -652,7 +652,7 @@ const ItemSpecsTemplateFieldsPage = () => {
         <GridItem>
           <Flex
             bg="white"
-            border="1px solid #e8ecf1"
+            border="1px solid #EFEFEF"
             borderRadius="8px"
             p="12px 14px"
             align="center"
@@ -660,15 +660,15 @@ const ItemSpecsTemplateFieldsPage = () => {
           >
             <Avatar
               size="sm"
-              bg="#e8f0fe"
-              color="#1a73e8"
+              bg="#F0EEFE"
+              color="#111111"
               icon={<FaLayerGroup fontSize="13px" />}
             />
             <Box minW="0">
-              <Text fontSize="11px" color="#7f8c9b" fontWeight="500">
+              <Text fontSize="11px" color="#969696" fontWeight="500">
                 Total Templates
               </Text>
-              <Text fontSize="18px" fontWeight="700" color="#2c3e50" lineHeight="1.2">
+              <Text fontSize="18px" fontWeight="700" color="#161616" lineHeight="1.2">
                 {templates.length}
               </Text>
             </Box>
@@ -678,7 +678,7 @@ const ItemSpecsTemplateFieldsPage = () => {
         <GridItem>
           <Flex
             bg="white"
-            border="1px solid #e8ecf1"
+            border="1px solid #EFEFEF"
             borderRadius="8px"
             p="12px 14px"
             align="center"
@@ -691,10 +691,10 @@ const ItemSpecsTemplateFieldsPage = () => {
               icon={<FaCheck fontSize="13px" />}
             />
             <Box minW="0">
-              <Text fontSize="11px" color="#7f8c9b" fontWeight="500">
+              <Text fontSize="11px" color="#969696" fontWeight="500">
                 Templates Configured
               </Text>
-              <Text fontSize="18px" fontWeight="700" color="#2c3e50" lineHeight="1.2">
+              <Text fontSize="18px" fontWeight="700" color="#161616" lineHeight="1.2">
                 {templatesWithFieldsCount}
               </Text>
             </Box>
@@ -704,7 +704,7 @@ const ItemSpecsTemplateFieldsPage = () => {
         <GridItem>
           <Flex
             bg="white"
-            border="1px solid #e8ecf1"
+            border="1px solid #EFEFEF"
             borderRadius="8px"
             p="12px 14px"
             align="center"
@@ -717,10 +717,10 @@ const ItemSpecsTemplateFieldsPage = () => {
               icon={<FaExclamationCircle fontSize="13px" />}
             />
             <Box minW="0">
-              <Text fontSize="11px" color="#7f8c9b" fontWeight="500">
+              <Text fontSize="11px" color="#969696" fontWeight="500">
                 Unmapped Templates
               </Text>
-              <Text fontSize="18px" fontWeight="700" color="#2c3e50" lineHeight="1.2">
+              <Text fontSize="18px" fontWeight="700" color="#161616" lineHeight="1.2">
                 {Math.max(0, templates.length - templatesWithFieldsCount)}
               </Text>
             </Box>
@@ -730,7 +730,7 @@ const ItemSpecsTemplateFieldsPage = () => {
         <GridItem>
           <Flex
             bg="white"
-            border="1px solid #e8ecf1"
+            border="1px solid #EFEFEF"
             borderRadius="8px"
             p="12px 14px"
             align="center"
@@ -743,10 +743,10 @@ const ItemSpecsTemplateFieldsPage = () => {
               icon={<FaSlidersH fontSize="13px" />}
             />
             <Box minW="0">
-              <Text fontSize="11px" color="#7f8c9b" fontWeight="500">
+              <Text fontSize="11px" color="#969696" fontWeight="500">
                 Mapped Parameters
               </Text>
-              <Text fontSize="18px" fontWeight="700" color="#2c3e50" lineHeight="1.2">
+              <Text fontSize="18px" fontWeight="700" color="#161616" lineHeight="1.2">
                 {templateFields.length}
               </Text>
             </Box>
@@ -760,7 +760,7 @@ const ItemSpecsTemplateFieldsPage = () => {
         gap="10px"
         align="center"
         bg="white"
-        border="1px solid #e8ecf1"
+        border="1px solid #EFEFEF"
         borderRadius="8px"
         px="14px"
         py="10px"
@@ -770,7 +770,7 @@ const ItemSpecsTemplateFieldsPage = () => {
         <HStack spacing="12px" wrap="wrap" flex="1" minW="280px">
           {/* Template Selector dropdown */}
           <Flex align="center" gap="8px" minW="220px">
-            <Icon as={FaFilter} fontSize="11px" color="#7f8c9b" />
+            <Icon as={FaFilter} fontSize="11px" color="#969696" />
             <Text fontSize="11.5px" fontWeight="600" color="#5f6b7a" whiteSpace="nowrap">
               Template:
             </Text>
@@ -783,11 +783,11 @@ const ItemSpecsTemplateFieldsPage = () => {
                 setTablePage(1);
               }}
               borderRadius="6px"
-              borderColor="#e8ecf1"
+              borderColor="#EFEFEF"
               fontSize="12px"
-              color="#2c3e50"
+              color="#161616"
               fontWeight="500"
-              _focus={{ borderColor: "#1a73e8" }}
+              _focus={{ borderColor: "#111111" }}
               bg="#fafbfc"
               maxW="220px"
             >
@@ -800,7 +800,7 @@ const ItemSpecsTemplateFieldsPage = () => {
             </Select>
           </Flex>
 
-          <Box w="1px" h="20px" bg="#e8ecf1" display={{ base: "none", md: "block" }} />
+          <Box w="1px" h="20px" bg="#EFEFEF" display={{ base: "none", md: "block" }} />
 
           {/* Search input */}
           <Flex align="center" gap="8px" flex="1" minW="200px">
@@ -813,7 +813,7 @@ const ItemSpecsTemplateFieldsPage = () => {
               onChange={(e) => setSearchTerm(e.target.value)}
               variant="unstyled"
               fontSize="12.5px"
-              color="#2c3e50"
+              color="#161616"
               _placeholder={{ color: "#b0b8c4" }}
             />
 
@@ -823,8 +823,8 @@ const ItemSpecsTemplateFieldsPage = () => {
                 w="16px"
                 h="16px"
                 borderRadius="4px"
-                bg="#e8ecf1"
-                color="#7f8c9b"
+                bg="#EFEFEF"
+                color="#969696"
                 fontSize="10px"
                 fontWeight="700"
                 display="flex"
@@ -853,12 +853,12 @@ const ItemSpecsTemplateFieldsPage = () => {
                   h="26px"
                   px="8px"
                   variant="outline"
-                  borderColor="#e8ecf1"
+                  borderColor="#EFEFEF"
                   color="#5f6b7a"
                   fontSize="11px"
                   leftIcon={<FaExpandAlt fontSize="9px" />}
                   onClick={handleExpandAll}
-                  _hover={{ bg: "#f8f9fb", borderColor: "#d0d5dd" }}
+                  _hover={{ bg: "#F1F1F1", borderColor: "#d0d5dd" }}
                 >
                   Expand All
                 </Button>
@@ -869,12 +869,12 @@ const ItemSpecsTemplateFieldsPage = () => {
                   h="26px"
                   px="8px"
                   variant="outline"
-                  borderColor="#e8ecf1"
+                  borderColor="#EFEFEF"
                   color="#5f6b7a"
                   fontSize="11px"
                   leftIcon={<FaCompressAlt fontSize="9px" />}
                   onClick={handleCollapseAll}
-                  _hover={{ bg: "#f8f9fb", borderColor: "#d0d5dd" }}
+                  _hover={{ bg: "#F1F1F1", borderColor: "#d0d5dd" }}
                 >
                   Collapse All
                 </Button>
@@ -890,7 +890,7 @@ const ItemSpecsTemplateFieldsPage = () => {
             bg="#f1f5f9"
             p="2px"
             borderRadius="6px"
-            borderColor="#e2e8f0"
+            borderColor="#E5E5E5"
           >
             <Button
               h="24px"
@@ -898,7 +898,7 @@ const ItemSpecsTemplateFieldsPage = () => {
               fontSize="11px"
               borderRadius="4px"
               bg={viewMode === "accordion" ? "white" : "transparent"}
-              color={viewMode === "accordion" ? "#1a73e8" : "#64748b"}
+              color={viewMode === "accordion" ? "#111111" : "#969696"}
               boxShadow={viewMode === "accordion" ? "0 1px 2px rgba(0,0,0,0.06)" : "none"}
               border="none"
               fontWeight={viewMode === "accordion" ? "600" : "500"}
@@ -913,7 +913,7 @@ const ItemSpecsTemplateFieldsPage = () => {
               fontSize="11px"
               borderRadius="4px"
               bg={viewMode === "table" ? "white" : "transparent"}
-              color={viewMode === "table" ? "#1a73e8" : "#64748b"}
+              color={viewMode === "table" ? "#111111" : "#969696"}
               boxShadow={viewMode === "table" ? "0 1px 2px rgba(0,0,0,0.06)" : "none"}
               border="none"
               fontWeight={viewMode === "table" ? "600" : "500"}
@@ -932,7 +932,7 @@ const ItemSpecsTemplateFieldsPage = () => {
           mb="14px"
           px="14px"
           py="8px"
-          bg="#e8f0fe"
+          bg="#F0EEFE"
           border="1px solid #d2e3fc"
           borderRadius="6px"
           align="center"
@@ -941,11 +941,11 @@ const ItemSpecsTemplateFieldsPage = () => {
           gap="8px"
         >
           <HStack spacing="8px">
-            <Icon as={FaLayerGroup} color="#1a73e8" fontSize="12px" />
-            <Text fontSize="12px" fontWeight="600" color="#1a73e8">
+            <Icon as={FaLayerGroup} color="#111111" fontSize="12px" />
+            <Text fontSize="12px" fontWeight="600" color="#111111">
               Filtering by Template: {getActiveTemplateName()}
             </Text>
-            <Badge bg="white" color="#1a73e8" borderRadius="4px" fontSize="10.5px">
+            <Badge bg="white" color="#111111" borderRadius="4px" fontSize="10.5px">
               {(templateFieldsMap[String(selectedTemplateId)] || []).length} Parameters
             </Badge>
           </HStack>
@@ -953,7 +953,7 @@ const ItemSpecsTemplateFieldsPage = () => {
             size="xs"
             h="22px"
             variant="link"
-            color="#1a73e8"
+            color="#111111"
             fontSize="11.5px"
             onClick={() => setSelectedTemplateId("all")}
           >
@@ -969,15 +969,15 @@ const ItemSpecsTemplateFieldsPage = () => {
             <Box
               w="26px"
               h="26px"
-              border="2.5px solid #e8ecf1"
-              borderTopColor="#1a73e8"
+              border="2.5px solid #EFEFEF"
+              borderTopColor="#111111"
               borderRadius="50%"
               animation="spin 0.6s linear infinite"
               sx={{
                 "@keyframes spin": { to: { transform: "rotate(360deg)" } },
               }}
             />
-            <Text fontSize="12px" color="#7f8c9b">
+            <Text fontSize="12px" color="#969696">
               Loading template fields…
             </Text>
           </VStack>
@@ -1003,7 +1003,7 @@ const ItemSpecsTemplateFieldsPage = () => {
                 <AccordionItem
                   key={tpl.id}
                   border="1px solid"
-                  borderColor={isExpanded ? "#b9d5fd" : "#e8ecf1"}
+                  borderColor={isExpanded ? "#b9d5fd" : "#EFEFEF"}
                   borderRadius="10px"
                   bg="white"
                   mb="12px"
@@ -1021,7 +1021,7 @@ const ItemSpecsTemplateFieldsPage = () => {
                       px="16px"
                       py="12px"
                       bg={isExpanded ? "#f8fbff" : "white"}
-                      _hover={{ bg: isExpanded ? "#f0f7ff" : "#f8f9fb" }}
+                      _hover={{ bg: isExpanded ? "#F0EEFE" : "#F1F1F1" }}
                       transition="background 0.15s"
                     >
                       <Flex
@@ -1034,7 +1034,7 @@ const ItemSpecsTemplateFieldsPage = () => {
                       >
                         <Avatar
                           size="sm"
-                          bg={hasFields ? "#1a73e8" : "#94a3b8"}
+                          bg={hasFields ? "#111111" : "#94a3b8"}
                           color="white"
                           icon={<FaLayerGroup fontSize="12px" />}
                         />
@@ -1044,7 +1044,7 @@ const ItemSpecsTemplateFieldsPage = () => {
                             <Text
                               fontSize="13.5px"
                               fontWeight="600"
-                              color="#2c3e50"
+                              color="#161616"
                               lineHeight="1.3"
                             >
                               {tpl.template_name}
@@ -1053,7 +1053,7 @@ const ItemSpecsTemplateFieldsPage = () => {
                             <Tag
                               size="sm"
                               bg="#f1f5f9"
-                              color="#64748b"
+                              color="#969696"
                               fontSize="10.5px"
                               fontFamily="mono"
                               h="20px"
@@ -1063,8 +1063,8 @@ const ItemSpecsTemplateFieldsPage = () => {
 
                             {hasFields ? (
                               <Badge
-                                bg="#e8f0fe"
-                                color="#1a73e8"
+                                bg="#F0EEFE"
+                                color="#111111"
                                 borderRadius="full"
                                 px="8px"
                                 py="2px"
@@ -1113,13 +1113,13 @@ const ItemSpecsTemplateFieldsPage = () => {
                             size="xs"
                             h="26px"
                             px="10px"
-                            bg="#e8f0fe"
-                            color="#1a73e8"
+                            bg="#F0EEFE"
+                            color="#111111"
                             borderRadius="6px"
                             fontSize="11px"
                             fontWeight="600"
                             leftIcon={<FaPlus fontSize="9px" />}
-                            _hover={{ bg: "#1a73e8", color: "white" }}
+                            _hover={{ bg: "#111111", color: "white" }}
                             transition="all 0.15s"
                             onClick={() => handleOpenAddMultiple(tpl.id)}
                           >
@@ -1127,12 +1127,12 @@ const ItemSpecsTemplateFieldsPage = () => {
                           </Button>
                         </Box>
 
-                        <AccordionIcon color="#64748b" fontSize="14px" />
+                        <AccordionIcon color="#969696" fontSize="14px" />
                       </Flex>
                     </AccordionButton>
                   </h2>
 
-                  <AccordionPanel px="0" py="0" borderTop="1px solid #e8ecf1">
+                  <AccordionPanel px="0" py="0" borderTop="1px solid #EFEFEF">
                     {hasFields ? (
                       <Box>
                         <Table variant="simple" size="sm">
@@ -1144,10 +1144,10 @@ const ItemSpecsTemplateFieldsPage = () => {
                                 pl="16px"
                                 fontSize="10px"
                                 fontWeight="600"
-                                color="#7f8c9b"
+                                color="#969696"
                                 textTransform="uppercase"
                                 letterSpacing="0.06em"
-                                borderBottom="1px solid #e8ecf1"
+                                borderBottom="1px solid #EFEFEF"
                               >
                                 #
                               </Th>
@@ -1155,10 +1155,10 @@ const ItemSpecsTemplateFieldsPage = () => {
                                 py="9px"
                                 fontSize="10px"
                                 fontWeight="600"
-                                color="#7f8c9b"
+                                color="#969696"
                                 textTransform="uppercase"
                                 letterSpacing="0.06em"
-                                borderBottom="1px solid #e8ecf1"
+                                borderBottom="1px solid #EFEFEF"
                               >
                                 Parameter Name
                               </Th>
@@ -1167,10 +1167,10 @@ const ItemSpecsTemplateFieldsPage = () => {
                                 py="9px"
                                 fontSize="10px"
                                 fontWeight="600"
-                                color="#7f8c9b"
+                                color="#969696"
                                 textTransform="uppercase"
                                 letterSpacing="0.06em"
-                                borderBottom="1px solid #e8ecf1"
+                                borderBottom="1px solid #EFEFEF"
                               >
                                 Unit
                               </Th>
@@ -1178,10 +1178,10 @@ const ItemSpecsTemplateFieldsPage = () => {
                                 py="9px"
                                 fontSize="10px"
                                 fontWeight="600"
-                                color="#7f8c9b"
+                                color="#969696"
                                 textTransform="uppercase"
                                 letterSpacing="0.06em"
-                                borderBottom="1px solid #e8ecf1"
+                                borderBottom="1px solid #EFEFEF"
                               >
                                 Description
                               </Th>
@@ -1190,10 +1190,10 @@ const ItemSpecsTemplateFieldsPage = () => {
                                 py="9px"
                                 fontSize="10px"
                                 fontWeight="600"
-                                color="#7f8c9b"
+                                color="#969696"
                                 textTransform="uppercase"
                                 letterSpacing="0.06em"
-                                borderBottom="1px solid #e8ecf1"
+                                borderBottom="1px solid #EFEFEF"
                               >
                                 Mapped Date
                               </Th>
@@ -1202,10 +1202,10 @@ const ItemSpecsTemplateFieldsPage = () => {
                                 py="9px"
                                 fontSize="10px"
                                 fontWeight="600"
-                                color="#7f8c9b"
+                                color="#969696"
                                 textTransform="uppercase"
                                 letterSpacing="0.06em"
-                                borderBottom="1px solid #e8ecf1"
+                                borderBottom="1px solid #EFEFEF"
                                 textAlign="center"
                               >
                                 Actions
@@ -1216,7 +1216,7 @@ const ItemSpecsTemplateFieldsPage = () => {
                             {fieldsToShow.map((tf, fIdx) => (
                               <Tr
                                 key={tf.id}
-                                _hover={{ bg: "#f8f9fb" }}
+                                _hover={{ bg: "#F1F1F1" }}
                                 transition="background 0.1s"
                                 borderBottom="1px solid #f0f2f5"
                                 cursor="pointer"
@@ -1238,7 +1238,7 @@ const ItemSpecsTemplateFieldsPage = () => {
                                   <HStack spacing="8px">
                                     <Avatar
                                       size="xs"
-                                      bg="#0d9488"
+                                      bg="#166534"
                                       color="white"
                                       icon={<FaSlidersH fontSize="9px" />}
                                     />
@@ -1246,7 +1246,7 @@ const ItemSpecsTemplateFieldsPage = () => {
                                       <Text
                                         fontSize="12.5px"
                                         fontWeight="500"
-                                        color="#2c3e50"
+                                        color="#161616"
                                         lineHeight="1.3"
                                         noOfLines={1}
                                       >
@@ -1254,7 +1254,7 @@ const ItemSpecsTemplateFieldsPage = () => {
                                       </Text>
                                       <Text
                                         fontSize="10.5px"
-                                        color="#7f8c9b"
+                                        color="#969696"
                                         lineHeight="1.2"
                                         fontFamily="mono"
                                       >
@@ -1269,7 +1269,7 @@ const ItemSpecsTemplateFieldsPage = () => {
                                   <Tag
                                     size="sm"
                                     bg="#f1f5f9"
-                                    border="1px solid #e2e8f0"
+                                    border="1px solid #E5E5E5"
                                     color="#0f172a"
                                     fontFamily="mono"
                                     fontSize="11px"
@@ -1317,9 +1317,9 @@ const ItemSpecsTemplateFieldsPage = () => {
                                         h="26px"
                                         minW="26px"
                                         variant="ghost"
-                                        color="#7f8c9b"
+                                        color="#969696"
                                         borderRadius="5px"
-                                        _hover={{ bg: "#e8f0fe", color: "#1a73e8" }}
+                                        _hover={{ bg: "#F0EEFE", color: "#111111" }}
                                         onClick={() => handleViewField(tf)}
                                         aria-label="View Details"
                                       />
@@ -1333,7 +1333,7 @@ const ItemSpecsTemplateFieldsPage = () => {
                                         h="26px"
                                         minW="26px"
                                         variant="ghost"
-                                        color="#7f8c9b"
+                                        color="#969696"
                                         borderRadius="5px"
                                         _hover={{ bg: "#fef3c7", color: "#d97706" }}
                                         onClick={() => handleOpenEdit(tf)}
@@ -1349,7 +1349,7 @@ const ItemSpecsTemplateFieldsPage = () => {
                                         h="26px"
                                         minW="26px"
                                         variant="ghost"
-                                        color="#7f8c9b"
+                                        color="#969696"
                                         borderRadius="5px"
                                         _hover={{ bg: "#fef2f2", color: "#dc2626" }}
                                         onClick={() => handleConfirmDelete(tf)}
@@ -1372,7 +1372,7 @@ const ItemSpecsTemplateFieldsPage = () => {
                           justify="space-between"
                           align="center"
                         >
-                          <Text fontSize="11px" color="#7f8c9b">
+                          <Text fontSize="11px" color="#969696">
                             {fieldsToShow.length} parameter
                             {fieldsToShow.length === 1 ? "" : "s"} shown
                             {fieldsToShow.length !== allFields.length &&
@@ -1383,7 +1383,7 @@ const ItemSpecsTemplateFieldsPage = () => {
                             h="24px"
                             px="8px"
                             variant="link"
-                            color="#1a73e8"
+                            color="#111111"
                             fontSize="11.5px"
                             fontWeight="500"
                             leftIcon={<FaPlus fontSize="9px" />}
@@ -1435,13 +1435,13 @@ const ItemSpecsTemplateFieldsPage = () => {
                           size="xs"
                           h="26px"
                           px="12px"
-                          bg="#1a73e8"
+                          bg="#111111"
                           color="white"
                           borderRadius="6px"
                           fontSize="11.5px"
                           fontWeight="500"
                           leftIcon={<FaPlus fontSize="9px" />}
-                          _hover={{ bg: "#1557b0" }}
+                          _hover={{ bg: "#262629" }}
                           onClick={() => handleOpenAddMultiple(tpl.id)}
                         >
                           Add Parameters to this Template
@@ -1460,7 +1460,7 @@ const ItemSpecsTemplateFieldsPage = () => {
             align="center"
             py="70px"
             bg="white"
-            border="1px solid #e8ecf1"
+            border="1px solid #EFEFEF"
             borderRadius="8px"
           >
             <VStack spacing="12px">
@@ -1469,7 +1469,7 @@ const ItemSpecsTemplateFieldsPage = () => {
                 h="48px"
                 borderRadius="12px"
                 bg="#f5f7fa"
-                border="1px solid #e8ecf1"
+                border="1px solid #EFEFEF"
                 display="flex"
                 alignItems="center"
                 justifyContent="center"
@@ -1495,14 +1495,14 @@ const ItemSpecsTemplateFieldsPage = () => {
                   px="12px"
                   variant="outline"
                   borderColor="#d0d5dd"
-                  color="#1a73e8"
+                  color="#111111"
                   onClick={() => setSearchTerm("")}
                 >
                   Clear Search
                 </Button>
               ) : (
                 <Button
-                  bg="#1a73e8"
+                  bg="#111111"
                   color="white"
                   size="sm"
                   h="30px"
@@ -1511,7 +1511,7 @@ const ItemSpecsTemplateFieldsPage = () => {
                   fontSize="12px"
                   fontWeight="500"
                   leftIcon={<FaPlus fontSize="10px" />}
-                  _hover={{ bg: "#1557b0" }}
+                  _hover={{ bg: "#262629" }}
                   mt="8px"
                   onClick={() => handleOpenAddMultiple()}
                   isDisabled={templates.length === 0}
@@ -1529,7 +1529,7 @@ const ItemSpecsTemplateFieldsPage = () => {
         filteredTableFields.length > 0 ? (
           <Box
             bg="white"
-            border="1px solid #e8ecf1"
+            border="1px solid #EFEFEF"
             borderRadius="8px"
             overflow="hidden"
           >
@@ -1541,20 +1541,20 @@ const ItemSpecsTemplateFieldsPage = () => {
                     pl="16px"
                     fontSize="10px"
                     fontWeight="600"
-                    color="#7f8c9b"
+                    color="#969696"
                     textTransform="uppercase"
                     letterSpacing="0.06em"
-                    borderBottom="1px solid #e8ecf1"
+                    borderBottom="1px solid #EFEFEF"
                   >
                     Parameter Name
                   </Th>
                   <Th
                     fontSize="10px"
                     fontWeight="600"
-                    color="#7f8c9b"
+                    color="#969696"
                     textTransform="uppercase"
                     letterSpacing="0.06em"
-                    borderBottom="1px solid #e8ecf1"
+                    borderBottom="1px solid #EFEFEF"
                     w="120px"
                   >
                     Unit
@@ -1562,10 +1562,10 @@ const ItemSpecsTemplateFieldsPage = () => {
                   <Th
                     fontSize="10px"
                     fontWeight="600"
-                    color="#7f8c9b"
+                    color="#969696"
                     textTransform="uppercase"
                     letterSpacing="0.06em"
-                    borderBottom="1px solid #e8ecf1"
+                    borderBottom="1px solid #EFEFEF"
                     w="240px"
                   >
                     Template
@@ -1573,20 +1573,20 @@ const ItemSpecsTemplateFieldsPage = () => {
                   <Th
                     fontSize="10px"
                     fontWeight="600"
-                    color="#7f8c9b"
+                    color="#969696"
                     textTransform="uppercase"
                     letterSpacing="0.06em"
-                    borderBottom="1px solid #e8ecf1"
+                    borderBottom="1px solid #EFEFEF"
                   >
                     Description
                   </Th>
                   <Th
                     fontSize="10px"
                     fontWeight="600"
-                    color="#7f8c9b"
+                    color="#969696"
                     textTransform="uppercase"
                     letterSpacing="0.06em"
-                    borderBottom="1px solid #e8ecf1"
+                    borderBottom="1px solid #EFEFEF"
                     w="120px"
                   >
                     Mapped Date
@@ -1594,10 +1594,10 @@ const ItemSpecsTemplateFieldsPage = () => {
                   <Th
                     fontSize="10px"
                     fontWeight="600"
-                    color="#7f8c9b"
+                    color="#969696"
                     textTransform="uppercase"
                     letterSpacing="0.06em"
-                    borderBottom="1px solid #e8ecf1"
+                    borderBottom="1px solid #EFEFEF"
                     w="110px"
                     textAlign="center"
                   >
@@ -1609,7 +1609,7 @@ const ItemSpecsTemplateFieldsPage = () => {
                 {currentTableFields.map((tf) => (
                   <Tr
                     key={tf.id}
-                    _hover={{ bg: "#f8f9fb" }}
+                    _hover={{ bg: "#F1F1F1" }}
                     transition="background 0.1s"
                     borderBottom="1px solid #f0f2f5"
                     cursor="pointer"
@@ -1619,7 +1619,7 @@ const ItemSpecsTemplateFieldsPage = () => {
                       <HStack spacing="10px">
                         <Avatar
                           size="sm"
-                          bg="#0d9488"
+                          bg="#166534"
                           color="white"
                           fontWeight="600"
                           fontSize="11px"
@@ -1629,7 +1629,7 @@ const ItemSpecsTemplateFieldsPage = () => {
                           <Text
                             fontSize="12.5px"
                             fontWeight="500"
-                            color="#2c3e50"
+                            color="#161616"
                             lineHeight="1.3"
                             noOfLines={1}
                           >
@@ -1637,7 +1637,7 @@ const ItemSpecsTemplateFieldsPage = () => {
                           </Text>
                           <Text
                             fontSize="11px"
-                            color="#7f8c9b"
+                            color="#969696"
                             lineHeight="1.3"
                             fontFamily="mono"
                           >
@@ -1650,7 +1650,7 @@ const ItemSpecsTemplateFieldsPage = () => {
                     <Td py="10px">
                       <Flex
                         bg="#f1f5f9"
-                        border="1px solid #e2e8f0"
+                        border="1px solid #E5E5E5"
                         borderRadius="4px"
                         px="8px"
                         py="2px"
@@ -1670,8 +1670,8 @@ const ItemSpecsTemplateFieldsPage = () => {
 
                     <Td py="10px">
                       <Badge
-                        bg="#e8f0fe"
-                        color="#1a73e8"
+                        bg="#F0EEFE"
+                        color="#111111"
                         borderRadius="4px"
                         px="8px"
                         py="3px"
@@ -1711,9 +1711,9 @@ const ItemSpecsTemplateFieldsPage = () => {
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#7f8c9b"
+                            color="#969696"
                             borderRadius="6px"
-                            _hover={{ bg: "#e8f0fe", color: "#1a73e8" }}
+                            _hover={{ bg: "#F0EEFE", color: "#111111" }}
                             onClick={() => handleViewField(tf)}
                             aria-label="View Details"
                           />
@@ -1727,7 +1727,7 @@ const ItemSpecsTemplateFieldsPage = () => {
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#7f8c9b"
+                            color="#969696"
                             borderRadius="6px"
                             _hover={{ bg: "#fef3c7", color: "#d97706" }}
                             onClick={() => handleOpenEdit(tf)}
@@ -1743,7 +1743,7 @@ const ItemSpecsTemplateFieldsPage = () => {
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#7f8c9b"
+                            color="#969696"
                             borderRadius="6px"
                             _hover={{ bg: "#fef2f2", color: "#dc2626" }}
                             onClick={() => handleConfirmDelete(tf)}
@@ -1761,7 +1761,7 @@ const ItemSpecsTemplateFieldsPage = () => {
             <Flex
               px="16px"
               py="12px"
-              borderTop="1px solid #e8ecf1"
+              borderTop="1px solid #EFEFEF"
               bg="#fafbfc"
               justify="space-between"
               align="center"
@@ -1769,13 +1769,13 @@ const ItemSpecsTemplateFieldsPage = () => {
               gap="8px"
             >
               <HStack spacing="8px">
-                <Text fontSize="11.5px" color="#7f8c9b">
+                <Text fontSize="11.5px" color="#969696">
                   Page {tablePage} of {totalTablePages}
                 </Text>
                 <Text fontSize="11px" color="#cbd5e1">
                   •
                 </Text>
-                <Text fontSize="11.5px" color="#7f8c9b">
+                <Text fontSize="11.5px" color="#969696">
                   Showing {currentTableFields.length} of {filteredTableFields.length} mapped fields
                 </Text>
               </HStack>
@@ -1819,9 +1819,9 @@ const ItemSpecsTemplateFieldsPage = () => {
                           borderRadius="5px"
                           fontSize="11.5px"
                           variant={tablePage === pNum ? "solid" : "ghost"}
-                          bg={tablePage === pNum ? "#1a73e8" : "transparent"}
+                          bg={tablePage === pNum ? "#111111" : "transparent"}
                           color={tablePage === pNum ? "white" : "#5f6b7a"}
-                          _hover={{ bg: tablePage === pNum ? "#1557b0" : "#f1f5f9" }}
+                          _hover={{ bg: tablePage === pNum ? "#262629" : "#f1f5f9" }}
                           onClick={() => setTablePage(pNum)}
                         >
                           {pNum}
@@ -1855,7 +1855,7 @@ const ItemSpecsTemplateFieldsPage = () => {
             align="center"
             py="70px"
             bg="white"
-            border="1px solid #e8ecf1"
+            border="1px solid #EFEFEF"
             borderRadius="8px"
           >
             <VStack spacing="12px">
@@ -1864,7 +1864,7 @@ const ItemSpecsTemplateFieldsPage = () => {
                 h="48px"
                 borderRadius="12px"
                 bg="#f5f7fa"
-                border="1px solid #e8ecf1"
+                border="1px solid #EFEFEF"
                 display="flex"
                 alignItems="center"
                 justifyContent="center"
@@ -1893,7 +1893,7 @@ const ItemSpecsTemplateFieldsPage = () => {
           bg="white"
           borderRadius="12px"
           boxShadow="0 16px 48px rgba(0,0,0,0.18)"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           maxW="720px"
           w="calc(100% - 48px)"
           maxH="calc(100vh - 80px)"
@@ -1904,14 +1904,14 @@ const ItemSpecsTemplateFieldsPage = () => {
           <Flex
             px="24px"
             py="16px"
-            borderBottom="1px solid #e8ecf1"
+            borderBottom="1px solid #EFEFEF"
             align="center"
             gap="14px"
             flexShrink={0}
           >
             <Avatar
               size="sm"
-              bg="#1a73e8"
+              bg="#111111"
               color="white"
               icon={<FaLayerGroup fontSize="12px" />}
             />
@@ -1919,12 +1919,12 @@ const ItemSpecsTemplateFieldsPage = () => {
               <Text
                 fontSize="16px"
                 fontWeight="600"
-                color="#2c3e50"
+                color="#161616"
                 lineHeight="1.3"
               >
                 Add Multiple Fields to Template
               </Text>
-              <Text fontSize="11.5px" color="#7f8c9b" lineHeight="1.3" mt="2px">
+              <Text fontSize="11.5px" color="#969696" lineHeight="1.3" mt="2px">
                 Select a template, then select multiple parameters to map together
               </Text>
             </Box>
@@ -1935,9 +1935,9 @@ const ItemSpecsTemplateFieldsPage = () => {
               w="28px"
               h="28px"
               ml="8px"
-              color="#7f8c9b"
+              color="#969696"
               borderRadius="6px"
-              _hover={{ bg: "#f5f7fa", color: "#2c3e50" }}
+              _hover={{ bg: "#f5f7fa", color: "#161616" }}
             />
           </Flex>
 
@@ -1977,12 +1977,12 @@ const ItemSpecsTemplateFieldsPage = () => {
                     setSelectedParameterIds([]);
                   }}
                   borderRadius="6px"
-                  borderColor="#e8ecf1"
+                  borderColor="#EFEFEF"
                   fontSize="13px"
-                  color="#2c3e50"
+                  color="#161616"
                   fontWeight="500"
                   bg="#fafbfc"
-                  _focus={{ borderColor: "#1a73e8" }}
+                  _focus={{ borderColor: "#111111" }}
                 >
                   <option value="" disabled>
                     -- Select Template --
@@ -2014,7 +2014,7 @@ const ItemSpecsTemplateFieldsPage = () => {
                     >
                       Available Specification Parameters
                     </Text>
-                    <Text fontSize="11px" color="#7f8c9b">
+                    <Text fontSize="11px" color="#969696">
                       Select checkboxes for all parameters you wish to add
                     </Text>
                   </Box>
@@ -2036,7 +2036,7 @@ const ItemSpecsTemplateFieldsPage = () => {
                         : "Select All Visible"}
                     </Button>
                     {selectedParameterIds.length > 0 && (
-                      <Badge bg="#e8f0fe" color="#1a73e8" borderRadius="4px" px="6px" py="2px">
+                      <Badge bg="#F0EEFE" color="#111111" borderRadius="4px" px="6px" py="2px">
                         {selectedParameterIds.length} Selected
                       </Badge>
                     )}
@@ -2055,7 +2055,7 @@ const ItemSpecsTemplateFieldsPage = () => {
 
                 {/* Parameters checklist container */}
                 <Box
-                  border="1px solid #e8ecf1"
+                  border="1px solid #EFEFEF"
                   borderRadius="8px"
                   maxH="280px"
                   overflowY="auto"
@@ -2092,7 +2092,7 @@ const ItemSpecsTemplateFieldsPage = () => {
                               : "transparent"
                           }
                           _hover={
-                            isAlreadyMapped ? {} : { bg: isChecked ? "#f0fdf4" : "#f8f9fb" }
+                            isAlreadyMapped ? {} : { bg: isChecked ? "#f0fdf4" : "#F1F1F1" }
                           }
                           cursor={isAlreadyMapped ? "not-allowed" : "pointer"}
                           onClick={() => {
@@ -2117,7 +2117,7 @@ const ItemSpecsTemplateFieldsPage = () => {
                                 <Text
                                   fontSize="12.5px"
                                   fontWeight="500"
-                                  color={isAlreadyMapped ? "#94a3b8" : "#2c3e50"}
+                                  color={isAlreadyMapped ? "#94a3b8" : "#161616"}
                                   noOfLines={1}
                                 >
                                   {param.parameter_name}
@@ -2149,7 +2149,7 @@ const ItemSpecsTemplateFieldsPage = () => {
                           {isAlreadyMapped && (
                             <Badge
                               bg="#f1f5f9"
-                              color="#64748b"
+                              color="#969696"
                               borderRadius="4px"
                               fontSize="10px"
                               px="6px"
@@ -2171,12 +2171,12 @@ const ItemSpecsTemplateFieldsPage = () => {
           <Flex
             px="24px"
             py="14px"
-            borderTop="1px solid #e8ecf1"
+            borderTop="1px solid #EFEFEF"
             justify="space-between"
             align="center"
             flexShrink={0}
           >
-            <Text fontSize="11.5px" color="#7f8c9b">
+            <Text fontSize="11.5px" color="#969696">
               {selectedParameterIds.length} parameter(s) ready to be added
             </Text>
 
@@ -2197,7 +2197,7 @@ const ItemSpecsTemplateFieldsPage = () => {
                 Cancel
               </Button>
               <Button
-                bg="#1a73e8"
+                bg="#111111"
                 color="white"
                 size="sm"
                 h="32px"
@@ -2205,8 +2205,8 @@ const ItemSpecsTemplateFieldsPage = () => {
                 borderRadius="6px"
                 fontSize="12px"
                 fontWeight="500"
-                _hover={{ bg: "#1557b0" }}
-                _active={{ bg: "#0d47a1" }}
+                _hover={{ bg: "#262629" }}
+                _active={{ bg: "#111111" }}
                 isLoading={isSubmitting}
                 loadingText="Adding Fields…"
                 onClick={handleSaveMultipleFields}
@@ -2233,7 +2233,7 @@ const ItemSpecsTemplateFieldsPage = () => {
           bg="white"
           borderRadius="12px"
           boxShadow="0 16px 48px rgba(0,0,0,0.18)"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           maxW="540px"
           w="calc(100% - 48px)"
           my="auto"
@@ -2242,26 +2242,26 @@ const ItemSpecsTemplateFieldsPage = () => {
           <Flex
             px="24px"
             py="16px"
-            borderBottom="1px solid #e8ecf1"
+            borderBottom="1px solid #EFEFEF"
             align="center"
             gap="14px"
           >
             <Avatar size="sm" bg="#d97706" color="white" icon={<FaEdit fontSize="12px" />} />
             <Box flex="1" minW="0">
-              <Text fontSize="16px" fontWeight="600" color="#2c3e50" lineHeight="1.3">
+              <Text fontSize="16px" fontWeight="600" color="#161616" lineHeight="1.3">
                 Edit Template Field Mapping
               </Text>
-              <Text fontSize="11.5px" color="#7f8c9b" lineHeight="1.3" mt="2px">
+              <Text fontSize="11.5px" color="#969696" lineHeight="1.3" mt="2px">
                 Modify template or specification parameter assignment
               </Text>
             </Box>
-            <ModalCloseButton position="static" size="sm" color="#7f8c9b" />
+            <ModalCloseButton position="static" size="sm" color="#969696" />
           </Flex>
 
           <Box px="24px" py="20px">
             <VStack spacing="16px" align="stretch">
               <FormControl isRequired isInvalid={!!editFormErrors.template_id}>
-                <FormLabel fontSize="11.5px" fontWeight="500" color="#7f8c9b" mb="4px">
+                <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="4px">
                   Template
                 </FormLabel>
                 <Select
@@ -2270,9 +2270,9 @@ const ItemSpecsTemplateFieldsPage = () => {
                     setEditFormData((prev) => ({ ...prev, template_id: e.target.value }))
                   }
                   borderRadius="6px"
-                  borderColor="#e8ecf1"
+                  borderColor="#EFEFEF"
                   fontSize="12.5px"
-                  color="#2c3e50"
+                  color="#161616"
                   sx={inputStyles}
                 >
                   {templates.map((t) => (
@@ -2289,7 +2289,7 @@ const ItemSpecsTemplateFieldsPage = () => {
               </FormControl>
 
               <FormControl isRequired isInvalid={!!editFormErrors.parameter_id}>
-                <FormLabel fontSize="11.5px" fontWeight="500" color="#7f8c9b" mb="4px">
+                <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="4px">
                   Specification Parameter
                 </FormLabel>
                 <Select
@@ -2298,9 +2298,9 @@ const ItemSpecsTemplateFieldsPage = () => {
                     setEditFormData((prev) => ({ ...prev, parameter_id: e.target.value }))
                   }
                   borderRadius="6px"
-                  borderColor="#e8ecf1"
+                  borderColor="#EFEFEF"
                   fontSize="12.5px"
-                  color="#2c3e50"
+                  color="#161616"
                   sx={inputStyles}
                 >
                   {allParameters.map((p) => (
@@ -2321,7 +2321,7 @@ const ItemSpecsTemplateFieldsPage = () => {
           <Flex
             px="24px"
             py="14px"
-            borderTop="1px solid #e8ecf1"
+            borderTop="1px solid #EFEFEF"
             justify="flex-end"
             gap="10px"
           >
@@ -2340,7 +2340,7 @@ const ItemSpecsTemplateFieldsPage = () => {
               Cancel
             </Button>
             <Button
-              bg="#1a73e8"
+              bg="#111111"
               color="white"
               size="sm"
               h="32px"
@@ -2348,7 +2348,7 @@ const ItemSpecsTemplateFieldsPage = () => {
               borderRadius="6px"
               fontSize="12px"
               fontWeight="500"
-              _hover={{ bg: "#1557b0" }}
+              _hover={{ bg: "#262629" }}
               isLoading={isSubmitting}
               onClick={handleSaveEdit}
             >
@@ -2372,7 +2372,7 @@ const ItemSpecsTemplateFieldsPage = () => {
           bg="white"
           borderRadius="12px"
           boxShadow="0 16px 48px rgba(0,0,0,0.18)"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           maxW="600px"
           w="calc(100% - 48px)"
           my="auto"
@@ -2381,20 +2381,20 @@ const ItemSpecsTemplateFieldsPage = () => {
           <Flex
             px="24px"
             py="16px"
-            borderBottom="1px solid #e8ecf1"
+            borderBottom="1px solid #EFEFEF"
             align="center"
             gap="14px"
           >
-            <Avatar size="sm" bg="#0d9488" color="white" icon={<FaSlidersH fontSize="12px" />} />
+            <Avatar size="sm" bg="#166534" color="white" icon={<FaSlidersH fontSize="12px" />} />
             <Box flex="1" minW="0">
-              <Text fontSize="17px" fontWeight="600" color="#2c3e50" lineHeight="1.3" noOfLines={1}>
+              <Text fontSize="17px" fontWeight="600" color="#161616" lineHeight="1.3" noOfLines={1}>
                 {selectedField?.parameter_name}
               </Text>
-              <Text fontSize="12px" color="#7f8c9b" lineHeight="1.3" mt="2px">
+              <Text fontSize="12px" color="#969696" lineHeight="1.3" mt="2px">
                 Mapped to Template: {selectedField?.template_name}
               </Text>
             </Box>
-            <ModalCloseButton position="static" size="sm" color="#7f8c9b" />
+            <ModalCloseButton position="static" size="sm" color="#969696" />
           </Flex>
 
           <Box px="24px" py="20px">
@@ -2409,21 +2409,21 @@ const ItemSpecsTemplateFieldsPage = () => {
                     letterSpacing="0.08em"
                     mb="8px"
                     pb="8px"
-                    borderBottom="1px solid #e8ecf1"
+                    borderBottom="1px solid #EFEFEF"
                   >
                     Mapping Specifications
                   </Text>
                   <VStack align="stretch" spacing="0">
                     <Flex justify="space-between" py="8px" borderBottom="1px solid #f0f2f5">
-                      <Text fontSize="12px" fontWeight="500" color="#7f8c9b">
+                      <Text fontSize="12px" fontWeight="500" color="#969696">
                         Parameter Name
                       </Text>
-                      <Text fontSize="13px" color="#2c3e50" fontWeight="500">
+                      <Text fontSize="13px" color="#161616" fontWeight="500">
                         {selectedField.parameter_name}
                       </Text>
                     </Flex>
                     <Flex justify="space-between" py="8px" borderBottom="1px solid #f0f2f5">
-                      <Text fontSize="12px" fontWeight="500" color="#7f8c9b">
+                      <Text fontSize="12px" fontWeight="500" color="#969696">
                         Measurement Unit
                       </Text>
                       <Text fontSize="13px" color="#0f172a" fontFamily="mono" fontWeight="600">
@@ -2431,26 +2431,26 @@ const ItemSpecsTemplateFieldsPage = () => {
                       </Text>
                     </Flex>
                     <Flex justify="space-between" py="8px" borderBottom="1px solid #f0f2f5">
-                      <Text fontSize="12px" fontWeight="500" color="#7f8c9b">
+                      <Text fontSize="12px" fontWeight="500" color="#969696">
                         Assigned Template
                       </Text>
-                      <Text fontSize="13px" color="#1a73e8" fontWeight="500">
+                      <Text fontSize="13px" color="#111111" fontWeight="500">
                         {selectedField.template_name}
                       </Text>
                     </Flex>
                     <Flex justify="space-between" py="8px" borderBottom="1px solid #f0f2f5">
-                      <Text fontSize="12px" fontWeight="500" color="#7f8c9b">
+                      <Text fontSize="12px" fontWeight="500" color="#969696">
                         Mapping ID
                       </Text>
-                      <Text fontSize="13px" color="#2c3e50" fontFamily="mono">
+                      <Text fontSize="13px" color="#161616" fontFamily="mono">
                         #{selectedField.id}
                       </Text>
                     </Flex>
                     <Flex justify="space-between" py="8px" borderBottom="1px solid #f0f2f5">
-                      <Text fontSize="12px" fontWeight="500" color="#7f8c9b">
+                      <Text fontSize="12px" fontWeight="500" color="#969696">
                         Mapped Date
                       </Text>
-                      <Text fontSize="13px" color="#2c3e50">
+                      <Text fontSize="13px" color="#161616">
                         {formatDate(selectedField.created_at)}
                       </Text>
                     </Flex>
@@ -2467,11 +2467,11 @@ const ItemSpecsTemplateFieldsPage = () => {
                       letterSpacing="0.08em"
                       mb="8px"
                       pb="8px"
-                      borderBottom="1px solid #e8ecf1"
+                      borderBottom="1px solid #EFEFEF"
                     >
                       Parameter Description
                     </Text>
-                    <Box p="10px" bg="#fafbfc" border="1px solid #e8ecf1" borderRadius="6px">
+                    <Box p="10px" bg="#fafbfc" border="1px solid #EFEFEF" borderRadius="6px">
                       <Text fontSize="12px" color="#5f6b7a" lineHeight="1.4">
                         {selectedField.parameter_description}
                       </Text>
@@ -2485,7 +2485,7 @@ const ItemSpecsTemplateFieldsPage = () => {
           <Flex
             px="24px"
             py="14px"
-            borderTop="1px solid #e8ecf1"
+            borderTop="1px solid #EFEFEF"
             justify="flex-end"
             gap="10px"
           >
@@ -2504,7 +2504,7 @@ const ItemSpecsTemplateFieldsPage = () => {
               Close
             </Button>
             <Button
-              bg="#1a73e8"
+              bg="#111111"
               color="white"
               size="sm"
               h="32px"
@@ -2512,7 +2512,7 @@ const ItemSpecsTemplateFieldsPage = () => {
               borderRadius="6px"
               fontSize="12px"
               fontWeight="500"
-              _hover={{ bg: "#1557b0" }}
+              _hover={{ bg: "#262629" }}
               onClick={() => handleOpenEdit(selectedField)}
             >
               Edit Mapping
@@ -2533,12 +2533,12 @@ const ItemSpecsTemplateFieldsPage = () => {
           <AlertDialogContent
             borderRadius="10px"
             boxShadow="0 8px 32px rgba(0,0,0,0.12)"
-            border="1px solid #e8ecf1"
+            border="1px solid #EFEFEF"
           >
             <AlertDialogHeader
               fontSize="13px"
               fontWeight="600"
-              color="#2c3e50"
+              color="#161616"
               pb="8px"
             >
               Remove Parameter from Template
@@ -2546,11 +2546,11 @@ const ItemSpecsTemplateFieldsPage = () => {
 
             <AlertDialogBody fontSize="12px" color="#5f6b7a" pb="4px">
               Are you sure you want to remove parameter{" "}
-              <Text as="span" fontWeight="600" color="#2c3e50">
+              <Text as="span" fontWeight="600" color="#161616">
                 "{deleteTarget?.parameter_name}"
               </Text>{" "}
               from template{" "}
-              <Text as="span" fontWeight="600" color="#2c3e50">
+              <Text as="span" fontWeight="600" color="#161616">
                 "{deleteTarget?.template_name}"
               </Text>
               ? This action will disassociate this field from the template.

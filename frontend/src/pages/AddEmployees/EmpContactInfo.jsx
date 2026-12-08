@@ -38,12 +38,12 @@ export function EmpContactInfo() {
   const inputStyle = {
     h: "34px",
     fontSize: "12.5px",
-    color: "#2c3e50",
-    borderColor: "#e8ecf1",
+    color: "#161616",
+    borderColor: "#EFEFEF",
     borderRadius: "6px",
     bg: "white",
     _hover: { borderColor: "#d0d5dd" },
-    _focus: { borderColor: "#1a73e8", boxShadow: "none" },
+    _focus: { borderColor: "#111111", boxShadow: "none" },
   };
 
   const labelStyle = {
@@ -56,7 +56,7 @@ export function EmpContactInfo() {
   return (
     <Box>
       <Box mb="24px">
-        <Text fontSize="13px" fontWeight="600" color="#2c3e50" mb="16px">
+        <Text fontSize="13px" fontWeight="600" color="#161616" mb="16px">
           Contact & Communication Details
         </Text>
 
@@ -170,7 +170,7 @@ export function EmpContactInfo() {
         justify="space-between"
         align="center"
         pt="16px"
-        borderTop="1px solid #e8ecf1"
+        borderTop="1px solid #EFEFEF"
       >
         <Button
           as={Link}
@@ -198,7 +198,7 @@ export function EmpContactInfo() {
         )}
 
         <Button
-          bg="#1a73e8"
+          bg="#111111"
           color="white"
           size="sm"
           h="32px"
@@ -207,8 +207,8 @@ export function EmpContactInfo() {
           fontSize="12px"
           fontWeight="500"
           rightIcon={<FaArrowRight fontSize="10px" />}
-          _hover={{ bg: "#1557b0" }}
-          _active={{ bg: "#0d47a1" }}
+          _hover={{ bg: "#262629" }}
+          _active={{ bg: "#111111" }}
           transition="background 0.1s"
           onClick={handleNext}
         >

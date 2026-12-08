@@ -672,7 +672,7 @@ const ActiveVisitsPage = () => {
     }
     return (
       <Flex bg="#f0fdf4" borderRadius="4px" px="8px" py="4px" display="inline-flex">
-        <Text fontSize="11px" fontWeight="500" color="#0d9488">Active</Text>
+        <Text fontSize="11px" fontWeight="500" color="#166534">Active</Text>
       </Flex>
     );
   };
@@ -682,10 +682,10 @@ const ActiveVisitsPage = () => {
 
   if (loading && visits.length === 0) {
     return (
-      <Flex justify="center" align="center" minH="100vh" bg="#F8FAFC">
+      <Flex justify="center" align="center" minH="100vh" bg="#F1F1F1">
         <VStack spacing={4}>
-          <Spinner size="xl" color="#1a73e8" thickness="4px" />
-          <Text color="#7f8c9b" fontSize="12px">Loading active visits...</Text>
+          <Spinner size="xl" color="#111111" thickness="4px" />
+          <Text color="#969696" fontSize="12px">Loading active visits...</Text>
         </VStack>
       </Flex>
     );
@@ -697,18 +697,18 @@ const ActiveVisitsPage = () => {
       <Container maxW="none" p={0}>
         <VStack spacing="16px" align="stretch">
           {/* Header */}
-          <Flex className="opd-header" justify="space-between" align="center" mb="4px" pb="16px" borderBottom="1px solid #e8ecf1">
+          <Flex className="opd-header" justify="space-between" align="center" mb="4px" pb="16px" borderBottom="1px solid #EFEFEF">
             <Box>
               <Flex align="center" gap="10px" mb="4px">
-                <Box bg="#e8f0fe" p="8px" borderRadius="6px"><FiActivity size={16} color="#1a73e8" /></Box>
-                <Heading as="h1" fontSize="18px" fontWeight="600" color="#2c3e50">OPD Visits</Heading>
+                <Box bg="#F0EEFE" p="8px" borderRadius="6px"><FiActivity size={16} color="#111111" /></Box>
+                <Heading as="h1" fontSize="18px" fontWeight="600" color="#161616">OPD Visits</Heading>
               </Flex>
-              <Text fontSize="12px" color="#7f8c9b">Monitor active visits and today's follow-ups</Text>
+              <Text fontSize="12px" color="#969696">Monitor active visits and today's follow-ups</Text>
             </Box>
           </Flex>
 
           <Tabs variant="unstyled">
-            <TabList bg="white" border="1px solid #e8ecf1" borderRadius="8px" p="4px" gap="4px" mb="16px">
+            <TabList bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="4px" gap="4px" mb="16px">
               <Tab
                 borderRadius="6px"
                 px="14px"
@@ -716,9 +716,9 @@ const ActiveVisitsPage = () => {
                 fontSize="12px"
                 fontWeight="500"
                 color="#5f6b7a"
-                _selected={{ bg: "#1a73e8", color: "white" }}
-                _hover={{ bg: "transparent", color: "#2c3e50" }}
-                _selectedHover={{ bg: "#1557b0", color: "white" }}
+                _selected={{ bg: "#111111", color: "white" }}
+                _hover={{ bg: "transparent", color: "#161616" }}
+                _selectedHover={{ bg: "#262629", color: "white" }}
                 transition="all 0.15s ease"
               >
                 <Flex align="center" gap="6px">
@@ -738,9 +738,9 @@ const ActiveVisitsPage = () => {
                 fontSize="12px"
                 fontWeight="500"
                 color="#5f6b7a"
-                _selected={{ bg: "#1a73e8", color: "white" }}
-                _hover={{ bg: "transparent", color: "#2c3e50" }}
-                _selectedHover={{ bg: "#1557b0", color: "white" }}
+                _selected={{ bg: "#111111", color: "white" }}
+                _hover={{ bg: "transparent", color: "#161616" }}
+                _selectedHover={{ bg: "#262629", color: "white" }}
                 transition="all 0.15s ease"
               >
                 <Flex align="center" gap="6px">
@@ -761,41 +761,41 @@ const ActiveVisitsPage = () => {
                 <VStack spacing="16px" align="stretch">
                   {/* Stats Cards */}
                   <SimpleGrid columns={{ base: 1, md: 4 }} spacing="12px" mb="8px">
-                    <Box bg="white" border="1px solid #e8ecf1" borderTop="3px solid #1a73e8" borderRadius="8px" p="14px">
+                    <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #111111" borderRadius="8px" p="14px">
                       <HStack justify="space-between">
                         <Box>
-                          <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">Available Visits</Text>
-                          <Text fontSize="18px" fontWeight="700" color="#2c3e50" mt="4px">{activeVisitsWithoutFollowUp}</Text>
+                          <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Available Visits</Text>
+                          <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{activeVisitsWithoutFollowUp}</Text>
                         </Box>
-                        <Box bg="#e8f0fe" p="8px" borderRadius="6px"><FiActivity size={16} color="#1a73e8" /></Box>
+                        <Box bg="#F0EEFE" p="8px" borderRadius="6px"><FiActivity size={16} color="#111111" /></Box>
                       </HStack>
                     </Box>
 
-                    <Box bg="white" border="1px solid #e8ecf1" borderTop="3px solid #0d9488" borderRadius="8px" p="14px">
+                    <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #166534" borderRadius="8px" p="14px">
                       <HStack justify="space-between">
                         <Box>
-                          <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">Total Active</Text>
-                          <Text fontSize="18px" fontWeight="700" color="#2c3e50" mt="4px">{summary.total_active_visits}</Text>
+                          <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Total Active</Text>
+                          <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{summary.total_active_visits}</Text>
                         </Box>
-                        <Box bg="#f0fdf4" p="8px" borderRadius="6px"><FiUser size={16} color="#0d9488" /></Box>
+                        <Box bg="#f0fdf4" p="8px" borderRadius="6px"><FiUser size={16} color="#166534" /></Box>
                       </HStack>
                     </Box>
 
-                    <Box bg="white" border="1px solid #e8ecf1" borderTop="3px solid #d97706" borderRadius="8px" p="14px">
+                    <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #d97706" borderRadius="8px" p="14px">
                       <HStack justify="space-between">
                         <Box>
-                          <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">Expiring Soon</Text>
-                          <Text fontSize="18px" fontWeight="700" color="#2c3e50" mt="4px">{summary.expiring_soon}</Text>
+                          <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Expiring Soon</Text>
+                          <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{summary.expiring_soon}</Text>
                         </Box>
                         <Box bg="#fffbeb" p="8px" borderRadius="6px"><FiClock size={16} color="#d97706" /></Box>
                       </HStack>
                     </Box>
 
-                    <Box bg="white" border="1px solid #e8ecf1" borderTop="3px solid #dc2626" borderRadius="8px" p="14px">
+                    <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #dc2626" borderRadius="8px" p="14px">
                       <HStack justify="space-between">
                         <Box>
-                          <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">Expires Today</Text>
-                          <Text fontSize="18px" fontWeight="700" color="#2c3e50" mt="4px">{summary.expires_today}</Text>
+                          <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Expires Today</Text>
+                          <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{summary.expires_today}</Text>
                         </Box>
                         <Box bg="#fef2f2" p="8px" borderRadius="6px"><FiAlertTriangle size={16} color="#dc2626" /></Box>
                       </HStack>
@@ -803,7 +803,7 @@ const ActiveVisitsPage = () => {
                   </SimpleGrid>
 
                   {/* Search Bar */}
-                  <Flex mb="16px" gap="12px" align="center" bg="white" border="1px solid #e8ecf1" borderRadius="8px" px="14px" py="10px">
+                  <Flex mb="16px" gap="12px" align="center" bg="white" border="1px solid #EFEFEF" borderRadius="8px" px="14px" py="10px">
                     <FiSearch size={12} color="#b0b8c4" />
                     <Input
                       placeholder="Search by UMR No, Visit ID or Patient Name..."
@@ -811,23 +811,23 @@ const ActiveVisitsPage = () => {
                       onChange={(e) => setSearchTerm(e.target.value)}
                       variant="unstyled"
                       fontSize="12.5px"
-                      color="#2c3e50"
+                      color="#161616"
                       _placeholder={{ color: "#b0b8c4" }}
                       flex="1"
                     />
                   </Flex>
 
                   {/* Table */}
-                  <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" overflow="hidden">
-                    <Flex justify="space-between" align="center" px="16px" py="10px" bg="#fafbfc" borderBottom="1px solid #e8ecf1">
-                      <Text fontSize="12.5px" fontWeight="600" color="#2c3e50">Active Visits List</Text>
-                      <Text fontSize="11px" color="#7f8c9b">{filteredVisits.length} records found</Text>
+                  <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" overflow="hidden">
+                    <Flex justify="space-between" align="center" px="16px" py="10px" bg="#fafbfc" borderBottom="1px solid #EFEFEF">
+                      <Text fontSize="12.5px" fontWeight="600" color="#161616">Active Visits List</Text>
+                      <Text fontSize="11px" color="#969696">{filteredVisits.length} records found</Text>
                     </Flex>
 
                     {filteredVisits.length === 0 ? (
                       <Flex justify="center" align="center" h="250px" flexDirection="column">
                         <FiActivity size={24} color="#b0b8c4" />
-                        <Text fontSize="13px" color="#7f8c9b" fontWeight="500" mt="8px">
+                        <Text fontSize="13px" color="#969696" fontWeight="500" mt="8px">
                           {todayFollowUps.length > 0 ? 'All active patients have follow-ups today' : 'No active visits found'}
                         </Text>
                         <Text fontSize="11px" color="#b0b8c4">
@@ -839,12 +839,12 @@ const ActiveVisitsPage = () => {
                         <Table variant="simple" size="sm">
                           <Thead bg="#fafbfc">
                             <Tr>
-                              <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Patient Info</Th>
-                              <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Visit Details</Th>
-                              <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Valid Until</Th>
-                              <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Department</Th>
-                              <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Status</Th>
-                              <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1" textAlign="right">Action</Th>
+                              <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Patient Info</Th>
+                              <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Visit Details</Th>
+                              <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Valid Until</Th>
+                              <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Department</Th>
+                              <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Status</Th>
+                              <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="right">Action</Th>
                             </Tr>
                           </Thead>
                           <Tbody>
@@ -852,18 +852,18 @@ const ActiveVisitsPage = () => {
                               <Tr key={visit.visit_id} _hover={{ bg: "#f8f9fb" }} borderBottom="1px solid #f0f2f5">
                                 <Td>
                                   <HStack spacing="12px">
-                                    <Avatar size="sm" name={visit.patient_name} bg="#e8f0fe" color="#1a73e8" />
+                                    <Avatar size="sm" name={visit.patient_name} bg="#F0EEFE" color="#111111" />
                                     <Box>
-                                      <Text fontSize="12px" fontWeight="600" color="#2c3e50">{visit.patient_name}</Text>
+                                      <Text fontSize="12px" fontWeight="600" color="#161616">{visit.patient_name}</Text>
                                       <Text fontSize="11px" color="#b0b8c4">UMR: {visit.umr_no} • {visit.age}y, {visit.gender}</Text>
                                     </Box>
                                   </HStack>
                                 </Td>
                                 <Td>
                                   <VStack align="start" spacing="4px">
-                                    <Text fontSize="12px" fontWeight="500" color="#2c3e50">{visit.visit_id}</Text>
+                                    <Text fontSize="12px" fontWeight="500" color="#161616">{visit.visit_id}</Text>
                                     {visit.cheif_complaint && (
-                                      <Text fontSize="11px" color="#7f8c9b" noOfLines={1}>CC: {visit.cheif_complaint}</Text>
+                                      <Text fontSize="11px" color="#969696" noOfLines={1}>CC: {visit.cheif_complaint}</Text>
                                     )}
                                     <HStack spacing="4px">
                                       <FiClock size={10} color="#b0b8c4" />
@@ -873,14 +873,14 @@ const ActiveVisitsPage = () => {
                                 </Td>
                                 <Td>
                                   <VStack align="start" spacing="4px">
-                                    <Text fontSize="12px" fontWeight="500" color="#2c3e50">{formatDate(visit.valid_date)}</Text>
+                                    <Text fontSize="12px" fontWeight="500" color="#161616">{formatDate(visit.valid_date)}</Text>
                                     <Text fontSize="11px" color={visit.days_remaining <= 3 ? '#ea580c' : '#b0b8c4'}>
                                       {visit.days_remaining > 0 ? `${visit.days_remaining} days remaining` : visit.days_remaining === 0 ? 'Expires today' : 'Expired'}
                                     </Text>
                                   </VStack>
                                 </Td>
                                 <Td>
-                                  <Text fontSize="12px" fontWeight="500" color="#2c3e50">
+                                  <Text fontSize="12px" fontWeight="500" color="#161616">
                                     {visit.preferred_departments?.[0]?.department_name || 'N/A'}
                                   </Text>
                                   {visit.created_by_name && (
@@ -895,12 +895,12 @@ const ActiveVisitsPage = () => {
                                       size="sm"
                                       h="28px"
                                       px="10px"
-                                      bg="#1a73e8"
+                                      bg="#111111"
                                       color="white"
                                       borderRadius="6px"
                                       fontSize="11px"
                                       fontWeight="500"
-                                      _hover={{ bg: "#1557b0" }}
+                                      _hover={{ bg: "#262629" }}
                                       onClick={() => handleOpenFollowUp(visit)}
                                     >
                                       Follow Up
@@ -922,41 +922,41 @@ const ActiveVisitsPage = () => {
                 <VStack spacing="16px" align="stretch">
                   {/* Stats Cards for Follow-ups */}
                   <SimpleGrid columns={{ base: 1, md: 4 }} spacing="12px" mb="8px">
-                    <Box bg="white" border="1px solid #e8ecf1" borderTop="3px solid #7c3aed" borderRadius="8px" p="14px">
+                    <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #4A3FD1" borderRadius="8px" p="14px">
                       <HStack justify="space-between">
                         <Box>
-                          <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">Total Follow-ups</Text>
-                          <Text fontSize="18px" fontWeight="700" color="#2c3e50" mt="4px">{followUpSummary.total_follow_ups}</Text>
+                          <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Total Follow-ups</Text>
+                          <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{followUpSummary.total_follow_ups}</Text>
                         </Box>
-                        <Box bg="#f5f3ff" p="8px" borderRadius="6px"><FiCalendar size={16} color="#7c3aed" /></Box>
+                        <Box bg="#f5f3ff" p="8px" borderRadius="6px"><FiCalendar size={16} color="#4A3FD1" /></Box>
                       </HStack>
                     </Box>
 
-                    <Box bg="white" border="1px solid #e8ecf1" borderTop="3px solid #0d9488" borderRadius="8px" p="14px">
+                    <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #166534" borderRadius="8px" p="14px">
                       <HStack justify="space-between">
                         <Box>
-                          <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">Unique Patients</Text>
-                          <Text fontSize="18px" fontWeight="700" color="#2c3e50" mt="4px">{followUpSummary.unique_patients}</Text>
+                          <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Unique Patients</Text>
+                          <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{followUpSummary.unique_patients}</Text>
                         </Box>
-                        <Box bg="#f0fdf4" p="8px" borderRadius="6px"><FiUser size={16} color="#0d9488" /></Box>
+                        <Box bg="#f0fdf4" p="8px" borderRadius="6px"><FiUser size={16} color="#166534" /></Box>
                       </HStack>
                     </Box>
 
-                    <Box bg="white" border="1px solid #e8ecf1" borderTop="3px solid #1a73e8" borderRadius="8px" p="14px">
+                    <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #111111" borderRadius="8px" p="14px">
                       <HStack justify="space-between">
                         <Box>
-                          <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">Unique Doctors</Text>
-                          <Text fontSize="18px" fontWeight="700" color="#2c3e50" mt="4px">{followUpSummary.unique_doctors}</Text>
+                          <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Unique Doctors</Text>
+                          <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{followUpSummary.unique_doctors}</Text>
                         </Box>
-                        <Box bg="#e8f0fe" p="8px" borderRadius="6px"><FiUser size={16} color="#1a73e8" /></Box>
+                        <Box bg="#F0EEFE" p="8px" borderRadius="6px"><FiUser size={16} color="#111111" /></Box>
                       </HStack>
                     </Box>
 
-                    <Box bg="white" border="1px solid #e8ecf1" borderTop="3px solid #d97706" borderRadius="8px" p="14px">
+                    <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #d97706" borderRadius="8px" p="14px">
                       <HStack justify="space-between">
                         <Box>
-                          <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">Departments</Text>
-                          <Text fontSize="18px" fontWeight="700" color="#2c3e50" mt="4px">{followUpSummary.departments?.length || 0}</Text>
+                          <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Departments</Text>
+                          <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{followUpSummary.departments?.length || 0}</Text>
                         </Box>
                         <Box bg="#fffbeb" p="8px" borderRadius="6px"><FiActivity size={16} color="#d97706" /></Box>
                       </HStack>
@@ -964,7 +964,7 @@ const ActiveVisitsPage = () => {
                   </SimpleGrid>
 
                   {/* Search Bar for Follow-ups */}
-                  <Flex mb="16px" gap="12px" align="center" bg="white" border="1px solid #e8ecf1" borderRadius="8px" px="14px" py="10px">
+                  <Flex mb="16px" gap="12px" align="center" bg="white" border="1px solid #EFEFEF" borderRadius="8px" px="14px" py="10px">
                     <FiSearch size={12} color="#b0b8c4" />
                     <Input
                       placeholder="Search by UMR No, Visit ID, Patient or Doctor Name..."
@@ -972,28 +972,28 @@ const ActiveVisitsPage = () => {
                       onChange={(e) => setFollowUpSearchTerm(e.target.value)}
                       variant="unstyled"
                       fontSize="12.5px"
-                      color="#2c3e50"
+                      color="#161616"
                       _placeholder={{ color: "#b0b8c4" }}
                       flex="1"
                     />
                   </Flex>
 
                   {/* Follow-ups Table */}
-                  <Box bg="white" border="1px solid #e8ecf1" borderRadius="8px" overflow="hidden">
-                    <Flex justify="space-between" align="center" px="16px" py="10px" bg="#fafbfc" borderBottom="1px solid #e8ecf1">
-                      <Text fontSize="12.5px" fontWeight="600" color="#2c3e50">Today's Follow-ups</Text>
-                      <Text fontSize="11px" color="#7f8c9b">{filteredFollowUps.length} records found</Text>
+                  <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" overflow="hidden">
+                    <Flex justify="space-between" align="center" px="16px" py="10px" bg="#fafbfc" borderBottom="1px solid #EFEFEF">
+                      <Text fontSize="12.5px" fontWeight="600" color="#161616">Today's Follow-ups</Text>
+                      <Text fontSize="11px" color="#969696">{filteredFollowUps.length} records found</Text>
                     </Flex>
 
                     {followUpsLoading ? (
                       <Flex justify="center" align="center" h="250px" flexDirection="column">
-                        <Spinner size="xl" color="#1a73e8" thickness="4px" />
-                        <Text mt="16px" fontSize="12px" color="#7f8c9b">Loading follow-ups...</Text>
+                        <Spinner size="xl" color="#111111" thickness="4px" />
+                        <Text mt="16px" fontSize="12px" color="#969696">Loading follow-ups...</Text>
                       </Flex>
                     ) : filteredFollowUps.length === 0 ? (
                       <Flex justify="center" align="center" h="250px" flexDirection="column">
                         <FiCalendar size={24} color="#b0b8c4" />
-                        <Text fontSize="13px" color="#7f8c9b" fontWeight="500" mt="8px">No follow-ups today</Text>
+                        <Text fontSize="13px" color="#969696" fontWeight="500" mt="8px">No follow-ups today</Text>
                         <Text fontSize="11px" color="#b0b8c4">Follow-ups scheduled for today will appear here</Text>
                       </Flex>
                     ) : (
@@ -1001,12 +1001,12 @@ const ActiveVisitsPage = () => {
                         <Table variant="simple" size="sm">
                           <Thead bg="#fafbfc">
                             <Tr>
-                              <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Patient Info</Th>
-                              <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Visit Details</Th>
-                              <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Doctor</Th>
-                              <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Seq No</Th>
-                              <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1">Time</Th>
-                              <Th fontSize="10px" fontWeight="600" color="#7f8c9b" textTransform="uppercase" borderBottom="1px solid #e8ecf1" textAlign="right">Action</Th>
+                              <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Patient Info</Th>
+                              <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Visit Details</Th>
+                              <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Doctor</Th>
+                              <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Seq No</Th>
+                              <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Time</Th>
+                              <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="right">Action</Th>
                             </Tr>
                           </Thead>
                           <Tbody>
@@ -1014,23 +1014,23 @@ const ActiveVisitsPage = () => {
                               <Tr key={followUp.follow_up_id} _hover={{ bg: "#f8f9fb" }} borderBottom="1px solid #f0f2f5">
                                 <Td>
                                   <HStack spacing="12px">
-                                    <Avatar size="sm" name={followUp.patient_name} bg="#f5f3ff" color="#7c3aed" />
+                                    <Avatar size="sm" name={followUp.patient_name} bg="#f5f3ff" color="#4A3FD1" />
                                     <Box>
-                                      <Text fontSize="12px" fontWeight="600" color="#2c3e50">{followUp.patient_name}</Text>
+                                      <Text fontSize="12px" fontWeight="600" color="#161616">{followUp.patient_name}</Text>
                                       <Text fontSize="11px" color="#b0b8c4">UMR: {followUp.umr_no} • {followUp.age}y, {followUp.gender}</Text>
                                     </Box>
                                   </HStack>
                                 </Td>
                                 <Td>
                                   <VStack align="start" spacing="2px">
-                                    <Text fontSize="12px" fontWeight="500" color="#2c3e50">{followUp.visit_id}</Text>
+                                    <Text fontSize="12px" fontWeight="500" color="#161616">{followUp.visit_id}</Text>
                                     {followUp.cheif_complaint && (
-                                      <Text fontSize="11px" color="#7f8c9b" noOfLines={1}>CC: {followUp.cheif_complaint}</Text>
+                                      <Text fontSize="11px" color="#969696" noOfLines={1}>CC: {followUp.cheif_complaint}</Text>
                                     )}
                                   </VStack>
                                 </Td>
                                 <Td>
-                                  <Text fontSize="12px" fontWeight="500" color="#2c3e50">{followUp.doctor_name || 'N/A'}</Text>
+                                  <Text fontSize="12px" fontWeight="500" color="#161616">{followUp.doctor_name || 'N/A'}</Text>
                                   <Text fontSize="11px" color="#b0b8c4">{followUp.department_name || 'N/A'}</Text>
                                 </Td>
                                 <Td>
@@ -1043,7 +1043,7 @@ const ActiveVisitsPage = () => {
                                   )}
                                 </Td>
                                 <Td>
-                                  <Text fontSize="11px" color="#7f8c9b">{formatDateTime(followUp.created_at)}</Text>
+                                  <Text fontSize="11px" color="#969696">{formatDateTime(followUp.created_at)}</Text>
                                 </Td>
                                 <Td textAlign="right">
                                   <Tooltip label="Print Receipt" placement="top">
@@ -1052,12 +1052,12 @@ const ActiveVisitsPage = () => {
                                       size="sm"
                                       h="28px"
                                       px="10px"
-                                      bg="#0d9488"
+                                      bg="#166534"
                                       color="white"
                                       borderRadius="6px"
                                       fontSize="11px"
                                       fontWeight="500"
-                                      _hover={{ bg: "#0f766e" }}
+                                      _hover={{ bg: "#14532D" }}
                                       onClick={() => handlePrintReceipt(followUp)}
                                     >
                                       Print
@@ -1081,12 +1081,12 @@ const ActiveVisitsPage = () => {
       </div>
       {/* Follow-up Modal with Slot Selection */}
       {isOpen && !showReceipt && <VisitWorkspace title="Schedule follow-up" backLabel="OPD visits" onBack={onClose}>
-          <Box bg="white" borderBottom="1px solid #e8ecf1" py="16px" px="20px">
+          <Box bg="white" borderBottom="1px solid #EFEFEF" py="16px" px="20px">
             <Flex align="center" gap="8px">
-              <FiCalendar size={16} color="#1a73e8" />
+              <FiCalendar size={16} color="#111111" />
               <Box>
                 
-                <Text fontSize="12px" color="#7f8c9b" mt="2px">
+                <Text fontSize="12px" color="#969696" mt="2px">
                   {selectedVisit?.patient_name} • Visit: {selectedVisit?.visit_id}
                 </Text>
               </Box>
@@ -1094,22 +1094,22 @@ const ActiveVisitsPage = () => {
           </Box>
           
 
-          <Box bg="#F8FAFC" p={{ base: 3, md: 5 }}>
+          <Box bg="#F1F1F1" p={{ base: 3, md: 5 }}>
             <VStack spacing="16px" align="stretch">
               {/* Patient and Visit Info Card */}
-              <Box bg="white" border="1px solid #e8ecf1" borderRadius="6px" p="12px">
+              <Box bg="white" border="1px solid #EFEFEF" borderRadius="6px" p="12px">
                 <SimpleGrid columns={{ base: 1, sm: 3 }} spacing="8px">
                   <Box>
-                    <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">Patient</Text>
-                    <Text fontSize="12px" fontWeight="500" color="#2c3e50">{selectedVisit?.patient_name}</Text>
+                    <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Patient</Text>
+                    <Text fontSize="12px" fontWeight="500" color="#161616">{selectedVisit?.patient_name}</Text>
                   </Box>
                   <Box>
-                    <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">UMR</Text>
-                    <Text fontSize="12px" fontWeight="500" color="#2c3e50">{selectedVisit?.umr_no}</Text>
+                    <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">UMR</Text>
+                    <Text fontSize="12px" fontWeight="500" color="#161616">{selectedVisit?.umr_no}</Text>
                   </Box>
                   <Box>
-                    <Text fontSize="10px" color="#7f8c9b" textTransform="uppercase" fontWeight="600">Visit ID</Text>
-                    <Text fontSize="12px" fontWeight="500" color="#2c3e50">{selectedVisit?.visit_id}</Text>
+                    <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Visit ID</Text>
+                    <Text fontSize="12px" fontWeight="500" color="#161616">{selectedVisit?.visit_id}</Text>
                   </Box>
                 </SimpleGrid>
               </Box>
@@ -1127,26 +1127,26 @@ const ActiveVisitsPage = () => {
                   </Flex>
                   <SimpleGrid columns={{ base: 1, sm: 2 }} spacing="8px" mt="6px">
                     <Box>
-                      <Text fontSize="10px" color="#64748b" textTransform="uppercase" fontWeight="600">Doctor</Text>
-                      <Text fontSize="13px" fontWeight="600" color="#1e293b">
+                      <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Doctor</Text>
+                      <Text fontSize="13px" fontWeight="600" color="#161616">
                         Dr. {selectedVisit.today_appointment.doctor?.full_name || selectedVisit.today_appointment.doctor?.first_name}
                       </Text>
                     </Box>
                     <Box>
-                      <Text fontSize="10px" color="#64748b" textTransform="uppercase" fontWeight="600">Department</Text>
-                      <Text fontSize="13px" fontWeight="500" color="#1e293b">
+                      <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Department</Text>
+                      <Text fontSize="13px" fontWeight="500" color="#161616">
                         {selectedVisit.today_appointment.doctor?.specialization || selectedVisit.today_appointment.department || 'General'}
                       </Text>
                     </Box>
                     <Box>
-                      <Text fontSize="10px" color="#64748b" textTransform="uppercase" fontWeight="600">Time Slot</Text>
+                      <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Time Slot</Text>
                       <Text fontSize="13px" fontWeight="600" color="#1d4ed8">
                         Slot #{selectedVisit.today_appointment.slot?.slot_no || selectedVisit.today_appointment.doctor_queue_no} 
                         {selectedVisit.today_appointment.slot?.start_time && ` (${selectedVisit.today_appointment.slot.start_time.substring(0, 5)} - ${selectedVisit.today_appointment.slot.end_time.substring(0, 5)})`}
                       </Text>
                     </Box>
                     <Box>
-                      <Text fontSize="10px" color="#64748b" textTransform="uppercase" fontWeight="600">Status</Text>
+                      <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Status</Text>
                       <Badge colorScheme="purple" fontSize="11px">
                         {selectedVisit.today_appointment.status}
                       </Badge>
@@ -1161,14 +1161,14 @@ const ActiveVisitsPage = () => {
                   {/* Department and Doctor Selection */}
                   <SimpleGrid columns={{ base: 1, md: 2 }} spacing="12px">
                     <FormControl>
-                      <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase">
+                      <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase">
                         Department
                       </FormLabel>
                       <Select
                         value={selectedDept}
                         onChange={(e) => handleDepartmentChange(e.target.value)}
                         bg="white"
-                        borderColor="#e8ecf1"
+                        borderColor="#EFEFEF"
                         borderRadius="6px"
                         fontSize="12px"
                         size="sm"
@@ -1183,14 +1183,14 @@ const ActiveVisitsPage = () => {
                     </FormControl>
 
                     <FormControl isRequired>
-                      <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase">
+                      <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase">
                         Doctor
                       </FormLabel>
                       <Select
                         value={selectedDoctorId}
                         onChange={(e) => handleDoctorChange(e.target.value)}
                         bg="white"
-                        borderColor="#e8ecf1"
+                        borderColor="#EFEFEF"
                         borderRadius="6px"
                         fontSize="12px"
                         size="sm"
@@ -1219,12 +1219,12 @@ const ActiveVisitsPage = () => {
 
                   {/* Slot Selection */}
                   <FormControl>
-                    <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase">
+                    <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase">
                       Select Time Slot
                     </FormLabel>
                     {slotsLoading ? (
                       <Flex justify="center" py="4">
-                        <Spinner size="sm" color="#1a73e8" />
+                        <Spinner size="sm" color="#111111" />
                       </Flex>
                     ) : slotFetchError ? (
                       <Box bg="#fef2f2" border="1px solid #fca5a5" borderRadius="6px" p="10px">
@@ -1232,7 +1232,7 @@ const ActiveVisitsPage = () => {
                       </Box>
                     ) : doctorSlots.length > 0 ? (
                       <>
-                        <Text fontSize="12px" color="#7f8c9b" mb="2">
+                        <Text fontSize="12px" color="#969696" mb="2">
                           Available Slots: {availableSlots.length} of {doctorSlots.length}
                         </Text>
                         <SimpleGrid columns={{ base: 2, md: 4 }} spacing="8px">
@@ -1247,11 +1247,11 @@ const ActiveVisitsPage = () => {
                                 variant={isSelected ? 'solid' : 'outline'}
                                 colorScheme={isAvailable ? 'blue' : 'gray'}
                                 isDisabled={!isAvailable}
-                                bg={isSelected ? '#1a73e8' : 'white'}
-                                color={isSelected ? 'white' : isAvailable ? '#2c3e50' : '#b0b8c4'}
-                                borderColor={isSelected ? '#1a73e8' : '#e8ecf1'}
+                                bg={isSelected ? '#111111' : 'white'}
+                                color={isSelected ? 'white' : isAvailable ? '#161616' : '#b0b8c4'}
+                                borderColor={isSelected ? '#111111' : '#EFEFEF'}
                                 _hover={{
-                                  bg: isAvailable ? (isSelected ? '#1557b0' : '#f5f7fa') : 'white',
+                                  bg: isAvailable ? (isSelected ? '#262629' : '#f5f7fa') : 'white',
                                 }}
                                 onClick={() => isAvailable && setSelectedSlot(slot)}
                               >
@@ -1259,7 +1259,7 @@ const ActiveVisitsPage = () => {
                                   <Text fontSize="11px" fontWeight="600">
                                     Slot {slot.slot_no}
                                   </Text>
-                                  <Text fontSize="10px" color={isSelected ? 'white' : '#7f8c9b'}>
+                                  <Text fontSize="10px" color={isSelected ? 'white' : '#969696'}>
                                     {slot.start_time?.substring(0, 5)} - {slot.end_time?.substring(0, 5)}
                                   </Text>
                                   {!isAvailable && (
@@ -1273,7 +1273,7 @@ const ActiveVisitsPage = () => {
                           })}
                         </SimpleGrid>
                         {selectedSlot && (
-                          <Text fontSize="11px" color="#1a73e8" mt="2">
+                          <Text fontSize="11px" color="#111111" mt="2">
                             Selected: Slot {selectedSlot.slot_no} ({selectedSlot.start_time?.substring(0, 5)} - {selectedSlot.end_time?.substring(0, 5)})
                           </Text>
                         )}
@@ -1287,14 +1287,14 @@ const ActiveVisitsPage = () => {
 
                   {/* Payment Mode */}
                   <FormControl>
-                    <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase">
+                    <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase">
                       Payment Mode
                     </FormLabel>
                     <Select
                       value={paymentMode}
                       onChange={(e) => setPaymentMode(e.target.value)}
                       bg="white"
-                      borderColor="#e8ecf1"
+                      borderColor="#EFEFEF"
                       borderRadius="6px"
                       fontSize="12px"
                       size="sm"
@@ -1309,23 +1309,23 @@ const ActiveVisitsPage = () => {
               )}
 
               <FormControl>
-                <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase">Notes (Optional)</FormLabel>
+                <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase">Notes (Optional)</FormLabel>
                 <Textarea
                   value={followUpNotes}
                   onChange={(e) => setFollowUpNotes(e.target.value)}
                   placeholder="Add follow-up notes..."
                   size="sm"
                   bg="white"
-                  borderColor="#e8ecf1"
+                  borderColor="#EFEFEF"
                   borderRadius="6px"
                   fontSize="12px"
                   _hover={{ borderColor: "#d0d5dd" }}
-                  _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }}
+                  _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}
                   rows={3}
                 />
               </FormControl>
 
-              <Flex bg="#e8f0fe" borderRadius="6px" p="10px" border="1px solid #bfdbfe">
+              <Flex bg="#F0EEFE" borderRadius="6px" p="10px" border="1px solid #bfdbfe">
                 <Text fontSize="11px" color="#5f6b7a">
                   <strong>Note:</strong> {selectedVisit?.today_appointment && selectedVisit.today_appointment.status !== 'cancelled' ? (
                     <>Pre-booked appointment will be checked-in and assigned OPD Queue <strong>#{selectedVisit.today_appointment.slot?.slot_no || selectedVisit.today_appointment.doctor_queue_no}</strong>. No additional fee required.</>
@@ -1337,12 +1337,12 @@ const ActiveVisitsPage = () => {
             </VStack>
           </Box>
 
-          <Flex className="opd-task-actions" bg="white" borderTop="1px solid #e8ecf1" py="12px">
+          <Flex className="opd-task-actions" bg="white" borderTop="1px solid #EFEFEF" py="12px">
             <Button variant="ghost" onClick={onClose} size="sm" h="32px" px="16px" borderRadius="6px" fontSize="12px" color="#5f6b7a" _hover={{ bg: "#f5f7fa" }}>
               Cancel
             </Button>
             <Button
-              bg="#1a73e8"
+              bg="#111111"
               color="white"
               onClick={handleCreateFollowUp}
               isLoading={submitting}
@@ -1355,7 +1355,7 @@ const ActiveVisitsPage = () => {
               fontWeight="500"
               ml="8px"
               isDisabled={(!selectedVisit?.today_appointment && (!selectedSlot || slotsLoading)) || submitting}
-              _hover={{ bg: "#1557b0" }}
+              _hover={{ bg: "#262629" }}
             >
               {selectedVisit?.today_appointment && selectedVisit.today_appointment.status !== 'cancelled' ? 'Confirm Check-in' : 'Create Follow-up'}
             </Button>

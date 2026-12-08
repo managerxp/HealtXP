@@ -488,7 +488,7 @@ const IPDBedChart = () => {
   };
 
   return (
-    <Box p={{ base: "14px", md: "20px" }} bg="#f8f9fb" minH="calc(100vh - 70px)">
+    <Box p={{ base: "14px", md: "20px" }} bg="#F1F1F1" minH="calc(100vh - 70px)">
       {/* ── 1. HEADER SECTION ── */}
       <Flex
         direction={{ base: "column", lg: "row" }}
@@ -496,28 +496,28 @@ const IPDBedChart = () => {
         align={{ base: "flex-start", lg: "center" }}
         mb="16px"
         pb="14px"
-        borderBottom="1px solid #e8ecf1"
+        borderBottom="1px solid #EFEFEF"
         gap="14px"
       >
         <Box>
           <Flex align="center" gap="10px" mb="4px">
-            <Heading fontSize="18px" fontWeight="600" color="#2c3e50" lineHeight="1.2">
+            <Heading fontSize="18px" fontWeight="600" color="#161616" lineHeight="1.2">
               Bed Chart & Timeline Matrix
             </Heading>
             <Flex
-              bg="#e8f0fe"
+              bg="#F0EEFE"
               borderRadius="6px"
               px="8px"
               py="2px"
               align="center"
               h="20px"
             >
-              <Text fontSize="11px" fontWeight="600" color="#1a73e8">
+              <Text fontSize="11px" fontWeight="600" color="#111111">
                 {summaryStats.total_beds} Beds
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#7f8c9b">
+          <Text fontSize="12px" color="#969696">
             Visual calendar matrix of bed availability, inpatient admissions, and real-time occupancy across hospital hierarchy
           </Text>
         </Box>
@@ -526,9 +526,9 @@ const IPDBedChart = () => {
         <HStack spacing="10px" flexWrap="wrap">
           <Button
             leftIcon={<FaPlus fontSize="10px" />}
-            bg="#1a73e8"
+            bg="#111111"
             color="white"
-            _hover={{ bg: "#1557b0" }}
+            _hover={{ bg: "#262629" }}
             size="sm"
             h="32px"
             px="14px"
@@ -543,10 +543,10 @@ const IPDBedChart = () => {
           <Button
             leftIcon={<FaLayerGroup fontSize="11px" />}
             variant="outline"
-            borderColor="#e8ecf1"
+            borderColor="#EFEFEF"
             bg="white"
-            color="#2c3e50"
-            _hover={{ bg: "#f8f9fb" }}
+            color="#161616"
+            _hover={{ bg: "#F1F1F1" }}
             size="sm"
             h="32px"
             px="12px"
@@ -564,10 +564,10 @@ const IPDBedChart = () => {
             h="32px"
             w="32px"
             variant="outline"
-            borderColor="#e8ecf1"
+            borderColor="#EFEFEF"
             bg="white"
             color="#5f6b7a"
-            _hover={{ bg: "#f8f9fb" }}
+            _hover={{ bg: "#F1F1F1" }}
             isLoading={loading}
             onClick={fetchBedChart}
             title="Refresh Bed Chart"
@@ -582,7 +582,7 @@ const IPDBedChart = () => {
         bg="white"
         p="10px 16px"
         borderRadius="10px"
-        border="1px solid #e8ecf1"
+        border="1px solid #EFEFEF"
         shadow="xs"
         mb="14px"
         align="center"
@@ -592,15 +592,15 @@ const IPDBedChart = () => {
       >
         <HStack spacing="10px" flexWrap="wrap">
           {/* Total Beds */}
-          <HStack spacing="8px" pr="12px" borderRight="1px solid #e8ecf1">
+          <HStack spacing="8px" pr="12px" borderRight="1px solid #EFEFEF">
             <Box p="6px" borderRadius="6px" bg="#f1f5f9" color="#475569">
               <Icon as={FaBed} fontSize="13px" />
             </Box>
             <Box>
-              <Text fontSize="10px" color="#7f8c9b" fontWeight="600" textTransform="uppercase">
+              <Text fontSize="10px" color="#969696" fontWeight="600" textTransform="uppercase">
                 Total Beds
               </Text>
-              <Text fontSize="15px" fontWeight="700" color="#2c3e50" lineHeight="1.1">
+              <Text fontSize="15px" fontWeight="700" color="#161616" lineHeight="1.1">
                 {summaryStats.total_beds}
               </Text>
             </Box>
@@ -640,7 +640,7 @@ const IPDBedChart = () => {
             px="10px"
             py="4px"
             borderRadius="7px"
-            bg="#eff6ff"
+            bg="#F0EEFE"
             border="1px solid #bfdbfe"
             cursor="pointer"
             onClick={() => setSelectedStatus(selectedStatus === "Occupied" ? "all" : "Occupied")}
@@ -648,7 +648,7 @@ const IPDBedChart = () => {
             _hover={{ bg: "#dbeafe" }}
             transition="all 0.15s ease"
           >
-            <Box w="8px" h="8px" borderRadius="full" bg="#1a73e8" />
+            <Box w="8px" h="8px" borderRadius="full" bg="#111111" />
             <Box>
               <Text fontSize="10px" color="#1d4ed8" fontWeight="700" textTransform="uppercase">
                 Occupied
@@ -704,12 +704,12 @@ const IPDBedChart = () => {
             _hover={{ bg: "#f3e8ff" }}
             transition="all 0.15s ease"
           >
-            <Box w="8px" h="8px" borderRadius="full" bg="#7c3aed" />
+            <Box w="8px" h="8px" borderRadius="full" bg="#4A3FD1" />
             <Box>
               <Text fontSize="10px" color="#6d28d9" fontWeight="700" textTransform="uppercase">
                 Reserved
               </Text>
-              <Text fontSize="14px" fontWeight="700" color="#5b21b6" lineHeight="1.1">
+              <Text fontSize="14px" fontWeight="700" color="#372EB0" lineHeight="1.1">
                 {summaryStats.reserved_beds}
               </Text>
             </Box>
@@ -748,13 +748,13 @@ const IPDBedChart = () => {
         </HStack>
 
         {/* Occupancy Progress Bar */}
-        <HStack spacing="12px" pl={{ base: 0, md: "12px" }} borderLeft={{ base: "none", md: "1px solid #e8ecf1" }}>
+        <HStack spacing="12px" pl={{ base: 0, md: "12px" }} borderLeft={{ base: "none", md: "1px solid #EFEFEF" }}>
           <Box minW="130px">
             <Flex justify="space-between" align="center" mb="3px">
-              <Text fontSize="10.5px" color="#7f8c9b" fontWeight="600" textTransform="uppercase">
+              <Text fontSize="10.5px" color="#969696" fontWeight="600" textTransform="uppercase">
                 Occupancy
               </Text>
-              <Text fontSize="12px" fontWeight="700" color={summaryStats.occupancy_rate > 80 ? "#dc2626" : "#1a73e8"}>
+              <Text fontSize="12px" fontWeight="700" color={summaryStats.occupancy_rate > 80 ? "#dc2626" : "#111111"}>
                 {summaryStats.occupancy_rate}%
               </Text>
             </Flex>
@@ -769,7 +769,7 @@ const IPDBedChart = () => {
       </Flex>
 
       {/* ── 3. TIMELINE & DATE NAVIGATOR CONTROL BAR (Zoho / Teams Calendar Style) ── */}
-      <Box bg="white" p="14px 18px" borderRadius="10px" border="1px solid #e8ecf1" shadow="xs" mb="14px">
+      <Box bg="white" p="14px 18px" borderRadius="10px" border="1px solid #EFEFEF" shadow="xs" mb="14px">
         {/* Top Row: Month & Year Navigator, View Mode, Range Toggles */}
         <Flex
           direction={{ base: "column", xl: "row" }}
@@ -780,12 +780,12 @@ const IPDBedChart = () => {
           {/* Left: Month Year + Date Nav Buttons */}
           <HStack spacing="12px" flexWrap="wrap">
             {/* Month Year Heading */}
-            <Heading fontSize="17px" fontWeight="700" color="#2c3e50" letterSpacing="-0.3px">
+            <Heading fontSize="17px" fontWeight="700" color="#161616" letterSpacing="-0.3px">
               {formattedMonthYear}
             </Heading>
 
             {/* Nav Group [ < | Today | > ] */}
-            <HStack spacing="0" border="1px solid #e8ecf1" borderRadius="6px" overflow="hidden" bg="white">
+            <HStack spacing="0" border="1px solid #EFEFEF" borderRadius="6px" overflow="hidden" bg="white">
               <IconButton
                 icon={<FaChevronLeft fontSize="10px" />}
                 size="sm"
@@ -794,7 +794,7 @@ const IPDBedChart = () => {
                 variant="ghost"
                 borderRadius="0"
                 color="#5f6b7a"
-                _hover={{ bg: "#f8f9fb" }}
+                _hover={{ bg: "#F1F1F1" }}
                 onClick={handlePrevRange}
                 title="Previous Period"
                 aria-label="Previous Period"
@@ -805,12 +805,12 @@ const IPDBedChart = () => {
                 px="12px"
                 variant="ghost"
                 borderRadius="0"
-                borderLeft="1px solid #e8ecf1"
-                borderRight="1px solid #e8ecf1"
+                borderLeft="1px solid #EFEFEF"
+                borderRight="1px solid #EFEFEF"
                 fontSize="12px"
                 fontWeight="600"
-                color="#2c3e50"
-                _hover={{ bg: "#f8f9fb" }}
+                color="#161616"
+                _hover={{ bg: "#F1F1F1" }}
                 onClick={handleTodayRange}
               >
                 Today
@@ -823,7 +823,7 @@ const IPDBedChart = () => {
                 variant="ghost"
                 borderRadius="0"
                 color="#5f6b7a"
-                _hover={{ bg: "#f8f9fb" }}
+                _hover={{ bg: "#F1F1F1" }}
                 onClick={handleNextRange}
                 title="Next Period"
                 aria-label="Next Period"
@@ -832,7 +832,7 @@ const IPDBedChart = () => {
 
             {/* Date Range Badge */}
             <Tag size="sm" bg="#f1f5f9" color="#475569" borderRadius="6px" px="8px" py="4px">
-              <TagLeftIcon as={FaCalendarAlt} fontSize="10px" color="#1a73e8" />
+              <TagLeftIcon as={FaCalendarAlt} fontSize="10px" color="#111111" />
               <TagLabel fontSize="11px" fontWeight="600">
                 {formattedRangeText}
               </TagLabel>
@@ -845,19 +845,19 @@ const IPDBedChart = () => {
               h="30px"
               w="130px"
               borderRadius="6px"
-              borderColor="#e8ecf1"
+              borderColor="#EFEFEF"
               value={formatDateKey(startDate)}
               onChange={handleCustomStartDate}
-              bg="#f8f9fb"
+              bg="#F1F1F1"
               fontSize="11.5px"
-              color="#2c3e50"
+              color="#161616"
             />
           </HStack>
 
           {/* Right: Segmented Range (7d, 14d, 30d) & View Mode */}
           <HStack spacing="12px" flexWrap="wrap">
             {/* 7 Days | 14 Days | 30 Days */}
-            <HStack spacing="2px" bg="#f1f5f9" p="2px" borderRadius="7px" border="1px solid #e8ecf1">
+            <HStack spacing="2px" bg="#f1f5f9" p="2px" borderRadius="7px" border="1px solid #EFEFEF">
               {[
                 { days: 7, label: "7 Days" },
                 { days: 14, label: "14 Days" },
@@ -870,12 +870,12 @@ const IPDBedChart = () => {
                   px="10px"
                   variant="ghost"
                   bg={rangeDays === item.days ? "white" : "transparent"}
-                  color={rangeDays === item.days ? "#1a73e8" : "#5f6b7a"}
+                  color={rangeDays === item.days ? "#111111" : "#5f6b7a"}
                   shadow={rangeDays === item.days ? "xs" : "none"}
                   borderRadius="5px"
                   fontWeight={rangeDays === item.days ? "700" : "500"}
                   fontSize="11px"
-                  _hover={{ bg: rangeDays === item.days ? "white" : "#e8ecf1" }}
+                  _hover={{ bg: rangeDays === item.days ? "white" : "#EFEFEF" }}
                   onClick={() => setRangeDays(item.days)}
                 >
                   {item.label}
@@ -883,10 +883,10 @@ const IPDBedChart = () => {
               ))}
             </HStack>
 
-            <Divider orientation="vertical" h="22px" borderColor="#e8ecf1" />
+            <Divider orientation="vertical" h="22px" borderColor="#EFEFEF" />
 
             {/* View Mode Toggle: Hierarchy | Bed Type | All Beds */}
-            <HStack spacing="2px" bg="#f1f5f9" p="2px" borderRadius="7px" border="1px solid #e8ecf1">
+            <HStack spacing="2px" bg="#f1f5f9" p="2px" borderRadius="7px" border="1px solid #EFEFEF">
               <Button
                 size="xs"
                 h="26px"
@@ -894,12 +894,12 @@ const IPDBedChart = () => {
                 leftIcon={<FaBuilding fontSize="10px" />}
                 variant="ghost"
                 bg={viewMode === "hierarchy" ? "white" : "transparent"}
-                color={viewMode === "hierarchy" ? "#1a73e8" : "#5f6b7a"}
+                color={viewMode === "hierarchy" ? "#111111" : "#5f6b7a"}
                 shadow={viewMode === "hierarchy" ? "xs" : "none"}
                 borderRadius="5px"
                 fontWeight={viewMode === "hierarchy" ? "700" : "500"}
                 fontSize="11px"
-                _hover={{ bg: viewMode === "hierarchy" ? "white" : "#e8ecf1" }}
+                _hover={{ bg: viewMode === "hierarchy" ? "white" : "#EFEFEF" }}
                 onClick={() => setViewMode("hierarchy")}
               >
                 Hierarchy
@@ -911,12 +911,12 @@ const IPDBedChart = () => {
                 leftIcon={<FaBed fontSize="10px" />}
                 variant="ghost"
                 bg={viewMode === "type" ? "white" : "transparent"}
-                color={viewMode === "type" ? "#1a73e8" : "#5f6b7a"}
+                color={viewMode === "type" ? "#111111" : "#5f6b7a"}
                 shadow={viewMode === "type" ? "xs" : "none"}
                 borderRadius="5px"
                 fontWeight={viewMode === "type" ? "700" : "500"}
                 fontSize="11px"
-                _hover={{ bg: viewMode === "type" ? "white" : "#e8ecf1" }}
+                _hover={{ bg: viewMode === "type" ? "white" : "#EFEFEF" }}
                 onClick={() => setViewMode("type")}
               >
                 Bed Type
@@ -928,12 +928,12 @@ const IPDBedChart = () => {
                 leftIcon={<FaLayerGroup fontSize="10px" />}
                 variant="ghost"
                 bg={viewMode === "flat" ? "white" : "transparent"}
-                color={viewMode === "flat" ? "#1a73e8" : "#5f6b7a"}
+                color={viewMode === "flat" ? "#111111" : "#5f6b7a"}
                 shadow={viewMode === "flat" ? "xs" : "none"}
                 borderRadius="5px"
                 fontWeight={viewMode === "flat" ? "700" : "500"}
                 fontSize="11px"
-                _hover={{ bg: viewMode === "flat" ? "white" : "#e8ecf1" }}
+                _hover={{ bg: viewMode === "flat" ? "white" : "#EFEFEF" }}
                 onClick={() => setViewMode("flat")}
               >
                 All Beds
@@ -955,18 +955,18 @@ const IPDBedChart = () => {
           {/* Search */}
           <InputGroup size="sm" maxW={{ base: "100%", md: "240px" }}>
             <InputLeftElement pointerEvents="none" h="32px">
-              <FaSearch color="#7f8c9b" fontSize="11px" />
+              <FaSearch color="#969696" fontSize="11px" />
             </InputLeftElement>
             <Input
               h="32px"
               placeholder="Search Bed #, ID, Patient..."
               borderRadius="6px"
-              borderColor="#e8ecf1"
+              borderColor="#EFEFEF"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              bg="#f8f9fb"
+              bg="#F1F1F1"
               fontSize="12px"
-              _focus={{ borderColor: "#1a73e8", bg: "white" }}
+              _focus={{ borderColor: "#111111", bg: "white" }}
             />
           </InputGroup>
 
@@ -976,12 +976,12 @@ const IPDBedChart = () => {
             h="32px"
             maxW={{ base: "100%", md: "160px" }}
             borderRadius="6px"
-            borderColor="#e8ecf1"
+            borderColor="#EFEFEF"
             value={selectedBedType}
             onChange={(e) => setSelectedBedType(e.target.value)}
-            bg="#f8f9fb"
+            bg="#F1F1F1"
             fontSize="12px"
-            _focus={{ borderColor: "#1a73e8", bg: "white" }}
+            _focus={{ borderColor: "#111111", bg: "white" }}
           >
             <option value="all">All Bed Types</option>
             {bedTypesList.map((t) => (
@@ -995,12 +995,12 @@ const IPDBedChart = () => {
             h="32px"
             maxW={{ base: "100%", md: "160px" }}
             borderRadius="6px"
-            borderColor="#e8ecf1"
+            borderColor="#EFEFEF"
             value={selectedBuilding}
             onChange={(e) => setSelectedBuilding(e.target.value)}
-            bg="#f8f9fb"
+            bg="#F1F1F1"
             fontSize="12px"
-            _focus={{ borderColor: "#1a73e8", bg: "white" }}
+            _focus={{ borderColor: "#111111", bg: "white" }}
           >
             <option value="all">All Buildings</option>
             {buildingsList.map((b) => (
@@ -1014,12 +1014,12 @@ const IPDBedChart = () => {
             h="32px"
             maxW={{ base: "100%", md: "160px" }}
             borderRadius="6px"
-            borderColor="#e8ecf1"
+            borderColor="#EFEFEF"
             value={selectedWard}
             onChange={(e) => setSelectedWard(e.target.value)}
-            bg="#f8f9fb"
+            bg="#F1F1F1"
             fontSize="12px"
-            _focus={{ borderColor: "#1a73e8", bg: "white" }}
+            _focus={{ borderColor: "#111111", bg: "white" }}
           >
             <option value="all">All Wards</option>
             {wardsList.map((w) => (
@@ -1033,12 +1033,12 @@ const IPDBedChart = () => {
             h="32px"
             maxW={{ base: "100%", md: "140px" }}
             borderRadius="6px"
-            borderColor="#e8ecf1"
+            borderColor="#EFEFEF"
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
-            bg="#f8f9fb"
+            bg="#F1F1F1"
             fontSize="12px"
-            _focus={{ borderColor: "#1a73e8", bg: "white" }}
+            _focus={{ borderColor: "#111111", bg: "white" }}
           >
             <option value="all">All Statuses</option>
             <option value="Available">Available</option>
@@ -1080,7 +1080,7 @@ const IPDBedChart = () => {
               <Text fontSize="11px" color="#5f6b7a" fontWeight="500">Available</Text>
             </HStack>
             <HStack spacing="5px">
-              <Box w="8px" h="8px" borderRadius="full" bg="#1a73e8" />
+              <Box w="8px" h="8px" borderRadius="full" bg="#111111" />
               <Text fontSize="11px" color="#5f6b7a" fontWeight="500">Occupied</Text>
             </HStack>
             <HStack spacing="5px">
@@ -1088,7 +1088,7 @@ const IPDBedChart = () => {
               <Text fontSize="11px" color="#5f6b7a" fontWeight="500">Cleaning</Text>
             </HStack>
             <HStack spacing="5px">
-              <Box w="8px" h="8px" borderRadius="full" bg="#7c3aed" />
+              <Box w="8px" h="8px" borderRadius="full" bg="#4A3FD1" />
               <Text fontSize="11px" color="#5f6b7a" fontWeight="500">Reserved</Text>
             </HStack>
             <HStack spacing="5px">
@@ -1103,26 +1103,26 @@ const IPDBedChart = () => {
       {loading ? (
         <Center py="80px">
           <VStack spacing="12px">
-            <Spinner size="xl" color="#1a73e8" thickness="4px" />
+            <Spinner size="xl" color="#111111" thickness="4px" />
             <Text fontSize="14px" color="#5f6b7a" fontWeight="500">
               Loading Live Bed Occupancy Timeline...
             </Text>
           </VStack>
         </Center>
       ) : bedsData.length === 0 ? (
-        <Box bg="white" p="50px" borderRadius="10px" border="1px solid #e8ecf1" textAlign="center">
+        <Box bg="white" p="50px" borderRadius="10px" border="1px solid #EFEFEF" textAlign="center">
           <Icon as={FaBed} color="#94a3b8" fontSize="40px" mb="12px" />
-          <Heading size="md" color="#2c3e50" mb="6px">
+          <Heading size="md" color="#161616" mb="6px">
             No Beds Match Filters
           </Heading>
-          <Text fontSize="13px" color="#7f8c9b" mb="16px">
+          <Text fontSize="13px" color="#969696" mb="16px">
             Try adjusting your search criteria, bed type, or date range to see hospital beds.
           </Text>
           <Button
             size="sm"
-            bg="#1a73e8"
+            bg="#111111"
             color="white"
-            _hover={{ bg: "#1557b0" }}
+            _hover={{ bg: "#262629" }}
             onClick={() => {
               setSearchQuery("");
               setSelectedBedType("all");
@@ -1138,7 +1138,7 @@ const IPDBedChart = () => {
         <Box
           bg="white"
           borderRadius="10px"
-          border="1px solid #e8ecf1"
+          border="1px solid #EFEFEF"
           shadow="sm"
           overflow="hidden"
           position="relative"
@@ -1152,7 +1152,7 @@ const IPDBedChart = () => {
                 top="0"
                 zIndex="25"
                 bg="#fafbfc"
-                borderBottom="2px solid #e8ecf1"
+                borderBottom="2px solid #EFEFEF"
               >
                 {/* Fixed Bed Column Header */}
                 <Box
@@ -1164,13 +1164,13 @@ const IPDBedChart = () => {
                   left="0"
                   zIndex="30"
                   bg="#fafbfc"
-                  borderRight="1px solid #e8ecf1"
+                  borderRight="1px solid #EFEFEF"
                   boxShadow="4px 0 10px -2px rgba(0,0,0,0.05)"
                 >
-                  <Text fontSize="10.5px" color="#7f8c9b" fontWeight="700" textTransform="uppercase" letterSpacing="0.6px">
+                  <Text fontSize="10.5px" color="#969696" fontWeight="700" textTransform="uppercase" letterSpacing="0.6px">
                     Bed Resource ({bedsData.length})
                   </Text>
-                  <Text fontSize="11px" color="#2c3e50" fontWeight="600" mt="2px">
+                  <Text fontSize="11px" color="#161616" fontWeight="600" mt="2px">
                     Bed # • ID • Type • Ward
                   </Text>
                 </Box>
@@ -1189,14 +1189,14 @@ const IPDBedChart = () => {
                       minW="145px"
                       p="10px 8px"
                       textAlign="center"
-                      bg={isToday ? "#f0f7ff" : isWeekend ? "#fafbfc" : "#ffffff"}
-                      borderRight="1px solid #e8ecf1"
-                      borderTop={isToday ? "3px solid #1a73e8" : "3px solid transparent"}
+                      bg={isToday ? "#F0EEFE" : isWeekend ? "#fafbfc" : "#ffffff"}
+                      borderRight="1px solid #EFEFEF"
+                      borderTop={isToday ? "3px solid #111111" : "3px solid transparent"}
                     >
                       <Text
                         fontSize="10.5px"
                         fontWeight={isToday ? "700" : "600"}
-                        color={isToday ? "#1a73e8" : isWeekend ? "#94a3b8" : "#7f8c9b"}
+                        color={isToday ? "#111111" : isWeekend ? "#94a3b8" : "#969696"}
                         textTransform="uppercase"
                         letterSpacing="0.5px"
                       >
@@ -1208,7 +1208,7 @@ const IPDBedChart = () => {
                           w="28px"
                           h="28px"
                           borderRadius="full"
-                          bg="#1a73e8"
+                          bg="#111111"
                           color="white"
                           mx="auto"
                           my="2px"
@@ -1225,7 +1225,7 @@ const IPDBedChart = () => {
                         <Text
                           fontSize="15px"
                           fontWeight="700"
-                          color="#2c3e50"
+                          color="#161616"
                           my="4px"
                         >
                           {dateObj.getDate()}
@@ -1254,9 +1254,9 @@ const IPDBedChart = () => {
                         align="center"
                         justify="space-between"
                         p="10px 16px"
-                        bg="#f8f9fb"
-                        borderBottom="1px solid #e8ecf1"
-                        borderTop="1px solid #e8ecf1"
+                        bg="#F1F1F1"
+                        borderBottom="1px solid #EFEFEF"
+                        borderTop="1px solid #EFEFEF"
                         cursor="pointer"
                         onClick={() => toggleSection(group.groupKey)}
                         _hover={{ bg: "#f1f5f9" }}
@@ -1269,14 +1269,14 @@ const IPDBedChart = () => {
                           <Icon
                             as={isCollapsed ? FaChevronRight : FaChevronDown}
                             fontSize="11px"
-                            color="#7f8c9b"
+                            color="#969696"
                           />
                           <Icon
                             as={viewMode === "type" ? FaBed : FaBuilding}
-                            color="#1a73e8"
+                            color="#111111"
                             fontSize="13px"
                           />
-                          <Text fontSize="13px" fontWeight="700" color="#2c3e50">
+                          <Text fontSize="13px" fontWeight="700" color="#161616">
                             {group.title}
                           </Text>
 
@@ -1297,7 +1297,7 @@ const IPDBedChart = () => {
                           </HStack>
                         </HStack>
 
-                        <Text fontSize="11px" color="#7f8c9b" fontWeight="500">
+                        <Text fontSize="11px" color="#969696" fontWeight="500">
                           {isCollapsed ? "Click to Expand" : "Click to Collapse"}
                         </Text>
                       </Flex>
@@ -1323,13 +1323,13 @@ const IPDBedChart = () => {
                               left="0"
                               zIndex="10"
                               bg="white"
-                              borderRight="1px solid #e8ecf1"
+                              borderRight="1px solid #EFEFEF"
                               boxShadow="4px 0 10px -2px rgba(0,0,0,0.05)"
                             >
                               <Flex justify="space-between" align="flex-start">
                                 <Box>
                                   <HStack spacing="6px">
-                                    <Text fontSize="13.5px" fontWeight="700" color="#2c3e50">
+                                    <Text fontSize="13.5px" fontWeight="700" color="#161616">
                                       {bed.bed_number}
                                     </Text>
                                     <Badge colorScheme="gray" variant="outline" fontSize="9.5px" px="4px" py="0">
@@ -1347,7 +1347,7 @@ const IPDBedChart = () => {
                                     </Badge>
                                   </HStack>
 
-                                  <Text fontSize="11px" color="#7f8c9b" mt="2px" noOfLines={1}>
+                                  <Text fontSize="11px" color="#969696" mt="2px" noOfLines={1}>
                                     {bed.ward_name || "General Ward"}
                                     {bed.room_name && ` • Rm ${bed.room_name}`}
                                   </Text>
@@ -1361,8 +1361,8 @@ const IPDBedChart = () => {
                                     h="24px"
                                     w="24px"
                                     variant="ghost"
-                                    color="#7f8c9b"
-                                    _hover={{ color: "#1a73e8", bg: "#eff6ff" }}
+                                    color="#969696"
+                                    _hover={{ color: "#111111", bg: "#F0EEFE" }}
                                     onClick={() => openStatusChangeModal(bed)}
                                     aria-label="Change Status"
                                   />
@@ -1380,11 +1380,11 @@ const IPDBedChart = () => {
                                       bed.status === "Available"
                                         ? "#16a34a"
                                         : bed.status === "Occupied"
-                                        ? "#1a73e8"
+                                        ? "#111111"
                                         : bed.status === "Cleaning"
                                         ? "#d97706"
                                         : bed.status === "Reserved"
-                                        ? "#7c3aed"
+                                        ? "#4A3FD1"
                                         : "#dc2626"
                                     }
                                   />
@@ -1394,7 +1394,7 @@ const IPDBedChart = () => {
                                 </HStack>
 
                                 {bed.status === "Occupied" && bed.current_patient_name && (
-                                  <Text fontSize="10.5px" color="#1a73e8" fontWeight="500" noOfLines={1} maxW="120px">
+                                  <Text fontSize="10.5px" color="#111111" fontWeight="500" noOfLines={1} maxW="120px">
                                     {bed.current_patient_name}
                                   </Text>
                                 )}
@@ -1420,7 +1420,7 @@ const IPDBedChart = () => {
                                     bg={isToday ? "#f8fbff" : "white"}
                                     cursor="pointer"
                                     transition="all 0.15s ease"
-                                    _hover={{ bg: "#f0f7ff" }}
+                                    _hover={{ bg: "#F0EEFE" }}
                                     onClick={() => {
                                       setSelectedPatientModal({
                                         ...alloc,
@@ -1437,9 +1437,9 @@ const IPDBedChart = () => {
                                       p="6px 8px"
                                       bg="white"
                                       borderRadius="6px"
-                                      borderLeft="3.5px solid #1a73e8"
-                                      border="1px solid #e8ecf1"
-                                      borderLeftColor="#1a73e8"
+                                      borderLeft="3.5px solid #111111"
+                                      border="1px solid #EFEFEF"
+                                      borderLeftColor="#111111"
                                       shadow="xs"
                                       h="100%"
                                       transition="all 0.15s ease"
@@ -1447,14 +1447,14 @@ const IPDBedChart = () => {
                                         transform: "translateY(-1px)",
                                         shadow: "sm",
                                         borderColor: "#bfdbfe",
-                                        borderLeftColor: "#1a73e8",
+                                        borderLeftColor: "#111111",
                                       }}
                                     >
                                       <HStack justify="space-between" spacing="2px">
-                                        <Text fontSize="11.5px" fontWeight="700" color="#1a73e8" noOfLines={1}>
+                                        <Text fontSize="11.5px" fontWeight="700" color="#111111" noOfLines={1}>
                                           {alloc.patient_name || "Patient"}
                                         </Text>
-                                        <Icon as={FaUserInjured} color="#1a73e8" fontSize="10px" />
+                                        <Icon as={FaUserInjured} color="#111111" fontSize="10px" />
                                       </HStack>
 
                                       <Text fontSize="10px" color="#475569" fontWeight="500" mt="1px">
@@ -1464,8 +1464,8 @@ const IPDBedChart = () => {
 
                                       {alloc.doctor_name && (
                                         <HStack spacing="3px" mt="2px">
-                                          <Icon as={FaUserMd} color="#7f8c9b" fontSize="9px" />
-                                          <Text fontSize="9.5px" color="#7f8c9b" noOfLines={1}>
+                                          <Icon as={FaUserMd} color="#969696" fontSize="9px" />
+                                          <Text fontSize="9.5px" color="#969696" noOfLines={1}>
                                             Dr. {alloc.doctor_name}
                                           </Text>
                                         </HStack>
@@ -1562,7 +1562,7 @@ const IPDBedChart = () => {
                                           Maintenance
                                         </Text>
                                       </HStack>
-                                      <Text fontSize="9px" color="#7f8c9b" mt="2px">
+                                      <Text fontSize="9px" color="#969696" mt="2px">
                                         Click to restore
                                       </Text>
                                     </Box>
@@ -1587,15 +1587,15 @@ const IPDBedChart = () => {
                                       p="6px 8px"
                                       bg="#faf5ff"
                                       borderRadius="6px"
-                                      borderLeft="3.5px solid #7c3aed"
+                                      borderLeft="3.5px solid #4A3FD1"
                                       border="1px solid #e9d8fd"
-                                      borderLeftColor="#7c3aed"
+                                      borderLeftColor="#4A3FD1"
                                       shadow="xs"
                                     >
                                       <Text fontSize="10.5px" fontWeight="700" color="#6d28d9">
                                         Reserved
                                       </Text>
-                                      <Text fontSize="9px" color="#7f8c9b" mt="2px">
+                                      <Text fontSize="9px" color="#969696" mt="2px">
                                         Hold for Inpatient
                                       </Text>
                                     </Box>
@@ -1635,7 +1635,7 @@ const IPDBedChart = () => {
                                     h="100%"
                                     minH="48px"
                                     borderRadius="6px"
-                                    border={!isPast ? "1px dashed #e8ecf1" : "none"}
+                                    border={!isPast ? "1px dashed #EFEFEF" : "none"}
                                     _groupHover={{
                                       borderColor: "#16a34a",
                                       bg: "#f0fdf4",
@@ -1650,7 +1650,7 @@ const IPDBedChart = () => {
                                             Available
                                           </Text>
                                         </HStack>
-                                        <Text fontSize="9px" color="#7f8c9b" _groupHover={{ color: "#16a34a", fontWeight: "600" }}>
+                                        <Text fontSize="9px" color="#969696" _groupHover={{ color: "#16a34a", fontWeight: "600" }}>
                                           + Admit
                                         </Text>
                                       </>
@@ -1689,10 +1689,10 @@ const IPDBedChart = () => {
       <Modal isOpen={isStatusOpen} onClose={onStatusClose} size="md" isCentered>
         <ModalOverlay bg="blackAlpha.600" backdropFilter="blur(2px)" />
         <ModalContent borderRadius="10px" overflow="hidden">
-          <ModalHeader bg="#fafbfc" borderBottom="1px solid #e8ecf1" py="14px">
+          <ModalHeader bg="#fafbfc" borderBottom="1px solid #EFEFEF" py="14px">
             <HStack spacing="8px">
-              <Icon as={FaTools} color="#1a73e8" />
-              <Heading fontSize="16px" fontWeight="600" color="#2c3e50">
+              <Icon as={FaTools} color="#111111" />
+              <Heading fontSize="16px" fontWeight="600" color="#161616">
                 Update Bed Status: {statusBedModal?.bed_number}
               </Heading>
             </HStack>
@@ -1702,26 +1702,26 @@ const IPDBedChart = () => {
           <ModalBody py="16px">
             {statusBedModal && (
               <VStack spacing="14px" align="stretch">
-                <Box p="10px 12px" bg="#f8f9fb" borderRadius="8px" border="1px solid #e8ecf1">
+                <Box p="10px 12px" bg="#F1F1F1" borderRadius="8px" border="1px solid #EFEFEF">
                   <Text fontSize="12px" color="#475569">
                     Bed ID: <strong>#{statusBedModal.bed_id}</strong> • Type:{" "}
                     <strong>{statusBedModal.bed_type}</strong> • Ward:{" "}
                     <strong>{statusBedModal.ward_name || "General Ward"}</strong>
                   </Text>
                   <HStack spacing="6px" mt="4px">
-                    <Text fontSize="11px" color="#7f8c9b">Current Status:</Text>
+                    <Text fontSize="11px" color="#969696">Current Status:</Text>
                     {renderStatusBadge(statusBedModal.status)}
                   </HStack>
                 </Box>
 
                 <FormControl isRequired>
-                  <FormLabel fontSize="12px" fontWeight="600" color="#2c3e50">
+                  <FormLabel fontSize="12px" fontWeight="600" color="#161616">
                     Select New Status
                   </FormLabel>
                   <Select
                     size="sm"
                     borderRadius="6px"
-                    borderColor="#e8ecf1"
+                    borderColor="#EFEFEF"
                     value={newBedStatus}
                     onChange={(e) => setNewBedStatus(e.target.value)}
                   >
@@ -1731,19 +1731,19 @@ const IPDBedChart = () => {
                     <option value="Reserved">Reserved (Held for Patient)</option>
                     <option value="Maintenance">Maintenance (Out of Service / Repair)</option>
                   </Select>
-                  <FormHelperText fontSize="11px" color="#7f8c9b">
+                  <FormHelperText fontSize="11px" color="#969696">
                     Updating to 'Available' allows immediate patient allocation.
                   </FormHelperText>
                 </FormControl>
 
                 <FormControl>
-                  <FormLabel fontSize="12px" fontWeight="600" color="#2c3e50">
+                  <FormLabel fontSize="12px" fontWeight="600" color="#161616">
                     Status Reason / Maintenance Notes (Optional)
                   </FormLabel>
                   <Input
                     size="sm"
                     borderRadius="6px"
-                    borderColor="#e8ecf1"
+                    borderColor="#EFEFEF"
                     placeholder="e.g., Deep cleaning required, rail repair..."
                     value={statusNote}
                     onChange={(e) => setStatusNote(e.target.value)}
@@ -1753,23 +1753,23 @@ const IPDBedChart = () => {
             )}
           </ModalBody>
 
-          <ModalFooter bg="#fafbfc" borderTop="1px solid #e8ecf1" py="12px">
+          <ModalFooter bg="#fafbfc" borderTop="1px solid #EFEFEF" py="12px">
             <HStack spacing="10px">
               <Button
                 variant="outline"
                 size="sm"
                 borderRadius="6px"
-                borderColor="#e8ecf1"
+                borderColor="#EFEFEF"
                 color="#5f6b7a"
-                _hover={{ bg: "#f8f9fb" }}
+                _hover={{ bg: "#F1F1F1" }}
                 onClick={onStatusClose}
               >
                 Cancel
               </Button>
               <Button
-                bg="#1a73e8"
+                bg="#111111"
                 color="white"
-                _hover={{ bg: "#1557b0" }}
+                _hover={{ bg: "#262629" }}
                 size="sm"
                 borderRadius="6px"
                 isLoading={statusSaving}
