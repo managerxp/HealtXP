@@ -584,6 +584,7 @@ function EditFormModal({
       <ModalOverlay bg="rgba(0,0,0,0.3)" backdropFilter="blur(4px)" />
 
       <ModalContent
+        className={entityType === "patient" ? "pt-editor" : undefined}
         bg="white"
         borderRadius="12px"
         boxShadow="0 16px 48px rgba(0,0,0,0.18)"

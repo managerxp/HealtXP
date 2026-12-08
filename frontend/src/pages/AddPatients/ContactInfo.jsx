@@ -36,18 +36,18 @@ function ContactInfo() {
   const contactTypes = ["Primary", "Secondary", "Emergency"];
 
   const inputStyle = {
-    h: "34px",
-    fontSize: "12.5px",
+    h: "36px",
+    fontSize: "14px",
     color: "#2c3e50",
-    borderColor: "#e8ecf1",
+    borderColor: "#cedae7",
     borderRadius: "6px",
     bg: "white",
     _hover: { borderColor: "#d0d5dd" },
-    _focus: { borderColor: "#1a73e8", boxShadow: "none" },
+    _focus: { borderColor: "#1763ce", boxShadow: "0 0 0 1px #1763ce" },
   };
 
   const labelStyle = {
-    fontSize: "11.5px",
+    fontSize: "12px",
     fontWeight: "500",
     color: "#5f6b7a",
     mb: "4px",
@@ -55,12 +55,12 @@ function ContactInfo() {
 
   return (
     <Box>
-      <Box mb="24px">
-        <Text fontSize="13px" fontWeight="600" color="#2c3e50" mb="16px">
+      <Box mb="18px">
+        <Text fontSize="15px" fontWeight="650" color="#233b59" mb="12px">
           Contact & Communication Details
         </Text>
 
-        <SimpleGrid columns={{ base: 1, md: 2 }} spacing="16px">
+        <SimpleGrid columns={{ base: 1, md: 2, xl: 3 }} spacing="14px">
           <FormControl isInvalid={!!errors.EmailID} isRequired>
             <FormLabel sx={labelStyle}>Email Address</FormLabel>
             <Input

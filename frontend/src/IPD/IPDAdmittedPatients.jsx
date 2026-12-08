@@ -19,16 +19,6 @@ import {
   Center,
   useToast,
   IconButton,
-  Modal,
-  ModalOverlay,
-  ModalContent,
-  ModalHeader,
-  ModalBody,
-  ModalFooter,
-  ModalCloseButton,
-  useDisclosure,
-  FormControl,
-  FormLabel,
   Avatar,
   Tooltip,
 } from "@chakra-ui/react";
@@ -41,16 +31,16 @@ import {
   FaEye,
   FaNotesMedical,
 } from "react-icons/fa";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import axios from "axios";
 import { useAuth } from "../context/AuthContext";
-import IPDAdmittedPatientDetailModal from "./IPDAdmittedPatientDetailModal";
+import AdmissionRecord from "./AdmissionRecord";
 
 const BaseUrl = import.meta.env.VITE_API_URL;
 
 const IPDAdmittedPatients = () => {
   const { user } = useAuth();
-  const hospitalId = user?.hospital_id || 1;
+  const hospitalId = user?.hospital_id;
   const navigate = useNavigate();
   const toast = useToast();
 
@@ -62,26 +52,17 @@ const IPDAdmittedPatients = () => {
   const [departmentsList, setDepartmentsList] = useState([]);
   const [pagination, setPagination] = useState({ page: 1, limit: 15, total: 0, total_pages: 1 });
 
-  // ── Detail Modal State ──
-  const { isOpen: isDetailOpen, onOpen: onDetailOpen, onClose: onDetailClose } = useDisclosure();
-  const [selectedPatient, setSelectedPatient] = useState(null);
+  const [params] = useSearchParams();
+  const admissionId = params.get("admission");
+  const [submittedSearch, setSubmittedSearch] = useState("");
 
-  // ── Transfer Modal State ──
-  const { isOpen: isTransferOpen, onOpen: onTransferOpen, onClose: onTransferClose } = useDisclosure();
-  const [transferAdmission, setTransferAdmission] = useState(null);
-  const [bedHierarchy, setBedHierarchy] = useState([]);
-  const [targetBedId, setTargetBedId] = useState("");
-  const [transferReason, setTransferReason] = useState("");
-  const [transferSubmitting, setTransferSubmitting] = useState(false);
-
+  useEffect(() => { if (hospitalId) fetchDepartments(); }, [hospitalId]);
   useEffect(() => {
-    fetchDepartments();
-    fetchBedsHierarchy();
-  }, [hospitalId]);
-
-  useEffect(() => {
-    fetchPatients();
-  }, [hospitalId, statusFilter, departmentFilter, pagination.page]);
+    if (!hospitalId || admissionId) return;
+    const controller = new AbortController();
+    fetchPatients(controller.signal);
+    return () => controller.abort();
+  }, [hospitalId, admissionId, submittedSearch, statusFilter, departmentFilter, pagination.page]);
 
   const fetchDepartments = async () => {
     try {
@@ -92,30 +73,20 @@ const IPDAdmittedPatients = () => {
     }
   };
 
-  const fetchBedsHierarchy = async () => {
-    try {
-      const res = await axios.get(`${BaseUrl}/beds-master/hierarchy?hospital_id=${hospitalId}`);
-      if (Array.isArray(res.data)) {
-        setBedHierarchy(res.data);
-      }
-    } catch (e) {
-      console.error("Error fetching beds hierarchy:", e);
-    }
-  };
-
-  const fetchPatients = async () => {
+  const fetchPatients = async (signal) => {
     try {
       setLoading(true);
       let url = `${BaseUrl}/ipd/patients?hospital_id=${hospitalId}&status=${statusFilter}&page=${pagination.page}&limit=${pagination.limit}`;
       if (departmentFilter) url += `&department_id=${departmentFilter}`;
-      if (searchTerm.trim()) url += `&search=${encodeURIComponent(searchTerm.trim())}`;
+      if (submittedSearch) url += `&search=${encodeURIComponent(submittedSearch)}`;
 
-      const res = await axios.get(url);
+      const res = await axios.get(url, { signal });
       if (res.data?.success) {
         setPatients(res.data.data || []);
         setPagination(res.data.pagination || { page: 1, limit: 15, total: 0, total_pages: 1 });
       }
     } catch (error) {
+      if (signal?.aborted) return;
       console.error("Error fetching admitted patients:", error);
       toast({
         title: "Error loading patients",
@@ -123,86 +94,24 @@ const IPDAdmittedPatients = () => {
         status: "error",
       });
     } finally {
-      setLoading(false);
+      if (!signal?.aborted) setLoading(false);
     }
   };
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
     setPagination({ ...pagination, page: 1 });
-    fetchPatients();
+    setSubmittedSearch(searchTerm.trim());
   };
 
-  // Open Bed Transfer
-  const openTransferModal = (adm) => {
-    setTransferAdmission(adm);
-    setTargetBedId("");
-    setTransferReason("");
-    onTransferOpen();
-  };
-
-  // Execute Bed Transfer
-  const handleExecuteTransfer = async () => {
-    if (!targetBedId) {
-      toast({ title: "Select Bed", description: "Please choose an available target bed.", status: "warning" });
-      return;
-    }
-    try {
-      setTransferSubmitting(true);
-      const res = await axios.post(`${BaseUrl}/ipd/transfer-bed`, {
-        hospital_id: hospitalId,
-        admission_id: transferAdmission.admission_id,
-        new_bed_id: targetBedId,
-        transfer_reason: transferReason || "Bed transfer requested",
-        requested_by: user?.employee_id || user?.id || 1,
-      });
-
-      if (res.data?.success) {
-        toast({ title: "Transfer Successful", description: res.data.message, status: "success" });
-        onTransferClose();
-        fetchPatients();
-        fetchBedsHierarchy();
-      }
-    } catch (error) {
-      toast({
-        title: "Transfer Failed",
-        description: error.response?.data?.message || error.message,
-        status: "error",
-      });
-    } finally {
-      setTransferSubmitting(false);
-    }
-  };
-
-  // Collect all available beds flatly for the transfer dropdown
-  const allAvailableBeds = [];
-  bedHierarchy.forEach((bld) => {
-    bld.floors?.forEach((fl) => {
-      fl.wards?.forEach((wrd) => {
-        wrd.beds?.forEach((b) => {
-          if (b.status === "Available") {
-            allAvailableBeds.push({
-              ...b,
-              locationStr: `${bld.building_name} · ${fl.floor_name} · ${wrd.ward_name} · Bed ${b.bed_number}`,
-            });
-          }
-        });
-        wrd.rooms?.forEach((rm) => {
-          rm.beds?.forEach((b) => {
-            if (b.status === "Available") {
-              allAvailableBeds.push({
-                ...b,
-                locationStr: `${bld.building_name} · ${fl.floor_name} · ${wrd.ward_name} · Rm ${rm.room_name} · Bed ${b.bed_number}`,
-              });
-            }
-          });
-        });
-      });
-    });
-  });
+  const openRecord = (p, transfer = false) => navigate(
+    "/ipd/patients?admission=" + encodeURIComponent(p.admission_id) + (transfer ? "&view=transfer" : "")
+  );
+  if (!hospitalId) return <Text role="alert">Hospital context is unavailable.</Text>;
+  if (admissionId) return <AdmissionRecord key={hospitalId + ":" + admissionId} admissionId={admissionId} hospitalId={hospitalId}/>;
 
   return (
-    <Box p={{ base: "14px", md: "20px" }} bg="#f8f9fb" minH="calc(100vh - 70px)">
+    <Box className="ip-census">
       {/* ── Page Header (matching Patients.jsx) ── */}
       <Flex
         justify="space-between"
@@ -216,7 +125,7 @@ const IPDAdmittedPatients = () => {
         <Box>
           <Flex align="center" gap="10px" mb="4px">
             <Heading fontSize="18px" fontWeight="600" color="#2c3e50" lineHeight="1.2">
-              Inpatient Census & Admitted Patients
+              Admitted patients
             </Heading>
             <Flex
               bg="#e8f0fe"
@@ -282,7 +191,7 @@ const IPDAdmittedPatients = () => {
             bg="white"
             color="#5f6b7a"
             _hover={{ bg: "#f8f9fb" }}
-            onClick={fetchPatients}
+            onClick={() => fetchPatients()}
             isLoading={loading}
             aria-label="Refresh"
             title="Refresh List"
@@ -333,6 +242,7 @@ const IPDAdmittedPatients = () => {
               border="none"
               onClick={() => {
                 setSearchTerm("");
+                setSubmittedSearch("");
                 setPagination({ ...pagination, page: 1 });
               }}
               _hover={{ bg: "#d0d5dd" }}
@@ -453,8 +363,7 @@ const IPDAdmittedPatients = () => {
                     borderBottom="1px solid #f0f2f5"
                     cursor="pointer"
                     onClick={() => {
-                      setSelectedPatient(p);
-                      onDetailOpen();
+                      openRecord(p);
                     }}
                   >
                     {/* Patient Info */}
@@ -561,8 +470,7 @@ const IPDAdmittedPatients = () => {
                             color="#5f6b7a"
                             _hover={{ bg: "#f0f4fa", color: "#1a73e8", borderColor: "#1a73e8" }}
                             onClick={() => {
-                              setSelectedPatient(p);
-                              onDetailOpen();
+                              openRecord(p);
                             }}
                             aria-label="View Details"
                           />
@@ -593,7 +501,7 @@ const IPDAdmittedPatients = () => {
                               borderColor="#e8ecf1"
                               color="#5f6b7a"
                               _hover={{ bg: "#f0f4fa", color: "#1a73e8", borderColor: "#1a73e8" }}
-                              onClick={() => openTransferModal(p)}
+                              onClick={() => openRecord(p, true)}
                               aria-label="Transfer Bed"
                             />
                           </Tooltip>
@@ -669,86 +577,6 @@ const IPDAdmittedPatients = () => {
         )}
       </Box>
 
-      {/* ── COMPLETE ADMITTED PATIENT DETAIL MODAL (Matching Patients.jsx DialogModal) ── */}
-      <IPDAdmittedPatientDetailModal
-        isOpen={isDetailOpen}
-        onClose={onDetailClose}
-        data={selectedPatient}
-        onOpenTransfer={openTransferModal}
-      />
-
-      {/* ── BED TRANSFER MODAL ── */}
-      <Modal isOpen={isTransferOpen} onClose={onTransferClose} size="md">
-        <ModalOverlay />
-        <ModalContent borderRadius="10px">
-          <ModalHeader fontSize="15px" fontWeight="700" color="#2c3e50" borderBottom="1px solid #e8ecf1" pb="12px">
-            Transfer Inpatient Bed
-          </ModalHeader>
-          <ModalCloseButton />
-          <ModalBody py="16px">
-            {transferAdmission && (
-              <Box mb="14px" p="10px" borderRadius="6px" bg="#f8f9fb" border="1px solid #e8ecf1">
-                <Text fontSize="13px" fontWeight="700" color="#1a73e8">
-                  {transferAdmission.patient_name}
-                </Text>
-                <Text fontSize="11px" color="#64748b">
-                  UMR: {transferAdmission.umr_no} · Admission #{transferAdmission.admission_number}
-                </Text>
-                <Text fontSize="11.5px" color="#2c3e50" mt="4px">
-                  Current Bed: <strong>Bed {transferAdmission.bed_number}</strong>
-                </Text>
-              </Box>
-            )}
-
-            <FormControl isRequired mb="12px">
-              <FormLabel fontSize="12px" color="#475569" mb="4px">
-                Select Available Target Bed ({allAvailableBeds.length} Available)
-              </FormLabel>
-              <Select
-                size="sm"
-                borderRadius="6px"
-                fontSize="12px"
-                placeholder="Choose Available Bed"
-                value={targetBedId}
-                onChange={(e) => setTargetBedId(e.target.value)}
-              >
-                {allAvailableBeds.map((b) => (
-                  <option key={b.bed_id} value={b.bed_id}>
-                    {b.locationStr} ({b.bed_type || "General"})
-                  </option>
-                ))}
-              </Select>
-            </FormControl>
-
-            <FormControl>
-              <FormLabel fontSize="12px" color="#475569" mb="4px">Transfer Reason</FormLabel>
-              <Input
-                size="sm"
-                borderRadius="6px"
-                fontSize="12px"
-                placeholder="e.g. Upgraded to ICU, Shifted to Private Ward, Patient request..."
-                value={transferReason}
-                onChange={(e) => setTransferReason(e.target.value)}
-              />
-            </FormControl>
-          </ModalBody>
-          <ModalFooter borderTop="1px solid #e8ecf1" pt="12px">
-            <Button size="sm" variant="ghost" mr={3} onClick={onTransferClose}>
-              Cancel
-            </Button>
-            <Button
-              size="sm"
-              bg="#1a73e8"
-              color="white"
-              isLoading={transferSubmitting}
-              onClick={handleExecuteTransfer}
-              _hover={{ bg: "#1557b0" }}
-            >
-              Confirm Bed Transfer
-            </Button>
-          </ModalFooter>
-        </ModalContent>
-      </Modal>
     </Box>
   );
 };

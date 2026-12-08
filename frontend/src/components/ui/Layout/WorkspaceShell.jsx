@@ -1,3 +1,4 @@
+import { WorkspacePages } from "../../../context/WorkspacePages";
 import React, { useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, MenuButton, MenuItem, MenuList, useMediaQuery, Drawer, DrawerOverlay, DrawerContent, DrawerHeader, DrawerBody, DrawerCloseButton } from "@chakra-ui/react";
@@ -106,7 +107,7 @@ export default function WorkspaceShell({ modules, home, children }) {
       <AccountMenu/>
     </header>}
     <div className="ws-body">
-      <main className="ws-main">{children}</main>
+      <main className="ws-main"><WorkspacePages.Provider value={modules}>{children}</WorkspacePages.Provider></main>
     </div>
   </div>;
 }

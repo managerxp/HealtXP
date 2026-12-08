@@ -1,3 +1,4 @@
+import { useWorkspacePage } from "../../context/WorkspacePages";
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { usePatientForm } from "../../context/PatientFormContext";
@@ -29,20 +30,21 @@ function MedicalInfo() {
     usePatientForm();
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const canViewDirectory = useWorkspacePage("/patients");
   const toast = useToast();
 
   const handleSubmit = async (e) => {
     if (e) e.preventDefault();
 
-    const allErrors = {
-      ...validateBasicInfo(formData),
-      ...validateContactInfo(formData),
-      ...validateAddressInfo(formData),
-      ...validateIdentificationInfo(formData),
-    };
-
-    if (Object.keys(allErrors).length > 0) {
-      setErrors(allErrors);
+    const steps = [
+      ["basic", validateBasicInfo], ["contact", validateContactInfo],
+      ["address", validateAddressInfo], ["identification", validateIdentificationInfo],
+    ];
+    const results = steps.map(([path, validate]) => [path, validate(formData)]);
+    const incomplete = results.find(([, errors]) => Object.keys(errors).length);
+    if (incomplete) {
+      setErrors(Object.assign({}, ...results.map(([, errors]) => errors)));
+      navigate("/add-patient/" + incomplete[0]);
       toast({
         title: "Incomplete Form",
         description: "Please fill in all required fields before submitting.",
@@ -102,7 +104,7 @@ function MedicalInfo() {
       });
 
       resetForm();
-      navigate("/patients");
+      navigate(canViewDirectory ? "/patients" : "/add-patient/basic");
     } catch (error) {
       console.error("Error creating patient:", error);
       toast({
@@ -120,7 +122,7 @@ function MedicalInfo() {
   };
 
   const labelStyle = {
-    fontSize: "11.5px",
+    fontSize: "12px",
     fontWeight: "500",
     color: "#5f6b7a",
     mb: "4px",
@@ -128,8 +130,8 @@ function MedicalInfo() {
 
   return (
     <Box>
-      <Box mb="24px">
-        <Text fontSize="13px" fontWeight="600" color="#2c3e50" mb="16px">
+      <Box mb="18px">
+        <Text fontSize="15px" fontWeight="650" color="#233b59" mb="12px">
           Medical History & Clinical Notes
         </Text>
 
@@ -142,13 +144,13 @@ function MedicalInfo() {
               onChange={handleInputChange}
               placeholder="List any known food, drug, latex, or environmental allergies (e.g. Penicillin, Peanuts, Pollen)..."
               rows={4}
-              fontSize="12.5px"
+              fontSize="14px"
               color="#2c3e50"
               borderColor="#e8ecf1"
               borderRadius="6px"
               bg="white"
               _hover={{ borderColor: "#d0d5dd" }}
-              _focus={{ borderColor: "#1a73e8", boxShadow: "none" }}
+              _focus={{ borderColor: "#1763ce", boxShadow: "0 0 0 1px #1763ce" }}
             />
             <Text fontSize="11px" color="#7f8c9b" mt="6px">
               Leave blank if no known allergies or medical restrictions apply.
@@ -159,6 +161,7 @@ function MedicalInfo() {
 
       {/* ── Footer Navigation ── */}
       <Flex
+        wrap="wrap" gap={2}
         justify="space-between"
         align="center"
         pt="16px"
