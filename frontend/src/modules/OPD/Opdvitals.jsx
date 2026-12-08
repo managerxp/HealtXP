@@ -1,9 +1,9 @@
+import VisitWorkspace from "./VisitWorkspace";
 import React, { useState, useEffect } from 'react';
 import {
   Box, Heading, Text, VStack, HStack, Input, Icon, Badge,
   Accordion, AccordionItem, AccordionButton, AccordionPanel, AccordionIcon,
-  Button, useToast, SimpleGrid, Divider, Modal, ModalOverlay, ModalContent,
-  ModalHeader, ModalFooter, ModalBody, ModalCloseButton, FormControl, FormLabel,
+  Button, useToast, SimpleGrid, Divider, FormControl, FormLabel,
   Textarea, NumberInput, NumberInputField, NumberInputStepper, NumberIncrementStepper,
   NumberDecrementStepper, Grid, Flex
 } from '@chakra-ui/react';
@@ -14,6 +14,11 @@ import axios from 'axios';
 import { useAuth } from '../../context/AuthContext';
 
 const API_BASE = import.meta.env.VITE_API_URL;
+
+const emptyVitals = {
+    blood_pressure_systolic: '', blood_pressure_diastolic: '', heart_rate: '',
+    respiratory_rate: '', spO2: '', temperature: '', weight: '', height: '', vitals_notes: ''
+  };
 
 const OPDVisits = () => {
   const { user } = useAuth();
@@ -27,10 +32,7 @@ const OPDVisits = () => {
   const [isNotesModalOpen, setIsNotesModalOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   
-  const [vitalsForm, setVitalsForm] = useState({
-    blood_pressure_systolic: '', blood_pressure_diastolic: '', heart_rate: '',
-    respiratory_rate: '', spO2: '', temperature: '', weight: '', height: '', vitals_notes: ''
-  });
+  const [vitalsForm, setVitalsForm] = useState(emptyVitals);
   
   const [notesForm, setNotesForm] = useState({ nursing_notes: '' });
 
@@ -58,7 +60,7 @@ const OPDVisits = () => {
     if (!searchQuery) return true;
     const query = searchQuery.toLowerCase();
     return (
-      visit.visit_id?.toLowerCase().includes(query) ||
+      String(visit.visit_id ?? '').toLowerCase().includes(query) ||
       visit.umr_no?.toLowerCase().includes(query) ||
       visit.patient_name?.toLowerCase().includes(query)
     );
@@ -86,7 +88,7 @@ const OPDVisits = () => {
       if (response.data.success) {
         toast({ title: 'Success', description: 'Vitals recorded successfully', status: 'success', duration: 3000, isClosable: true });
         setIsVitalsModalOpen(false);
-        setVitalsForm({ blood_pressure_systolic: '', blood_pressure_diastolic: '', heart_rate: '', respiratory_rate: '', spO2: '', temperature: '', weight: '', height: '', vitals_notes: '' });
+        setVitalsForm(emptyVitals);
         fetchVisits();
       }
     } catch (error) {
@@ -125,13 +127,14 @@ const OPDVisits = () => {
   };
 
   return (
-    <Box bg="#F8FAFC" minH="100vh">
-      <Box px="24px" py="20px">
+    <Box className="opd-page">
+      <div hidden={isVitalsModalOpen || isNotesModalOpen}>
+      <Box>
         {/* Page Header */}
-        <Flex justify="space-between" align="center" mb="20px" pb="16px" borderBottom="1px solid #e8ecf1">
+        <Flex className="opd-header" justify="space-between" align="center" mb="20px" pb="16px" borderBottom="1px solid #e8ecf1">
           <Box>
             <Flex align="center" gap="10px" mb="4px">
-              <Heading fontSize="18px" fontWeight="600" color="#2c3e50" lineHeight="1.2">
+              <Heading as="h1" fontSize="18px" fontWeight="600" color="#2c3e50" lineHeight="1.2">
                 OPD Visits & Triage
               </Heading>
               <Flex bg="#e8f0fe" borderRadius="6px" px="8px" py="2px" align="center" h="20px">
@@ -234,7 +237,7 @@ const OPDVisits = () => {
                 bg="white"
                 overflow="hidden"
               >
-                <AccordionButton py="12px" px="16px" _hover={{ bg: "#f8f9fb" }}>
+                <Flex align="center" wrap="wrap"><AccordionButton flex="1" minW="180px" py="12px" px="16px" _hover={{ bg: "#f8f9fb" }}>
                   <Box flex="1" textAlign="left">
                     <HStack spacing="12px" wrap="wrap">
                       <VStack align="start" spacing="2px">
@@ -264,7 +267,9 @@ const OPDVisits = () => {
                     </HStack>
                   </Box>
                   
-                  <HStack spacing="4px" onClick={(e) => e.stopPropagation()}>
+                  <AccordionIcon color="#b0b8c4" />
+                </AccordionButton>
+                  <HStack spacing="4px" pr="8px">
                     <Button
                       size="sm"
                       h="28px"
@@ -275,7 +280,7 @@ const OPDVisits = () => {
                       fontWeight="500"
                       _hover={{ bg: "#fef2f2", color: "#dc2626" }}
                       leftIcon={<Icon as={Heart} size={12} />}
-                      onClick={() => { setSelectedVisit(visit); setIsVitalsModalOpen(true); }}
+                      onClick={() => { setSelectedVisit(visit); setVitalsForm(emptyVitals); setIsVitalsModalOpen(true); }}
                     >
                       Vitals
                     </Button>
@@ -289,13 +294,12 @@ const OPDVisits = () => {
                       fontWeight="500"
                       _hover={{ bg: "#f5f3ff", color: "#7c3aed" }}
                       leftIcon={<Icon as={FileText} size={12} />}
-                      onClick={() => { setSelectedVisit(visit); setIsNotesModalOpen(true); }}
+                      onClick={() => { setSelectedVisit(visit); setNotesForm({ nursing_notes: '' }); setIsNotesModalOpen(true); }}
                     >
                       Notes
                     </Button>
-                    <AccordionIcon color="#b0b8c4" />
                   </HStack>
-                </AccordionButton>
+                </Flex>
 
                 <AccordionPanel py="16px" px="16px" bg="#fafbfc" borderTop="1px solid #e8ecf1">
                   <SimpleGrid columns={{ base: 1, md: 2 }} spacing="24px">
@@ -345,22 +349,17 @@ const OPDVisits = () => {
         )}
       </Box>
 
+      </div>
       {/* Vitals Modal */}
-      <Modal isOpen={isVitalsModalOpen} onClose={() => setIsVitalsModalOpen(false)} size="2xl">
-        <ModalOverlay backdropFilter="blur(4px)" bg="rgba(0,0,0,0.1)" />
-        <ModalContent borderRadius="8px" border="1px solid #e8ecf1" overflow="hidden">
-          <ModalHeader bg="white" borderBottom="1px solid #e8ecf1" py="16px" px="20px">
-            <HStack spacing="8px">
-              <Icon as={Heart} size={18} color="#dc2626" />
-              <Text fontSize="14px" fontWeight="600" color="#2c3e50">Record Vitals</Text>
-            </HStack>
+      {isVitalsModalOpen && <VisitWorkspace title="Record vitals" backLabel="Visits and triage" onBack={() => setIsVitalsModalOpen(false)}>
+          <Box bg="white" borderBottom="1px solid #e8ecf1" py="16px" px="20px">
             <Text fontSize="12px" fontWeight="500" color="#7f8c9b" mt="4px">
               {selectedVisit?.patient_name} • Visit: {selectedVisit?.visit_id}
             </Text>
-          </ModalHeader>
-          <ModalCloseButton />
-          <ModalBody p="24px" bg="#F8FAFC">
-            <Grid templateColumns="repeat(3, 1fr)" gap="16px">
+          </Box>
+          
+          <Box p="24px" bg="#F8FAFC">
+            <Grid templateColumns={{ base: "1fr 1fr", md: "repeat(3, 1fr)" }} gap="16px">
               <FormControl>
                 <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase">Systolic</FormLabel>
                 <NumberInput value={vitalsForm.blood_pressure_systolic} onChange={(value) => setVitalsForm({ ...vitalsForm, blood_pressure_systolic: value })} min={0} max={300}>
@@ -425,7 +424,7 @@ const OPDVisits = () => {
                 </NumberInput>
               </FormControl>
 
-              <FormControl gridColumn="span 3">
+              <FormControl gridColumn="1 / -1">
                 <FormLabel fontSize="11px" fontWeight="600" color="#7f8c9b" textTransform="uppercase">Vitals Notes</FormLabel>
                 <Textarea
                   value={vitalsForm.vitals_notes}
@@ -442,9 +441,9 @@ const OPDVisits = () => {
                 />
               </FormControl>
             </Grid>
-          </ModalBody>
+          </Box>
 
-          <ModalFooter bg="white" borderTop="1px solid #e8ecf1">
+          <Flex className="opd-task-actions" bg="white" borderTop="1px solid #e8ecf1">
             <Button variant="ghost" mr="8px" onClick={() => setIsVitalsModalOpen(false)} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" fontWeight="500" borderColor="#e8ecf1" color="#5f6b7a" _hover={{ bg: "#f5f7fa" }}>
               Cancel
             </Button>
@@ -465,25 +464,18 @@ const OPDVisits = () => {
               <Icon as={Heart} mr="8px" size={12} />
               Save Vitals
             </Button>
-          </ModalFooter>
-        </ModalContent>
-      </Modal>
+          </Flex>
+        </VisitWorkspace>}
 
       {/* Nursing Notes Modal */}
-      <Modal isOpen={isNotesModalOpen} onClose={() => setIsNotesModalOpen(false)} size="lg">
-        <ModalOverlay backdropFilter="blur(4px)" bg="rgba(0,0,0,0.1)" />
-        <ModalContent borderRadius="8px" border="1px solid #e8ecf1" overflow="hidden">
-          <ModalHeader bg="white" borderBottom="1px solid #e8ecf1" py="16px" px="20px">
-            <HStack spacing="8px">
-              <Icon as={FileText} size={18} color="#7c3aed" />
-              <Text fontSize="14px" fontWeight="600" color="#2c3e50">Add Nursing Notes</Text>
-            </HStack>
+      {isNotesModalOpen && <VisitWorkspace title="Nursing notes" backLabel="Visits and triage" onBack={() => setIsNotesModalOpen(false)}>
+          <Box bg="white" borderBottom="1px solid #e8ecf1" py="16px" px="20px">
             <Text fontSize="12px" fontWeight="500" color="#7f8c9b" mt="4px">
               {selectedVisit?.patient_name} • Visit: {selectedVisit?.visit_id}
             </Text>
-          </ModalHeader>
-          <ModalCloseButton />
-          <ModalBody p="24px" bg="#F8FAFC">
+          </Box>
+          
+          <Box p="24px" bg="#F8FAFC">
             {selectedVisit?.nurse_notes && Array.isArray(selectedVisit.nurse_notes) && selectedVisit.nurse_notes.length > 0 && (
               <Box mb="16px">
                 <Text fontSize="11px" color="#7f8c9b" textTransform="uppercase" letterSpacing="0.06em" mb="8px" fontWeight="600">
@@ -519,9 +511,9 @@ const OPDVisits = () => {
                 _focus={{ borderColor: "#1a73e8", boxShadow: "0 0 0 1px #1a73e8" }}
               />
             </FormControl>
-          </ModalBody>
+          </Box>
 
-          <ModalFooter bg="white" borderTop="1px solid #e8ecf1">
+          <Flex className="opd-task-actions" bg="white" borderTop="1px solid #e8ecf1">
             <Button variant="ghost" mr="8px" onClick={() => setIsNotesModalOpen(false)} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" fontWeight="500" borderColor="#e8ecf1" color="#5f6b7a" _hover={{ bg: "#f5f7fa" }}>
               Cancel
             </Button>
@@ -543,9 +535,8 @@ const OPDVisits = () => {
               <Icon as={FileText} mr="8px" size={12} />
               Add Note
             </Button>
-          </ModalFooter>
-        </ModalContent>
-      </Modal>
+          </Flex>
+        </VisitWorkspace>}
     </Box>
   );
 };

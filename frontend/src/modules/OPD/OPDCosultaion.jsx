@@ -1,3 +1,4 @@
+import "../OPD/outpatient.css";
 import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -13,7 +14,7 @@ import { FaUserInjured, FaStethoscope, FaNotesMedical, FaHospital } from 'react-
 import { useAuth } from '../../context/AuthContext';
 
 const BaseUrl = import.meta.env.VITE_API_URL;
-const TOP_OFFSET = '64px';
+
 
 // --- Helper Functions ---
 const formatTime = (dateString) => {
@@ -221,22 +222,22 @@ const OPDConsultationPage = () => {
   const doctorName = user?.name || `${user?.first_name || ''} ${user?.last_name || ''}`.trim() || 'Doctor';
 
   return (
-    <Box bg="#F8FAFC" minH="100vh">
+    <Box className="opd-page">
       {/* ===== HEADER ===== */}
-      <Box 
+      <Box className="opd-header" 
         bg="white" 
         borderBottom="1px solid #e8ecf1" 
         py="20px" 
         px="24px"
-        position="sticky" 
-        top={TOP_OFFSET} 
-        zIndex={20}
+         
+         
+        
       >
         <Container maxW="container.xxl" px={0}>
           <Flex justify="space-between" align="center" mb="16px">
             <Box>
               <Flex align="center" gap="10px" mb="4px">
-                <Heading fontSize="18px" fontWeight="600" color="#2c3e50" lineHeight="1.2">
+                <Heading as="h1" fontSize="18px" fontWeight="600" color="#2c3e50" lineHeight="1.2">
                   OPD Consultation Queue
                 </Heading>
                 <Flex bg="#e8f0fe" borderRadius="6px" px="8px" py="2px" align="center" h="20px">
@@ -291,7 +292,7 @@ const OPDConsultationPage = () => {
       </Box>
 
       {/* ===== MAIN CONTENT ===== */}
-      <Container maxW="container.xxl" px={{ base: 4, md: 8, lg: 12 }} py={6}>
+      <Container maxW="none" px={0} py={4}>
         <VStack spacing={5} align="stretch">
 
           {/* Stats & Sorting Bar */}

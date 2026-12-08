@@ -1,3 +1,4 @@
+import "../OPD/outpatient.css";
 import React, { useState, useEffect, useRef } from 'react';
 import {
   Box, Container, VStack, HStack, Heading, Text, Button, Badge,
@@ -193,8 +194,8 @@ const LabVerifiedInterpretationsPage = () => {
   }
 
   return (
-    <Box bg="#F8FAFC" minH="100vh">
-      <Container maxW="container.xl" px="24px" py="24px">
+    <Box className="opd-page">
+      <Container maxW="none" p={0}>
         {/* QR Scanner Component */}
         <QRCodeScanner
           isOpen={isQrOpen}
@@ -205,11 +206,11 @@ const LabVerifiedInterpretationsPage = () => {
 
         <VStack spacing="16px" align="stretch">
           {/* Header */}
-          <Flex justify="space-between" align="center" mb="4px" pb="16px" borderBottom="1px solid #e8ecf1">
+          <Flex className="opd-header" justify="space-between" align="center" mb="4px" pb="16px" borderBottom="1px solid #e8ecf1">
             <Box>
               <Flex align="center" gap="10px" mb="4px">
                 <Box bg="#e8f0fe" p="8px" borderRadius="6px"><FaFlask size={16} color="#1a73e8" /></Box>
-                <Heading fontSize="18px" fontWeight="600" color="#2c3e50">Verified Lab Reports</Heading>
+                <Heading as="h1" fontSize="18px" fontWeight="600" color="#2c3e50">Verified Lab Reports</Heading>
               </Flex>
               <Text fontSize="12px" color="#7f8c9b">View and print verified laboratory test reports</Text>
             </Box>

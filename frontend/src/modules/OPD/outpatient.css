@@ -1,0 +1,35 @@
+.opd-page {
+  max-width: 1480px;
+  margin-inline: auto;
+  color: var(--ink, #152742);
+}
+.opd-page .opd-header, .opd-task-heading {
+  background: white;
+  border: 1px solid var(--line, #dce5f0);
+  border-radius: 12px;
+  padding: clamp(14px, 2vw, 22px);
+}
+.opd-page .opd-header { flex-wrap: wrap; gap: 12px; }
+.opd-page .opd-header h1, .opd-task-heading h1 {
+  font-size: clamp(19px, 2vw, 24px);
+  font-weight: 650;
+  color: #152742;
+  letter-spacing: -.035em;
+  line-height: 1.25;
+}
+.opd-page .chakra-tabs__tablist { flex-wrap: wrap; }
+.opd-page .chakra-tabs__tab { white-space: normal; }
+.opd-page .chakra-table th {
+  color: #455b76;
+  font-size: 11px;
+  letter-spacing: .04em;
+}
+.opd-task { max-width: 1100px; margin-inline: auto; }
+.opd-task-heading { display: grid; gap: 8px; margin-bottom: 12px; }
+.opd-task-heading button {
+  display: inline-flex; align-items: center; gap: 6px; justify-self: start;
+  color: #1457ae; font-size: 13px; font-weight: 600; min-height: 32px;
+}
+.opd-task-content { background: white; border: 1px solid #dce5f0; border-radius: 12px; }
+.opd-task-actions { padding: 12px 20px; justify-content: flex-end; flex-wrap: wrap; gap: 6px; }
+@media print { .opd-task-heading { display: none; } }

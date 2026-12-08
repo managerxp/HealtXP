@@ -1,10 +1,10 @@
+import VisitWorkspace from "./VisitWorkspace";
 import React, { useState, useEffect } from 'react';
 import {
   Box, Container, VStack, HStack, Heading, Text, Button, Badge,
   Spinner, Flex, useToast, SimpleGrid, Table, Thead, Tbody, Tr, Th, Td,
   TableContainer, Input, InputGroup, InputLeftElement, Avatar, Tooltip,
-  Modal, ModalOverlay, ModalContent, ModalHeader, ModalBody, ModalFooter,
-  ModalCloseButton, useDisclosure, FormControl, FormLabel, Textarea,
+  useDisclosure, FormControl, FormLabel, Textarea,
   Tabs, TabList, TabPanels, Tab, TabPanel, Select
 } from '@chakra-ui/react';
 import axios from 'axios';
@@ -692,15 +692,16 @@ const ActiveVisitsPage = () => {
   }
 
   return (
-    <Box bg="#F8FAFC" minH="100vh">
-      <Container maxW="container.xl" px="24px" py="24px">
+    <Box className="opd-page">
+      <div hidden={isOpen || showReceipt}>
+      <Container maxW="none" p={0}>
         <VStack spacing="16px" align="stretch">
           {/* Header */}
-          <Flex justify="space-between" align="center" mb="4px" pb="16px" borderBottom="1px solid #e8ecf1">
+          <Flex className="opd-header" justify="space-between" align="center" mb="4px" pb="16px" borderBottom="1px solid #e8ecf1">
             <Box>
               <Flex align="center" gap="10px" mb="4px">
                 <Box bg="#e8f0fe" p="8px" borderRadius="6px"><FiActivity size={16} color="#1a73e8" /></Box>
-                <Heading fontSize="18px" fontWeight="600" color="#2c3e50">OPD Visits</Heading>
+                <Heading as="h1" fontSize="18px" fontWeight="600" color="#2c3e50">OPD Visits</Heading>
               </Flex>
               <Text fontSize="12px" color="#7f8c9b">Monitor active visits and today's follow-ups</Text>
             </Box>
@@ -1077,24 +1078,23 @@ const ActiveVisitsPage = () => {
         </VStack>
       </Container>
 
+      </div>
       {/* Follow-up Modal with Slot Selection */}
-      <Modal isOpen={isOpen} onClose={onClose} size="lg">
-        <ModalOverlay backdropFilter="blur(4px)" bg="rgba(0,0,0,0.1)" />
-        <ModalContent borderRadius="8px" border="1px solid #e8ecf1">
-          <ModalHeader bg="white" borderBottom="1px solid #e8ecf1" py="16px" px="20px">
+      {isOpen && !showReceipt && <VisitWorkspace title="Schedule follow-up" backLabel="OPD visits" onBack={onClose}>
+          <Box bg="white" borderBottom="1px solid #e8ecf1" py="16px" px="20px">
             <Flex align="center" gap="8px">
               <FiCalendar size={16} color="#1a73e8" />
               <Box>
-                <Text fontSize="14px" fontWeight="600" color="#2c3e50">Schedule Follow-up</Text>
+                
                 <Text fontSize="12px" color="#7f8c9b" mt="2px">
                   {selectedVisit?.patient_name} • Visit: {selectedVisit?.visit_id}
                 </Text>
               </Box>
             </Flex>
-          </ModalHeader>
-          <ModalCloseButton />
+          </Box>
+          
 
-          <ModalBody bg="#F8FAFC" py="20px">
+          <Box bg="#F8FAFC" p={{ base: 3, md: 5 }}>
             <VStack spacing="16px" align="stretch">
               {/* Patient and Visit Info Card */}
               <Box bg="white" border="1px solid #e8ecf1" borderRadius="6px" p="12px">
@@ -1335,9 +1335,9 @@ const ActiveVisitsPage = () => {
                 </Text>
               </Flex>
             </VStack>
-          </ModalBody>
+          </Box>
 
-          <ModalFooter bg="white" borderTop="1px solid #e8ecf1" py="12px">
+          <Flex className="opd-task-actions" bg="white" borderTop="1px solid #e8ecf1" py="12px">
             <Button variant="ghost" onClick={onClose} size="sm" h="32px" px="16px" borderRadius="6px" fontSize="12px" color="#5f6b7a" _hover={{ bg: "#f5f7fa" }}>
               Cancel
             </Button>
@@ -1359,22 +1359,18 @@ const ActiveVisitsPage = () => {
             >
               {selectedVisit?.today_appointment && selectedVisit.today_appointment.status !== 'cancelled' ? 'Confirm Check-in' : 'Create Follow-up'}
             </Button>
-          </ModalFooter>
-        </ModalContent>
-      </Modal>
+          </Flex>
+        </VisitWorkspace>}
 
       {/* Receipt Modal */}
-      <Modal isOpen={showReceipt} onClose={() => setShowReceipt(false)} size="full">
-        <ModalOverlay />
-        <ModalContent maxW="100%" m={0} borderRadius="0">
-          <ModalBody p={4}>
+      {showReceipt && <VisitWorkspace title="Visit receipt" backLabel="OPD visits" onBack={() => setShowReceipt(false)}>
+          <Box p={4}>
             <OPDReceipt
               data={receiptData}
               onClose={() => setShowReceipt(false)}
             />
-          </ModalBody>
-        </ModalContent>
-      </Modal>
+          </Box>
+        </VisitWorkspace>}
     </Box>
   );
 };

@@ -10,6 +10,7 @@ import {
   VStack,
   Flex,
 } from '@chakra-ui/react';
+import { useReactToPrint } from 'react-to-print';
 import { Printer } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 
@@ -52,79 +53,11 @@ const OPDReceipt = ({ data, onClose }) => {
     });
   };
 
-  const handlePrint = () => {
-    const printContents = componentRef.current.innerHTML;
-    const originalContents = document.body.innerHTML;
-    
-    document.body.innerHTML = `
-      <!DOCTYPE html>
-      <html>
-        <head>
-          <title>OPD Receipt</title>
-          <style>
-            @page {
-              margin: 0.5cm;
-              size: A4;
-              @top-center {
-                content: none !important;
-              }
-              @bottom-center {
-                content: none !important;
-              }
-            }
-            @media print {
-              body {
-                margin: 0;
-                padding: 0;
-                background: white;
-                font-family: 'Times New Roman', serif;
-              }
-              .no-print {
-                display: none !important;
-              }
-              .receipt-container {
-                padding: 20px;
-                background: white;
-                font-family: 'Times New Roman', serif;
-                min-height: 100vh;
-              }
-              .doctor-section {
-                display: flex;
-                justify-content: space-between;
-                align-items: flex-start;
-                margin-bottom: 16px;
-              }
-              .left-section {
-                display: flex;
-                flex-direction: column;
-                gap: 4px;
-              }
-              .right-section {
-                display: flex;
-                flex-direction: column;
-                gap: 4px;
-                text-align: right;
-              }
-            }
-            * {
-              margin: 0;
-              padding: 0;
-              box-sizing: border-box;
-            }
-          </style>
-        </head>
-        <body>
-          <div class="receipt-container">
-            ${printContents}
-          </div>
-        </body>
-      </html>
-    `;
-    
-    window.print();
-    document.body.innerHTML = originalContents;
-    window.location.reload();
-  };
+  const handlePrint = useReactToPrint({
+    contentRef: componentRef,
+    documentTitle: 'OPD Receipt',
+    pageStyle: '@page { size: A4; margin: 0.5cm; }',
+  });
 
   return (
     <Box>
@@ -143,7 +76,7 @@ const OPDReceipt = ({ data, onClose }) => {
         ref={componentRef}
         bg="white"
         p={8}
-        width="210mm"
+        width="100%" maxW="210mm"
         mx="auto"
         fontFamily="'Times New Roman', serif"
       >

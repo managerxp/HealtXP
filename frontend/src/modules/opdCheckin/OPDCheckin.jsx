@@ -1,3 +1,4 @@
+import VisitWorkspace from "../OPD/VisitWorkspace";
 import React, { useState, useEffect } from "react";
 import {
   Box,
@@ -10,11 +11,7 @@ import {
   TabPanel,
   useDisclosure,
   useToast,
-  Modal,
-  ModalOverlay,
-  ModalContent,
-  ModalBody,
-} from "@chakra-ui/react";
+  } from "@chakra-ui/react";
 import PendingCheckInsTab from "./Pending";
 import CheckedInPatientsTab from "./CheckedInPatientsTab";
 import CheckInModal from "./CheckInModal";
@@ -657,9 +654,10 @@ const PatientCheckInPage = () => {
   var pendingAppointments = getPendingAppointments();
 
   return (
-    <Box>
+    <Box className="opd-page">
+      <div hidden={isOpen || showReceipt}>
       {/* Page Header */}
-      <Flex
+      <Flex className="opd-header"
         justify="space-between"
         align="center"
         mb="20px"
@@ -668,7 +666,7 @@ const PatientCheckInPage = () => {
       >
         <Box>
           <Flex align="center" gap="10px" mb="4px">
-            <Text
+            <Text as="h1"
               fontSize="18px"
               fontWeight="600"
               color="#2c3e50"
@@ -843,9 +841,10 @@ const PatientCheckInPage = () => {
         </Tabs>
       </Box>
 
+      </div>
       {/* Check-in Modal */}
       <CheckInModal
-        isOpen={isOpen}
+        isOpen={isOpen && !showReceipt}
         onClose={onClose}
         selectedPatient={selectedPatient}
         selectedAppointment={selectedAppointment}
@@ -861,17 +860,14 @@ const PatientCheckInPage = () => {
       />
 
       {/* Receipt Modal */}
-      <Modal isOpen={showReceipt} onClose={function () { setShowReceipt(false); }} size="full">
-        <ModalOverlay />
-        <ModalContent maxW="100%" m={0} borderRadius="0">
-          <ModalBody p={4}>
+      {showReceipt && <VisitWorkspace title="Check-in receipt" backLabel="Check-in queue" onBack={() => setShowReceipt(false)}>
+          <Box p={4}>
             <OPDReceipt
               data={receiptData}
               onClose={function () { setShowReceipt(false); }}
             />
-          </ModalBody>
-        </ModalContent>
-      </Modal>
+          </Box>
+        </VisitWorkspace>}
     </Box>
   );
 };

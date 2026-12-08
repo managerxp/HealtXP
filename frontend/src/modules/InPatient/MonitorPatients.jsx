@@ -1,3 +1,4 @@
+import "../OPD/outpatient.css";
 import React, { useState, useEffect } from 'react';
 import {
     Box, Container, Heading, Text, Button, VStack, HStack, Flex,
@@ -125,8 +126,8 @@ const ActivePatientListPage = () => {
     };
 
     return (
-        <Box bg="#F8FAFC" minH="100vh">
-            <Container maxW="container.xl" px="24px" py="24px">
+        <Box className="opd-page">
+            <Container maxW="none" p={0}>
                 {/* QR Scanner Component */}
                 <QRCodeScanner
                     isOpen={isQrOpen}
@@ -138,7 +139,7 @@ const ActivePatientListPage = () => {
                 <VStack spacing="16px" align="stretch">
                     
                     {/* Header */}
-                    <Flex justify="space-between" align="center" mb="4px" pb="16px" borderBottom="1px solid #e8ecf1">
+                    <Flex className="opd-header" justify="space-between" align="center" mb="4px" pb="16px" borderBottom="1px solid #e8ecf1">
                         <Box>
                             <Breadcrumb spacing="4px" separator={<ChevronRightIcon color="#b0b8c4" size="12px" />} fontSize="11px" mb="8px">
                                 <BreadcrumbItem><BreadcrumbLink color="#7f8c9b" href="/">Dashboard</BreadcrumbLink></BreadcrumbItem>
@@ -146,7 +147,7 @@ const ActivePatientListPage = () => {
                             </Breadcrumb>
                             <Flex align="center" gap="10px" mb="4px">
                                 <Box bg="#e8f0fe" p="8px" borderRadius="6px"><Users size={16} color="#1a73e8" /></Box>
-                                <Heading fontSize="18px" fontWeight="600" color="#2c3e50">Patient Registry</Heading>
+                                <Heading as="h1" fontSize="18px" fontWeight="600" color="#2c3e50">Patient Registry</Heading>
                             </Flex>
                             <Text fontSize="12px" color="#7f8c9b">Select a patient to view monitoring dashboard</Text>
                         </Box>

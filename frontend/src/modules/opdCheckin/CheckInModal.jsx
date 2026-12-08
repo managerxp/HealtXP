@@ -1,10 +1,6 @@
+import VisitWorkspace from "../OPD/VisitWorkspace";
 import React, { useState, useEffect } from "react";
 import {
-  Modal,
-  ModalOverlay,
-  ModalContent,
-  ModalBody,
-  ModalCloseButton,
   Button,
   VStack,
   HStack,
@@ -77,36 +73,8 @@ var PaymentModal = function ({
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} isCentered size="sm">
-      <ModalOverlay bg="rgba(0,0,0,0.25)" />
-      <ModalContent
-        borderRadius="10px"
-        border="1px solid #e8ecf1"
-        boxShadow="0 8px 32px rgba(0,0,0,0.12)"
-        maxW="420px"
-        w="calc(100% - 32px)"
-      >
-        <Flex
-          px="20px"
-          py="14px"
-          borderBottom="1px solid #e8ecf1"
-          align="center"
-        >
-          <Text fontSize="14px" fontWeight="600" color="#2c3e50" flex="1">
-            Payment Details
-          </Text>
-          <ModalCloseButton
-            position="static"
-            size="sm"
-            w="24px"
-            h="24px"
-            color="#7f8c9b"
-            borderRadius="6px"
-            _hover={{ bg: "#f5f7fa" }}
-          />
-        </Flex>
-
-        <ModalBody px="20px" py="16px">
+    (isOpen) && <VisitWorkspace title="Payment details" backLabel="Check-in details" onBack={onClose}>
+        <Box px="20px" py="16px">
           <VStack spacing="14px">
             <Flex
               px="14px"
@@ -177,7 +145,7 @@ var PaymentModal = function ({
               </Select>
             </FormControl>
           </VStack>
-        </ModalBody>
+        </Box>
 
         <Flex
           px="20px"
@@ -217,8 +185,7 @@ var PaymentModal = function ({
             {isLoading ? "Processing…" : "Confirm Payment"}
           </Button>
         </Flex>
-      </ModalContent>
-    </Modal>
+      </VisitWorkspace>
   );
 };
 
@@ -663,19 +630,16 @@ var CheckInModal = function ({
 
   if (!selectedPatient) {
     return (
-      <Modal isOpen={isOpen} onClose={onClose} isCentered>
-        <ModalOverlay />
-        <ModalContent borderRadius="10px" border="1px solid #e8ecf1">
-          <ModalBody py="40px">
+      (isOpen) && <VisitWorkspace title="Patient check-in" backLabel="Check-in queue" onBack={onClose}>
+          <Box py="40px">
             <Flex justify="center" align="center">
               <VStack spacing={3}>
                 <Box w="24px" h="24px" border="2.5px solid #e8ecf1" borderTopColor="#1a73e8" borderRadius="50%" animation="cspin 0.6s linear infinite" sx={{ "@keyframes cspin": { to: { transform: "rotate(360deg)" } } }} />
                 <Text fontSize="12px" color="#7f8c9b">Loading patient information…</Text>
               </VStack>
             </Flex>
-          </ModalBody>
-        </ModalContent>
-      </Modal>
+          </Box>
+        </VisitWorkspace>
     );
   }
 
@@ -689,18 +653,7 @@ var CheckInModal = function ({
 
   return (
     <>
-      <Modal isOpen={isOpen} onClose={onClose} isCentered size="xl" closeOnOverlayClick={false}>
-        <ModalOverlay bg="rgba(0,0,0,0.3)" backdropFilter="blur(4px)" />
-        <ModalContent
-          borderRadius="12px"
-          border="1px solid #e8ecf1"
-          boxShadow="0 16px 48px rgba(0,0,0,0.18)"
-          maxW="800px"
-          w="calc(100% - 48px)"
-          maxH="calc(100vh - 60px)"
-          my="auto"
-          overflow="hidden"
-        >
+      {isOpen && !showPaymentModal && <VisitWorkspace title="Patient check-in" backLabel="Check-in queue" onBack={onClose}>
           {/* Header */}
           <Flex
             px="24px"
@@ -731,7 +684,7 @@ var CheckInModal = function ({
                 <Text fontSize="11px" fontWeight="500" color="#9333ea">Follow-up</Text>
               </Flex>
             )}
-            <ModalCloseButton position="static" size="sm" w="28px" h="28px" ml="8px" color="#7f8c9b" borderRadius="6px" _hover={{ bg: "#f5f7fa", color: "#2c3e50" }} />
+            
           </Flex>
 
           {/* Body */}
@@ -855,7 +808,7 @@ var CheckInModal = function ({
                 />
               </FormControl>
 
-              <SimpleGrid columns={2} spacing="12px">
+              <SimpleGrid columns={{ base: 1, md: 2 }} spacing="12px">
                 <FormControl isRequired>
                   <FormLabel fontSize="11.5px" fontWeight="500" color="#7f8c9b" mb="6px">Department</FormLabel>
                   <Select
@@ -1089,7 +1042,7 @@ var CheckInModal = function ({
               {/* Medical info */}
               <Box mt="4px">
                 {sectionLabel("Medical Info")}
-                <SimpleGrid columns={2} spacing="12px">
+                <SimpleGrid columns={{ base: 1, md: 2 }} spacing="12px">
                   <Flex justify="space-between" py="6px" borderBottom="1px solid #f0f2f5">
                     <Text fontSize="11.5px" fontWeight="500" color="#7f8c9b" mb="0">Blood Group</Text>
                     <Text fontSize="12px" color="#2c3e50">{selectedPatient.blood_group || "—"}</Text>
@@ -1128,7 +1081,7 @@ var CheckInModal = function ({
 
                     {referralType === "external" && (
                       <Box bg="#fafbfc" borderRadius="8px" border="1px solid #e8ecf1" p="14px">
-                        <SimpleGrid columns={2} spacing="12px">
+                        <SimpleGrid columns={{ base: 1, md: 2 }} spacing="12px">
                           <FormControl isRequired>
                             <FormLabel fontSize="11.5px" fontWeight="500" color="#7f8c9b" mb="6px">Physician Name</FormLabel>
                             <Input value={referralData.referring_physician_name} onChange={function (e) { setReferralData(function (p) { return Object.assign({}, p, { referring_physician_name: e.target.value }); }); }} placeholder="Dr. Name" sx={inputStyles} />
@@ -1169,7 +1122,7 @@ var CheckInModal = function ({
                       <VStack spacing="12px" align="stretch">
                         <Box bg="#fafbfc" borderRadius="8px" border="1px solid #e8ecf1" p="14px">
                           <Text fontSize="11px" fontWeight="600" color="#5f6b7a" mb="10px">Add Internal Referral</Text>
-                          <SimpleGrid columns={2} spacing="12px">
+                          <SimpleGrid columns={{ base: 1, md: 2 }} spacing="12px">
                             <FormControl isRequired>
                               <FormLabel fontSize="11.5px" fontWeight="500" color="#7f8c9b" mb="6px">Department</FormLabel>
                               <Select value={currentInternalReferral.department} onChange={function (e) { handleInternalDepartmentChange(e.target.value); }} placeholder="Select" sx={inputStyles}>
@@ -1280,11 +1233,10 @@ var CheckInModal = function ({
                 : "Check In"}
             </Button>
           </Flex>
-        </ModalContent>
-      </Modal>
+        </VisitWorkspace>}
 
       <PaymentModal
-        isOpen={showPaymentModal}
+        isOpen={isOpen && showPaymentModal}
         onClose={function () { setShowPaymentModal(false); }}
         onPaymentSubmit={handlePaymentSubmit}
         totalAmount={selectedDoctorPrice || 0}

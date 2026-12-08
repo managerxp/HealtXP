@@ -1,3 +1,4 @@
+import VisitWorkspace from "./VisitWorkspace";
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import {
   Box,
@@ -23,10 +24,6 @@ import {
   Td,
   TableContainer,
   SimpleGrid,
-  Modal,
-  ModalOverlay,
-  ModalContent,
-  ModalBody,
   useToast,
   Tooltip,
   Avatar,
@@ -255,11 +252,12 @@ const OPDPrescriptions = () => {
   };
 
   return (
-    <Box bg="#f8fafc" minH="100vh" py="20px">
-      <Container maxW="container.xl" px={{ base: '16px', md: '24px' }}>
+    <Box className="opd-page">
+      <div hidden={showSlipModal}>
+      <Container maxW="none" p={0}>
         <VStack spacing="20px" align="stretch">
           {/* Header Section */}
-          <Flex
+          <Flex className="opd-header"
             justify="space-between"
             align={{ base: 'start', md: 'center' }}
             direction={{ base: 'column', md: 'row' }}
@@ -272,7 +270,7 @@ const OPDPrescriptions = () => {
                 <Box bg="#eff6ff" p="8px" borderRadius="8px">
                   <FaNotesMedical size={18} color="#2563eb" />
                 </Box>
-                <Heading fontSize="20px" fontWeight="700" color="#1e293b">
+                <Heading as="h1" fontSize="20px" fontWeight="700" color="#1e293b">
                   OPD Prescriptions
                 </Heading>
               </Flex>
@@ -668,11 +666,10 @@ const OPDPrescriptions = () => {
         </VStack>
       </Container>
 
+      </div>
       {/* Consultation Slip Print Modal */}
-      <Modal isOpen={showSlipModal} onClose={() => setShowSlipModal(false)} size="full">
-        <ModalOverlay />
-        <ModalContent bg="transparent" boxShadow="none">
-          <ModalBody p={0}>
+      {showSlipModal && <VisitWorkspace title="Consultation slip" backLabel="Prescriptions" onBack={() => setShowSlipModal(false)}>
+          <Box p={0}>
             {selectedPrescription && (
               <ConsultationSlip
                 visitData={getVisitDataForSlip()}
@@ -680,9 +677,8 @@ const OPDPrescriptions = () => {
                 onClose={() => setShowSlipModal(false)}
               />
             )}
-          </ModalBody>
-        </ModalContent>
-      </Modal>
+          </Box>
+        </VisitWorkspace>}
     </Box>
   );
 };
