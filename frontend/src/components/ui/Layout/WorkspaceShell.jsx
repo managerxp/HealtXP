@@ -3,7 +3,7 @@ import React, { useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useMediaQuery, Drawer, DrawerOverlay, DrawerContent, DrawerHeader, DrawerBody, DrawerCloseButton } from "@chakra-ui/react";
 import { ChevronDown, Menu as Hamburger } from "lucide-react";
-import logo from "../../../assets/VGHiMS_Logo.png";
+import logo from "../../../assets/healthxp.png";
 import "./workspace.css";
 import WorkspaceAccountMenu from "./WorkspaceAccountMenu";
 import WorkspaceNavigation from "./WorkspaceNavigation";
@@ -27,13 +27,13 @@ function MobileNavigation({ modules, active, current, home }) {
     <header className="ws-mobile-header">
       <button className="ws-menu-trigger" ref={trigger} aria-label="Open navigation" aria-haspopup="dialog" aria-expanded={open}
         onClick={() => {setExpanded(active?.label); setOpen(true);}}><Hamburger size={23}/></button>
-      <Link className="ws-brand" to={home} aria-label="VGHIMS home"><img src={logo} alt=""/>VGHIMS</Link>
+      <Link className="ws-brand" to={home} aria-label="HealthXP home"><img src={logo} alt="HealthXP"/>HealthXP</Link>
       <WorkspaceAccountMenu compact />
     </header>
     <Drawer isOpen={open} placement="left" onClose={() => setOpen(false)} finalFocusRef={trigger}>
       <DrawerOverlay/>
       <DrawerContent maxW="min(86vw, 320px)">
-        <DrawerHeader borderBottomWidth="1px"><span className="ws-brand"><img src={logo} alt=""/>VGHIMS</span></DrawerHeader>
+        <DrawerHeader borderBottomWidth="1px"><span className="ws-brand"><img src={logo} alt="HealthXP"/>HealthXP</span></DrawerHeader>
         <DrawerCloseButton aria-label="Close navigation"/>
         <DrawerBody px={3} py={4}>
           <nav className="ws-mobile-tree" aria-label="Workspace modules">

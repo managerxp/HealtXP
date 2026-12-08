@@ -31,11 +31,6 @@ const formatDateTime = (dateString) => {
   } catch { return 'Invalid date'; }
 };
 
-const getInitials = (name) => {
-  if (!name) return '??';
-  return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
-};
-
 const getAvatarColor = (name) => {
   if (!name) return '#969696';
   const colors = ['#111111', '#166534', '#4A3FD1', '#0891b2', '#4f46e5', '#db2777'];
@@ -51,8 +46,7 @@ const OPDConsultationPage = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
-  const [searchFocused, setSearchFocused] = useState(false);
-  const [sortBy, setSortBy] = useState('time');
+  const [sortBy, setSortBy] = useState('queue');
   const { user, employeeId, isAuthenticated, loading: authLoading } = useAuth();
   const toast = useToast();
 
@@ -114,6 +108,11 @@ const OPDConsultationPage = () => {
           nurse_notes: item.visit.nurse_notes || [],
           doctor_notes: item.visit.doctor_notes,
           qr_code_value: item.visit.qr_code_value,
+          flow_mode: item.visit.flow_mode,
+          queue_stage: item.visit.queue_stage,
+          nurse_queue_no: item.visit.nurse_queue_no,
+          doctor_queue_no: item.visit.doctor_queue_no,
+          nurse_completed_at: item.visit.nurse_completed_at,
           created_at: item.visit.created_at,
           updated_at: item.visit.updated_at,
           preferred_department_id: item.preferred_department?.preferred_department_id,
@@ -173,7 +172,14 @@ const OPDConsultationPage = () => {
       );
     }
 
-    if (sortBy === 'time') {
+    if (sortBy === 'queue') {
+      result.sort((a, b) => {
+        const qa = a.doctor_queue_no ?? 999999;
+        const qb = b.doctor_queue_no ?? 999999;
+        if (qa !== qb) return qa - qb;
+        return new Date(a.created_at) - new Date(b.created_at);
+      });
+    } else if (sortBy === 'time') {
       result.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
     } else if (sortBy === 'name') {
       result.sort((a, b) => (a.full_name || '').localeCompare(b.full_name || ''));
@@ -272,8 +278,6 @@ const OPDConsultationPage = () => {
               placeholder="Search by Name, UMR, Visit ID, or Complaint..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              onFocus={() => setSearchFocused(true)}
-              onBlur={() => setSearchFocused(false)}
               variant="unstyled"
               fontSize="12.5px"
               color="#161616"
@@ -308,6 +312,7 @@ const OPDConsultationPage = () => {
                 
                 <HStack spacing="8px">
                   <Text fontSize="11px" color="#969696" fontWeight="500">Sort by:</Text>
+                  <SortButton active={sortBy === 'queue'} onClick={() => setSortBy('queue')}>Queue #</SortButton>
                   <SortButton active={sortBy === 'time'} onClick={() => setSortBy('time')}>Time</SortButton>
                   <SortButton active={sortBy === 'name'} onClick={() => setSortBy('name')}>Name</SortButton>
                   <SortButton active={sortBy === 'visit_type'} onClick={() => setSortBy('visit_type')}>Type</SortButton>
@@ -434,7 +439,25 @@ const VisitCard = ({ item, index }) => {
       >
         {/* Main Row */}
         <Flex align="center" p="16px" gap="12px">
-          <Text fontSize="11px" fontWeight="600" color="#b0b8c4" w="24px" flexShrink="0">#{index + 1}</Text>
+          {item.doctor_queue_no ? (
+            <Flex
+              bg="#111111"
+              color="white"
+              borderRadius="8px"
+              px="9px"
+              py="5px"
+              align="center"
+              justify="center"
+              flexShrink="0"
+              minW="44px"
+            >
+              <Text fontSize="11px" fontWeight="700" letterSpacing="0.02em">
+                D-{String(item.doctor_queue_no).padStart(2, '0')}
+              </Text>
+            </Flex>
+          ) : (
+            <Text fontSize="11px" fontWeight="600" color="#b0b8c4" w="28px" flexShrink="0">#{index + 1}</Text>
+          )}
           
           <Avatar
             name={patientName}
@@ -473,6 +496,19 @@ const VisitCard = ({ item, index }) => {
                   UMR: {item.umr_no || 'N/A'}
                 </Text>
               </Flex>
+              {item.flow_mode && (
+                <Flex
+                  bg={item.flow_mode === 'direct_to_doctor' ? '#F0EEFE' : '#EAF9E7'}
+                  borderRadius="4px"
+                  px="6px"
+                  py="2px"
+                  align="center"
+                >
+                  <Text fontSize="10px" fontWeight="600" color={item.flow_mode === 'direct_to_doctor' ? '#4A3FD1' : '#166534'}>
+                    {item.flow_mode === 'direct_to_doctor' ? 'Direct to Doctor' : 'Nurse Triage Done'}
+                  </Text>
+                </Flex>
+              )}
             </Flex>
 
             <HStack spacing="6px" fontSize="11px" color="#969696" flexWrap="wrap">

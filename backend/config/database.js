@@ -1218,6 +1218,14 @@ await pool.query(`
     // Ensure opd_visits has icd_code and icd_codes columns
     await pool.query(`ALTER TABLE opd_visits ADD COLUMN IF NOT EXISTS icd_code VARCHAR(100)`);
     await pool.query(`ALTER TABLE opd_visits ADD COLUMN IF NOT EXISTS icd_codes JSONB`);
+    await pool.query(`ALTER TABLE hospital_info ADD COLUMN IF NOT EXISTS default_op_flow_mode VARCHAR(30) DEFAULT 'nurse_then_doctor'`);
+    await pool.query(`ALTER TABLE employees ADD COLUMN IF NOT EXISTS op_flow_mode VARCHAR(30) DEFAULT 'hospital_default'`);
+    await pool.query(`ALTER TABLE opd_visits ADD COLUMN IF NOT EXISTS flow_mode VARCHAR(30) DEFAULT 'nurse_then_doctor'`);
+    await pool.query(`ALTER TABLE opd_visits ADD COLUMN IF NOT EXISTS queue_stage VARCHAR(30) DEFAULT 'doctor_queue'`);
+    await pool.query(`ALTER TABLE opd_visits ADD COLUMN IF NOT EXISTS nurse_queue_no INTEGER`);
+    await pool.query(`ALTER TABLE opd_visits ADD COLUMN IF NOT EXISTS doctor_queue_no INTEGER`);
+    await pool.query(`ALTER TABLE opd_visits ADD COLUMN IF NOT EXISTS nurse_completed_at TIMESTAMP`);
+    await pool.query(`ALTER TABLE opd_visits ADD COLUMN IF NOT EXISTS nurse_completed_by INTEGER REFERENCES employees(employee_id)`);
 
 
     //opd vitals table 

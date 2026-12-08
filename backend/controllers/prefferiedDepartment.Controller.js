@@ -540,6 +540,11 @@ export const getVisitsByPreferredEmployee = async (req, res) => {
         ov.nurse_notes,
         ov.doctor_notes,
         ov.qr_code_value,
+        ov.flow_mode,
+        ov.queue_stage,
+        ov.nurse_queue_no,
+        ov.doctor_queue_no,
+        ov.nurse_completed_at,
         ov.created_by as visit_created_by,
         ov.created_at as visit_created_at,
         ov.updated_at as visit_updated_at,
@@ -600,13 +605,13 @@ export const getVisitsByPreferredEmployee = async (req, res) => {
       
       WHERE pd.employee_id = $1 
         AND ov.hospital_id = $2
+        -- Show only visits ready for the doctor (direct_to_doctor or nurse triage completed)
+        AND (ov.queue_stage IN ('doctor_queue', 'completed') OR ov.queue_stage IS NULL)
         -- Modified condition: visit date is today OR has follow-up today
         AND (DATE(ov.visit_date) = CURRENT_DATE OR 
              EXISTS (SELECT 1 FROM follow_ups f WHERE f.visit_id = ov.visit_id AND DATE(f.created_at) = CURRENT_DATE))
-        -- Removed the visit_type = 'new' restriction to include all visit types
-        -- OR we can keep it but we need to handle it properly
         
-      ORDER BY ov.visit_date DESC, ov.created_at DESC
+      ORDER BY ov.doctor_queue_no ASC NULLS LAST, ov.visit_date DESC, ov.created_at DESC
     `;
 
     const result = await pool.query(query, [
@@ -642,6 +647,11 @@ export const getVisitsByPreferredEmployee = async (req, res) => {
           nurse_notes: row.nurse_notes,
           doctor_notes: row.doctor_notes,
           qr_code_value: row.qr_code_value,
+          flow_mode: row.flow_mode || 'nurse_then_doctor',
+          queue_stage: row.queue_stage || 'doctor_queue',
+          nurse_queue_no: row.nurse_queue_no,
+          doctor_queue_no: row.doctor_queue_no,
+          nurse_completed_at: row.nurse_completed_at,
           created_by: row.visit_created_by,
           created_at: row.visit_created_at,
           updated_at: row.visit_updated_at,

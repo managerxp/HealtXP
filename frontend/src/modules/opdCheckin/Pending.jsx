@@ -1,131 +1,64 @@
 import React, { useState } from "react";
 import {
-  Box,
-  Text,
-  Table,
-  Thead,
-  Tbody,
-  Tr,
-  Th,
-  Td,
   Avatar,
-  Button,
-  VStack,
+  Box,
+  Flex,
   HStack,
   Input,
-  Flex,
+  Table,
+  Tbody,
+  Td,
+  Text,
+  Th,
+  Thead,
+  Tr,
 } from "@chakra-ui/react";
+import { Check, Search } from "lucide-react";
 
 const PendingCheckInsTab = ({
   pendingCheckIns,
-  patients,
-  appointments,
   onCheckIn,
-  onAppointmentCheckIn,
-  isPatientCheckedIn,
   activeVisits = [],
 }) => {
   const [searchQuery, setSearchQuery] = useState("");
 
-  // Get patient IDs that have active visits
   const patientsWithActiveVisits = new Set(
-    activeVisits.map(visit => visit.patient_id)
+    activeVisits.map((visit) => visit.patient_id)
   );
 
-  // First filter: Remove patients who already have active visits
-  const patientsWithoutActiveVisits = pendingCheckIns.filter(function (patient) {
-    return !patientsWithActiveVisits.has(patient.patient_id);
-  });
+  const patientsWithoutActiveVisits = pendingCheckIns.filter(
+    (patient) => !patientsWithActiveVisits.has(patient.patient_id)
+  );
 
-  // Second filter: Apply search filter
-  const filteredCheckIns = patientsWithoutActiveVisits.filter(function (patient) {
+  const filteredCheckIns = patientsWithoutActiveVisits.filter((patient) => {
     if (searchQuery.trim() === "") return true;
-    var query = searchQuery.toLowerCase().trim();
-    var patientName = (
-      patient.first_name +
-      " " +
-      patient.last_name
-    ).toLowerCase();
-    var patientId =
-      (patient.patient_id && patient.patient_id.toString().toLowerCase()) || "";
-    var umrNo =
-      (patient.umr_no && patient.umr_no.toLowerCase()) || "";
+    const query = searchQuery.toLowerCase().trim();
+    const patientName = `${patient.first_name || ""} ${patient.last_name || ""}`
+      .toLowerCase()
+      .trim();
+    const patientId = patient.patient_id ? patient.patient_id.toString().toLowerCase() : "";
+    const umrNo = patient.umr_no ? patient.umr_no.toLowerCase() : "";
+    const phone = patient.phone_number ? patient.phone_number.toLowerCase() : "";
     return (
       patientName.includes(query) ||
       patientId.includes(query) ||
-      umrNo.includes(query)
+      umrNo.includes(query) ||
+      phone.includes(query)
     );
   });
 
-  var getPatientFullName = function (patient) {
+  const getPatientFullName = (patient) => {
     if (patient.first_name && patient.last_name) {
-      return patient.first_name + " " + patient.last_name;
+      return `${patient.first_name} ${patient.last_name}`;
     }
     if (patient.full_name) return patient.full_name;
-    if (patient.patient_first_name && patient.patient_last_name) {
-      return patient.patient_first_name + " " + patient.patient_last_name;
-    }
     return "Unknown Patient";
   };
 
-  var getAvatarUrl = function (photoUrl, name) {
+  const getAvatarUrl = (photoUrl) => {
     if (photoUrl && photoUrl.indexOf("null") === -1) {
-      return "http://localhost:6100" + photoUrl;
-    }
-    return null;
-  };
-
-  var getAppointmentDetailsForPatient = function (patientId) {
-    return (
-      appointments.find(function (appt) {
-        return appt.patient_id === patientId;
-      }) || null
-    );
-  };
-
-  var getAppointmentDetailsDisplay = function (patient) {
-    if (patient.today_appointment) {
-      var appt = patient.today_appointment;
-      var docName = appt.doctor
-        ? "Dr. " + [appt.doctor.first_name, appt.doctor.last_name].filter(Boolean).join(" ")
-        : "Unknown Doctor";
-      var deptName = (appt.doctor && (appt.doctor.specialization || appt.doctor.designation)) || "General";
-      var slotStr = appt.slot && appt.slot.start_time
-        ? (appt.slot.start_time.slice(0, 5) + (appt.slot.end_time ? " - " + appt.slot.end_time.slice(0, 5) : ""))
-        : null;
-      return {
-        appointment_id: appt.appointment_id,
-        booking_number: appt.booking_number,
-        doctor: docName,
-        department: deptName,
-        purpose: appt.notes || "Regular Consultation",
-        slot_time: slotStr,
-        slot_no: appt.slot ? appt.slot.slot_no : null,
-      };
-    }
-    if (patient.is_appointment) {
-      return {
-        appointment_id: patient.appointment_id,
-        booking_number: patient.booking_number,
-        doctor:
-          "Dr. " + patient.doctor_first_name + " " + patient.doctor_last_name,
-        department: patient.department_name || patient.department,
-        purpose: patient.purpose || "Regular Consultation",
-      };
-    }
-    var appointment = getAppointmentDetailsForPatient(patient.patient_id);
-    if (appointment) {
-      return {
-        appointment_id: appointment.appointment_id,
-        booking_number: appointment.booking_number,
-        doctor:
-          "Dr. " +
-          appointment.doctor_first_name +
-          " " +
-          appointment.doctor_last_name,
-        department: appointment.department_name || appointment.department,
-        purpose: appointment.purpose || "Regular Consultation",
-      };
+      const base = import.meta.env.VITE_API_BASE_URL || "http://localhost:6100";
+      return `${base}${photoUrl}`;
     }
     return null;
   };
@@ -135,61 +68,45 @@ const PendingCheckInsTab = ({
       {/* Search */}
       <Flex
         mb="16px"
-        gap="12px"
+        gap="10px"
         align="center"
         bg="white"
         border="1px solid #EFEFEF"
-        borderRadius="8px"
-        px="14px"
-        py="10px"
+        borderRadius="16px"
+        px="16px"
+        py="8px"
       >
-        <Text fontSize="12px" color="#b0b8c4" flexShrink={0}>
-          ⌕
-        </Text>
+        <Search size={16} color="#969696" />
         <Input
-          placeholder="Search by name, ID, UMR…"
+          placeholder="Search patient by name, ID, UMR, or phone..."
           value={searchQuery}
-          onChange={function (e) {
-            setSearchQuery(e.target.value);
-          }}
+          onChange={(e) => setSearchQuery(e.target.value)}
           variant="unstyled"
-          fontSize="12.5px"
+          fontSize="13.5px"
           color="#161616"
-          _placeholder={{ color: "#b0b8c4" }}
+          _placeholder={{ color: "#969696" }}
           flex="1"
         />
         {searchQuery && (
-          <Box
-            as="button"
-            w="16px"
-            h="16px"
-            borderRadius="4px"
-            bg="#EFEFEF"
-            color="#969696"
-            fontSize="10px"
-            fontWeight="700"
-            display="flex"
-            alignItems="center"
-            justifyContent="center"
-            cursor="pointer"
-            border="none"
-            onClick={function () {
-              setSearchQuery("");
+          <button
+            type="button"
+            onClick={() => setSearchQuery("")}
+            style={{
+              border: 0,
+              background: "#F1F1F1",
+              color: "#5C5C66",
+              padding: "3px 10px",
+              borderRadius: "999px",
+              fontSize: "11px",
+              fontWeight: 600,
+              cursor: "pointer",
             }}
-            _hover={{ bg: "#d0d5dd" }}
-            lineHeight="1"
-            flexShrink={0}
           >
-            ×
-          </Box>
+            Clear
+          </button>
         )}
         <Box w="1px" h="20px" bg="#EFEFEF" flexShrink={0} />
-        <Text
-          fontSize="11px"
-          color="#969696"
-          flexShrink={0}
-          whiteSpace="nowrap"
-        >
+        <Text fontSize="12px" color="#969696" fontWeight="600" whiteSpace="nowrap">
           {filteredCheckIns.length} of {patientsWithoutActiveVisits.length}
         </Text>
       </Flex>
@@ -199,368 +116,116 @@ const PendingCheckInsTab = ({
         <Box
           bg="white"
           border="1px solid #EFEFEF"
-          borderRadius="8px"
+          borderRadius="24px"
           overflow="hidden"
+          boxShadow="0 2px 10px rgba(13, 11, 22, 0.035)"
         >
           <Table variant="simple" size="sm">
             <Thead>
-              <Tr bg="#fafbfc">
-                <Th
-                  py="10px"
-                  pl="16px"
-                  fontSize="10px"
-                  fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
-                  borderBottom="1px solid #EFEFEF"
-                >
+              <Tr bg="#F7F7F9">
+                <Th py="12px" pl="18px" fontSize="11px" fontWeight="600" color="#666670">
                   Patient
                 </Th>
-                <Th
-                  fontSize="10px"
-                  fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
-                  borderBottom="1px solid #EFEFEF"
-                >
+                <Th fontSize="11px" fontWeight="600" color="#666670">
+                  Demographics
+                </Th>
+                <Th fontSize="11px" fontWeight="600" color="#666670">
                   Contact
                 </Th>
-                <Th
-                  fontSize="10px"
-                  fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
-                  borderBottom="1px solid #EFEFEF"
-                >
-                  Appointment
+                <Th fontSize="11px" fontWeight="600" color="#666670">
+                  Status
                 </Th>
-                <Th
-                  fontSize="10px"
-                  fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
-                  borderBottom="1px solid #EFEFEF"
-                >
-                  Type
-                </Th>
-                <Th
-                  fontSize="10px"
-                  fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
-                  borderBottom="1px solid #EFEFEF"
-                  w="100px"
-                  textAlign="center"
-                >
+                <Th fontSize="11px" fontWeight="600" color="#666670" textAlign="right" pr="18px">
                   Action
                 </Th>
               </Tr>
             </Thead>
             <Tbody>
-              {filteredCheckIns.map(function (patient) {
-                var appointmentDetails = getAppointmentDetailsDisplay(patient);
-                var hasAppointment =
-                  patient.is_appointment || appointmentDetails;
-
-                return (
-                  <Tr
-                    key={patient.patient_id}
-                    _hover={{ bg: "#f8f9fb" }}
-                    transition="background 0.1s"
-                    borderBottom="1px solid #f0f2f5"
-                  >
-                    {/* Patient */}
-                    <Td py="10px" pl="16px">
-                      <HStack spacing="10px">
-                        <Avatar
-                          size="sm"
-                          name={getPatientFullName(patient)}
-                          src={getAvatarUrl(
-                            patient.photo_url,
-                            getPatientFullName(patient)
-                          )}
-                          bg="#111111"
-                          color="white"
-                        />
-                        <Box>
-                          <Text
-                            fontSize="12.5px"
-                            fontWeight="500"
-                            color="#161616"
-                            lineHeight="1.3"
-                          >
-                            {getPatientFullName(patient)}
-                          </Text>
-                          <Text
-                            fontSize="11px"
-                            color="#969696"
-                            lineHeight="1.3"
-                          >
-                            UMR {patient.umr_no || patient.patient_id}
-                          </Text>
-                        </Box>
-                      </HStack>
-                    </Td>
-
-                    {/* Contact */}
-                    <Td py="10px">
-                      <VStack align="start" spacing="2px">
-                        {patient.phone_number && (
-                          <HStack spacing="5px">
-                            <Box
-                              w="3px"
-                              h="3px"
-                              borderRadius="50%"
-                              bg="#bdc3c7"
-                              flexShrink={0}
-                            />
-                            <Text
-                              fontSize="11.5px"
-                              color="#5f6b7a"
-                              noOfLines={1}
-                            >
-                              {patient.phone_number}
-                            </Text>
-                          </HStack>
-                        )}
-                        {patient.email_id && (
-                          <HStack spacing="5px">
-                            <Box
-                              w="3px"
-                              h="3px"
-                              borderRadius="50%"
-                              bg="#bdc3c7"
-                              flexShrink={0}
-                            />
-                            <Text
-                              fontSize="11.5px"
-                              color="#5f6b7a"
-                              noOfLines={1}
-                            >
-                              {patient.email_id}
-                            </Text>
-                          </HStack>
-                        )}
-                        {!patient.phone_number && !patient.email_id && (
-                          <Text fontSize="11px" color="#b0b8c4">
-                            —
-                          </Text>
-                        )}
-                      </VStack>
-                    </Td>
-
-                    {/* Appointment */}
-                    <Td py="10px">
-                      {hasAppointment ? (
-                        <VStack align="start" spacing="2px">
-                          <Text
-                            fontSize="12px"
-                            fontWeight="500"
-                            color="#161616"
-                            lineHeight="1.3"
-                          >
-                            {appointmentDetails
-                              ? appointmentDetails.doctor
-                              : "Unknown Doctor"}
-                          </Text>
-                          <Text
-                            fontSize="11px"
-                            color="#969696"
-                            lineHeight="1.3"
-                          >
-                            {appointmentDetails
-                              ? appointmentDetails.department
-                              : "General"}
-                            {appointmentDetails && appointmentDetails.slot_time
-                              ? " · " + appointmentDetails.slot_time
-                              : ""}
-                          </Text>
-                        </VStack>
-                      ) : (
-                        <Text fontSize="11px" color="#b0b8c4">
-                          —
+              {filteredCheckIns.map((patient) => (
+                <Tr
+                  key={patient.patient_id}
+                  _hover={{ bg: "#FAFAFC" }}
+                  borderBottom="1px solid #EFEFEF"
+                >
+                  <Td py="12px" pl="18px">
+                    <HStack spacing="12px">
+                      <Avatar
+                        size="sm"
+                        name={getPatientFullName(patient)}
+                        src={getAvatarUrl(patient.photo_url)}
+                        bg="#F0EEFE"
+                        color="#4A3FD1"
+                      />
+                      <Box>
+                        <Text fontSize="13.5px" fontWeight="700" color="#161616">
+                          {getPatientFullName(patient)}
                         </Text>
-                      )}
-                    </Td>
+                        <Text fontSize="11.5px" color="#969696">
+                          UMR: {patient.umr_no || "N/A"} · ID: {patient.patient_id}
+                        </Text>
+                      </Box>
+                    </HStack>
+                  </Td>
 
-                    {/* Type */}
-                    <Td py="10px">
-                      {hasAppointment ? (
-                        <Flex
-                          bg="#fff7ed"
-                          borderRadius="4px"
-                          px="7px"
-                          py="2px"
-                          display="inline-flex"
-                          align="center"
-                          gap="4px"
-                        >
-                          <Box
-                            w="3px"
-                            h="3px"
-                            borderRadius="50%"
-                            bg="#f59e0b"
-                          />
-                          <Text
-                            fontSize="11px"
-                            fontWeight="500"
-                            color="#d97706"
-                          >
-                            Appt
-                          </Text>
-                        </Flex>
-                      ) : (
-                        <Flex
-                          bg="#F0EEFE"
-                          borderRadius="4px"
-                          px="7px"
-                          py="2px"
-                          display="inline-flex"
-                          align="center"
-                          gap="4px"
-                        >
-                          <Box
-                            w="3px"
-                            h="3px"
-                            borderRadius="50%"
-                            bg="#3b82f6"
-                          />
-                          <Text
-                            fontSize="11px"
-                            fontWeight="500"
-                            color="#1d4ed8"
-                          >
-                            Walk-in
-                          </Text>
-                        </Flex>
-                      )}
-                    </Td>
+                  <Td py="12px">
+                    <Text fontSize="13px" color="#161616">
+                      {patient.age ? `${patient.age} yrs` : "—"} · {patient.gender || "—"}
+                    </Text>
+                    {patient.blood_group && (
+                      <Text fontSize="11.5px" color="#969696">
+                        Blood: {patient.blood_group}
+                      </Text>
+                    )}
+                  </Td>
 
-                    {/* Action */}
-                    <Td py="10px">
-                      <Flex justify="center">
-                        <Button
-                          size="sm"
-                          h="28px"
-                          px="12px"
-                          borderRadius="6px"
-                          fontSize="11.5px"
-                          fontWeight="500"
-                          bg="#16a34a"
-                          color="white"
-                          _hover={{ bg: "#15803d" }}
-                          _active={{ bg: "#166534" }}
-                          transition="background 0.1s"
-                          onClick={function () {
-                            if (patient.today_appointment) {
-                              var appt = patient.today_appointment;
-                              return onAppointmentCheckIn({
-                                appointment_id: appt.appointment_id,
-                                patient_id: patient.patient_id,
-                                patient_first_name: patient.first_name,
-                                patient_last_name: patient.last_name,
-                                patient_phone: patient.phone_number,
-                                patient_email: patient.email_id,
-                                emp_id: appt.emp_id || (appt.doctor && appt.doctor.id),
-                                doctor_first_name: appt.doctor && appt.doctor.first_name,
-                                doctor_last_name: appt.doctor && appt.doctor.last_name,
-                                department: (appt.doctor && (appt.doctor.specialization || appt.doctor.designation)) || "General",
-                                department_name: (appt.doctor && (appt.doctor.specialization || appt.doctor.designation)) || "General",
-                                purpose: appt.notes || "Regular Consultation",
-                                booking_number: appt.booking_number,
-                                slot_time: appt.slot && appt.slot.start_time
-                                  ? (appt.slot.start_time.slice(0, 5) + (appt.slot.end_time ? " - " + appt.slot.end_time.slice(0, 5) : ""))
-                                  : null,
-                                slot_no: appt.slot ? appt.slot.slot_no : null,
-                                doctor_queue_no: appt.doctor_queue_no,
-                                today_appointment: appt
-                              });
-                            }
-                            if (hasAppointment) {
-                              return onAppointmentCheckIn(
-                                patient.is_appointment
-                                  ? patient
-                                  : getAppointmentDetailsForPatient(
-                                      patient.patient_id
-                                    )
-                              );
-                            }
-                            return onCheckIn(patient);
-                          }}
-                        >
-                          Check in
-                        </Button>
-                      </Flex>
-                    </Td>
-                  </Tr>
-                );
-              })}
+                  <Td py="12px">
+                    <Text fontSize="13px" color="#161616">
+                      {patient.phone_number || patient.phone || "—"}
+                    </Text>
+                    {patient.email_id && (
+                      <Text fontSize="11.5px" color="#969696">
+                        {patient.email_id}
+                      </Text>
+                    )}
+                  </Td>
+
+                  <Td py="12px">
+                    <span className="hxp-status-pill is-lavender">Ready for Check-in</span>
+                  </Td>
+
+                  <Td py="12px" pr="18px" textAlign="right">
+                    <button
+                      type="button"
+                      className="hxp-pill-btn is-sm"
+                      onClick={() => onCheckIn(patient)}
+                    >
+                      <Check size={14} />
+                      <span>Check In</span>
+                    </button>
+                  </Td>
+                </Tr>
+              ))}
             </Tbody>
           </Table>
         </Box>
       ) : (
-        <Flex
-          justify="center"
-          align="center"
-          py="60px"
+        <Box
           bg="white"
           border="1px solid #EFEFEF"
-          borderRadius="8px"
+          borderRadius="24px"
+          textAlign="center"
+          py="48px"
+          px="20px"
         >
-          <VStack spacing="12px">
-            <Box
-              w="48px"
-              h="48px"
-              borderRadius="12px"
-              bg="#f5f7fa"
-              border="1px solid #EFEFEF"
-              display="flex"
-              alignItems="center"
-              justifyContent="center"
-            >
-              <Text fontSize="20px" opacity={0.4}>
-                {searchQuery ? "⌕" : "✓"}
-              </Text>
-            </Box>
-            <Text fontSize="13px" fontWeight="500" color="#5f6b7a">
-              {searchQuery
-                ? "No patients match your search"
-                : "No pending check-ins"}
-            </Text>
-            <Text fontSize="11px" color="#b0b8c4">
-              {searchQuery
-                ? "Try adjusting your search terms"
-                : patientsWithActiveVisits.size > 0
-                  ? "All patients are either checked in or have active visits"
-                  : "All patients are checked in"}
-            </Text>
-            {searchQuery && (
-              <Button
-                size="sm"
-                h="28px"
-                px="12px"
-                borderRadius="6px"
-                fontSize="11.5px"
-                fontWeight="500"
-                variant="outline"
-                borderColor="#d0d5dd"
-                color="#5f6b7a"
-                _hover={{ bg: "#f5f7fa" }}
-                mt="4px"
-                onClick={function () {
-                  setSearchQuery("");
-                }}
-              >
-                Clear search
-              </Button>
-            )}
-          </VStack>
-        </Flex>
+          <Text fontSize="14px" fontWeight="700" color="#161616">
+            No pending patients found
+          </Text>
+          <Text fontSize="12.5px" color="#969696" mt="4px">
+            {searchQuery
+              ? "No patients match your search criteria."
+              : "All registered patients without active visits have been checked in."}
+          </Text>
+        </Box>
       )}
     </Box>
   );

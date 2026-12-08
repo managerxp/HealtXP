@@ -558,12 +558,20 @@ export const getIPDPatientProfile = async (req, res) => {
 
     // 4. Nursing Notes & Shift Rounds for this Admission
     const nursingNotesRes = await pool.query(
-      `SELECT ncn.*, CONCAT(e.first_name, ' ', e.last_name) as nurse_name
+      `SELECT 
+         ncn.*,
+         COALESCE(ncn.vital_signs->>'shift', 'Morning') AS shift,
+         COALESCE(ncn.vital_signs->>'patient_condition', 'Stable') AS patient_condition,
+         ncn.vital_signs->'intake_output' AS intake_output,
+         COALESCE(ncn.vital_signs->>'interventions', '') AS interventions,
+         CONCAT(e.first_name, ' ', e.last_name) as nurse_name
        FROM nursing_care_notes ncn
        LEFT JOIN employees e ON e.employee_id = ncn.created_by
-       WHERE ncn.admission_id = $1 OR (ncn.patient_id = $2 AND ncn.created_at >= $3)
+       WHERE ($1::integer IS NOT NULL AND ncn.casesheet_id = $1)
+          OR (ncn.vital_signs->>'admission_id' ~ '^[0-9]+$' AND (ncn.vital_signs->>'admission_id')::integer = $4)
+          OR (ncn.patient_id = $2 AND ncn.created_at >= $3)
        ORDER BY ncn.note_date DESC LIMIT 100`,
-      [admission_id, admission.patient_id, admission.admission_time]
+      [admission.case_sheet_id || null, admission.patient_id, admission.admission_time, admission_id]
     );
 
     // 5. Doctor Rounds & Progress Notes (SOAP) for this Admission
@@ -2197,12 +2205,27 @@ export const getIPDNursingRounds = async (req, res) => {
 
     let query = `
       SELECT 
-        ncn.*,
+        ncn.note_id,
+        ncn.hospital_id,
+        ncn.patient_id,
+        ncn.casesheet_id,
+        ncn.note_date,
+        ncn.observations,
+        ncn.medications_administered,
+        ncn.vital_signs,
+        ncn.remarks,
+        ncn.created_by,
+        ncn.created_at,
+        COALESCE(ncn.vital_signs->>'shift', 'Morning') AS shift,
+        COALESCE(ncn.vital_signs->>'patient_condition', 'Stable') AS patient_condition,
+        ncn.vital_signs->'intake_output' AS intake_output,
+        COALESCE(ncn.vital_signs->>'interventions', '') AS interventions,
         p.first_name as patient_first_name,
         p.last_name as patient_last_name,
         p.umr_no,
         p.gender,
         p.age,
+        a.admission_id,
         a.admission_number,
         a.bed_id,
         b.bed_number,
@@ -2210,7 +2233,24 @@ export const getIPDNursingRounds = async (req, res) => {
         CONCAT(e.first_name, ' ', e.last_name) as nurse_name
       FROM nursing_care_notes ncn
       JOIN patients p ON p.patient_id = ncn.patient_id
-      LEFT JOIN admissions a ON a.admission_id = ncn.admission_id
+      LEFT JOIN LATERAL (
+        SELECT adm.admission_id, adm.admission_number, adm.bed_id
+        FROM admissions adm
+        WHERE adm.hospital_id = ncn.hospital_id
+          AND (
+            (ncn.vital_signs->>'admission_id' ~ '^[0-9]+$' AND adm.admission_id = (ncn.vital_signs->>'admission_id')::integer)
+            OR (ncn.casesheet_id IS NOT NULL AND adm.case_sheet_id = ncn.casesheet_id)
+            OR adm.patient_id = ncn.patient_id
+          )
+        ORDER BY
+          CASE
+            WHEN ncn.vital_signs->>'admission_id' ~ '^[0-9]+$' AND adm.admission_id = (ncn.vital_signs->>'admission_id')::integer THEN 0
+            WHEN ncn.casesheet_id IS NOT NULL AND adm.case_sheet_id = ncn.casesheet_id THEN 1
+            ELSE 2
+          END,
+          adm.admission_id DESC
+        LIMIT 1
+      ) a ON TRUE
       LEFT JOIN beds b ON b.bed_id = a.bed_id
       LEFT JOIN wards w ON w.ward_code = b.ward_code
       LEFT JOIN employees e ON e.employee_id = ncn.created_by
@@ -2220,15 +2260,15 @@ export const getIPDNursingRounds = async (req, res) => {
     let paramIndex = 2;
 
     if (admission_id) {
-      query += ` AND ncn.admission_id = $${paramIndex++}`;
-      params.push(admission_id);
+      query += ` AND a.admission_id = $${paramIndex++}`;
+      params.push(parseInt(admission_id, 10));
     }
     if (patient_id) {
       query += ` AND ncn.patient_id = $${paramIndex++}`;
-      params.push(patient_id);
+      params.push(parseInt(patient_id, 10));
     }
     if (shift && shift !== 'all') {
-      query += ` AND ncn.shift = $${paramIndex++}`;
+      query += ` AND LOWER(COALESCE(ncn.vital_signs->>'shift', 'Morning')) = LOWER($${paramIndex++})`;
       params.push(shift);
     }
     if (date) {
@@ -2263,6 +2303,7 @@ export const createIPDNursingRound = async (req, res) => {
     const {
       admission_id,
       patient_id,
+      casesheet_id,
       shift = "Morning",
       patient_condition = "Stable",
       note_date,
@@ -2279,35 +2320,89 @@ export const createIPDNursingRound = async (req, res) => {
       return res.status(400).json({ success: false, message: "patient_id is required" });
     }
 
+    const parsedPatientId = parseInt(patient_id, 10);
+    const parsedAdmissionId = admission_id ? parseInt(admission_id, 10) : null;
     const nurse_id = parseInt(created_by || req.user?.employee_id || req.user?.id || 1, 10);
     const roundDate = note_date || new Date();
 
+    // Resolve required NOT NULL casesheet_id without changing DB schema
+    let resolvedCasesheetId = casesheet_id ? parseInt(casesheet_id, 10) : null;
+    if (!resolvedCasesheetId && parsedAdmissionId) {
+      const admCs = await pool.query(
+        `SELECT case_sheet_id FROM admissions WHERE admission_id = $1`,
+        [parsedAdmissionId]
+      );
+      resolvedCasesheetId = admCs.rows[0]?.case_sheet_id || null;
+    }
+    if (!resolvedCasesheetId) {
+      const latestCs = await pool.query(
+        `SELECT casesheet_id FROM casesheets WHERE patient_id = $1 ORDER BY casesheet_id DESC LIMIT 1`,
+        [parsedPatientId]
+      );
+      resolvedCasesheetId = latestCs.rows[0]?.casesheet_id || null;
+    }
+    if (!resolvedCasesheetId) {
+      const createdCs = await pool.query(
+        `INSERT INTO casesheets (hospital_id, patient_id, is_ipd, status) VALUES ($1, $2, true, 'open') RETURNING casesheet_id`,
+        [hospital_id, parsedPatientId]
+      );
+      resolvedCasesheetId = createdCs.rows[0]?.casesheet_id;
+      if (parsedAdmissionId && resolvedCasesheetId) {
+        await pool.query(
+          `UPDATE admissions SET case_sheet_id = $1 WHERE admission_id = $2 AND case_sheet_id IS NULL`,
+          [resolvedCasesheetId, parsedAdmissionId]
+        );
+      }
+    }
+
+    let parsedVitalObj = {};
+    if (vital_signs) {
+      try {
+        parsedVitalObj = typeof vital_signs === 'string' ? JSON.parse(vital_signs) : { ...vital_signs };
+      } catch (_) {
+        parsedVitalObj = {};
+      }
+    }
+    let parsedIntakeObj = null;
+    if (intake_output) {
+      try {
+        parsedIntakeObj = typeof intake_output === 'string' ? JSON.parse(intake_output) : intake_output;
+      } catch (_) {
+        parsedIntakeObj = intake_output;
+      }
+    }
+
+    const storedVitalSigns = {
+      ...parsedVitalObj,
+      shift,
+      patient_condition,
+      interventions: interventions || "",
+      intake_output: parsedIntakeObj,
+      admission_id: parsedAdmissionId,
+    };
+
     const insertQuery = `
       INSERT INTO nursing_care_notes (
-        hospital_id, patient_id, admission_id, casesheet_id,
-        note_date, shift, patient_condition, observations,
-        vital_signs, intake_output, interventions,
-        medications_administered, remarks, created_by, created_at
+        hospital_id, patient_id, casesheet_id,
+        note_date, observations,
+        vital_signs, medications_administered,
+        remarks, created_by, created_at
       ) VALUES (
-        $1, $2, $3, NULL,
-        $4, $5, $6, $7,
-        $8, $9, $10,
-        $11, $12, $13, CURRENT_TIMESTAMP
+        $1, $2, $3,
+        $4, $5,
+        $6, $7,
+        $8, $9, CURRENT_TIMESTAMP
       )
       RETURNING *
     `;
 
     const result = await pool.query(insertQuery, [
       hospital_id,
-      patient_id,
-      admission_id || null,
+      parsedPatientId,
+      resolvedCasesheetId,
       roundDate,
-      shift,
-      patient_condition,
       observations || "",
-      vital_signs ? (typeof vital_signs === 'object' ? JSON.stringify(vital_signs) : vital_signs) : null,
-      intake_output ? (typeof intake_output === 'object' ? JSON.stringify(intake_output) : intake_output) : null,
-      interventions || "",
+      JSON.stringify(storedVitalSigns),
       medications_administered ? (typeof medications_administered === 'object' ? JSON.stringify(medications_administered) : medications_administered) : null,
       remarks || "",
       nurse_id
@@ -2385,10 +2480,18 @@ export const createIPDNursingRound = async (req, res) => {
       }
     }
 
+    const row = result.rows[0];
     return res.status(201).json({
       success: true,
       message: "Daily nursing round recorded successfully",
-      data: result.rows[0]
+      data: {
+        ...row,
+        admission_id: parsedAdmissionId,
+        shift,
+        patient_condition,
+        interventions: interventions || "",
+        intake_output: parsedIntakeObj,
+      }
     });
   } catch (error) {
     console.error("Error creating nursing round:", error);
@@ -2409,35 +2512,75 @@ export const updateIPDNursingRound = async (req, res) => {
       remarks,
     } = req.body;
 
+    const existingRes = await pool.query(
+      `SELECT vital_signs FROM nursing_care_notes WHERE note_id = $1`,
+      [id]
+    );
+    if (existingRes.rows.length === 0) {
+      return res.status(404).json({ success: false, message: "Nursing round not found" });
+    }
+
+    let existingVitals = existingRes.rows[0].vital_signs || {};
+    if (typeof existingVitals === 'string') {
+      try { existingVitals = JSON.parse(existingVitals); } catch (_) { existingVitals = {}; }
+    }
+
+    let incomingVitals = {};
+    if (vital_signs) {
+      try {
+        incomingVitals = typeof vital_signs === 'string' ? JSON.parse(vital_signs) : vital_signs;
+      } catch (_) {
+        incomingVitals = {};
+      }
+    }
+
+    let mergedIntake = existingVitals.intake_output ?? null;
+    if (intake_output !== undefined) {
+      try {
+        mergedIntake = typeof intake_output === 'string' ? JSON.parse(intake_output) : intake_output;
+      } catch (_) {
+        mergedIntake = intake_output;
+      }
+    }
+
+    const mergedVitalSigns = {
+      ...existingVitals,
+      ...incomingVitals,
+      shift: shift ?? existingVitals.shift ?? 'Morning',
+      patient_condition: patient_condition ?? existingVitals.patient_condition ?? 'Stable',
+      interventions: interventions ?? existingVitals.interventions ?? '',
+      intake_output: mergedIntake,
+    };
+
     const query = `
       UPDATE nursing_care_notes SET
-        shift = COALESCE($1, shift),
-        patient_condition = COALESCE($2, patient_condition),
-        observations = COALESCE($3, observations),
-        vital_signs = COALESCE($4, vital_signs),
-        intake_output = COALESCE($5, intake_output),
-        interventions = COALESCE($6, interventions),
-        remarks = COALESCE($7, remarks)
-      WHERE note_id = $8
+        observations = COALESCE($1, observations),
+        vital_signs = $2,
+        remarks = COALESCE($3, remarks)
+      WHERE note_id = $4
       RETURNING *
     `;
 
     const result = await pool.query(query, [
-      shift,
-      patient_condition,
-      observations,
-      vital_signs ? (typeof vital_signs === 'object' ? JSON.stringify(vital_signs) : vital_signs) : null,
-      intake_output ? (typeof intake_output === 'object' ? JSON.stringify(intake_output) : intake_output) : null,
-      interventions,
-      remarks,
+      observations ?? null,
+      JSON.stringify(mergedVitalSigns),
+      remarks ?? null,
       id
     ]);
 
-    if (result.rows.length === 0) {
-      return res.status(404).json({ success: false, message: "Nursing round not found" });
-    }
-
-    return res.status(200).json({ success: true, message: "Nursing round updated", data: result.rows[0] });
+    const updated = result.rows[0];
+    return res.status(200).json({
+      success: true,
+      message: "Nursing round updated",
+      data: {
+        ...updated,
+        admission_id: mergedVitalSigns.admission_id ?? null,
+        shift: mergedVitalSigns.shift,
+        patient_condition: mergedVitalSigns.patient_condition,
+        interventions: mergedVitalSigns.interventions,
+        intake_output: mergedVitalSigns.intake_output,
+      }
+    });
   } catch (error) {
     console.error("Error updating nursing round:", error);
     return res.status(500).json({ success: false, message: "Failed to update nursing round", error: error.message });

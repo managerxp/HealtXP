@@ -28,6 +28,9 @@ const OPDReceipt = ({ data, onClose }) => {
     department = '',
     qr_code_value = '',
     seq_number = '',
+    queue_stage = '',
+    nurse_queue_no = null,
+    doctor_queue_no = null,
     valid_date = null,
   } = data;
 
@@ -93,9 +96,22 @@ const OPDReceipt = ({ data, onClose }) => {
             <Text fontSize="md" fontWeight="600">
               {doctor_name || 'Unknown Doctor'}
             </Text>
-            {seq_number && (
+            {doctor_queue_no ? (
+              <Text fontSize="sm" color="gray.700" fontWeight="600">
+                Doctor Queue: #{String(doctor_queue_no).padStart(5, '0')}
+              </Text>
+            ) : nurse_queue_no ? (
+              <Text fontSize="sm" color="gray.700" fontWeight="600">
+                Nurse Queue: #{String(nurse_queue_no).padStart(5, '0')}
+              </Text>
+            ) : seq_number ? (
               <Text fontSize="sm" color="gray.600">
                 Seq: {seq_number}
+              </Text>
+            ) : null}
+            {queue_stage && (
+              <Text fontSize="xs" color="gray.500">
+                Stage: {queue_stage === 'nurse_queue' ? 'Nurse Vitals & Exam' : 'Doctor Consultation'}
               </Text>
             )}
           </VStack>

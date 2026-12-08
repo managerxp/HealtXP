@@ -1,17 +1,28 @@
-import VisitWorkspace from "../OPD/VisitWorkspace";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import {
   Box,
-  Text,
+  Button,
   Flex,
+  Modal,
+  ModalBody,
+  ModalCloseButton,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
+  ModalOverlay,
+  Select,
+  Spinner,
   Tabs,
   TabList,
   TabPanels,
   Tab,
   TabPanel,
+  Text,
   useDisclosure,
   useToast,
-  } from "@chakra-ui/react";
+} from "@chakra-ui/react";
+import { Settings2, Stethoscope, UserCheck } from "lucide-react";
+import VisitWorkspace from "../OPD/VisitWorkspace";
 import PendingCheckInsTab from "./Pending";
 import CheckedInPatientsTab from "./CheckedInPatientsTab";
 import CheckInModal from "./CheckInModal";
@@ -25,36 +36,61 @@ const PatientCheckInPage = () => {
   const { user } = useAuth();
   const [checkedInPatients, setCheckedInPatients] = useState([]);
   const [inpatientAdmissions, setInpatientAdmissions] = useState([]);
-  const [appointments, setAppointments] = useState([]);
   const [departments, setDepartments] = useState([]);
   const [doctors, setDoctors] = useState([]);
   const [consultationPrices, setConsultationPrices] = useState({});
-  const [loading, setLoading] = useState(true);
+  const [, setLoading] = useState(true);
   const [checkInLoading, setCheckInLoading] = useState(true);
-  const [appointmentsLoading, setAppointmentsLoading] = useState(true);
   const [selectedPatient, setSelectedPatient] = useState(null);
-  const [selectedAppointment, setSelectedAppointment] = useState(null);
-  const [preferredDepartments, setPreferredDepartments] = useState([]);
   const [checkInNotes, setCheckInNotes] = useState("");
   const [checkingIn, setCheckingIn] = useState(false);
   const [showReceipt, setShowReceipt] = useState(false);
   const [receiptData, setReceiptData] = useState(null);
   const [activeVisits, setActiveVisits] = useState([]);
   const [activeVisitsLoading, setActiveVisitsLoading] = useState(false);
+  const [opFlowConfig, setOpFlowConfig] = useState(null);
+  const [opFlowLoading, setOpFlowLoading] = useState(false);
+  const [savingFlowTarget, setSavingFlowTarget] = useState(null);
 
   const { isOpen, onOpen, onClose } = useDisclosure();
+  const {
+    isOpen: isFlowOpen,
+    onOpen: onFlowOpen,
+    onClose: onFlowClose,
+  } = useDisclosure();
   const toast = useToast();
   const hospital_id = user ? user.hospital_id : null;
+
+  var fetchOpFlowConfig = useCallback(async function () {
+    if (!hospital_id) return;
+    try {
+      setOpFlowLoading(true);
+      var response = await fetch(
+        BaseURL + "/OPD-visits/op-flow-config?hospital_id=" + hospital_id
+      );
+      if (response.ok) {
+        var data = await response.json();
+        if (data.success && data.data) {
+          setOpFlowConfig(data.data);
+        }
+      }
+    } catch (error) {
+      console.error("Error fetching OP flow config:", error);
+    } finally {
+      setOpFlowLoading(false);
+    }
+  }, [hospital_id]);
 
   useEffect(function () {
     fetchPatients();
     fetchCheckedInPatients();
     fetchInpatientAdmissions();
-    fetchAppointments();
     fetchDepartments();
+    fetchDoctors();
     fetchConsultationPrices();
     fetchActiveVisits();
-  }, []);
+    fetchOpFlowConfig();
+  }, [fetchOpFlowConfig]);
 
   var fetchPatients = async function () {
     try {
@@ -122,63 +158,6 @@ const PatientCheckInPage = () => {
     }
   };
 
-  var fetchAppointments = async function () {
-    try {
-      setAppointmentsLoading(true);
-      var response = await fetch(
-        BaseURL + "/appointments?hospital_id=" + hospital_id
-      );
-      if (response.ok) {
-        var data = await response.json();
-        if (data.success && data.data) {
-          var transformedAppointments = data.data.map(function (appointment) {
-            return {
-              appointment_id: appointment.appointment_id,
-              patient_id: appointment.patient_id,
-              emp_id: appointment.emp_id,
-              patient_first_name:
-                (appointment.patient && appointment.patient.first_name) ||
-                "Unknown",
-              patient_last_name:
-                (appointment.patient && appointment.patient.last_name) || "",
-              patient_phone:
-                (appointment.patient && appointment.patient.phone) || "N/A",
-              patient_email:
-                (appointment.patient && appointment.patient.email) || "N/A",
-              doctor_first_name:
-                (appointment.doctor && appointment.doctor.first_name) ||
-                "Unknown",
-              doctor_last_name:
-                (appointment.doctor && appointment.doctor.last_name) || "Doctor",
-              department:
-                (appointment.doctor && appointment.doctor.specialization) ||
-                "General",
-              department_name:
-                (appointment.doctor && appointment.doctor.specialization) ||
-                "General",
-              purpose: appointment.notes || "Regular Consultation",
-              appointment_date: appointment.created_at,
-              status: appointment.status,
-            };
-          });
-          setAppointments(transformedAppointments);
-        }
-      }
-    } catch (error) {
-      console.error("Error fetching appointments:", error);
-      toast({
-        title: "Error",
-        description: "Failed to load appointments",
-        status: "error",
-        duration: 3000,
-        isClosable: true,
-      });
-      setAppointments([]);
-    } finally {
-      setAppointmentsLoading(false);
-    }
-  };
-
   var fetchDepartments = async function () {
     try {
       var response = await fetch(
@@ -195,19 +174,14 @@ const PatientCheckInPage = () => {
     }
   };
 
-  var fetchDoctorsByDepartment = async function (department) {
+  var fetchDoctors = async function () {
     try {
       var response = await fetch(
         BaseURL + "/employees/doctors/all?hospital_id=" + hospital_id
       );
       if (response.ok) {
         var data = await response.json();
-        if (data.doctors) {
-          var filteredDoctors = data.doctors.filter(function (doctor) {
-            return doctor.department === department;
-          });
-          setDoctors(filteredDoctors);
-        }
+        setDoctors(data.doctors || data.data || []);
       }
     } catch (error) {
       console.error("Error fetching doctors:", error);
@@ -269,78 +243,9 @@ const PatientCheckInPage = () => {
   };
 
   var getPendingCheckIns = function () {
-    var regularPatients = patients.filter(function (patient) {
+    return patients.filter(function (patient) {
       return !isPatientCheckedIn(patient.patient_id);
     });
-
-    var appointmentPatients = appointments
-      .filter(function (appointment) {
-        return !isPatientCheckedIn(appointment.patient_id);
-      })
-      .map(function (appointment) {
-        return Object.assign({}, appointment, {
-          is_appointment: true,
-          first_name: appointment.patient_first_name,
-          last_name: appointment.patient_last_name,
-          phone_number: appointment.patient_phone,
-          email_id: appointment.patient_email,
-          patient_id: appointment.patient_id,
-          photo_url: appointment.patient_photo_url || null,
-          age: appointment.patient_age || "N/A",
-          gender: appointment.patient_gender || "N/A",
-        });
-      });
-
-    var combined = regularPatients.concat(appointmentPatients);
-
-    var uniquePatients = combined.reduce(function (acc, current) {
-      var exists = acc.find(function (item) {
-        return item.patient_id === current.patient_id;
-      });
-      if (!exists) {
-        return acc.concat([current]);
-      }
-      return acc;
-    }, []);
-
-    return uniquePatients;
-  };
-
-  var getPendingAppointments = function () {
-    return appointments.filter(function (appointment) {
-      return !isPatientCheckedIn(appointment.patient_id);
-    });
-  };
-
-  var getAppointmentDetailsForPatient = function (patientId) {
-    return (
-      appointments.find(function (appt) {
-        return appt.patient_id === patientId;
-      }) || null
-    );
-  };
-
-  var getAppointmentDoctorName = function (appointment) {
-    if (appointment.doctor_first_name && appointment.doctor_last_name) {
-      return (
-        "Dr. " +
-        appointment.doctor_first_name +
-        " " +
-        appointment.doctor_last_name
-      );
-    }
-    if (appointment.doctor && appointment.doctor.first_name && appointment.doctor.last_name) {
-      return (
-        "Dr. " +
-        appointment.doctor.first_name +
-        " " +
-        appointment.doctor.last_name
-      );
-    }
-    if (appointment.doctor_name) {
-      return appointment.doctor_name;
-    }
-    return "Unknown Doctor";
   };
 
   // Handle printing receipt from active visits
@@ -365,6 +270,10 @@ const PatientCheckInPage = () => {
       hospital_phone: (user && user.hospital_phone) || '+91 1234567890',
       hospital_email: (user && user.hospital_email) || 'info@vghospital.com',
       seq_number: visit.seq_number || null,
+      flow_mode: visit.flow_mode || null,
+      queue_stage: visit.queue_stage || null,
+      nurse_queue_no: visit.nurse_queue_no || null,
+      doctor_queue_no: visit.doctor_queue_no || null,
       valid_date: visit.valid_date ? new Date(visit.valid_date) : null,
     };
     
@@ -403,51 +312,88 @@ const PatientCheckInPage = () => {
       return;
     }
     setSelectedPatient(patient);
-    setSelectedAppointment(null);
-    setPreferredDepartments([]);
     setCheckInNotes("");
     onOpen();
   };
 
-  var handleAppointmentCheckIn = function (appointment) {
-    if (isPatientCheckedIn(appointment.patient_id)) {
+  var handleUpdateHospitalFlow = async function (mode) {
+    if (!hospital_id) return;
+    try {
+      setSavingFlowTarget("hospital");
+      var response = await fetch(BaseURL + "/OPD-visits/op-flow-config/hospital", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          hospital_id: hospital_id,
+          default_op_flow_mode: mode,
+        }),
+      });
+      var data = await response.json();
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || data.error || "Failed to update hospital OP flow");
+      }
       toast({
-        title: "Already Checked In",
-        description: "This patient is already checked in",
-        status: "warning",
+        title: "Hospital OP Flow Updated",
+        description:
+          mode === "direct_to_doctor"
+            ? "Patients now route Direct to Doctor by default."
+            : "Patients now route Nurse Queue -> Doctor Queue by default.",
+        status: "success",
         duration: 3000,
         isClosable: true,
       });
-      return;
+      await fetchOpFlowConfig();
+    } catch (error) {
+      toast({
+        title: "Update Failed",
+        description: error.message || "Failed to update OP flow setting",
+        status: "error",
+        duration: 3000,
+        isClosable: true,
+      });
+    } finally {
+      setSavingFlowTarget(null);
     }
-    setSelectedAppointment(appointment);
-    setSelectedPatient({
-      patient_id: appointment.patient_id,
-      first_name: appointment.patient_first_name,
-      last_name: appointment.patient_last_name,
-      phone_number: appointment.patient_phone,
-      email_id: appointment.patient_email,
-      age: appointment.patient_age || "N/A",
-      gender: appointment.patient_gender || "N/A",
-      blood_group: appointment.patient_blood_group || "N/A",
-      allergies: appointment.patient_allergies || "None reported",
-      emergency_contact_name: appointment.emergency_contact_name || "N/A",
-      emergency_contact_no: appointment.emergency_contact_no || "N/A",
-    });
-    var appointmentPreferredDepartment = {
-      department: appointment.department_name || appointment.department,
-      emp_id: appointment.emp_id,
-      doctor_name: getAppointmentDoctorName(appointment),
-      priority: "routine",
-      notes:
-        "Appointment with " +
-        getAppointmentDoctorName(appointment) +
-        " in " +
-        (appointment.department_name || appointment.department),
-    };
-    setPreferredDepartments([appointmentPreferredDepartment]);
-    setCheckInNotes("");
-    onOpen();
+  };
+
+  var handleUpdateDoctorFlow = async function (empId, mode) {
+    if (!hospital_id) return;
+    try {
+      setSavingFlowTarget("doc-" + empId);
+      var response = await fetch(
+        BaseURL + "/OPD-visits/op-flow-config/doctor/" + empId,
+        {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            hospital_id: hospital_id,
+            op_flow_mode: mode,
+          }),
+        }
+      );
+      var data = await response.json();
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || data.error || "Failed to update doctor OP flow");
+      }
+      toast({
+        title: "Doctor OP Flow Updated",
+        description: "Doctor queue routing has been saved.",
+        status: "success",
+        duration: 2500,
+        isClosable: true,
+      });
+      await fetchOpFlowConfig();
+    } catch (error) {
+      toast({
+        title: "Update Failed",
+        description: error.message || "Failed to update doctor OP flow",
+        status: "error",
+        duration: 3000,
+        isClosable: true,
+      });
+    } finally {
+      setSavingFlowTarget(null);
+    }
   };
 
   var handleCheckInSubmit = async function (checkInData) {
@@ -468,53 +414,34 @@ const PatientCheckInPage = () => {
       });
       var doctorName = selectedDoctor
         ? "Dr. " + selectedDoctor.first_name + " " + selectedDoctor.last_name
-        : (selectedAppointment ? getAppointmentDoctorName(selectedAppointment) : "Unknown Doctor");
+        : "Unknown Doctor";
 
-      var endpoint = checkInData.appointment_id
-        ? BaseURL + "/checkins/opd/without-payment"
-        : BaseURL + "/checkins/opd";
-
-      var payload;
-      if (checkInData.appointment_id) {
-        payload = {
-          hospital_id: hospital_id,
-          patient_id: checkInData.patient_id,
-          appointment_id: checkInData.appointment_id,
-          chief_complaint: checkInData.chief_complaint || "Regular Consultation",
-          department_name: checkInData.department_name,
-          employee_id: checkInData.employee_id || null,
-          notes: checkInData.notes || "",
-        };
-      } else {
-        var invoice_items = [];
-        if (checkInData.consultation_price && checkInData.service_id) {
-          invoice_items.push({
-            service_id: checkInData.service_id,
-            service_name: checkInData.service_name || "Consultation",
-            quantity: 1,
-            unit_price: checkInData.consultation_price,
-          });
-        }
-
-        payload = {
-          hospital_id: hospital_id,
-          patient_id: checkInData.patient_id,
-          chief_complaint: checkInData.chief_complaint,
-          department_name: checkInData.department_name,
-          employee_id: checkInData.employee_id || null,
-          slot_id: checkInData.slot_id || null,
-          slot_no: checkInData.slot_no || null,
-          notes: checkInData.notes || "",
-          total_amount: checkInData.consultation_price || 0,
-          is_paid: !!checkInData.payment_mode,
-          payment_mode: checkInData.payment_mode || null,
-          payment_reference: checkInData.payment_reference || null,
-          currency: checkInData.currency || "INR",
-          invoice_items: invoice_items,
-        };
+      var invoice_items = [];
+      if (checkInData.consultation_price && checkInData.service_id) {
+        invoice_items.push({
+          service_id: checkInData.service_id,
+          service_name: checkInData.service_name || "Consultation",
+          quantity: 1,
+          unit_price: checkInData.consultation_price,
+        });
       }
 
-      var response = await fetch(endpoint, {
+      var payload = {
+        hospital_id: hospital_id,
+        patient_id: checkInData.patient_id,
+        chief_complaint: checkInData.chief_complaint,
+        department_name: checkInData.department_name || (selectedDoctor && selectedDoctor.department) || null,
+        employee_id: checkInData.employee_id || null,
+        notes: checkInData.notes || "",
+        total_amount: checkInData.consultation_price || 0,
+        is_paid: !!checkInData.payment_mode,
+        payment_mode: checkInData.payment_mode || null,
+        payment_reference: checkInData.payment_reference || null,
+        currency: checkInData.currency || "INR",
+        invoice_items: invoice_items,
+      };
+
+      var response = await fetch(BaseURL + "/checkins/opd", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -578,7 +505,6 @@ const PatientCheckInPage = () => {
         }
       }
 
-      // Get sequence number and visit info from the response
       var resData = result.data || {};
       var seqNumber = resData.seq_number || (resData.visit && resData.visit.seq_number) || null;
       var formattedSeqNumber = seqNumber ? String(seqNumber).padStart(5, "0") : null;
@@ -586,6 +512,10 @@ const PatientCheckInPage = () => {
       var qrCodeVal = resData.qr_code_value || (resData.visit && resData.visit.qr_code_value) || visitId;
       var validDateVal = resData.valid_date || (resData.visit && resData.visit.valid_date) || null;
       var resolvedDoctorName = (resData.doctor && resData.doctor.name) || doctorName;
+      var flowMode = resData.flow_mode || "nurse_then_doctor";
+      var queueStage = resData.queue_stage || "nurse_queue";
+      var nurseQueueNo = resData.nurse_queue_no || null;
+      var doctorQueueNo = resData.doctor_queue_no || null;
 
       var receiptInfo = {
         patient_name:
@@ -596,11 +526,11 @@ const PatientCheckInPage = () => {
         visit_id: visitId,
         visit_date: new Date(),
         doctor_name: resolvedDoctorName,
-        department: checkInData.department_name,
+        department: checkInData.department_name || (selectedDoctor && selectedDoctor.department) || "General",
         chief_complaint: checkInData.chief_complaint,
         total_amount: checkInData.consultation_price || 0,
-        payment_mode: checkInData.payment_mode || (checkInData.appointment_id ? "Prepaid" : "cash"),
-        invoice_number: resData.invoice?.number || resData.invoice_number || (checkInData.appointment_id ? "Prepaid" : "N/A"),
+        payment_mode: checkInData.payment_mode || "cash",
+        invoice_number: resData.invoice?.number || resData.invoice_number || "N/A",
         qr_code_value: qrCodeVal,
         hospital_name: (user && user.hospital_name) || "VGi Hospital",
         hospital_address:
@@ -610,11 +540,23 @@ const PatientCheckInPage = () => {
         hospital_email:
           (user && user.hospital_email) || "info@vghospital.com",
         seq_number: formattedSeqNumber,
+        flow_mode: flowMode,
+        queue_stage: queueStage,
+        nurse_queue_no: nurseQueueNo,
+        doctor_queue_no: doctorQueueNo,
         valid_date: validDateVal ? new Date(validDateVal) : null,
       };
 
       setReceiptData(receiptInfo);
       setShowReceipt(true);
+
+      var queueLabel = nurseQueueNo
+        ? "Nurse Queue N-" + String(nurseQueueNo).padStart(2, "0")
+        : doctorQueueNo
+          ? "Doctor Queue D-" + String(doctorQueueNo).padStart(2, "0")
+          : formattedSeqNumber
+            ? "Seq: " + formattedSeqNumber
+            : "";
 
       toast({
         title: "Check-in Successful",
@@ -623,17 +565,16 @@ const PatientCheckInPage = () => {
           selectedPatient.first_name +
           " " +
           selectedPatient.last_name +
-          " has been checked in" +
-          (formattedSeqNumber ? " (Seq: " + formattedSeqNumber + ")" : ""),
+          " checked in" +
+          (queueLabel ? " (" + queueLabel + ")" : ""),
         status: "success",
-        duration: 3000,
+        duration: 3500,
         isClosable: true,
       });
 
       await fetchCheckedInPatients();
       await fetchInpatientAdmissions();
       await fetchPatients();
-      await fetchAppointments();
       await fetchActiveVisits();
       onClose();
     } catch (error) {
@@ -651,7 +592,6 @@ const PatientCheckInPage = () => {
   };
 
   var pendingCheckIns = getPendingCheckIns();
-  var pendingAppointments = getPendingAppointments();
 
   return (
     <Box className="opd-page">
@@ -680,8 +620,27 @@ const PatientCheckInPage = () => {
           </Text>
         </Box>
 
-        {/* Inline stats */}
-        <Flex gap="16px" align="center">
+        {/* Inline stats + OP Flow Settings */}
+        <Flex gap="12px" align="center" flexWrap="wrap">
+          <Button
+            size="sm"
+            h="34px"
+            px="14px"
+            borderRadius="999px"
+            bg="#FFFFFF"
+            border="1px solid #E5E5E5"
+            color="#161616"
+            fontSize="12px"
+            fontWeight="600"
+            leftIcon={<Settings2 size={14} />}
+            _hover={{ bg: "#F5F5F7", borderColor: "#111111" }}
+            onClick={function () {
+              fetchOpFlowConfig();
+              onFlowOpen();
+            }}
+          >
+            OP Flow: {opFlowConfig && opFlowConfig.default_op_flow_mode === "direct_to_doctor" ? "Direct to Doctor" : "Nurse -> Doctor"}
+          </Button>
           <Flex
             align="center"
             gap="6px"
@@ -818,13 +777,7 @@ const PatientCheckInPage = () => {
             <TabPanel p={0}>
               <PendingCheckInsTab
                 pendingCheckIns={pendingCheckIns}
-                patients={patients}
-                appointments={appointments}
                 onCheckIn={handleCheckIn}
-                onAppointmentCheckIn={handleAppointmentCheckIn}
-                isPatientCheckedIn={isPatientCheckedIn}
-                getAppointmentDetailsForPatient={getAppointmentDetailsForPatient}
-                getAppointmentDoctorName={getAppointmentDoctorName}
                 activeVisits={activeVisits}
               />
             </TabPanel>
@@ -848,17 +801,178 @@ const PatientCheckInPage = () => {
         isOpen={isOpen && !showReceipt}
         onClose={onClose}
         selectedPatient={selectedPatient}
-        selectedAppointment={selectedAppointment}
         onCheckInSubmit={handleCheckInSubmit}
         checkingIn={checkingIn}
         departments={departments}
         doctors={doctors}
-        fetchDoctorsByDepartment={fetchDoctorsByDepartment}
-        preferredDepartments={preferredDepartments}
         checkInNotes={checkInNotes}
         setCheckInNotes={setCheckInNotes}
         consultationPrices={consultationPrices}
+        opFlowConfig={opFlowConfig}
       />
+
+      {/* Hospital & Per-Doctor OP Flow Configuration Modal */}
+      <Modal isOpen={isFlowOpen} onClose={onFlowClose} size="3xl" isCentered scrollBehavior="inside">
+        <ModalOverlay bg="blackAlpha.400" backdropFilter="blur(4px)" />
+        <ModalContent borderRadius="20px" border="1px solid #EFEFEF" boxShadow="xl">
+          <ModalHeader borderBottom="1px solid #EFEFEF" pb="14px">
+            <Text fontSize="16px" fontWeight="700" color="#161616">
+              OP Queue Flow Settings
+            </Text>
+            <Text fontSize="12px" fontWeight="400" color="#969696" mt="2px">
+              Configure whether patients pass through the Nurse vitals queue first or route directly to the Doctor queue.
+            </Text>
+          </ModalHeader>
+          <ModalCloseButton top="16px" right="16px" borderRadius="full" />
+          <ModalBody py="20px">
+            {opFlowLoading && !opFlowConfig ? (
+              <Flex py="40px" justify="center" align="center" gap="10px">
+                <Spinner size="sm" color="#111111" />
+                <Text fontSize="13px" color="#969696">Loading OP flow settings...</Text>
+              </Flex>
+            ) : (
+              <Box>
+                <Text fontSize="12px" fontWeight="700" color="#161616" mb="10px" textTransform="uppercase" letterSpacing="0.04em">
+                  Hospital Default Routing
+                </Text>
+                <Flex gap="12px" mb="22px" direction={{ base: "column", md: "row" }}>
+                  <Box
+                    flex="1"
+                    p="14px"
+                    borderRadius="16px"
+                    cursor="pointer"
+                    border={
+                      (opFlowConfig?.default_op_flow_mode || "nurse_then_doctor") === "nurse_then_doctor"
+                        ? "2px solid #111111"
+                        : "1px solid #E5E5E5"
+                    }
+                    bg={
+                      (opFlowConfig?.default_op_flow_mode || "nurse_then_doctor") === "nurse_then_doctor"
+                        ? "#EAF9E7"
+                        : "#FFFFFF"
+                    }
+                    onClick={function () {
+                      if (savingFlowTarget !== "hospital") handleUpdateHospitalFlow("nurse_then_doctor");
+                    }}
+                  >
+                    <Flex align="center" gap="8px" mb="4px">
+                      <UserCheck size={16} color="#166534" />
+                      <Text fontSize="13px" fontWeight="700" color="#161616">
+                        Nurse First -&gt; Then Doctor
+                      </Text>
+                    </Flex>
+                    <Text fontSize="11.5px" color="#5F6B7A">
+                      Check-in generates a daily Nurse Queue number per doctor. Doctor Queue number is generated once the nurse finishes vitals &amp; examination.
+                    </Text>
+                  </Box>
+
+                  <Box
+                    flex="1"
+                    p="14px"
+                    borderRadius="16px"
+                    cursor="pointer"
+                    border={
+                      opFlowConfig?.default_op_flow_mode === "direct_to_doctor"
+                        ? "2px solid #111111"
+                        : "1px solid #E5E5E5"
+                    }
+                    bg={
+                      opFlowConfig?.default_op_flow_mode === "direct_to_doctor"
+                        ? "#F0EEFE"
+                        : "#FFFFFF"
+                    }
+                    onClick={function () {
+                      if (savingFlowTarget !== "hospital") handleUpdateHospitalFlow("direct_to_doctor");
+                    }}
+                  >
+                    <Flex align="center" gap="8px" mb="4px">
+                      <Stethoscope size={16} color="#4A3FD1" />
+                      <Text fontSize="13px" fontWeight="700" color="#161616">
+                        Direct to Doctor
+                      </Text>
+                    </Flex>
+                    <Text fontSize="11.5px" color="#5F6B7A">
+                      Check-in skips the nurse gate and immediately generates a daily Doctor Queue number for consultation.
+                    </Text>
+                  </Box>
+                </Flex>
+
+                <Text fontSize="12px" fontWeight="700" color="#161616" mb="10px" textTransform="uppercase" letterSpacing="0.04em">
+                  Per-Doctor Override
+                </Text>
+                <Box border="1px solid #EFEFEF" borderRadius="14px" overflow="hidden">
+                  {(opFlowConfig?.doctors || []).length === 0 ? (
+                    <Box p="20px" textAlign="center">
+                      <Text fontSize="12px" color="#969696">No active doctors found for this hospital.</Text>
+                    </Box>
+                  ) : (
+                    (opFlowConfig?.doctors || []).map(function (doc, idx) {
+                      var selectedMode = doc.op_flow_mode || "hospital_default";
+                      return (
+                        <Flex
+                          key={doc.employee_id}
+                          px="14px"
+                          py="10px"
+                          align="center"
+                          justify="space-between"
+                          gap="12px"
+                          borderBottom={idx < opFlowConfig.doctors.length - 1 ? "1px solid #F2F2F2" : "none"}
+                          bg={idx % 2 === 0 ? "#FFFFFF" : "#FAFAFC"}
+                        >
+                          <Box minW={0}>
+                            <Text fontSize="13px" fontWeight="600" color="#161616" noOfLines={1}>
+                              Dr. {doc.first_name} {doc.last_name}
+                            </Text>
+                            <Text fontSize="11px" color="#969696" noOfLines={1}>
+                              {doc.department || doc.specialization || "General"} • Active:{" "}
+                              <Text as="span" fontWeight="600" color="#161616">
+                                {doc.effective_mode === "direct_to_doctor" ? "Direct to Doctor" : "Nurse -> Doctor"}
+                              </Text>
+                            </Text>
+                          </Box>
+                          <Select
+                            size="sm"
+                            w="230px"
+                            borderRadius="999px"
+                            bg="#FFFFFF"
+                            borderColor="#E5E5E5"
+                            fontSize="12px"
+                            fontWeight="600"
+                            value={selectedMode}
+                            isDisabled={savingFlowTarget === "doc-" + doc.employee_id}
+                            onChange={function (e) {
+                              handleUpdateDoctorFlow(doc.employee_id, e.target.value);
+                            }}
+                          >
+                            <option value="hospital_default">
+                              Use Hospital Default ({opFlowConfig?.default_op_flow_mode === "direct_to_doctor" ? "Direct" : "Nurse -> Doctor"})
+                            </option>
+                            <option value="nurse_then_doctor">Nurse First -&gt; Then Doctor</option>
+                            <option value="direct_to_doctor">Direct to Doctor</option>
+                          </Select>
+                        </Flex>
+                      );
+                    })
+                  )}
+                </Box>
+              </Box>
+            )}
+          </ModalBody>
+          <ModalFooter borderTop="1px solid #EFEFEF">
+            <Button
+              size="sm"
+              borderRadius="999px"
+              bg="#111111"
+              color="#FFFFFF"
+              px="20px"
+              _hover={{ bg: "#262629" }}
+              onClick={onFlowClose}
+            >
+              Done
+            </Button>
+          </ModalFooter>
+        </ModalContent>
+      </Modal>
 
       {/* Receipt Modal */}
       {showReceipt && <VisitWorkspace title="Check-in receipt" backLabel="Check-in queue" onBack={() => setShowReceipt(false)}>

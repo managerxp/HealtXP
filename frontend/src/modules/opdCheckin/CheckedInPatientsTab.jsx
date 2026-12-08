@@ -79,21 +79,20 @@ const CheckedInPatientsTab = ({
         created_at: visit.created_at,
         qr_code_value: visit.qr_code_value,
         // For receipt data
-        patient_first_name: visit.patient_first_name,
-        patient_last_name: visit.patient_last_name,
         age: visit.age || 'N/A',
         gender: visit.gender || 'N/A',
-        visit_date: visit.visit_date,
         doctor_name: visit.created_by_name || 'N/A',
         department_name: visit.preferred_departments && visit.preferred_departments.length > 0 
           ? visit.preferred_departments[0].department_name 
           : 'N/A',
-        chief_complaint: visit.cheif_complaint,
         total_amount: 0,
         payment_mode: 'N/A',
         invoice_number: 'N/A',
-        seq_number: null,
-        valid_date: visit.valid_date,
+        seq_number: visit.seq_number || null,
+        flow_mode: visit.flow_mode || null,
+        queue_stage: visit.queue_stage || null,
+        nurse_queue_no: visit.nurse_queue_no || null,
+        doctor_queue_no: visit.doctor_queue_no || null,
       }));
     }
     
@@ -106,7 +105,6 @@ const CheckedInPatientsTab = ({
       check_in_time: checkIn.check_in_time,
       notes: checkIn.notes,
       case_sheet_id: checkIn.case_sheet_id || checkIn.casesheet_id,
-      appointment_id: checkIn.appointment_id,
       booking_number: checkIn.booking_number,
       type: 'checked_in',
       umr_no: checkIn.umr_no,
@@ -238,13 +236,29 @@ const CheckedInPatientsTab = ({
                         )}
                       </Td>
                       <Td>
-                        {isActiveVisit ? (
-                          getStatusBadge(daysRemaining)
-                        ) : (
-                          <Flex bg="#F0EEFE" borderRadius="4px" px="8px" py="4px" display="inline-flex">
-                            <Text fontSize="11px" fontWeight="500" color="#111111">Checked In</Text>
-                          </Flex>
-                        )}
+                        <VStack align="start" spacing="4px">
+                          {isActiveVisit ? (
+                            getStatusBadge(daysRemaining)
+                          ) : (
+                            <Flex bg="#F0EEFE" borderRadius="4px" px="8px" py="4px" display="inline-flex">
+                              <Text fontSize="11px" fontWeight="500" color="#111111">Checked In</Text>
+                            </Flex>
+                          )}
+                          {item.queue_stage === 'nurse_queue' && (
+                            <Flex bg="#FFFBEB" borderRadius="4px" px="7px" py="2px" display="inline-flex">
+                              <Text fontSize="10px" fontWeight="600" color="#B45309">
+                                Nurse Queue {item.nurse_queue_no ? `N-${String(item.nurse_queue_no).padStart(2, '0')}` : ''}
+                              </Text>
+                            </Flex>
+                          )}
+                          {item.queue_stage === 'doctor_queue' && item.doctor_queue_no && (
+                            <Flex bg="#EAF9E7" borderRadius="4px" px="7px" py="2px" display="inline-flex">
+                              <Text fontSize="10px" fontWeight="600" color="#166534">
+                                Doctor Queue D-{String(item.doctor_queue_no).padStart(2, '0')}
+                              </Text>
+                            </Flex>
+                          )}
+                        </VStack>
                       </Td>
                       <Td>
                         <HStack spacing="8px" justify="center">

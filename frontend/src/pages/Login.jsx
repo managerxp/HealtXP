@@ -3,6 +3,7 @@ import { Navigate } from "react-router-dom";
 import { Alert, AlertIcon, Text, useToast } from "@chakra-ui/react";
 import { ArrowRight, Lock, Mail, ShieldCheck } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import healthxpLogo from "../assets/healthxp.png";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -97,30 +98,32 @@ const Login = () => {
         >
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-              <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                <rect
-                  x="5"
-                  y="13"
-                  width="12"
-                  height="7"
-                  rx="3.5"
-                  transform="rotate(-38 5 13)"
-                  fill="#A39AF5"
+              <div
+                style={{
+                  width: "44px",
+                  height: "44px",
+                  borderRadius: "13px",
+                  background: "#FFFFFF",
+                  padding: "6px",
+                  display: "grid",
+                  placeItems: "center",
+                  flexShrink: 0,
+                }}
+              >
+                <img
+                  src={healthxpLogo}
+                  alt="HealthXP"
+                  style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }}
                 />
-                <rect
-                  x="12"
-                  y="20"
-                  width="14"
-                  height="7"
-                  rx="3.5"
-                  transform="rotate(-38 12 20)"
-                  fill="#FFFFFF"
-                />
-                <circle cx="9.5" cy="9.5" r="2.2" fill="#A6E89B" />
-              </svg>
-              <span style={{ fontSize: "22px", fontWeight: 700, letterSpacing: "-0.03em" }}>
-                HealthXP
-              </span>
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+                <span style={{ fontSize: "22px", fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1.1 }}>
+                  HealthXP
+                </span>
+                <span style={{ fontSize: "11.5px", fontWeight: 500, color: "rgba(255, 255, 255, 0.62)", letterSpacing: "0.01em" }}>
+                  powered by FlowXP
+                </span>
+              </div>
             </div>
 
             <h1

@@ -32,6 +32,7 @@ import {
 } from "lucide-react";
 import WorkspaceAccountMenu from "./WorkspaceAccountMenu";
 import { useAuth } from "../../../context/AuthContext";
+import healthxpLogo from "../../../assets/healthxp.png";
 
 const moduleIcons = {
   Overview: Home,
@@ -158,28 +159,7 @@ export default function WorkspaceNavigation({ modules, home }) {
     <>
       <aside className="ws-rail" aria-label="Workspace navigation">
         <Link className="ws-rail-brand" to={home} aria-label="HealthXP home">
-          {/* Pill / capsule emblem matching primary reference */}
-          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <rect
-              x="5"
-              y="13"
-              width="12"
-              height="7"
-              rx="3.5"
-              transform="rotate(-38 5 13)"
-              fill="#A39AF5"
-            />
-            <rect
-              x="12"
-              y="20"
-              width="14"
-              height="7"
-              rx="3.5"
-              transform="rotate(-38 12 20)"
-              fill="#FFFFFF"
-            />
-            <circle cx="9.5" cy="9.5" r="2.2" fill="#A6E89B" />
-          </svg>
+          <img src={healthxpLogo} alt="HealthXP" />
         </Link>
 
         <nav className="ws-rail-items" aria-label="Modules">

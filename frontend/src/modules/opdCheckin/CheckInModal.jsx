@@ -1,109 +1,77 @@
 import VisitWorkspace from "../OPD/VisitWorkspace";
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
-  Button,
-  VStack,
-  HStack,
-  Box,
-  Text,
-  Avatar,
-  SimpleGrid,
-  Divider,
-  FormControl,
-  FormLabel,
-  Textarea,
-  Radio,
-  RadioGroup,
-  Stack,
   Alert,
+  AlertDescription,
   AlertIcon,
   AlertTitle,
-  AlertDescription,
-  Input,
-  Select,
-  Wrap,
-  WrapItem,
+  Avatar,
+  Box,
+  Button,
   CloseButton,
   Flex,
-  Grid,
+  FormControl,
+  FormLabel,
+  Input,
+  Radio,
+  RadioGroup,
+  Select,
+  SimpleGrid,
+  Stack,
+  Text,
+  Textarea,
+  VStack,
 } from "@chakra-ui/react";
+import { Stethoscope } from "lucide-react";
 
 /* ── Payment Modal ──────────────────────────────────────────────── */
-var PaymentModal = function ({
+const PaymentModal = ({
   isOpen,
   onClose,
   onPaymentSubmit,
   totalAmount,
   isLoading,
-}) {
-  var paymentState = useState("cash");
-  var paymentMode = paymentState[0];
-  var setPaymentMode = paymentState[1];
+}) => {
+  const [paymentMode, setPaymentMode] = useState("cash");
+  const [paymentReference, setPaymentReference] = useState("");
+  const [currency, setCurrency] = useState("INR");
 
-  var refState = useState("");
-  var paymentReference = refState[0];
-  var setPaymentReference = refState[1];
-
-  var curState = useState("INR");
-  var currency = curState[0];
-  var setCurrency = curState[1];
-
-  var handleSubmit = function () {
+  const handleSubmit = () => {
     onPaymentSubmit({
       payment_mode: paymentMode,
       payment_reference: paymentReference || null,
-      currency: currency,
+      currency,
       amount: totalAmount,
     });
   };
 
-  var inputStyles = {
-    bg: "#fafbfc",
-    border: "1px solid #EFEFEF",
-    borderRadius: "6px",
-    fontSize: "13px",
-    color: "#161616",
-    h: "34px",
-    _hover: { borderColor: "#d0d5dd" },
-    _focus: {
-      borderColor: "#111111",
-      boxShadow: "0 0 0 2px rgba(26,115,232,0.12)",
-      bg: "white",
-    },
-  };
-
   return (
-    (isOpen) && <VisitWorkspace title="Payment details" backLabel="Check-in details" onBack={onClose}>
-        <Box px="20px" py="16px">
-          <VStack spacing="14px">
+    isOpen && (
+      <VisitWorkspace title="Payment details" backLabel="Check-in details" onBack={onClose}>
+        <Box px="24px" py="20px">
+          <VStack spacing="16px">
             <Flex
-              px="14px"
-              py="10px"
-              bg="#f8f9fb"
-              borderRadius="8px"
-              border="1px solid #EFEFEF"
+              px="16px"
+              py="12px"
+              bg="#EAF9E7"
+              borderRadius="16px"
               justify="space-between"
+              align="center"
               w="100%"
             >
-              <Text fontSize="12px" color="#969696" fontWeight="500">
-                Total Amount
+              <Text fontSize="12.5px" color="#166534" fontWeight="600">
+                Consultation Fee
               </Text>
-              <Text fontSize="16px" fontWeight="600" color="#111111">
-                ₹{totalAmount.toFixed(2)}
+              <Text fontSize="18px" fontWeight="700" color="#161616">
+                ₹{Number(totalAmount || 0).toFixed(2)}
               </Text>
             </Flex>
 
             <FormControl isRequired>
-              <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">
+              <FormLabel fontSize="12px" fontWeight="600" color="#4B4B55">
                 Payment Mode
               </FormLabel>
-              <Select
-                value={paymentMode}
-                onChange={function (e) {
-                  setPaymentMode(e.target.value);
-                }}
-                sx={inputStyles}
-              >
+              <Select value={paymentMode} onChange={(e) => setPaymentMode(e.target.value)}>
                 <option value="cash">Cash</option>
                 <option value="card">Card</option>
                 <option value="upi">UPI</option>
@@ -114,30 +82,21 @@ var PaymentModal = function ({
             </FormControl>
 
             <FormControl>
-              <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">
+              <FormLabel fontSize="12px" fontWeight="600" color="#4B4B55">
                 Reference (Optional)
               </FormLabel>
               <Input
                 value={paymentReference}
-                onChange={function (e) {
-                  setPaymentReference(e.target.value);
-                }}
-                placeholder="Transaction ID, Ref No…"
-                sx={inputStyles}
+                onChange={(e) => setPaymentReference(e.target.value)}
+                placeholder="Transaction ID, Ref No..."
               />
             </FormControl>
 
             <FormControl>
-              <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">
+              <FormLabel fontSize="12px" fontWeight="600" color="#4B4B55">
                 Currency
               </FormLabel>
-              <Select
-                value={currency}
-                onChange={function (e) {
-                  setCurrency(e.target.value);
-                }}
-                sx={inputStyles}
-              >
+              <Select value={currency} onChange={(e) => setCurrency(e.target.value)}>
                 <option value="INR">INR (₹)</option>
                 <option value="USD">USD ($)</option>
                 <option value="EUR">EUR (€)</option>
@@ -148,122 +107,55 @@ var PaymentModal = function ({
         </Box>
 
         <Flex
-          px="20px"
-          py="12px"
+          px="24px"
+          py="14px"
           borderTop="1px solid #EFEFEF"
           justify="flex-end"
-          gap="8px"
+          gap="10px"
         >
-          <Button
-            variant="outline"
-            onClick={onClose}
-            size="sm"
-            h="30px"
-            px="12px"
-            borderRadius="6px"
-            fontSize="12px"
-            fontWeight="500"
-            borderColor="#d0d5dd"
-            color="#5f6b7a"
-            _hover={{ bg: "#f5f7fa" }}
-          >
+          <Button variant="outline" onClick={onClose}>
             Cancel
           </Button>
           <Button
-            bg="#16a34a"
+            bg="#111111"
             color="white"
-            size="sm"
-            h="30px"
-            px="12px"
-            borderRadius="6px"
-            fontSize="12px"
-            fontWeight="500"
-            _hover={{ bg: "#15803d" }}
+            _hover={{ bg: "#262629" }}
             onClick={handleSubmit}
             isDisabled={isLoading}
           >
-            {isLoading ? "Processing…" : "Confirm Payment"}
+            {isLoading ? "Processing..." : "Confirm Payment & Check In"}
           </Button>
         </Flex>
       </VisitWorkspace>
+    )
   );
 };
 
-/* ── Check-In Modal ─────────────────────────────────────────────── */
-const BaseURL = import.meta.env.VITE_API_URL;
-
-var CheckInModal = function ({
+/* ── Direct Walk-in Check-In Workspace (No Appointments / No Slots) ── */
+const CheckInModal = ({
   isOpen,
   onClose,
   selectedPatient,
-  selectedAppointment,
   onCheckInSubmit,
   checkingIn,
-  departments,
-  doctors,
-  fetchDoctorsByDepartment,
-  preferredDepartments,
+  departments = [],
+  doctors = [],
   checkInNotes,
   setCheckInNotes,
-  consultationPrices,
-}) {
-  departments = departments || [];
-  doctors = doctors || [];
-  consultationPrices = consultationPrices || {};
+  consultationPrices = {},
+  opFlowConfig = null,
+}) => {
+  const [chiefComplaint, setChiefComplaint] = useState("");
+  const [departmentName, setDepartmentName] = useState("");
+  const [employeeId, setEmployeeId] = useState("");
+  const [notes, setNotes] = useState("");
+  const [selectedDoctorPrice, setSelectedDoctorPrice] = useState(null);
+  const [selectedServiceId, setSelectedServiceId] = useState(null);
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
 
-  var cs1 = useState("");
-  var chiefComplaint = cs1[0];
-  var setChiefComplaint = cs1[1];
-
-  var cs2 = useState("");
-  var departmentName = cs2[0];
-  var setDepartmentName = cs2[1];
-
-  var cs3 = useState("");
-  var employeeId = cs3[0];
-  var setEmployeeId = cs3[1];
-
-  var cs4 = useState("");
-  var notes = cs4[0];
-  var setNotes = cs4[1];
-
-  var cs5 = useState([]);
-  var departmentDoctors = cs5[0];
-  var setDepartmentDoctors = cs5[1];
-
-  var cs6 = useState(false);
-  var loadingDoctors = cs6[0];
-  var setLoadingDoctors = cs6[1];
-
-  var cs7 = useState(null);
-  var selectedDoctorPrice = cs7[0];
-  var setSelectedDoctorPrice = cs7[1];
-
-  var cs8 = useState(null);
-  var selectedServiceId = cs8[0];
-  var setSelectedServiceId = cs8[1];
-
-  var cs9 = useState(false);
-  var showPaymentModal = cs9[0];
-  var setShowPaymentModal = cs9[1];
-
-  var cs10 = useState(false);
-  var paymentProcessing = cs10[0];
-  var setPaymentProcessing = cs10[1];
-
-  var cs11 = useState(null);
-  var paymentData = cs11[0];
-  var setPaymentData = cs11[1];
-
-  var cs12 = useState("no");
-  var referralRequired = cs12[0];
-  var setReferralRequired = cs12[1];
-
-  var cs13 = useState("external");
-  var referralType = cs13[0];
-  var setReferralType = cs13[1];
-
-  var cs14 = useState({
+  const [referralRequired, setReferralRequired] = useState("no");
+  const [referralType, setReferralType] = useState("external");
+  const [referralData, setReferralData] = useState({
     referring_hospital_name: "",
     referring_physician_name: "",
     physician_phone_number: "",
@@ -274,301 +166,144 @@ var CheckInModal = function ({
     is_same_hospital: false,
     emp_id: "",
   });
-  var referralData = cs14[0];
-  var setReferralData = cs14[1];
+  const [internalReferrals, setInternalReferrals] = useState([]);
+  const [currentInternalReferral, setCurrentInternalReferral] = useState({
+    department: "",
+    emp_id: "",
+    doctor_name: "",
+    notes: "",
+  });
 
-  var cs15 = useState([]);
-  var internalReferrals = cs15[0];
-  var setInternalReferrals = cs15[1];
+  const isFollowUp = selectedPatient && selectedPatient.follow_up_id;
 
-  var cs16 = useState({ department: "", emp_id: "", doctor_name: "", notes: "" });
-  var currentInternalReferral = cs16[0];
-  var setCurrentInternalReferral = cs16[1];
-
-  // Today's Doctor Slots state for walk-in check-in
-  var cs17 = useState([]);
-  var doctorSlots = cs17[0];
-  var setDoctorSlots = cs17[1];
-
-  var cs18 = useState(false);
-  var loadingSlots = cs18[0];
-  var setLoadingSlots = cs18[1];
-
-  var cs19 = useState(null);
-  var selectedSlotId = cs19[0];
-  var setSelectedSlotId = cs19[1];
-
-  var cs20 = useState(null);
-  var selectedSlotNo = cs20[0];
-  var setSelectedSlotNo = cs20[1];
-
-  var cs21 = useState("");
-  var selectedSlotTime = cs21[0];
-  var setSelectedSlotTime = cs21[1];
-
-  var isFollowUp = selectedPatient && selectedPatient.follow_up_id;
-
-  var inputStyles = {
-    bg: "#fafbfc",
-    border: "1px solid #EFEFEF",
-    borderRadius: "6px",
-    fontSize: "13px",
-    color: "#161616",
-    h: "34px",
-    _hover: { borderColor: "#d0d5dd" },
-    _focus: {
-      borderColor: "#111111",
-      boxShadow: "0 0 0 2px rgba(26,115,232,0.12)",
-      bg: "white",
-    },
-  };
-
-  var textAreaStyles = {
-    bg: "#fafbfc",
-    border: "1px solid #EFEFEF",
-    borderRadius: "6px",
-    fontSize: "13px",
-    color: "#161616",
-    _hover: { borderColor: "#d0d5dd" },
-    _focus: {
-      borderColor: "#111111",
-      boxShadow: "0 0 0 2px rgba(26,115,232,0.12)",
-      bg: "white",
-    },
-  };
-
-  var getPatientFullName = function (patient) {
+  const getPatientFullName = (patient) => {
     if (!patient) return "Unknown Patient";
-    if (patient.first_name && patient.last_name) return patient.first_name + " " + patient.last_name;
+    if (patient.first_name && patient.last_name) {
+      return `${patient.first_name} ${patient.last_name}`;
+    }
     if (patient.full_name) return patient.full_name;
-    if (patient.patient_first_name && patient.patient_last_name) return patient.patient_first_name + " " + patient.patient_last_name;
     return "Unknown Patient";
   };
 
-  var getAppointmentDoctorName = function (appointment) {
-    if (!appointment) return "Unknown Doctor";
-    if (appointment.doctor_first_name && appointment.doctor_last_name) return "Dr. " + appointment.doctor_first_name + " " + appointment.doctor_last_name;
-    if (appointment.doctor && appointment.doctor.first_name && appointment.doctor.last_name) return "Dr. " + appointment.doctor.first_name + " " + appointment.doctor.last_name;
-    if (appointment.doctor_name) return appointment.doctor_name;
-    return "Unknown Doctor";
-  };
+  useEffect(() => {
+    if (isOpen) {
+      setChiefComplaint("");
+      setDepartmentName("");
+      setEmployeeId("");
+      setNotes(checkInNotes || "");
+      setSelectedDoctorPrice(null);
+      setSelectedServiceId(null);
+      setShowPaymentModal(false);
+      setReferralRequired("no");
+      setReferralType("external");
+      setReferralData({
+        referring_hospital_name: "",
+        referring_physician_name: "",
+        physician_phone_number: "",
+        physician_email: "",
+        reason_for_referral: "",
+        additional_notes: "",
+        priority: "routine",
+        is_same_hospital: false,
+        emp_id: "",
+      });
+      setInternalReferrals([]);
+      setCurrentInternalReferral({ department: "", emp_id: "", doctor_name: "", notes: "" });
 
-  var fetchDoctorsForDepartment = async function (department) {
-    if (!department || !fetchDoctorsByDepartment) {
-      setDepartmentDoctors([]);
-      return;
-    }
-    setLoadingDoctors(true);
-    try {
-      await fetchDoctorsByDepartment(department);
-    } catch (error) {
-      setDepartmentDoctors([]);
-    } finally {
-      setLoadingDoctors(false);
-    }
-  };
-
-  useEffect(
-    function () {
-      if (departmentName && doctors.length > 0) {
-        var filtered = doctors.filter(function (doc) {
-          return doc.department && doc.department.toLowerCase() === departmentName.toLowerCase();
-        });
-        setDepartmentDoctors(filtered);
-      } else {
-        setDepartmentDoctors([]);
+      if (isFollowUp && !checkInNotes) {
+        const followUpNote = `Follow-up visit: ${
+          selectedPatient.notes || selectedPatient.chief_complaint || "Routine consultation"
+        }`;
+        setNotes(followUpNote);
+        setCheckInNotes(followUpNote);
       }
-    },
-    [doctors, departmentName]
-  );
+    }
+  }, [isOpen, isFollowUp, selectedPatient, checkInNotes, setCheckInNotes]);
 
-  useEffect(
-    function () {
-      if (isOpen) {
-        setChiefComplaint("");
-        setDepartmentName("");
+  const filteredDoctors = useMemo(() => {
+    if (!departmentName) return doctors;
+    return doctors.filter(
+      (doc) => doc.department && doc.department.toLowerCase() === departmentName.toLowerCase()
+    );
+  }, [doctors, departmentName]);
+
+  const handleDepartmentChange = (dept) => {
+    setDepartmentName(dept);
+    // Keep doctor if still belongs to this department, otherwise reset
+    if (employeeId) {
+      const stillMatches = doctors.some(
+        (d) =>
+          String(d.employee_id) === String(employeeId) &&
+          (!dept || (d.department || "").toLowerCase() === dept.toLowerCase())
+      );
+      if (!stillMatches) {
         setEmployeeId("");
-        setNotes(checkInNotes || "");
-        setDepartmentDoctors([]);
         setSelectedDoctorPrice(null);
         setSelectedServiceId(null);
-        setShowPaymentModal(false);
-        setPaymentData(null);
-        setReferralRequired("no");
-        setReferralType("external");
-        setDoctorSlots([]);
-        setLoadingSlots(false);
-        setSelectedSlotId(null);
-        setSelectedSlotNo(null);
-        setSelectedSlotTime("");
-        setReferralData({
-          referring_hospital_name: "",
-          referring_physician_name: "",
-          physician_phone_number: "",
-          physician_email: "",
-          reason_for_referral: "",
-          additional_notes: "",
-          priority: "routine",
-          is_same_hospital: false,
-          emp_id: "",
-        });
-        setInternalReferrals([]);
-        setCurrentInternalReferral({ department: "", emp_id: "", doctor_name: "", notes: "" });
-
-        if (selectedAppointment) {
-          var dept = selectedAppointment.department_name || selectedAppointment.department || "";
-          setDepartmentName(dept);
-          setEmployeeId(selectedAppointment.emp_id || "");
-          setChiefComplaint(selectedAppointment.purpose || "Regular Consultation");
-          setNotes(checkInNotes || "Appointment check-in for " + getPatientFullName(selectedPatient));
-          if (dept && fetchDoctorsByDepartment) fetchDoctorsForDepartment(dept);
-          if (selectedAppointment.emp_id && consultationPrices[selectedAppointment.emp_id]) {
-            var priceData = consultationPrices[selectedAppointment.emp_id];
-            setSelectedDoctorPrice(priceData.price);
-            setSelectedServiceId(priceData.service_id);
-          }
-        }
-
-        if (isFollowUp && !checkInNotes) {
-          var followUpNote = "Follow-up visit: " + (selectedPatient.notes || selectedPatient.chief_complaint || "Routine follow-up consultation");
-          setNotes(followUpNote);
-          setCheckInNotes(followUpNote);
-        }
       }
-    },
-    [isOpen, isFollowUp, selectedPatient, selectedAppointment, checkInNotes, setCheckInNotes]
-  );
-
-  var handleDepartmentChange = async function (dept) {
-    setDepartmentName(dept);
-    setEmployeeId("");
-    setSelectedDoctorPrice(null);
-    setSelectedServiceId(null);
-    setDepartmentDoctors([]);
-    setDoctorSlots([]);
-    setSelectedSlotId(null);
-    setSelectedSlotNo(null);
-    setSelectedSlotTime("");
-    if (dept && fetchDoctorsByDepartment) {
-      setLoadingDoctors(true);
-      try { await fetchDoctorsByDepartment(dept); } catch (e) {}
-      finally { setLoadingDoctors(false); }
     }
   };
 
-  var handleDoctorSelect = async function (empId) {
+  const handleDoctorSelect = (empId) => {
     setEmployeeId(empId);
-    setSelectedSlotId(null);
-    setSelectedSlotNo(null);
-    setSelectedSlotTime("");
-    setDoctorSlots([]);
+    if (!empId) {
+      setSelectedDoctorPrice(null);
+      setSelectedServiceId(null);
+      return;
+    }
 
-    if (empId && consultationPrices[empId]) {
-      var priceData = consultationPrices[empId];
-      setSelectedDoctorPrice(priceData.price);
-      setSelectedServiceId(priceData.service_id);
+    const docObj = doctors.find((d) => String(d.employee_id) === String(empId));
+    if (docObj?.department && !departmentName) {
+      setDepartmentName(docObj.department);
+    }
+
+    if (consultationPrices[empId]) {
+      setSelectedDoctorPrice(consultationPrices[empId].price);
+      setSelectedServiceId(consultationPrices[empId].service_id);
     } else {
       setSelectedDoctorPrice(null);
       setSelectedServiceId(null);
     }
-
-    // Fetch today's slots for this doctor if not an existing appointment check-in
-    if (empId && !selectedAppointment) {
-      setLoadingSlots(true);
-      try {
-        var res = await fetch(BaseURL + "/doctor-shifts/slots/" + empId + "/today");
-        if (res.ok) {
-          var resData = await res.json();
-          if (resData.success && resData.data && resData.data.length > 0) {
-            setDoctorSlots(resData.data[0].time_slots || []);
-          } else {
-            setDoctorSlots([]);
-          }
-        } else {
-          setDoctorSlots([]);
-        }
-      } catch (err) {
-        console.error("Error fetching doctor slots today:", err);
-        setDoctorSlots([]);
-      } finally {
-        setLoadingSlots(false);
-      }
-    }
   };
 
-  var handleSlotClick = function (slot) {
-    if (slot.status !== "Available") return;
-    if (selectedSlotId === slot.slot_id) {
-      setSelectedSlotId(null);
-      setSelectedSlotNo(null);
-      setSelectedSlotTime("");
-    } else {
-      setSelectedSlotId(slot.slot_id);
-      setSelectedSlotNo(slot.slot_no);
-      var timeStr = (slot.start_time ? slot.start_time.slice(0, 5) : "") + " - " + (slot.end_time ? slot.end_time.slice(0, 5) : "");
-      setSelectedSlotTime(timeStr);
+  // Resolve effective OP flow mode for selected doctor
+  const effectiveFlowMode = useMemo(() => {
+    const hospDefault = opFlowConfig?.default_op_flow_mode || "nurse_then_doctor";
+    if (!employeeId) return hospDefault;
+    const cfgDoc = (opFlowConfig?.doctors || []).find(
+      (d) => String(d.employee_id) === String(employeeId)
+    );
+    if (cfgDoc) {
+      return cfgDoc.effective_mode || hospDefault;
     }
-  };
+    const localDoc = doctors.find((d) => String(d.employee_id) === String(employeeId));
+    if (localDoc?.op_flow_mode && localDoc.op_flow_mode !== "hospital_default") {
+      return localDoc.op_flow_mode;
+    }
+    return hospDefault;
+  }, [employeeId, opFlowConfig, doctors]);
 
-  var handleReferralTypeChange = function (type) {
+  const handleReferralTypeChange = (type) => {
     setReferralType(type);
-    setReferralData(function (prev) {
-      return Object.assign({}, prev, { is_same_hospital: type === "internal" });
-    });
+    setReferralData((prev) => ({ ...prev, is_same_hospital: type === "internal" }));
     setInternalReferrals([]);
   };
 
-  var handleInternalDepartmentChange = function (department) {
-    setCurrentInternalReferral(function (prev) {
-      return Object.assign({}, prev, { department: department, emp_id: "", doctor_name: "" });
-    });
-  };
-
-  var handleInternalDoctorSelect = function (empId) {
-    var selectedDoctor = doctors.find(function (doc) {
-      return doc.employee_id.toString() === empId;
-    });
-    setCurrentInternalReferral(function (prev) {
-      return Object.assign({}, prev, {
-        emp_id: empId,
-        doctor_name: selectedDoctor ? "Dr. " + selectedDoctor.first_name + " " + selectedDoctor.last_name : "",
-      });
-    });
-  };
-
-  var addInternalReferral = function () {
+  const addInternalReferral = () => {
     if (!currentInternalReferral.department || !currentInternalReferral.emp_id) return;
-    var newReferral = {
-      id: Date.now(),
-      department: currentInternalReferral.department,
-      emp_id: currentInternalReferral.emp_id,
-      doctor_name: currentInternalReferral.doctor_name,
-      notes: currentInternalReferral.notes,
-    };
-    setInternalReferrals(function (prev) { return prev.concat([newReferral]); });
+    setInternalReferrals((prev) => [
+      ...prev,
+      { id: Date.now(), ...currentInternalReferral },
+    ]);
     setCurrentInternalReferral({ department: "", emp_id: "", doctor_name: "", notes: "" });
   };
 
-  var removeInternalReferral = function (id) {
-    setInternalReferrals(function (prev) {
-      return prev.filter(function (ref) { return ref.id !== id; });
-    });
-  };
-
-  var handlePaymentSubmit = function (payment) {
-    setPaymentData(payment);
+  const handlePaymentSubmit = (payment) => {
     setShowPaymentModal(false);
     submitCheckIn(payment);
   };
 
-  var handleCheckInClick = function () {
-    // If appointment is already present, check in directly without payment
-    if (selectedAppointment) {
-      submitCheckIn(null);
-      return;
-    }
-
-    // Walk-in checkin: If consultation fee exists, show payment modal
+  const handleCheckInClick = () => {
     if (selectedDoctorPrice && selectedDoctorPrice > 0) {
       setShowPaymentModal(true);
     } else {
@@ -576,493 +311,233 @@ var CheckInModal = function ({
     }
   };
 
-  var submitCheckIn = function (payment) {
-    var selectedDoctor = doctors.find(function (doc) {
-      return doc.employee_id.toString() === (employeeId ? employeeId.toString() : "");
-    });
-    var doctorName = selectedDoctor
-      ? "Dr. " + selectedDoctor.first_name + " " + selectedDoctor.last_name
-      : (selectedAppointment ? getAppointmentDoctorName(selectedAppointment) : "Doctor");
+  const submitCheckIn = (payment) => {
+    const selectedDoctor = doctors.find(
+      (doc) => String(doc.employee_id) === String(employeeId || "")
+    );
+    const doctorName = selectedDoctor
+      ? `Dr. ${selectedDoctor.first_name} ${selectedDoctor.last_name}`
+      : "Doctor";
+    const resolvedDept = departmentName || selectedDoctor?.department || "General";
 
-    var checkInData = {
+    onCheckInSubmit({
       patient_id: selectedPatient.patient_id,
-      appointment_id: selectedAppointment ? selectedAppointment.appointment_id : null,
-      chief_complaint: chiefComplaint || (selectedAppointment && selectedAppointment.purpose) || "",
-      department_name: departmentName,
-      employee_id: employeeId ? parseInt(employeeId) : (selectedAppointment ? selectedAppointment.emp_id : null),
-      slot_id: selectedSlotId || null,
-      slot_no: selectedSlotNo || null,
-      slot_time: selectedSlotTime || null,
+      chief_complaint: chiefComplaint.trim(),
+      department_name: resolvedDept,
+      employee_id: employeeId ? parseInt(employeeId, 10) : null,
       notes: notes || "",
       consultation_price: selectedDoctorPrice,
       service_id: selectedServiceId,
-      service_name: "Consultation - " + doctorName,
-      payment_mode: (payment && payment.payment_mode) || null,
-      payment_reference: (payment && payment.payment_reference) || null,
-      currency: (payment && payment.currency) || "INR",
-      referralRequired: referralRequired,
-      referralType: referralType,
-      referralData: Object.assign({}, referralData, {
-        emp_id: referralData.emp_id ? parseInt(referralData.emp_id) : null,
-      }),
-      internalReferrals: internalReferrals.map(function (ref) {
-        return Object.assign({}, ref, { emp_id: parseInt(ref.emp_id) });
-      }),
-    };
-    onCheckInSubmit(checkInData);
+      service_name: `Consultation - ${doctorName}`,
+      payment_mode: payment?.payment_mode || null,
+      payment_reference: payment?.payment_reference || null,
+      currency: payment?.currency || "INR",
+      referralRequired,
+      referralType,
+      referralData: {
+        ...referralData,
+        emp_id: referralData.emp_id ? parseInt(referralData.emp_id, 10) : null,
+      },
+      internalReferrals: internalReferrals.map((ref) => ({
+        ...ref,
+        emp_id: parseInt(ref.emp_id, 10),
+      })),
+    });
   };
 
-  var isFormValid = function () {
-    if (selectedAppointment) {
-      return true;
-    }
+  const isFormValid = () => {
     if (!chiefComplaint.trim()) return false;
-    if (!departmentName.trim()) return false;
+    if (!employeeId) return false;
     if (referralRequired === "yes") {
       if (referralType === "external") {
-        return referralData.referring_physician_name && referralData.physician_phone_number && referralData.reason_for_referral;
-      } else {
-        return internalReferrals.length > 0;
+        return (
+          referralData.referring_physician_name &&
+          referralData.physician_phone_number &&
+          referralData.reason_for_referral
+        );
       }
+      return internalReferrals.length > 0;
     }
     return true;
   };
 
   if (!selectedPatient) {
     return (
-      (isOpen) && <VisitWorkspace title="Patient check-in" backLabel="Check-in queue" onBack={onClose}>
-          <Box py="40px">
-            <Flex justify="center" align="center">
-              <VStack spacing={3}>
-                <Box w="24px" h="24px" border="2.5px solid #EFEFEF" borderTopColor="#111111" borderRadius="50%" animation="cspin 0.6s linear infinite" sx={{ "@keyframes cspin": { to: { transform: "rotate(360deg)" } } }} />
-                <Text fontSize="12px" color="#969696">Loading patient information…</Text>
-              </VStack>
-            </Flex>
+      isOpen && (
+        <VisitWorkspace title="Patient check-in" backLabel="Check-in queue" onBack={onClose}>
+          <Box py="40px" textAlign="center">
+            <Text fontSize="13px" color="#969696">
+              Loading patient information...
+            </Text>
           </Box>
         </VisitWorkspace>
+      )
     );
   }
 
-  var sectionLabel = function (label) {
-    return (
-      <Text fontSize="10px" fontWeight="600" color="#b0b8c4" textTransform="uppercase" letterSpacing="0.08em" mb="8px" pb="8px" borderBottom="1px solid #EFEFEF">
-        {label}
-      </Text>
-    );
-  };
-
   return (
     <>
-      {isOpen && !showPaymentModal && <VisitWorkspace title="Patient check-in" backLabel="Check-in queue" onBack={onClose}>
-          {/* Header */}
+      {isOpen && !showPaymentModal && (
+        <VisitWorkspace title="OPD Patient Check-in" backLabel="Check-in queue" onBack={onClose}>
+          {/* Persistent Patient Banner */}
           <Flex
             px="24px"
             py="16px"
             borderBottom="1px solid #EFEFEF"
             align="center"
+            justify="space-between"
+            flexWrap="wrap"
             gap="14px"
-            flexShrink={0}
           >
-            <Avatar
-              size="sm"
-              name={getPatientFullName(selectedPatient)}
-              bg="#111111"
-              color="white"
-              flexShrink={0}
-            />
-            <Box flex="1" minW="0">
-              <Text fontSize="15px" fontWeight="600" color="#161616" lineHeight="1.3" noOfLines={1}>
-                {isFollowUp ? "Follow-up" : selectedAppointment ? "Appointment Check-in" : "Patient Check-in"}
-              </Text>
-              <Text fontSize="11px" color="#969696" lineHeight="1.3" mt="2px">
-                {getPatientFullName(selectedPatient)} · UMR {selectedPatient.umr_no || selectedPatient.patient_id}
-              </Text>
-            </Box>
-            {isFollowUp && (
-              <Flex bg="#f3e8ff" borderRadius="4px" px="7px" py="2px" align="center" gap="4px" flexShrink={0}>
-                <Box w="4px" h="4px" borderRadius="50%" bg="#a855f7" />
-                <Text fontSize="11px" fontWeight="500" color="#9333ea">Follow-up</Text>
-              </Flex>
-            )}
-            
+            <Flex align="center" gap="14px">
+              <Avatar
+                size="sm"
+                name={getPatientFullName(selectedPatient)}
+                bg="#F0EEFE"
+                color="#4A3FD1"
+              />
+              <Box>
+                <Text fontSize="16px" fontWeight="700" color="#161616">
+                  {getPatientFullName(selectedPatient)}
+                </Text>
+                <Text fontSize="12px" color="#969696">
+                  UMR: {selectedPatient.umr_no || selectedPatient.patient_id}
+                  {selectedPatient.age ? ` · ${selectedPatient.age} yrs` : ""}
+                  {selectedPatient.gender ? ` · ${selectedPatient.gender}` : ""}
+                  {selectedPatient.blood_group ? ` · Blood ${selectedPatient.blood_group}` : ""}
+                </Text>
+              </Box>
+            </Flex>
+
+            <span
+              className={`hxp-status-pill ${
+                effectiveFlowMode === "direct_to_doctor" ? "is-success" : "is-lavender"
+              }`}
+            >
+              {effectiveFlowMode === "direct_to_doctor"
+                ? "Direct to Doctor Queue"
+                : "Nurse Queue → Doctor Queue"}
+            </span>
           </Flex>
 
-          {/* Body */}
-          <Box
-            px="24px"
-            py="20px"
-            overflowY="auto"
-            flex="1"
-            sx={{
-              "&::-webkit-scrollbar": { width: "5px" },
-              "&::-webkit-scrollbar-track": { background: "transparent" },
-              "&::-webkit-scrollbar-thumb": { background: "#d0d5dd", borderRadius: "3px" },
-              "&::-webkit-scrollbar-thumb:hover": { background: "#b0b8c4" },
-            }}
-          >
+          <Box px="24px" py="20px">
             <VStack spacing="18px" align="stretch">
-              {/* Patient info row */}
-              <Flex
-                gap="20px"
-                px="14px"
-                py="10px"
-                bg="#f8f9fb"
-                borderRadius="8px"
-                border="1px solid #EFEFEF"
-                align="center"
-                wrap="wrap"
-              >
-                {selectedPatient.age && (
-                  <Flex align="center" gap="6px">
-                    <Text fontSize="10px" color="#b0b8c4" fontWeight="600" textTransform="uppercase" letterSpacing="0.04em">Age</Text>
-                    <Text fontSize="12px" color="#161616" fontWeight="500">{selectedPatient.age}</Text>
-                  </Flex>
-                )}
-                {selectedPatient.gender && (
-                  <Flex align="center" gap="6px">
-                    <Text fontSize="10px" color="#b0b8c4" fontWeight="600" textTransform="uppercase" letterSpacing="0.04em">Gender</Text>
-                    <Text fontSize="12px" color="#161616" fontWeight="500">{selectedPatient.gender}</Text>
-                  </Flex>
-                )}
-                {selectedPatient.blood_group && (
-                  <Flex align="center" gap="6px">
-                    <Text fontSize="10px" color="#b0b8c4" fontWeight="600" textTransform="uppercase" letterSpacing="0.04em">Blood</Text>
-                    <Flex bg="#fef2f2" borderRadius="4px" px="6px" py="1px" align="center" gap="3px">
-                      <Box w="3px" h="3px" borderRadius="50%" bg="#ef4444" />
-                      <Text fontSize="11px" fontWeight="500" color="#dc2626">{selectedPatient.blood_group}</Text>
-                    </Flex>
-                  </Flex>
-                )}
-                {selectedPatient.phone_number && (
-                  <Flex align="center" gap="6px">
-                    <Text fontSize="10px" color="#b0b8c4" fontWeight="600" textTransform="uppercase" letterSpacing="0.04em">Phone</Text>
-                    <Text fontSize="12px" color="#161616">{selectedPatient.phone_number || selectedPatient.phone}</Text>
-                  </Flex>
-                )}
-                {selectedPatient.emergency_contact_no && (
-                  <Flex align="center" gap="6px">
-                    <Text fontSize="10px" color="#b0b8c4" fontWeight="600" textTransform="uppercase" letterSpacing="0.04em">Emergency</Text>
-                    <Text fontSize="12px" color="#161616">{selectedPatient.emergency_contact_no}</Text>
-                  </Flex>
-                )}
-              </Flex>
-
-              {/* Appointment info */}
-              {selectedAppointment && (
-                <Box
-                  p="14px"
-                  bg="#fff7ed"
-                  borderRadius="8px"
-                  border="1px solid #fed7aa"
-                >
-                  <Flex justify="space-between" align="center" mb="8px">
-                    <Flex align="center" gap="6px">
-                      <Box w="6px" h="6px" borderRadius="50%" bg="#ea580c" />
-                      <Text fontSize="12px" fontWeight="600" color="#9a3412">
-                        Pre-booked Appointment
-                      </Text>
-                    </Flex>
-                    <Flex bg="#ffedd5" borderRadius="4px" px="7px" py="2px" align="center">
-                      <Text fontSize="10.5px" fontWeight="600" color="#c2410c">
-                        Direct Check-in (No Payment)
-                      </Text>
-                    </Flex>
-                  </Flex>
-
-                  <SimpleGrid columns={3} spacing="10px">
-                    <Box>
-                      <Text fontSize="10px" color="#c2410c" fontWeight="600" textTransform="uppercase">Booking No</Text>
-                      <Text fontSize="12px" color="#9a3412" fontWeight="600">{selectedAppointment.booking_number || "#" + selectedAppointment.appointment_id}</Text>
-                    </Box>
-                    <Box>
-                      <Text fontSize="10px" color="#c2410c" fontWeight="600" textTransform="uppercase">Doctor</Text>
-                      <Text fontSize="12px" color="#9a3412" fontWeight="500">{getAppointmentDoctorName(selectedAppointment)}</Text>
-                    </Box>
-                    <Box>
-                      <Text fontSize="10px" color="#c2410c" fontWeight="600" textTransform="uppercase">Department</Text>
-                      <Text fontSize="12px" color="#9a3412" fontWeight="500">{selectedAppointment.department_name || selectedAppointment.department}</Text>
-                    </Box>
-                  </SimpleGrid>
-
-                  {selectedAppointment.slot_time && (
-                    <Flex mt="8px" pt="8px" borderTop="1px dashed #fed7aa" align="center" gap="6px">
-                      <Text fontSize="10.5px" color="#c2410c" fontWeight="600">Slot:</Text>
-                      <Text fontSize="11.5px" color="#9a3412" fontWeight="500">
-                        {selectedAppointment.slot_time} {selectedAppointment.slot_no ? "(Slot #" + selectedAppointment.slot_no + ")" : ""}
-                      </Text>
-                    </Flex>
-                  )}
-                </Box>
-              )}
-
-              {/* Chief Complaint */}
-              {sectionLabel("Check-in Details")}
+              {/* Step 1: Chief Complaint */}
               <FormControl isRequired>
-                <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">Chief Complaint</FormLabel>
+                <FormLabel fontSize="12px" fontWeight="600" color="#4B4B55">
+                  Chief Complaint
+                </FormLabel>
                 <Textarea
                   value={chiefComplaint}
-                  onChange={function (e) { setChiefComplaint(e.target.value); }}
-                  placeholder="Enter chief complaint…"
+                  onChange={(e) => setChiefComplaint(e.target.value)}
+                  placeholder="Describe the patient's chief complaint and symptoms..."
                   rows={3}
-                  sx={textAreaStyles}
                 />
               </FormControl>
 
-              <SimpleGrid columns={{ base: 1, md: 2 }} spacing="12px">
+              {/* Step 2: Select Doctor (with optional Department filter) */}
+              <SimpleGrid columns={{ base: 1, md: 2 }} spacing="14px">
                 <FormControl isRequired>
-                  <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">Department</FormLabel>
+                  <FormLabel fontSize="12px" fontWeight="600" color="#4B4B55">
+                    Select Doctor
+                  </FormLabel>
                   <Select
-                    value={departmentName}
-                    onChange={function (e) { handleDepartmentChange(e.target.value); }}
-                    placeholder="Select department"
-                    isDisabled={!!selectedAppointment}
-                    sx={inputStyles}
+                    value={employeeId}
+                    onChange={(e) => handleDoctorSelect(e.target.value)}
+                    placeholder="Choose consulting doctor"
                   >
-                    {departments.map(function (dept) {
-                      return (
-                        <option key={dept.dept_id} value={dept.department}>{dept.department}</option>
-                      );
-                    })}
+                    {filteredDoctors.map((doctor) => (
+                      <option key={doctor.employee_id} value={doctor.employee_id}>
+                        Dr. {doctor.first_name} {doctor.last_name}
+                        {doctor.department ? ` (${doctor.department})` : ""}
+                        {doctor.specialization ? ` — ${doctor.specialization}` : ""}
+                      </option>
+                    ))}
                   </Select>
                 </FormControl>
 
                 <FormControl>
-                  <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">Doctor</FormLabel>
-                  {loadingDoctors ? (
-                    <Flex h="34px" align="center" px="10px" bg="#fafbfc" border="1px solid #EFEFEF" borderRadius="6px">
-                      <Box w="14px" h="14px" border="2px solid #EFEFEF" borderTopColor="#111111" borderRadius="50%" animation="cspin 0.6s linear infinite" sx={{ "@keyframes cspin": { to: { transform: "rotate(360deg)" } } }} />
-                      <Text fontSize="11px" color="#969696" ml="8px">Loading…</Text>
-                    </Flex>
-                  ) : departmentDoctors.length > 0 || selectedAppointment ? (
-                    <Select
-                      value={employeeId}
-                      onChange={function (e) { handleDoctorSelect(e.target.value); }}
-                      placeholder="Select doctor"
-                      isDisabled={!!selectedAppointment}
-                      sx={inputStyles}
-                    >
-                      {selectedAppointment && !departmentDoctors.some(function (d) { return d.employee_id.toString() === (employeeId || "").toString(); }) && (
-                        <option value={employeeId}>{getAppointmentDoctorName(selectedAppointment)}</option>
-                      )}
-                      {departmentDoctors.map(function (doctor) {
-                        return (
-                          <option key={doctor.employee_id} value={doctor.employee_id}>
-                            {"Dr. " + doctor.first_name + " " + doctor.last_name + (doctor.specialization ? " — " + doctor.specialization : "")}
-                          </option>
-                        );
-                      })}
-                    </Select>
-                  ) : (
-                    <Flex h="34px" align="center" px="10px" bg="#fafbfc" border="1px solid #EFEFEF" borderRadius="6px">
-                      <Text fontSize="11px" color="#b0b8c4">{departmentName ? "No doctors found" : "Select department first"}</Text>
-                    </Flex>
-                  )}
+                  <FormLabel fontSize="12px" fontWeight="600" color="#4B4B55">
+                    Department Filter (Optional)
+                  </FormLabel>
+                  <Select
+                    value={departmentName}
+                    onChange={(e) => handleDepartmentChange(e.target.value)}
+                    placeholder="All departments"
+                  >
+                    {departments.map((dept) => (
+                      <option key={dept.dept_id} value={dept.department}>
+                        {dept.department}
+                      </option>
+                    ))}
+                  </Select>
                 </FormControl>
               </SimpleGrid>
 
+              {/* Routing Explanation Card */}
               {employeeId && (
-                <Flex align="center" gap="8px" px="2px">
-                  <Box w="5px" h="5px" borderRadius="50%" bg="#27ae60" />
-                  <Text fontSize="11px" color="#969696">Employee ID: {employeeId}</Text>
-                </Flex>
-              )}
-
-              {/* Today's Doctor Slots for Walk-in */}
-              {!selectedAppointment && employeeId && (
-                <Box
-                  p="14px"
-                  bg="#f8f9fb"
-                  borderRadius="8px"
-                  border="1px solid #EFEFEF"
-                >
-                  <Flex justify="space-between" align="center" mb="10px">
-                    <Flex align="center" gap="6px">
-                      <Box w="6px" h="6px" borderRadius="50%" bg="#111111" />
-                      <Text fontSize="11.5px" fontWeight="600" color="#161616">
-                        Doctor's Today Time Slots
-                      </Text>
-                    </Flex>
-                    {doctorSlots.length > 0 && (
-                      <Flex gap="6px" align="center">
-                        <Flex bg="#ecfdf5" borderRadius="4px" px="6px" py="1px" align="center" gap="3px">
-                          <Box w="4px" h="4px" borderRadius="50%" bg="#10b981" />
-                          <Text fontSize="10px" fontWeight="600" color="#059669">
-                            {doctorSlots.filter(function (s) { return s.status === "Available"; }).length} Available
-                          </Text>
-                        </Flex>
-                        <Flex bg="#f1f5f9" borderRadius="4px" px="6px" py="1px" align="center" gap="3px">
-                          <Text fontSize="10px" color="#969696">
-                            {doctorSlots.length} Total
-                          </Text>
-                        </Flex>
-                      </Flex>
-                    )}
-                  </Flex>
-
-                  {loadingSlots ? (
-                    <Flex h="50px" align="center" justify="center" gap="8px">
-                      <Box
-                        w="14px"
-                        h="14px"
-                        border="2px solid #EFEFEF"
-                        borderTopColor="#111111"
-                        borderRadius="50%"
-                        animation="cspin 0.6s linear infinite"
-                        sx={{ "@keyframes cspin": { to: { transform: "rotate(360deg)" } } }}
-                      />
-                      <Text fontSize="11px" color="#969696">Fetching doctor's today slots…</Text>
-                    </Flex>
-                  ) : doctorSlots.length > 0 ? (
-                    <Box>
-                      <SimpleGrid
-                        columns={{ base: 2, sm: 3, md: 4 }}
-                        spacing="8px"
-                        maxH="180px"
-                        overflowY="auto"
-                        pr="2px"
-                        sx={{
-                          "&::-webkit-scrollbar": { width: "4px" },
-                          "&::-webkit-scrollbar-track": { background: "transparent" },
-                          "&::-webkit-scrollbar-thumb": { background: "#d0d5dd", borderRadius: "2px" },
-                        }}
-                      >
-                        {doctorSlots.map(function (slot) {
-                          var isAvailable = slot.status === "Available";
-                          var isSelected = selectedSlotId === slot.slot_id;
-                          var timeRange = (slot.start_time ? slot.start_time.slice(0, 5) : "") + " - " + (slot.end_time ? slot.end_time.slice(0, 5) : "");
-
-                          return (
-                            <Box
-                              key={slot.slot_id}
-                              as="button"
-                              type="button"
-                              onClick={function () { handleSlotClick(slot); }}
-                              disabled={!isAvailable}
-                              p="8px 10px"
-                              borderRadius="6px"
-                              textAlign="left"
-                              border="1px solid"
-                              borderColor={
-                                isSelected
-                                  ? "#111111"
-                                  : isAvailable
-                                  ? "#E5E5E5"
-                                  : "#f1f5f9"
-                              }
-                              bg={
-                                isSelected
-                                  ? "#eff6ff"
-                                  : isAvailable
-                                  ? "white"
-                                  : "#F1F1F1"
-                              }
-                              opacity={isAvailable ? 1 : 0.6}
-                              cursor={isAvailable ? "pointer" : "not-allowed"}
-                              transition="all 0.15s ease"
-                              _hover={
-                                isAvailable && !isSelected
-                                  ? { borderColor: "#93c5fd", bg: "#f0f7ff" }
-                                  : {}
-                              }
-                              boxShadow={isSelected ? "0 0 0 1px #111111" : "none"}
-                            >
-                              <Flex justify="space-between" align="center" mb="2px">
-                                <Text fontSize="10px" fontWeight="600" color={isSelected ? "#1d4ed8" : isAvailable ? "#475569" : "#94a3b8"}>
-                                  Slot #{slot.slot_no}
-                                </Text>
-                                <Text
-                                  fontSize="9px"
-                                  fontWeight="500"
-                                  color={
-                                    isSelected
-                                      ? "#1d4ed8"
-                                      : isAvailable
-                                      ? "#16a34a"
-                                      : "#ef4444"
-                                  }
-                                >
-                                  {isSelected ? "Selected ✓" : slot.status}
-                                </Text>
-                              </Flex>
-                              <Text fontSize="11px" fontWeight={isSelected ? "600" : "500"} color={isSelected ? "#1e40af" : isAvailable ? "#161616" : "#94a3b8"}>
-                                {timeRange}
-                              </Text>
-                            </Box>
-                          );
-                        })}
-                      </SimpleGrid>
-                      {selectedSlotTime && (
-                        <Flex mt="8px" align="center" gap="6px" px="2px">
-                          <Box w="5px" h="5px" borderRadius="50%" bg="#111111" />
-                          <Text fontSize="11px" color="#111111" fontWeight="600">
-                            Selected Slot: #{selectedSlotNo} ({selectedSlotTime})
-                          </Text>
-                        </Flex>
-                      )}
-                    </Box>
-                  ) : (
-                    <Flex p="10px" bg="white" borderRadius="6px" border="1px dashed #E5E5E5" align="center" justify="center">
-                      <Text fontSize="11px" color="#94a3b8">
-                        No shifts/slots configured for this doctor today.
-                      </Text>
-                    </Flex>
-                  )}
-                </Box>
-              )}
-
-              {!selectedAppointment && selectedDoctorPrice && (
                 <Flex
-                  px="14px"
-                  py="10px"
-                  bg="#f0fdf4"
-                  borderRadius="8px"
-                  border="1px solid #bbf7d0"
+                  px="16px"
+                  py="12px"
+                  bg={effectiveFlowMode === "direct_to_doctor" ? "#EAF9E7" : "#F0EEFE"}
+                  borderRadius="16px"
                   align="center"
                   justify="space-between"
+                  flexWrap="wrap"
+                  gap="10px"
                 >
-                  <Flex align="center" gap="6px">
-                    <Box w="5px" h="5px" borderRadius="50%" bg="#16a34a" />
-                    <Text fontSize="11px" color="#166534" fontWeight="500">Consultation Fee</Text>
+                  <Flex align="center" gap="10px">
+                    <Stethoscope
+                      size={18}
+                      color={effectiveFlowMode === "direct_to_doctor" ? "#166534" : "#4A3FD1"}
+                    />
+                    <Box>
+                      <Text fontSize="13px" fontWeight="700" color="#161616">
+                        {effectiveFlowMode === "direct_to_doctor"
+                          ? "Direct Doctor Queue Enabled"
+                          : "Nurse Vitals & Examination First"}
+                      </Text>
+                      <Text fontSize="12px" color="#5C5C66">
+                        {effectiveFlowMode === "direct_to_doctor"
+                          ? "Check-in immediately generates this doctor's consultation queue number for today."
+                          : "Check-in generates a Nurse Queue token first. Doctor Queue token is generated once nurse vitals & examination are completed."}
+                      </Text>
+                    </Box>
                   </Flex>
-                  <Text fontSize="15px" fontWeight="600" color="#15803d">₹{selectedDoctorPrice}</Text>
+                  {selectedDoctorPrice ? (
+                    <Text fontSize="15px" fontWeight="700" color="#161616">
+                      Fee: ₹{selectedDoctorPrice}
+                    </Text>
+                  ) : null}
                 </Flex>
               )}
 
               <FormControl>
-                <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">Notes</FormLabel>
+                <FormLabel fontSize="12px" fontWeight="600" color="#4B4B55">
+                  Notes (Optional)
+                </FormLabel>
                 <Textarea
                   value={notes}
-                  onChange={function (e) { setNotes(e.target.value); }}
-                  placeholder="Additional notes (optional)…"
+                  onChange={(e) => setNotes(e.target.value)}
+                  placeholder="Any additional check-in notes..."
                   rows={2}
-                  sx={textAreaStyles}
                 />
               </FormControl>
 
-              {/* Medical info */}
-              <Box mt="4px">
-                {sectionLabel("Medical Info")}
-                <SimpleGrid columns={{ base: 1, md: 2 }} spacing="12px">
-                  <Flex justify="space-between" py="6px" borderBottom="1px solid #f0f2f5">
-                    <Text fontSize="11.5px" fontWeight="500" color="#969696" mb="0">Blood Group</Text>
-                    <Text fontSize="12px" color="#161616">{selectedPatient.blood_group || "—"}</Text>
-                  </Flex>
-                  <Flex justify="space-between" py="6px" borderBottom="1px solid #f0f2f5">
-                    <Text fontSize="11.5px" fontWeight="500" color="#969696" mb="0">Allergies</Text>
-                    <Text fontSize="12px" color="#161616" noOfLines={1}>{selectedPatient.allergies || "—"}</Text>
-                  </Flex>
-                </SimpleGrid>
-              </Box>
-
               {/* Referral section */}
-              <Box mt="4px">
-                {sectionLabel("Referral")}
+              <Box pt="6px" borderTop="1px solid #EFEFEF">
                 <FormControl mb="10px">
-                  <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">Do you have any referrals?</FormLabel>
+                  <FormLabel fontSize="12px" fontWeight="600" color="#4B4B55">
+                    Referral Required?
+                  </FormLabel>
                   <RadioGroup value={referralRequired} onChange={setReferralRequired}>
-                    <Stack direction="row" spacing="16px">
-                      <Radio value="no" colorScheme="blue">No</Radio>
-                      <Radio value="yes" colorScheme="blue">Yes</Radio>
+                    <Stack direction="row" spacing="18px">
+                      <Radio value="no" colorScheme="gray">
+                        No
+                      </Radio>
+                      <Radio value="yes" colorScheme="gray">
+                        Yes
+                      </Radio>
                     </Stack>
                   </RadioGroup>
                 </FormControl>
@@ -1070,177 +545,228 @@ var CheckInModal = function ({
                 {referralRequired === "yes" && (
                   <>
                     <FormControl mb="10px">
-                      <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">Referral Type</FormLabel>
+                      <FormLabel fontSize="12px" fontWeight="600" color="#4B4B55">
+                        Referral Type
+                      </FormLabel>
                       <RadioGroup value={referralType} onChange={handleReferralTypeChange}>
-                        <Stack direction="row" spacing="16px">
-                          <Radio value="external" colorScheme="blue">External Hospital</Radio>
-                          <Radio value="internal" colorScheme="blue">Same Hospital</Radio>
+                        <Stack direction="row" spacing="18px">
+                          <Radio value="external" colorScheme="gray">
+                            External Hospital
+                          </Radio>
+                          <Radio value="internal" colorScheme="gray">
+                            Same Hospital
+                          </Radio>
                         </Stack>
                       </RadioGroup>
                     </FormControl>
 
-                    {referralType === "external" && (
-                      <Box bg="#fafbfc" borderRadius="8px" border="1px solid #EFEFEF" p="14px">
+                    {referralType === "external" ? (
+                      <Box bg="#F7F7F9" borderRadius="16px" border="1px solid #EFEFEF" p="14px">
                         <SimpleGrid columns={{ base: 1, md: 2 }} spacing="12px">
                           <FormControl isRequired>
-                            <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">Physician Name</FormLabel>
-                            <Input value={referralData.referring_physician_name} onChange={function (e) { setReferralData(function (p) { return Object.assign({}, p, { referring_physician_name: e.target.value }); }); }} placeholder="Dr. Name" sx={inputStyles} />
+                            <FormLabel fontSize="12px">Physician Name</FormLabel>
+                            <Input
+                              value={referralData.referring_physician_name}
+                              onChange={(e) =>
+                                setReferralData((p) => ({
+                                  ...p,
+                                  referring_physician_name: e.target.value,
+                                }))
+                              }
+                              placeholder="Dr. Name"
+                            />
                           </FormControl>
                           <FormControl>
-                            <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">Hospital</FormLabel>
-                            <Input value={referralData.referring_hospital_name} onChange={function (e) { setReferralData(function (p) { return Object.assign({}, p, { referring_hospital_name: e.target.value }); }); }} placeholder="Hospital name" sx={inputStyles} />
+                            <FormLabel fontSize="12px">Hospital</FormLabel>
+                            <Input
+                              value={referralData.referring_hospital_name}
+                              onChange={(e) =>
+                                setReferralData((p) => ({
+                                  ...p,
+                                  referring_hospital_name: e.target.value,
+                                }))
+                              }
+                              placeholder="Hospital name"
+                            />
                           </FormControl>
                           <FormControl isRequired>
-                            <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">Phone</FormLabel>
-                            <Input value={referralData.physician_phone_number} onChange={function (e) { setReferralData(function (p) { return Object.assign({}, p, { physician_phone_number: e.target.value }); }); }} placeholder="+91…" sx={inputStyles} />
+                            <FormLabel fontSize="12px">Phone</FormLabel>
+                            <Input
+                              value={referralData.physician_phone_number}
+                              onChange={(e) =>
+                                setReferralData((p) => ({
+                                  ...p,
+                                  physician_phone_number: e.target.value,
+                                }))
+                              }
+                              placeholder="+91..."
+                            />
                           </FormControl>
-                          <FormControl>
-                            <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">Email</FormLabel>
-                            <Input value={referralData.physician_email} onChange={function (e) { setReferralData(function (p) { return Object.assign({}, p, { physician_email: e.target.value }); }); }} placeholder="email" sx={inputStyles} />
-                          </FormControl>
-                          <FormControl>
-                            <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">Priority</FormLabel>
-                            <Select value={referralData.priority} onChange={function (e) { setReferralData(function (p) { return Object.assign({}, p, { priority: e.target.value }); }); }} sx={inputStyles}>
-                              <option value="routine">Routine</option>
-                              <option value="urgent">Urgent</option>
-                              <option value="emergency">Emergency</option>
-                            </Select>
-                          </FormControl>
-                          <FormControl>
-                            <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">Reason</FormLabel>
-                            <Input value={referralData.reason_for_referral} onChange={function (e) { setReferralData(function (p) { return Object.assign({}, p, { reason_for_referral: e.target.value }); }); }} placeholder="Reason…" sx={inputStyles} />
+                          <FormControl isRequired>
+                            <FormLabel fontSize="12px">Reason</FormLabel>
+                            <Input
+                              value={referralData.reason_for_referral}
+                              onChange={(e) =>
+                                setReferralData((p) => ({
+                                  ...p,
+                                  reason_for_referral: e.target.value,
+                                }))
+                              }
+                              placeholder="Reason..."
+                            />
                           </FormControl>
                         </SimpleGrid>
-                        <FormControl mt="10px">
-                          <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">Additional Notes</FormLabel>
-                          <Textarea value={referralData.additional_notes} onChange={function (e) { setReferralData(function (p) { return Object.assign({}, p, { additional_notes: e.target.value }); }); }} placeholder="Notes…" rows={2} sx={textAreaStyles} />
-                        </FormControl>
                       </Box>
-                    )}
-
-                    {referralType === "internal" && (
-                      <VStack spacing="12px" align="stretch">
-                        <Box bg="#fafbfc" borderRadius="8px" border="1px solid #EFEFEF" p="14px">
-                          <Text fontSize="11px" fontWeight="600" color="#5f6b7a" mb="10px">Add Internal Referral</Text>
+                    ) : (
+                      <VStack spacing="10px" align="stretch">
+                        <Box bg="#F7F7F9" borderRadius="16px" border="1px solid #EFEFEF" p="14px">
                           <SimpleGrid columns={{ base: 1, md: 2 }} spacing="12px">
-                            <FormControl isRequired>
-                              <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">Department</FormLabel>
-                              <Select value={currentInternalReferral.department} onChange={function (e) { handleInternalDepartmentChange(e.target.value); }} placeholder="Select" sx={inputStyles}>
-                                {departments.filter(function (d) { return d.is_active; }).map(function (dept) {
-                                  return <option key={dept.dept_id} value={dept.department}>{dept.department}</option>;
-                                })}
+                            <FormControl>
+                              <FormLabel fontSize="12px">Department</FormLabel>
+                              <Select
+                                value={currentInternalReferral.department}
+                                onChange={(e) =>
+                                  setCurrentInternalReferral((p) => ({
+                                    ...p,
+                                    department: e.target.value,
+                                    emp_id: "",
+                                    doctor_name: "",
+                                  }))
+                                }
+                                placeholder="Select"
+                              >
+                                {departments
+                                  .filter((d) => d.is_active !== false)
+                                  .map((dept) => (
+                                    <option key={dept.dept_id} value={dept.department}>
+                                      {dept.department}
+                                    </option>
+                                  ))}
                               </Select>
                             </FormControl>
-                            <FormControl isRequired>
-                              <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">Doctor</FormLabel>
-                              <Select value={currentInternalReferral.emp_id} onChange={function (e) { handleInternalDoctorSelect(e.target.value); }} placeholder="Select" isDisabled={!currentInternalReferral.department} sx={inputStyles}>
-                                {doctors.filter(function (doc) { return doc.department === currentInternalReferral.department; }).map(function (doctor) {
-                                  return <option key={doctor.employee_id} value={doctor.employee_id}>{"Dr. " + doctor.first_name + " " + doctor.last_name}</option>;
-                                })}
+                            <FormControl>
+                              <FormLabel fontSize="12px">Doctor</FormLabel>
+                              <Select
+                                value={currentInternalReferral.emp_id}
+                                onChange={(e) => {
+                                  const empId = e.target.value;
+                                  const doc = doctors.find(
+                                    (d) => String(d.employee_id) === String(empId)
+                                  );
+                                  setCurrentInternalReferral((p) => ({
+                                    ...p,
+                                    emp_id: empId,
+                                    doctor_name: doc
+                                      ? `Dr. ${doc.first_name} ${doc.last_name}`
+                                      : "",
+                                  }));
+                                }}
+                                placeholder="Select"
+                                isDisabled={!currentInternalReferral.department}
+                              >
+                                {doctors
+                                  .filter(
+                                    (doc) => doc.department === currentInternalReferral.department
+                                  )
+                                  .map((doctor) => (
+                                    <option key={doctor.employee_id} value={doctor.employee_id}>
+                                      Dr. {doctor.first_name} {doctor.last_name}
+                                    </option>
+                                  ))}
                               </Select>
                             </FormControl>
                           </SimpleGrid>
-                          <FormControl mt="10px">
-                            <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">Notes</FormLabel>
-                            <Input value={currentInternalReferral.notes} onChange={function (e) { setCurrentInternalReferral(function (p) { return Object.assign({}, p, { notes: e.target.value }); }); }} placeholder="Referral notes…" sx={inputStyles} />
-                          </FormControl>
-                          <Button size="sm" h="28px" mt="8px" variant="outline" borderRadius="6px" fontSize="11.5px" fontWeight="500" borderColor="#d0d5dd" color="#5f6b7a" _hover={{ bg: "#f5f7fa" }} onClick={addInternalReferral} isDisabled={!currentInternalReferral.department || !currentInternalReferral.emp_id}>
+                          <Button
+                            size="sm"
+                            mt="10px"
+                            variant="outline"
+                            onClick={addInternalReferral}
+                            isDisabled={
+                              !currentInternalReferral.department ||
+                              !currentInternalReferral.emp_id
+                            }
+                          >
                             + Add Referral
                           </Button>
                         </Box>
 
-                        {internalReferrals.length > 0 && (
-                          <VStack spacing="6px" align="stretch">
-                            {internalReferrals.map(function (referral) {
-                              return (
-                                <Flex key={referral.id} px="12px" py="8px" bg="#f8f9fb" borderRadius="6px" border="1px solid #EFEFEF" align="center" justify="space-between">
-                                  <Box>
-                                    <Text fontSize="12px" fontWeight="500" color="#161616">{referral.department}</Text>
-                                    <Text fontSize="11px" color="#969696">{referral.doctor_name}</Text>
-                                  </Box>
-                                  <CloseButton size="sm" onClick={function () { removeInternalReferral(referral.id); }} />
-                                </Flex>
-                              );
-                            })}
-                          </VStack>
-                        )}
+                        {internalReferrals.map((referral) => (
+                          <Flex
+                            key={referral.id}
+                            px="12px"
+                            py="8px"
+                            bg="#F7F7F9"
+                            borderRadius="12px"
+                            align="center"
+                            justify="space-between"
+                          >
+                            <Text fontSize="12.5px" fontWeight="600">
+                              {referral.department} · {referral.doctor_name}
+                            </Text>
+                            <CloseButton
+                              size="sm"
+                              onClick={() =>
+                                setInternalReferrals((p) =>
+                                  p.filter((r) => r.id !== referral.id)
+                                )
+                              }
+                            />
+                          </Flex>
+                        ))}
                       </VStack>
                     )}
                   </>
                 )}
               </Box>
 
-              {/* Summary alert */}
-              <Alert status="info" borderRadius="8px" border="1px solid #dbeafe" bg="#f8faff" mt="4px">
-                <AlertIcon color="#3b82f6" />
+              {/* Summary */}
+              <Alert status="info" borderRadius="16px" bg="#F7F7F9" border="1px solid #EFEFEF">
+                <AlertIcon color="#4A3FD1" />
                 <Box>
-                  <AlertTitle fontSize="12px" fontWeight="600" color="#1e40af">Summary</AlertTitle>
-                  <AlertDescription fontSize="11px" color="#3b82f6" mt="4px">
-                    <Text>{getPatientFullName(selectedPatient)} · {departmentName || "No dept"} · {chiefComplaint || "No complaint"}</Text>
-                    {selectedAppointment ? (
-                      <Text color="#059669" fontWeight="500">Pre-booked Appointment Check-in (Prepaid)</Text>
-                    ) : selectedDoctorPrice ? (
-                      <Text color="#16a34a" fontWeight="500">Fee: ₹{selectedDoctorPrice}</Text>
-                    ) : null}
+                  <AlertTitle fontSize="12.5px" fontWeight="700" color="#161616">
+                    Check-in Summary
+                  </AlertTitle>
+                  <AlertDescription fontSize="12px" color="#5C5C66">
+                    {getPatientFullName(selectedPatient)} ·{" "}
+                    {departmentName || "General"} · {chiefComplaint || "No complaint entered"}
                   </AlertDescription>
                 </Box>
               </Alert>
             </VStack>
           </Box>
 
-          {/* Footer */}
           <Flex
             px="24px"
             py="14px"
             borderTop="1px solid #EFEFEF"
             justify="flex-end"
             gap="10px"
-            flexShrink={0}
           >
-            <Button
-              variant="outline"
-              onClick={onClose}
-              size="sm"
-              h="32px"
-              px="16px"
-              borderRadius="6px"
-              fontSize="12px"
-              fontWeight="500"
-              borderColor="#d0d5dd"
-              color="#5f6b7a"
-              _hover={{ bg: "#f5f7fa" }}
-            >
+            <Button variant="outline" onClick={onClose}>
               Cancel
             </Button>
             <Button
-              bg={selectedAppointment ? "#16a34a" : "#111111"}
+              bg="#111111"
               color="white"
-              size="sm"
-              h="32px"
-              px="16px"
-              borderRadius="6px"
-              fontSize="12px"
-              fontWeight="500"
-              _hover={{ bg: selectedAppointment ? "#15803d" : "#262629" }}
-              _active={{ bg: selectedAppointment ? "#166534" : "#111111" }}
+              _hover={{ bg: "#262629" }}
               onClick={handleCheckInClick}
+              isLoading={checkingIn}
               isDisabled={!isFormValid() || checkingIn}
             >
-              {checkingIn
-                ? "Processing…"
-                : selectedAppointment
-                ? "Check In (Without Payment)"
-                : "Check In"}
+              {selectedDoctorPrice && selectedDoctorPrice > 0
+                ? "Proceed to Payment & Check In"
+                : "Create Check-in"}
             </Button>
           </Flex>
-        </VisitWorkspace>}
+        </VisitWorkspace>
+      )}
 
       <PaymentModal
-        isOpen={isOpen && showPaymentModal}
-        onClose={function () { setShowPaymentModal(false); }}
+        isOpen={showPaymentModal}
+        onClose={() => setShowPaymentModal(false)}
         onPaymentSubmit={handlePaymentSubmit}
         totalAmount={selectedDoctorPrice || 0}
-        isLoading={paymentProcessing}
+        isLoading={checkingIn}
       />
     </>
   );

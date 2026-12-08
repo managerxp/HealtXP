@@ -80,7 +80,78 @@ export const createOpdCheckIn = async (req, res) => {
     // QR code value is just the visit_id - plain text, no JSON
     const qr_code_value = visit_id;
 
-    // 1. Create OPD visit with generated visit_id, hospital_id, qr_code_value and valid_date
+    // Resolve department and effective OP flow mode (hospital default + per-doctor override)
+    let resolvedDepartment = department_name || '';
+    const hospFlowRes = await client.query(
+      `SELECT COALESCE(default_op_flow_mode, 'nurse_then_doctor') AS default_op_flow_mode
+       FROM hospital_info WHERE hospital_id = $1`,
+      [hospital_id]
+    );
+    const hospitalDefaultFlow = hospFlowRes.rows[0]?.default_op_flow_mode || 'nurse_then_doctor';
+
+    let doctorFlowOverride = 'hospital_default';
+    let resolvedDoctorInfo = null;
+    if (employee_id) {
+      const docRes = await client.query(
+        `SELECT employee_id, first_name, last_name, department, COALESCE(op_flow_mode, 'hospital_default') AS op_flow_mode
+         FROM employees WHERE employee_id = $1 AND hospital_id = $2`,
+        [employee_id, hospital_id]
+      );
+      if (docRes.rows.length > 0) {
+        resolvedDoctorInfo = docRes.rows[0];
+        doctorFlowOverride = docRes.rows[0].op_flow_mode || 'hospital_default';
+        if (!resolvedDepartment && docRes.rows[0].department) {
+          resolvedDepartment = docRes.rows[0].department;
+        }
+      }
+    }
+
+    const effectiveFlowMode =
+      doctorFlowOverride && doctorFlowOverride !== 'hospital_default'
+        ? doctorFlowOverride
+        : hospitalDefaultFlow;
+
+    const initialQueueStage =
+      effectiveFlowMode === 'direct_to_doctor' ? 'doctor_queue' : 'nurse_queue';
+
+    let nurse_queue_no = null;
+    let doctor_queue_no = null;
+
+    if (initialQueueStage === 'nurse_queue') {
+      const nurseSeqResult = await client.query(`
+        SELECT COALESCE(MAX(ov.nurse_queue_no), 0) AS max_nurse_seq
+        FROM opd_visits ov
+        LEFT JOIN preferred_departments pd ON ov.visit_id = pd.visit_id AND pd.hospital_id = ov.hospital_id
+        WHERE ov.hospital_id = $1
+          AND DATE(ov.visit_date) = CURRENT_DATE
+          AND ($2::int IS NULL OR pd.employee_id = $2::int)
+      `, [hospital_id, employee_id || null]);
+      nurse_queue_no = parseInt(nurseSeqResult.rows[0].max_nurse_seq, 10) + 1;
+    } else {
+      const docSeqResult = await client.query(`
+        SELECT GREATEST(
+          COALESCE((
+            SELECT MAX(ov.doctor_queue_no)
+            FROM opd_visits ov
+            LEFT JOIN preferred_departments pd ON ov.visit_id = pd.visit_id AND pd.hospital_id = ov.hospital_id
+            WHERE ov.hospital_id = $1
+              AND DATE(ov.visit_date) = CURRENT_DATE
+              AND ($2::int IS NULL OR pd.employee_id = $2::int)
+          ), 0),
+          COALESCE((
+            SELECT MAX(sn.seq_number)
+            FROM opd_seq_no sn
+            INNER JOIN preferred_departments pd ON sn.preferred_department_id = pd.preferred_department_id
+            WHERE sn.hospital_id = $1
+              AND DATE(sn.created_at) = CURRENT_DATE
+              AND ($2::int IS NULL OR pd.employee_id = $2::int)
+          ), 0)
+        ) AS max_doc_seq
+      `, [hospital_id, employee_id || null]);
+      doctor_queue_no = parseInt(docSeqResult.rows[0].max_doc_seq, 10) + 1;
+    }
+
+    // 1. Create OPD visit with generated visit_id, hospital_id, qr_code_value, valid_date, and OP queue fields
     await client.query(`
       INSERT INTO opd_visits (
         visit_id,
@@ -96,21 +167,36 @@ export const createOpdCheckIn = async (req, res) => {
         doctor_notes,
         qr_code_value,
         valid_date,
+        flow_mode,
+        queue_stage,
+        nurse_queue_no,
+        doctor_queue_no,
         created_by,
         created_at,
         updated_at
       ) VALUES (
-        $1, $2, $3, $4, CURRENT_TIMESTAMP, 'new', $5, NULL, NULL, NULL, NULL, $6, $7, $8, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+        $1, $2, $3, $4, CURRENT_TIMESTAMP, 'new', $5, NULL, NULL, NULL, NULL, $6, $7, $8, $9, $10, $11, $12, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
       )
-    `, [visit_id, patient_id, hospital_id, umr_no, chief_complaint, qr_code_value, valid_date, employee_id]);
+    `, [
+      visit_id,
+      patient_id,
+      hospital_id,
+      umr_no,
+      chief_complaint,
+      qr_code_value,
+      valid_date,
+      effectiveFlowMode,
+      initialQueueStage,
+      nurse_queue_no,
+      doctor_queue_no,
+      employee_id
+    ]);
 
-    console.log('OPD visit created successfully');
-    console.log('QR Code Value (visit_id):', qr_code_value);
-    console.log('Valid Date:', valid_date);
+    console.log('OPD visit created successfully', { effectiveFlowMode, initialQueueStage, nurse_queue_no, doctor_queue_no });
 
     // 2. Create preferred department entry
     let preferred_department_id = null;
-    if (department_name) {
+    if (resolvedDepartment || employee_id) {
       const preferredDeptResult = await client.query(`
         INSERT INTO preferred_departments (
           hospital_id,
@@ -126,20 +212,16 @@ export const createOpdCheckIn = async (req, res) => {
           $1, $2, $3, $4, $5, $6, $7, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
         ) RETURNING preferred_department_id
       `, [
-        hospital_id,     
-        patient_id,       
-        visit_id,         
-        null,             
-        umr_no,           
-        department_name,  
-        employee_id       
+        hospital_id,
+        patient_id,
+        visit_id,
+        null,
+        umr_no,
+        resolvedDepartment || 'General',
+        employee_id
       ]);
-      
+
       preferred_department_id = preferredDeptResult.rows[0].preferred_department_id;
-      console.log('✅ Preferred department created with ID:', preferred_department_id);
-      console.log('   Visit ID stored:', visit_id);
-      console.log('   UMR No stored:', umr_no);
-      console.log('   Department:', department_name);
     }
 
     // 3. Create check-in with type 'OPD'
@@ -159,154 +241,14 @@ export const createOpdCheckIn = async (req, res) => {
 
     console.log('Check-in created successfully');
 
-    // 4. Handle Appointment - Update status and get doctor_queue_no
+    // 4. Queue sequence storage:
+    // If direct_to_doctor, store doctor_queue_no immediately in opd_seq_no;
+    // If nurse_then_doctor, doctor queue is generated later when nurse completes vitals & examination.
     let appointmentData = null;
-    let seq_number = null;
+    let seq_number = initialQueueStage === 'doctor_queue' ? doctor_queue_no : nurse_queue_no;
     let seq_id = null;
 
-    if (appointment_id) {
-      // Fetch appointment details
-      const appointmentResult = await client.query(`
-        SELECT 
-          appointment_id,
-          emp_id,
-          patient_id,
-          slot_id,
-          appointment_date,
-          overall_queue_no,
-          doctor_queue_no,
-          status,
-          booking_number
-        FROM appointments 
-        WHERE appointment_id = $1 
-          AND patient_id = $2
-          AND hospital_id = $3
-          AND status = 'scheduled'
-      `, [appointment_id, patient_id, hospital_id]);
-
-      if (appointmentResult.rows.length > 0) {
-        appointmentData = appointmentResult.rows[0];
-        
-        // Use doctor_queue_no as the sequence number
-        seq_number = appointmentData.doctor_queue_no;
-        
-        console.log('✅ Found appointment:', appointmentData);
-        console.log('   Doctor Queue No (used as sequence):', seq_number);
-
-        // Update appointment status to 'checked_in' or 'in_progress'
-        await client.query(`
-          UPDATE appointments 
-          SET status = 'checked_in', 
-              updated_at = CURRENT_TIMESTAMP 
-          WHERE appointment_id = $1
-        `, [appointment_id]);
-
-        console.log('✅ Appointment status updated to checked_in');
-
-        // Store the appointment sequence in opd_seq_no table
-        const seqResult = await client.query(`
-          INSERT INTO opd_seq_no (
-            hospital_id,
-            patient_id,
-            visit_id,
-            preferred_department_id,
-            umr_no,
-            seq_number,
-            is_follow_up,
-            created_at
-          ) VALUES (
-            $1, $2, $3, $4, $5, $6, $7, CURRENT_TIMESTAMP
-          ) RETURNING seq_id
-        `, [
-          hospital_id,
-          patient_id,
-          visit_id,
-          preferred_department_id,
-          umr_no,
-          seq_number,
-          false
-        ]);
-
-        seq_id = seqResult.rows[0].seq_id;
-        console.log('✅ Sequence stored with ID:', seq_id);
-        console.log('   Sequence Number (from appointment):', String(seq_number).padStart(5, '0'));
-        console.log('   Appointment ID:', appointment_id);
-        
-        // Use employee_id from appointment if not provided
-        if (!employee_id && appointmentData.emp_id) {
-          console.log('Using employee_id from appointment:', appointmentData.emp_id);
-          employee_id = appointmentData.emp_id;
-        }
-      } else {
-        console.log('⚠️ Appointment not found or not scheduled. Proceeding without appointment.');
-      }
-    }
-
-    // If a slot_id was selected (walk-in with slot selection), book the slot and use slot_no
-    if (!seq_number && slot_id) {
-      try {
-        const slotResult = await client.query(`
-          UPDATE doctor_slots
-          SET status = 'Booked', reserved_until = NULL, reserved_by = NULL
-          WHERE slot_id = $1
-            AND (status = 'Available' OR status = 'Reserved' OR reserved_until < NOW())
-          RETURNING slot_id, slot_no, slot_start_time, slot_end_time
-        `, [slot_id]);
-
-        if (slotResult.rows.length > 0) {
-          seq_number = slotResult.rows[0].slot_no;
-          console.log(`✅ Booked slot ${slot_id} with slot_no (sequence):`, seq_number);
-
-          const seqResult = await client.query(`
-            INSERT INTO opd_seq_no (
-              hospital_id,
-              patient_id,
-              visit_id,
-              preferred_department_id,
-              umr_no,
-              seq_number,
-              is_follow_up,
-              created_at
-            ) VALUES (
-              $1, $2, $3, $4, $5, $6, $7, CURRENT_TIMESTAMP
-            ) RETURNING seq_id
-          `, [
-            hospital_id,
-            patient_id,
-            visit_id,
-            preferred_department_id,
-            umr_no,
-            seq_number,
-            false
-          ]);
-
-          seq_id = seqResult.rows[0].seq_id;
-          console.log('✅ Slot sequence stored with ID:', seq_id);
-        }
-      } catch (slotErr) {
-        console.warn('⚠️ Could not update doctor slot:', slotErr.message);
-      }
-    }
-
-    // If no appointment or no seq_number from appointment/slot, generate sequence (fallback)
-    if (!seq_number && employee_id) {
-      console.log('No appointment or slot sequence found - generating sequence number fallback');
-      
-      const seqCountResult = await client.query(`
-        SELECT COALESCE(MAX(sn.seq_number), 0) as max_seq
-        FROM opd_seq_no sn
-        INNER JOIN preferred_departments pd ON sn.preferred_department_id = pd.preferred_department_id
-        WHERE sn.hospital_id = $1 
-          AND pd.employee_id = $2
-          AND DATE(sn.created_at) = CURRENT_DATE
-      `, [hospital_id, employee_id]);
-
-      const maxSeq = parseInt(seqCountResult.rows[0].max_seq);
-      seq_number = maxSeq + 1;
-
-      console.log('Generated fallback sequence number:', seq_number);
-
-      // Insert into opd_seq_no table
+    if (initialQueueStage === 'doctor_queue' && doctor_queue_no) {
       const seqResult = await client.query(`
         INSERT INTO opd_seq_no (
           hospital_id,
@@ -326,16 +268,10 @@ export const createOpdCheckIn = async (req, res) => {
         visit_id,
         preferred_department_id,
         umr_no,
-        seq_number,
+        doctor_queue_no,
         false
       ]);
-
       seq_id = seqResult.rows[0].seq_id;
-      console.log('✅ Fallback sequence stored with ID:', seq_id);
-    }
-
-    if (!seq_number) {
-      console.log('No employee_id or appointment provided - sequence number not generated');
     }
 
     // 5. Generate invoice number
@@ -513,6 +449,17 @@ export const createOpdCheckIn = async (req, res) => {
         qr_code_value: qr_code_value,
         valid_date: valid_date,
         preferred_department_id: preferred_department_id,
+        flow_mode: effectiveFlowMode,
+        queue_stage: initialQueueStage,
+        nurse_queue_no: nurse_queue_no,
+        doctor_queue_no: doctor_queue_no,
+        doctor: resolvedDoctorInfo
+          ? {
+              emp_id: resolvedDoctorInfo.employee_id,
+              name: `Dr. ${resolvedDoctorInfo.first_name} ${resolvedDoctorInfo.last_name}`.trim(),
+              department: resolvedDepartment,
+            }
+          : null,
         seq_number: seq_number ? String(seq_number).padStart(5, '0') : null,
         seq_id: seq_id,
         appointment: appointmentData ? {

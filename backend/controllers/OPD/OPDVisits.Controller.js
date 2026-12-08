@@ -278,6 +278,12 @@ export const getVisitById = async (req, res) => {
         v.nurse_notes,
         v.doctor_notes,
         v.qr_code_value,
+        v.flow_mode,
+        v.queue_stage,
+        v.nurse_queue_no,
+        v.doctor_queue_no,
+        v.nurse_completed_at,
+        (SELECT vit.vital_id FROM opd_vitals vit WHERE vit.visit_id = v.visit_id ORDER BY vit.created_at DESC LIMIT 1) AS vital_id,
         v.created_by,
         v.created_at,
         v.updated_at,
@@ -447,6 +453,12 @@ export const getTodayVisits = async (req, res) => {
         v.nurse_notes,
         v.doctor_notes,
         v.qr_code_value,
+        v.flow_mode,
+        v.queue_stage,
+        v.nurse_queue_no,
+        v.doctor_queue_no,
+        v.nurse_completed_at,
+        (SELECT vit.vital_id FROM opd_vitals vit WHERE vit.visit_id = v.visit_id ORDER BY vit.created_at DESC LIMIT 1) AS vital_id,
         v.created_by,
         v.created_at,
         v.updated_at,
@@ -478,7 +490,11 @@ export const getTodayVisits = async (req, res) => {
       LEFT JOIN preferred_departments pd ON v.visit_id = pd.visit_id AND pd.hospital_id = v.hospital_id
       LEFT JOIN employees e ON pd.employee_id = e.employee_id
       WHERE ${whereClause}
-      ORDER BY v.visit_date DESC, v.created_at DESC
+      ORDER BY
+        CASE WHEN v.queue_stage = 'nurse_queue' THEN 0 ELSE 1 END ASC,
+        COALESCE(v.nurse_queue_no, v.doctor_queue_no, 999999) ASC,
+        v.visit_date DESC,
+        v.created_at DESC
       LIMIT $${paramIndex} OFFSET $${paramIndex + 1}
     `;
 
@@ -561,7 +577,8 @@ export const updatePatientVitalsAndNotes = async (req, res) => {
       vitals_notes,
       // Nursing Notes
       nursing_notes,
-      created_by
+      created_by,
+      complete_triage = false
     } = req.body;
 
     // Validate required fields
@@ -574,7 +591,7 @@ export const updatePatientVitalsAndNotes = async (req, res) => {
 
     // Check if visit exists
     const visitCheck = await client.query(
-      'SELECT visit_id, nurse_notes FROM opd_visits WHERE visit_id = $1 AND hospital_id = $2',
+      'SELECT visit_id, umr_no, nurse_notes, queue_stage, flow_mode, doctor_queue_no FROM opd_visits WHERE visit_id = $1 AND hospital_id = $2',
       [visit_id, hospital_id]
     );
 
@@ -664,15 +681,81 @@ export const updatePatientVitalsAndNotes = async (req, res) => {
       `, [JSON.stringify(existingNotes), visit_id]);
     }
 
+    // 3. If nurse completed triage (or explicitly requested), promote from nurse_queue -> doctor_queue
+    let generatedDoctorQueueNo = visitCheck.rows[0].doctor_queue_no || null;
+    let updatedQueueStage = visitCheck.rows[0].queue_stage || 'doctor_queue';
+
+    if (complete_triage && updatedQueueStage === 'nurse_queue') {
+      const pdRes = await client.query(
+        `SELECT preferred_department_id, employee_id
+         FROM preferred_departments
+         WHERE visit_id = $1 AND hospital_id = $2
+         ORDER BY created_at DESC LIMIT 1`,
+        [visit_id, hospital_id]
+      );
+      const preferredDepartmentId = pdRes.rows[0]?.preferred_department_id || null;
+      const doctorEmployeeId = pdRes.rows[0]?.employee_id || null;
+
+      if (!generatedDoctorQueueNo) {
+        const docSeqResult = await client.query(
+          `SELECT GREATEST(
+            COALESCE((
+              SELECT MAX(ov.doctor_queue_no)
+              FROM opd_visits ov
+              LEFT JOIN preferred_departments pd ON ov.visit_id = pd.visit_id AND pd.hospital_id = ov.hospital_id
+              WHERE ov.hospital_id = $1
+                AND DATE(ov.visit_date) = CURRENT_DATE
+                AND ($2::int IS NULL OR pd.employee_id = $2::int)
+            ), 0),
+            COALESCE((
+              SELECT MAX(sn.seq_number)
+              FROM opd_seq_no sn
+              INNER JOIN preferred_departments pd ON sn.preferred_department_id = pd.preferred_department_id
+              WHERE sn.hospital_id = $1
+                AND DATE(sn.created_at) = CURRENT_DATE
+                AND ($2::int IS NULL OR pd.employee_id = $2::int)
+            ), 0)
+          ) AS max_doc_seq`,
+          [hospital_id, doctorEmployeeId]
+        );
+        generatedDoctorQueueNo = parseInt(docSeqResult.rows[0].max_doc_seq, 10) + 1;
+      }
+
+      await client.query(
+        `UPDATE opd_visits
+         SET queue_stage = 'doctor_queue',
+             doctor_queue_no = $1,
+             nurse_completed_at = CURRENT_TIMESTAMP,
+             nurse_completed_by = $2,
+             updated_at = CURRENT_TIMESTAMP
+         WHERE visit_id = $3 AND hospital_id = $4`,
+        [generatedDoctorQueueNo, created_by || null, visit_id, hospital_id]
+      );
+
+      await client.query(
+        `INSERT INTO opd_seq_no (
+          hospital_id, patient_id, visit_id, preferred_department_id, umr_no, seq_number, is_follow_up, created_at
+        ) VALUES ($1, $2, $3, $4, $5, $6, false, CURRENT_TIMESTAMP)`,
+        [hospital_id, patient_id, visit_id, preferredDepartmentId, visitCheck.rows[0].umr_no, generatedDoctorQueueNo]
+      );
+
+      updatedQueueStage = 'doctor_queue';
+    }
+
     await client.query('COMMIT');
 
     res.status(200).json({
       success: true,
-      message: 'Vitals and nursing notes saved successfully',
+      message: complete_triage
+        ? 'Vitals & examination saved and patient moved to doctor queue'
+        : 'Vitals and nursing notes saved successfully',
       data: {
         visit_id: visit_id,
         vitals: vitalsResult?.rows[0] || null,
-        nursing_notes: nursingResult?.rows[0]?.nurse_notes || null
+        nursing_notes: nursingResult?.rows[0]?.nurse_notes || null,
+        queue_stage: updatedQueueStage,
+        doctor_queue_no: generatedDoctorQueueNo,
+        flow_mode: visitCheck.rows[0].flow_mode
       }
     });
 
@@ -907,5 +990,230 @@ export const updateVisitMedicalDetails = async (req, res) => {
     });
   } finally {
     client.release();
+  }
+};
+
+// Complete nurse triage and generate doctor queue number for the visit
+export const completeNurseTriage = async (req, res) => {
+  const client = await pool.connect();
+  try {
+    const { id } = req.params;
+    const { hospital_id, completed_by } = req.body;
+
+    if (!hospital_id) {
+      return res.status(400).json({ success: false, message: 'hospital_id is required' });
+    }
+
+    const visitRes = await client.query(
+      `SELECT visit_id, patient_id, umr_no, queue_stage, doctor_queue_no
+       FROM opd_visits WHERE visit_id = $1 AND hospital_id = $2`,
+      [id, hospital_id]
+    );
+
+    if (visitRes.rows.length === 0) {
+      return res.status(404).json({ success: false, message: 'Visit not found' });
+    }
+
+    const visit = visitRes.rows[0];
+    if (visit.queue_stage === 'doctor_queue' && visit.doctor_queue_no) {
+      return res.status(200).json({
+        success: true,
+        message: 'Patient is already in doctor queue',
+        data: { visit_id: visit.visit_id, queue_stage: 'doctor_queue', doctor_queue_no: visit.doctor_queue_no }
+      });
+    }
+
+    await client.query('BEGIN');
+
+    const pdRes = await client.query(
+      `SELECT preferred_department_id, employee_id
+       FROM preferred_departments
+       WHERE visit_id = $1 AND hospital_id = $2
+       ORDER BY created_at DESC LIMIT 1`,
+      [id, hospital_id]
+    );
+    const preferredDepartmentId = pdRes.rows[0]?.preferred_department_id || null;
+    const doctorEmployeeId = pdRes.rows[0]?.employee_id || null;
+
+    const docSeqResult = await client.query(
+      `SELECT GREATEST(
+        COALESCE((
+          SELECT MAX(ov.doctor_queue_no)
+          FROM opd_visits ov
+          LEFT JOIN preferred_departments pd ON ov.visit_id = pd.visit_id AND pd.hospital_id = ov.hospital_id
+          WHERE ov.hospital_id = $1
+            AND DATE(ov.visit_date) = CURRENT_DATE
+            AND ($2::int IS NULL OR pd.employee_id = $2::int)
+        ), 0),
+        COALESCE((
+          SELECT MAX(sn.seq_number)
+          FROM opd_seq_no sn
+          INNER JOIN preferred_departments pd ON sn.preferred_department_id = pd.preferred_department_id
+          WHERE sn.hospital_id = $1
+            AND DATE(sn.created_at) = CURRENT_DATE
+            AND ($2::int IS NULL OR pd.employee_id = $2::int)
+        ), 0)
+      ) AS max_doc_seq`,
+      [hospital_id, doctorEmployeeId]
+    );
+
+    const doctorQueueNo = parseInt(docSeqResult.rows[0].max_doc_seq, 10) + 1;
+
+    await client.query(
+      `UPDATE opd_visits
+       SET queue_stage = 'doctor_queue',
+           doctor_queue_no = $1,
+           nurse_completed_at = CURRENT_TIMESTAMP,
+           nurse_completed_by = $2,
+           updated_at = CURRENT_TIMESTAMP
+       WHERE visit_id = $3 AND hospital_id = $4`,
+      [doctorQueueNo, completed_by || null, id, hospital_id]
+    );
+
+    await client.query(
+      `INSERT INTO opd_seq_no (
+        hospital_id, patient_id, visit_id, preferred_department_id, umr_no, seq_number, is_follow_up, created_at
+      ) VALUES ($1, $2, $3, $4, $5, $6, false, CURRENT_TIMESTAMP)`,
+      [hospital_id, visit.patient_id, id, preferredDepartmentId, visit.umr_no, doctorQueueNo]
+    );
+
+    await client.query('COMMIT');
+
+    res.status(200).json({
+      success: true,
+      message: 'Doctor queue generated successfully',
+      data: {
+        visit_id: id,
+        queue_stage: 'doctor_queue',
+        doctor_queue_no: doctorQueueNo
+      }
+    });
+  } catch (error) {
+    await client.query('ROLLBACK');
+    console.error('Error completing nurse triage:', error);
+    res.status(500).json({ success: false, message: 'Failed to generate doctor queue', error: error.message });
+  } finally {
+    client.release();
+  }
+};
+
+// Get Hospital & Per-Doctor OP Flow Configuration
+export const getOpFlowConfig = async (req, res) => {
+  try {
+    const { hospital_id } = req.query;
+    if (!hospital_id) {
+      return res.status(400).json({ success: false, message: 'hospital_id is required' });
+    }
+
+    const hospRes = await pool.query(
+      `SELECT hospital_id, hospital_name, COALESCE(default_op_flow_mode, 'nurse_then_doctor') AS default_op_flow_mode
+       FROM hospital_info WHERE hospital_id = $1`,
+      [hospital_id]
+    );
+
+    const hospitalDefault = hospRes.rows[0]?.default_op_flow_mode || 'nurse_then_doctor';
+
+    const docsRes = await pool.query(
+      `SELECT employee_id, first_name, last_name, department, specialization, designation,
+              COALESCE(op_flow_mode, 'hospital_default') AS op_flow_mode
+       FROM employees
+       WHERE hospital_id = $1
+         AND is_active = TRUE
+         AND (
+           role ILIKE 'Doctor'
+           OR role ILIKE 'Doctor,%'
+           OR role ILIKE '%,Doctor'
+           OR role ILIKE '%,Doctor,%'
+         )
+       ORDER BY first_name ASC, last_name ASC`,
+      [hospital_id]
+    );
+
+    const doctors = docsRes.rows.map((doc) => ({
+      ...doc,
+      effective_mode:
+        doc.op_flow_mode && doc.op_flow_mode !== 'hospital_default'
+          ? doc.op_flow_mode
+          : hospitalDefault
+    }));
+
+    res.status(200).json({
+      success: true,
+      data: {
+        hospital_id: parseInt(hospital_id, 10),
+        hospital_name: hospRes.rows[0]?.hospital_name || '',
+        default_op_flow_mode: hospitalDefault,
+        doctors
+      }
+    });
+  } catch (error) {
+    console.error('Error fetching OP flow config:', error);
+    res.status(500).json({ success: false, message: 'Failed to load OP flow configuration', error: error.message });
+  }
+};
+
+// Update Hospital Default OP Flow Mode
+export const updateHospitalOpFlowConfig = async (req, res) => {
+  try {
+    const { hospital_id, default_op_flow_mode } = req.body;
+    if (!hospital_id || !['nurse_then_doctor', 'direct_to_doctor'].includes(default_op_flow_mode)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Valid hospital_id and default_op_flow_mode (nurse_then_doctor | direct_to_doctor) are required'
+      });
+    }
+
+    const result = await pool.query(
+      `UPDATE hospital_info
+       SET default_op_flow_mode = $1, date_updated = CURRENT_TIMESTAMP
+       WHERE hospital_id = $2
+       RETURNING hospital_id, default_op_flow_mode`,
+      [default_op_flow_mode, hospital_id]
+    );
+
+    res.status(200).json({
+      success: true,
+      message: 'Hospital OP flow configuration updated',
+      data: result.rows[0]
+    });
+  } catch (error) {
+    console.error('Error updating hospital OP flow config:', error);
+    res.status(500).json({ success: false, message: 'Failed to update hospital OP flow configuration', error: error.message });
+  }
+};
+
+// Update Per-Doctor OP Flow Override
+export const updateDoctorOpFlowConfig = async (req, res) => {
+  try {
+    const { employee_id } = req.params;
+    const { hospital_id, op_flow_mode } = req.body;
+
+    if (!hospital_id || !['hospital_default', 'nurse_then_doctor', 'direct_to_doctor'].includes(op_flow_mode)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Valid hospital_id and op_flow_mode (hospital_default | nurse_then_doctor | direct_to_doctor) are required'
+      });
+    }
+
+    const result = await pool.query(
+      `UPDATE employees
+       SET op_flow_mode = $1, updated_at = CURRENT_TIMESTAMP
+       WHERE employee_id = $2 AND hospital_id = $3
+       RETURNING employee_id, first_name, last_name, op_flow_mode`,
+      [op_flow_mode, employee_id, hospital_id]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({ success: false, message: 'Doctor not found' });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: 'Doctor OP flow configuration updated',
+      data: result.rows[0]
+    });
+  } catch (error) {
+    console.error('Error updating doctor OP flow config:', error);
+    res.status(500).json({ success: false, message: 'Failed to update doctor OP flow configuration', error: error.message });
   }
 };
