@@ -332,15 +332,7 @@ const Login = () => {
             aria-hidden={!isRegisterMode}
           >
             <div style={{ maxWidth: "430px", width: "100%", margin: "0 auto" }}>
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: "10px",
-                  marginBottom: "10px",
-                }}
-              >
+              <div className="hxp-auth-top-bar">
                 <button
                   type="button"
                   onClick={() => backToLogin(registeredInfo?.email)}
@@ -547,7 +539,7 @@ const Login = () => {
 
                   {registerStep === 1 ? (
                     <form onSubmit={handleNextStage} style={{ display: "grid", gap: "9px" }}>
-                      <div style={{ display: "grid", gridTemplateColumns: "1.35fr 1fr", gap: "9px" }}>
+                      <div className="hxp-auth-row-135">
                         <div>
                           <label className="hxp-auth-label" htmlFor="reg-hosp-name">
                             Hospital Name *
@@ -578,7 +570,7 @@ const Login = () => {
                         </div>
                       </div>
 
-                      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "9px" }}>
+                      <div className="hxp-auth-row-2">
                         <div>
                           <label className="hxp-auth-label" htmlFor="reg-country">
                             Country &amp; Currency *
@@ -655,7 +647,7 @@ const Login = () => {
                         />
                       </div>
 
-                      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 0.85fr", gap: "9px" }}>
+                      <div className="hxp-auth-row-3">
                         <div>
                           <label className="hxp-auth-label" htmlFor="reg-city">
                             City *
@@ -730,7 +722,7 @@ const Login = () => {
                         </span>
                       </div>
 
-                      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "9px" }}>
+                      <div className="hxp-auth-row-2">
                         <div>
                           <label className="hxp-auth-label" htmlFor="reg-admin-first">
                             Admin First Name *
@@ -775,7 +767,7 @@ const Login = () => {
                         />
                       </div>
 
-                      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "9px" }}>
+                      <div className="hxp-auth-row-2">
                         <div>
                           <label className="hxp-auth-label" htmlFor="reg-admin-desig">
                             Designation
@@ -804,7 +796,7 @@ const Login = () => {
                         </div>
                       </div>
 
-                      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "9px" }}>
+                      <div className="hxp-auth-row-2">
                         <div>
                           <label className="hxp-auth-label" htmlFor="reg-pass">
                             Password *
@@ -1064,28 +1056,12 @@ const Login = () => {
               </div>
 
               <div className="hxp-auth-hero-copy" key={isRegisterMode ? "signup-copy" : "signin-copy"}>
-                <h1
-                  style={{
-                    margin: "36px 0 12px",
-                    fontSize: "30px",
-                    fontWeight: 700,
-                    lineHeight: 1.18,
-                    letterSpacing: "-0.04em",
-                  }}
-                >
+                <h1 className="hxp-auth-hero-title">
                   {isRegisterMode
                     ? "Onboard Your Hospital in Two Guided Steps."
                     : "Unified Hospital Operations & Clinical Care."}
                 </h1>
-                <p
-                  style={{
-                    margin: 0,
-                    fontSize: "14px",
-                    lineHeight: 1.6,
-                    color: "rgba(255, 255, 255, 0.68)",
-                    maxWidth: "380px",
-                  }}
-                >
+                <p className="hxp-auth-hero-desc">
                   {isRegisterMode
                     ? "Add your hospital details, configure your primary administrator login, and start managing OPD, IPD, lab, and billing right away."
                     : "Streamline outpatient check-ins, inpatient rounds, diagnostics, pharmacy dispensing, and revenue workflows in one calm workspace."}
@@ -1094,8 +1070,8 @@ const Login = () => {
             </div>
 
             {isRegisterMode ? (
-              <div style={{ display: "grid", gap: "12px", marginTop: "28px" }}>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
+              <div className="hxp-auth-hero-footer" style={{ display: "grid", gap: "12px" }}>
+                <div className="hxp-auth-hero-cards" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
                   <div
                     style={{
                       background: registerStep === 1 ? "#A6E89B" : "rgba(166, 232, 155, 0.22)",
@@ -1154,7 +1130,7 @@ const Login = () => {
                 </button>
               </div>
             ) : (
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", marginTop: "32px" }}>
+              <div className="hxp-auth-hero-footer hxp-auth-hero-cards" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
                 <div
                   style={{
                     background: "#A6E89B",
