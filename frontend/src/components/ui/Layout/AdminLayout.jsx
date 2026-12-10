@@ -7,6 +7,9 @@ const modules = [
     { label: "Hospital directory", path: "/hospital-info" },
     { label: "Register hospital", path: "/hospital-info?action=register" },
   ] },
+  { label: "Plans", items: [
+    { label: "Subscription plans", path: "/admin-plans" },
+  ] },
   { label: "Configuration", items: [
     { label: "Countries & currencies", path: "/country-currency" },
     { label: "Print templates", path: "/customization/print-templates" },

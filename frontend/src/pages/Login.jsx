@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Navigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 import { Alert, AlertIcon, Text, useToast } from "@chakra-ui/react";
 import {
   ArrowLeft,
@@ -60,6 +60,7 @@ const Login = () => {
 
   const { login, isAuthenticated, user } = useAuth();
   const toast = useToast();
+  const navigate = useNavigate();
 
   useEffect(() => {
     setEmail("");
@@ -116,9 +117,13 @@ const Login = () => {
   const isSuperAdmin = user?.role?.toLowerCase() === "super admin";
 
   if (isAuthenticated) {
-    return (
-      <Navigate to={isSuperAdmin ? "/admin-dashboard" : "/dashboard"} replace />
-    );
+    if (isSuperAdmin) {
+      return <Navigate to="/admin-dashboard" replace />;
+    }
+    if (user && user.has_active_subscription === false) {
+      return <Navigate to="/select-plan" replace />;
+    }
+    return <Navigate to="/dashboard" replace />;
   }
 
   const handleSubmit = async (e) => {
@@ -288,11 +293,17 @@ const Login = () => {
 
       toast({
         title: "Hospital Registered",
-        description: `${regForm.hospital_name.trim()} is ready. You can now log in and start working.`,
+        description: `${regForm.hospital_name.trim()} created! Redirecting to plan selection...`,
         status: "success",
-        duration: 5000,
+        duration: 4000,
         isClosable: true,
       });
+
+      // Immediately sign in and route to plan selection (auto-selecting the 14-day Free Trial)
+      const autoLoginResult = await login(regForm.email.trim(), regForm.password);
+      if (autoLoginResult?.success) {
+        navigate("/select-plan?onboarding=1", { replace: true });
+      }
     } catch (err) {
       setRegError(err.message || "Could not complete hospital registration.");
     } finally {

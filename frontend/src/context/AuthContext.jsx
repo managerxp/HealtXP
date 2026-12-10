@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { login as loginAPI, verifyToken, logout as logoutAPI } from '../utils/auth';
 
@@ -89,6 +90,26 @@ export const AuthProvider = ({ children }) => {
     setEmployeeId(id);
   };
 
+  const refreshUser = async () => {
+    try {
+      const token = localStorage.getItem('token');
+      if (!token) return null;
+      const userData = await verifyToken();
+      setUser(userData.user);
+      const empId =
+        userData.user?.employee_id ||
+        userData.user?.id ||
+        userData.user?.emp_id ||
+        userData.user?.employeeId;
+      setEmployeeId(empId);
+      setIsAuthenticated(true);
+      return userData.user;
+    } catch (error) {
+      console.error('Failed to refresh user:', error);
+      return null;
+    }
+  };
+
   const value = {
     user,
     employeeId,
@@ -96,7 +117,8 @@ export const AuthProvider = ({ children }) => {
     logout,
     loading,
     isAuthenticated,
-    updateEmployeeId
+    updateEmployeeId,
+    refreshUser,
   };
 
   return (

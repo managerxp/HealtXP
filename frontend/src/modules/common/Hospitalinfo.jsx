@@ -1,4 +1,4 @@
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import React, { useEffect, useMemo, useState, useCallback } from 'react';
 import {
     Box,
@@ -94,6 +94,7 @@ const initialEditForm = {
 
 const HospitalInfo = () => {
     const toast = useToast();
+    const navigate = useNavigate();
     const [params, setParams] = useSearchParams();
     const isOpen = params.get('action') === 'register';
     const status = params.get('status') || 'all';
@@ -114,7 +115,7 @@ const HospitalInfo = () => {
     const [showCredentials, setShowCredentials] = useState(false);
     const [lastCreatedCredentials, setLastCreatedCredentials] = useState(null);
     const [imageErrors, setImageErrors] = useState({});
-    const [editingHospital, setEditingHospital] = useState(null);
+    const [, setEditingHospital] = useState(null);
 
     // Color mode values
     const bgColor = useColorModeValue('gray.50', 'gray.900');
@@ -284,11 +285,15 @@ const HospitalInfo = () => {
             toast({ 
                 status: 'success', 
                 title: 'Hospital Created Successfully', 
-                description: `Admin "${form.hospital_name} Admin" has been created.`, 
-                duration: 5000, 
+                description: `Admin "${form.hospital_name} Admin" created. Navigating to plan selection...`, 
+                duration: 4500, 
                 isClosable: true 
             });
+            const createdHospitalId = data.data?.hospital?.id;
             setForm(initialForm);
+            if (createdHospitalId) {
+                navigate(`/select-plan?hospital_id=${createdHospitalId}&onboarding=1`);
+            }
         } catch (err) {
             console.error(err);
             toast({ status: 'error', title: 'Create failed', description: err.message, duration: 4000, isClosable: true });

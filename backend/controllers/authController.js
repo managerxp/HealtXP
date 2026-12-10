@@ -1,6 +1,7 @@
 import bcryptjs from "bcryptjs";
 import jwt from "jsonwebtoken";
 import pool from "../config/database.js";
+import { getHospitalSubscriptionState } from "./common/plan.Controller.js";
 import {
   generateOtp,
   storeOtp,
@@ -119,6 +120,9 @@ export const login = async (req, res) => {
       });
     }
 
+    // Check hospital subscription status & free trial eligibility
+    const subState = await getHospitalSubscriptionState(pool, user.hospital_id);
+
     // Fetch assigned store for this employee
     let userStore = null;
     const inchargeCheck = await pool.query(
@@ -204,6 +208,11 @@ export const login = async (req, res) => {
         currency_name: hospital.currency_name,
         currency: `${hospital.currency_code} (${hospital.currency_name})`,
         address: `${hospital.address}, ${hospital.country_name}`,
+
+        // Subscription details
+        has_active_subscription: subState.has_active_subscription,
+        subscription: subState.active_subscription,
+        has_used_free_trial: subState.has_used_free_trial,
       },
     });
   } catch (error) {
@@ -224,6 +233,16 @@ export const verifyToken = async (req, res) => {
     }
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+    let subState = {
+      has_active_subscription: true,
+      active_subscription: null,
+      has_used_free_trial: false,
+    };
+    const isSuper = decoded.role?.toLowerCase() === "super admin";
+    if (!isSuper && decoded.hospital_id) {
+      subState = await getHospitalSubscriptionState(pool, decoded.hospital_id);
+    }
 
     res.status(200).json({
       message: "Token is valid",
@@ -250,6 +269,10 @@ export const verifyToken = async (req, res) => {
         currency: decoded.currency,
         address: decoded.address,
 
+        // Live subscription state
+        has_active_subscription: subState.has_active_subscription,
+        subscription: subState.active_subscription,
+        has_used_free_trial: subState.has_used_free_trial,
       },
     });
   } catch (error) {

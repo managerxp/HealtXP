@@ -104,6 +104,9 @@ export default function AdminDashboard() {
                   <RefreshCw size={15} />
                   <span>{busy ? "Refreshing" : "Refresh"}</span>
                 </button>
+                <Link className="hxp-pill-btn is-secondary is-sm" to="/admin-plans">
+                  <span>Plans</span>
+                </Link>
                 <Link className="hxp-pill-btn is-sm" to="/hospital-info?action=register">
                   <Plus size={15} />
                   <span>Register hospital</span>

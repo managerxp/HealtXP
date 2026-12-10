@@ -6539,6 +6539,42 @@ async function insertSpecializationsIfEmpty() {
   await insertLoincCodesIfEmpty();
   // await insertSpecializationsIfEmpty();
 
+  // Subscription Plans & Hospital Subscriptions
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS plans (
+      plan_id SERIAL PRIMARY KEY,
+      plan_name VARCHAR(100) NOT NULL UNIQUE,
+      plan_code VARCHAR(50) UNIQUE,
+      description TEXT,
+      price NUMERIC(10, 2) NOT NULL DEFAULT 0,
+      currency VARCHAR(10) NOT NULL DEFAULT 'INR',
+      duration_days INTEGER NOT NULL DEFAULT 30,
+      is_free_trial BOOLEAN NOT NULL DEFAULT FALSE,
+      max_users INTEGER,
+      features JSONB DEFAULT '[]'::jsonb,
+      is_active BOOLEAN NOT NULL DEFAULT TRUE,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
+
+    ALTER TABLE hospital_info
+      ADD COLUMN IF NOT EXISTS has_used_free_trial BOOLEAN DEFAULT FALSE;
+
+    CREATE TABLE IF NOT EXISTS hospital_subscriptions (
+      subscription_id SERIAL PRIMARY KEY,
+      hospital_id INTEGER NOT NULL REFERENCES hospital_info(hospital_id) ON DELETE CASCADE,
+      plan_id INTEGER NOT NULL REFERENCES plans(plan_id) ON DELETE RESTRICT,
+      plan_name VARCHAR(100) NOT NULL,
+      is_free_trial BOOLEAN NOT NULL DEFAULT FALSE,
+      status VARCHAR(30) NOT NULL DEFAULT 'active',
+      starts_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      ends_at TIMESTAMP NOT NULL,
+      amount_paid NUMERIC(10, 2) DEFAULT 0,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
+  `);
+
   try {
     const { seedTabsIfEmpty } = await import("../utils/sidebarTabsSeed.js");
     const seedRes = await seedTabsIfEmpty(pool);
@@ -6547,6 +6583,16 @@ async function insertSpecializationsIfEmpty() {
     }
   } catch (err) {
     console.warn("⚠️  Warning in seedTabsIfEmpty:", err.message);
+  }
+
+  try {
+    const { seedFreeTrialPlanIfEmpty } = await import("../utils/plansSeed.js");
+    const planSeedRes = await seedFreeTrialPlanIfEmpty(pool);
+    if (!planSeedRes.skipped) {
+      console.log(`✅ Auto-seeded default 14-day Free Trial plan into plans`);
+    }
+  } catch (err) {
+    console.warn("⚠️  Warning in seedFreeTrialPlanIfEmpty:", err.message);
   }
 
   console.log("✅ Database initialization completed!");

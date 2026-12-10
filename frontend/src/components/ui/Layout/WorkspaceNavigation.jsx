@@ -9,6 +9,9 @@ import {
   Building2,
   CalendarDays,
   ClipboardList,
+  Clock,
+  CreditCard,
+  Crown,
   Droplets,
   FlaskConical,
   HeartPulse,
@@ -22,7 +25,9 @@ import {
   Search,
   Settings,
   Settings2,
+  ShieldAlert,
   SlidersHorizontal,
+  Sparkles,
   Stethoscope,
   Users,
   Utensils,
@@ -34,9 +39,15 @@ import WorkspaceAccountMenu from "./WorkspaceAccountMenu";
 import { useAuth } from "../../../context/AuthContext";
 import healthxpLogo from "../../../assets/healthxp.png";
 
+const API_BASE =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.VITE_API_BASE_URL || "http://localhost:6100") + "/api";
+
 const moduleIcons = {
   Overview: Home,
   Hospitals: Building2,
+  Plans: CreditCard,
+  "My Plan": Crown,
   Configuration: Settings2,
   Dashboard: Home,
   Patients: Users,
@@ -80,8 +91,18 @@ function moduleForPath(modules, pathname, navigationParent) {
 export default function WorkspaceNavigation({ modules, home }) {
   const { pathname, state } = useLocation();
   const navigate = useNavigate();
-  const { logout } = useAuth();
+  const { user, logout } = useAuth();
   const searchInputRef = useRef(null);
+  const notifContainerRef = useRef(null);
+
+  const roleTokens = String(user?.role || "")
+    .toLowerCase()
+    .split(",")
+    .map((r) => r.trim())
+    .filter(Boolean);
+  const isSuperAdmin = roleTokens.includes("super admin");
+  const isHospitalAdmin =
+    !isSuperAdmin && (user?.is_admin === true || roleTokens.includes("admin"));
 
   const activeModule = moduleForPath(modules, pathname, state?.navigationParent);
   const activePage = activeModule?.items.find(
@@ -95,6 +116,8 @@ export default function WorkspaceNavigation({ modules, home }) {
   const [searchTerm, setSearchTerm] = useState("");
   const [searchFocused, setSearchFocused] = useState(false);
   const [showShortcuts, setShowShortcuts] = useState(false);
+  const [showNotifications, setShowNotifications] = useState(false);
+  const [subState, setSubState] = useState(null);
 
   const opened = modules.find((module) => module.label === openModule);
 
@@ -102,7 +125,27 @@ export default function WorkspaceNavigation({ modules, home }) {
     setOpenModule(null);
     setSearchTerm("");
     setSearchFocused(false);
+    setShowNotifications(false);
   }, [pathname]);
+
+  useEffect(() => {
+    if (!isHospitalAdmin || !user?.hospital_id) {
+      setSubState(null);
+      return;
+    }
+    let cancelled = false;
+    fetch(`${API_BASE}/plans/subscription/${user.hospital_id}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && data?.success && data.data) {
+          setSubState(data.data);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [isHospitalAdmin, user?.hospital_id, pathname]);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -113,11 +156,84 @@ export default function WorkspaceNavigation({ modules, home }) {
         setOpenModule(null);
         setSearchFocused(false);
         setShowShortcuts(false);
+        setShowNotifications(false);
+      }
+    };
+    const onDocClick = (e) => {
+      if (
+        notifContainerRef.current &&
+        !notifContainerRef.current.contains(e.target)
+      ) {
+        setShowNotifications(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    document.addEventListener("mousedown", onDocClick);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("mousedown", onDocClick);
+    };
   }, []);
+
+  const effectiveSub = subState?.active_subscription || user?.subscription || null;
+  const daysRemaining =
+    subState?.days_remaining ?? effectiveSub?.days_remaining ?? null;
+  const isExpiringSoon =
+    isHospitalAdmin &&
+    Boolean(
+      subState?.is_expiring_soon ||
+        effectiveSub?.is_expiring_soon ||
+        (effectiveSub && typeof daysRemaining === "number" && daysRemaining <= 7)
+    );
+
+  const adminNotifications = useMemo(() => {
+    if (!isHospitalAdmin) return [];
+    const items = [];
+    if (effectiveSub) {
+      const rem = typeof daysRemaining === "number" ? daysRemaining : null;
+      if (isExpiringSoon && rem !== null) {
+        items.push({
+          id: "sub-expiring",
+          tone: "warning",
+          title:
+            rem === 0
+              ? `${effectiveSub.plan_name} expires today`
+              : `${effectiveSub.plan_name} expiring in ${rem} day${rem === 1 ? "" : "s"}`,
+          detail:
+            effectiveSub.expiry_alert_message ||
+            `Renew or upgrade before ${new Date(effectiveSub.ends_at).toLocaleDateString()} to avoid interruption.`,
+          actionLabel: "Open My Plan",
+          actionPath: "/my-plan",
+        });
+      } else {
+        items.push({
+          id: "sub-countdown",
+          tone: "info",
+          title: `${effectiveSub.plan_name} Active`,
+          detail:
+            rem !== null
+              ? `${rem} day${rem === 1 ? "" : "s"} remaining (valid until ${new Date(effectiveSub.ends_at).toLocaleDateString()}).`
+              : `Valid until ${new Date(effectiveSub.ends_at).toLocaleDateString()}.`,
+          actionLabel: "View My Plan",
+          actionPath: "/my-plan",
+        });
+      }
+    } else if (subState && !subState.has_active_subscription) {
+      items.push({
+        id: "sub-missing",
+        tone: "warning",
+        title: "No active subscription",
+        detail: "Please choose a plan to keep your hospital workspace active.",
+        actionLabel: "Select Plan",
+        actionPath: "/select-plan",
+      });
+    }
+    return items;
+  }, [isHospitalAdmin, effectiveSub, daysRemaining, isExpiringSoon, subState]);
+
+  const urgentAlertCount = isHospitalAdmin
+    ? adminNotifications.filter((n) => n.tone === "warning").length
+    : 0;
 
   const allPages = useMemo(
     () =>
@@ -367,15 +483,72 @@ export default function WorkspaceNavigation({ modules, home }) {
         </div>
 
         <div className="ws-topbar-actions">
-          <button
-            type="button"
-            className="ws-bell-btn"
-            aria-label="Quick module shortcuts"
-            title="Active module menu"
-            onClick={() => activeModule && hasChildren(activeModule) && toggleModule(activeModule)}
-          >
-            <Bell size={18} strokeWidth={1.9} />
-          </button>
+          <div className="ws-bell-wrap" ref={notifContainerRef}>
+            <button
+              type="button"
+              className="ws-bell-btn"
+              aria-label="Notifications"
+              aria-expanded={showNotifications}
+              title="Notifications"
+              onClick={() => setShowNotifications((prev) => !prev)}
+            >
+              <Bell size={18} strokeWidth={1.9} />
+              {urgentAlertCount > 0 && (
+                <span className="ws-bell-badge" aria-label={`${urgentAlertCount} subscription alert`}>
+                  {urgentAlertCount}
+                </span>
+              )}
+            </button>
+
+            {showNotifications && (
+              <div className="ws-notif-popover" role="dialog" aria-label="Notifications">
+                <div className="ws-notif-header">
+                  <strong>Notifications</strong>
+                  {isHospitalAdmin && urgentAlertCount > 0 && (
+                    <span className="ws-notif-count">{urgentAlertCount} Alert</span>
+                  )}
+                </div>
+
+                {adminNotifications.length > 0 ? (
+                  <div className="ws-notif-list">
+                    {adminNotifications.map((item) => (
+                      <div
+                        key={item.id}
+                        className={`ws-notif-item ${item.tone === "warning" ? "is-warning" : "is-info"}`}
+                      >
+                        <div className="ws-notif-icon">
+                          {item.tone === "warning" ? (
+                            <ShieldAlert size={16} />
+                          ) : (
+                            <Clock size={16} />
+                          )}
+                        </div>
+                        <div className="ws-notif-body">
+                          <strong>{item.title}</strong>
+                          <p>{item.detail}</p>
+                          <button
+                            type="button"
+                            className="ws-notif-action"
+                            onClick={() => {
+                              setShowNotifications(false);
+                              navigate(item.actionPath);
+                            }}
+                          >
+                            {item.actionLabel} →
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="ws-notif-empty">
+                    <Sparkles size={18} color="#969696" />
+                    <p>No new notifications right now.</p>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
           <WorkspaceAccountMenu />
         </div>
       </header>

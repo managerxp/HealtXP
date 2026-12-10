@@ -1,9 +1,10 @@
 import { useAuth } from '../../../context/AuthContext';
-import { Navigate } from 'react-router-dom';
-import { Box, Spinner, Flex, Text } from '@chakra-ui/react';
+import { Navigate, useLocation } from 'react-router-dom';
+import { Spinner, Flex, Text } from '@chakra-ui/react';
 
-const ProtectedRoute = ({ children }) => {
-  const { isAuthenticated, loading } = useAuth();
+const ProtectedRoute = ({ children, allowWithoutSubscription = false }) => {
+  const { user, isAuthenticated, loading } = useAuth();
+  const location = useLocation();
 
   if (loading) {
     return (
@@ -12,18 +13,18 @@ const ProtectedRoute = ({ children }) => {
         alignItems="center"
         justifyContent="center"
         flexDirection="column"
-        bg="medical.50"
+        bg="#F1F1F1"
       >
         <Spinner
           thickness="4px"
           speed="0.65s"
           emptyColor="gray.200"
-          color="medical.500"
+          color="#111111"
           size="xl"
           mb={4}
         />
-        <Text color="medical.600" fontSize="lg">
-          Loading EMR System...
+        <Text color="#161616" fontSize="lg">
+          Loading HealthXP Workspace...
         </Text>
       </Flex>
     );
@@ -31,6 +32,17 @@ const ProtectedRoute = ({ children }) => {
 
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
+  }
+
+  const isSuperAdmin = user?.role?.toLowerCase() === 'super admin';
+  if (
+    !allowWithoutSubscription &&
+    !isSuperAdmin &&
+    user &&
+    user.has_active_subscription === false &&
+    location.pathname !== '/select-plan'
+  ) {
+    return <Navigate to="/select-plan" replace />;
   }
 
   return children;

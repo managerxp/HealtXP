@@ -1,0 +1,667 @@
+import pool from "../../config/database.js";
+import { seedFreeTrialPlanIfEmpty } from "../../utils/plansSeed.js";
+
+const parseFeatures = (features) => {
+  if (Array.isArray(features)) return features.filter(Boolean).map(String);
+  if (typeof features === "string") {
+    try {
+      const parsed = JSON.parse(features);
+      if (Array.isArray(parsed)) return parsed.filter(Boolean).map(String);
+    } catch {
+      return features
+        .split(/[\n,]/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+    }
+  }
+  return [];
+};
+
+export const getHospitalSubscriptionState = async (db, hospitalId) => {
+  if (!hospitalId) {
+    return {
+      has_active_subscription: false,
+      active_subscription: null,
+      has_used_free_trial: false,
+      can_use_free_trial: true,
+    };
+  }
+
+  const [subRes, hospRes, trialRes] = await Promise.all([
+    db.query(
+      `SELECT
+         hs.*,
+         p.plan_code,
+         p.duration_days,
+         p.price,
+         p.currency,
+         p.features
+       FROM hospital_subscriptions hs
+       JOIN plans p ON p.plan_id = hs.plan_id
+       WHERE hs.hospital_id = $1
+         AND hs.status = 'active'
+         AND hs.ends_at > CURRENT_TIMESTAMP
+       ORDER BY hs.ends_at DESC, hs.subscription_id DESC
+       LIMIT 1`,
+      [hospitalId]
+    ),
+    db.query(
+      `SELECT COALESCE(has_used_free_trial, FALSE) AS has_used_free_trial
+       FROM hospital_info
+       WHERE hospital_id = $1`,
+      [hospitalId]
+    ),
+    db.query(
+      `SELECT 1 FROM hospital_subscriptions
+       WHERE hospital_id = $1 AND is_free_trial = TRUE
+       LIMIT 1`,
+      [hospitalId]
+    ),
+  ]);
+
+  const activeSubRaw = subRes.rows[0] || null;
+  let activeSub = null;
+  if (activeSubRaw) {
+    const nowMs = Date.now();
+    const endMs = new Date(activeSubRaw.ends_at).getTime();
+    const startMs = new Date(activeSubRaw.starts_at).getTime();
+    const msRemaining = Math.max(0, endMs - nowMs);
+    const daysRemaining = Math.max(0, Math.ceil(msRemaining / (1000 * 60 * 60 * 24)));
+    const totalDays = Math.max(
+      1,
+      parseInt(activeSubRaw.duration_days, 10) ||
+        Math.ceil((endMs - startMs) / (1000 * 60 * 60 * 24))
+    );
+    const elapsedDays = Math.min(totalDays, Math.max(0, totalDays - daysRemaining));
+    const isExpiringSoon = daysRemaining <= 7;
+
+    let expiryAlertMessage = null;
+    if (daysRemaining === 0) {
+      expiryAlertMessage = `Your ${activeSubRaw.plan_name} subscription expires today. Please renew or upgrade now.`;
+    } else if (daysRemaining === 1) {
+      expiryAlertMessage = `Only 1 day left on your ${activeSubRaw.plan_name} subscription.`;
+    } else if (daysRemaining <= 7) {
+      expiryAlertMessage = `Only ${daysRemaining} days remaining on your ${activeSubRaw.plan_name} subscription.`;
+    }
+
+    activeSub = {
+      ...activeSubRaw,
+      days_remaining: daysRemaining,
+      total_duration_days: totalDays,
+      elapsed_days: elapsedDays,
+      is_expiring_soon: isExpiringSoon,
+      expiry_alert_message: expiryAlertMessage,
+    };
+  }
+
+  const hasUsedFreeTrial =
+    Boolean(hospRes.rows[0]?.has_used_free_trial) || trialRes.rows.length > 0;
+
+  return {
+    has_active_subscription: Boolean(activeSub),
+    active_subscription: activeSub,
+    days_remaining: activeSub ? activeSub.days_remaining : 0,
+    is_expiring_soon: activeSub ? activeSub.is_expiring_soon : false,
+    expiry_alert_message: activeSub ? activeSub.expiry_alert_message : null,
+    has_used_free_trial: hasUsedFreeTrial,
+    can_use_free_trial: !hasUsedFreeTrial,
+  };
+};
+
+// Super Admin: Get all plans (auto-seeds 14-day Free Trial if empty)
+export const getAllPlans = async (req, res) => {
+  try {
+    await seedFreeTrialPlanIfEmpty(pool);
+
+    const result = await pool.query(`
+      SELECT
+        p.*,
+        COUNT(hs.subscription_id) FILTER (
+          WHERE hs.status = 'active' AND hs.ends_at > CURRENT_TIMESTAMP
+        )::int AS active_subscribers
+      FROM plans p
+      LEFT JOIN hospital_subscriptions hs ON hs.plan_id = p.plan_id
+      GROUP BY p.plan_id
+      ORDER BY p.is_free_trial DESC, p.price ASC, p.plan_id ASC
+    `);
+
+    return res.status(200).json({
+      success: true,
+      count: result.rows.length,
+      data: result.rows,
+    });
+  } catch (error) {
+    console.error("Error fetching all plans:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to fetch plans",
+      error: error.message,
+    });
+  }
+};
+
+// Hospital / Public: Get active plans (+ hospital eligibility if hospital_id provided)
+export const getActivePlans = async (req, res) => {
+  try {
+    await seedFreeTrialPlanIfEmpty(pool);
+
+    const hospId = req.query.hospital_id ? parseInt(req.query.hospital_id, 10) : null;
+
+    const plansRes = await pool.query(`
+      SELECT *
+      FROM plans
+      WHERE is_active = TRUE
+      ORDER BY is_free_trial DESC, price ASC, plan_id ASC
+    `);
+
+    let eligibility = null;
+    if (hospId && !isNaN(hospId)) {
+      eligibility = await getHospitalSubscriptionState(pool, hospId);
+    }
+
+    return res.status(200).json({
+      success: true,
+      count: plansRes.rows.length,
+      data: plansRes.rows,
+      eligibility,
+    });
+  } catch (error) {
+    console.error("Error fetching active plans:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to fetch active plans",
+      error: error.message,
+    });
+  }
+};
+
+// Super Admin: Create new plan (Premium, Extreme, etc.)
+export const createPlan = async (req, res) => {
+  try {
+    const {
+      plan_name,
+      plan_code,
+      description,
+      price = 0,
+      currency = "INR",
+      duration_days = 30,
+      is_free_trial = false,
+      max_users = null,
+      features = [],
+      is_active = true,
+    } = req.body;
+
+    if (!plan_name || !plan_name.trim()) {
+      return res.status(400).json({
+        success: false,
+        message: "Plan name is required",
+      });
+    }
+
+    const duration = parseInt(duration_days, 10);
+    if (isNaN(duration) || duration <= 0) {
+      return res.status(400).json({
+        success: false,
+        message: "Duration days must be a positive number",
+      });
+    }
+
+    const numericPrice = parseFloat(price);
+    if (isNaN(numericPrice) || numericPrice < 0) {
+      return res.status(400).json({
+        success: false,
+        message: "Price cannot be negative",
+      });
+    }
+
+    const generatedCode =
+      (plan_code && plan_code.trim()) ||
+      plan_name
+        .trim()
+        .toUpperCase()
+        .replace(/[^A-Z0-9]+/g, "_")
+        .replace(/^_|_$/g, "");
+
+    const parsedFeatures = parseFeatures(features);
+    const maxUsersVal =
+      max_users !== null && max_users !== "" && !isNaN(parseInt(max_users, 10))
+        ? parseInt(max_users, 10)
+        : null;
+
+    const result = await pool.query(
+      `INSERT INTO plans (
+        plan_name, plan_code, description, price, currency,
+        duration_days, is_free_trial, max_users, features, is_active
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb, $10)
+      RETURNING *`,
+      [
+        plan_name.trim(),
+        generatedCode,
+        description?.trim() || null,
+        Boolean(is_free_trial) ? 0 : numericPrice,
+        (currency || "INR").toUpperCase(),
+        duration,
+        Boolean(is_free_trial),
+        maxUsersVal,
+        JSON.stringify(parsedFeatures),
+        Boolean(is_active),
+      ]
+    );
+
+    return res.status(201).json({
+      success: true,
+      message: "Plan created successfully",
+      data: result.rows[0],
+    });
+  } catch (error) {
+    console.error("Error creating plan:", error);
+    if (error.code === "23505") {
+      return res.status(409).json({
+        success: false,
+        message: "A plan with this name or code already exists",
+      });
+    }
+    return res.status(500).json({
+      success: false,
+      message: "Failed to create plan",
+      error: error.message,
+    });
+  }
+};
+
+// Super Admin: Update existing plan
+export const updatePlan = async (req, res) => {
+  try {
+    const { plan_id } = req.params;
+    const {
+      plan_name,
+      plan_code,
+      description,
+      price,
+      currency,
+      duration_days,
+      is_free_trial,
+      max_users,
+      features,
+      is_active,
+    } = req.body;
+
+    if (!plan_name || !plan_name.trim()) {
+      return res.status(400).json({
+        success: false,
+        message: "Plan name is required",
+      });
+    }
+
+    const duration = parseInt(duration_days, 10);
+    if (isNaN(duration) || duration <= 0) {
+      return res.status(400).json({
+        success: false,
+        message: "Duration days must be a positive number",
+      });
+    }
+
+    const numericPrice = parseFloat(price ?? 0);
+    const generatedCode =
+      (plan_code && plan_code.trim()) ||
+      plan_name
+        .trim()
+        .toUpperCase()
+        .replace(/[^A-Z0-9]+/g, "_")
+        .replace(/^_|_$/g, "");
+
+    const parsedFeatures = parseFeatures(features);
+    const maxUsersVal =
+      max_users !== null && max_users !== "" && !isNaN(parseInt(max_users, 10))
+        ? parseInt(max_users, 10)
+        : null;
+
+    const result = await pool.query(
+      `UPDATE plans
+       SET plan_name = $1,
+           plan_code = $2,
+           description = $3,
+           price = $4,
+           currency = $5,
+           duration_days = $6,
+           is_free_trial = $7,
+           max_users = $8,
+           features = $9::jsonb,
+           is_active = COALESCE($10, is_active),
+           updated_at = CURRENT_TIMESTAMP
+       WHERE plan_id = $11
+       RETURNING *`,
+      [
+        plan_name.trim(),
+        generatedCode,
+        description?.trim() || null,
+        Boolean(is_free_trial) ? 0 : numericPrice,
+        (currency || "INR").toUpperCase(),
+        duration,
+        Boolean(is_free_trial),
+        maxUsersVal,
+        JSON.stringify(parsedFeatures),
+        typeof is_active === "boolean" ? is_active : null,
+        plan_id,
+      ]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({
+        success: false,
+        message: "Plan not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Plan updated successfully",
+      data: result.rows[0],
+    });
+  } catch (error) {
+    console.error("Error updating plan:", error);
+    if (error.code === "23505") {
+      return res.status(409).json({
+        success: false,
+        message: "A plan with this name or code already exists",
+      });
+    }
+    return res.status(500).json({
+      success: false,
+      message: "Failed to update plan",
+      error: error.message,
+    });
+  }
+};
+
+// Super Admin: Toggle active status
+export const togglePlanStatus = async (req, res) => {
+  try {
+    const { plan_id } = req.params;
+    const { is_active } = req.body;
+
+    if (typeof is_active !== "boolean") {
+      return res.status(400).json({
+        success: false,
+        message: "is_active boolean is required",
+      });
+    }
+
+    const result = await pool.query(
+      `UPDATE plans
+       SET is_active = $1, updated_at = CURRENT_TIMESTAMP
+       WHERE plan_id = $2
+       RETURNING *`,
+      [is_active, plan_id]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({
+        success: false,
+        message: "Plan not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: `Plan ${is_active ? "activated" : "deactivated"}`,
+      data: result.rows[0],
+    });
+  } catch (error) {
+    console.error("Error toggling plan status:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to toggle plan status",
+      error: error.message,
+    });
+  }
+};
+
+// Super Admin: Delete plan (if not used in subscriptions)
+export const deletePlan = async (req, res) => {
+  try {
+    const { plan_id } = req.params;
+    const usage = await pool.query(
+      `SELECT COUNT(*)::int AS cnt FROM hospital_subscriptions WHERE plan_id = $1`,
+      [plan_id]
+    );
+    if (usage.rows[0].cnt > 0) {
+      return res.status(409).json({
+        success: false,
+        message: `Cannot delete plan with ${usage.rows[0].cnt} hospital subscription record(s). Deactivate it instead.`,
+      });
+    }
+
+    const result = await pool.query(
+      `DELETE FROM plans WHERE plan_id = $1 RETURNING *`,
+      [plan_id]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({
+        success: false,
+        message: "Plan not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Plan deleted successfully",
+    });
+  } catch (error) {
+    console.error("Error deleting plan:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to delete plan",
+      error: error.message,
+    });
+  }
+};
+
+// Get a hospital's current subscription & free-trial eligibility + history
+export const getHospitalSubscription = async (req, res) => {
+  try {
+    const hospId = parseInt(req.params.hospital_id, 10);
+    if (isNaN(hospId)) {
+      return res.status(400).json({
+        success: false,
+        message: "Valid hospital_id is required",
+      });
+    }
+
+    const [state, historyRes] = await Promise.all([
+      getHospitalSubscriptionState(pool, hospId),
+      pool.query(
+        `SELECT hs.*, p.plan_code, p.duration_days, p.currency
+         FROM hospital_subscriptions hs
+         JOIN plans p ON p.plan_id = hs.plan_id
+         WHERE hs.hospital_id = $1
+         ORDER BY hs.created_at DESC, hs.subscription_id DESC`,
+        [hospId]
+      ),
+    ]);
+
+    return res.status(200).json({
+      success: true,
+      data: {
+        ...state,
+        history: historyRes.rows,
+      },
+    });
+  } catch (error) {
+    console.error("Error fetching hospital subscription:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to fetch hospital subscription",
+      error: error.message,
+    });
+  }
+};
+
+// Subscribe a hospital to a plan (enforces single-use Free Trial & 1 active subscription at a time)
+export const subscribeHospitalToPlan = async (req, res) => {
+  const client = await pool.connect();
+  try {
+    const { hospital_id, plan_id } = req.body;
+    const hospId = parseInt(hospital_id, 10);
+    const planId = parseInt(plan_id, 10);
+
+    if (isNaN(hospId) || isNaN(planId)) {
+      return res.status(400).json({
+        success: false,
+        message: "Valid hospital_id and plan_id are required",
+      });
+    }
+
+    await client.query("BEGIN");
+
+    const hospRes = await client.query(
+      `SELECT hospital_id, hospital_name, COALESCE(has_used_free_trial, FALSE) AS has_used_free_trial
+       FROM hospital_info
+       WHERE hospital_id = $1
+       FOR UPDATE`,
+      [hospId]
+    );
+    if (hospRes.rows.length === 0) {
+      await client.query("ROLLBACK");
+      return res.status(404).json({
+        success: false,
+        message: "Hospital not found",
+      });
+    }
+
+    const planRes = await client.query(
+      `SELECT * FROM plans WHERE plan_id = $1 AND is_active = TRUE`,
+      [planId]
+    );
+    if (planRes.rows.length === 0) {
+      await client.query("ROLLBACK");
+      return res.status(404).json({
+        success: false,
+        message: "Selected plan not found or inactive",
+      });
+    }
+
+    const hospital = hospRes.rows[0];
+    const plan = planRes.rows[0];
+
+    // Enforce one-time Free Trial rule per hospital
+    if (plan.is_free_trial) {
+      const priorTrialRes = await client.query(
+        `SELECT subscription_id FROM hospital_subscriptions
+         WHERE hospital_id = $1 AND is_free_trial = TRUE
+         LIMIT 1`,
+        [hospId]
+      );
+
+      if (hospital.has_used_free_trial || priorTrialRes.rows.length > 0) {
+        await client.query("ROLLBACK");
+        return res.status(409).json({
+          success: false,
+          message:
+            "Free trial has already been claimed by this hospital. Each hospital can only use the free trial once.",
+        });
+      }
+    }
+
+    // Deactivate/replace any previous active subscription so only one is active at a time
+    await client.query(
+      `UPDATE hospital_subscriptions
+       SET status = 'replaced', updated_at = CURRENT_TIMESTAMP
+       WHERE hospital_id = $1 AND status = 'active'`,
+      [hospId]
+    );
+
+    const durationDays = parseInt(plan.duration_days, 10) || 14;
+    const subInsert = await client.query(
+      `INSERT INTO hospital_subscriptions (
+        hospital_id, plan_id, plan_name, is_free_trial, status,
+        starts_at, ends_at, amount_paid, created_at, updated_at
+      ) VALUES (
+        $1, $2, $3, $4, 'active',
+        CURRENT_TIMESTAMP,
+        CURRENT_TIMESTAMP + ($5 || ' days')::interval,
+        $6,
+        CURRENT_TIMESTAMP,
+        CURRENT_TIMESTAMP
+      )
+      RETURNING *`,
+      [
+        hospId,
+        plan.plan_id,
+        plan.plan_name,
+        Boolean(plan.is_free_trial),
+        durationDays,
+        Boolean(plan.is_free_trial) ? 0 : plan.price || 0,
+      ]
+    );
+
+    if (plan.is_free_trial) {
+      await client.query(
+        `UPDATE hospital_info
+         SET has_used_free_trial = TRUE, date_updated = CURRENT_TIMESTAMP
+         WHERE hospital_id = $1`,
+        [hospId]
+      );
+    }
+
+    await client.query("COMMIT");
+
+    const updatedState = await getHospitalSubscriptionState(pool, hospId);
+
+    return res.status(201).json({
+      success: true,
+      message: `${plan.plan_name} plan activated for ${hospital.hospital_name}`,
+      data: {
+        subscription: subInsert.rows[0],
+        ...updatedState,
+      },
+    });
+  } catch (error) {
+    await client.query("ROLLBACK");
+    console.error("Error subscribing hospital to plan:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to activate plan",
+      error: error.message,
+    });
+  }
+};
+
+// Super Admin: List all hospital subscriptions
+export const getAllSubscriptions = async (req, res) => {
+  try {
+    const result = await pool.query(`
+      SELECT
+        hs.*,
+        h.hospital_name,
+        h.email AS hospital_email,
+        h.has_used_free_trial,
+        p.plan_code,
+        p.duration_days,
+        p.currency,
+        GREATEST(0, CEIL(EXTRACT(EPOCH FROM (hs.ends_at - CURRENT_TIMESTAMP)) / 86400))::int AS days_remaining,
+        CASE
+          WHEN hs.status = 'active' AND hs.ends_at <= CURRENT_TIMESTAMP THEN 'expired'
+          ELSE hs.status
+        END AS effective_status
+      FROM hospital_subscriptions hs
+      JOIN hospital_info h ON h.hospital_id = hs.hospital_id
+      JOIN plans p ON p.plan_id = hs.plan_id
+      ORDER BY hs.created_at DESC, hs.subscription_id DESC
+    `);
+
+    return res.status(200).json({
+      success: true,
+      count: result.rows.length,
+      data: result.rows,
+    });
+  } catch (error) {
+    console.error("Error fetching all subscriptions:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to fetch subscriptions",
+      error: error.message,
+    });
+  }
+};

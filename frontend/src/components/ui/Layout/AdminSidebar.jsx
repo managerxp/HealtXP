@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import React from "react";
+import { Link } from "react-router-dom";
 import {
   Box,
   VStack,
@@ -85,6 +85,11 @@ const AdminSidebarContent = ({ activeTab, onTabChange, onLogout }) => {
       path: "/hospital-info",
       label: "Hospital Info",
       icon: FaInfoCircle,
+    },
+    {
+      path: "/admin-plans",
+      label: "Plans",
+      icon: FaPrint,
     },
     {
       path: "/customization/print-templates",

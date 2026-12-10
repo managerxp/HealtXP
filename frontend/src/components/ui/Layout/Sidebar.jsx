@@ -14,7 +14,9 @@ export default function HospitalWorkspace({ children }) {
     .split(",")
     .map((r) => r.trim())
     .filter(Boolean);
-  const isAdmin = user?.is_admin === true || roleTokens.includes("admin");
+  const isSuperAdmin = roleTokens.includes("super admin");
+  const isAdmin =
+    !isSuperAdmin && (user?.is_admin === true || roleTokens.includes("admin"));
   /* ── Fetch tab access ───────────────────────────────────────────── */
   useEffect(() => {
     const run = async () => {
@@ -435,6 +437,16 @@ export default function HospitalWorkspace({ children }) {
         },
       ],
     },
+    ...(isAdmin
+      ? [
+          {
+            tab_code: "MY_PLAN",
+            path: "/my-plan",
+            label: "My Plan",
+            section: "facility",
+          },
+        ]
+      : []),
    
   ];
 

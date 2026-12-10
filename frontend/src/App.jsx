@@ -402,6 +402,9 @@ import MyPayslipPage      from "./modules/HRModule/Payroll/MyPayslipPage.jsx";
 import HRReportsPage      from "./modules/HRModule/Reports/HRReportsPage.jsx";
 import LeaveReportPage    from "./modules/HRModule/Reports/LeaveReportPage.jsx";
 import AdminPage from "./pages/AdminDashboard.jsx";
+import AdminPlans from "./pages/AdminPlans.jsx";
+import SelectPlan from "./pages/SelectPlan.jsx";
+import MyPlan from "./pages/MyPlan.jsx";
 import LeaveTypeManagement from "./modules/HRModule/Leave/LeaveTypeManagement.jsx";
 import LeaveCreditManagement from "./modules/HRModule/Leave/LeaveCreditManagement.jsx";
 import LeaveApplicationManagement from "./modules/HRModule/Leave/LeaveApplicationManagement.jsx";
@@ -4249,7 +4252,36 @@ function App() {
                     <AdminPage/>
                 </ProtectedRoute>
               }
-            /> 
+            />
+
+            <Route
+              path="/admin-plans"
+              element={
+                <ProtectedRoute>
+                    <AdminPlans />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/select-plan"
+              element={
+                <ProtectedRoute allowWithoutSubscription>
+                  <SelectPlan />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/my-plan"
+              element={
+                <ProtectedRoute>
+                  <Layout>
+                    <MyPlan />
+                  </Layout>
+                </ProtectedRoute>
+              }
+            />
 
             <Route
               path="/leave-type"
