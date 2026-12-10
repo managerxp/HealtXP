@@ -85,18 +85,27 @@ export function EmpBankDetailsInfo() {
         submitData.append("signature", payload.signatureUrl);
       }
 
-      await employeeAPI.createEmployee(submitData);
+      const response = await employeeAPI.createEmployee(submitData);
+      const createdEmp =
+        response?.data?.data ||
+        response?.data?.employee ||
+        response?.data;
+      const newEmpId = createdEmp?.employee_id;
 
       toast({
         title: "Employee Registered",
-        description: "Employee record created successfully.",
+        description: newEmpId
+          ? "Employee record created. Now configure RBAC tab access."
+          : "Employee record created successfully.",
         status: "success",
-        duration: 3000,
+        duration: 3500,
         isClosable: true,
       });
 
-      navigate("/employees");
       resetForm();
+      navigate(
+        newEmpId ? `/tab-access/create?employee_id=${newEmpId}` : "/tab-access/create"
+      );
     } catch (error) {
       console.error("Error creating Employee:", error);
       toast({

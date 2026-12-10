@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import {
   Box,
   Card,
@@ -14,12 +14,10 @@ import {
   FormLabel,
   Select,
   Input,
-  Switch,
   Badge,
   Checkbox,
   CheckboxGroup,
   Flex,
-  Spacer,
   Alert,
   AlertIcon,
   Spinner,
@@ -34,14 +32,12 @@ import {
   StepTitle,
   StepDescription,
   useSteps,
-  Divider,
   Wrap,
   WrapItem,
   Tag,
   TagLabel,
   TagCloseButton,
   Container,
-  Tooltip,
   Stat,
   StatLabel,
   StatNumber,
@@ -49,16 +45,14 @@ import {
 } from "@chakra-ui/react";
 import {
   FaArrowLeft,
-  FaSave,
   FaUser,
   FaUsers,
   FaCheck,
-  FaTimes,
-  FaLock,
   FaUndo,
   FaPlusCircle,
   FaMinusCircle,
   FaSyncAlt,
+  FaMagic,
 } from "react-icons/fa";
 import { Link as RouterLink, useNavigate, useSearchParams } from "react-router-dom";
 import axios from "axios";
@@ -89,8 +83,10 @@ const CreateTabAccess = () => {
   const [selectedRoleEmployees, setSelectedRoleEmployees] = useState([]);
   const [selectedTabs, setSelectedTabs] = useState([]);
   const [assignedTabs, setAssignedTabs] = useState({}); // emp_id -> array of active tab_ids
-  const [roleAssignedTabs, setRoleAssignedTabs] = useState([]); // array of active tab_ids for role
+  const [roleAssignedTabs, setRoleAssignedTabs] = useState(null); // array of active tab_ids for role once loaded
   const [loadingAssignedTabs, setLoadingAssignedTabs] = useState(false);
+  const [tabSearch, setTabSearch] = useState("");
+  const hydratedKeyRef = useRef("");
 
   const [employees, setEmployees] = useState([]);
   const [roles, setRoles] = useState([]);
@@ -102,12 +98,6 @@ const CreateTabAccess = () => {
   const [rolesLoading, setRolesLoading] = useState(false);
   const [roleEmployeesLoading, setRoleEmployeesLoading] = useState(false);
 
-  const [formData, setFormData] = useState({
-    started_at: new Date().toISOString().slice(0, 16),
-    ended_at: "",
-    is_active: true,
-  });
-
   const API_BASE_URL =
     import.meta.env.VITE_API_URL || "http://localhost:6100/api";
   const toast = useToast();
@@ -118,21 +108,18 @@ const CreateTabAccess = () => {
       const response = await axios.get(`${API_BASE_URL}/employees`, {
         params: { hospital_id },
       });
-      if (response.data.message === "Employees Retrieved Successfully!") {
-        const emps = response.data.employees || [];
-        setEmployees(emps);
+      const emps = response.data?.employees || response.data?.data || [];
+      setEmployees(emps);
 
-        // If preselected via URL query param, auto-select
-        if (preselectedEmpId) {
-          const matched = emps.find(
-            (e) => e.employee_id.toString() === preselectedEmpId.toString()
-          );
-          if (matched) {
-            setSelectedEmployee(matched);
-            setAssignmentMode("individual");
-            setActiveStep(2);
-            fetchAssignedTabsForEmployee(matched.employee_id);
-          }
+      if (preselectedEmpId) {
+        const matched = emps.find(
+          (e) => e.employee_id.toString() === preselectedEmpId.toString()
+        );
+        if (matched) {
+          hydratedKeyRef.current = "";
+          setSelectedEmployee(matched);
+          setAssignmentMode("individual");
+          setActiveStep(2);
         }
       }
     } catch (error) {
@@ -146,9 +133,8 @@ const CreateTabAccess = () => {
       const response = await axios.get(`${API_BASE_URL}/roles`, {
         params: { hospital_id },
       });
-      if (response.data.message === "Roles Retrieved Successfully") {
-        setRoles(response.data.roles.filter((role) => role.is_active));
-      }
+      const list = response.data?.roles || response.data?.data || [];
+      setRoles(list.filter((role) => role.is_active !== false));
     } catch (error) {
       console.error("Failed to fetch roles:", error);
     } finally {
@@ -255,27 +241,21 @@ const CreateTabAccess = () => {
     if (!roleName) return;
     try {
       setLoadingAssignedTabs(true);
-      const response = await axios.get(`${API_BASE_URL}/tab-access/role/${roleName}`);
+      const response = await axios.get(
+        `${API_BASE_URL}/tab-access/role/${encodeURIComponent(roleName)}`,
+        { params: { hospital_id } }
+      );
       if (response.data.success && response.data.data) {
         const tabIds = response.data.data
           .filter((t) => t.is_active)
           .map((t) => t.tab_id);
         setRoleAssignedTabs(tabIds);
-
-        if (tabMaster.length > 0) {
-          const initialSelected = tabMaster.filter((t) =>
-            tabIds.includes(t.tab_id)
-          );
-          setSelectedTabs(initialSelected);
-        }
       } else {
         setRoleAssignedTabs([]);
-        setSelectedTabs([]);
       }
     } catch (error) {
       console.error("Failed to fetch assigned tabs for role:", error);
       setRoleAssignedTabs([]);
-      setSelectedTabs([]);
     } finally {
       setLoadingAssignedTabs(false);
     }
@@ -317,18 +297,69 @@ const CreateTabAccess = () => {
     }
   };
 
-  // Keep selectedTabs in sync once tabMaster loads
+  // Hydrate selectedTabs cleanly once tabMaster & target permissions finish loading
   useEffect(() => {
-    if (tabMaster.length > 0 && selectedEmployee) {
-      const currentAssigned = assignedTabs[selectedEmployee.employee_id] || [];
-      if (selectedTabs.length === 0 && currentAssigned.length > 0) {
-        const initialSelected = tabMaster.filter((t) =>
-          currentAssigned.includes(t.tab_id)
-        );
-        setSelectedTabs(initialSelected);
-      }
+    if (tabMaster.length === 0) return;
+    if (assignmentMode === "individual" && selectedEmployee) {
+      const empId = selectedEmployee.employee_id;
+      if (!Object.prototype.hasOwnProperty.call(assignedTabs, empId)) return;
+      const key = `individual:${empId}`;
+      if (hydratedKeyRef.current === key) return;
+      hydratedKeyRef.current = key;
+      const currentAssigned = assignedTabs[empId] || [];
+      setSelectedTabs(tabMaster.filter((t) => currentAssigned.includes(t.tab_id)));
+    } else if (assignmentMode === "role-based" && selectedRole && roleAssignedTabs !== null) {
+      const key = `role:${selectedRole}`;
+      if (hydratedKeyRef.current === key) return;
+      hydratedKeyRef.current = key;
+      setSelectedTabs(tabMaster.filter((t) => roleAssignedTabs.includes(t.tab_id)));
     }
-  }, [tabMaster, assignedTabs, selectedEmployee]);
+  }, [tabMaster, assignedTabs, roleAssignedTabs, selectedEmployee, selectedRole, assignmentMode]);
+
+  // Apply role default tabs as a quick preset for an individual employee
+  const handleApplyRoleDefaults = async () => {
+    if (!selectedEmployee?.role) return;
+    const primaryRole = selectedEmployee.role.split(",")[0].trim();
+    if (!primaryRole) return;
+    try {
+      const res = await axios.get(
+        `${API_BASE_URL}/tab-access/role/${encodeURIComponent(primaryRole)}`,
+        { params: { hospital_id } }
+      );
+      const roleIds = (res.data?.data || [])
+        .filter((t) => t.is_active)
+        .map((t) => t.tab_id);
+      if (roleIds.length === 0) {
+        toast({
+          title: "No Role Preset Configured",
+          description: `Role "${primaryRole}" has no saved role tabs yet. Select tabs below manually.`,
+          status: "info",
+          duration: 3000,
+          isClosable: true,
+        });
+        return;
+      }
+      const nextIds = Array.from(
+        new Set([...selectedTabs.map((t) => t.tab_id), ...roleIds])
+      );
+      setSelectedTabs(tabMaster.filter((t) => nextIds.includes(t.tab_id)));
+      toast({
+        title: "Role Defaults Applied",
+        description: `Applied ${roleIds.length} tabs from role "${primaryRole}".`,
+        status: "success",
+        duration: 2500,
+        isClosable: true,
+      });
+    } catch (err) {
+      toast({
+        title: "Could not load role defaults",
+        description: err.message,
+        status: "error",
+        duration: 3000,
+        isClosable: true,
+      });
+    }
+  };
 
   // Get currently saved tabs for current target (employee or role)
   const getAlreadyAssignedTabs = () => {
@@ -336,7 +367,7 @@ const CreateTabAccess = () => {
       if (!selectedEmployee) return [];
       return assignedTabs[selectedEmployee.employee_id] || [];
     } else {
-      if (roleAssignedTabs.length > 0) {
+      if (Array.isArray(roleAssignedTabs) && roleAssignedTabs.length > 0) {
         return roleAssignedTabs;
       }
       const employeeIds = selectedRoleEmployees.map((emp) => emp.employee_id);
@@ -349,6 +380,23 @@ const CreateTabAccess = () => {
       return Array.from(allAssignedTabs);
     }
   };
+
+  const filteredTabsBySection = useMemo(() => {
+    const q = tabSearch.trim().toLowerCase();
+    if (!q) return tabsBySection;
+    return tabsBySection
+      .map((sec) => ({
+        ...sec,
+        tabs: (sec.tabs || []).filter(
+          (t) =>
+            (t.tab_name || "").toLowerCase().includes(q) ||
+            (t.tab_code || "").toLowerCase().includes(q) ||
+            (t.tab_routes || "").toLowerCase().includes(q) ||
+            (sec.section_name || "").toLowerCase().includes(q)
+        ),
+      }))
+      .filter((sec) => sec.tabs.length > 0);
+  }, [tabsBySection, tabSearch]);
 
   const isTabAlreadyAssigned = (tabId) => {
     const list = getAlreadyAssignedTabs();
@@ -377,12 +425,14 @@ const CreateTabAccess = () => {
   }, []);
 
   useEffect(() => {
+    hydratedKeyRef.current = "";
     if (selectedRole) {
+      setRoleAssignedTabs(null);
       fetchEmployeesByRole(selectedRole);
       fetchAssignedTabsForRole(selectedRole);
     } else {
       setRoleEmployees([]);
-      setRoleAssignedTabs([]);
+      setRoleAssignedTabs(null);
     }
   }, [selectedRole]);
 
@@ -400,6 +450,7 @@ const CreateTabAccess = () => {
   }, [selectedRoleEmployees, assignmentMode]);
 
   const handleModeSelect = (mode) => {
+    hydratedKeyRef.current = "";
     setAssignmentMode(mode);
     setActiveStep(1);
     setSelectedEmployee(null);
@@ -407,17 +458,16 @@ const CreateTabAccess = () => {
     setSelectedRoleEmployees([]);
     setSelectedTabs([]);
     setAssignedTabs({});
-    setRoleAssignedTabs([]);
+    setRoleAssignedTabs(null);
   };
 
   const handleEmployeeSelect = (employeeId) => {
+    hydratedKeyRef.current = "";
     const employee = employees.find(
       (emp) => emp.employee_id.toString() === employeeId,
     );
     setSelectedEmployee(employee);
-    if (employee) {
-      fetchAssignedTabsForEmployee(employee.employee_id);
-    } else {
+    if (!employee) {
       setSelectedTabs([]);
     }
   };
@@ -441,13 +491,6 @@ const CreateTabAccess = () => {
       (tab) => tab.tab_id.toString() !== tabId.toString(),
     );
     setSelectedTabs(updatedTabs);
-  };
-
-  const removeEmployee = (employeeId) => {
-    const updatedEmployees = selectedRoleEmployees.filter(
-      (emp) => emp.employee_id.toString() !== employeeId.toString(),
-    );
-    setSelectedRoleEmployees(updatedEmployees);
   };
 
   const selectAllEmployees = () => {
@@ -826,7 +869,19 @@ const CreateTabAccess = () => {
                 </Heading>
               </Box>
 
-              <HStack spacing={2}>
+              <HStack spacing={2} wrap="wrap">
+                {assignmentMode === "individual" && selectedEmployee?.role && (
+                  <Button
+                    size="sm"
+                    leftIcon={<FaMagic />}
+                    variant="outline"
+                    colorScheme="purple"
+                    onClick={handleApplyRoleDefaults}
+                    isDisabled={loadingAssignedTabs}
+                  >
+                    Apply {selectedEmployee.role.split(",")[0].trim()} Defaults
+                  </Button>
+                )}
                 <Button
                   size="sm"
                   leftIcon={<FaUndo />}
@@ -854,6 +909,16 @@ const CreateTabAccess = () => {
                   isDisabled={loadingAssignedTabs}
                 >
                   Clear All
+                </Button>
+                <Button
+                  size="sm"
+                  leftIcon={<FaSyncAlt />}
+                  colorScheme="green"
+                  onClick={handleSubmit}
+                  isLoading={loading}
+                  isDisabled={loadingAssignedTabs}
+                >
+                  Save Access Now ({selectedTabs.length})
                 </Button>
               </HStack>
             </Flex>
@@ -940,10 +1005,21 @@ const CreateTabAccess = () => {
               </Box>
             )}
 
-            {/* Tabs Accordion */}
-            <Text fontSize="sm" color="gray.600">
-              Check boxes to grant tab access. Uncheck boxes to revoke tab access:
-            </Text>
+            {/* Search + Tabs Accordion */}
+            <Flex justify="space-between" align="center" gap={3} wrap="wrap">
+              <Text fontSize="sm" color="gray.600">
+                Check boxes to grant tab access. Uncheck boxes to revoke tab access:
+              </Text>
+              <Input
+                value={tabSearch}
+                onChange={(e) => setTabSearch(e.target.value)}
+                placeholder="Search tabs, codes, routes, or category..."
+                maxW={{ base: "100%", md: "320px" }}
+                size="sm"
+                bg="white"
+                borderRadius="full"
+              />
+            </Flex>
 
             {loadingAssignedTabs ? (
               <Flex justify="center" py={8}>
@@ -952,7 +1028,7 @@ const CreateTabAccess = () => {
               </Flex>
             ) : (
               <TabAssignmentAccordion
-                tabsBySection={tabsBySection}
+                tabsBySection={filteredTabsBySection}
                 selectedTabs={selectedTabs}
                 handleTabSelect={handleTabSelect}
                 assignmentMode={assignmentMode}

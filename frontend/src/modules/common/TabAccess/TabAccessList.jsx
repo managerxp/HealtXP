@@ -51,7 +51,7 @@ import {
   FaTimes,
   FaLayerGroup,
 } from 'react-icons/fa';
-import { Link as RouterLink, useNavigate } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router-dom';
 import { format } from 'date-fns';
 import axios from 'axios';
 import { useAuth } from '../../../context/AuthContext';
@@ -59,7 +59,6 @@ import { useAuth } from '../../../context/AuthContext';
 const TabAccessList = () => {
   const { user } = useAuth();
   const hospital_id = user?.hospital_id || 1;
-  const navigate = useNavigate();
 
   const [tabAccessData, setTabAccessData] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -95,7 +94,7 @@ const TabAccessList = () => {
         page,
         limit: pagination.limit,
         ...Object.fromEntries(
-          Object.entries(filters).filter(([_, value]) => value !== '')
+          Object.entries(filters).filter((entry) => entry[1] !== '')
         ),
         hospital_id
       });
@@ -106,7 +105,7 @@ const TabAccessList = () => {
         setTabAccessData(response.data.data);
         setPagination(response.data.pagination);
       }
-    } catch (error) {
+    } catch {
       toast({
         title: 'Error',
         description: 'Failed to fetch tab access data',
@@ -124,9 +123,8 @@ const TabAccessList = () => {
       const response = await axios.get(`${API_BASE_URL}/employees`, {
         params: { hospital_id }
       });
-      if (response.data.message === "Employees Retrieved Successfully!") {
-        setEmployees(response.data.employees);
-      }
+      const list = response.data?.employees || response.data?.data || [];
+      setEmployees(list);
     } catch (error) {
       console.error('Failed to fetch employees:', error);
     }

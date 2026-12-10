@@ -4107,7 +4107,8 @@ CREATE TABLE IF NOT EXISTS asset_verification_log(
     ('Waste Management', 'WASTE', 27),
     ('Complaint Management', 'COMPLAINTS', 28),
     ('Feedback', 'FEEDBACK', 29),
-    ('Doctor Shifts', 'DOCTOR_SHIFTS', 30)
+    ('Doctor Shifts', 'DOCTOR_SHIFTS', 30),
+    ('Finance & Accounting', 'FINANCE', 31)
     ON CONFLICT (section_code)
     DO NOTHING
       `);
@@ -6537,6 +6538,16 @@ async function insertSpecializationsIfEmpty() {
   await insertIcd11CodesIfEmpty();
   await insertLoincCodesIfEmpty();
   // await insertSpecializationsIfEmpty();
+
+  try {
+    const { seedTabsIfEmpty } = await import("../utils/sidebarTabsSeed.js");
+    const seedRes = await seedTabsIfEmpty(pool);
+    if (!seedRes.skipped) {
+      console.log(`✅ Auto-seeded ${seedRes.inserted} sidebar tabs into tab_master`);
+    }
+  } catch (err) {
+    console.warn("⚠️  Warning in seedTabsIfEmpty:", err.message);
+  }
 
   console.log("✅ Database initialization completed!");
 })();

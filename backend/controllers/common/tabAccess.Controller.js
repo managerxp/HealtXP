@@ -19,8 +19,8 @@ export const createTabAccess = async (req, res) => {
 
     // Check if tab exists
     const tabCheck = await pool.query(
-      "SELECT tab_id, tab_code FROM tab_master WHERE tab_id = $1 AND (hospital_id = $2 OR hospital_id = 1)",
-      [tab_id, hospId]
+      "SELECT tab_id, tab_code FROM tab_master WHERE tab_id = $1",
+      [tab_id]
     );
     
     if (tabCheck.rows.length === 0) {
@@ -99,20 +99,21 @@ export const createTabAccess = async (req, res) => {
 // Edit existing tab access record
 export const editTabAccess = async (req, res) => {
   try {
-    const { access_id } = req.params;
+    const rawId = req.params.id || req.params.access_id;
+    const accessId = parseInt(rawId, 10);
     const { tab_id, emp_id, tab_code, started_at, ended_at, is_active } = req.body;
 
-    if (!access_id) {
+    if (!rawId || isNaN(accessId)) {
       return res.status(400).json({
         success: false,
-        message: "access_id is required"
+        message: "Valid access_id is required"
       });
     }
 
     // Check if record exists
     const existingRecord = await pool.query(
       "SELECT * FROM tab_access WHERE access_id = $1",
-      [access_id]
+      [accessId]
     );
 
     if (existingRecord.rows.length === 0) {
@@ -196,7 +197,7 @@ export const editTabAccess = async (req, res) => {
       });
     }
 
-    values.push(access_id);
+    values.push(accessId);
     const query = `
       UPDATE tab_access 
       SET ${updates.join(', ')}
@@ -293,13 +294,19 @@ export const displayTabAccess = async (req, res) => {
         ta.ended_at,
         ta.is_active,
         tm.tab_name,
-        tm.tab_code ,
+        tm.tab_code,
         tm.tab_routes,
+        ss.section_name,
+        ss.section_code,
         CONCAT(e.first_name, ' ', e.last_name) as employee_name,
+        e.role as employee_role,
+        e.designation as employee_designation,
+        e.department as employee_department,
         c.email_id as employee_email,
         e.employee_id as employee_code
       FROM tab_access ta
       LEFT JOIN tab_master tm ON ta.tab_id = tm.tab_id
+      LEFT JOIN sidebar_sections ss ON tm.section_id = ss.section_id
       LEFT JOIN employees e ON ta.emp_id = e.employee_id
       LEFT JOIN communication c ON e.contact_id = c.contact_id
       ${whereClause}
@@ -392,7 +399,11 @@ export const getTabAccessByEmployeeId = async (req, res) => {
 
     const emp = employeeCheck.rows[0];
     const hospId = emp.hospital_id || 1;
-    const isEmpAdmin = emp.role?.toLowerCase() === 'admin' || emp.is_admin === true;
+    const roleList = String(emp.role || '')
+      .split(',')
+      .map(r => r.trim().toLowerCase())
+      .filter(Boolean);
+    const isEmpAdmin = emp.is_admin === true || roleList.includes('admin');
 
     let rows = [];
 
@@ -410,10 +421,14 @@ export const getTabAccessByEmployeeId = async (req, res) => {
            tm.tab_name,
            tm.tab_code as master_tab_code,
            tm.tab_routes,
+           ss.section_id,
+           ss.section_name,
+           ss.section_code,
            'admin' as source
          FROM tab_master tm
+         LEFT JOIN sidebar_sections ss ON tm.section_id = ss.section_id
          WHERE tm.is_active = TRUE
-         ORDER BY tm.tab_id ASC`,
+         ORDER BY COALESCE(ss.display_order, 999), tm.tab_id ASC`,
         [employeeId]
       );
       rows = adminTabs.rows;
@@ -432,10 +447,14 @@ export const getTabAccessByEmployeeId = async (req, res) => {
             tm.tab_name,
             tm.tab_code as master_tab_code,
             tm.tab_routes,
+            ss.section_id,
+            ss.section_name,
+            ss.section_code,
             'individual' as source
           FROM tab_access ta
           JOIN tab_master tm ON ta.tab_id = tm.tab_id
-          WHERE ta.emp_id = $1 AND ta.is_active = TRUE
+          LEFT JOIN sidebar_sections ss ON tm.section_id = ss.section_id
+          WHERE ta.emp_id = $1 AND ta.is_active = TRUE AND tm.is_active = TRUE
         ),
         direct_all AS (
           SELECT tab_code FROM tab_access WHERE emp_id = $1
@@ -452,12 +471,17 @@ export const getTabAccessByEmployeeId = async (req, res) => {
             tm.tab_name,
             tm.tab_code as master_tab_code,
             tm.tab_routes,
+            ss.section_id,
+            ss.section_name,
+            ss.section_code,
             'role' as source
           FROM role_tab_access rta
           JOIN tab_master tm ON rta.tab_id = tm.tab_id
-          WHERE LOWER(rta.role_name) = LOWER($2)
-            AND (rta.hospital_id = $3 OR rta.hospital_id = 1)
+          LEFT JOIN sidebar_sections ss ON tm.section_id = ss.section_id
+          WHERE LOWER(rta.role_name) = ANY($2::text[])
+            AND (rta.hospital_id = $3 OR rta.hospital_id = 1 OR rta.hospital_id = (SELECT COALESCE(MIN(hospital_id), 1) FROM tab_master))
             AND rta.is_active = TRUE
+            AND tm.is_active = TRUE
         ),
         combined AS (
           SELECT * FROM direct_active
@@ -465,11 +489,11 @@ export const getTabAccessByEmployeeId = async (req, res) => {
           SELECT * FROM role_access
           WHERE tab_code NOT IN (SELECT tab_code FROM direct_all)
         )
-        SELECT * FROM combined
+        SELECT DISTINCT ON (tab_id) * FROM combined
         ORDER BY tab_id ASC;
       `;
 
-      const result = await pool.query(rbacQuery, [employeeId, emp.role || '', hospId]);
+      const result = await pool.query(rbacQuery, [employeeId, roleList, hospId]);
       rows = result.rows;
     }
     
@@ -772,17 +796,20 @@ export const syncEmployeeTabAccess = async (req, res) => {
       return res.status(404).json({ success: false, message: 'Employee not found' });
     }
     const hospId = empRes.rows[0].hospital_id || 1;
-    const roleName = empRes.rows[0].role || '';
+    const roleList = String(empRes.rows[0].role || '')
+      .split(',')
+      .map(r => r.trim().toLowerCase())
+      .filter(Boolean);
 
     // Master tabs map
     const masterRes = await client.query(`SELECT tab_id, tab_code FROM tab_master WHERE is_active = TRUE`);
     const masterMap = {};
     masterRes.rows.forEach(r => { masterMap[r.tab_id] = r.tab_code; });
 
-    // Active role tabs for this role
+    // Active role tabs for this employee's role(s)
     const roleTabsRes = await client.query(
-      `SELECT tab_id, tab_code FROM role_tab_access WHERE LOWER(role_name) = LOWER($1) AND is_active = TRUE`,
-      [roleName]
+      `SELECT tab_id, tab_code FROM role_tab_access WHERE LOWER(role_name) = ANY($1::text[]) AND (hospital_id = $2 OR hospital_id = 1 OR hospital_id = (SELECT COALESCE(MIN(hospital_id), 1) FROM tab_master)) AND is_active = TRUE`,
+      [roleList, hospId]
     );
     const roleTabMap = {};
     roleTabsRes.rows.forEach(r => { roleTabMap[r.tab_id] = r.tab_code; });

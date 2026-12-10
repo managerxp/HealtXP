@@ -9,7 +9,12 @@ export default function HospitalWorkspace({ children }) {
   const { user, employeeId, isAuthenticated } = useAuth();
   const [accessibleTabCodes, setAccessibleTabCodes] = useState([]);
   const [loading, setLoading] = useState(true);
-  const isAdmin = user?.role?.toLowerCase() === "admin" || user?.is_admin === true;
+  const roleTokens = String(user?.role || "")
+    .toLowerCase()
+    .split(",")
+    .map((r) => r.trim())
+    .filter(Boolean);
+  const isAdmin = user?.is_admin === true || roleTokens.includes("admin");
   /* ── Fetch tab access ───────────────────────────────────────────── */
   useEffect(() => {
     const run = async () => {
@@ -433,19 +438,24 @@ export default function HospitalWorkspace({ children }) {
    
   ];
 
-  /* ── Filter ─────────────────F────────────────────────────────────── */
+  /* ── Filter ──────────────────────────────────────────────────────── */
   const filterItems = (items) => {
     if (isAdmin) return items;
     if (loading || accessibleTabCodes.length === 0) return [];
-    return items
-      .filter((i) => {
-        if (accessibleTabCodes.includes(i.tab_code)) return true;
-        if (i.children) return filterItems(i.children).length > 0;
-        return false;
-      })
-      .map((i) =>
-        i.children ? { ...i, children: filterItems(i.children) } : i
-      );
+    return items.reduce((acc, item) => {
+      if (item.children) {
+        const matchedChildren = filterItems(item.children);
+        if (matchedChildren.length > 0) {
+          acc.push({ ...item, children: matchedChildren });
+        } else if (accessibleTabCodes.includes(item.tab_code)) {
+          // If module parent code is granted directly without individual child selections, allow its children
+          acc.push({ ...item, children: item.children });
+        }
+      } else if (accessibleTabCodes.includes(item.tab_code)) {
+        acc.push(item);
+      }
+      return acc;
+    }, []);
   };
 
   const modules = filterItems(menuItems)
