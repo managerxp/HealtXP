@@ -5,7 +5,7 @@ import {
   getLabLabelById,
   markLabelAsUsed,
   getAvailableLabLabels
-} from '../../controllers/Lab/labLableGeneration.controller.js';
+} from '../../controllers/Lab/labLableGeneration.Controller.js';
 
 const labLabelsRouter = express.Router();
 
