@@ -1,5 +1,6 @@
 import pool from "../../config/database.js";
 import bcrypt from 'bcrypt';
+import { sendHospitalOnboardingEmail } from "../../services/mailerService.js";
 
 export const createHospital = async (req, res) => {
   const client = await pool.connect(); // Use client for transaction
@@ -220,6 +221,19 @@ export const createHospital = async (req, res) => {
     `;
     
     const finalResult = await client.query(getHospitalQuery, [hospitalId]);
+
+    const recipientEmail =
+      email || finalResult.rows[0]?.admin_email || finalResult.rows[0]?.email;
+    if (recipientEmail) {
+      sendHospitalOnboardingEmail({
+        to: recipientEmail,
+        hospitalName: finalResult.rows[0]?.hospital_name || hospital_name,
+        adminName: `${admin_first_name || ""} ${admin_last_name || ""}`.trim(),
+        hospitalId,
+      }).catch((err) =>
+        console.error("Failed to send hospital onboarding email:", err.message)
+      );
+    }
 
     res.status(201).json({
       success: true,

@@ -68,7 +68,7 @@ const createTables = async () => {
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       )
-    `);
+  `);
 
     // Communication table
     await pool.query(`
@@ -88,7 +88,7 @@ const createTables = async () => {
         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         UNIQUE (hospital_id, phone_number)
       )
-    `);
+  `);
 
 
     // Employees table
@@ -117,7 +117,7 @@ const createTables = async () => {
         joining_date DATE,
         employment_type VARCHAR(20) DEFAULT 'full-time'
       )
-    `);
+  `);
 
     //employee_bank_details
     await pool.query(`
@@ -171,14 +171,14 @@ const createTables = async () => {
 
         CONSTRAINT unique_hospital_umr UNIQUE (hospital_id, umr_no)
       )
-    `);
+  `);
 
     // Ensure columns exist on already created tables
     await pool.query(`
       ALTER TABLE patients ADD COLUMN IF NOT EXISTS is_main_profile BOOLEAN DEFAULT TRUE;
       ALTER TABLE patients ADD COLUMN IF NOT EXISTS relationship VARCHAR(50) DEFAULT 'self';
       ALTER TABLE patients ADD COLUMN IF NOT EXISTS parent_patient_id INTEGER REFERENCES patients(patient_id) ON DELETE SET NULL;
-    `);
+  `);
 
     // OTP table
 
@@ -890,7 +890,7 @@ await pool.query(`
         REFERENCES employees(employee_id)
         ON DELETE CASCADE
 );
-    `);
+  `);
 
     //task_activity_images
     await pool.query(`
@@ -905,7 +905,7 @@ await pool.query(`
         REFERENCES task_activity(activity_id)
         ON DELETE CASCADE
 );
-      `);
+  `);
 
     // schedules
     await pool.query(`
@@ -1056,7 +1056,7 @@ await pool.query(`
           WHEN OTHERS THEN
             NULL;
         END $$;
-      `);
+  `);
     } catch (err) {
       console.warn("⚠️ Warning updating unique_doctor_shift constraint:", err.message);
     }
@@ -1082,7 +1082,7 @@ await pool.query(`
       CREATE INDEX IF NOT EXISTS idx_doctor_slots_reserved_until
         ON doctor_slots (reserved_until)
         WHERE status = 'Reserved'
-    `);
+  `);
 
     // Appointments table
     await pool.query(`
@@ -1271,7 +1271,7 @@ CREATE TABLE IF NOT EXISTS follow_ups(
     await pool.query(`
       ALTER TABLE follow_ups
       ADD COLUMN IF NOT EXISTS employee_id INTEGER REFERENCES employees(employee_id) ON DELETE SET NULL
-    `);
+  `);
 
 
     //preferred departments table
@@ -1288,7 +1288,7 @@ CREATE TABLE IF NOT EXISTS follow_ups(
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
   )
-    `);
+  `);
 
     //opd seq no table 
 
@@ -1347,7 +1347,7 @@ CREATE TABLE IF NOT EXISTS follow_ups(
     // Ensure investigations column exists on existing prescriptions table
     await pool.query(`
       ALTER TABLE prescriptions ADD COLUMN IF NOT EXISTS investigations JSONB;
-    `);
+  `);
 
     //admissions table
     await pool.query(`
@@ -1373,7 +1373,7 @@ CREATE TABLE IF NOT EXISTS follow_ups(
       ALTER TABLE opd_vitals ADD COLUMN IF NOT EXISTS source VARCHAR(50) DEFAULT 'OPD';
       ALTER TABLE opd_vitals ADD COLUMN IF NOT EXISTS blood_glucose NUMERIC(5,1);
       ALTER TABLE opd_vitals ADD COLUMN IF NOT EXISTS pain_score INTEGER;
-    `);
+  `);
 
     // Ensure IPD admission extensions and tables
     await pool.query(`
@@ -1473,7 +1473,7 @@ CREATE TABLE IF NOT EXISTS follow_ups(
         transferred_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
         notes TEXT
       );
-    `);
+  `);
 
     //services modules
 
@@ -1993,7 +1993,7 @@ CREATE TABLE IF NOT EXISTS service_item_mapping (
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
-    `);
+  `);
 
     //ENUM for meal_type
     await pool.query(`
@@ -2024,7 +2024,7 @@ CREATE TABLE IF NOT EXISTS service_item_mapping (
         ON DELETE CASCADE -- Prevents deleting a diet type if templates are using it
         ON UPDATE CASCADE  -- Updates the ID here if the ID in the master table changes
 );
-      `);
+  `);
 
     //meal_template_items - mapping table
     await pool.query(`
@@ -2050,7 +2050,7 @@ CREATE TABLE IF NOT EXISTS service_item_mapping (
         ON DELETE RESTRICT
         ON UPDATE CASCADE
 );
-        `);
+  `);
 
     //diet prescription
     await pool.query(`
@@ -2079,7 +2079,7 @@ END $$;
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-          `);
+  `);
 
     //patient_meal_overrides
     await pool.query(`
@@ -2116,7 +2116,7 @@ END $$;
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-    `);
+  `);
 
     await pool.query(`
       -- meal_type_enum
@@ -2164,7 +2164,7 @@ END $$;
         scheduled_date
     )
   );
-    `);
+  `);
 
     //Child Table: daily_meal_items
     await pool.query(`
@@ -2175,7 +2175,7 @@ END $$;
     EXCEPTION
         WHEN duplicate_object THEN NULL;
     END $$;
-    `);
+  `);
 
     await pool.query(`
         -- daily_meal_items table
@@ -3190,7 +3190,7 @@ CREATE TABLE IF NOT EXISTS stock_issue_sequence (
       CREATE INDEX IF NOT EXISTS idx_pharmacy_requests_status ON pharmacy_requests(status);
       CREATE INDEX IF NOT EXISTS idx_pharmacy_requests_hospital ON pharmacy_requests(hospital_id);
       CREATE INDEX IF NOT EXISTS idx_pharmacy_audit_entity ON pharmacy_audit_logs(entity_type, entity_id);
-    `);
+  `);
 
 
 
@@ -3212,7 +3212,7 @@ CREATE TABLE IF NOT EXISTS stock_issue_sequence (
       ALTER TABLE patient_daily_progress_notes ADD COLUMN IF NOT EXISTS pharmacy_request_id INTEGER REFERENCES pharmacy_requests(request_id) ON DELETE SET NULL;
       ALTER TABLE patient_daily_progress_notes ADD COLUMN IF NOT EXISTS pharmacy_request_number VARCHAR(50);
       ALTER TABLE patient_daily_progress_notes ADD COLUMN IF NOT EXISTS pharmacy_store_id INTEGER REFERENCES store_master(store_id) ON DELETE SET NULL;
-    `);
+  `);
 
     // Biomedical equipment register used by maintenance and service contracts.
     await pool.query(`
@@ -3250,7 +3250,7 @@ CREATE TABLE IF NOT EXISTS stock_issue_sequence (
         CONSTRAINT uq_asset_code_per_hospital UNIQUE (hospital_id, asset_code),
         CONSTRAINT uq_serial_per_hospital UNIQUE (hospital_id, serial_number)
       );
-    `);
+  `);
 
     // AMC contract table
     await pool.query(`
@@ -3336,7 +3336,7 @@ CREATE TABLE IF NOT EXISTS stock_issue_sequence (
         updated_at TIMESTAMP,
         updated_by INT
     );
-      `);
+  `);
 
     await pool.query(`
   CREATE TABLE IF NOT EXISTS maintenance_engineer_assignment (
@@ -3422,7 +3422,8 @@ CREATE TABLE IF NOT EXISTS lab_result_interpretation (
     verfication_authority_signature TEXT,
     verification_authority_signature TEXT,
     created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
-);  `);
+);
+  `);
 
     await pool.query(`
   CREATE TABLE IF NOT EXISTS maintenance_log (
@@ -3535,7 +3536,7 @@ CREATE TABLE IF NOT EXISTS breakdown_register (
         updated_by INT,
         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     );
-    `);
+  `);
 
     await pool.query(`
     CREATE TABLE IF NOT EXISTS asset_downtime_log (
@@ -3554,7 +3555,7 @@ CREATE TABLE IF NOT EXISTS breakdown_register (
         updated_by INT,
         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     );
-    `);
+  `);
 
     //emergency emergency clinical decision table
     await pool.query(`
@@ -4011,7 +4012,7 @@ CREATE TABLE IF NOT EXISTS asset_verification_log(
     await pool.query(`
       ALTER TABLE billing_invoice ADD COLUMN IF NOT EXISTS admission_id INTEGER REFERENCES admissions(admission_id);
       ALTER TABLE advance_payments ADD COLUMN IF NOT EXISTS admission_id INTEGER REFERENCES admissions(admission_id);
-    `);
+  `);
 
     //icd tables
     await pool.query(`
@@ -4063,7 +4064,7 @@ CREATE TABLE IF NOT EXISTS asset_verification_log(
       CREATE INDEX IF NOT EXISTS idx_lonic_class ON lonic_code_master(class);
       CREATE INDEX IF NOT EXISTS idx_lonic_componets ON lonic_code_master USING gin(to_tsvector('english', componets));
       CREATE INDEX IF NOT EXISTS idx_lonic_long_name ON lonic_code_master USING gin(to_tsvector('english', long_name));
-    `);
+  `);
 
     //sidebar_sections for tab_master(for accordion UI)
     await pool.query(`
@@ -4073,7 +4074,7 @@ CREATE TABLE IF NOT EXISTS asset_verification_log(
           section_code VARCHAR(30) NOT NULL UNIQUE,
           display_order INT NOT NULL
       );
-        `);
+  `);
 
     //inserting into sidebar_sections(same for all hospitals)
     await pool.query(`
@@ -4111,7 +4112,7 @@ CREATE TABLE IF NOT EXISTS asset_verification_log(
     ('Finance & Accounting', 'FINANCE', 31)
     ON CONFLICT (section_code)
     DO NOTHING
-      `);
+  `);
 
     //tab master  table
     await pool.query(`
@@ -4126,7 +4127,7 @@ CREATE TABLE IF NOT EXISTS asset_verification_log(
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     );
   ALTER TABLE tab_master DROP CONSTRAINT IF EXISTS tab_master_tab_name_key;
-    `);
+  `);
 
     //tab access table
     await pool.query(`
@@ -4900,7 +4901,7 @@ CREATE INDEX IF NOT EXISTS idx_audit_logs_entity ON cssd_audit_logs(entity_type,
 
     UNIQUE (casesheet_id)
   );
-    `);
+  `);
 
     await pool.query(`
     CREATE INDEX IF NOT EXISTS idx_feedback_jobs_status_schedule
@@ -4920,11 +4921,11 @@ CREATE INDEX IF NOT EXISTS idx_audit_logs_entity ON cssd_audit_logs(entity_type,
         created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
         CONSTRAINT unique_casesheet_token UNIQUE (casesheet_id)
       );
-    `);
+  `);
 
     await pool.query(`
       CREATE INDEX IF NOT EXISTS idx_feedback_tokens_token ON feedback_tokens(token);
-    `);
+  `);
 
     // ── Feedback ──────────────────────────────────────────────────────────────
     await pool.query(`
@@ -4944,12 +4945,12 @@ CREATE INDEX IF NOT EXISTS idx_audit_logs_entity ON cssd_audit_logs(entity_type,
         submitted_at         TIMESTAMPTZ NOT NULL DEFAULT NOW(),
         CONSTRAINT unique_feedback_per_casesheet UNIQUE (casesheet_id)
       );
-    `);
+  `);
 
     await pool.query(`
       CREATE INDEX IF NOT EXISTS idx_feedback_submitted_at ON feedback(submitted_at);
       CREATE INDEX IF NOT EXISTS idx_feedback_overall_rating ON feedback(overall_rating);
-    `);
+  `);
 
     // ── Message Logs ──────────────────────────────────────────────────────────
     await pool.query(`
@@ -4964,7 +4965,7 @@ CREATE INDEX IF NOT EXISTS idx_audit_logs_entity ON cssd_audit_logs(entity_type,
         status      VARCHAR(20)  NOT NULL DEFAULT 'MOCK_SENT',
         sent_at     TIMESTAMPTZ  NOT NULL DEFAULT NOW()
       );
-    `);
+  `);
 
     // Update existing table structure if it exists
     await pool.query(`
@@ -5010,7 +5011,7 @@ CREATE INDEX IF NOT EXISTS idx_audit_logs_entity ON cssd_audit_logs(entity_type,
         created_at       TIMESTAMP    DEFAULT CURRENT_TIMESTAMP,
         updated_at       TIMESTAMP    DEFAULT CURRENT_TIMESTAMP
       )
-    `);
+  `);
 
     // Safe migration for existing installations without complaint_number column
     // await pool.query(`
@@ -5032,7 +5033,7 @@ CREATE INDEX IF NOT EXISTS idx_audit_logs_entity ON cssd_audit_logs(entity_type,
         location_description TEXT,
         created_at           TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       )
-    `);
+  `);
 
     await pool.query(`
       CREATE TABLE IF NOT EXISTS complaint_comments (
@@ -5043,7 +5044,7 @@ CREATE INDEX IF NOT EXISTS idx_audit_logs_entity ON cssd_audit_logs(entity_type,
         comment      TEXT    NOT NULL,
         created_at   TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       )
-    `);
+  `);
 
     await pool.query(`
       CREATE TABLE IF NOT EXISTS complaint_attachments (
@@ -5056,7 +5057,7 @@ CREATE INDEX IF NOT EXISTS idx_audit_logs_entity ON cssd_audit_logs(entity_type,
         uploaded_by   INTEGER      NOT NULL REFERENCES employees(employee_id),
         created_at    TIMESTAMP    DEFAULT CURRENT_TIMESTAMP
       )
-    `);
+  `);
 
     await pool.query(`
       CREATE TABLE IF NOT EXISTS complaint_logs (
@@ -5070,7 +5071,7 @@ CREATE INDEX IF NOT EXISTS idx_audit_logs_entity ON cssd_audit_logs(entity_type,
         notes        TEXT,
         created_at   TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       )
-    `);
+  `);
 
     await pool.query(`
       CREATE TABLE IF NOT EXISTS complaint_otp (
@@ -5083,7 +5084,7 @@ CREATE INDEX IF NOT EXISTS idx_audit_logs_entity ON cssd_audit_logs(entity_type,
         created_at   TIMESTAMP   DEFAULT CURRENT_TIMESTAMP,
         UNIQUE(complaint_id)
       )
-    `);
+  `);
 
     await pool.query(`
       CREATE TABLE IF NOT EXISTS complaint_message_logs (
@@ -5096,7 +5097,7 @@ CREATE INDEX IF NOT EXISTS idx_audit_logs_entity ON cssd_audit_logs(entity_type,
         status          VARCHAR(20)  DEFAULT 'SENT',
         created_at      TIMESTAMP    DEFAULT CURRENT_TIMESTAMP
       )
-    `);
+  `);
     // ─────────────────────────────────────────────────────────────────────────
 
     // HR Module — extend employees table
@@ -5124,7 +5125,7 @@ CREATE INDEX IF NOT EXISTS idx_audit_logs_entity ON cssd_audit_logs(entity_type,
         updated_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         UNIQUE (employee_id, date)
       )
-    `);
+  `);
 
     // leave_balance
     await pool.query(`
@@ -5138,7 +5139,7 @@ CREATE INDEX IF NOT EXISTS idx_audit_logs_entity ON cssd_audit_logs(entity_type,
         year             INTEGER DEFAULT EXTRACT(YEAR FROM CURRENT_DATE),
         updated_at       TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       )
-    `);
+  `);
     await pool.query(`ALTER TABLE leave_balance ADD COLUMN IF NOT EXISTS optional_holiday NUMERIC(5,1) DEFAULT 2`);
     await pool.query(`ALTER TABLE leave_balance DROP COLUMN IF EXISTS casual_leave`);
     await pool.query(`ALTER TABLE holidays ADD COLUMN IF NOT EXISTS holiday_type VARCHAR(20) DEFAULT 'declared'`);
@@ -5157,7 +5158,7 @@ CREATE INDEX IF NOT EXISTS idx_audit_logs_entity ON cssd_audit_logs(entity_type,
         created_at     TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         updated_at     TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       )
-    `);
+  `);
 
     // payroll
     await pool.query(`
@@ -5181,7 +5182,7 @@ CREATE INDEX IF NOT EXISTS idx_audit_logs_entity ON cssd_audit_logs(entity_type,
         paid_at      TIMESTAMP,
         UNIQUE (employee_id, month, year)
       )
-    `);
+  `);
 
     // issuable items price master table 
     await pool.query(`
@@ -5199,7 +5200,7 @@ CREATE INDEX IF NOT EXISTS idx_audit_logs_entity ON cssd_audit_logs(entity_type,
         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         created_by INT REFERENCES employees(employee_id)
       )
-    `);
+  `);
 
     await pool.query(`
       DO $$
@@ -5214,7 +5215,7 @@ CREATE INDEX IF NOT EXISTS idx_audit_logs_entity ON cssd_audit_logs(entity_type,
               UNIQUE (hospital_id, asset_code);
           END IF;
       END $$;
-      `);
+  `);
     await pool.query(`
       DO $$
       BEGIN
@@ -5228,7 +5229,7 @@ CREATE INDEX IF NOT EXISTS idx_audit_logs_entity ON cssd_audit_logs(entity_type,
               UNIQUE (hospital_id, serial_number);
           END IF;
       END $$;
-      `);
+  `);
     await pool.query(`
       DO $$
       BEGIN
@@ -5242,7 +5243,7 @@ CREATE INDEX IF NOT EXISTS idx_audit_logs_entity ON cssd_audit_logs(entity_type,
               UNIQUE (hospital_id, frequency_name);
           END IF;
       END $$;
-      `);
+  `);
 
     await pool.query(`
       DO $$
@@ -5257,7 +5258,7 @@ CREATE INDEX IF NOT EXISTS idx_audit_logs_entity ON cssd_audit_logs(entity_type,
               UNIQUE (hospital_id, asset_id, frequency_id);
           END IF;
       END $$;
-      `);
+  `);
 
     await pool.query(`
       DO $$
@@ -5272,7 +5273,7 @@ CREATE INDEX IF NOT EXISTS idx_audit_logs_entity ON cssd_audit_logs(entity_type,
               UNIQUE (hospital_id, schedule_id, engineer_id, vendor_id, planned_visit_date);
           END IF;
       END $$;
-      `);
+  `);
 
     await pool.query(`
       DO $$
@@ -5287,7 +5288,7 @@ CREATE INDEX IF NOT EXISTS idx_audit_logs_entity ON cssd_audit_logs(entity_type,
               UNIQUE (hospital_id, assignment_id);
           END IF;
       END $$;
-      `);
+  `);
 
     await pool.query(`
       DO $$
@@ -5302,7 +5303,7 @@ CREATE INDEX IF NOT EXISTS idx_audit_logs_entity ON cssd_audit_logs(entity_type,
               UNIQUE (hospital_id, complaint_no);
           END IF;
       END $$;
-      `);
+  `);
 
     await pool.query(`
       DO $$
@@ -5317,7 +5318,7 @@ CREATE INDEX IF NOT EXISTS idx_audit_logs_entity ON cssd_audit_logs(entity_type,
               UNIQUE (hospital_id, breakdown_id, assignment_type, assigned_to);
           END IF;
       END $$;
-      `);
+  `);
 
     await pool.query(`
       DO $$
@@ -5332,7 +5333,7 @@ CREATE INDEX IF NOT EXISTS idx_audit_logs_entity ON cssd_audit_logs(entity_type,
               UNIQUE (hospital_id, asset_id, calibration_date);
           END IF;
       END $$;
-      `);
+  `);
 
     await pool.query(`
       DO $$
@@ -5347,64 +5348,64 @@ CREATE INDEX IF NOT EXISTS idx_audit_logs_entity ON cssd_audit_logs(entity_type,
               UNIQUE (hospital_id, uom_name);
           END IF;
       END $$;
-      `);
+  `);
 
     await pool.query(`
         CREATE UNIQUE INDEX IF NOT EXISTS uq_pending_disposal_per_hospital
         ON asset_disposal(hospital_id, asset_id)
         WHERE approval_status = 'PENDING';
-      `);
+  `);
     await pool.query(`
       CREATE UNIQUE INDEX IF NOT EXISTS uq_complaint_no_per_hospital
       ON complaints(hospital_id, complaint_number)
       WHERE complaint_number IS NOT NULL;
-    `);
+  `);
 
     await pool.query(`
       CREATE UNIQUE INDEX IF NOT EXISTS uq_receipt_no_per_hospital
 ON cssd_receipts(hospital_id, receipt_no);
-    `);
+  `);
 
     await pool.query(`
       CREATE UNIQUE INDEX IF NOT EXISTS uq_inspection_no_per_hospital
 ON cssd_inspections(hospital_id, inspection_no);
-    `);
+  `);
 
     await pool.query(`
       CREATE UNIQUE INDEX IF NOT EXISTS uq_batch_no_per_hospital
 ON cssd_batches(hospital_id, batch_no);
-    `);
+  `);
 
     await pool.query(`
       CREATE INDEX IF NOT EXISTS idx_batch_packages_hospital
 ON cssd_batch_packages(hospital_id);
-    `);
+  `);
     await pool.query(`
       CREATE INDEX IF NOT EXISTS idx_cssd_inspections_hospital
 ON cssd_inspections(hospital_id);
-    `);
+  `);
 
     await pool.query(`
       CREATE UNIQUE INDEX IF NOT EXISTS uq_indicator_no_per_hospital
 ON cssd_indicator_tests(hospital_id, test_no);
-    `);
+  `);
 
     await pool.query(`
       CREATE INDEX IF NOT EXISTS idx_indicator_batch_hospital
 ON cssd_indicator_tests(batch_id, hospital_id);
-    `);
+  `);
     await pool.query(`
       CREATE UNIQUE INDEX IF NOT EXISTS uq_recall_per_hospital
 ON cssd_recalls(hospital_id, recall_no);
-    `);
+  `);
     await pool.query(`
       CREATE UNIQUE INDEX IF NOT EXISTS uq_issue_per_hospital
 ON cssd_issues(hospital_id, issue_no);
-    `);
+  `);
     await pool.query(`
       CREATE UNIQUE INDEX IF NOT EXISTS uq_sterilelot_per_hospital
 ON cssd_sterile_inventory(hospital_id, sterile_lot_no);
-    `);
+  `);
 
     // Leave Module
     await pool.query(`
@@ -5903,12 +5904,12 @@ CREATE TABLE IF NOT EXISTS lab_queue (
         remarks TEXT,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       );
-    `);
+  `);
 
     // Ensure items_master view exists for backward compatibility with legacy controllers
     await pool.query(`
       CREATE OR REPLACE VIEW items_master AS SELECT * FROM item_master;
-    `);
+  `);
 
     // Ensure bed services, hourly pricing, and IPD clearance billing columns exist
     await pool.query(`
@@ -6172,7 +6173,7 @@ CREATE TABLE IF NOT EXISTS lab_queue (
       ALTER TABLE grn ADD COLUMN IF NOT EXISTS payment_status VARCHAR(20) DEFAULT 'UNPAID';
       ALTER TABLE grn ADD COLUMN IF NOT EXISTS voucher_id INTEGER;
 
-    `);
+  `);
 
     console.log("✅ Database tables created successfully (snake_case)");
     return true;
@@ -6193,7 +6194,7 @@ async function insertCountryCurrencyIfEmpty() {
         SELECT 1 FROM information_schema.tables 
         WHERE table_name = 'country_currency'
       )
-    `);
+  `);
 
     if (!tableCheck.rows[0].exists) {
       console.log(
@@ -6273,7 +6274,7 @@ async function insertIcd11CodesIfEmpty() {
         SELECT 1 FROM information_schema.tables 
         WHERE table_name = 'icd_master'
       )
-    `);
+  `);
 
     if (!tableCheck.rows[0].exists) {
       console.log(
@@ -6360,7 +6361,7 @@ async function insertLoincCodesIfEmpty() {
         SELECT 1 FROM information_schema.tables 
         WHERE table_name = 'lonic_code_master'
       )
-    `);
+  `);
 
     if (!tableCheck.rows[0].exists) {
       console.log(
@@ -6440,7 +6441,7 @@ async function insertSpecializationsIfEmpty() {
         SELECT 1 FROM information_schema.tables 
         WHERE table_name = 'specializations'
       )
-    `);
+  `);
 
     if (!tableCheck.rows[0].exists) {
       console.log(
@@ -6572,6 +6573,17 @@ async function insertSpecializationsIfEmpty() {
       amount_paid NUMERIC(10, 2) DEFAULT 0,
       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
       updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
+    ALTER TABLE hospital_subscriptions
+      ADD COLUMN IF NOT EXISTS expiry_alert_sent_at TIMESTAMP;
+
+    CREATE TABLE IF NOT EXISTS password_reset_otps (
+      id SERIAL PRIMARY KEY,
+      email VARCHAR(255) NOT NULL UNIQUE,
+      otp_hash TEXT NOT NULL,
+      attempts INTEGER NOT NULL DEFAULT 0,
+      expires_at TIMESTAMPTZ NOT NULL,
+      created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
     );
   `);
 

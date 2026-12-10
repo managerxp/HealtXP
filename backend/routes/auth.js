@@ -1,4 +1,4 @@
-import { login, verifyToken } from "../controllers/authController.js";
+import { login, verifyToken, forgotPassword, resetPassword } from "../controllers/authController.js";
 import { sendOtp, verifyOtp, selectPatientProfile } from "../controllers/authController.js";
 import express from "express";
 import passport from "../services/googleAuth.js";
@@ -8,6 +8,8 @@ const router = express.Router();
 
 router.post("/login", login);
 router.get("/verify", verifyToken);
+router.post("/forgot-password", forgotPassword);
+router.post("/reset-password", resetPassword);
 router.post("/send-otp", sendOtp);
 router.post("/verify-otp", verifyOtp);
 router.post("/select-profile", selectPatientProfile);

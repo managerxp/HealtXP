@@ -3,7 +3,9 @@ import cors from "cors";
 import dotenv from "dotenv";
 import path from "path";
 import session from "express-session";
+import cron from "node-cron";
 import passport from "./services/googleAuth.js";
+import { checkAndSendExpiringSubscriptionEmails } from "./controllers/common/plan.Controller.js";
 
 dotenv.config();
 
@@ -685,4 +687,11 @@ app.use((err, req, res, next) => {
 app.listen(PORT, () => {
   console.log(`✅ Server is running on port ${PORT}`);
   console.log("✅ Allowed Origins:", allowedOrigins);
+
+  cron.schedule("0 */6 * * *", () => {
+    checkAndSendExpiringSubscriptionEmails();
+  });
+  setTimeout(() => {
+    checkAndSendExpiringSubscriptionEmails();
+  }, 15000);
 });

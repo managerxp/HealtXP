@@ -8,6 +8,7 @@ import {
   verifyStoredOtp,
 } from "../services/otpService.js";
 import { sendSmsOtp } from "../services/smsService.js";
+import { sendPasswordResetOtpEmail } from "../services/mailerService.js";
 
 // login function only for admin and employees
 export const login = async (req, res) => {
@@ -48,8 +49,8 @@ export const login = async (req, res) => {
     }
 
     // If not admin credentials, check database
-    const emailQuery = "SELECT * FROM communication WHERE email_id = $1";
-    const emailResult = await pool.query(emailQuery, [email]);
+    const emailQuery = "SELECT * FROM communication WHERE LOWER(email_id) = LOWER($1)";
+    const emailResult = await pool.query(emailQuery, [email.trim()]);
 
     if (emailResult.rows.length === 0) {
       return res.status(401).json({ message: "Invalid credentials" });
@@ -587,6 +588,203 @@ export const selectPatientProfile = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Internal server error",
+      error: error.message,
+    });
+  }
+};
+
+// Send Password Reset OTP to user's email + log OTP on backend console
+export const forgotPassword = async (req, res) => {
+  try {
+    const rawEmail = req.body?.email;
+    const normalizedEmail = String(rawEmail || "").trim().toLowerCase();
+
+    if (!normalizedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+      return res.status(400).json({
+        success: false,
+        message: "Please enter a valid email address",
+      });
+    }
+
+    if (
+      process.env.ADMIN_EMAIL &&
+      normalizedEmail === process.env.ADMIN_EMAIL.trim().toLowerCase()
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Super Admin password is managed via environment configuration.",
+      });
+    }
+
+    const userRes = await pool.query(
+      `SELECT c.contact_id, c.email_id, e.employee_id, e.first_name, e.last_name, e.is_active
+       FROM communication c
+       LEFT JOIN employees e ON e.contact_id = c.contact_id
+       WHERE LOWER(c.email_id) = LOWER($1)
+       ORDER BY c.contact_id ASC`,
+      [normalizedEmail]
+    );
+
+    if (userRes.rows.length === 0) {
+      return res.status(404).json({
+        success: false,
+        message: "No user account found with that email address.",
+      });
+    }
+
+    const activeRow =
+      userRes.rows.find((r) => r.employee_id && r.is_active !== false) ||
+      userRes.rows[0];
+
+    if (
+      userRes.rows.every((r) => r.employee_id && r.is_active === false)
+    ) {
+      return res.status(403).json({
+        success: false,
+        message: "Your account is inactive. Please contact administrator.",
+      });
+    }
+
+    const otp = generateOtp();
+    const otpHash = await bcryptjs.hash(otp, 10);
+
+    await pool.query(
+      `INSERT INTO password_reset_otps (email, otp_hash, attempts, expires_at, created_at)
+       VALUES ($1, $2, 0, NOW() + INTERVAL '10 minutes', CURRENT_TIMESTAMP)
+       ON CONFLICT (email) DO UPDATE SET
+         otp_hash = EXCLUDED.otp_hash,
+         attempts = 0,
+         expires_at = EXCLUDED.expires_at,
+         created_at = CURRENT_TIMESTAMP`,
+      [normalizedEmail, otpHash]
+    );
+
+    // Log OTP on the backend server console as requested
+    console.log(
+      `🔐 [PASSWORD RESET OTP] Email: ${normalizedEmail} | OTP: ${otp} (expires in 10 minutes)`
+    );
+
+    const recipientName = `${activeRow.first_name || ""} ${activeRow.last_name || ""}`.trim();
+    const mailResult = await sendPasswordResetOtpEmail({
+      to: activeRow.email_id || normalizedEmail,
+      name: recipientName,
+      otp,
+    });
+
+    if (mailResult?.error) {
+      return res.status(200).json({
+        success: true,
+        message:
+          "OTP generated (logged on server). SMTP delivery reported an error—please check server logs or SMTP configuration.",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Password reset OTP sent to your email address.",
+    });
+  } catch (error) {
+    console.error("Error in forgotPassword:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to generate password reset OTP",
+      error: error.message,
+    });
+  }
+};
+
+// Verify Password Reset OTP and update user's password in communication
+export const resetPassword = async (req, res) => {
+  try {
+    const normalizedEmail = String(req.body?.email || "").trim().toLowerCase();
+    const otp = String(req.body?.otp || "").trim();
+    const newPassword = String(req.body?.new_password || "");
+
+    if (!normalizedEmail || !otp || !newPassword) {
+      return res.status(400).json({
+        success: false,
+        message: "Email, OTP, and new password are required",
+      });
+    }
+
+    if (newPassword.length < 6) {
+      return res.status(400).json({
+        success: false,
+        message: "New password must be at least 6 characters long",
+      });
+    }
+
+    const otpRes = await pool.query(
+      `SELECT id, otp_hash, attempts, expires_at
+       FROM password_reset_otps
+       WHERE email = $1`,
+      [normalizedEmail]
+    );
+
+    if (otpRes.rows.length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: "No active OTP found for this email. Please request a new OTP.",
+      });
+    }
+
+    const otpRow = otpRes.rows[0];
+    if (new Date() > new Date(otpRow.expires_at)) {
+      await pool.query(`DELETE FROM password_reset_otps WHERE id = $1`, [otpRow.id]);
+      return res.status(400).json({
+        success: false,
+        message: "OTP has expired. Please request a new one.",
+      });
+    }
+
+    if (otpRow.attempts >= 5) {
+      await pool.query(`DELETE FROM password_reset_otps WHERE id = $1`, [otpRow.id]);
+      return res.status(429).json({
+        success: false,
+        message: "Too many invalid OTP attempts. Please request a new OTP.",
+      });
+    }
+
+    const isOtpValid = await bcryptjs.compare(otp, otpRow.otp_hash);
+    if (!isOtpValid) {
+      await pool.query(
+        `UPDATE password_reset_otps SET attempts = attempts + 1 WHERE id = $1`,
+        [otpRow.id]
+      );
+      return res.status(400).json({
+        success: false,
+        message: "Invalid OTP. Please check the code and try again.",
+      });
+    }
+
+    const hashedPassword = await bcryptjs.hash(newPassword, 10);
+    const updateRes = await pool.query(
+      `UPDATE communication
+       SET password = $1, updated_at = CURRENT_TIMESTAMP
+       WHERE LOWER(email_id) = LOWER($2)
+       RETURNING contact_id`,
+      [hashedPassword, normalizedEmail]
+    );
+
+    if (updateRes.rows.length === 0) {
+      return res.status(404).json({
+        success: false,
+        message: "User account not found.",
+      });
+    }
+
+    await pool.query(`DELETE FROM password_reset_otps WHERE id = $1`, [otpRow.id]);
+
+    console.log(`✅ [PASSWORD RESET COMPLETED] Email: ${normalizedEmail}`);
+    return res.status(200).json({
+      success: true,
+      message: "Password reset successful. You can now sign in with your new password.",
+    });
+  } catch (error) {
+    console.error("Error in resetPassword:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to reset password",
       error: error.message,
     });
   }

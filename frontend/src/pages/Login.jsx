@@ -9,6 +9,7 @@ import {
   Eye,
   EyeOff,
   ImagePlus,
+  KeyRound,
   Lock,
   Mail,
   ShieldCheck,
@@ -57,6 +58,18 @@ const Login = () => {
   const [showRegPassword, setShowRegPassword] = useState(false);
   const [registeredInfo, setRegisteredInfo] = useState(null);
   const [autoSigningIn, setAutoSigningIn] = useState(false);
+
+  // Inline Forgot / Reset Password OTP flow
+  const [isForgotMode, setIsForgotMode] = useState(false);
+  const [resetStep, setResetStep] = useState(1);
+  const [resetEmail, setResetEmail] = useState("");
+  const [resetOtp, setResetOtp] = useState("");
+  const [resetNewPassword, setResetNewPassword] = useState("");
+  const [resetConfirmPassword, setResetConfirmPassword] = useState("");
+  const [showResetPassword, setShowResetPassword] = useState(false);
+  const [resetLoading, setResetLoading] = useState(false);
+  const [resetError, setResetError] = useState("");
+  const [resetInfoMsg, setResetInfoMsg] = useState("");
 
   const { login, isAuthenticated, user } = useAuth();
   const toast = useToast();
@@ -159,6 +172,7 @@ const Login = () => {
   const openHospitalSignup = () => {
     setError("");
     setRegError("");
+    setIsForgotMode(false);
     setRegisteredInfo(null);
     setRegisterStep(1);
     setIsRegisterMode(true);
@@ -166,11 +180,126 @@ const Login = () => {
 
   const backToLogin = (prefillEmail) => {
     setRegError("");
+    setResetError("");
+    setIsForgotMode(false);
     if (prefillEmail) {
       setEmail(prefillEmail);
       setPassword("");
     }
     setIsRegisterMode(false);
+  };
+
+  const openForgotPassword = () => {
+    setError("");
+    setResetError("");
+    setResetInfoMsg("");
+    setResetEmail(email || "");
+    setResetOtp("");
+    setResetNewPassword("");
+    setResetConfirmPassword("");
+    setResetStep(1);
+    setIsForgotMode(true);
+  };
+
+  const closeForgotPassword = (prefillEmail) => {
+    setResetError("");
+    setResetInfoMsg("");
+    setIsForgotMode(false);
+    if (prefillEmail) {
+      setEmail(prefillEmail);
+      setPassword("");
+    }
+  };
+
+  const handleSendResetOtp = async (e) => {
+    e?.preventDefault();
+    setResetError("");
+    setResetInfoMsg("");
+
+    const trimmedEmail = resetEmail.trim();
+    if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setResetError("Please enter a valid registered email address.");
+      return;
+    }
+
+    try {
+      setResetLoading(true);
+      const res = await fetch(`${API_BASE}/auth/forgot-password`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: trimmedEmail }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || "Could not send password reset OTP.");
+      }
+
+      setResetInfoMsg(
+        data.message || "OTP sent to your email address (and logged on server)."
+      );
+      setResetStep(2);
+      toast({
+        title: "OTP Sent",
+        description: `Check ${trimmedEmail} (or server logs) for your 6-digit OTP.`,
+        status: "success",
+        duration: 4000,
+        isClosable: true,
+      });
+    } catch (err) {
+      setResetError(err.message || "Failed to send OTP.");
+    } finally {
+      setResetLoading(false);
+    }
+  };
+
+  const handleResetPassword = async (e) => {
+    e.preventDefault();
+    setResetError("");
+
+    const trimmedEmail = resetEmail.trim();
+    const trimmedOtp = resetOtp.trim();
+    if (!trimmedOtp || trimmedOtp.length < 4) {
+      setResetError("Please enter the 6-digit OTP sent to your email.");
+      return;
+    }
+    if (!resetNewPassword || resetNewPassword.length < 6) {
+      setResetError("New password must be at least 6 characters.");
+      return;
+    }
+    if (resetNewPassword !== resetConfirmPassword) {
+      setResetError("New password and confirmation do not match.");
+      return;
+    }
+
+    try {
+      setResetLoading(true);
+      const res = await fetch(`${API_BASE}/auth/reset-password`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: trimmedEmail,
+          otp: trimmedOtp,
+          new_password: resetNewPassword,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || "Failed to verify OTP and update password.");
+      }
+
+      toast({
+        title: "Password Updated",
+        description: "You can now sign in with your new password.",
+        status: "success",
+        duration: 4000,
+        isClosable: true,
+      });
+      closeForgotPassword(trimmedEmail);
+    } catch (err) {
+      setResetError(err.message || "Password reset failed.");
+    } finally {
+      setResetLoading(false);
+    }
   };
 
   const updateRegField = (field, value) => {
@@ -893,7 +1022,7 @@ const Login = () => {
             </div>
           </section>
 
-          {/* RIGHT HALF: Standard Sign-In Form (visible when black tile is on the left) */}
+          {/* RIGHT HALF: Standard Sign-In or Forgot Password OTP Form (visible when black tile is on the left) */}
           <section
             className={`hxp-auth-panel hxp-auth-panel--signin ${
               !isRegisterMode ? "is-visible" : "is-hidden"
@@ -901,136 +1030,451 @@ const Login = () => {
             aria-hidden={isRegisterMode}
           >
             <div style={{ maxWidth: "380px", width: "100%", margin: "0 auto" }}>
-              <div
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "8px",
-                  padding: "6px 12px",
-                  borderRadius: "999px",
-                  background: "#F0EEFE",
-                  color: "#4A3FD1",
-                  fontSize: "12px",
-                  fontWeight: 600,
-                  marginBottom: "18px",
-                }}
-              >
-                <ShieldCheck size={15} />
-                Hospital Staff Portal
-              </div>
+              {isForgotMode ? (
+                <>
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      gap: "10px",
+                      marginBottom: "14px",
+                    }}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => closeForgotPassword()}
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "5px",
+                        border: "1px solid #E5E5E5",
+                        background: "#FFFFFF",
+                        color: "#161616",
+                        borderRadius: "999px",
+                        padding: "5px 11px",
+                        fontSize: "11.5px",
+                        fontWeight: 600,
+                        cursor: "pointer",
+                      }}
+                    >
+                      <ArrowLeft size={13} />
+                      <span>Back to Sign In</span>
+                    </button>
 
-              <h2
-                style={{
-                  margin: "0 0 6px",
-                  fontSize: "26px",
-                  fontWeight: 700,
-                  letterSpacing: "-0.03em",
-                  color: "#161616",
-                }}
-              >
-                Welcome back
-              </h2>
-              <p style={{ margin: "0 0 24px", fontSize: "13.5px", color: "#969696" }}>
-                Sign in with your HealthXP staff credentials to continue.
-              </p>
+                    <div
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "6px",
+                        padding: "5px 11px",
+                        borderRadius: "999px",
+                        background: "#F0EEFE",
+                        color: "#4A3FD1",
+                        fontSize: "11.5px",
+                        fontWeight: 600,
+                      }}
+                    >
+                      <KeyRound size={13} />
+                      <span>Step {resetStep} of 2</span>
+                    </div>
+                  </div>
 
-              {error && (
-                <Alert
-                  status="error"
-                  borderRadius="14px"
-                  py="10px"
-                  px="14px"
-                  mb="18px"
-                  bg="#FEF2F2"
-                  border="1px solid #FECACA"
-                >
-                  <AlertIcon color="#DC2626" boxSize={4} />
-                  <Text fontSize="12.5px" color="#DC2626" fontWeight="500">
-                    {error}
-                  </Text>
-                </Alert>
+                  <h2
+                    style={{
+                      margin: "0 0 4px",
+                      fontSize: "23px",
+                      fontWeight: 700,
+                      letterSpacing: "-0.03em",
+                      color: "#161616",
+                    }}
+                  >
+                    Reset your password
+                  </h2>
+                  <p style={{ margin: "0 0 14px", fontSize: "12.5px", color: "#969696" }}>
+                    {resetStep === 1
+                      ? "Enter your account email to receive a 6-digit OTP."
+                      : "Enter the OTP from your email and choose a new password."}
+                  </p>
+
+                  {resetError && (
+                    <Alert
+                      status="error"
+                      borderRadius="12px"
+                      py="7px"
+                      px="11px"
+                      mb="12px"
+                      bg="#FEF2F2"
+                      border="1px solid #FECACA"
+                    >
+                      <AlertIcon color="#DC2626" boxSize={3.5} />
+                      <Text fontSize="12px" color="#DC2626" fontWeight="500">
+                        {resetError}
+                      </Text>
+                    </Alert>
+                  )}
+
+                  {!resetError && resetInfoMsg && (
+                    <Alert
+                      status="success"
+                      borderRadius="12px"
+                      py="7px"
+                      px="11px"
+                      mb="12px"
+                      bg="#EAF9E7"
+                      border="1px solid #C6EEBF"
+                    >
+                      <AlertIcon color="#166534" boxSize={3.5} />
+                      <Text fontSize="12px" color="#166534" fontWeight="500">
+                        {resetInfoMsg}
+                      </Text>
+                    </Alert>
+                  )}
+
+                  {resetStep === 1 ? (
+                    <form onSubmit={handleSendResetOtp} style={{ display: "grid", gap: "14px" }}>
+                      <div>
+                        <label
+                          htmlFor="reset-email"
+                          style={{
+                            display: "block",
+                            fontSize: "12px",
+                            fontWeight: 600,
+                            color: "#4B4B55",
+                            marginBottom: "6px",
+                          }}
+                        >
+                          Registered Email Address
+                        </label>
+                        <div className="hxp-search-box" style={{ height: "44px" }}>
+                          <Mail size={16} color="#969696" />
+                          <input
+                            id="reset-email"
+                            type="email"
+                            required
+                            placeholder="doctor@hospital.com"
+                            value={resetEmail}
+                            onChange={(e) => setResetEmail(e.target.value)}
+                          />
+                        </div>
+                      </div>
+
+                      <button
+                        type="submit"
+                        disabled={resetLoading}
+                        className="hxp-pill-btn"
+                        style={{ width: "100%", height: "44px" }}
+                      >
+                        <span>{resetLoading ? "Sending OTP..." : "Send Reset OTP"}</span>
+                        {!resetLoading && <ArrowRight size={16} />}
+                      </button>
+                    </form>
+                  ) : (
+                    <form onSubmit={handleResetPassword} style={{ display: "grid", gap: "10px" }}>
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                          gap: "8px",
+                          padding: "7px 11px",
+                          borderRadius: "10px",
+                          background: "#FAFAFC",
+                          border: "1px solid #EBEBF0",
+                          fontSize: "11.5px",
+                        }}
+                      >
+                        <span
+                          style={{
+                            color: "#4B4B55",
+                            fontWeight: 600,
+                            overflow: "hidden",
+                            textOverflow: "ellipsis",
+                            whiteSpace: "nowrap",
+                          }}
+                        >
+                          {resetEmail}
+                        </span>
+                        <div style={{ display: "flex", alignItems: "center", gap: "8px", flexShrink: 0 }}>
+                          <button
+                            type="button"
+                            onClick={handleSendResetOtp}
+                            disabled={resetLoading}
+                            style={{
+                              border: "none",
+                              background: "transparent",
+                              color: "#4A3FD1",
+                              fontSize: "11.5px",
+                              fontWeight: 600,
+                              cursor: "pointer",
+                              padding: 0,
+                            }}
+                          >
+                            Resend
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setResetError("");
+                              setResetInfoMsg("");
+                              setResetStep(1);
+                            }}
+                            style={{
+                              border: "none",
+                              background: "transparent",
+                              color: "#6F6F7B",
+                              fontSize: "11.5px",
+                              fontWeight: 600,
+                              cursor: "pointer",
+                              padding: 0,
+                            }}
+                          >
+                            Edit
+                          </button>
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="hxp-auth-label" htmlFor="reset-otp">
+                          6-Digit OTP *
+                        </label>
+                        <input
+                          id="reset-otp"
+                          type="text"
+                          inputMode="numeric"
+                          maxLength={6}
+                          className="hxp-auth-input"
+                          placeholder="Enter 6-digit code"
+                          value={resetOtp}
+                          onChange={(e) => setResetOtp(e.target.value.replace(/\D/g, ""))}
+                          style={{ letterSpacing: "0.22em", fontWeight: 700 }}
+                          required
+                        />
+                      </div>
+
+                      <div className="hxp-auth-row-2">
+                        <div>
+                          <label className="hxp-auth-label" htmlFor="reset-new-pw">
+                            New Password *
+                          </label>
+                          <div style={{ position: "relative" }}>
+                            <input
+                              id="reset-new-pw"
+                              type={showResetPassword ? "text" : "password"}
+                              className="hxp-auth-input"
+                              placeholder="Min 6 chars"
+                              value={resetNewPassword}
+                              onChange={(e) => setResetNewPassword(e.target.value)}
+                              style={{ paddingRight: "32px" }}
+                              required
+                            />
+                            <button
+                              type="button"
+                              onClick={() => setShowResetPassword((v) => !v)}
+                              style={{
+                                position: "absolute",
+                                right: "9px",
+                                top: "50%",
+                                transform: "translateY(-50%)",
+                                border: "none",
+                                background: "transparent",
+                                color: "#969696",
+                                cursor: "pointer",
+                                padding: 0,
+                                display: "grid",
+                                placeItems: "center",
+                              }}
+                              aria-label="Toggle new password visibility"
+                            >
+                              {showResetPassword ? <EyeOff size={14} /> : <Eye size={14} />}
+                            </button>
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="hxp-auth-label" htmlFor="reset-confirm-pw">
+                            Confirm Password *
+                          </label>
+                          <input
+                            id="reset-confirm-pw"
+                            type={showResetPassword ? "text" : "password"}
+                            className="hxp-auth-input"
+                            placeholder="Re-enter"
+                            value={resetConfirmPassword}
+                            onChange={(e) => setResetConfirmPassword(e.target.value)}
+                            required
+                          />
+                        </div>
+                      </div>
+
+                      <button
+                        type="submit"
+                        disabled={resetLoading}
+                        className="hxp-pill-btn"
+                        style={{ width: "100%", height: "42px", marginTop: "2px" }}
+                      >
+                        <CheckCircle2 size={15} />
+                        <span>{resetLoading ? "Updating..." : "Reset Password"}</span>
+                      </button>
+                    </form>
+                  )}
+                </>
+              ) : (
+                <>
+                  <div
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: "8px",
+                      padding: "6px 12px",
+                      borderRadius: "999px",
+                      background: "#F0EEFE",
+                      color: "#4A3FD1",
+                      fontSize: "12px",
+                      fontWeight: 600,
+                      marginBottom: "18px",
+                    }}
+                  >
+                    <ShieldCheck size={15} />
+                    Hospital Staff Portal
+                  </div>
+
+                  <h2
+                    style={{
+                      margin: "0 0 6px",
+                      fontSize: "26px",
+                      fontWeight: 700,
+                      letterSpacing: "-0.03em",
+                      color: "#161616",
+                    }}
+                  >
+                    Welcome back
+                  </h2>
+                  <p style={{ margin: "0 0 22px", fontSize: "13.5px", color: "#969696" }}>
+                    Sign in with your HealthXP staff credentials to continue.
+                  </p>
+
+                  {error && (
+                    <Alert
+                      status="error"
+                      borderRadius="14px"
+                      py="10px"
+                      px="14px"
+                      mb="16px"
+                      bg="#FEF2F2"
+                      border="1px solid #FECACA"
+                    >
+                      <AlertIcon color="#DC2626" boxSize={4} />
+                      <Text fontSize="12.5px" color="#DC2626" fontWeight="500">
+                        {error}
+                      </Text>
+                    </Alert>
+                  )}
+
+                  <form onSubmit={handleSubmit} style={{ display: "grid", gap: "16px" }}>
+                    <div>
+                      <label
+                        htmlFor="login-email"
+                        style={{
+                          display: "block",
+                          fontSize: "12px",
+                          fontWeight: 600,
+                          color: "#4B4B55",
+                          marginBottom: "6px",
+                        }}
+                      >
+                        Email Address
+                      </label>
+                      <div className="hxp-search-box" style={{ height: "44px" }}>
+                        <Mail size={16} color="#969696" />
+                        <input
+                          id="login-email"
+                          type="email"
+                          required
+                          placeholder="doctor@hospital.com"
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                          marginBottom: "6px",
+                        }}
+                      >
+                        <label
+                          htmlFor="login-password"
+                          style={{
+                            fontSize: "12px",
+                            fontWeight: 600,
+                            color: "#4B4B55",
+                          }}
+                        >
+                          Password
+                        </label>
+                        <button
+                          type="button"
+                          onClick={openForgotPassword}
+                          style={{
+                            border: "none",
+                            background: "transparent",
+                            color: "#4A3FD1",
+                            fontSize: "12px",
+                            fontWeight: 600,
+                            cursor: "pointer",
+                            padding: 0,
+                          }}
+                        >
+                          Forgot password?
+                        </button>
+                      </div>
+                      <div className="hxp-search-box" style={{ height: "44px" }}>
+                        <Lock size={16} color="#969696" />
+                        <input
+                          id="login-password"
+                          type="password"
+                          required
+                          placeholder="Enter your password"
+                          value={password}
+                          onChange={(e) => setPassword(e.target.value)}
+                        />
+                      </div>
+                    </div>
+
+                    <button
+                      type="submit"
+                      disabled={isLoading}
+                      className="hxp-pill-btn"
+                      style={{ width: "100%", height: "44px", marginTop: "2px" }}
+                    >
+                      <span>{isLoading ? "Signing in..." : "Sign in to workspace"}</span>
+                      {!isLoading && <ArrowRight size={16} />}
+                    </button>
+                  </form>
+
+                  {/* Sign Up a New Hospital button directly below Login */}
+                  <div style={{ marginTop: "10px" }}>
+                    <button
+                      type="button"
+                      onClick={openHospitalSignup}
+                      className="hxp-pill-btn is-secondary"
+                      style={{ width: "100%", minHeight: "42px", height: "42px" }}
+                    >
+                      <Building2 size={15} />
+                      <span>Sign Up a New Hospital</span>
+                    </button>
+                  </div>
+
+                  <p style={{ margin: "12px 0 0", fontSize: "12px", color: "#969696", textAlign: "center" }}>
+                    Protected HealthXP Clinical Workspace
+                  </p>
+                </>
               )}
-
-              <form onSubmit={handleSubmit} style={{ display: "grid", gap: "18px" }}>
-                <div>
-                  <label
-                    htmlFor="login-email"
-                    style={{
-                      display: "block",
-                      fontSize: "12px",
-                      fontWeight: 600,
-                      color: "#4B4B55",
-                      marginBottom: "6px",
-                    }}
-                  >
-                    Email Address
-                  </label>
-                  <div className="hxp-search-box" style={{ height: "44px" }}>
-                    <Mail size={16} color="#969696" />
-                    <input
-                      id="login-email"
-                      type="email"
-                      required
-                      placeholder="doctor@hospital.com"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="login-password"
-                    style={{
-                      display: "block",
-                      fontSize: "12px",
-                      fontWeight: 600,
-                      color: "#4B4B55",
-                      marginBottom: "6px",
-                    }}
-                  >
-                    Password
-                  </label>
-                  <div className="hxp-search-box" style={{ height: "44px" }}>
-                    <Lock size={16} color="#969696" />
-                    <input
-                      id="login-password"
-                      type="password"
-                      required
-                      placeholder="Enter your password"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                    />
-                  </div>
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={isLoading}
-                  className="hxp-pill-btn"
-                  style={{ width: "100%", height: "44px", marginTop: "2px" }}
-                >
-                  <span>{isLoading ? "Signing in..." : "Sign in to workspace"}</span>
-                  {!isLoading && <ArrowRight size={16} />}
-                </button>
-              </form>
-
-              {/* Sign Up a New Hospital button directly below Login */}
-              <div style={{ marginTop: "10px" }}>
-                <button
-                  type="button"
-                  onClick={openHospitalSignup}
-                  className="hxp-pill-btn is-secondary"
-                  style={{ width: "100%", minHeight: "42px", height: "42px" }}
-                >
-                  <Building2 size={15} />
-                  <span>Sign Up a New Hospital</span>
-                </button>
-              </div>
-
-              <p style={{ margin: "14px 0 0", fontSize: "12px", color: "#969696", textAlign: "center" }}>
-                Protected HealthXP Clinical Workspace
-              </p>
             </div>
           </section>
 

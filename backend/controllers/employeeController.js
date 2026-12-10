@@ -3,6 +3,7 @@ import pool from "../config/database.js";
 import path from "path";
 import bcrypt from "bcryptjs";
 import crypto from "crypto";
+import { sendWelcomeUserEmail } from "../services/mailerService.js";
 
 export const createEmployee = async (req, res) => {
   const client = await pool.connect();
@@ -239,6 +240,25 @@ export const createEmployee = async (req, res) => {
     const completeResult = await pool.query(completeEmployeeQuery, [
       employeeId,
     ]);
+
+    if (emailId) {
+      pool
+        .query(`SELECT hospital_name FROM hospital_info WHERE hospital_id = $1`, [
+          hospital_id,
+        ])
+        .then((hospRes) =>
+          sendWelcomeUserEmail({
+            to: emailId,
+            name: `${firstName || ""} ${lastName || ""}`.trim(),
+            role: role || "staff",
+            hospitalName: hospRes.rows[0]?.hospital_name || "",
+            temporaryPassword: plainPassword,
+          })
+        )
+        .catch((err) =>
+          console.error("Failed to send welcome employee email:", err.message)
+        );
+    }
 
     res.status(201).json({
       success: true,

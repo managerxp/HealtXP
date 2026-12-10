@@ -1,5 +1,122 @@
 import pool from "../../config/database.js";
 import { seedFreeTrialPlanIfEmpty } from "../../utils/plansSeed.js";
+import {
+  sendPlanActivatedEmail,
+  sendPlanExpiringEmail,
+} from "../../services/mailerService.js";
+
+const getHospitalNotificationEmails = async (db, hospitalId) => {
+  const res = await db.query(
+    `SELECT
+       h.hospital_name,
+       h.email AS hospital_email,
+       e.first_name,
+       e.last_name,
+       c.email_id AS admin_email
+     FROM hospital_info h
+     LEFT JOIN employees e
+       ON e.hospital_id = h.hospital_id
+      AND (e.is_admin = TRUE OR LOWER(COALESCE(e.role, '')) = 'admin')
+      AND COALESCE(e.is_active, TRUE) = TRUE
+     LEFT JOIN communication c ON c.contact_id = e.contact_id
+     WHERE h.hospital_id = $1`,
+    [hospitalId]
+  );
+
+  if (res.rows.length === 0) return { hospitalName: "", recipients: [] };
+
+  const hospitalName = res.rows[0].hospital_name;
+  const seen = new Set();
+  const recipients = [];
+
+  for (const row of res.rows) {
+    if (row.admin_email) {
+      const key = row.admin_email.trim().toLowerCase();
+      if (!seen.has(key)) {
+        seen.add(key);
+        recipients.push({
+          email: row.admin_email.trim(),
+          name:
+            `${row.first_name || ""} ${row.last_name || ""}`.trim() ||
+            "Hospital Admin",
+        });
+      }
+    }
+  }
+
+  if (res.rows[0].hospital_email) {
+    const key = res.rows[0].hospital_email.trim().toLowerCase();
+    if (!seen.has(key)) {
+      seen.add(key);
+      recipients.push({
+        email: res.rows[0].hospital_email.trim(),
+        name: "Hospital Admin",
+      });
+    }
+  }
+
+  return { hospitalName, recipients };
+};
+
+const notifySubscriptionExpiringOnce = async (db, subRow, daysRemaining) => {
+  if (!subRow || subRow.expiry_alert_sent_at) return;
+  try {
+    const claimed = await db.query(
+      `UPDATE hospital_subscriptions
+       SET expiry_alert_sent_at = CURRENT_TIMESTAMP, updated_at = CURRENT_TIMESTAMP
+       WHERE subscription_id = $1 AND expiry_alert_sent_at IS NULL
+       RETURNING subscription_id`,
+      [subRow.subscription_id]
+    );
+    if (claimed.rows.length === 0) return;
+
+    const { hospitalName, recipients } = await getHospitalNotificationEmails(
+      db,
+      subRow.hospital_id
+    );
+    await Promise.all(
+      recipients.map((r) =>
+        sendPlanExpiringEmail({
+          to: r.email,
+          hospitalName,
+          adminName: r.name,
+          planName: subRow.plan_name,
+          daysRemaining,
+          endsAt: subRow.ends_at,
+        })
+      )
+    );
+  } catch (err) {
+    console.error("Failed to send expiring subscription email:", err.message);
+  }
+};
+
+export const checkAndSendExpiringSubscriptionEmails = async () => {
+  try {
+    const expiringRes = await pool.query(`
+      SELECT
+        hs.*,
+        GREATEST(0, CEIL(EXTRACT(EPOCH FROM (hs.ends_at - CURRENT_TIMESTAMP)) / 86400))::int AS days_remaining
+      FROM hospital_subscriptions hs
+      WHERE hs.status = 'active'
+        AND hs.ends_at > CURRENT_TIMESTAMP
+        AND hs.ends_at <= CURRENT_TIMESTAMP + INTERVAL '7 days'
+        AND hs.expiry_alert_sent_at IS NULL
+    `);
+
+    for (const row of expiringRes.rows) {
+      await notifySubscriptionExpiringOnce(
+        pool,
+        row,
+        Math.max(0, parseInt(row.days_remaining, 10) || 0)
+      );
+    }
+    return { checked: expiringRes.rows.length };
+  } catch (err) {
+    console.error("Error in checkAndSendExpiringSubscriptionEmails:", err.message);
+    return { checked: 0, error: err.message };
+  }
+};
 
 const parseFeatures = (features) => {
   if (Array.isArray(features)) return features.filter(Boolean).map(String);
@@ -92,6 +209,10 @@ export const getHospitalSubscriptionState = async (db, hospitalId) => {
       is_expiring_soon: isExpiringSoon,
       expiry_alert_message: expiryAlertMessage,
     };
+
+    if (isExpiringSoon && !activeSubRaw.expiry_alert_sent_at) {
+      notifySubscriptionExpiringOnce(db, activeSubRaw, daysRemaining);
+    }
   }
 
   const hasUsedFreeTrial =
@@ -608,6 +729,30 @@ export const subscribeHospitalToPlan = async (req, res) => {
     await client.query("COMMIT");
 
     const updatedState = await getHospitalSubscriptionState(pool, hospId);
+
+    const newSub = subInsert.rows[0];
+    getHospitalNotificationEmails(pool, hospId)
+      .then(({ hospitalName, recipients }) =>
+        Promise.all(
+          recipients.map((r) =>
+            sendPlanActivatedEmail({
+              to: r.email,
+              hospitalName: hospitalName || hospital.hospital_name,
+              adminName: r.name,
+              planName: plan.plan_name,
+              price: plan.price,
+              currency: plan.currency,
+              durationDays,
+              startsAt: newSub.starts_at,
+              endsAt: newSub.ends_at,
+              isFreeTrial: Boolean(plan.is_free_trial),
+            })
+          )
+        )
+      )
+      .catch((err) =>
+        console.error("Failed to send plan activation email:", err.message)
+      );
 
     return res.status(201).json({
       success: true,
