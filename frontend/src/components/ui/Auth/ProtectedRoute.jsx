@@ -31,7 +31,7 @@ const ProtectedRoute = ({ children, allowWithoutSubscription = false }) => {
   }
 
   if (!isAuthenticated) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/" replace />;
   }
 
   const isSuperAdmin = user?.role?.toLowerCase() === 'super admin';

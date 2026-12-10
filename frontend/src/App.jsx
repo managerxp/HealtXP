@@ -10,6 +10,7 @@ import { AuthProvider } from "./context/AuthContext";
 import theme from "./theme/theme";
 
 import Login from "./pages/Login";
+import LandingPage from "./pages/LandingPage";
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 import Layout from "./components/ui/Layout/Layout";
 import AdminLayout from "./components/ui/Layout/AdminLayout";
@@ -432,7 +433,7 @@ function App() {
         <Router>
           <Routes>
             <Route path="/login" element={<Login />} />
-            <Route path="/" element={<Navigate to="/dashboard" replace />} />
+            <Route path="/" element={<LandingPage />} />
             <Route
               path="/dashboard"
               element={
@@ -4516,6 +4517,7 @@ function App() {
                 </ProtectedRoute>
               }
             />
+            <Route path="*" element={<Navigate to="/" replace />} />
 
           </Routes>
         </Router>

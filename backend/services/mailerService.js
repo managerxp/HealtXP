@@ -68,7 +68,7 @@ const wrapEmailShell = ({ badgeText, title, bodyHtml }) => `
           ${badgeText}
         </div>
         <h1 style="margin: 0; font-size: 20px; font-weight: 700; line-height: 1.3;">${title}</h1>
-        <p style="margin: 4px 0 0; font-size: 12px; color: rgba(255,255,255,0.68);">HealthXP · powered by FlowXP</p>
+        <p style="margin: 4px 0 0; font-size: 12px; color: rgba(255,255,255,0.68);">HealthXP · powered by ManagerXP</p>
       </div>
       <div style="padding: 24px 28px; font-size: 14px; line-height: 1.6; color: #2C2C35;">
         ${bodyHtml}

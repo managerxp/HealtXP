@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Navigate, useNavigate } from "react-router-dom";
+import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { Alert, AlertIcon, Text, useToast } from "@chakra-ui/react";
 import {
   ArrowLeft,
@@ -47,8 +47,12 @@ const Login = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
 
+  const [searchParams] = useSearchParams();
+
   // Sliding mode & stage-wise hospital onboarding
-  const [isRegisterMode, setIsRegisterMode] = useState(false);
+  const [isRegisterMode, setIsRegisterMode] = useState(
+    () => searchParams.get("mode") === "signup"
+  );
   const [registerStep, setRegisterStep] = useState(1);
   const [regForm, setRegForm] = useState(initialHospitalForm);
   const [regError, setRegError] = useState("");
@@ -79,6 +83,16 @@ const Login = () => {
     setEmail("");
     setPassword("");
   }, []);
+
+  useEffect(() => {
+    if (searchParams.get("mode") === "signup") {
+      setError("");
+      setRegError("");
+      setIsForgotMode(false);
+      setRegisterStep(1);
+      setIsRegisterMode(true);
+    }
+  }, [searchParams]);
 
   // Load countries when opening hospital signup
   useEffect(() => {
@@ -1323,20 +1337,50 @@ const Login = () => {
                 <>
                   <div
                     style={{
-                      display: "inline-flex",
+                      display: "flex",
                       alignItems: "center",
+                      justifyContent: "space-between",
                       gap: "8px",
-                      padding: "6px 12px",
-                      borderRadius: "999px",
-                      background: "#F0EEFE",
-                      color: "#4A3FD1",
-                      fontSize: "12px",
-                      fontWeight: 600,
                       marginBottom: "18px",
                     }}
                   >
-                    <ShieldCheck size={15} />
-                    Hospital Staff Portal
+                    <div
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "8px",
+                        padding: "6px 12px",
+                        borderRadius: "999px",
+                        background: "#F0EEFE",
+                        color: "#4A3FD1",
+                        fontSize: "12px",
+                        fontWeight: 600,
+                      }}
+                    >
+                      <ShieldCheck size={15} />
+                      Hospital Staff Portal
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => navigate("/")}
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "5px",
+                        border: "1px solid #E5E5E5",
+                        background: "#FFFFFF",
+                        color: "#161616",
+                        borderRadius: "999px",
+                        padding: "5px 11px",
+                        fontSize: "11.5px",
+                        fontWeight: 600,
+                        cursor: "pointer",
+                      }}
+                    >
+                      <ArrowLeft size={13} />
+                      <span>Home</span>
+                    </button>
                   </div>
 
                   <h2
@@ -1505,7 +1549,7 @@ const Login = () => {
                     HealthXP
                   </span>
                   <span style={{ fontSize: "11.5px", fontWeight: 500, color: "rgba(255, 255, 255, 0.62)", letterSpacing: "0.01em" }}>
-                    powered by FlowXP
+                    powered by ManagerXP
                   </span>
                 </div>
               </div>
