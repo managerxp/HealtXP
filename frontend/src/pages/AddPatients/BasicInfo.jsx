@@ -217,7 +217,7 @@ function BasicInfo() {
   };
 
   const labelStyle = {
-    fontSize: "12px",
+    fontSize: "13px",
     fontWeight: "500",
     color: "#5f6b7a",
     mb: "4px",
@@ -256,7 +256,7 @@ function BasicInfo() {
               <Text fontSize="13px" fontWeight="600" color="#161616">
                 Patient Account & Profile Type
               </Text>
-              <Text fontSize="11px" color="#7f8c9b">
+              <Text fontSize="13px" color="var(--hx-muted)">
                 Register as a primary account holder or add a family member under an existing account
               </Text>
             </Box>
@@ -270,7 +270,7 @@ function BasicInfo() {
             align="center"
           >
             <Text
-              fontSize="11px"
+              fontSize="13px"
               fontWeight="600"
               color={formData.is_main_profile ? "#111111" : "#7c3aed"}
             >
@@ -287,12 +287,12 @@ function BasicInfo() {
         >
           <Stack direction={{ base: "column", sm: "row" }} spacing={6}>
             <Radio value="main" colorScheme="blue" size="sm">
-              <Text fontSize="12px" fontWeight="500" color="#161616">
+              <Text fontSize="13px" fontWeight="500" color="var(--hx-ink)">
                 Primary Profile (Main Account)
               </Text>
             </Radio>
             <Radio value="sub" colorScheme="purple" size="sm">
-              <Text fontSize="12px" fontWeight="500" color="#161616">
+              <Text fontSize="13px" fontWeight="500" color="var(--hx-ink)">
                 Family Member / Sub-Profile
               </Text>
             </Radio>
@@ -338,7 +338,7 @@ function BasicInfo() {
                     </option>
                   ))}
                 </Select>
-                <FormErrorMessage fontSize="11px">
+                <FormErrorMessage fontSize="13px">
                   {errors.parent_patient_id}
                 </FormErrorMessage>
               </FormControl>
@@ -360,34 +360,34 @@ function BasicInfo() {
                     py="1px"
                     align="center"
                   >
-                    <Text fontSize="10px" fontWeight="600" color="#111111">
+                    <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                       Auto-Linked
                     </Text>
                   </Flex>
-                  <Text fontSize="11px" fontWeight="500" color="#5f6b7a">
+                  <Text fontSize="13px" fontWeight="500" color="var(--hx-ink-2)">
                     Shared Communication & Address from Primary Account
                   </Text>
                 </Flex>
                 <SimpleGrid
                   columns={{ base: 1, sm: 2, md: 3 }}
                   spacing="10px"
-                  fontSize="11.5px"
+                  fontSize="13px"
                   color="#5f6b7a"
                 >
                   <Box>
-                    <Text fontSize="10px" color="#7f8c9b">Phone Number</Text>
+                    <Text fontSize="13px" color="var(--hx-muted)">Phone Number</Text>
                     <Text fontWeight="500" color="#161616">
                       {selectedParentPatient.phone_number || "—"}
                     </Text>
                   </Box>
                   <Box>
-                    <Text fontSize="10px" color="#7f8c9b">Email Address</Text>
+                    <Text fontSize="13px" color="var(--hx-muted)">Email Address</Text>
                     <Text fontWeight="500" color="#161616">
                       {selectedParentPatient.email_id || "—"}
                     </Text>
                   </Box>
                   <Box>
-                    <Text fontSize="10px" color="#7f8c9b">Address</Text>
+                    <Text fontSize="13px" color="var(--hx-muted)">Address</Text>
                     <Text fontWeight="500" color="#161616">
                       {[
                         selectedParentPatient.address_line1,
@@ -419,10 +419,10 @@ function BasicInfo() {
               name="FirstName"
               value={formData.FirstName}
               onChange={handleInputChange}
-              placeholder="e.g. John"
+              placeholder="e.g. Rohan"
               {...inputStyle}
             />
-            <FormErrorMessage fontSize="11px">{errors.FirstName}</FormErrorMessage>
+            <FormErrorMessage fontSize="13px">{errors.FirstName}</FormErrorMessage>
           </FormControl>
 
           <FormControl isInvalid={!!errors.LastName} isRequired>
@@ -431,10 +431,10 @@ function BasicInfo() {
               name="LastName"
               value={formData.LastName}
               onChange={handleInputChange}
-              placeholder="e.g. Doe"
+              placeholder="e.g. Pillai"
               {...inputStyle}
             />
-            <FormErrorMessage fontSize="11px">{errors.LastName}</FormErrorMessage>
+            <FormErrorMessage fontSize="13px">{errors.LastName}</FormErrorMessage>
           </FormControl>
 
           <FormControl isInvalid={!!errors.DateOfBirth} isRequired>
@@ -446,7 +446,7 @@ function BasicInfo() {
               onChange={handleDateChange}
               {...inputStyle}
             />
-            <FormErrorMessage fontSize="11px">{errors.DateOfBirth}</FormErrorMessage>
+            <FormErrorMessage fontSize="13px">{errors.DateOfBirth}</FormErrorMessage>
           </FormControl>
 
           <FormControl>
@@ -462,7 +462,7 @@ function BasicInfo() {
             />
           </FormControl>
 
-          <FormControl isInvalid={!!errors.Gender}>
+          <FormControl isInvalid={!!errors.Gender} isRequired>
             <FormLabel sx={labelStyle}>Gender</FormLabel>
             <Select
               name="Gender"
@@ -476,7 +476,7 @@ function BasicInfo() {
               <option value="other">Other</option>
               <option value="prefer_not_to_say">Prefer not to say</option>
             </Select>
-            <FormErrorMessage fontSize="11px">{errors.Gender}</FormErrorMessage>
+            <FormErrorMessage fontSize="13px">{errors.Gender}</FormErrorMessage>
           </FormControl>
 
           <FormControl>
@@ -566,7 +566,7 @@ function BasicInfo() {
                   bg="#111111"
                   color="white"
                   aria-label="Upload Photo"
-                  icon={<FaCamera fontSize="8px" />}
+                  icon={<FaCamera fontSize="13px" />}
                   onClick={triggerFileInput}
                 />
               </Avatar>
@@ -585,7 +585,7 @@ function BasicInfo() {
                   <Button
                     as="label"
                     htmlFor="photo-upload"
-                    leftIcon={<FaUpload fontSize="10px" />}
+                    leftIcon={<FaUpload fontSize="13px" />}
                     variant="outline"
                     borderColor="#d0d5dd"
                     color="#5f6b7a"
@@ -593,7 +593,7 @@ function BasicInfo() {
                     size="sm"
                     h="32px"
                     px="12px"
-                    fontSize="12px"
+                    fontSize="13px"
                     borderRadius="6px"
                     _hover={{ bg: "#f5f7fa" }}
                   >
@@ -602,13 +602,13 @@ function BasicInfo() {
 
                   {/* Option 2: Live AI Camera Capture with Eye-Blink Detection */}
                   <Button
-                    leftIcon={<FaCamera fontSize="10px" />}
+                    leftIcon={<FaCamera fontSize="13px" />}
                     bg="#F0EEFE"
                     color="#111111"
                     size="sm"
                     h="32px"
                     px="14px"
-                    fontSize="12px"
+                    fontSize="13px"
                     borderRadius="6px"
                     fontWeight="500"
                     _hover={{ bg: "#d2e3fc" }}
@@ -618,7 +618,7 @@ function BasicInfo() {
                   </Button>
                 </HStack>
 
-                <Text fontSize="11px" color="#7f8c9b">
+                <Text fontSize="13px" color="var(--hx-muted)">
                   Upload an image file (JPG, PNG) or use camera with automatic eye-blink capture
                 </Text>
               </Box>
@@ -644,7 +644,7 @@ function BasicInfo() {
         <Box />
 
         {showGeneralError && (
-          <Text fontSize="11px" color="#dc2626" fontWeight="500">
+          <Text fontSize="13px" color="var(--hx-danger)" fontWeight="500">
             ⚠️ Please fill in all required fields marked with *
           </Text>
         )}
@@ -656,9 +656,9 @@ function BasicInfo() {
           h="32px"
           px="16px"
           borderRadius="6px"
-          fontSize="12px"
+          fontSize="13px"
           fontWeight="500"
-          rightIcon={<FaArrowRight fontSize="10px" />}
+          rightIcon={<FaArrowRight fontSize="13px" />}
           _hover={{ bg: "#262629" }}
           _active={{ bg: "#111111" }}
           transition="background 0.1s"

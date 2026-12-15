@@ -1,9 +1,11 @@
+import { API_ORIGIN } from './apiOrigin';
 import axios from "axios";
+import { fillHospitalId } from "./hospitalId";
 
 //import { get } from "react-hook-form";
 
 // Use import.meta.env instead of process.env for Vite
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:6100/api";
+const API_URL = import.meta.env.VITE_API_URL || `${API_ORIGIN}/api`;
 
 export const api = axios.create({
   baseURL: API_URL,
@@ -18,6 +20,7 @@ api.interceptors.request.use(
     const token = localStorage.getItem("token");
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
+      config.url = fillHospitalId(config.url, token);
     }
     return config;
   },
@@ -42,9 +45,10 @@ api.interceptors.response.use(
 
 // Patient API calls
 export const patientAPI = {
-  getAllPatients: (hospital_id) =>
+  // callers pass either a hospital id or a params object
+  getAllPatients: (arg) =>
     api.get("/patients", {
-      params: { hospital_id },
+      params: arg && typeof arg === "object" ? arg : { hospital_id: arg },
     }),
   getPatientById: (id, hospital_id) =>
     api.get(`/patients/${id}`, {

@@ -361,7 +361,7 @@ const IndentApproval = () => {
 
       {/* Stats */}
       <Grid templateColumns={{ base: "1fr", md: "repeat(4, 1fr)" }} gap={6} mb={6}>
-        <Card bg="white" shadow="sm" borderLeft="4px" borderColor="orange.500">
+        <Card bg="white" shadow="sm" borderLeft="1px" borderColor="orange.500">
           <CardBody>
             <Flex align="center">
               <Box mr={4} p={3} bg="orange.50" borderRadius="md"><FiClock size={24} color="#DD6B20" /></Box>
@@ -370,7 +370,7 @@ const IndentApproval = () => {
           </CardBody>
         </Card>
 
-        <Card bg="white" shadow="sm" borderLeft="4px" borderColor="blue.500">
+        <Card bg="white" shadow="sm" borderLeft="1px" borderColor="blue.500">
           <CardBody>
             <Flex align="center">
               <Box mr={4} p={3} bg="blue.50" borderRadius="md"><FiAlertCircle size={24} color="#3182CE" /></Box>
@@ -379,7 +379,7 @@ const IndentApproval = () => {
           </CardBody>
         </Card>
 
-        <Card bg="white" shadow="sm" borderLeft="4px" borderColor="green.500">
+        <Card bg="white" shadow="sm" borderLeft="1px" borderColor="green.500">
           <CardBody>
             <Flex align="center">
               <Box mr={4} p={3} bg="green.50" borderRadius="md"><FiCheckCircle size={24} color="#38A169" /></Box>
@@ -388,7 +388,7 @@ const IndentApproval = () => {
           </CardBody>
         </Card>
 
-        <Card bg="white" shadow="sm" borderLeft="4px" borderColor="purple.500">
+        <Card bg="white" shadow="sm" borderLeft="1px" borderColor="purple.500">
           <CardBody>
             <Flex align="center">
               <Box mr={4} p={3} bg="purple.50" borderRadius="md"><FiPackage size={24} color="#805AD5" /></Box>
@@ -448,14 +448,14 @@ const IndentApproval = () => {
                         <Td fontWeight="medium">{idx + 1}</Td>
                         <Td>
                           <VStack align="flex-start" spacing={1}>
-                            <HStack spacing={2}><FiHash size={14} color="#718096" /><Text fontWeight="600" color="blue.600">{it.indent_no}</Text></HStack>
-                            <HStack spacing={2}><FiUser size={12} color="#718096" /><Text fontSize="sm" color="gray.600">{it.created_by_name}</Text></HStack>
+                            <HStack spacing={2}><FiHash size={14} color="#556072" /><Text fontWeight="600" color="blue.600">{it.indent_no}</Text></HStack>
+                            <HStack spacing={2}><FiUser size={12} color="#556072" /><Text fontSize="sm" color="gray.600">{it.created_by_name}</Text></HStack>
                           </VStack>
                         </Td>
                         <Td><Badge colorScheme="purple" variant="subtle">{it.department}</Badge></Td>
                         <Td><VStack align="flex-start" spacing={1}><Text fontWeight="500">{it.total_items} items</Text><Progress value={Math.min(it.total_items * 10, 100)} size="xs" width="60px" colorScheme="blue" borderRadius="full" /></VStack></Td>
                         <Td><Tag colorScheme={getStatusColor(it.status)} size="lg" borderRadius="full" variant="subtle"><TagLeftIcon as={StatusIcon} /><TagLabel>{it.status}</TagLabel></Tag></Td>
-                        <Td><VStack align="flex-start" spacing={1}><Text fontSize="sm" fontWeight="500">{new Date(it.indent_date).toLocaleDateString()}</Text><Text fontSize="xs" color="gray.500">{it.indent_date?.split('T')[1]?.substring(0, 5) || ''}</Text></VStack></Td>
+                        <Td><VStack align="flex-start" spacing={1}><Text fontSize="sm" fontWeight="500">{new Date(it.indent_date).toLocaleDateString()}</Text><Text fontSize="sm" color="gray.500">{it.indent_date?.split('T')[1]?.substring(0, 5) || ''}</Text></VStack></Td>
                         <Td><Tooltip label="Review Indent"><Button size="sm" colorScheme="blue" variant="outline" rightIcon={<FiChevronRight />} onClick={() => openDetails(it.indent_id)}>Review</Button></Tooltip></Td>
                       </Tr>
                     );
@@ -469,7 +469,7 @@ const IndentApproval = () => {
 
       {/* Details Modal */}
       <Modal isOpen={!!selectedIndentId} onClose={closeDetails} size="6xl">
-        <ModalOverlay bg="blackAlpha.300" backdropFilter="blur(10px)" />
+        <ModalOverlay bg="blackAlpha.300" />
         <ModalContent borderRadius="xl" maxH="90vh" overflowY="auto">
           <ModalHeader borderBottom="1px" borderColor="gray.200">
             <VStack align="flex-start" spacing={2}>
@@ -530,18 +530,18 @@ const IndentApproval = () => {
                               <Checkbox isChecked={isSelected} onChange={() => toggleSelectItem(it.indent_item_id, it.item_status)} isDisabled={!isPending} />
                             </Td>
                             <Td>
-                              <VStack align="flex-start" spacing={0}><Text fontWeight="600">{it.item_name}</Text>{it.specifications && typeof it.specifications === "object" && <Text fontSize="xs" color="gray.600">{Object.values(it.specifications).filter(Boolean).join(" • ")}</Text>}</VStack>
+                              <VStack align="flex-start" spacing={0}><Text fontWeight="600">{it.item_name}</Text>{it.specifications && typeof it.specifications === "object" && <Text fontSize="sm" color="gray.600">{Object.values(it.specifications).filter(Boolean).join(" • ")}</Text>}</VStack>
                             </Td>
                             <Td><Badge colorScheme="blue" variant="subtle">{it.uom_name}</Badge></Td>
                             <Td><Text>{it.pack_size || '-'}</Text></Td>
                             <Td isNumeric><Text fontWeight="600">{it.requested_qty}</Text>
-                              <Text fontSize="xs" color="gray.500">Total base requested: {Number(it.pack_size || 0) * Number(it.requested_qty || 0)}</Text></Td>
+                              <Text fontSize="sm" color="gray.500">Total base requested: {Number(it.pack_size || 0) * Number(it.requested_qty || 0)}</Text></Td>
                             <Td>
                               <NumberInput size="sm" min={0} max={maxQty} value={approveQuantities[it.indent_item_id] ?? 0} onChange={(value) => setQty(it.indent_item_id, value, maxQty)} isDisabled={!isPending}>
                                 <NumberInputField />
                                 <NumberInputStepper><NumberIncrementStepper /><NumberDecrementStepper /></NumberInputStepper>
                               </NumberInput>
-                              <Text fontSize="xs" color="gray.500">Available: {it.available_qty ?? 0}</Text>
+                              <Text fontSize="sm" color="gray.500">Available: {it.available_qty ?? 0}</Text>
                             </Td>
                             <Td>
                               {it.item_status ? (

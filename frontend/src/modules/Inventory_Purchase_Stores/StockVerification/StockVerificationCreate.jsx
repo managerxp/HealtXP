@@ -304,7 +304,7 @@ const StockVerificationCreate = () => {
                 {Object.entries(specs).map(([key, value], idx) => (
                     value && (
                         <Tag key={idx} size="sm" variant="subtle" colorScheme="blue">
-                            <TagLabel fontSize="xs">
+                            <TagLabel fontSize="sm">
                                 {key}: {value}
                             </TagLabel>
                         </Tag>
@@ -552,17 +552,17 @@ const StockVerificationCreate = () => {
                                                         {item.item_name}
                                                     </Box>
                                                     {item.item_code && (
-                                                        <Badge colorScheme="gray" fontSize="xs" mr={2}>
+                                                        <Badge colorScheme="gray" fontSize="sm" mr={2}>
                                                             {item.item_code}
                                                         </Badge>
                                                     )}
                                                     {item.is_low_stock && (
-                                                        <Badge colorScheme="red" fontSize="xs" mr={2}>
+                                                        <Badge colorScheme="red" fontSize="sm" mr={2}>
                                                             Low Stock
                                                         </Badge>
                                                     )}
                                                     {item.has_expiry && (
-                                                        <Badge colorScheme="yellow" fontSize="xs">
+                                                        <Badge colorScheme="yellow" fontSize="sm">
                                                             Expiry Tracked
                                                         </Badge>
                                                     )}
@@ -575,7 +575,7 @@ const StockVerificationCreate = () => {
                                                     <Heading size="sm" color="blue.600">
                                                         {item.system_qty?.toLocaleString()}
                                                     </Heading>
-                                                    <Box fontSize="xs" color="gray.500">
+                                                    <Box fontSize="sm" color="gray.500">
                                                         {item.uom}
                                                     </Box>
                                                 </Box>
@@ -598,7 +598,7 @@ const StockVerificationCreate = () => {
                                                     onFocus={(e) => e.target.select()}
                                                 />
                                                 {item.physical_qty !== "" && (
-                                                    <Box fontSize="xs" color="gray.500" mt={1}>
+                                                    <Box fontSize="sm" color="gray.500" mt={1}>
                                                         {item.uom}
                                                     </Box>
                                                 )}
@@ -617,7 +617,7 @@ const StockVerificationCreate = () => {
                                                         {item.variance.toLocaleString()}
                                                     </Heading>
                                                     {item.variance !== 0 && (
-                                                        <Box fontSize="xs" color="gray.500">
+                                                        <Box fontSize="sm" color="gray.500">
                                                             {((item.variance / item.system_qty) * 100).toFixed(1)}%
                                                         </Box>
                                                     )}
@@ -680,7 +680,7 @@ const StockVerificationCreate = () => {
                                             Submit Verification
                                         </Button>
                                         {summary.verifiedItems !== summary.totalItems && (
-                                            <Box fontSize="xs" color="orange.600" textAlign="center">
+                                            <Box fontSize="sm" color="orange.600" textAlign="center">
                                                 Complete verification of all items to submit
                                             </Box>
                                         )}

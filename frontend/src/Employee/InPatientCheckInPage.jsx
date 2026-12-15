@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../utils/apiOrigin';
 import React, { useState, useEffect } from 'react';
 import {
     Box,
@@ -292,7 +293,7 @@ const fetchOpdCheckIns = async () => {
 
     const getAvatarUrl = (photoUrl, name) => {
         if (photoUrl && !photoUrl.includes('null')) {
-            return `http://localhost:6100${photoUrl}`;
+            return `${API_ORIGIN}${photoUrl}`;
         }
         return null;
     };
@@ -654,7 +655,7 @@ const fetchOpdCheckIns = async () => {
                                 <Icon as={List} size={16} />
                                 <Text>Available Patients</Text>
                                 {availablePatients.length > 0 && (
-                                    <Badge colorScheme="blue" variant="solid" borderRadius="full" fontSize="xs">
+                                    <Badge colorScheme="blue" variant="solid" borderRadius="full" fontSize="sm">
                                         {availablePatients.length}
                                     </Badge>
                                 )}
@@ -665,7 +666,7 @@ const fetchOpdCheckIns = async () => {
                                 <Icon as={Users} size={16} />
                                 <Text>Admitted Patients</Text>
                                 {checkedInPatients.length > 0 && (
-                                    <Badge colorScheme="green" variant="solid" borderRadius="full" fontSize="xs">
+                                    <Badge colorScheme="green" variant="solid" borderRadius="full" fontSize="sm">
                                         {checkedInPatients.length}
                                     </Badge>
                                 )}
@@ -1007,7 +1008,7 @@ const fetchOpdCheckIns = async () => {
                                                                     ...prev,
                                                                     referring_physician_name: e.target.value
                                                                 }))}
-                                                                placeholder="Dr. John Smith"
+                                                                placeholder="Doctor name"
                                                                 bg="white"
                                                             />
                                                         </FormControl>
@@ -1215,7 +1216,7 @@ const fetchOpdCheckIns = async () => {
                                                                                 <HStack spacing={2}>
                                                                                     <Box>
                                                                                         <Text fontWeight="600">{referral.department}</Text>
-                                                                                        <Text fontSize="xs">{referral.doctor_name}</Text>
+                                                                                        <Text fontSize="sm">{referral.doctor_name}</Text>
                                                                                     </Box>
                                                                                     <CloseButton
                                                                                         size="sm"
@@ -1299,7 +1300,7 @@ const fetchOpdCheckIns = async () => {
                                                                 ...prev,
                                                                 policy_number: e.target.value
                                                             }))}
-                                                            placeholder="POL123456789"
+                                                            placeholder="Policy number"
                                                             bg="white"
                                                         />
                                                     </FormControl>

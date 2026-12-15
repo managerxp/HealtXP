@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../utils/apiOrigin';
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   Box,
@@ -945,7 +946,7 @@ const ReportGenerationPage = () => {
             const fileExtension = fileName.split('.').pop().toLowerCase();
             const fullFileUrl = attachment.file_path?.startsWith('http') 
               ? attachment.file_path 
-              : `http://localhost:6100${attachment.file_path}`;
+              : `${API_ORIGIN}${attachment.file_path}`;
             
             pdf.setFillColor(255, 255, 240);
             pdf.rect(margin, yPosition, pageWidth - (2 * margin), 20, 'F');
@@ -1194,7 +1195,7 @@ Note: Laboratory results should always be interpreted in the context of the pati
       formData.append('order_id', orderId);
       formData.append('test_result_id', resultId);
 
-      const response = await fetch(`http://localhost:6100/api/lab-reports/store-pdf/${orderId}`, {
+      const response = await fetch(`${API_ORIGIN}/api/lab-reports/store-pdf/${orderId}`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -1462,7 +1463,7 @@ Note: Laboratory results should always be interpreted in the context of the pati
                           _hover={{ 
                             shadow: 'md', 
                             borderColor: hoverBorderColor,
-                            transform: 'translateY(-2px)'
+                           
                           }}
                           transition="all 0.3s"
                         >
@@ -1717,7 +1718,7 @@ Note: Laboratory results should always be interpreted in the context of the pati
                                         {resultAttachments.map((attachment, index) => {
                                           const fileUrl = attachment.file_path?.startsWith('http') 
                                             ? attachment.file_path 
-                                            : `http://localhost:6100${attachment.file_path}`;
+                                            : `${API_ORIGIN}${attachment.file_path}`;
                                           const fileName = attachment.file_name || attachment.file_path?.split('/').pop() || 'File';
                                           const fileType = getFileType(attachment.file_path);
                                           
@@ -2023,7 +2024,7 @@ Note: Laboratory results should always be interpreted in the context of the pati
                 <Card bg="purple.50" borderColor="purple.200">
                   <CardBody>
                     <Text fontSize="sm" fontWeight="semibold" color="purple.700" mb={2}>
-                      📎 Files to be embedded in PDF:
+                      Files to be embedded in PDF:
                     </Text>
                     <VStack align="start" spacing={1}>
                       {attachments[selectedResult.result_id].map((attachment, idx) => {

@@ -165,7 +165,7 @@ const CreateComplaint = () => {
     <Box minH="100vh" bg="gray.50" py={8}>
       <Container maxW="800px">
         <MotionCard
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           bg={cardBg}
@@ -173,7 +173,7 @@ const CreateComplaint = () => {
           borderRadius="2xl"
           overflow="hidden"
         >
-          <Box bgGradient="linear(to-r, blue.600, blue.700)" px={6} py={4}>
+          <Box bg="blue.600" px={6} py={4}>
             <Flex justify="space-between" align="center">
               <HStack>
                 <Icon as={FaClipboardList} color="white" boxSize={6} />
@@ -282,7 +282,7 @@ const CreateComplaint = () => {
                 <AnimatePresence>
                   {isHousekeeping && (
                     <MotionBox
-                      initial={{ opacity: 0, height: 0 }}
+                      initial={false}
                       animate={{ opacity: 1, height: "auto" }}
                       exit={{ opacity: 0, height: 0 }}
                       transition={{ duration: 0.3 }}
@@ -351,8 +351,8 @@ const CreateComplaint = () => {
                 <Box>
                   <Flex justify="space-between" align="center" mb={3}>
                     <FormLabel fontWeight="semibold" mb={0}>Attach Images</FormLabel>
-                    <Text fontSize="xs" color="gray.500">
-                      {images.length}/{MAX_IMAGES} used · Max 5MB each
+                    <Text fontSize="sm" color="gray.500">
+                      {images.length}/{MAX_IMAGES} used, Max 5MB each
                     </Text>
                   </Flex>
                   
@@ -392,7 +392,7 @@ const CreateComplaint = () => {
                       {images.map((img, idx) => (
                         <MotionBox
                           key={idx}
-                          initial={{ scale: 0.8, opacity: 0 }}
+                          initial={false}
                           animate={{ scale: 1, opacity: 1 }}
                           transition={{ duration: 0.2 }}
                           position="relative"
@@ -434,7 +434,7 @@ const CreateComplaint = () => {
                             bottom="5px"
                             left="5px"
                             colorScheme="blue"
-                            fontSize="xs"
+                            fontSize="sm"
                           >
                             {idx + 1}
                           </Badge>
@@ -452,7 +452,7 @@ const CreateComplaint = () => {
                   loadingText="Submitting..."
                   rightIcon={<FaArrowRight />}
                   borderRadius="full"
-                  _hover={{ transform: "translateY(-2px)", boxShadow: "lg" }}
+                  _hover={{ boxShadow: "lg" }}
                   transition="all 0.2s"
                 >
                   Submit Complaint
@@ -465,7 +465,7 @@ const CreateComplaint = () => {
 
       {/* Image Preview Modal */}
       <Modal isOpen={isOpen} onClose={onClose} size="xl" isCentered>
-        <ModalOverlay backdropFilter="blur(10px)" />
+        <ModalOverlay />
         <ModalContent>
           <ModalCloseButton />
           <ModalBody p={0}>

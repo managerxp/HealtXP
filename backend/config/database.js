@@ -5,18 +5,24 @@ import fs from "fs";
 import csv from "csv-parser";
 import path from "path";
 import { fileURLToPath } from "url";
+import { scopePool, applyHospitalIsolation } from "./tenant.js";
+import { applySchemaFixes } from "./schemaFixes.js";
+import { waitForDatabase } from "./waitForDatabase.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
-  // ssl: { rejectUnauthorized: false },
-  ssl: false,
-  connectionTimeoutMillis: 10000,
+  // set DATABASE_SSL=true when the database is on another machine
+  ssl: process.env.DATABASE_SSL === "true" ? { rejectUnauthorized: true } : false,
+  connectionTimeoutMillis: 30000,
   idleTimeoutMillis: 30000,
   max: 20,
 });
+scopePool(pool);
+// A dropped idle connection must not crash the server.
+pool.on("error", (error) => console.error("Database connection error:", error.message));
 
 // Create tables if they don't exist
 const createTables = async () => {
@@ -50,6 +56,8 @@ const createTables = async () => {
     date_updated TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 `);
+
+    await pool.query('ALTER TABLE hospital_info ADD COLUMN IF NOT EXISTS drug_license_no VARCHAR(100)');
 
     // Address table
     await pool.query(`
@@ -1005,14 +1013,14 @@ await pool.query(`
 `);
 
     await pool.query(`
-  CREATE UNIQUE INDEX IF NOT EXISTS unique_bed_per_ward 
-  ON beds(ward_code, bed_number) 
+  CREATE UNIQUE INDEX IF NOT EXISTS hospital_bed_per_ward 
+  ON beds(hospital_id, ward_code, bed_number) 
   WHERE room_code IS NULL;
 `);
 
     await pool.query(`
-  CREATE UNIQUE INDEX IF NOT EXISTS unique_bed_per_room 
-  ON beds(room_code, bed_number) 
+  CREATE UNIQUE INDEX IF NOT EXISTS hospital_bed_per_room 
+  ON beds(hospital_id, room_code, bed_number) 
   WHERE room_code IS NOT NULL;
   `);
 
@@ -1219,6 +1227,7 @@ await pool.query(`
     await pool.query(`ALTER TABLE opd_visits ADD COLUMN IF NOT EXISTS icd_code VARCHAR(100)`);
     await pool.query(`ALTER TABLE opd_visits ADD COLUMN IF NOT EXISTS icd_codes JSONB`);
     await pool.query(`ALTER TABLE hospital_info ADD COLUMN IF NOT EXISTS default_op_flow_mode VARCHAR(30) DEFAULT 'nurse_then_doctor'`);
+    await pool.query(`ALTER TABLE hospital_info ADD COLUMN IF NOT EXISTS vitals_fields TEXT[]`);
     await pool.query(`ALTER TABLE employees ADD COLUMN IF NOT EXISTS op_flow_mode VARCHAR(30) DEFAULT 'hospital_default'`);
     await pool.query(`ALTER TABLE opd_visits ADD COLUMN IF NOT EXISTS flow_mode VARCHAR(30) DEFAULT 'nurse_then_doctor'`);
     await pool.query(`ALTER TABLE opd_visits ADD COLUMN IF NOT EXISTS queue_stage VARCHAR(30) DEFAULT 'doctor_queue'`);
@@ -1816,12 +1825,17 @@ CREATE TABLE IF NOT EXISTS service_item_mapping (
   CREATE TABLE IF NOT EXISTS test_category_master (
     category_id SERIAL PRIMARY KEY,
     hospital_id INTEGER NOT NULL REFERENCES hospital_info(hospital_id) ON DELETE CASCADE,
-    category_name VARCHAR(100) NOT NULL UNIQUE,
+    category_name VARCHAR(100) NOT NULL,
     description TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 `);
+    // category names are unique per hospital, not across all hospitals
+    await pool.query(`
+      ALTER TABLE test_category_master DROP CONSTRAINT IF EXISTS test_category_master_category_name_key;
+      CREATE UNIQUE INDEX IF NOT EXISTS test_category_hospital_name ON test_category_master (hospital_id, category_name);
+    `);
 
 
     //Lonic_code_master table
@@ -6491,7 +6505,7 @@ async function insertSpecializationsIfEmpty() {
         const insertQuery = `
           INSERT INTO specializations (name)
           VALUES ($1)
-          ON CONFLICT (name) DO NOTHING
+          ON CONFLICT DO NOTHING
         `;
 
         let insertedCount = 0;
@@ -6525,12 +6539,15 @@ async function insertSpecializationsIfEmpty() {
 (async () => {
   console.log("🚀 Starting database initialization...");
 
+  // A database still recovering after a restart can take minutes: wait for it instead of quitting.
+  await waitForDatabase(pool);
+
   const tablesCreated = await createTables();
 
   if (!tablesCreated) {
     console.error("❌ Table creation failed. Skipping data insertion.");
     console.error("❌ Please check the error messages above and fix the issues.");
-    return;
+    process.exit(1); // a half-built database must not serve requests
   }
 
   console.log("📊 Tables created successfully. Starting data insertion...");
@@ -6605,6 +6622,15 @@ async function insertSpecializationsIfEmpty() {
     }
   } catch (err) {
     console.warn("⚠️  Warning in seedFreeTrialPlanIfEmpty:", err.message);
+  }
+
+  await applySchemaFixes(pool);
+
+  try {
+    await applyHospitalIsolation(pool);
+  } catch (err) {
+    console.error("❌ Hospital isolation could not be set up (the database user needs CREATEROLE):", err.message);
+    process.exit(1);
   }
 
   console.log("✅ Database initialization completed!");

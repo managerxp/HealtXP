@@ -47,8 +47,7 @@ const LabResultEntryPage = () => {
       initializeResultData(location.state.testData);
       setLoading(false);
     } else {
-      toast({ title: 'No test selected', description: 'Please select a test from the list', status: 'warning', duration: 3000 });
-      navigate('/lab-test-list');
+      setLoading(false); // the page shows its own "No test selected" panel
     }
   }, [location]);
 
@@ -156,13 +155,11 @@ const LabResultEntryPage = () => {
       const numValue = parseFloat(value);
       if (isNaN(numValue)) return 'warning';
       const applicableRange = getApplicableRange(param, paramName);
-      if (applicableRange?.range?.min && applicableRange?.range?.max) {
-        const minVal = parseFloat(applicableRange.range.min);
-        const maxVal = parseFloat(applicableRange.range.max);
-        if (numValue < minVal || numValue > maxVal) return 'abnormal';
-        return 'normal';
-      }
-      return 'normal';
+      const minVal = parseFloat(applicableRange?.range?.min);
+      const maxVal = parseFloat(applicableRange?.range?.max);
+      // no range for this patient: say nothing rather than "Normal"
+      if (isNaN(minVal) && isNaN(maxVal)) return 'entered';
+      return numValue < minVal || numValue > maxVal ? 'abnormal' : 'normal';
     }
     return 'entered';
   };
@@ -289,7 +286,7 @@ const LabResultEntryPage = () => {
       <Flex justify="center" align="center" minH="100vh" bg="#F1F1F1">
         <VStack spacing={4}>
           <Spinner size="xl" color="#111111" thickness="4px" />
-          <Text color="#969696" fontSize="12px">Loading test data...</Text>
+          <Text color="var(--hx-muted)" fontSize="13px">Loading test data...</Text>
         </VStack>
       </Flex>
     );
@@ -299,12 +296,12 @@ const LabResultEntryPage = () => {
     return (
       <Flex justify="center" align="center" minH="100vh" bg="#F1F1F1">
         <Alert status="warning" borderRadius="8px" bg="#fffbeb" border="1px solid #fef3c7" maxW="md">
-          <AlertIcon color="#d97706" />
+          <AlertIcon color="#92400E" />
           <Box>
             <Heading fontSize="13px" mb="4px" color="#5f6b7a">No test selected</Heading>
-            <Text fontSize="12px" color="#969696">Please go back and select a test from the list</Text>
+            <Text fontSize="13px" color="var(--hx-muted)">Please go back and select a test from the list</Text>
           </Box>
-          <Button ml="auto" h="30px" px="12px" variant="outline" borderColor="#d97706" color="#d97706" borderRadius="6px" fontSize="12px" _hover={{ bg: "#fef3c7" }} onClick={() => navigate('/add-test-result-entry')}>Go Back</Button>
+          <Button ml="auto" h="30px" px="12px" variant="outline" borderColor="var(--hx-warning-ink)" color="var(--hx-warning-ink)" borderRadius="6px" fontSize="13px" _hover={{ bg: "var(--hx-warning-soft)" }} onClick={() => navigate('/add-test-result-entry')}>Go Back</Button>
         </Alert>
       </Flex>
     );
@@ -313,10 +310,10 @@ const LabResultEntryPage = () => {
   // Color mapping for flat badges
   const colorMap = {
     green: { bg: '#f0fdf4', color: '#166534' },
-    red: { bg: '#fef2f2', color: '#dc2626' },
+    red: { bg: '#fef2f2', color: '#B91C1C' },
     purple: { bg: '#f5f3ff', color: '#4A3FD1' },
     blue: { bg: '#F0EEFE', color: '#111111' },
-    orange: { bg: '#fff7ed', color: '#ea580c' }
+    orange: { bg: '#fff7ed', color: '#C2410C' }
   };
 
   return (
@@ -326,19 +323,19 @@ const LabResultEntryPage = () => {
           {/* Header */}
           <Flex justify="space-between" align="center" mb="4px" pb="16px" borderBottom="1px solid #EFEFEF">
             <Box>
-              <Breadcrumb fontSize="11px" mb="8px">
+              <Breadcrumb fontSize="13px" mb="8px">
                 <BreadcrumbItem><BreadcrumbLink color="#111111" onClick={() => navigate('/add-test-result-entry')} cursor="pointer">Lab Tests</BreadcrumbLink></BreadcrumbItem>
-                <BreadcrumbItem><BreadcrumbLink color="#969696">Result Entry</BreadcrumbLink></BreadcrumbItem>
-                <BreadcrumbItem isCurrentPage><BreadcrumbLink color="#969696">{testData.test_name}</BreadcrumbLink></BreadcrumbItem>
+                <BreadcrumbItem><BreadcrumbLink color="#6B6B75">Result Entry</BreadcrumbLink></BreadcrumbItem>
+                <BreadcrumbItem isCurrentPage><BreadcrumbLink color="#6B6B75">{testData.test_name}</BreadcrumbLink></BreadcrumbItem>
               </Breadcrumb>
               <Flex align="center" gap="12px">
-                <IconButton icon={<FiArrowLeft size={14} />} variant="ghost" onClick={() => navigate('/add-test-result-entry')} aria-label="Go back" size="sm" color="#969696" _hover={{ bg: "#f5f7fa" }} />
+                <IconButton icon={<FiArrowLeft size={14} />} variant="ghost" onClick={() => navigate('/add-test-result-entry')} aria-label="Go back" size="sm" color="#6B6B75" _hover={{ bg: "#f5f7fa" }} />
                 <Heading fontSize="18px" fontWeight="600" color="#161616">Enter Lab Results</Heading>
               </Flex>
-              <Text fontSize="12px" color="#969696" ml="44px" mt="2px">Record laboratory test findings for patient evaluation</Text>
+              <Text fontSize="13px" color="var(--hx-muted)" ml="44px" mt="2px">Record laboratory test findings for patient evaluation</Text>
             </Box>
             <Flex bg="#F0EEFE" borderRadius="6px" px="10px" py="6px" align="center">
-              <Text fontSize="12px" fontWeight="600" color="#111111">ORDER #{testData.order_id}</Text>
+              <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">ORDER #{testData.order_id}</Text>
             </Flex>
           </Flex>
 
@@ -347,26 +344,26 @@ const LabResultEntryPage = () => {
             <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="16px">
               <Flex align="center" gap="8px" mb="12px">
                 <FaUserMd size={12} color="#111111" />
-                <Text fontSize="11px" fontWeight="600" color="#5f6b7a" textTransform="uppercase">Patient Information</Text>
+                <Text fontSize="13px" fontWeight="600" color="var(--hx-ink-2)">Patient Information</Text>
               </Flex>
               <SimpleGrid columns={2} spacing="12px">
-                <Box><Text fontSize="10px" color="#b0b8c4" mb="2px">PATIENT NAME</Text><Text fontSize="12px" color="#161616" fontWeight="500">{testData.patient_first_name} {testData.patient_last_name}</Text></Box>
-                <Box><Text fontSize="10px" color="#b0b8c4" mb="2px">UMR NO</Text><Text fontSize="12px" color="#161616">{testData.umr_no || '—'}</Text></Box>
-                <Box><Text fontSize="10px" color="#b0b8c4" mb="2px">VISIT ID</Text><Text fontSize="12px" color="#161616">{testData.visit_id || '—'}</Text></Box>
-                <Box><Text fontSize="10px" color="#b0b8c4" mb="2px">AGE / GENDER</Text><Text fontSize="12px" color="#161616">{calculateAge(testData.date_of_birth)}y • {testData.gender || '—'}</Text></Box>
+                <Box><Text fontSize="13px" color="var(--hx-placeholder)" mb="2px">PATIENT NAME</Text><Text fontSize="13px" color="var(--hx-ink)" fontWeight="500">{testData.patient_first_name} {testData.patient_last_name}</Text></Box>
+                <Box><Text fontSize="13px" color="var(--hx-placeholder)" mb="2px">UMR NO</Text><Text fontSize="13px" color="var(--hx-ink)">{testData.umr_no || '—'}</Text></Box>
+                <Box><Text fontSize="13px" color="var(--hx-placeholder)" mb="2px">VISIT ID</Text><Text fontSize="13px" color="var(--hx-ink)">{testData.visit_id || '—'}</Text></Box>
+                <Box><Text fontSize="13px" color="var(--hx-placeholder)" mb="2px">AGE / GENDER</Text><Text fontSize="13px" color="var(--hx-ink)">{calculateAge(testData.date_of_birth)}y, {testData.gender || '—'}</Text></Box>
               </SimpleGrid>
             </Box>
 
             <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="16px">
               <Flex align="center" gap="8px" mb="12px">
                 <FaFlask size={12} color="#111111" />
-                <Text fontSize="11px" fontWeight="600" color="#5f6b7a" textTransform="uppercase">Test Information</Text>
+                <Text fontSize="13px" fontWeight="600" color="var(--hx-ink-2)">Test Information</Text>
               </Flex>
               <SimpleGrid columns={2} spacing="12px">
-                <Box><Text fontSize="10px" color="#b0b8c4" mb="2px">TEST NAME</Text><Text fontSize="12px" color="#161616" fontWeight="500">{testData.test_name}</Text></Box>
-                <Box><Text fontSize="10px" color="#b0b8c4" mb="2px">PRIORITY</Text><Flex bg={testData.priority === 'urgent' ? colorMap.red.bg : colorMap.blue.bg} borderRadius="4px" px="6px" py="2px" display="inline-flex"><Text fontSize="11px" fontWeight="500" color={testData.priority === 'urgent' ? colorMap.red.color : colorMap.blue.color}>{testData.priority || 'Routine'}</Text></Flex></Box>
-                <Box><Text fontSize="10px" color="#b0b8c4" mb="2px">SAMPLE TYPE</Text><Text fontSize="12px" color="#161616">{testData.sample_type || '—'}</Text></Box>
-                <Box><Text fontSize="10px" color="#b0b8c4" mb="2px">CONTAINER</Text><Text fontSize="12px" color="#161616">{testData.container_type || '—'}</Text></Box>
+                <Box><Text fontSize="13px" color="var(--hx-placeholder)" mb="2px">TEST NAME</Text><Text fontSize="13px" color="var(--hx-ink)" fontWeight="500">{testData.test_name}</Text></Box>
+                <Box><Text fontSize="13px" color="var(--hx-placeholder)" mb="2px">PRIORITY</Text><Flex bg={testData.priority === 'urgent' ? colorMap.red.bg : colorMap.blue.bg} borderRadius="4px" px="6px" py="2px" display="inline-flex"><Text fontSize="13px" fontWeight="500" color={testData.priority === 'urgent' ? colorMap.red.color : colorMap.blue.color}>{testData.priority || 'Routine'}</Text></Flex></Box>
+                <Box><Text fontSize="13px" color="var(--hx-placeholder)" mb="2px">SAMPLE TYPE</Text><Text fontSize="13px" color="var(--hx-ink)">{testData.sample_type || '—'}</Text></Box>
+                <Box><Text fontSize="13px" color="var(--hx-placeholder)" mb="2px">CONTAINER</Text><Text fontSize="13px" color="var(--hx-ink)">{testData.container_type || '—'}</Text></Box>
               </SimpleGrid>
             </Box>
           </SimpleGrid>
@@ -374,7 +371,7 @@ const LabResultEntryPage = () => {
           {/* Results Entry Form */}
           <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" overflow="hidden">
             <Flex px="16px" py="10px" bg="#fafbfc" borderBottom="1px solid #EFEFEF">
-              <Text fontSize="11px" fontWeight="600" color="#5f6b7a" textTransform="uppercase">Test Results Entry</Text>
+              <Text fontSize="13px" fontWeight="600" color="var(--hx-ink-2)">Test Results Entry</Text>
             </Flex>
             
             <form onSubmit={handleSubmit(onSubmit)}>
@@ -382,7 +379,7 @@ const LabResultEntryPage = () => {
                 <VStack spacing="12px" align="stretch">
                   {testData.test_parameters && testData.test_parameters.length > 0 && (
                     <Box>
-                      <Text fontSize="12.5px" color="#161616" fontWeight="600" mb="12px">Enter Test Values</Text>
+                      <Text fontSize="14px" color="var(--hx-ink)" fontWeight="600" mb="12px">Enter Test Values</Text>
                       <VStack spacing="12px" align="stretch">
                         {testData.test_parameters.map((param, index) => {
                           const rangeColor = getRangeColorScheme(param.name);
@@ -398,19 +395,19 @@ const LabResultEntryPage = () => {
                           const isCategorical = param.type === 'categorical';
                           
                           return (
-                            <Box key={index} bg="white" border="1px solid #EFEFEF" borderLeft="3px solid" borderLeftColor={flatColors.color} borderRadius="6px" p="12px">
+                            <Box key={index} bg="white" border="1px solid var(--hx-line-soft)" borderLeft="1px solid" borderLeftColor={flatColors.color} borderRadius="6px" p="12px">
                               <VStack spacing="12px" align="stretch">
                                 <Flex align="center" justify="space-between">
                                   <Flex align="center" gap="8px">
                                     <ParameterIcon size={12} color="#111111" />
                                     <Box>
-                                      <Text fontSize="12.5px" color="#161616" fontWeight="600">{param.name}</Text>
-                                      <Text fontSize="11px" color="#b0b8c4">Type: {param.type} {param.unit && `• Unit: ${param.unit}`} {param.loincCode && `• LOINC: ${param.loincCode}`}</Text>
+                                      <Text fontSize="14px" color="var(--hx-ink)" fontWeight="600">{param.name}</Text>
+                                      <Text fontSize="13px" color="var(--hx-placeholder)">Type: {param.type} {param.unit && `• Unit: ${param.unit}`} {param.loincCode && `• LOINC: ${param.loincCode}`}</Text>
                                     </Box>
                                   </Flex>
                                   <Flex bg={flatColors.bg} borderRadius="4px" px="8px" py="4px" align="center" gap="4px">
                                     <StatusIcon size={10} color={flatColors.color} />
-                                    <Text fontSize="11px" fontWeight="500" color={flatColors.color}>{getRangeDisplayStatus(param.name, currentValue)}</Text>
+                                    <Text fontSize="13px" fontWeight="500" color={flatColors.color}>{getRangeDisplayStatus(param.name, currentValue)}</Text>
                                   </Flex>
                                 </Flex>
                                 
@@ -418,28 +415,28 @@ const LabResultEntryPage = () => {
                                   <Box>
                                     {isQuantitative && (
                                       <>
-                                        <Text fontSize="10px" color="#969696" textTransform="uppercase" mb="4px" fontWeight="600">Reference Range</Text>
+                                        <Text fontSize="13px" color="var(--hx-muted)" mb="4px" fontWeight="600">Reference Range</Text>
                                         {applicableRange && applicableRange.range ? (
                                           <Box bg="#F1F1F1" p="10px" borderRadius="6px" border="1px solid #EFEFEF">
                                             <Flex justify="space-between" align="center" mb="4px">
-                                              <Text fontSize="11px" fontWeight="500" color="#5f6b7a">
+                                              <Text fontSize="13px" fontWeight="500" color="var(--hx-ink-2)">
                                                 {applicableRange.useSameRange ? 'Standard Range (All)' : applicableRange.rangeKey.replace(/([A-Z])/g, ' $1').trim()}
                                               </Text>
-                                              {applicableRange.isManuallySelected && <Flex bg={colorMap.orange.bg} px="4px" py="1px" borderRadius="2px"><Text fontSize="9px" color={colorMap.orange.color}>Manual</Text></Flex>}
-                                              {applicableRange.useSameRange && <Flex bg={colorMap.green.bg} px="4px" py="1px" borderRadius="2px"><Text fontSize="9px" color={colorMap.green.color}>Universal</Text></Flex>}
+                                              {applicableRange.isManuallySelected && <Flex bg={colorMap.orange.bg} px="4px" py="1px" borderRadius="2px"><Text fontSize="13px" color={colorMap.orange.color}>Manual</Text></Flex>}
+                                              {applicableRange.useSameRange && <Flex bg={colorMap.green.bg} px="4px" py="1px" borderRadius="2px"><Text fontSize="13px" color={colorMap.green.color}>Universal</Text></Flex>}
                                             </Flex>
-                                            <Text fontSize="14px" fontWeight="700" color="#111111">{applicableRange.range.min} - {applicableRange.range.max} {param.unit}</Text>
+                                            <Text fontSize="14px" fontWeight="700" color="var(--hx-ink)">{!applicableRange.range.max ? `≥ ${applicableRange.range.min}` : !applicableRange.range.min ? `≤ ${applicableRange.range.max}` : `${applicableRange.range.min} - ${applicableRange.range.max}`} {param.unit}</Text>
                                           </Box>
                                         ) : (
                                           <Alert status="warning" bg="#fffbeb" border="1px solid #fef3c7" borderRadius="6px" py="8px">
-                                            <AlertIcon color="#d97706" boxSize={3} />
-                                            <Text fontSize="11px" color="#5f6b7a">Range not defined for this age/gender</Text>
+                                            <AlertIcon color="#92400E" boxSize={3} />
+                                            <Text fontSize="13px" color="var(--hx-ink-2)">Range not defined for this age/gender</Text>
                                           </Alert>
                                         )}
                                         
                                         {!applicableRange && availableRangeOptions.length > 0 && param.ranges?.useSameRange !== true && (
                                           <FormControl mt="8px">
-                                            <Select size="xs" value={selectedRanges[param.name] || ''} onChange={(e) => handleRangeSelection(param.name, e.target.value)} placeholder="Choose applicable range" bg="white" borderColor="#EFEFEF" borderRadius="4px" fontSize="11px">
+                                            <Select size="xs" value={selectedRanges[param.name] || ''} onChange={(e) => handleRangeSelection(param.name, e.target.value)} placeholder="Choose applicable range" bg="white" borderColor="var(--hx-line-soft)" borderRadius="4px" fontSize="13px">
                                               {availableRangeOptions.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
                                             </Select>
                                           </FormControl>
@@ -449,31 +446,31 @@ const LabResultEntryPage = () => {
                                     
                                     {!isQuantitative && (
                                       <Box>
-                                        <Text fontSize="10px" color="#969696" textTransform="uppercase" mb="4px" fontWeight="600">Test Type</Text>
-                                        <Flex bg={colorMap.purple.bg} borderRadius="4px" px="6px" py="2px" display="inline-flex"><Text fontSize="11px" fontWeight="500" color={colorMap.purple.color}>{param.type}</Text></Flex>
+                                        <Text fontSize="13px" color="var(--hx-muted)" mb="4px" fontWeight="600">Test Type</Text>
+                                        <Flex bg={colorMap.purple.bg} borderRadius="4px" px="6px" py="2px" display="inline-flex"><Text fontSize="13px" fontWeight="500" color={colorMap.purple.color}>{param.type}</Text></Flex>
                                       </Box>
                                     )}
                                   </Box>
                                   
                                   <Box>
                                     <FormControl isRequired>
-                                      <FormLabel fontSize="10px" color="#969696" textTransform="uppercase" mb="4px" fontWeight="600">Enter Result</FormLabel>
+                                      <FormLabel fontSize="13px" color="var(--hx-muted)" mb="4px" fontWeight="600">Enter Result</FormLabel>
                                       
                                       {isQuantitative && (
                                         <>
                                           <NumberInput min={0} value={currentValue} onChange={(value) => handleResultChange(param.name, value)} precision={2} size="sm">
-                                            <NumberInputField placeholder={`Value in ${param.unit}`} bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
+                                            <NumberInputField placeholder={`Value in ${param.unit}`} bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }} />
                                             <NumberInputStepper><NumberIncrementStepper /><NumberDecrementStepper /></NumberInputStepper>
                                           </NumberInput>
                                           
                                           {currentValue && applicableRange?.range?.min && applicableRange?.range?.max && (
                                             <Box mt="8px">
                                               <Flex justify="space-between" mb="2px">
-                                                <Text fontSize="10px" color="#b0b8c4">{applicableRange.range.min}</Text>
-                                                <Text fontSize="10px" color="#b0b8c4">{applicableRange.range.max}</Text>
+                                                <Text fontSize="13px" color="var(--hx-placeholder)">{applicableRange.range.min}</Text>
+                                                <Text fontSize="13px" color="var(--hx-placeholder)">{applicableRange.range.max}</Text>
                                               </Flex>
                                               <Progress value={(parseFloat(currentValue) / parseFloat(applicableRange.range.max)) * 100} colorScheme={rangeColor} size="xs" borderRadius="full" bg="#EFEFEF" />
-                                              <Text fontSize="10px" color={flatColors.color} mt="4px">
+                                              <Text fontSize="13px" color={flatColors.color} mt="4px">
                                                 {resultData[param.name]?.result === 'abnormal' ? '⚠️ Outside normal range' : resultData[param.name]?.result === 'normal' ? '✓ Within normal range' : ''}
                                               </Text>
                                             </Box>
@@ -482,19 +479,19 @@ const LabResultEntryPage = () => {
                                       )}
                                       
                                       {isQualitative && param.qualitativeOptions && (
-                                        <Select size="sm" value={currentValue} onChange={(e) => handleResultChange(param.name, e.target.value)} placeholder="Select result" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}>
+                                        <Select size="sm" value={currentValue} onChange={(e) => handleResultChange(param.name, e.target.value)} placeholder="Select result" bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }}>
                                           {param.qualitativeOptions.map((option, idx) => <option key={idx} value={option}>{option}</option>)}
                                         </Select>
                                       )}
                                       
                                       {isSemiQuantitative && param.semiQuantitativeOptions && (
-                                        <Select size="sm" value={currentValue} onChange={(e) => handleResultChange(param.name, e.target.value)} placeholder="Select result" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}>
+                                        <Select size="sm" value={currentValue} onChange={(e) => handleResultChange(param.name, e.target.value)} placeholder="Select result" bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }}>
                                           {param.semiQuantitativeOptions.map((option, idx) => <option key={idx} value={option}>{option}</option>)}
                                         </Select>
                                       )}
                                       
                                       {isCategorical && param.categoricalOptions && (
-                                        <Select size="sm" value={currentValue} onChange={(e) => handleResultChange(param.name, e.target.value)} placeholder="Select category" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}>
+                                        <Select size="sm" value={currentValue} onChange={(e) => handleResultChange(param.name, e.target.value)} placeholder="Select category" bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }}>
                                           {param.categoricalOptions.map((option, idx) => <option key={idx} value={option}>{option}</option>)}
                                         </Select>
                                       )}
@@ -512,10 +509,10 @@ const LabResultEntryPage = () => {
               </Box>
 
               <Flex justify="space-between" align="center" p="16px" bg="#fafbfc" borderTop="1px solid #EFEFEF">
-                <Button variant="outline" leftIcon={<FiX size={12} />} onClick={() => navigate('/add-test-result-entry')} size="sm" h="32px" px="14px" borderColor="#EFEFEF" color="#5f6b7a" borderRadius="6px" fontSize="12px" _hover={{ bg: "#f5f7fa" }}>Cancel</Button>
+                <Button variant="outline" leftIcon={<FiX size={12} />} onClick={() => navigate('/add-test-result-entry')} size="sm" h="32px" px="14px" borderColor="var(--hx-line-soft)" color="var(--hx-ink-2)" borderRadius="6px" fontSize="13px" _hover={{ bg: "var(--hx-surface-2)" }}>Cancel</Button>
                 <HStack spacing="8px">
-                  <Button variant="outline" borderColor="#EFEFEF" color="#b0b8c4" isDisabled={true} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px">Save Draft</Button>
-                  <Button bg="#111111" color="white" type="submit" isLoading={submitting} loadingText="Submitting..." leftIcon={<FiSave size={12} />} size="sm" h="32px" px="16px" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#262629" }}>Submit Results</Button>
+                  <Button variant="outline" borderColor="var(--hx-line-soft)" color="var(--hx-placeholder)" isDisabled={true} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="13px">Save Draft</Button>
+                  <Button bg="var(--hx-accent)" color="white" type="submit" isLoading={submitting} loadingText="Submitting..." leftIcon={<FiSave size={12} />} size="sm" h="32px" px="16px" borderRadius="6px" fontSize="13px" fontWeight="500" _hover={{ bg: "var(--hx-accent-hover)" }}>Submit Results</Button>
                 </HStack>
               </Flex>
             </form>
@@ -525,14 +522,14 @@ const LabResultEntryPage = () => {
 
       {/* Image Preview Modal */}
       <Modal isOpen={isOpen} onClose={onClose} size="2xl">
-        <ModalOverlay backdropFilter="blur(4px)" bg="rgba(0,0,0,0.1)" />
+        <ModalOverlay bg="rgba(0,0,0,0.1)" />
         <ModalContent borderRadius="8px" border="1px solid #EFEFEF" overflow="hidden">
           <ModalHeader bg="white" borderBottom="1px solid #EFEFEF" py="16px" px="20px"><Text fontSize="14px" fontWeight="600" color="#161616">Document Preview</Text></ModalHeader>
           <ModalBody p={0}>
             {previewImage && <img src={previewImage} alt="Uploaded preview" style={{ width: '100%', height: 'auto', display: 'block' }} />}
           </ModalBody>
           <ModalFooter bg="white" borderTop="1px solid #EFEFEF">
-            <Button bg="#111111" color="white" onClick={onClose} size="sm" h="32px" px="16px" borderRadius="6px" fontSize="12px" _hover={{ bg: "#262629" }}>Close Preview</Button>
+            <Button bg="var(--hx-accent)" color="white" onClick={onClose} size="sm" h="32px" px="16px" borderRadius="6px" fontSize="13px" _hover={{ bg: "var(--hx-accent-hover)" }}>Close Preview</Button>
           </ModalFooter>
         </ModalContent>
       </Modal>

@@ -128,7 +128,7 @@ const RoundsHistory = ({ rounds, loading, onAddNewRound }) => {
                                                         <Text color="gray.600" fontSize="sm">
                                                             Created by: {round.created_by_first_name} {round.created_by_last_name}
                                                         </Text>
-                                                        <Text color="gray.500" fontSize="xs">
+                                                        <Text color="gray.500" fontSize="sm">
                                                             {formatDateTime(round.created_at)}
                                                         </Text>
                                                     </VStack>

@@ -276,7 +276,7 @@ const PMScheduleSetup = () => {
     setForm({
       asset_id: null,
       frequency_id: null,
-      start_date: new Date().toISOString().split("T")[0],
+      start_date: new Date().toLocaleDateString("en-CA"),
       priority: "Medium",
     });
     onOpen();
@@ -427,7 +427,7 @@ const PMScheduleSetup = () => {
                 size="lg"
                 px={8}
                 _hover={{
-                  transform: "translateY(-2px)",
+                  
                   boxShadow: "lg",
                 }}
                 transition="all 0.2s"
@@ -842,7 +842,7 @@ const PMScheduleSetup = () => {
 
       {/* Add/Edit Modal */}
       <Modal isOpen={isOpen} onClose={onClose} size="lg" isCentered>
-        <ModalOverlay backdropFilter="blur(2px)" />
+        <ModalOverlay />
         <ModalContent borderRadius="xl">
           <ModalHeader bg="gray.50" borderTopRadius="xl" py={6}>
             <Flex align="center" gap={3}>
@@ -940,9 +940,9 @@ const PMScheduleSetup = () => {
                     <Text fontSize="sm" fontWeight="medium" mb={2}>
                       Schedule Information
                     </Text>
-                    <Grid templateColumns="1fr 1fr" gap={3}>
+                    <Grid templateColumns={{ base: "1fr", md: "1fr 1fr" }} gap={3}>
                       <Box>
-                        <Text fontSize="xs" color="gray.500">Next PM Date</Text>
+                        <Text fontSize="sm" color="gray.500">Next PM Date</Text>
                         <Text fontSize="sm" fontWeight="medium">
                           {formatDateForDisplay(
                             list.find(l => l.schedule_id === editingId)?.next_pm_date
@@ -950,7 +950,7 @@ const PMScheduleSetup = () => {
                         </Text>
                       </Box>
                       <Box>
-                        <Text fontSize="xs" color="gray.500">Status</Text>
+                        <Text fontSize="sm" color="gray.500">Status</Text>
                         <Badge
                           colorScheme={
                             list.find(l => l.schedule_id === editingId)?.is_active ? "green" : "red"
@@ -991,7 +991,7 @@ const PMScheduleSetup = () => {
         onClose={onDeleteAlertClose}
         isCentered
       >
-        <AlertDialogOverlay backdropFilter="blur(2px)">
+        <AlertDialogOverlay>
           <AlertDialogContent borderRadius="xl" mx={4}>
             <AlertDialogHeader borderBottom="1px" borderColor="gray.200" pb={3}>
               <Flex align="center" gap={3}>

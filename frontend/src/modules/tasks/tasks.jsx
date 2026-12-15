@@ -878,7 +878,7 @@ const TasksList = () => {
                                     {task.status}
                                   </Badge>
                                 </HStack>
-                                <HStack spacing={4} fontSize="xs" color="gray.600">
+                                <HStack spacing={4} fontSize="sm" color="gray.600">
                                   <Text>
                                     <span style={{ fontWeight: 'bold' }}>Task ID:</span> TASK-{task.ticket_id}
                                   </Text>
@@ -893,7 +893,7 @@ const TasksList = () => {
 
                               {/* Progress Indicator */}
                               <Box minW="120px" textAlign="right">
-                                <Text fontSize="xs" color="gray.600" mb={1}>
+                                <Text fontSize="sm" color="gray.600" mb={1}>
                                   Progress
                                 </Text>
                                 <Progress
@@ -902,7 +902,7 @@ const TasksList = () => {
                                   colorScheme="blue"
                                   borderRadius="full"
                                 />
-                                <Text fontSize="xs" fontWeight="bold" color="blue.700" mt={1}>
+                                <Text fontSize="sm" fontWeight="bold" color="blue.700" mt={1}>
                                   {progress}%
                                 </Text>
                               </Box>
@@ -924,7 +924,7 @@ const TasksList = () => {
                                 <CardBody>
                                   <SimpleGrid columns={2} spacing={6}>
                                     <Box>
-                                      <Text fontSize="xs" color="gray.600" fontWeight="bold">
+                                      <Text fontSize="sm" color="gray.600" fontWeight="bold">
                                         Task ID
                                       </Text>
                                       <Text fontSize="md" fontWeight="bold" color="blue.700">
@@ -932,7 +932,7 @@ const TasksList = () => {
                                       </Text>
                                     </Box>
                                     <Box>
-                                      <Text fontSize="xs" color="gray.600" fontWeight="bold">
+                                      <Text fontSize="sm" color="gray.600" fontWeight="bold">
                                         Status
                                       </Text>
                                       <Text fontSize="md" fontWeight="bold">
@@ -940,7 +940,7 @@ const TasksList = () => {
                                       </Text>
                                     </Box>
                                     <Box>
-                                      <Text fontSize="xs" color="gray.600" fontWeight="bold">
+                                      <Text fontSize="sm" color="gray.600" fontWeight="bold">
                                         Priority
                                       </Text>
                                       <Text fontSize="md" fontWeight="bold">
@@ -948,7 +948,7 @@ const TasksList = () => {
                                       </Text>
                                     </Box>
                                     <Box>
-                                      <Text fontSize="xs" color="gray.600" fontWeight="bold">
+                                      <Text fontSize="sm" color="gray.600" fontWeight="bold">
                                         Assigned Role
                                       </Text>
                                       <Text fontSize="md" fontWeight="bold">
@@ -956,7 +956,7 @@ const TasksList = () => {
                                       </Text>
                                     </Box>
                                     <Box>
-                                      <Text fontSize="xs" color="gray.600" fontWeight="bold">
+                                      <Text fontSize="sm" color="gray.600" fontWeight="bold">
                                         Created
                                       </Text>
                                       <Text fontSize="sm" fontWeight="bold">
@@ -964,7 +964,7 @@ const TasksList = () => {
                                       </Text>
                                     </Box>
                                     <Box>
-                                      <Text fontSize="xs" color="gray.600" fontWeight="bold">
+                                      <Text fontSize="sm" color="gray.600" fontWeight="bold">
                                         Due Date
                                       </Text>
                                       <Text fontSize="sm" fontWeight="bold">
@@ -976,7 +976,7 @@ const TasksList = () => {
                                   </SimpleGrid>
                                   {task.description && (
                                     <Box mt={6}>
-                                      <Text fontSize="xs" color="gray.600" fontWeight="bold" mb={1}>
+                                      <Text fontSize="sm" color="gray.600" fontWeight="bold" mb={1}>
                                         Description
                                       </Text>
                                       <Text fontSize="sm" color="gray.700">
@@ -1147,12 +1147,12 @@ const TasksList = () => {
               <Box>
                 <Text fontWeight="700" mb={3} fontSize="sm">Quick Filters</Text>
                 <SimpleGrid columns={2} spacing={2}>
-                  <Button size="sm" variant="outline" fontSize="xs" _hover={{ bg: "blue.50" }}>Today</Button>
-                  <Button size="sm" variant="outline" fontSize="xs" _hover={{ bg: "blue.50" }}>This Week</Button>
-                  <Button size="sm" variant="outline" fontSize="xs" _hover={{ bg: "blue.50" }}>This Month</Button>
-                  <Button size="sm" variant="outline" fontSize="xs" _hover={{ bg: "blue.50" }}>Overdue</Button>
-                  <Button size="sm" variant="outline" fontSize="xs" _hover={{ bg: "blue.50" }}>Critical</Button>
-                  <Button size="sm" variant="outline" fontSize="xs" _hover={{ bg: "blue.50" }}>Unassigned</Button>
+                  <Button size="sm" variant="outline" fontSize="sm" _hover={{ bg: "blue.50" }}>Today</Button>
+                  <Button size="sm" variant="outline" fontSize="sm" _hover={{ bg: "blue.50" }}>This Week</Button>
+                  <Button size="sm" variant="outline" fontSize="sm" _hover={{ bg: "blue.50" }}>This Month</Button>
+                  <Button size="sm" variant="outline" fontSize="sm" _hover={{ bg: "blue.50" }}>Overdue</Button>
+                  <Button size="sm" variant="outline" fontSize="sm" _hover={{ bg: "blue.50" }}>Critical</Button>
+                  <Button size="sm" variant="outline" fontSize="sm" _hover={{ bg: "blue.50" }}>Unassigned</Button>
                 </SimpleGrid>
               </Box>
 
@@ -1355,7 +1355,7 @@ const TasksList = () => {
                                         ? 'blue'
                                         : 'gray'
                                     }
-                                    fontSize="xs"
+                                    fontSize="sm"
                                   >
                                     {stage.status}
                                   </Badge>
@@ -1367,7 +1367,7 @@ const TasksList = () => {
                             <Box pl={11}>
                               <SimpleGrid columns={2} spacing={4} fontSize="sm">
                                 {stage.effective_stage_time && (
-                                  <Box bg="orange.50" p={3} borderRadius="md" borderLeft="4px" borderColor="orange.400">
+                                  <Box bg="orange.50" p={3} borderRadius="md" borderLeft="1px" borderColor="orange.400">
                                     <Text color="gray.600" fontWeight="bold" mb={1}>
                                       Scheduled Time
                                     </Text>

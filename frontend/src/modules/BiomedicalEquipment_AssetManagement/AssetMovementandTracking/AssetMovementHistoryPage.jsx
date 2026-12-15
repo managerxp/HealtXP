@@ -315,7 +315,7 @@ const AssetMovementHistoryPage = () => {
                                                                 <Text fontSize="sm" fontWeight="medium">
                                                                     {asset.building_name}
                                                                 </Text>
-                                                                <Text fontSize="xs" color="gray.500">
+                                                                <Text fontSize="sm" color="gray.500">
                                                                     {asset.floor_name && `Floor: ${asset.floor_name}`}
                                                                     {asset.ward_name && ` • Ward: ${asset.ward_name}`}
                                                                     {asset.room_name && ` • Room: ${asset.room_name}`}
@@ -340,7 +340,7 @@ const AssetMovementHistoryPage = () => {
                                                             variant="outline"
                                                             leftIcon={<FiEye />}
                                                             onClick={() => handleViewHistory(asset)}
-                                                            _hover={{ transform: 'translateY(-1px)' }}
+                                                            _hover={{ }}
                                                             transition="all 0.2s"
                                                         >
                                                             View History
@@ -373,7 +373,7 @@ const AssetMovementHistoryPage = () => {
                                             size="sm"
                                             borderRadius="full"
                                         />
-                                        <Text fontSize="xs" color="gray.500" mt={1}>
+                                        <Text fontSize="sm" color="gray.500" mt={1}>
                                             {stats.activeAssets} of {stats.totalAssets} assets active
                                         </Text>
                                     </Box>
@@ -417,13 +417,13 @@ const AssetMovementHistoryPage = () => {
                                                     <Text fontWeight="medium" fontSize="sm">
                                                         {asset.asset_name}
                                                     </Text>
-                                                    <Text fontSize="xs" color="gray.500">
+                                                    <Text fontSize="sm" color="gray.500">
                                                         {asset.asset_code}
                                                     </Text>
                                                 </Box>
                                                 <Icon as={FiChevronRight} color="gray.400" />
                                             </Flex>
-                                            <Text fontSize="xs" color="gray.600" mt={2}>
+                                            <Text fontSize="sm" color="gray.600" mt={2}>
                                                 <Icon as={FiMapPin} mr={1} />
                                                 {asset.building_name}
                                             </Text>
@@ -438,7 +438,7 @@ const AssetMovementHistoryPage = () => {
 
             {/* History Modal */}
             <Modal isOpen={isOpen} onClose={onClose} size="4xl">
-                <ModalOverlay bg="blackAlpha.300" backdropFilter="blur(2px)" />
+                <ModalOverlay bg="blackAlpha.300" />
                 <ModalContent borderRadius="2xl" overflow="hidden">
                     <ModalHeader bg="purple.50" borderBottom="1px solid" borderColor="purple.100">
                         <HStack spacing={3}>
@@ -448,7 +448,7 @@ const AssetMovementHistoryPage = () => {
                                     {selectedAsset?.asset_name} History
                                 </Heading>
                                 <Text color="gray.600" fontSize="sm">
-                                    {selectedAsset?.asset_code} • Complete movement and verification log
+                                    {selectedAsset?.asset_code}, Complete movement and verification log
                                 </Text>
                             </Box>
                         </HStack>

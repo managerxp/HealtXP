@@ -379,7 +379,7 @@ const PreAuthQueryManagement = () => {
       _hover={{
         shadow: 'md',
         borderColor: isOpen ? 'blue.400' : 'green.400',
-        transform: 'translateY(-2px)',
+        
         transition: 'all 0.2s'
       }}
     >
@@ -397,15 +397,15 @@ const PreAuthQueryManagement = () => {
               px={3} 
               py={1} 
               borderRadius="full"
-              fontSize="xs"
+              fontSize="sm"
             >
               {isOpen ? "OPEN" : "RESOLVED"}
             </Badge>
-            <Badge colorScheme="purple" variant="outline" px={3} py={1} borderRadius="full" fontSize="xs">
+            <Badge colorScheme="purple" variant="outline" px={3} py={1} borderRadius="full" fontSize="sm">
               PreAuth #{query.preauth_id}
             </Badge>
           </HStack>
-          <HStack spacing={2} color={mutedColor} fontSize="xs">
+          <HStack spacing={2} color={mutedColor} fontSize="sm">
             <CalendarIcon boxSize={3} />
             <Text>{format(new Date(query.created_at), "dd MMM yyyy")}</Text>
           </HStack>
@@ -417,24 +417,24 @@ const PreAuthQueryManagement = () => {
           {/* Quick Info */}
           <SimpleGrid columns={2} spacing={3}>
             <Box>
-              <Text fontSize="xs" color={mutedColor} mb={1}>Admission ID</Text>
+              <Text fontSize="sm" color={mutedColor} mb={1}>Admission ID</Text>
               <Text fontSize="sm" fontWeight="medium">{query.admission_id}</Text>
             </Box>
             <Box>
-              <Text fontSize="xs" color={mutedColor} mb={1}>Insurance ID</Text>
+              <Text fontSize="sm" color={mutedColor} mb={1}>Insurance ID</Text>
               <Text fontSize="sm" fontWeight="medium">{query.insurance_id}</Text>
             </Box>
           </SimpleGrid>
 
           {/* Query Content */}
           <Box>
-            <Text fontSize="xs" color={mutedColor} mb={1}>Query</Text>
+            <Text fontSize="sm" color={mutedColor} mb={1}>Query</Text>
             <Box 
               bg={queryBg} 
               p={3} 
               borderRadius="md"
               fontSize="sm"
-              borderLeft="4px solid"
+              borderLeft="1px solid"
               borderLeftColor="orange.400"
             >
               <Text>{query.query_text}</Text>
@@ -444,18 +444,18 @@ const PreAuthQueryManagement = () => {
           {/* Response (if closed) */}
           {!isOpen && query.response_text && (
             <Box>
-              <Text fontSize="xs" color={mutedColor} mb={1}>Response</Text>
+              <Text fontSize="sm" color={mutedColor} mb={1}>Response</Text>
               <Box 
                 bg={responseBg} 
                 p={3} 
                 borderRadius="md"
                 fontSize="sm"
-                borderLeft="4px solid"
+                borderLeft="1px solid"
                 borderLeftColor="green.400"
               >
                 <Text>{query.response_text}</Text>
                 {query.responded_at && (
-                  <HStack mt={2} spacing={2} color={mutedColor} fontSize="xs">
+                  <HStack mt={2} spacing={2} color={mutedColor} fontSize="sm">
                     <TimeIcon boxSize={3} />
                     <Text>Responded: {format(new Date(query.responded_at), "dd MMM yyyy, hh:mm a")}</Text>
                   </HStack>
@@ -517,7 +517,7 @@ const PreAuthQueryManagement = () => {
             onClick={onRaiseModalOpen}
             size="md"
             boxShadow="sm"
-            _hover={{ transform: 'translateY(-2px)', boxShadow: 'md' }}
+            _hover={{ boxShadow: 'md' }}
             transition="all 0.2s"
           >
             Raise New Query
@@ -557,15 +557,15 @@ const PreAuthQueryManagement = () => {
               {selectedPatient && (
                 <HStack spacing={3} justify="flex-end">
                   <Stat size="sm">
-                    <StatLabel fontSize="xs">Total Queries</StatLabel>
+                    <StatLabel fontSize="sm">Total Queries</StatLabel>
                     <StatNumber fontSize="lg">{openQueries.length + closedQueries.length}</StatNumber>
                   </Stat>
                   <Stat size="sm">
-                    <StatLabel fontSize="xs">Open</StatLabel>
+                    <StatLabel fontSize="sm">Open</StatLabel>
                     <StatNumber fontSize="lg" color="orange.500">{openQueries.length}</StatNumber>
                   </Stat>
                   <Stat size="sm">
-                    <StatLabel fontSize="xs">Closed</StatLabel>
+                    <StatLabel fontSize="sm">Closed</StatLabel>
                     <StatNumber fontSize="lg" color="green.500">{closedQueries.length}</StatNumber>
                   </Stat>
                 </HStack>
@@ -584,7 +584,7 @@ const PreAuthQueryManagement = () => {
                     <TimeIcon color="orange.500" boxSize={5} />
                   </Box>
                   <Box>
-                    <Text fontSize="xs" color={mutedColor}>OPEN QUERIES</Text>
+                    <Text fontSize="sm" color={mutedColor}>OPEN QUERIES</Text>
                     <Text fontSize="2xl" fontWeight="bold" color="orange.500">{openQueries.length}</Text>
                   </Box>
                 </Flex>
@@ -598,7 +598,7 @@ const PreAuthQueryManagement = () => {
                     <CheckCircleIcon color="green.500" boxSize={5} />
                   </Box>
                   <Box>
-                    <Text fontSize="xs" color={mutedColor}>RESOLVED QUERIES</Text>
+                    <Text fontSize="sm" color={mutedColor}>RESOLVED QUERIES</Text>
                     <Text fontSize="2xl" fontWeight="bold" color="green.500">{closedQueries.length}</Text>
                   </Box>
                 </Flex>
@@ -612,7 +612,7 @@ const PreAuthQueryManagement = () => {
                     <QuestionIcon color="blue.500" boxSize={5} />
                   </Box>
                   <Box>
-                    <Text fontSize="xs" color={mutedColor}>RESPONSE RATE</Text>
+                    <Text fontSize="sm" color={mutedColor}>RESPONSE RATE</Text>
                     <Text fontSize="2xl" fontWeight="bold" color="blue.500">
                       {openQueries.length + closedQueries.length > 0
                         ? Math.round((closedQueries.length / (openQueries.length + closedQueries.length)) * 100)
@@ -753,7 +753,7 @@ const PreAuthQueryManagement = () => {
 
         {/* Raise Query Modal */}
         <Modal isOpen={isRaiseModalOpen} onClose={onRaiseModalClose} size="xl" isCentered>
-          <ModalOverlay bg="blackAlpha.300" backdropFilter="blur(10px)" />
+          <ModalOverlay bg="blackAlpha.300" />
           <ModalContent borderRadius="xl">
             <ModalHeader bg="orange.50" borderTopRadius="xl" py={4}>
               <HStack spacing={3}>
@@ -827,7 +827,7 @@ const PreAuthQueryManagement = () => {
 
         {/* Respond Modal */}
         <Modal isOpen={isRespondModalOpen} onClose={onRespondModalClose} size="xl" isCentered>
-          <ModalOverlay bg="blackAlpha.300" backdropFilter="blur(10px)" />
+          <ModalOverlay bg="blackAlpha.300" />
           <ModalContent borderRadius="xl">
             <ModalHeader bg="blue.50" borderTopRadius="xl" py={4}>
               <HStack spacing={3}>

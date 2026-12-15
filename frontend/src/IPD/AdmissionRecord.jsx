@@ -116,7 +116,7 @@ export default function AdmissionRecord({ admissionId, hospitalId }) {
   const location = [a.room_name,a.ward_name,a.floor_name,a.building_name].filter(Boolean).join(" · ");
   const currentBed = <Card title={admitted ? "Current bed" : "Bed assignment"} icon={BedDouble}>
     <div className="ir-bed"><strong>{a.bed_number || (a.bed_id ? "#"+a.bed_id : "Unassigned")}</strong><div>{a.bed_type}<small>{location || "Location unavailable"}</small></div></div>
-    {a.bed_status && <p className="ir-muted">Bed status · {a.bed_status}</p>}</Card>;
+    {a.bed_status && <p className="ir-muted">Bed status, {a.bed_status}</p>}</Card>;
   const tabs = [["Overview",overview],["Stay history",overview+"&view=history"]];
   if (view==="transfer") tabs.push(["Bed transfer",overview+"&view=transfer"]);
   const active = view==="history" ? "Stay history" : view==="transfer" ? "Bed transfer" : "Overview";
@@ -137,6 +137,6 @@ export default function AdmissionRecord({ admissionId, hospitalId }) {
       ...(a.doctor_specialization?[["Specialization",a.doctor_specialization]]:[]),...(a.notes?[["Clinical notes",a.notes]]:[]),
       ...(a.discharge_time?[["Discharged on",date(a.discharge_time)],["Discharge reason",a.discharge_reason],["Condition at discharge",a.discharge_condition]]:[])
     ]}/></Card><Card title="Patient information" icon={UserRound}><Fields entries={[["Date of birth",date(a.date_of_birth,false)],["Blood group",a.blood_group],["Primary phone",a.phone_number],["Emergency contact",a.attender_ph_no || a.emergency_contact_no],["Attender",a.attender_name],["Allergies",a.allergies],...(a.email_id?[["Email",a.email_id]]:[]),...(a.address_line1?[["Address",[a.address_line1,a.city,a.state].filter(Boolean).join(", ")]]:[])]}/></Card></div>
-    <div className="ir-stack">{currentBed}<Card title="Recent activity" icon={Activity} action={<Link to={overview+"&view=history"}>View history →</Link>}><Timeline events={events.slice(0,3)}/></Card></div></div>}
+    <div className="ir-stack">{currentBed}<Card title="Recent activity" icon={Activity} action={<Link to={overview+"&view=history"}>View history</Link>}><Timeline events={events.slice(0,3)}/></Card></div></div>}
   </section></div>;
 }

@@ -245,7 +245,7 @@ const DisposalHistory = () => {
                   <Text fontSize="2xl" fontWeight="bold" color="blue.700">
                     {stats.total}
                   </Text>
-                  <Text fontSize="xs" color="gray.600">
+                  <Text fontSize="sm" color="gray.600">
                     All time records
                   </Text>
                 </VStack>
@@ -275,7 +275,7 @@ const DisposalHistory = () => {
                   <Text fontSize="2xl" fontWeight="bold" color="green.700">
                     {stats.approved}
                   </Text>
-                  <Text fontSize="xs" color="gray.600">
+                  <Text fontSize="sm" color="gray.600">
                     {stats.approvalRate.toFixed(1)}% approval rate
                   </Text>
                 </VStack>
@@ -305,7 +305,7 @@ const DisposalHistory = () => {
                   <Text fontSize="2xl" fontWeight="bold" color="red.700">
                     {stats.rejected}
                   </Text>
-                  <Text fontSize="xs" color="gray.600">
+                  <Text fontSize="sm" color="gray.600">
                     {stats.rejectionRate.toFixed(1)}% rejection rate
                   </Text>
                 </VStack>
@@ -335,7 +335,7 @@ const DisposalHistory = () => {
                   <Text fontSize="2xl" fontWeight="bold" color="purple.700">
                     {formatCurrency(stats.totalValue)}
                   </Text>
-                  <Text fontSize="xs" color="gray.600">
+                  <Text fontSize="sm" color="gray.600">
                     Combined asset value
                   </Text>
                 </VStack>
@@ -511,11 +511,11 @@ const DisposalHistory = () => {
                                 {row.asset_name}
                               </Text>
                               <HStack spacing={2}>
-                                <Text fontSize="xs" color="gray.500">
+                                <Text fontSize="sm" color="gray.500">
                                   {row.model || "No Model"}
                                 </Text>
                                 {row.serial_number && (
-                                  <Text fontSize="xs" color="gray.500">
+                                  <Text fontSize="sm" color="gray.500">
                                     • SN: {row.serial_number}
                                   </Text>
                                 )}
@@ -534,7 +534,7 @@ const DisposalHistory = () => {
                               >
                                 <TagLabel>{row.disposal_type}</TagLabel>
                               </Tag>
-                              <Text fontSize="xs" color="gray.600" noOfLines={2}>
+                              <Text fontSize="sm" color="gray.600" noOfLines={2}>
                                 {row.disposal_reason?.substring(0, 60) || "No reason"}
                                 {row.disposal_reason?.length > 60 ? "..." : ""}
                               </Text>
@@ -547,16 +547,16 @@ const DisposalHistory = () => {
                               <Flex align="center" gap={2}>
                                 <Avatar size="xs" name={row.requested_by_name} bg="blue.500" />
                                 <VStack align="start" spacing={0}>
-                                  <Text fontSize="xs" fontWeight="medium">Requested By</Text>
-                                  <Text fontSize="xs" color="gray.600">{row.requested_by_name}</Text>
+                                  <Text fontSize="sm" fontWeight="medium">Requested By</Text>
+                                  <Text fontSize="sm" color="gray.600">{row.requested_by_name}</Text>
                                 </VStack>
                               </Flex>
                               {row.approved_by_name && (
                                 <Flex align="center" gap={2}>
                                   <Avatar size="xs" name={row.approved_by_name} bg={config.color || "gray"} />
                                   <VStack align="start" spacing={0}>
-                                    <Text fontSize="xs" fontWeight="medium">Action By</Text>
-                                    <Text fontSize="xs" color="gray.600">{row.approved_by_name}</Text>
+                                    <Text fontSize="sm" fontWeight="medium">Action By</Text>
+                                    <Text fontSize="sm" color="gray.600">{row.approved_by_name}</Text>
                                   </VStack>
                                 </Flex>
                               )}
@@ -567,14 +567,14 @@ const DisposalHistory = () => {
                           <Td>
                             <VStack align="start" spacing={2}>
                               <VStack align="start" spacing={0}>
-                                <Text fontSize="xs" color="gray.500">Requested</Text>
+                                <Text fontSize="sm" color="gray.500">Requested</Text>
                                 <Text fontSize="sm">
                                   {formatDateOnly(row.request_date)}
                                 </Text>
                               </VStack>
                               {row.approval_date && (
                                 <VStack align="start" spacing={0}>
-                                  <Text fontSize="xs" color="gray.500">Action Date</Text>
+                                  <Text fontSize="sm" color="gray.500">Action Date</Text>
                                   <Text fontSize="sm">
                                     {formatDateOnly(row.approval_date)}
                                   </Text>
@@ -589,7 +589,7 @@ const DisposalHistory = () => {
                               <Badge 
                                 colorScheme={config.color || "gray"}
                                 variant={config.variant || "subtle"}
-                                fontSize="xs"
+                                fontSize="sm"
                                 px={3}
                                 py={1}
                                 borderRadius="full"
@@ -616,7 +616,7 @@ const DisposalHistory = () => {
                               colorScheme="blue"
                               borderRadius="lg"
                               _hover={{
-                                transform: "translateY(-1px)",
+                                
                                 boxShadow: "sm",
                               }}
                               transition="all 0.2s"
@@ -641,7 +641,7 @@ const DisposalHistory = () => {
           size="xl" 
           scrollBehavior="outside"
         >
-          <ModalOverlay backdropFilter="blur(2px)" />
+          <ModalOverlay />
           <ModalContent borderRadius="xl" maxW="800px">
             <ModalHeader borderBottom="1px" borderColor={borderColor} pb={4}>
               <Flex align="center" gap={3}>
@@ -701,19 +701,19 @@ const DisposalHistory = () => {
                     </Heading>
                     <Grid templateColumns={{ base: "1fr", md: "repeat(2, 1fr)" }} gap={4}>
                       <GridItem>
-                        <Text fontSize="xs" color="gray.500" mb={1}>Asset Code</Text>
+                        <Text fontSize="sm" color="gray.500" mb={1}>Asset Code</Text>
                         <Text fontWeight="medium" fontSize="sm">{selected.asset_code}</Text>
                       </GridItem>
                       <GridItem>
-                        <Text fontSize="xs" color="gray.500" mb={1}>Asset Name</Text>
+                        <Text fontSize="sm" color="gray.500" mb={1}>Asset Name</Text>
                         <Text fontWeight="medium" fontSize="sm">{selected.asset_name}</Text>
                       </GridItem>
                       <GridItem>
-                        <Text fontSize="xs" color="gray.500" mb={1}>Model</Text>
+                        <Text fontSize="sm" color="gray.500" mb={1}>Model</Text>
                         <Text fontSize="sm">{selected.model || "Not specified"}</Text>
                       </GridItem>
                       <GridItem>
-                        <Text fontSize="xs" color="gray.500" mb={1}>Serial Number</Text>
+                        <Text fontSize="sm" color="gray.500" mb={1}>Serial Number</Text>
                         <Text fontSize="sm">{selected.serial_number || "Not available"}</Text>
                       </GridItem>
                     </Grid>
@@ -731,7 +731,7 @@ const DisposalHistory = () => {
                         <Flex align="center" gap={2} mb={2}>
                           <Icon as={FaClock} color="blue.500" />
                           <VStack align="start" spacing={0}>
-                            <Text fontSize="xs" color="gray.500">Request Date</Text>
+                            <Text fontSize="sm" color="gray.500">Request Date</Text>
                             <Text fontWeight="medium">
                               {formatDateOnly(selected.request_date)}
                             </Text>
@@ -742,7 +742,7 @@ const DisposalHistory = () => {
                         <Flex align="center" gap={2} mb={2}>
                           <Icon as={FaCalendarAlt} color="blue.500" />
                           <VStack align="start" spacing={0}>
-                            <Text fontSize="xs" color="gray.500">Proposed Disposal Date</Text>
+                            <Text fontSize="sm" color="gray.500">Proposed Disposal Date</Text>
                             <Text fontWeight="medium">
                               {formatDateOnly(selected.proposed_disposal_date)}
                             </Text>
@@ -753,7 +753,7 @@ const DisposalHistory = () => {
                         <Flex align="center" gap={2} mb={2}>
                           <Icon as={FaCheckCircle} color="blue.500" />
                           <VStack align="start" spacing={0}>
-                            <Text fontSize="xs" color="gray.500">Action Date</Text>
+                            <Text fontSize="sm" color="gray.500">Action Date</Text>
                             <Text fontWeight="medium">
                               {selected.approval_date ? formatDateOnly(selected.approval_date) : "Pending"}
                             </Text>
@@ -764,7 +764,7 @@ const DisposalHistory = () => {
                         <Flex align="center" gap={2} mb={2}>
                           <Icon as={FaUser} color="blue.500" />
                           <VStack align="start" spacing={0}>
-                            <Text fontSize="xs" color="gray.500">Requested By</Text>
+                            <Text fontSize="sm" color="gray.500">Requested By</Text>
                             <Text fontWeight="medium">{selected.requested_by_name}</Text>
                           </VStack>
                         </Flex>
@@ -802,7 +802,7 @@ const DisposalHistory = () => {
                         <Grid templateColumns={{ base: "1fr", md: "repeat(2, 1fr)" }} gap={4} mb={4}>
                           {selected.approved_by_name && (
                             <GridItem>
-                              <Text fontSize="xs" color="gray.500" mb={1}>Action By</Text>
+                              <Text fontSize="sm" color="gray.500" mb={1}>Action By</Text>
                               <Flex align="center" gap={2}>
                                 <Avatar size="sm" name={selected.approved_by_name} bg="blue.500" />
                                 <Text fontWeight="medium">{selected.approved_by_name}</Text>
@@ -811,7 +811,7 @@ const DisposalHistory = () => {
                           )}
                           {selected.approval_date && (
                             <GridItem>
-                              <Text fontSize="xs" color="gray.500" mb={1}>Action Date</Text>
+                              <Text fontSize="sm" color="gray.500" mb={1}>Action Date</Text>
                               <Text fontWeight="medium">
                                 {formatDateOnly(selected.approval_date)}
                               </Text>
@@ -820,7 +820,7 @@ const DisposalHistory = () => {
                         </Grid>
                         {selected.approval_remarks && (
                           <>
-                            <Text fontSize="xs" color="gray.500" mb={1}>Remarks</Text>
+                            <Text fontSize="sm" color="gray.500" mb={1}>Remarks</Text>
                             <Text fontSize="sm" whiteSpace="pre-wrap">
                               {selected.approval_remarks}
                             </Text>

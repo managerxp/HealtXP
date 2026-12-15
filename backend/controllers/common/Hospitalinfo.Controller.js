@@ -366,6 +366,7 @@ export const getHospitalById = async (req, res) => {
         h.contact_number,
         h.email,
         h.logo_url,
+        h.drug_license_no,
         h.is_active,
         h.date_created,
         h.date_updated,
@@ -406,7 +407,7 @@ export const getHospitalById = async (req, res) => {
 export const updateHospital = async (req, res) => {
   try {
     const { hospital_id } = req.params;
-    const { country_id, hospital_name, hospital_code, address, contact_number, email } = req.body;
+    const { country_id, hospital_name, hospital_code, address, contact_number, email, drug_license_no } = req.body;
 
     // Get current hospital to preserve logo if not uploading new one
     const currentHospital = await pool.query(
@@ -437,6 +438,7 @@ export const updateHospital = async (req, res) => {
         contact_number = COALESCE($6, contact_number),
         email = COALESCE($7, email),
         logo_url = $8,
+        drug_license_no = COALESCE($9, drug_license_no),
         date_updated = CURRENT_TIMESTAMP
       WHERE hospital_id = $1
       RETURNING *;
@@ -450,7 +452,8 @@ export const updateHospital = async (req, res) => {
       address, 
       contact_number, 
       email, 
-      logo_url
+      logo_url,
+      drug_license_no
     ]);
 
     res.status(200).json({

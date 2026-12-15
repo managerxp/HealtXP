@@ -186,8 +186,7 @@ export const getPrescriptionFulfillmentDetails = async (req, res) => {
         pf.created_at,
         
         pr.prescription_date,
-        pr.diagnosis,
-        pr.notes as prescription_notes,
+        pr.instructions as prescription_notes,
         pr.prescribed_by,
         CONCAT(emp.first_name, ' ', emp.last_name) AS prescribed_by_name,
         emp.designation as prescribed_by_designation

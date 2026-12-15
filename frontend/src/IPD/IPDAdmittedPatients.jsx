@@ -135,12 +135,12 @@ const IPDAdmittedPatients = () => {
               align="center"
               h="20px"
             >
-              <Text fontSize="11px" fontWeight="600" color="#111111">
+              <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                 {pagination.total} {statusFilter === "admitted" ? "Inpatients" : "Records"}
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#969696">
+          <Text fontSize="13px" color="var(--hx-muted)">
             Active hospitalization records, bed allocation tracking, clinical history, and billing overview
           </Text>
         </Box>
@@ -149,12 +149,12 @@ const IPDAdmittedPatients = () => {
           <Button
             as={Link}
             to="/ipd/admission"
-            leftIcon={<FaPlus fontSize="10px" />}
+            leftIcon={<FaPlus fontSize="13px" />}
             size="sm"
             h="32px"
             px="14px"
             borderRadius="6px"
-            fontSize="12px"
+            fontSize="13px"
             fontWeight="500"
             bg="#111111"
             color="white"
@@ -166,12 +166,12 @@ const IPDAdmittedPatients = () => {
           <Button
             as={Link}
             to="/ipd/bed-chart"
-            leftIcon={<FaBed fontSize="11px" />}
+            leftIcon={<FaBed fontSize="13px" />}
             size="sm"
             h="32px"
             px="12px"
             borderRadius="6px"
-            fontSize="12px"
+            fontSize="13px"
             fontWeight="500"
             variant="outline"
             borderColor="#EFEFEF"
@@ -182,7 +182,7 @@ const IPDAdmittedPatients = () => {
             Bed Chart
           </Button>
           <IconButton
-            icon={<FaSyncAlt fontSize="11px" />}
+            icon={<FaSyncAlt fontSize="13px" />}
             size="sm"
             h="32px"
             w="32px"
@@ -213,14 +213,14 @@ const IPDAdmittedPatients = () => {
         direction={{ base: "column", md: "row" }}
       >
         <Flex align="center" gap="10px" flex="1" w="100%">
-          <Text fontSize="12px" color="#b0b8c4" flexShrink={0}>⌕</Text>
+          <Text fontSize="13px" color="var(--hx-placeholder)" flexShrink={0}>⌕</Text>
           <Input
             placeholder="Search by Patient Name, UMR #, Admission #, Bed #, Phone..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleSearchSubmit(e)}
             variant="unstyled"
-            fontSize="12.5px"
+            fontSize="14px"
             color="#161616"
             _placeholder={{ color: "#b0b8c4" }}
             flex="1"
@@ -232,8 +232,8 @@ const IPDAdmittedPatients = () => {
               h="16px"
               borderRadius="4px"
               bg="#EFEFEF"
-              color="#969696"
-              fontSize="10px"
+              color="#6B6B75"
+              fontSize="13px"
               fontWeight="700"
               display="flex"
               alignItems="center"
@@ -260,7 +260,7 @@ const IPDAdmittedPatients = () => {
             h="32px"
             w="180px"
             borderRadius="6px"
-            fontSize="12px"
+            fontSize="13px"
             borderColor="#EFEFEF"
             color="#161616"
             value={statusFilter}
@@ -279,7 +279,7 @@ const IPDAdmittedPatients = () => {
             h="32px"
             w="170px"
             borderRadius="6px"
-            fontSize="12px"
+            fontSize="13px"
             borderColor="#EFEFEF"
             color="#161616"
             value={departmentFilter}
@@ -302,7 +302,7 @@ const IPDAdmittedPatients = () => {
             px="14px"
             bg="#111111"
             color="white"
-            fontSize="12px"
+            fontSize="13px"
             fontWeight="500"
             borderRadius="6px"
             _hover={{ bg: "#262629" }}
@@ -312,7 +312,7 @@ const IPDAdmittedPatients = () => {
           </Button>
 
           <Box w="1px" h="20px" bg="#EFEFEF" flexShrink={0} />
-          <Text fontSize="11px" color="#969696" flexShrink={0} whiteSpace="nowrap">
+          <Text fontSize="13px" color="var(--hx-muted)" flexShrink={0} whiteSpace="nowrap">
             {patients.length} of {pagination.total}
           </Text>
         </HStack>
@@ -334,7 +334,7 @@ const IPDAdmittedPatients = () => {
                   "@keyframes spin": { to: { transform: "rotate(360deg)" } },
                 }}
               />
-              <Text fontSize="12px" color="#969696">
+              <Text fontSize="13px" color="var(--hx-muted)">
                 Loading inpatient records…
               </Text>
             </VStack>
@@ -344,14 +344,14 @@ const IPDAdmittedPatients = () => {
             <Table variant="simple" size="sm">
               <Thead bg="#fafbfc">
                 <Tr>
-                  <Th py="10px" pl="16px" fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Patient Information</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Admission # & Date</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Bed & Location</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Consultant Doctor</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Type & Diagnosis</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Stay (LOS)</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Status</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF" textAlign="center" w="140px">Actions</Th>
+                  <Th py="10px" pl="16px" fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Patient Information</Th>
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Admission # & Date</Th>
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Bed & Location</Th>
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Consultant Doctor</Th>
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Type & Diagnosis</Th>
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Stay (LOS)</Th>
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Status</Th>
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" textAlign="center" w="140px">Actions</Th>
                 </Tr>
               </Thead>
               <Tbody>
@@ -374,14 +374,14 @@ const IPDAdmittedPatients = () => {
                           name={p.patient_name}
                           bg="#111111"
                           color="white"
-                          fontSize="11px"
+                          fontSize="13px"
                         />
                         <Box>
-                          <Text fontSize="12.5px" fontWeight="500" color="#161616" lineHeight="1.3">
+                          <Text fontSize="14px" fontWeight="500" color="var(--hx-ink)" lineHeight="1.3">
                             {p.patient_name}
                           </Text>
-                          <Text fontSize="11px" color="#969696" lineHeight="1.3">
-                            UMR: {p.umr_no || "N/A"} · {p.gender || "—"}, {p.age ? `${p.age} yrs` : "—"}
+                          <Text fontSize="13px" color="var(--hx-muted)" lineHeight="1.3">
+                            UMR: {p.umr_no || "N/A"}, {p.gender || "—"}, {p.age ? `${p.age} yrs` : "—"}
                           </Text>
                         </Box>
                       </HStack>
@@ -389,10 +389,10 @@ const IPDAdmittedPatients = () => {
 
                     {/* Admission # & Date */}
                     <Td py="10px">
-                      <Text fontSize="12px" fontWeight="600" color="#111111">
+                      <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                         {p.admission_number || `#${p.admission_id}`}
                       </Text>
-                      <Text fontSize="11px" color="#969696">
+                      <Text fontSize="13px" color="var(--hx-muted)">
                         {new Date(p.admission_time).toLocaleString(undefined, {
                           dateStyle: "short",
                           timeStyle: "short",
@@ -402,40 +402,40 @@ const IPDAdmittedPatients = () => {
 
                     {/* Bed & Location */}
                     <Td py="10px">
-                      <Badge bg="#f3e8ff" color="#7e22ce" fontSize="10.5px" px="6px" py="1px" borderRadius="4px" mb="2px" fontWeight="600">
+                      <Badge bg="var(--hx-accent-soft)" color="var(--hx-accent-ink)" fontSize="13px" px="6px" py="1px" borderRadius="4px" mb="2px" fontWeight="600">
                         Bed {p.bed_number || "—"} ({p.bed_type || "General"})
                       </Badge>
-                      <Text fontSize="11px" color="#969696" noOfLines={1} title={p.location_hierarchy}>
+                      <Text fontSize="13px" color="var(--hx-muted)" noOfLines={1} title={p.location_hierarchy}>
                         {p.location_hierarchy || "Location not assigned"}
                       </Text>
                     </Td>
 
                     {/* Doctor & Dept */}
                     <Td py="10px">
-                      <Text fontSize="12px" fontWeight="500" color="#161616">
+                      <Text fontSize="13px" fontWeight="500" color="var(--hx-ink)">
                         Dr. {p.doctor_name || "Assigned Doctor"}
                       </Text>
-                      <Text fontSize="11px" color="#969696">
+                      <Text fontSize="13px" color="var(--hx-muted)">
                         {p.department_name || p.doctor_specialization || "Inpatient"}
                       </Text>
                     </Td>
 
                     {/* Type & Diagnosis */}
                     <Td py="10px">
-                      <Badge bg="#F0EEFE" color="#111111" fontSize="10px" mb="2px" px="6px" py="1px" borderRadius="4px" fontWeight="600">
+                      <Badge bg="var(--hx-accent-soft)" color="var(--hx-ink)" fontSize="13px" mb="2px" px="6px" py="1px" borderRadius="4px" fontWeight="600">
                         {p.admission_type || "Planned"}
                       </Badge>
-                      <Text fontSize="11px" color="#5f6b7a" maxW="180px" isTruncated title={p.diagnosis}>
+                      <Text fontSize="13px" color="var(--hx-ink-2)" maxW="180px" isTruncated title={p.diagnosis}>
                         {p.diagnosis || p.admission_reason || "Provisional Diagnosis"}
                       </Text>
                     </Td>
 
                     {/* Stay */}
                     <Td py="10px">
-                      <Text fontSize="12px" fontWeight="600" color="#15803d">
+                      <Text fontSize="13px" fontWeight="600" color="var(--hxp-green-ink)">
                         {p.length_of_stay_days || 0} Days
                       </Text>
-                      <Text fontSize="10px" color="#969696">
+                      <Text fontSize="13px" color="var(--hx-muted)">
                         Admitted stay
                       </Text>
                     </Td>
@@ -444,8 +444,8 @@ const IPDAdmittedPatients = () => {
                     <Td py="10px">
                       <Badge
                         bg={p.admission_status === "admitted" ? "#dcfce7" : "#f1f5f9"}
-                        color={p.admission_status === "admitted" ? "#15803d" : "#969696"}
-                        fontSize="10px"
+                        color={p.admission_status === "admitted" ? "#15803d" : "#6B6B75"}
+                        fontSize="13px"
                         px="6px"
                         py="2px"
                         borderRadius="4px"
@@ -460,7 +460,7 @@ const IPDAdmittedPatients = () => {
                       <HStack spacing="4px" justify="center" onClick={(e) => e.stopPropagation()}>
                         <Tooltip label="View Complete Details">
                           <IconButton
-                            icon={<FaEye fontSize="11px" />}
+                            icon={<FaEye fontSize="13px" />}
                             size="xs"
                             h="26px"
                             w="26px"
@@ -477,7 +477,7 @@ const IPDAdmittedPatients = () => {
                         </Tooltip>
                         <Tooltip label="Inpatient Clinical Chart">
                           <IconButton
-                            icon={<FaNotesMedical fontSize="11px" />}
+                            icon={<FaNotesMedical fontSize="13px" />}
                             size="xs"
                             h="26px"
                             w="26px"
@@ -492,7 +492,7 @@ const IPDAdmittedPatients = () => {
                         {p.admission_status === "admitted" && (
                           <Tooltip label="Transfer Bed">
                             <IconButton
-                              icon={<FaExchangeAlt fontSize="10px" />}
+                              icon={<FaExchangeAlt fontSize="13px" />}
                               size="xs"
                               h="26px"
                               w="26px"
@@ -519,18 +519,18 @@ const IPDAdmittedPatients = () => {
               <Text fontSize="14px" fontWeight="600" color="#161616">
                 No Hospitalized Patients Found
               </Text>
-              <Text fontSize="12px" color="#969696" maxW="400px" textAlign="center">
+              <Text fontSize="13px" color="var(--hx-muted)" maxW="400px" textAlign="center">
                 {searchTerm ? "No patient matches your filter criteria." : "Admit a patient to populate the inpatient census."}
               </Text>
               <Button
                 as={Link}
                 to="/ipd/admission"
-                leftIcon={<FaPlus fontSize="10px" />}
+                leftIcon={<FaPlus fontSize="13px" />}
                 size="sm"
                 h="32px"
                 px="14px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
                 bg="#111111"
                 color="white"
@@ -546,7 +546,7 @@ const IPDAdmittedPatients = () => {
         {/* ── PAGINATION ── */}
         {pagination.total_pages > 1 && (
           <Flex justify="space-between" align="center" p="10px 16px" borderTop="1px solid #EFEFEF" bg="#fafbfc">
-            <Text fontSize="11.5px" color="#969696">
+            <Text fontSize="13px" color="var(--hx-muted)">
               Showing page {pagination.page} of {pagination.total_pages} ({pagination.total} records)
             </Text>
             <HStack spacing="6px">

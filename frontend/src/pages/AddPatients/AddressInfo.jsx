@@ -18,9 +18,11 @@ import {
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import { validateAddressInfo } from "../../utils/validation";
 import axios from "axios";
+import AddressSearch from "./AddressSearch";
 
 function AddressInfo() {
-  const { formData, handleInputChange, errors, setErrors } = usePatientForm();
+  const { formData, setFormData, handleInputChange, errors, setErrors } = usePatientForm();
+  const [pinNote, setPinNote] = useState("");
   const navigate = useNavigate();
   const [showGeneralError, setShowGeneralError] = useState(false);
   const [countries, setCountries] = useState([]);
@@ -55,6 +57,31 @@ function AddressInfo() {
     getCountries();
   }, []);
 
+  // Indian PIN code -> city, district, state (free India Post lookup; only the 6 digits leave this page)
+  const handlePin = async (e) => {
+    handleInputChange(e);
+    const pin = e.target.value.trim();
+    setPinNote("");
+    if (!/^\d{6}$/.test(pin) || (formData.Country && formData.Country !== "India")) return;
+    try {
+      const { data } = await axios.get(`https://api.postalpincode.in/pincode/${pin}`, { timeout: 6000 });
+      const office = data?.[0]?.Status === "Success" ? data[0].PostOffice?.[0] : null;
+      if (!office) return setPinNote("PIN code not found. Please type the city and state.");
+      const known = (v) => (v && v !== "NA" ? v : "");
+      setFormData((prev) => ({
+        ...prev,
+        City: known(office.Block) || known(office.District) || prev.City,
+        District: known(office.District) || prev.District,
+        State: known(office.State) || prev.State,
+        Country: countries.includes("India") ? "India" : prev.Country,
+      }));
+      setErrors((prev) => ({ ...prev, City: "", State: "", District: "", Country: "" }));
+      setPinNote("City, district and state filled from the PIN code. Please check them.");
+    } catch {
+      setPinNote("Could not look up the PIN code. Please type the city and state.");
+    }
+  };
+
   const addressTypes = ["Home", "Work", "Other"];
 
   const inputStyle = {
@@ -69,7 +96,7 @@ function AddressInfo() {
   };
 
   const labelStyle = {
-    fontSize: "12px",
+    fontSize: "13px",
     fontWeight: "500",
     color: "#5f6b7a",
     mb: "4px",
@@ -90,7 +117,7 @@ function AddressInfo() {
               "@keyframes spin": { to: { transform: "rotate(360deg)" } },
             }}
           />
-          <Text fontSize="12px" color="#7f8c9b">
+          <Text fontSize="13px" color="var(--hx-muted)">
             Loading location data…
           </Text>
         </VStack>
@@ -104,6 +131,15 @@ function AddressInfo() {
         <Text fontSize="15px" fontWeight="650" color="#161616" mb="12px">
           Residential & Postal Address
         </Text>
+
+        <AddressSearch
+          countries={countries}
+          onPick={(a) => {
+            setFormData((prev) => ({ ...prev, ...a }));
+            setErrors({});
+            setPinNote("");
+          }}
+        />
 
         <SimpleGrid columns={{ base: 1, md: 2, xl: 3 }} spacing="14px">
           {/* Country */}
@@ -122,7 +158,7 @@ function AddressInfo() {
                 </option>
               ))}
             </Select>
-            <FormErrorMessage fontSize="11px">{errors.Country}</FormErrorMessage>
+            <FormErrorMessage fontSize="13px">{errors.Country}</FormErrorMessage>
           </FormControl>
 
           {/* Postal Code */}
@@ -131,18 +167,23 @@ function AddressInfo() {
             <Input
               name="PostalCode"
               value={formData.PostalCode}
-              onChange={handleInputChange}
+              onChange={handlePin}
+              inputMode="numeric"
+              maxLength={6}
               placeholder="e.g. 500001"
               {...inputStyle}
             />
-            <FormErrorMessage fontSize="11px">
+            <FormErrorMessage fontSize="13px">
               {errors.PostalCode}
             </FormErrorMessage>
+            {pinNote && !errors.PostalCode && (
+              <Text fontSize="13px" color="var(--hx-ink-2)" mt="4px">{pinNote}</Text>
+            )}
           </FormControl>
 
           {/* Address Line 1 */}
           <FormControl isInvalid={!!errors.AddressLine1} isRequired>
-            <FormLabel sx={labelStyle}>Address Line 1</FormLabel>
+            <FormLabel sx={labelStyle}>Address (house no, street)</FormLabel>
             <Input
               name="AddressLine1"
               value={formData.AddressLine1}
@@ -150,7 +191,7 @@ function AddressInfo() {
               placeholder="House/flat no, street name"
               {...inputStyle}
             />
-            <FormErrorMessage fontSize="11px">
+            <FormErrorMessage fontSize="13px">
               {errors.AddressLine1}
             </FormErrorMessage>
           </FormControl>
@@ -168,8 +209,8 @@ function AddressInfo() {
           </FormControl>
 
           {/* Landmark */}
-          <FormControl isInvalid={!!errors.Landmark} isRequired>
-            <FormLabel sx={labelStyle}>Landmark</FormLabel>
+          <FormControl isInvalid={!!errors.Landmark}>
+            <FormLabel sx={labelStyle}>Landmark (optional)</FormLabel>
             <Input
               name="Landmark"
               value={formData.Landmark}
@@ -177,7 +218,7 @@ function AddressInfo() {
               placeholder="Nearby landmark"
               {...inputStyle}
             />
-            <FormErrorMessage fontSize="11px">
+            <FormErrorMessage fontSize="13px">
               {errors.Landmark}
             </FormErrorMessage>
           </FormControl>
@@ -192,11 +233,11 @@ function AddressInfo() {
               placeholder="City / Town"
               {...inputStyle}
             />
-            <FormErrorMessage fontSize="11px">{errors.City}</FormErrorMessage>
+            <FormErrorMessage fontSize="13px">{errors.City}</FormErrorMessage>
           </FormControl>
 
           {/* District */}
-          <FormControl isInvalid={!!errors.District} isRequired>
+          <FormControl isInvalid={!!errors.District}>
             <FormLabel sx={labelStyle}>District</FormLabel>
             <Input
               name="District"
@@ -205,7 +246,7 @@ function AddressInfo() {
               placeholder="District"
               {...inputStyle}
             />
-            <FormErrorMessage fontSize="11px">
+            <FormErrorMessage fontSize="13px">
               {errors.District}
             </FormErrorMessage>
           </FormControl>
@@ -220,7 +261,7 @@ function AddressInfo() {
               placeholder="State / Region"
               {...inputStyle}
             />
-            <FormErrorMessage fontSize="11px">{errors.State}</FormErrorMessage>
+            <FormErrorMessage fontSize="13px">{errors.State}</FormErrorMessage>
           </FormControl>
 
           {/* Address Type */}
@@ -259,9 +300,9 @@ function AddressInfo() {
           h="32px"
           px="14px"
           borderRadius="6px"
-          fontSize="12px"
+          fontSize="13px"
           fontWeight="500"
-          leftIcon={<FaArrowLeft fontSize="10px" />}
+          leftIcon={<FaArrowLeft fontSize="13px" />}
           _hover={{ bg: "#f5f7fa" }}
           transition="background 0.1s"
         >
@@ -269,7 +310,7 @@ function AddressInfo() {
         </Button>
 
         {showGeneralError && (
-          <Text fontSize="11px" color="#dc2626" fontWeight="500">
+          <Text fontSize="13px" color="var(--hx-danger)" fontWeight="500">
             ⚠️ Please fill in all required address fields
           </Text>
         )}
@@ -281,9 +322,9 @@ function AddressInfo() {
           h="32px"
           px="16px"
           borderRadius="6px"
-          fontSize="12px"
+          fontSize="13px"
           fontWeight="500"
-          rightIcon={<FaArrowRight fontSize="10px" />}
+          rightIcon={<FaArrowRight fontSize="13px" />}
           _hover={{ bg: "#262629" }}
           _active={{ bg: "#111111" }}
           transition="background 0.1s"

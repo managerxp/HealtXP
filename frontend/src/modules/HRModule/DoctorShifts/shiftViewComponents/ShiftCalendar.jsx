@@ -97,7 +97,7 @@ const ShiftCalendar = ({ shifts, onShiftSelect }) => {
                         {dayShifts.slice(0, 2).map((shift) => (
                           <Box
                             key={shift.shift_id}
-                            fontSize="xs"
+                            fontSize="sm"
                             bg="blue.100"
                             color="blue.800"
                             px={1}
@@ -106,18 +106,18 @@ const ShiftCalendar = ({ shifts, onShiftSelect }) => {
                             width="full"
                             noOfLines={1}
                           >
-                            Dr. {shift.last_name} • {shift.from_time}
+                            Dr. {shift.last_name}, {shift.from_time}
                           </Box>
                         ))}
                         {dayShifts.length > 2 && (
-                          <Text fontSize="xs" color="gray.500">
+                          <Text fontSize="sm" color="gray.500">
                             +{dayShifts.length - 2} more
                           </Text>
                         )}
                       </VStack>
                     </>
                   ) : (
-                    <Text fontSize="xs" color="gray.400" mt={1}>
+                    <Text fontSize="sm" color="gray.400" mt={1}>
                       No shifts
                     </Text>
                   )}

@@ -1,9 +1,10 @@
+/* Hallmark · redesign: full · phase 3 · shape: app screen · theme: clinical (custom) · see src/index.css for the stamp and tokens */
 /* HealthXP Patient Directory & Registration Styles */
 .pt-workspace {
   max-width: 1520px;
   margin: 0 auto;
   color: #161616;
-  font-family: "Plus Jakarta Sans", Inter, "Segoe UI", sans-serif;
+  font-family: var(--hx-font);
 }
 
 .pt-heading,
@@ -18,9 +19,9 @@
 
 .pt-heading {
   justify-content: space-between;
-  gap: 14px;
+  gap: 16px;
   flex-wrap: wrap;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .pt-heading h1 {
@@ -42,7 +43,7 @@
 }
 
 .pt-secondary {
-  gap: 7px;
+  gap: 8px;
   padding: 8px 16px;
   font-size: 13px;
   font-weight: 600;
@@ -58,40 +59,40 @@
 .pt-panel {
   background: #FFFFFF;
   border: 1px solid #EFEFEF;
-  border-radius: 24px;
-  box-shadow: 0 2px 10px rgba(13, 11, 22, 0.035);
+  border-radius: var(--hx-radius-panel);
+  box-shadow: var(--hx-shadow);
   overflow: hidden;
 }
 
 .pt-tools {
-  gap: 10px;
+  gap: 12px;
   flex-wrap: wrap;
-  padding: 18px 20px;
+  padding: 20px 20px;
   border-bottom: 1px solid #EFEFEF;
 }
 
 .pt-tools select,
 .pt-step-picker select {
-  padding: 8px 14px;
+  padding: 8px 16px;
   font-size: 13px;
   color: #161616;
   border-radius: 12px;
 }
 
 .pt-search {
-  gap: 9px;
+  gap: 8px;
   width: min(380px, 100%);
   height: 40px;
   border: 1px solid #E5E5E5;
   border-radius: 14px;
-  padding: 0 14px;
-  color: #969696;
+  padding: 0 16px;
+  color: #6B6B75;
   background: #FFFFFF;
 }
 
 .pt-search:focus-within {
   border-color: #A39AF5;
-  box-shadow: 0 0 0 3px rgba(163, 154, 245, 0.16);
+  box-shadow: var(--hx-focus-ring);
 }
 
 .pt-search input {
@@ -99,7 +100,7 @@
   min-width: 0;
   border: 0 !important;
   box-shadow: none !important;
-  font-size: 13.5px;
+  font-size: 14px;
   color: #161616;
   outline: 0;
   background: transparent !important;
@@ -109,8 +110,8 @@
 .pt-pagination,
 .pt-table small,
 .pt-identity small {
-  color: #969696;
-  font-size: 12px;
+  color: #6B6B75;
+  font-size: 13px;
 }
 
 .pt-count {
@@ -126,7 +127,7 @@
 }
 
 .pt-table th {
-  font-size: 11.5px;
+  font-size: 13px;
   color: #666670;
   background: #F7F7F9;
   font-weight: 600;
@@ -144,7 +145,7 @@
 }
 
 .pt-identity {
-  gap: 11px;
+  gap: 12px;
   text-align: left;
   min-width: 0;
   background: transparent;
@@ -183,8 +184,8 @@
 
 .pt-pagination {
   border-top: 1px solid #EFEFEF;
-  padding: 12px 18px;
-  gap: 10px;
+  padding: 12px 20px;
+  gap: 12px;
 }
 
 .pt-pagination > span:first-child {
@@ -198,7 +199,7 @@
 
 .pt-message {
   padding: 28px 20px;
-  font-size: 13.5px;
+  font-size: 14px;
   color: #5C5C66;
 }
 
@@ -216,7 +217,7 @@
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
-  padding: 14px 20px;
+  padding: 16px 20px;
   border-bottom: 1px solid #EFEFEF;
   background: #FAFAFC;
 }
@@ -226,7 +227,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 14px;
+  padding: 8px 16px;
   border-radius: 999px;
   border: 1px solid transparent;
   background: transparent;
@@ -249,7 +250,7 @@
   background: #EFEFEF;
   color: #161616;
   border-radius: 50%;
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 700;
 }
 
@@ -264,15 +265,15 @@
 }
 
 .pt-steps button:disabled {
-  color: #969696;
+  color: #6B6B75;
   background: transparent;
   opacity: 0.55;
   cursor: not-allowed;
 }
 
 .pt-steps small {
-  font-size: 10.5px;
-  padding: 2px 7px;
+  font-size: 13px;
+  padding: 2px 8px;
   border-radius: 999px;
   background: #F0EEFE;
   color: #4A3FD1;
@@ -283,7 +284,7 @@
 }
 
 .pt-step-content {
-  padding: clamp(18px, 2vw, 28px);
+  padding: clamp(20px, 2vw, 28px);
 }
 
 .pt-step-content .chakra-form-control {
@@ -310,18 +311,18 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px 20px;
-  padding-top: 10px;
+  padding-top: 12px;
 }
 
 .pt-detail dt {
-  font-size: 11.5px;
-  color: #969696;
+  font-size: 13px;
+  color: #6B6B75;
   font-weight: 600;
 }
 
 .pt-detail dd {
   margin: 2px 0 0;
-  font-size: 13.5px;
+  font-size: 14px;
   color: #161616;
   font-weight: 500;
   overflow-wrap: anywhere;
@@ -336,7 +337,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 12px 14px;
+    padding: 12px 16px;
     border-bottom: 1px solid #EFEFEF;
     font-size: 13px;
     font-weight: 600;
@@ -349,7 +350,7 @@
   }
   .pt-tools {
     gap: 8px;
-    padding: 14px;
+    padding: 16px;
   }
   .pt-search {
     width: 100%;
@@ -371,7 +372,7 @@
     grid-template-columns: 1fr 1fr;
     gap: 8px 12px;
     border-top: 1px solid #EFEFEF;
-    padding: 14px;
+    padding: 16px;
   }
   .pt-table td {
     padding: 0;
@@ -380,7 +381,7 @@
   }
   .pt-table td:first-child {
     grid-column: 1 / -1;
-    padding-right: 42px;
+    padding-right: 44px;
   }
   .pt-table td:last-child {
     position: absolute;
@@ -390,8 +391,8 @@
   .pt-table td[data-label]::before {
     content: attr(data-label);
     display: block;
-    font-size: 11px;
-    color: #969696;
+    font-size: 13px;
+    color: #6B6B75;
   }
   .pt-more,
   .pt-pagination button {
@@ -402,5 +403,15 @@
 
 .pt-editor.chakra-modal__content {
   border-radius: 24px !important;
-  border-color: #EFEFEF !important;
+  border-color: var(--hx-line-soft) !important;
+}
+
+.pt-workspace a:focus-visible,
+.pt-workspace button:focus-visible {
+  outline: 2px solid var(--hx-accent);
+  outline-offset: 2px;
+}
+
+.pt-workspace button:active:not(:disabled) {
+  transform: translateY(1px);
 }

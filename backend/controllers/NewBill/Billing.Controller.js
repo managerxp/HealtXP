@@ -3,6 +3,7 @@ import {
   postPatientInvoiceVoucher,
   postPatientPaymentVoucher,
 } from '../../services/accounting/accountingEngine.service.js';
+import { normalizeTenders } from '../../utils/tenders.js';
 
 // Get unpaid invoices with their items
 export const getUnpaidInvoices = async (req, res) => {
@@ -1070,7 +1071,8 @@ export const addInvoiceWithPayment = async (req, res) => {
     }
 
     // Determine if invoice should be marked as paid
-    const isPaid = !!payment_mode;
+    const tenders = normalizeTenders(req.body, finalAmount);
+    const isPaid = tenders.length > 0;
 
     // Insert invoice with discount fields
     const invoiceQuery = `
@@ -1384,7 +1386,8 @@ export const addInvoiceWithPayment = async (req, res) => {
 
     // If payment_mode is provided, create a payment record using final amount
     let paymentRecord = null;
-    if (payment_mode) {
+    const paymentRecords = [];
+    for (const tender of tenders) {
       const paymentQuery = `
         INSERT INTO billing_payments (
           invoice_id,
@@ -1410,17 +1413,18 @@ export const addInvoiceWithPayment = async (req, res) => {
         visits_id || null,
         umr_number || null,
         hospital_id,
-        finalAmount,
+        tender.amount,
         currency,
-        payment_mode,
+        tender.mode,
         req.body.bank_account_id || null,
-        payment_reference || null,
+        tender.reference || payment_reference || null,
         true,
         created_by || null
       ];
 
       const paymentResult = await client.query(paymentQuery, paymentValues);
-      paymentRecord = paymentResult.rows[0];
+      paymentRecords.push(paymentResult.rows[0]);
+      paymentRecord = paymentRecord || paymentResult.rows[0];
     }
 
     // Accounting Integration: Auto-post Sales Voucher inside transaction
@@ -1439,17 +1443,17 @@ export const addInvoiceWithPayment = async (req, res) => {
       createdBy: created_by || null,
     });
 
-    if (paymentRecord) {
+    for (const rec of paymentRecords) {
       await postPatientPaymentVoucher(client, {
         hospitalId: hospital_id,
-        paymentId: paymentRecord.id,
+        paymentId: rec.id,
         invoiceNumber: invoice_number,
         patientId: patient_id,
-        amount: finalAmount,
-        paymentMode: payment_mode,
+        amount: Number(rec.amount),
+        paymentMode: rec.payment_mode,
         bankAccountId: req.body.bank_account_id || null,
-        paymentReference: payment_reference || null,
-        paymentDate: paymentRecord.received_at,
+        paymentReference: rec.payment_reference || null,
+        paymentDate: rec.received_at,
         createdBy: created_by || null,
       });
     }
@@ -1462,6 +1466,7 @@ export const addInvoiceWithPayment = async (req, res) => {
       ...newInvoice,
       items: insertedItems,
       payment: paymentRecord,
+      payments: paymentRecords,
       investigation_orders: investigationOrders,
       discount: discountData,
       lab_queue_entries: labQueueEntries
@@ -1675,10 +1680,10 @@ export const getInvoiceById = async (req, res) => {
     const query = `
       SELECT 
         i.*,
-        p.patient_name,
+        CONCAT_WS(' ', p.first_name, p.last_name) as patient_name,
         p.first_name,
         p.last_name,
-        e.employee_name as created_by_name,
+        CONCAT_WS(' ', e.first_name, e.last_name) as created_by_name,
         (
           SELECT json_agg(
             json_build_object(
@@ -1803,7 +1808,7 @@ export const getInvoiceStatistics = async (req, res) => {
       // 3. Payment Mode Distribution
       const paymentModeQuery = `
         SELECT 
-          payment_mode,
+          LOWER(TRIM(payment_mode)) AS payment_mode,
           COUNT(*) as count,
           COALESCE(SUM(amount), 0) as total_amount
         FROM billing_payments
@@ -1811,7 +1816,7 @@ export const getInvoiceStatistics = async (req, res) => {
         ${start_date && end_date ? `AND DATE(received_at) BETWEEN $${paramIndex - 2} AND $${paramIndex - 1}` : ''}
         ${start_date && !end_date ? `AND DATE(received_at) >= $${paramIndex - 1}` : ''}
         ${end_date && !start_date ? `AND DATE(received_at) <= $${paramIndex - 1}` : ''}
-        GROUP BY payment_mode
+        GROUP BY 1
         ORDER BY total_amount DESC
       `;
 

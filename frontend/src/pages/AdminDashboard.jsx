@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../utils/apiOrigin';
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -24,7 +25,7 @@ import {
 
 const api =
   import.meta.env.VITE_API_URL ||
-  (import.meta.env.VITE_API_BASE_URL || "http://localhost:6100") + "/api";
+  (import.meta.env.VITE_API_BASE_URL || API_ORIGIN) + "/api";
 
 export default function AdminDashboard() {
   const { user } = useAuth();
@@ -87,7 +88,7 @@ export default function AdminDashboard() {
             eyebrow="Administration / Network overview"
             greetingPrefix="Welcome,"
             greetingName={user?.name || "Administrator"}
-            subtitle={`${user?.role || "Super admin"} · ${new Intl.DateTimeFormat(undefined, {
+            subtitle={`${user?.role || "Super admin"}, ${new Intl.DateTimeFormat(undefined, {
               weekday: "long",
               month: "long",
               day: "numeric",
@@ -133,7 +134,7 @@ export default function AdminDashboard() {
               <div
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(195px, 1fr))",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(min(195px, 100%), 1fr))",
                   gap: "16px",
                 }}
               >
@@ -175,7 +176,7 @@ export default function AdminDashboard() {
                       display: "inline-flex",
                       alignItems: "center",
                       gap: "5px",
-                      fontSize: "12.5px",
+                      fontSize: "14px",
                       fontWeight: 600,
                       color: "#4A3FD1",
                     }}
@@ -261,7 +262,7 @@ export default function AdminDashboard() {
               <div style={{ display: "grid", gap: "10px" }}>
                 {coverage.map(([name, count]) => (
                   <div key={name}>
-                    <div style={{ display: "flex", justifyContent: "space-between", fontSize: "12.5px", marginBottom: "4px" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", fontSize: "14px", marginBottom: "4px" }}>
                       <span>{name}</span>
                       <strong>{count}</strong>
                     </div>
@@ -279,7 +280,7 @@ export default function AdminDashboard() {
                 ))}
               </div>
             ) : (
-              <p style={{ margin: 0, fontSize: "12.5px", color: "#969696" }}>
+              <p style={{ margin: 0, fontSize: "14px", color: "var(--hx-muted)" }}>
                 Country coverage appears when hospitals are registered.
               </p>
             )}

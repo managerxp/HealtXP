@@ -60,7 +60,7 @@ const ChartOfAccountsAndLedgers = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("ALL");
 
-  const [obDate, setObDate] = useState(new Date().toISOString().split("T")[0]);
+  const [obDate, setObDate] = useState(new Date().toLocaleDateString("en-CA"));
   const [obNotes, setObNotes] = useState("");
   const [obEntries, setObEntries] = useState({});
   const [savingOb, setSavingOb] = useState(false);
@@ -222,7 +222,7 @@ const ChartOfAccountsAndLedgers = () => {
               h="32px"
               px="12px"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               fontWeight="500"
               variant="outline"
               borderColor="#EFEFEF"
@@ -239,12 +239,12 @@ const ChartOfAccountsAndLedgers = () => {
               h="32px"
               px="14px"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               fontWeight="500"
               bg="#111111"
               color="white"
               _hover={{ bg: "#262629" }}
-              leftIcon={<FaPlus fontSize="10px" />}
+              leftIcon={<FaPlus fontSize="13px" />}
               onClick={ledgerModal.onOpen}
             >
               New Ledger
@@ -255,13 +255,13 @@ const ChartOfAccountsAndLedgers = () => {
 
       <Tabs variant="line" colorScheme="blue">
         <TabList borderBottom="1px solid #EFEFEF" mb="16px">
-          <Tab fontSize="12.5px" fontWeight="500" color="#5f6b7a" _selected={{ color: "#111111", borderColor: "#111111", fontWeight: "600" }}>
+          <Tab fontSize="14px" fontWeight="500" color="var(--hx-ink-2)" _selected={{ color: "var(--hx-ink)", borderColor: "var(--hx-accent)", fontWeight: "600" }}>
             <FiLayers style={{ marginRight: 6 }} /> Chart of Accounts & Ledgers ({ledgers.length})
           </Tab>
-          <Tab fontSize="12.5px" fontWeight="500" color="#5f6b7a" _selected={{ color: "#111111", borderColor: "#111111", fontWeight: "600" }}>
+          <Tab fontSize="14px" fontWeight="500" color="var(--hx-ink-2)" _selected={{ color: "var(--hx-ink)", borderColor: "var(--hx-accent)", fontWeight: "600" }}>
             <FiCreditCard style={{ marginRight: 6 }} /> Bank Accounts ({banks.length})
           </Tab>
-          <Tab fontSize="12.5px" fontWeight="500" color="#5f6b7a" _selected={{ color: "#111111", borderColor: "#111111", fontWeight: "600" }}>
+          <Tab fontSize="14px" fontWeight="500" color="var(--hx-ink-2)" _selected={{ color: "var(--hx-ink)", borderColor: "var(--hx-accent)", fontWeight: "600" }}>
             <FiSliders style={{ marginRight: 6 }} /> Opening Balances
           </Tab>
         </TabList>
@@ -278,7 +278,7 @@ const ChartOfAccountsAndLedgers = () => {
                   size="xs"
                   w="150px"
                   variant="unstyled"
-                  fontSize="12px"
+                  fontSize="13px"
                   color="#161616"
                   value={categoryFilter}
                   onChange={(e) => setCategoryFilter(e.target.value)}
@@ -311,28 +311,28 @@ const ChartOfAccountsAndLedgers = () => {
                     {filteredLedgers.map((l) => (
                       <Tr key={l.ledger_id} _hover={{ bg: "#F1F1F1" }} borderBottom="1px solid #f0f2f5">
                         <Td py="10px" pl="16px">
-                          <Text fontSize="12.5px" fontWeight="500" color="#161616">
+                          <Text fontSize="14px" fontWeight="500" color="var(--hx-ink)">
                             {l.ledger_name}{" "}
                             {l.is_system && <StatusPill label="System" tone="gray" showDot={false} />}
                           </Text>
-                          <Text fontSize="11px" color="#969696" fontFamily="mono">
+                          <Text fontSize="13px" color="var(--hx-muted)" fontFamily="mono">
                             {l.ledger_code}
                           </Text>
                         </Td>
-                        <Td py="10px" fontSize="12px" color="#5f6b7a">
+                        <Td py="10px" fontSize="13px" color="var(--hx-ink-2)">
                           {l.group_name}
                         </Td>
                         <Td py="10px">
                           <StatusPill label={l.category} tone={CATEGORY_TONES[l.category] || "gray"} />
                         </Td>
-                        <Td py="10px" isNumeric fontSize="12px" color="#5f6b7a">
+                        <Td py="10px" isNumeric fontSize="13px" color="var(--hx-ink-2)">
                           {Number(l.opening_debit) > 0
                             ? `${formatINR(l.opening_debit)} Dr`
                             : Number(l.opening_credit) > 0
                             ? `${formatINR(l.opening_credit)} Cr`
                             : "—"}
                         </Td>
-                        <Td py="10px" pr="16px" isNumeric fontSize="12.5px" fontWeight="600" color="#161616">
+                        <Td py="10px" pr="16px" isNumeric fontSize="14px" fontWeight="600" color="var(--hx-ink)">
                           {formatINR(l.closing_balance)} {l.closing_balance_type === "DEBIT" ? "Dr" : "Cr"}
                         </Td>
                       </Tr>
@@ -355,10 +355,10 @@ const ChartOfAccountsAndLedgers = () => {
                     h="30px"
                     px="12px"
                     borderRadius="6px"
-                    fontSize="12px"
+                    fontSize="13px"
                     bg="#111111"
                     color="white"
-                    leftIcon={<FaPlus fontSize="10px" />}
+                    leftIcon={<FaPlus fontSize="13px" />}
                     onClick={bankModal.onOpen}
                   >
                     Add Bank Account
@@ -381,24 +381,24 @@ const ChartOfAccountsAndLedgers = () => {
                   <Tbody>
                     {banks.map((b) => (
                       <Tr key={b.bank_account_id} _hover={{ bg: "#F1F1F1" }} borderBottom="1px solid #f0f2f5">
-                        <Td py="10px" pl="16px" fontSize="12.5px" fontWeight="500" color="#161616">
+                        <Td py="10px" pl="16px" fontSize="14px" fontWeight="500" color="var(--hx-ink)">
                           {b.bank_name}{" "}
                           {b.is_default && <StatusPill label="Default" tone="blue" showDot={false} />}
                         </Td>
                         <Td py="10px">
-                          <Text fontSize="12px" color="#161616">{b.account_holder_name}</Text>
-                          <Text fontSize="11px" color="#969696" fontFamily="mono">{b.account_number}</Text>
+                          <Text fontSize="13px" color="var(--hx-ink)">{b.account_holder_name}</Text>
+                          <Text fontSize="13px" color="var(--hx-muted)" fontFamily="mono">{b.account_number}</Text>
                         </Td>
-                        <Td py="10px" fontSize="11.5px" color="#5f6b7a">
+                        <Td py="10px" fontSize="13px" color="var(--hx-ink-2)">
                           {b.ifsc_code || "—"} {b.branch_name ? `• ${b.branch_name}` : ""}
                         </Td>
                         <Td py="10px">
                           <StatusPill label={b.account_type} tone="gray" showDot={false} />
                         </Td>
-                        <Td py="10px" isNumeric fontSize="12px" color="#5f6b7a">
+                        <Td py="10px" isNumeric fontSize="13px" color="var(--hx-ink-2)">
                           {formatINR(b.opening_balance)}
                         </Td>
-                        <Td py="10px" pr="16px" isNumeric fontSize="12.5px" fontWeight="600" color={b.current_balance >= 0 ? "#166534" : "#dc2626"}>
+                        <Td py="10px" pr="16px" isNumeric fontSize="14px" fontWeight="600" color={b.current_balance >= 0 ? "var(--hxp-green-ink)" : "var(--hx-danger)"}>
                           {formatINR(b.current_balance)}
                         </Td>
                       </Tr>
@@ -413,7 +413,7 @@ const ChartOfAccountsAndLedgers = () => {
             {alreadyPostedOpening && (
               <Alert status="success" mb="16px" borderRadius="8px" bg="#f0fdf4" border="1px solid #bbf7d0">
                 <AlertIcon color="#166534" />
-                <Text fontSize="12px" fontWeight="500" color="#14532D">
+                <Text fontSize="13px" fontWeight="500" color="var(--hxp-green-ink)">
                   Opening Balances have been approved and posted. Use Journal Vouchers for any subsequent adjustments.
                 </Text>
               </Alert>
@@ -432,13 +432,13 @@ const ChartOfAccountsAndLedgers = () => {
             >
               <HStack spacing="12px">
                 <FormControl w="170px">
-                  <FormLabel fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase">
+                  <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)">
                     As Of Date
                   </FormLabel>
                   <Input size="sm" borderRadius="6px" borderColor="#EFEFEF" type="date" value={obDate} onChange={(e) => setObDate(e.target.value)} isDisabled={alreadyPostedOpening} />
                 </FormControl>
                 <FormControl w="260px">
-                  <FormLabel fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase">
+                  <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)">
                     Audit Remarks
                   </FormLabel>
                   <Input size="sm" borderRadius="6px" borderColor="#EFEFEF" placeholder="e.g., Audited FY opening position" value={obNotes} onChange={(e) => setObNotes(e.target.value)} isDisabled={alreadyPostedOpening} />
@@ -447,27 +447,27 @@ const ChartOfAccountsAndLedgers = () => {
 
               <HStack spacing="16px">
                 <Box textAlign="right">
-                  <Text fontSize="10px" color="#969696" textTransform="uppercase">Total Debit</Text>
-                  <Text fontSize="13.5px" fontWeight="600" color="#161616">{formatINR(obTotalDr)}</Text>
+                  <Text fontSize="13px" color="var(--hx-muted)">Total Debit</Text>
+                  <Text fontSize="14px" fontWeight="600" color="var(--hx-ink)">{formatINR(obTotalDr)}</Text>
                 </Box>
                 <Box textAlign="right">
-                  <Text fontSize="10px" color="#969696" textTransform="uppercase">Total Credit</Text>
-                  <Text fontSize="13.5px" fontWeight="600" color="#161616">{formatINR(obTotalCr)}</Text>
+                  <Text fontSize="13px" color="var(--hx-muted)">Total Credit</Text>
+                  <Text fontSize="14px" fontWeight="600" color="var(--hx-ink)">{formatINR(obTotalCr)}</Text>
                 </Box>
                 <Box textAlign="right">
-                  <Text fontSize="10px" color="#969696" textTransform="uppercase" mb="2px">Difference</Text>
+                  <Text fontSize="13px" color="var(--hx-muted)" mb="2px">Difference</Text>
                   <StatusPill label={formatINR(obDiff)} tone={obDiff < 0.01 ? "green" : "red"} />
                 </Box>
                 {!alreadyPostedOpening && (
                   <HStack>
-                    <Button size="sm" h="32px" borderRadius="6px" fontSize="12px" variant="outline" borderColor="#EFEFEF" isLoading={savingOb} onClick={() => handleSaveOpeningBalances(false)}>
+                    <Button size="sm" h="32px" borderRadius="6px" fontSize="13px" variant="outline" borderColor="var(--hx-line-soft)" isLoading={savingOb} onClick={() => handleSaveOpeningBalances(false)}>
                       Save Draft
                     </Button>
                     <Button
                       size="sm"
                       h="32px"
                       borderRadius="6px"
-                      fontSize="12px"
+                      fontSize="13px"
                       bg="#166534"
                       color="white"
                       _hover={{ bg: "#14532D" }}
@@ -498,8 +498,8 @@ const ChartOfAccountsAndLedgers = () => {
                   <Tbody>
                     {ledgers.map((l) => (
                       <Tr key={l.ledger_id} _hover={{ bg: "#F1F1F1" }} borderBottom="1px solid #f0f2f5">
-                        <Td py="8px" pl="16px" fontSize="12.5px" fontWeight="500" color="#161616">{l.ledger_name}</Td>
-                        <Td py="8px" fontSize="11.5px" color="#969696">{l.group_name}</Td>
+                        <Td py="8px" pl="16px" fontSize="14px" fontWeight="500" color="var(--hx-ink)">{l.ledger_name}</Td>
+                        <Td py="8px" fontSize="13px" color="var(--hx-muted)">{l.group_name}</Td>
                         <Td py="8px"><StatusPill label={l.category} tone={CATEGORY_TONES[l.category] || "gray"} showDot={false} /></Td>
                         <Td py="8px">
                           <Input
@@ -540,7 +540,7 @@ const ChartOfAccountsAndLedgers = () => {
       {/* Create Ledger Modal */}
       <Modal isOpen={ledgerModal.isOpen} onClose={ledgerModal.onClose}>
         <ModalOverlay bg="blackAlpha.200" />
-        <ModalContent borderRadius="10px" boxShadow="0 8px 32px rgba(0,0,0,0.12)" border="1px solid #EFEFEF">
+        <ModalContent borderRadius="8px" boxShadow="0 8px 32px rgba(0,0,0,0.12)" border="1px solid var(--hx-line-soft)">
           <ModalHeader fontSize="14px" fontWeight="600" color="#161616" borderBottom="1px solid #EFEFEF" py="12px">
             Create Account Ledger
           </ModalHeader>
@@ -548,7 +548,7 @@ const ChartOfAccountsAndLedgers = () => {
           <ModalBody py="16px">
             <VStack spacing="12px">
               <FormControl isRequired>
-                <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase">Account Group</FormLabel>
+                <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)">Account Group</FormLabel>
                 <Select size="sm" borderRadius="6px" borderColor="#EFEFEF" placeholder="Select Group" value={newLedger.group_id} onChange={(e) => setNewLedger({ ...newLedger, group_id: e.target.value })}>
                   {groups.map((g) => (
                     <option key={g.group_id} value={g.group_id}>{g.group_name} ({g.category})</option>
@@ -556,18 +556,18 @@ const ChartOfAccountsAndLedgers = () => {
                 </Select>
               </FormControl>
               <FormControl isRequired>
-                <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase">Ledger Name</FormLabel>
+                <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)">Ledger Name</FormLabel>
                 <Input size="sm" borderRadius="6px" borderColor="#EFEFEF" placeholder="e.g. Office Electricity Charges" value={newLedger.ledger_name} onChange={(e) => setNewLedger({ ...newLedger, ledger_name: e.target.value })} />
               </FormControl>
               <FormControl>
-                <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase">Ledger Code (Optional)</FormLabel>
+                <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)">Ledger Code (Optional)</FormLabel>
                 <Input size="sm" borderRadius="6px" borderColor="#EFEFEF" placeholder="Auto-generated if empty" value={newLedger.ledger_code} onChange={(e) => setNewLedger({ ...newLedger, ledger_code: e.target.value })} />
               </FormControl>
             </VStack>
           </ModalBody>
           <ModalFooter borderTop="1px solid #EFEFEF" py="10px">
-            <Button size="sm" h="30px" borderRadius="6px" fontSize="12px" variant="outline" borderColor="#d0d5dd" color="#5f6b7a" mr="8px" onClick={ledgerModal.onClose}>Cancel</Button>
-            <Button size="sm" h="30px" borderRadius="6px" fontSize="12px" bg="#111111" color="white" _hover={{ bg: "#262629" }} onClick={handleCreateLedger}>Create Ledger</Button>
+            <Button size="sm" h="30px" borderRadius="6px" fontSize="13px" variant="outline" borderColor="var(--hx-line)" color="var(--hx-ink-2)" mr="8px" onClick={ledgerModal.onClose}>Cancel</Button>
+            <Button size="sm" h="30px" borderRadius="6px" fontSize="13px" bg="var(--hx-accent)" color="white" _hover={{ bg: "var(--hx-accent-hover)" }} onClick={handleCreateLedger}>Create Ledger</Button>
           </ModalFooter>
         </ModalContent>
       </Modal>
@@ -575,7 +575,7 @@ const ChartOfAccountsAndLedgers = () => {
       {/* Create Bank Account Modal */}
       <Modal isOpen={bankModal.isOpen} onClose={bankModal.onClose}>
         <ModalOverlay bg="blackAlpha.200" />
-        <ModalContent borderRadius="10px" boxShadow="0 8px 32px rgba(0,0,0,0.12)" border="1px solid #EFEFEF">
+        <ModalContent borderRadius="8px" boxShadow="0 8px 32px rgba(0,0,0,0.12)" border="1px solid var(--hx-line-soft)">
           <ModalHeader fontSize="14px" fontWeight="600" color="#161616" borderBottom="1px solid #EFEFEF" py="12px">
             Add Hospital Bank Account
           </ModalHeader>
@@ -583,24 +583,24 @@ const ChartOfAccountsAndLedgers = () => {
           <ModalBody py="16px">
             <VStack spacing="12px">
               <FormControl isRequired>
-                <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase">Bank Name</FormLabel>
+                <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)">Bank Name</FormLabel>
                 <Input size="sm" borderRadius="6px" borderColor="#EFEFEF" placeholder="e.g. HDFC Bank Ltd" value={newBank.bank_name} onChange={(e) => setNewBank({ ...newBank, bank_name: e.target.value })} />
               </FormControl>
               <FormControl isRequired>
-                <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase">Account Holder Name</FormLabel>
+                <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)">Account Holder Name</FormLabel>
                 <Input size="sm" borderRadius="6px" borderColor="#EFEFEF" placeholder="e.g. City Hospital Trust" value={newBank.account_holder_name} onChange={(e) => setNewBank({ ...newBank, account_holder_name: e.target.value })} />
               </FormControl>
               <FormControl isRequired>
-                <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase">Account Number</FormLabel>
+                <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)">Account Number</FormLabel>
                 <Input size="sm" borderRadius="6px" borderColor="#EFEFEF" placeholder="Enter exact account number" value={newBank.account_number} onChange={(e) => setNewBank({ ...newBank, account_number: e.target.value })} />
               </FormControl>
               <HStack w="100%">
                 <FormControl>
-                  <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase">IFSC Code</FormLabel>
+                  <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)">IFSC Code</FormLabel>
                   <Input size="sm" borderRadius="6px" borderColor="#EFEFEF" placeholder="HDFC0001234" value={newBank.ifsc_code} onChange={(e) => setNewBank({ ...newBank, ifsc_code: e.target.value })} />
                 </FormControl>
                 <FormControl>
-                  <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase">Account Type</FormLabel>
+                  <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)">Account Type</FormLabel>
                   <Select size="sm" borderRadius="6px" borderColor="#EFEFEF" value={newBank.account_type} onChange={(e) => setNewBank({ ...newBank, account_type: e.target.value })}>
                     <option value="CURRENT">Current Account</option>
                     <option value="SAVINGS">Savings Account</option>
@@ -609,17 +609,17 @@ const ChartOfAccountsAndLedgers = () => {
                 </FormControl>
               </HStack>
               <FormControl>
-                <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase">Branch Name</FormLabel>
+                <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)">Branch Name</FormLabel>
                 <Input size="sm" borderRadius="6px" borderColor="#EFEFEF" placeholder="Main Branch" value={newBank.branch_name} onChange={(e) => setNewBank({ ...newBank, branch_name: e.target.value })} />
               </FormControl>
-              <Checkbox isChecked={newBank.is_default} onChange={(e) => setNewBank({ ...newBank, is_default: e.target.checked })} fontSize="12px" color="#161616">
+              <Checkbox isChecked={newBank.is_default} onChange={(e) => setNewBank({ ...newBank, is_default: e.target.checked })} fontSize="13px" color="var(--hx-ink)">
                 Set as Default Bank Account for Collections
               </Checkbox>
             </VStack>
           </ModalBody>
           <ModalFooter borderTop="1px solid #EFEFEF" py="10px">
-            <Button size="sm" h="30px" borderRadius="6px" fontSize="12px" variant="outline" borderColor="#d0d5dd" color="#5f6b7a" mr="8px" onClick={bankModal.onClose}>Cancel</Button>
-            <Button size="sm" h="30px" borderRadius="6px" fontSize="12px" bg="#111111" color="white" _hover={{ bg: "#262629" }} onClick={handleCreateBank}>Save Bank Account</Button>
+            <Button size="sm" h="30px" borderRadius="6px" fontSize="13px" variant="outline" borderColor="var(--hx-line)" color="var(--hx-ink-2)" mr="8px" onClick={bankModal.onClose}>Cancel</Button>
+            <Button size="sm" h="30px" borderRadius="6px" fontSize="13px" bg="var(--hx-accent)" color="white" _hover={{ bg: "var(--hx-accent-hover)" }} onClick={handleCreateBank}>Save Bank Account</Button>
           </ModalFooter>
         </ModalContent>
       </Modal>

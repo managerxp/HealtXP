@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../utils/apiOrigin';
 import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
@@ -193,7 +194,7 @@ const EmergencyPatientVitalsForm = () => {
   };
 
   try {
-    const response = await fetch('http://localhost:6100/api/emergency-vitals', {
+    const response = await fetch(`${API_ORIGIN}/api/emergency-vitals`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -336,7 +337,7 @@ const EmergencyPatientVitalsForm = () => {
                         {patient.temp_patent_name}
                       </Heading>
                       <Text color="gray.600" fontSize="lg" mb={2}>
-                        {patient.age} years • {patient.gender}
+                        {patient.age} years, {patient.gender}
                       </Text>
                       <HStack spacing={2}>
                         <Badge
@@ -555,8 +556,8 @@ const EmergencyPatientVitalsForm = () => {
                           borderRadius="full"
                         />
                         <Flex justify="space-between" mt={1}>
-                          <Text fontSize="xs" color="gray.500">No Pain</Text>
-                          <Text fontSize="xs" color="gray.500">Severe Pain</Text>
+                          <Text fontSize="sm" color="gray.500">No Pain</Text>
+                          <Text fontSize="sm" color="gray.500">Severe Pain</Text>
                         </Flex>
                       </Box>
                     </VStack>

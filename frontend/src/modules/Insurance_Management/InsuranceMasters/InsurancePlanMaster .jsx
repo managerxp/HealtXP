@@ -438,7 +438,7 @@ const InsurancePlanMaster = () => {
                   borderRadius="lg"
                   px={4}
                   boxShadow="sm"
-                  _hover={{ transform: "translateY(-1px)", boxShadow: "md" }}
+                  _hover={{ boxShadow: "md" }}
                   transition="all 0.2s"
                 >
                   Delete Plan
@@ -520,7 +520,7 @@ const InsurancePlanMaster = () => {
     const url = window.URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `insurance_plans_${new Date().toISOString().split("T")[0]}.csv`;
+    a.download = `insurance_plans_${new Date().toLocaleDateString("en-CA")}.csv`;
     a.click();
     
     toast({
@@ -660,7 +660,7 @@ const InsurancePlanMaster = () => {
                 onClick={handleCreateNew}
                 size={{ base: "sm", md: "md" }}
                 boxShadow="sm"
-                _hover={{ transform: "translateY(-2px)", boxShadow: "md" }}
+                _hover={{ boxShadow: "md" }}
                 transition="all 0.2s"
               >
                 Add Plan
@@ -694,7 +694,7 @@ const InsurancePlanMaster = () => {
             <Card
               borderRadius="xl"
               boxShadow="sm"
-              _hover={{ boxShadow: "md", transform: "translateY(-2px)" }}
+              _hover={{ boxShadow: "md" }}
               transition="all 0.2s"
               border="1px solid"
               borderColor="gray.200"
@@ -709,7 +709,7 @@ const InsurancePlanMaster = () => {
                     <Heading size="xl" color="blue.600">
                       {totalPlans}
                     </Heading>
-                    <Text fontSize="xs" color="gray.500" mt={1}>
+                    <Text fontSize="sm" color="gray.500" mt={1}>
                       Active insurance plans
                     </Text>
                   </Box>
@@ -729,7 +729,7 @@ const InsurancePlanMaster = () => {
             <Card
               borderRadius="xl"
               boxShadow="sm"
-              _hover={{ boxShadow: "md", transform: "translateY(-2px)" }}
+              _hover={{ boxShadow: "md" }}
               transition="all 0.2s"
               border="1px solid"
               borderColor="gray.200"
@@ -744,7 +744,7 @@ const InsurancePlanMaster = () => {
                     <Heading size="xl" color="green.600">
                       {uniqueCompanies}
                     </Heading>
-                    <Text fontSize="xs" color="gray.500" mt={1}>
+                    <Text fontSize="sm" color="gray.500" mt={1}>
                       With active plans
                     </Text>
                   </Box>
@@ -764,7 +764,7 @@ const InsurancePlanMaster = () => {
             <Card
               borderRadius="xl"
               boxShadow="sm"
-              _hover={{ boxShadow: "md", transform: "translateY(-2px)" }}
+              _hover={{ boxShadow: "md" }}
               transition="all 0.2s"
               border="1px solid"
               borderColor="gray.200"
@@ -1117,7 +1117,7 @@ const InsurancePlanMaster = () => {
                       boxShadow="sm"
                       border="1px solid"
                       borderColor="gray.200"
-                      _hover={{ transform: "translateY(-4px)", boxShadow: "md", borderColor: "blue.200" }}
+                      _hover={{ boxShadow: "md", borderColor: "blue.200" }}
                       transition="all 0.3s"
                     >
                       <CardBody p={5}>
@@ -1253,7 +1253,7 @@ const InsurancePlanMaster = () => {
           size={modalSize}
           motionPreset="slideInBottom"
         >
-          <ModalOverlay bg="blackAlpha.300" backdropFilter="blur(10px)" />
+          <ModalOverlay bg="blackAlpha.300" />
           <ModalContent borderRadius="xl">
             <ModalHeader bg="blue.50" borderTopRadius="xl">
               <HStack>
@@ -1293,7 +1293,7 @@ const InsurancePlanMaster = () => {
                     })}
                   />
                   {errors.insurance_id && (
-                    <Text fontSize="xs" color="red.500" mt={1}>
+                    <Text fontSize="sm" color="red.500" mt={1}>
                       {errors.insurance_id}
                     </Text>
                   )}
@@ -1309,7 +1309,7 @@ const InsurancePlanMaster = () => {
                     borderRadius="lg"
                   />
                   {errors.plan_name && (
-                    <Text fontSize="xs" color="red.500" mt={1}>
+                    <Text fontSize="sm" color="red.500" mt={1}>
                       {errors.plan_name}
                     </Text>
                   )}

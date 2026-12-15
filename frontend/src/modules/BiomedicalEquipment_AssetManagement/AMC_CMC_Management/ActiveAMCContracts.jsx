@@ -353,12 +353,12 @@ const ActiveAMCContracts = () => {
                                   <Text fontSize="sm">{formatDate(c.contract_end_date)}</Text>
                                 </HStack>
                                 {daysRemaining !== null && daysRemaining > 0 && (
-                                  <Text fontSize="xs" color={daysRemaining <= 30 ? "red.500" : daysRemaining <= 90 ? "orange.500" : "green.500"}>
+                                  <Text fontSize="sm" color={daysRemaining <= 30 ? "red.500" : daysRemaining <= 90 ? "orange.500" : "green.500"}>
                                     {daysRemaining} days remaining
                                   </Text>
                                 )}
                                 {daysRemaining !== null && daysRemaining <= 0 && (
-                                  <Text fontSize="xs" color="red.600" fontWeight="bold">
+                                  <Text fontSize="sm" color="red.600" fontWeight="bold">
                                     Expired
                                   </Text>
                                 )}
@@ -368,13 +368,13 @@ const ActiveAMCContracts = () => {
                             <Td>
                               <HStack spacing={2} flexWrap="wrap">
                                 {c.coverage_pm && (
-                                  <Badge colorScheme="green" fontSize="2xs">PM</Badge>
+                                  <Badge colorScheme="green" fontSize="sm">PM</Badge>
                                 )}
                                 {c.coverage_breakdown && (
-                                  <Badge colorScheme="blue" fontSize="2xs">Breakdown</Badge>
+                                  <Badge colorScheme="blue" fontSize="sm">Breakdown</Badge>
                                 )}
                                 {c.coverage_spares && (
-                                  <Badge colorScheme="purple" fontSize="2xs">Spares</Badge>
+                                  <Badge colorScheme="purple" fontSize="sm">Spares</Badge>
                                 )}
                               </HStack>
                             </Td>
@@ -393,7 +393,7 @@ const ActiveAMCContracts = () => {
                                 px={3}
                                 py={1}
                                 borderRadius="full"
-                                fontSize="xs"
+                                fontSize="sm"
                               >
                                 {c.status || 'Active'}
                               </Badge>
@@ -492,14 +492,14 @@ const ActiveAMCContracts = () => {
         size="5xl"
         scrollBehavior="inside"
       >
-        <ModalOverlay backdropFilter="blur(2px)" />
+        <ModalOverlay />
         <ModalContent>
           <ModalHeader borderBottom="1px" borderColor={borderColor}>
             <VStack align="start" spacing={1}>
               <Heading size="md">Contract Details</Heading>
               {viewData?.contract && (
                 <Text fontSize="sm" color="gray.500">
-                  {viewData.contract.contract_number} • {viewData.contract.contract_type}
+                  {viewData.contract.contract_number}, {viewData.contract.contract_type}
                 </Text>
               )}
             </VStack>
@@ -664,7 +664,7 @@ const ActiveAMCContracts = () => {
                                   <Td>{a.model || "N/A"}</Td>
                                   <Td>{a.brand || "N/A"}</Td>
                                   <Td>
-                                    <Badge colorScheme="blue" fontSize="xs">
+                                    <Badge colorScheme="blue" fontSize="sm">
                                       {a.asset_status}
                                     </Badge>
                                   </Td>

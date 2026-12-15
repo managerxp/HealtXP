@@ -250,7 +250,7 @@ const DeductionAnalysisReport = () => {
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `deduction-analysis-${new Date().toISOString().split('T')[0]}.csv`;
+      a.download = `deduction-analysis-${new Date().toLocaleDateString("en-CA")}.csv`;
       a.click();
 
       toast({
@@ -420,7 +420,7 @@ const DeductionAnalysisReport = () => {
                       </Badge>
                       <Box>
                         <Text fontSize="sm" fontWeight="medium">{item.claim_reference_no}</Text>
-                        <Text fontSize="xs" color={textColor}>{item.patient_name}</Text>
+                        <Text fontSize="sm" color={textColor}>{item.patient_name}</Text>
                       </Box>
                     </HStack>
                     <Text fontWeight="bold" color="red.500">

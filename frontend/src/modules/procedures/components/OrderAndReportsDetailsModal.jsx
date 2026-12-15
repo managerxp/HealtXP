@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../../utils/apiOrigin';
 import {
   Modal,
   ModalOverlay,
@@ -104,7 +105,7 @@ const OrderAndReportsDetailsModal = ({ isOpen, onClose, orderData }) => {
         <SimpleGrid columns={{ base: 1, md: 2 }} spacing={3}>
           {result.blood_pressure && (
             <Box p={2} bg={bgColor} borderRadius="md" borderWidth="1px">
-              <Text fontSize="xs" color="gray.500">
+              <Text fontSize="sm" color="gray.500">
                 Blood Pressure
               </Text>
               <Text fontWeight="bold">{result.blood_pressure} mmHg</Text>
@@ -112,7 +113,7 @@ const OrderAndReportsDetailsModal = ({ isOpen, onClose, orderData }) => {
           )}
           {result.pulse_rate && (
             <Box p={2} bg={bgColor} borderRadius="md" borderWidth="1px">
-              <Text fontSize="xs" color="gray.500">
+              <Text fontSize="sm" color="gray.500">
                 Pulse Rate
               </Text>
               <Text fontWeight="bold">{result.pulse_rate} bpm</Text>
@@ -120,7 +121,7 @@ const OrderAndReportsDetailsModal = ({ isOpen, onClose, orderData }) => {
           )}
           {result.spo2 && (
             <Box p={2} bg={bgColor} borderRadius="md" borderWidth="1px">
-              <Text fontSize="xs" color="gray.500">
+              <Text fontSize="sm" color="gray.500">
                 SpO₂
               </Text>
               <Text fontWeight="bold">{result.spo2}%</Text>
@@ -128,7 +129,7 @@ const OrderAndReportsDetailsModal = ({ isOpen, onClose, orderData }) => {
           )}
           {result.temperature && (
             <Box p={2} bg={bgColor} borderRadius="md" borderWidth="1px">
-              <Text fontSize="xs" color="gray.500">
+              <Text fontSize="sm" color="gray.500">
                 Temperature
               </Text>
               <Text fontWeight="bold">{result.temperature}°C</Text>
@@ -136,7 +137,7 @@ const OrderAndReportsDetailsModal = ({ isOpen, onClose, orderData }) => {
           )}
           {result.weight && (
             <Box p={2} bg={bgColor} borderRadius="md" borderWidth="1px">
-              <Text fontSize="xs" color="gray.500">
+              <Text fontSize="sm" color="gray.500">
                 Weight
               </Text>
               <Text fontWeight="bold">{result.weight} kg</Text>
@@ -180,7 +181,7 @@ const OrderAndReportsDetailsModal = ({ isOpen, onClose, orderData }) => {
         {session.report_url && (
           <Button
             as="a"
-            href={`http://localhost:6100/${session.report_url}`}
+            href={`${API_ORIGIN}/${session.report_url}`}
             target="_blank"
             leftIcon={<FaFilePdf />}
             colorScheme="red"

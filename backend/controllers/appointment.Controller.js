@@ -1,3 +1,4 @@
+import { notifyAppointment } from "../services/appointmentNotify.js";
 import pool from "../config/database.js";
 
 // Get all appointments
@@ -335,6 +336,7 @@ export const createAppointment = async (req, res) => {
     }
 
     await pool.query("COMMIT");
+    notifyAppointment("confirmed", appointmentId); // after the booking is saved; not awaited
 
     res.status(201).json({
       success: true,
@@ -359,13 +361,13 @@ export const createAppointment = async (req, res) => {
 export const updateAppointment = async (req, res) => {
   try {
     const { id } = req.params;
-    const { emp_id, patient_id, slot_id, slot_no, status, notes } = req.body;
+    const { emp_id, patient_id, slot_id, status, notes } = req.body;
 
     const query = `
       UPDATE appointments 
-      SET emp_id = $1, patient_id = $2, slot_id = $3, slot_no = $4, 
-          status = $5, notes = $6, updated_at = CURRENT_TIMESTAMP
-      WHERE appointment_id = $7
+      SET emp_id = COALESCE($1, emp_id), patient_id = COALESCE($2, patient_id), slot_id = COALESCE($3, slot_id),
+          status = COALESCE($4, status), notes = COALESCE($5, notes), updated_at = CURRENT_TIMESTAMP
+      WHERE appointment_id = $6
       RETURNING *
     `;
 
@@ -373,7 +375,6 @@ export const updateAppointment = async (req, res) => {
       emp_id,
       patient_id,
       slot_id,
-      slot_no,
       status,
       notes,
       id,
@@ -705,6 +706,7 @@ export const cancelAppointment = async (req, res) => {
     }
 
     await pool.query("COMMIT");
+    notifyAppointment("cancelled", id);
 
     res.json({
       success: true,

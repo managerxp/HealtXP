@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../../utils/apiOrigin';
 import React, { useEffect, useState } from "react";
 import {
     Box,
@@ -63,7 +64,7 @@ import { useAuth } from "../../../context/AuthContext";
 import { format } from "date-fns";
 
 // Get API URL from environment variables (Vite format)
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:6100";
+const API_URL = import.meta.env.VITE_API_URL || API_ORIGIN;
 
 const EditPreAuthorization = () => {
     const toast = useToast();
@@ -973,7 +974,7 @@ const EditPreAuthorization = () => {
                                                 <Text fontSize="sm" fontWeight="medium" color={textColor}>
                                                     Click to upload documents
                                                 </Text>
-                                                <Text fontSize="xs" color={mutedColor} mt={2}>
+                                                <Text fontSize="sm" color={mutedColor} mt={2}>
                                                     PDF, Images, Documents (Max 10MB each)
                                                 </Text>
                                             </Box>
@@ -1002,7 +1003,7 @@ const EditPreAuthorization = () => {
                                                                     <Text fontSize="sm" isTruncated maxW="150px" color={textColor}>
                                                                         {file.name}
                                                                     </Text>
-                                                                    <Text fontSize="xs" color={mutedColor}>
+                                                                    <Text fontSize="sm" color={mutedColor}>
                                                                         ({(file.size / 1024 / 1024).toFixed(2)} MB)
                                                                     </Text>
                                                                 </HStack>
@@ -1053,7 +1054,7 @@ const EditPreAuthorization = () => {
                                                         _hover={{
                                                             shadow: 'md',
                                                             borderColor: 'blue.400',
-                                                            transform: 'translateY(-2px)',
+                                                            
                                                             transition: 'all 0.2s'
                                                         }}
                                                     >
@@ -1121,7 +1122,7 @@ const EditPreAuthorization = () => {
                                                                         {fileName}
                                                                     </Text>
 
-                                                                    <HStack spacing={2} w="full" fontSize="xs" color="gray.500">
+                                                                    <HStack spacing={2} w="full" fontSize="sm" color="gray.500">
                                                                         <HStack>
                                                                             <TimeIcon boxSize={3} />
                                                                             <Text>
@@ -1277,7 +1278,7 @@ const EditPreAuthorization = () => {
 
                 {/* Delete Confirmation Modal */}
                 <Modal isOpen={isDeleteConfirmOpen} onClose={onDeleteConfirmClose} isCentered>
-                    <ModalOverlay bg="blackAlpha.300" backdropFilter="blur(10px)" />
+                    <ModalOverlay bg="blackAlpha.300" />
                     <ModalContent borderRadius="xl">
                         <ModalHeader borderBottomWidth="1px" borderColor={borderColor}>
                             <HStack spacing={2}>

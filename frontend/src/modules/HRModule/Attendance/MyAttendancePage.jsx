@@ -44,7 +44,7 @@ export default function MyAttendancePage() {
 
   const fetchToday = async () => {
     try {
-      const today = new Date().toISOString().split("T")[0];
+      const today = new Date().toLocaleDateString("en-CA");
       const res   = await api.get(`/attendance/my?from=${today}&to=${today}`);
       setTodayRec((res.data.data || [])[0] || null);
     } catch {}
@@ -164,7 +164,7 @@ export default function MyAttendancePage() {
           <Card key={s.label} shadow="sm" borderRadius="md">
             <CardBody py={3} px={4}>
               <Stat>
-                <StatLabel fontSize="xs" color="gray.500">{s.label}</StatLabel>
+                <StatLabel fontSize="sm" color="gray.500">{s.label}</StatLabel>
                 <StatNumber fontSize="2xl" color={s.color}>{s.value}</StatNumber>
               </Stat>
             </CardBody>
@@ -198,21 +198,21 @@ export default function MyAttendancePage() {
                 </Tr>
               ) : records.map(r => (
                 <Tr key={r.attendance_id}>
-                  <Td fontFamily="mono" fontSize="xs">{r.date}</Td>
-                  <Td color="gray.600" fontSize="xs">
+                  <Td fontFamily="mono" fontSize="sm">{r.date}</Td>
+                  <Td color="gray.600" fontSize="sm">
                     {new Date(r.date).toLocaleDateString("en-IN", { weekday: "short" })}
                   </Td>
                   <Td>
                     <Badge colorScheme={STATUS_COLOR[r.status] || "gray"}>{r.status}</Badge>
                   </Td>
-                  <Td fontFamily="mono" fontSize="xs">{r.check_in || "—"}</Td>
-                  <Td fontFamily="mono" fontSize="xs">{r.check_out || "—"}</Td>
+                  <Td fontFamily="mono" fontSize="sm">{r.check_in || "—"}</Td>
+                  <Td fontFamily="mono" fontSize="sm">{r.check_out || "—"}</Td>
                   <Td>
-                    <Badge variant="outline" colorScheme={r.source === "biometric" ? "purple" : "gray"} fontSize="xs">
+                    <Badge variant="outline" colorScheme={r.source === "biometric" ? "purple" : "gray"} fontSize="sm">
                       {r.source || "manual"}
                     </Badge>
                   </Td>
-                  <Td fontSize="xs" color="gray.500">{r.notes || "—"}</Td>
+                  <Td fontSize="sm" color="gray.500">{r.notes || "—"}</Td>
                 </Tr>
               ))}
             </Tbody>

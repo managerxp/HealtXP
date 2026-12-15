@@ -32,8 +32,8 @@ import {
 import { createWorker } from 'tesseract.js';
 import * as pdfjsLib from 'pdfjs-dist';
 
-// Configure PDF.js worker - use jsDelivr CDN (more reliable)
-pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdn.jsdelivr.net/npm/pdfjs-dist@${pdfjsLib.version}/build/pdf.worker.min.js`;
+// the worker ships with the app, so no patient file handling depends on a CDN
+pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url).href;
 
 const OCRApp = () => {
   const [selectedFile, setSelectedFile] = useState(null);
@@ -810,30 +810,11 @@ const SimpleGrid = ({ columns, spacing, children }) => {
 };
 
 // Stat Card component
-const StatCard = ({ label, value, color }) => {
-  const colors = {
-    blue: { bg: 'blue.50', text: 'blue.600' },
-    green: { bg: 'green.50', text: 'green.600' },
-    purple: { bg: 'purple.50', text: 'purple.600' },
-  };
-  
-  const colorScheme = colors[color] || colors.blue;
-  
-  return (
-    <Box
-      bg={colorScheme.bg}
-      p={4}
-      borderRadius="lg"
-      textAlign="center"
-    >
-      <Text fontSize="2xl" fontWeight="bold" color={colorScheme.text}>
-        {value}
-      </Text>
-      <Text fontSize="sm" color="gray.600">
-        {label}
-      </Text>
-    </Box>
-  );
-};
+const StatCard = ({ label, value, color }) => (
+  <div style={{ borderTop: "2px solid var(--hx-line)", padding: "10px 0 4px" }}>
+    <div style={{ fontSize: "13px", fontWeight: 600, color: "var(--hx-muted)" }}>{label}</div>
+    <div style={{ fontSize: "26px", fontWeight: 700, lineHeight: 1.2, color: "var(--hx-ink)", marginTop: "4px" }}>{value ?? "—"}</div>
+  </div>
+);
 
 export default OCRApp;

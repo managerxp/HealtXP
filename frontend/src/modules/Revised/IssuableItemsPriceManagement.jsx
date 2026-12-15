@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../utils/apiOrigin';
 import React, { useState, useEffect } from 'react';
 import {
   Box,
@@ -51,7 +52,7 @@ import axios from 'axios';
 import { format } from 'date-fns';
 import { useAuth } from '../../context/AuthContext';
 
-const API_BASE_URL = 'http://localhost:6100/api';
+const API_BASE_URL = `${API_ORIGIN}/api`;
 
 const IssuableItemsPriceManagement = () => {
   const { user } = useAuth();
@@ -489,7 +490,7 @@ const IssuableItemsPriceManagement = () => {
 
       {/* Create/Edit Modal */}
       <Modal isOpen={isOpen} onClose={onClose} size="xl">
-        <ModalOverlay backdropFilter="blur(4px)" />
+        <ModalOverlay />
         <ModalContent borderRadius="xl">
           <ModalHeader bg="blue.50" borderTopRadius="xl">
             {editingId ? 'Edit Price Entry' : 'Create New Price Entry'}
@@ -530,7 +531,7 @@ const IssuableItemsPriceManagement = () => {
                   />
                 </FormControl>
 
-                <Grid templateColumns="1fr 1fr" gap={4} w="full">
+                <Grid templateColumns={{ base: "1fr", md: "1fr 1fr" }} gap={4} w="full">
                   <FormControl isRequired>
                     <FormLabel fontWeight="medium">Price (Pack)</FormLabel>
                     <Input
@@ -575,7 +576,7 @@ const IssuableItemsPriceManagement = () => {
                   </Checkbox>
                 </FormControl>
 
-                <Grid templateColumns="1fr 1fr" gap={4} w="full">
+                <Grid templateColumns={{ base: "1fr", md: "1fr 1fr" }} gap={4} w="full">
                   <FormControl isRequired>
                     <FormLabel fontWeight="medium">Effective From</FormLabel>
                     <Input
@@ -631,7 +632,7 @@ const IssuableItemsPriceManagement = () => {
 
       {/* View Modal */}
       <Modal isOpen={isViewOpen} onClose={onViewClose} size="lg">
-        <ModalOverlay backdropFilter="blur(4px)" />
+        <ModalOverlay />
         <ModalContent borderRadius="xl">
           <ModalHeader bg="blue.50" borderTopRadius="xl">
             Price Entry Details

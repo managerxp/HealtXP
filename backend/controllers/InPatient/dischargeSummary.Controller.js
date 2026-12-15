@@ -411,8 +411,8 @@ export const getDischargeSummaryByAdmission = async (req, res) => {
                 p.blood_group,
                 a.admission_date,
                 a.admission_reason,
-                a.ward_number,
-                a.bed_number,
+                (SELECT ward_code FROM beds WHERE bed_id = a.bed_id) as ward_number,
+                (SELECT bed_number FROM beds WHERE bed_id = a.bed_id) as bed_number,
                 e.first_name as created_by_first_name,
                 e.last_name as created_by_last_name,
                 e.designation as created_by_designation,
@@ -463,12 +463,12 @@ export const getDischargeSummaryById = async (req, res) => {
                 p.date_of_birth,
                 p.gender,
                 p.blood_group,
-                p.phone_number,
-                p.address,
+                c.phone_number,
+                ad.address_line1 as address,
                 a.admission_date,
                 a.admission_reason,
-                a.ward_number,
-                a.bed_number,
+                (SELECT ward_code FROM beds WHERE bed_id = a.bed_id) as ward_number,
+                (SELECT bed_number FROM beds WHERE bed_id = a.bed_id) as bed_number,
                 e.first_name as created_by_first_name,
                 e.last_name as created_by_last_name,
                 e.designation as created_by_designation,
@@ -480,6 +480,8 @@ export const getDischargeSummaryById = async (req, res) => {
             LEFT JOIN admissions a ON ds.admission_id = a.admission_id
             LEFT JOIN employees e ON ds.created_by = e.employee_id
             LEFT JOIN casesheets cs ON ds.casesheet_id = cs.casesheet_id
+            LEFT JOIN communication c ON p.contact_id = c.contact_id
+            LEFT JOIN address ad ON p.address_id = ad.address_id
             WHERE ds.summary_id = $1`,
             [summary_id]
         );

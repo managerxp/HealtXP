@@ -154,7 +154,7 @@ const AdminComplaints = () => {
     <Box minH="100vh" bg="gray.50" py={8}>
       <Container maxW="1400px">
         <MotionBox
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
@@ -188,7 +188,7 @@ const AdminComplaints = () => {
             ].map(({ label, status, color, icon }, idx) => (
               <MotionCard
                 key={status}
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.1 }}
                 whileHover={{ scale: 1.02 }}
@@ -199,7 +199,7 @@ const AdminComplaints = () => {
                 cursor="pointer"
                 onClick={() => setStatus(status === statusFilter ? "" : status)}
                 opacity={statusFilter && statusFilter !== status ? 0.6 : 1}
-                borderLeft="4px solid"
+                borderLeft="1px solid"
                 borderLeftColor={`${color}.400`}
                 _hover={{ boxShadow: "md" }}
               >
@@ -211,7 +211,7 @@ const AdminComplaints = () => {
                   <StatNumber fontSize="2xl" color={`${color}.600`}>
                     {counts[status] || 0}
                   </StatNumber>
-                  <StatHelpText fontSize="xs" mb={0}>
+                  <StatHelpText fontSize="sm" mb={0}>
                     complaints
                   </StatHelpText>
                 </Stat>
@@ -294,7 +294,7 @@ const AdminComplaints = () => {
             </Flex>
           ) : filteredComplaints.length === 0 ? (
             <MotionBox
-              initial={{ opacity: 0 }}
+              initial={false}
               animate={{ opacity: 1 }}
               textAlign="center"
               py={12}
@@ -339,7 +339,7 @@ const AdminComplaints = () => {
                       {currentComplaints.map((c, index) => (
                         <MotionTr
                           key={c.complaint_id}
-                          initial={{ opacity: 0, x: -20 }}
+                          initial={false}
                           animate={{ opacity: 1, x: 0 }}
                           exit={{ opacity: 0, x: 20 }}
                           transition={{ delay: index * 0.05 }}
@@ -347,7 +347,7 @@ const AdminComplaints = () => {
                           onClick={() => navigate(`/complaints/${c.complaint_id}`)}
                         >
                           <Td>
-                            <Text fontFamily="mono" fontSize="xs" color="blue.700" fontWeight="semibold">
+                            <Text fontFamily="mono" fontSize="sm" color="blue.700" fontWeight="semibold">
                               {c.complaint_number || `#${c.complaint_id}`}
                             </Text>
                           </Td>
@@ -411,7 +411,7 @@ const AdminComplaints = () => {
                               <Tooltip label={`${c.attachment_count} image(s)`}>
                                 <HStack spacing={1} color="blue.500" justify="center">
                                   <Icon as={FaPaperclip} boxSize={3} />
-                                  <Text fontSize="xs">{c.attachment_count}</Text>
+                                  <Text fontSize="sm">{c.attachment_count}</Text>
                                 </HStack>
                               </Tooltip>
                             )}
@@ -526,9 +526,9 @@ const AdminComplaints = () => {
 
       {/* Assign Modal */}
       <Modal isOpen={assignModal.isOpen} onClose={assignModal.onClose} isCentered size="md">
-        <ModalOverlay backdropFilter="blur(10px)" />
+        <ModalOverlay />
         <ModalContent borderRadius="2xl">
-          <ModalHeader bgGradient="linear(to-r, green.600, blue.600)" color="white" borderTopRadius="2xl">
+          <ModalHeader bg="green.600" color="white" borderTopRadius="2xl">
             <HStack>
               <Icon as={FaUserCheck} />
               <Text>Assign Complaint</Text>
@@ -584,9 +584,9 @@ const AdminComplaints = () => {
 
       {/* Quick View Modal */}
       <Modal isOpen={detailsModal.isOpen} onClose={detailsModal.onClose} size="lg" isCentered>
-        <ModalOverlay backdropFilter="blur(10px)" />
+        <ModalOverlay />
         <ModalContent borderRadius="2xl">
-          <ModalHeader bgGradient="linear(to-r, blue.600, purple.600)" color="white" borderTopRadius="2xl">
+          <ModalHeader bg="blue.600" color="white" borderTopRadius="2xl">
             <HStack>
               <Icon as={FaEye} />
               <Text>Complaint Details</Text>

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { recordedVitals } from "./vitalsFields";
 import { useParams, useNavigate } from "react-router-dom";
 import {
   Box, VStack, HStack, Text, Heading, Textarea, Input, Button, Select,
@@ -50,7 +51,7 @@ const OPDStartExaminationPage = () => {
       { order_type: "Lab Test", order_name: "", instructions: "" }
     ],
     medicine: [
-      { drug_name: "", type: "Tablet", dosage: "", quantity: "" }
+      { drug_name: "", type: "Tablet", dosage: "", quantity: "", frequency: "", duration: "", food_timing: "" }
     ],
     preferred_diet: "",
     preferred_excersise: "",
@@ -253,6 +254,18 @@ const OPDStartExaminationPage = () => {
     }
   };
 
+  // suggestions for the test and medicine boxes; typing anything else still works
+  const [labTestNames, setLabTestNames] = useState([]);
+  const [medicineNames, setMedicineNames] = useState([]);
+  useEffect(() => {
+    if (!hospitalId) return;
+    const headers = { Authorization: `Bearer ${localStorage.getItem("token")}` };
+    fetch(`${BaseUrl}/lab-test-master?hospital_id=${hospitalId}`, { headers }).then(r => r.json())
+      .then(j => setLabTestNames((j.data || []).map(t => t.test_name))).catch(() => {});
+    fetch(`${BaseUrl}/medicines?limit=500&is_active=true`, { headers }).then(r => r.json())
+      .then(j => setMedicineNames([...new Set((j.data?.medicines || j.data || []).map(m => m.medicine_name).filter(Boolean))])).catch(() => {});
+  }, [hospitalId]);
+
   useEffect(() => {
     if (visit_id && hospitalId) {
       fetchVisitDetails();
@@ -326,7 +339,7 @@ const OPDStartExaminationPage = () => {
           else if (typeof latest.medicine === 'string') { try { meds = JSON.parse(latest.medicine); } catch { meds = []; } }
         }
         if (!Array.isArray(meds) || meds.length === 0) {
-          meds = [{ drug_name: "", type: "Tablet", dosage: "", quantity: "" }];
+          meds = [{ drug_name: "", type: "Tablet", dosage: "", quantity: "", frequency: "", duration: "", food_timing: "" }];
         }
 
         let invs = [];
@@ -399,6 +412,12 @@ const OPDStartExaminationPage = () => {
 
   // Unified Save & Print Function
   const handleSaveAllAndPrint = async () => {
+    // a medicine needs how often and for how many days, so the pharmacy and the printout never guess
+    const incomplete = prescriptionData.medicine.find(m => m.drug_name?.trim() && (!m.frequency || !Number(m.duration)));
+    if (incomplete) {
+      toast({ title: "Medicine details missing", description: `Choose how often and for how many days for ${incomplete.drug_name.trim()}.`, status: "warning", duration: 4000, isClosable: true });
+      return;
+    }
     setIsSubmitting(true);
     const token = localStorage.getItem("token");
     let allSuccess = true;
@@ -473,7 +492,7 @@ const OPDStartExaminationPage = () => {
   const handleAddMedicineRow = () => {
     setPrescriptionData(prev => ({
       ...prev,
-      medicine: [...prev.medicine, { drug_name: "", type: "Tablet", dosage: "", quantity: "" }]
+      medicine: [...prev.medicine, { drug_name: "", type: "Tablet", dosage: "", quantity: "", frequency: "", duration: "", food_timing: "" }]
     }));
   };
 
@@ -490,7 +509,7 @@ const OPDStartExaminationPage = () => {
       const updated = prev.medicine.filter((_, i) => i !== index);
       return {
         ...prev,
-        medicine: updated.length > 0 ? updated : [{ drug_name: "", type: "Tablet", dosage: "", quantity: "" }]
+        medicine: updated.length > 0 ? updated : [{ drug_name: "", type: "Tablet", dosage: "", quantity: "", frequency: "", duration: "", food_timing: "" }]
       };
     });
   };
@@ -550,7 +569,7 @@ const OPDStartExaminationPage = () => {
       <Flex justify="center" align="center" minH="70vh" bg="#F1F1F1">
         <VStack spacing={4}>
           <Spinner size="xl" color="#111111" thickness="4px" />
-          <Text color="#969696" fontSize="md">Loading patient examination...</Text>
+          <Text color="#6B6B75" fontSize="md">Loading patient examination...</Text>
         </VStack>
       </Flex>
     );
@@ -559,7 +578,7 @@ const OPDStartExaminationPage = () => {
   if (!visitData) {
     return (
       <Flex justify="center" align="center" minH="70vh" bg="#F1F1F1">
-        <Text fontSize="lg" color="#969696">Visit not found</Text>
+        <Text fontSize="lg" color="#6B6B75">Visit not found</Text>
       </Flex>
     );
   }
@@ -571,7 +590,7 @@ const OPDStartExaminationPage = () => {
   return (
     <Flex direction="column" minH="calc(100vh - 100px)" bg="#F1F1F1" gap="16px">
       {/* Persistent Patient Clinical Banner */}
-      <Box bg="white" border="1px solid #EFEFEF" borderRadius="24px" px="24px" py="16px" boxShadow="0 2px 10px rgba(13, 11, 22, 0.035)">
+      <Box bg="white" border="1px solid var(--hx-line-soft)" borderRadius="12px" px="24px" py="16px" boxShadow="0 2px 10px rgba(13, 11, 22, 0.035)">
         <Flex justify="space-between" align="center" flexWrap="wrap" gap="12px">
           <HStack spacing="14px">
             <IconButton icon={<ChevronLeftIcon />} onClick={() => navigate(-1)} variant="outline" aria-label="Go back" size="sm" borderRadius="full" borderColor="#E5E5E5" color="#161616" _hover={{ bg: "#F7F7F9" }} />
@@ -580,14 +599,14 @@ const OPDStartExaminationPage = () => {
                 <Heading fontSize="18px" fontWeight="700" color="#161616" lineHeight="1.3">
                   {visitData.patient_name}
                 </Heading>
-                <Badge bg="#F0EEFE" color="#4A3FD1" borderRadius="full" px="10px" py="2px" fontSize="11px" fontWeight="600">
+                <Badge bg="var(--hx-accent-soft)" color="var(--hx-accent-ink)" borderRadius="full" px="10px" py="2px" fontSize="13px" fontWeight="600">
                   UMR: {visitData.umr_no || "N/A"}
                 </Badge>
-                <Badge bg="#EAF9E7" color="#166534" borderRadius="full" px="10px" py="2px" fontSize="11px" fontWeight="600">
+                <Badge bg="var(--hx-success-soft)" color="var(--hxp-green-ink)" borderRadius="full" px="10px" py="2px" fontSize="13px" fontWeight="600">
                   Visit #{visit_id}
                 </Badge>
               </HStack>
-              <HStack spacing="8px" fontSize="12.5px" color="#969696" fontWeight="500">
+              <HStack spacing="8px" fontSize="14px" color="var(--hx-muted)" fontWeight="500">
                 <Text>{visitData.age || "N/A"} yrs</Text>
                 <Text color="#D4D4DA">·</Text>
                 <Text>{visitData.gender || "N/A"}</Text>
@@ -609,37 +628,34 @@ const OPDStartExaminationPage = () => {
           <VStack spacing="18px" align="stretch">
             
             {/* Vitals & Nurse Notes */}
-            <Box bg="white" border="1px solid #EFEFEF" borderRadius="24px" boxShadow="0 2px 10px rgba(13, 11, 22, 0.035)" overflow="hidden">
+            <Box bg="white" border="1px solid var(--hx-line-soft)" borderRadius="12px" boxShadow="0 2px 10px rgba(13, 11, 22, 0.035)" overflow="hidden">
               <Flex p="12px" align="center">
                 <HStack spacing="16px" flex="1">
                   <Flex w="32px" h="32px" bg="#fee2e2" borderRadius="8px" align="center" justify="center">
                     <Icon as={FaHeartbeat} color="#ef4444" boxSize={4} />
                   </Flex>
-                  {visitData.latest_vitals ? (
-                    <SimpleGrid columns={{ base: 3, md: 6 }} spacing="12px" flex="1">
-                      <Box><Text fontSize="10px" color="#94a3b8" fontWeight="600" textTransform="uppercase">BP</Text><Text fontSize="13px" fontWeight="700" color="#161616">{visitData.latest_vitals.blood_pressure_systolic && visitData.latest_vitals.blood_pressure_diastolic ? `${visitData.latest_vitals.blood_pressure_systolic}/${visitData.latest_vitals.blood_pressure_diastolic}` : 'N/A'}</Text></Box>
-                      <Box><Text fontSize="10px" color="#94a3b8" fontWeight="600" textTransform="uppercase">Heart Rate</Text><Text fontSize="13px" fontWeight="700" color="#161616">{visitData.latest_vitals.heart_rate || 'N/A'} <Text as="span" fontSize="10px" color="#94a3b8">bpm</Text></Text></Box>
-                      <Box><Text fontSize="10px" color="#94a3b8" fontWeight="600" textTransform="uppercase">SpO2</Text><Text fontSize="13px" fontWeight="700" color={visitData.latest_vitals.spO2 && visitData.latest_vitals.spO2 < 95 ? "#be123c" : "#161616"}>{visitData.latest_vitals.spO2 != null ? `${visitData.latest_vitals.spO2}%` : 'N/A'}</Text></Box>
-                      <Box><Text fontSize="10px" color="#94a3b8" fontWeight="600" textTransform="uppercase">Temp</Text><Text fontSize="13px" fontWeight="700" color="#161616">{visitData.latest_vitals.temperature != null ? `${visitData.latest_vitals.temperature}°F` : 'N/A'}</Text></Box>
-                      <Box><Text fontSize="10px" color="#94a3b8" fontWeight="600" textTransform="uppercase">Resp</Text><Text fontSize="13px" fontWeight="700" color="#161616">{visitData.latest_vitals.respiratory_rate != null ? `${visitData.latest_vitals.respiratory_rate}/min` : 'N/A'}</Text></Box>
-                      <Box><Text fontSize="10px" color="#94a3b8" fontWeight="600" textTransform="uppercase">Weight</Text><Text fontSize="13px" fontWeight="700" color="#161616">{visitData.latest_vitals.weight ? `${visitData.latest_vitals.weight}kg` : 'N/A'}</Text></Box>
+                  {recordedVitals(visitData.latest_vitals).length ? (
+                    <SimpleGrid columns={{ base: 2, sm: 3, md: 6 }} spacing="12px" flex="1">
+                      {recordedVitals(visitData.latest_vitals).map((r) => (
+                        <Box key={r.id}><Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">{r.label}</Text><Text fontSize="15px" fontWeight="700" color={r.alert ? "var(--hx-danger)" : "var(--hx-ink)"}>{r.value} <Text as="span" fontSize="13px" fontWeight="500" color="var(--hx-muted)">{r.unit}</Text></Text></Box>
+                      ))}
                     </SimpleGrid>
-                  ) : (<Text fontSize="12px" color="#94a3b8">No vitals recorded</Text>)}
+                  ) : (<Text fontSize="13px" color="var(--hx-muted)">No vitals recorded</Text>)}
                 </HStack>
               </Flex>
               {visitData.nurse_notes && visitData.nurse_notes.length > 0 && (
                 <Box borderTop="1px solid #E5E5E5">
                   <Flex p="8px 12px" bg="#F1F1F1" cursor="pointer" onClick={() => setIsNurseNotesExpanded(!isNurseNotesExpanded)} justify="space-between" align="center" _hover={{ bg: "#f1f5f9" }}>
-                    <HStack spacing="8px"><Icon as={FaNotesMedical} color="#969696" boxSize={3} /><Text fontWeight="600" fontSize="11px" color="#969696" textTransform="uppercase">Nurse Notes ({visitData.nurse_notes.length})</Text></HStack>
-                    <Icon as={isNurseNotesExpanded ? ChevronUpIcon : ChevronDownIcon} color="#969696" boxSize={4} />
+                    <HStack spacing="8px"><Icon as={FaNotesMedical} color="var(--hx-muted)" boxSize={3} /><Text fontWeight="600" fontSize="13px" color="var(--hx-muted)">Nurse Notes ({visitData.nurse_notes.length})</Text></HStack>
+                    <Icon as={isNurseNotesExpanded ? ChevronUpIcon : ChevronDownIcon} color="#6B6B75" boxSize={4} />
                   </Flex>
                   <Collapse in={isNurseNotesExpanded}>
                     <Box p="12px">
                       <VStack spacing="6px" align="stretch">
                         {visitData.nurse_notes.map((note, index) => (
-                          <Box key={index} p="6px" bg="#F1F1F1" borderRadius="4px" borderLeft="3px solid #cbd5e1">
-                            <Text fontSize="11.5px" color="#475569">{note.text}</Text>
-                            <Text fontSize="9px" color="#94a3b8" mt="2px">{formatDate(note.timestamp)}</Text>
+                          <Box key={index} p="6px" bg="var(--hx-surface-2)" borderRadius="4px" borderLeft="1px solid var(--hx-line)">
+                            <Text fontSize="13px" color="var(--hx-ink-2)">{note.text}</Text>
+                            <Text fontSize="13px" color="var(--hx-muted)" mt="2px">{formatDate(note.timestamp)}</Text>
                           </Box>
                         ))}
                       </VStack>
@@ -650,28 +666,28 @@ const OPDStartExaminationPage = () => {
             </Box>
 
             {/* Medical Details & Prescription Tabs */}
-            <Box bg="white" border="1px solid #EFEFEF" borderRadius="24px" boxShadow="0 2px 10px rgba(13, 11, 22, 0.035)" flexShrink={0}>
+            <Box bg="white" border="1px solid var(--hx-line-soft)" borderRadius="12px" boxShadow="0 2px 10px rgba(13, 11, 22, 0.035)" flexShrink={0}>
               <Tabs onChange={(index) => setActiveTab(index)} index={activeTab} colorScheme="gray">
                 <TabList borderBottom="1px solid #EFEFEF" px="16px" py="6px">
-                  <Tab _selected={{ color: "#111111", fontWeight: "700" }} color="#969696" fontWeight="600" fontSize="12.5px" py="10px">Pre-Diagnosis</Tab>
-                  <Tab _selected={{ color: "#111111", fontWeight: "700" }} color="#969696" fontWeight="600" fontSize="12.5px" py="10px">
+                  <Tab _selected={{ color: "var(--hx-ink)", fontWeight: "700" }} color="var(--hx-muted)" fontWeight="600" fontSize="14px" py="10px">Pre-Diagnosis</Tab>
+                  <Tab _selected={{ color: "var(--hx-ink)", fontWeight: "700" }} color="var(--hx-muted)" fontWeight="600" fontSize="14px" py="10px">
                     Diagnosis
                     {selectedIcdCodes.length > 0 && (
-                      <Badge bg="#F0EEFE" color="#4A3FD1" borderRadius="full" px="7px" py="1px" ml="6px" fontSize="10px">{selectedIcdCodes.length}</Badge>
+                      <Badge bg="var(--hx-accent-soft)" color="var(--hx-accent-ink)" borderRadius="full" px="7px" py="1px" ml="6px" fontSize="13px">{selectedIcdCodes.length}</Badge>
                     )}
                   </Tab>
-                  <Tab _selected={{ color: "#111111", fontWeight: "700" }} color="#969696" fontWeight="600" fontSize="12.5px" py="10px">
+                  <Tab _selected={{ color: "var(--hx-ink)", fontWeight: "700" }} color="var(--hx-muted)" fontWeight="600" fontSize="14px" py="10px">
                     Prescription (Rx)
-                    {totalRxItems > 0 && <Badge bg="#EAF9E7" color="#166534" borderRadius="full" px="7px" py="1px" ml="6px" fontSize="10px">{totalRxItems}</Badge>}
+                    {totalRxItems > 0 && <Badge bg="var(--hx-success-soft)" color="var(--hxp-green-ink)" borderRadius="full" px="7px" py="1px" ml="6px" fontSize="13px">{totalRxItems}</Badge>}
                   </Tab>
-                  <Tab _selected={{ color: "#111111", fontWeight: "700" }} color="#969696" fontWeight="600" fontSize="12.5px" py="10px">Decision</Tab>
+                  <Tab _selected={{ color: "var(--hx-ink)", fontWeight: "700" }} color="var(--hx-muted)" fontWeight="600" fontSize="14px" py="10px">Decision</Tab>
                 </TabList>
 
                 <TabPanels p="16px">
                   {/* Pre-Diagnosis */}
                   <TabPanel px={0} py={1}>
                     <FormControl>
-                      <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="6px">Preliminary Diagnosis Notes</FormLabel>
+                      <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="6px">Preliminary Diagnosis Notes</FormLabel>
                       <Textarea value={medicalData.pre_diagnosis} onChange={(e) => handleInputChange("pre_diagnosis", e.target.value)} placeholder="Type preliminary diagnosis or suspected conditions directly..." rows={6} fontSize="13px" color="#161616" borderRadius="6px" bg="white" border="1px solid #E5E5E5" _hover={{ borderColor: "#cbd5e1" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111", bg: "white" }} />
                     </FormControl>
                   </TabPanel>
@@ -684,10 +700,10 @@ const OPDStartExaminationPage = () => {
                         <Flex justify="space-between" align="center" mb="12px">
                           <HStack spacing="8px">
                             <Icon as={FaStethoscope} color="#111111" boxSize={4} />
-                            <Text fontSize="12px" fontWeight="700" color="#161616" textTransform="uppercase">
+                            <Text fontSize="13px" fontWeight="700" color="var(--hx-ink)">
                               ICD-11 Diagnostic Coding
                             </Text>
-                            <Badge bg="#e0f2fe" color="#0369a1" fontSize="10px" borderRadius="4px" px="6px" py="1px">
+                            <Badge bg="var(--hx-accent-soft)" color="var(--hx-accent-ink)" fontSize="13px" borderRadius="4px" px="6px" py="1px">
                               WHO Standard
                             </Badge>
                           </HStack>
@@ -697,7 +713,7 @@ const OPDStartExaminationPage = () => {
                             variant="outline"
                             leftIcon={<AddIcon />}
                             onClick={() => setIsAddIcdModalOpen(true)}
-                            fontSize="11px"
+                            fontSize="13px"
                             h="26px"
                           >
                             + Add Custom ICD Code
@@ -709,7 +725,7 @@ const OPDStartExaminationPage = () => {
                           {/* Step 1: Category */}
                           <Box>
                             <Flex justify="space-between" align="center" mb="4px">
-                              <FormLabel fontSize="11px" fontWeight="600" color="#475569" mb="0" textTransform="uppercase">
+                              <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-ink-2)" mb="0">
                                 1. Select Category
                               </FormLabel>
                               {loadingIcdCategories && <Spinner size="xs" color="#111111" />}
@@ -718,7 +734,7 @@ const OPDStartExaminationPage = () => {
                               placeholder="-- Choose ICD-11 Category --"
                               value={selectedCategory}
                               onChange={(e) => handleCategoryChange(e.target.value)}
-                              fontSize="12.5px"
+                              fontSize="14px"
                               bg="white"
                               borderRadius="6px"
                               borderColor="#cbd5e1"
@@ -734,7 +750,7 @@ const OPDStartExaminationPage = () => {
                           {/* Step 2: ICD Code */}
                           <Box>
                             <Flex justify="space-between" align="center" mb="4px">
-                              <FormLabel fontSize="11px" fontWeight="600" color="#475569" mb="0" textTransform="uppercase">
+                              <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-ink-2)" mb="0">
                                 2. Select ICD-11 Code
                               </FormLabel>
                               {loadingIcdCodes && <Spinner size="xs" color="#111111" />}
@@ -751,7 +767,7 @@ const OPDStartExaminationPage = () => {
                                 isDisabled={!selectedCategory || loadingIcdCodes}
                                 value={selectedCodeId}
                                 onChange={(e) => setSelectedCodeId(e.target.value)}
-                                fontSize="12.5px"
+                                fontSize="14px"
                                 bg="white"
                                 borderRadius="6px"
                                 borderColor="#cbd5e1"
@@ -784,7 +800,7 @@ const OPDStartExaminationPage = () => {
                                 isDisabled={!selectedCodeId}
                                 px="12px"
                                 h="36px"
-                                fontSize="12px"
+                                fontSize="13px"
                               >
                                 Add
                               </Button>
@@ -800,7 +816,7 @@ const OPDStartExaminationPage = () => {
                               value={codeSearchTerm}
                               onChange={(e) => setCodeSearchTerm(e.target.value)}
                               size="sm"
-                              fontSize="12px"
+                              fontSize="13px"
                               bg="white"
                               borderRadius="6px"
                               borderColor="#E5E5E5"
@@ -814,7 +830,7 @@ const OPDStartExaminationPage = () => {
                           <Box mt="12px" pt="10px" borderTop="1px dashed #cbd5e1">
                             <Flex justify="space-between" align="center" mb="8px">
                               <HStack spacing="6px">
-                                <Text fontSize="11px" fontWeight="700" color="#334155" textTransform="uppercase">
+                                <Text fontSize="13px" fontWeight="700" color="var(--hx-ink-2)">
                                   Selected ICD-11 Codes
                                 </Text>
                                 <Badge bg="#eff6ff" color="#111111" borderRadius="full" px="6px">
@@ -827,7 +843,7 @@ const OPDStartExaminationPage = () => {
                                 color="#111111"
                                 leftIcon={<FaCopy />}
                                 onClick={handleAppendAllIcdToDiagnosis}
-                                fontSize="11px"
+                                fontSize="13px"
                                 h="24px"
                               >
                                 Append All to Notes
@@ -844,14 +860,14 @@ const OPDStartExaminationPage = () => {
                                   bg="white"
                                   borderRadius="6px"
                                   border="1px solid #E5E5E5"
-                                  borderLeft="3px solid #111111"
+                                  borderLeft="1px solid var(--hx-accent)"
                                   boxShadow="2xs"
                                 >
                                   <HStack spacing="10px" flex="1" pr="8px">
                                     <Badge
                                       bg="#eff6ff"
                                       color="#111111"
-                                      fontSize="11px"
+                                      fontSize="13px"
                                       fontWeight="700"
                                       px="6px"
                                       py="2px"
@@ -861,29 +877,29 @@ const OPDStartExaminationPage = () => {
                                       {c.icd_code}
                                     </Badge>
                                     <Box>
-                                      <Text fontSize="12.5px" fontWeight="600" color="#161616">
+                                      <Text fontSize="14px" fontWeight="600" color="var(--hx-ink)">
                                         {c.condition_name}
                                       </Text>
                                       {c.icd_category && (
-                                        <Text fontSize="10.5px" color="#969696">
+                                        <Text fontSize="13px" color="var(--hx-muted)">
                                           Category: {c.icd_category}
                                         </Text>
                                       )}
                                     </Box>
                                   </HStack>
                                   <HStack spacing="4px">
-                                    <Tooltip label="Append to Clinical Diagnosis Notes" fontSize="11px">
+                                    <Tooltip label="Append to Clinical Diagnosis Notes" fontSize="13px">
                                       <IconButton
                                         icon={<FaCopy size={11} />}
                                         size="xs"
                                         variant="ghost"
-                                        color="#969696"
+                                        color="#6B6B75"
                                         _hover={{ bg: "#eff6ff", color: "#111111" }}
                                         onClick={() => handleAppendIcdToDiagnosis(c)}
                                         aria-label="Append to diagnosis"
                                       />
                                     </Tooltip>
-                                    <Tooltip label="Remove ICD Code" fontSize="11px">
+                                    <Tooltip label="Remove ICD Code" fontSize="13px">
                                       <IconButton
                                         icon={<DeleteIcon />}
                                         size="xs"
@@ -908,7 +924,7 @@ const OPDStartExaminationPage = () => {
                             borderRadius="6px"
                             border="1px dashed #cbd5e1"
                             color="#94a3b8"
-                            fontSize="11.5px"
+                            fontSize="13px"
                           >
                             <Text fontStyle="italic">No ICD-11 code selected yet. Choose a category and code above.</Text>
                           </Flex>
@@ -918,11 +934,11 @@ const OPDStartExaminationPage = () => {
                       {/* Clinical Diagnosis Notes Textarea */}
                       <FormControl>
                         <Flex justify="space-between" align="center" mb="6px">
-                          <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="0">
+                          <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="0">
                             Final Clinical Diagnosis & Notes
                           </FormLabel>
                           {selectedIcdCodes.length > 0 && (
-                            <Text fontSize="11px" color="#111111" cursor="pointer" onClick={handleAppendAllIcdToDiagnosis}>
+                            <Text fontSize="13px" color="var(--hx-ink)" cursor="pointer" onClick={handleAppendAllIcdToDiagnosis}>
                               + Copy ICD codes into text
                             </Text>
                           )}
@@ -944,7 +960,7 @@ const OPDStartExaminationPage = () => {
 
                       {/* Diagnosis Bottom Action Bar */}
                       <Flex justify="space-between" align="center" pt="2px">
-                        <Text fontSize="11px" color="#969696" fontStyle="italic">
+                        <Text fontSize="13px" color="var(--hx-muted)" fontStyle="italic">
                           Tip: Selected ICD-11 codes and diagnosis are saved with this consultation visit.
                         </Text>
                         <Button
@@ -957,7 +973,7 @@ const OPDStartExaminationPage = () => {
                           isLoading={isSavingDiagnosisOnly}
                           loadingText="Saving Diagnosis..."
                           px="14px"
-                          fontSize="11.5px"
+                          fontSize="13px"
                           h="32px"
                         >
                           Save Diagnosis
@@ -971,7 +987,7 @@ const OPDStartExaminationPage = () => {
                     <VStack spacing="16px" align="stretch">
                       
                       <FormControl>
-                        <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="6px">Clinical & Physical Examination</FormLabel>
+                        <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="6px">Clinical & Physical Examination</FormLabel>
                         <Textarea value={prescriptionData.examinations} onChange={(e) => setPrescriptionData(prev => ({ ...prev, examinations: e.target.value }))} placeholder="Enter physical examination observations, systemic findings (CVS, RS, PA, CNS)..." rows={2} fontSize="13px" color="#161616" bg="white" borderRadius="6px" border="1px solid #E5E5E5" _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
                       </FormControl>
 
@@ -980,10 +996,10 @@ const OPDStartExaminationPage = () => {
                         <Flex justify="space-between" align="center" mb="10px">
                           <HStack spacing="6px">
                             <Icon as={FaFlask} color="#166534" boxSize={4} />
-                            <Text fontSize="12px" fontWeight="700" color="#161616" textTransform="uppercase">
+                            <Text fontSize="13px" fontWeight="700" color="var(--hx-ink)">
                               Investigations
                             </Text>
-                            <Badge colorScheme="teal" fontSize="9px" px="5px" py="1px" borderRadius="4px">Optional</Badge>
+                            <Badge colorScheme="teal" fontSize="13px" px="5px" py="1px" borderRadius="4px">Optional</Badge>
                           </HStack>
                           <Button 
                             size="xs" 
@@ -992,7 +1008,7 @@ const OPDStartExaminationPage = () => {
                             variant="outline" 
                             onClick={handleAddInvestigationRow} 
                             h="26px" 
-                            fontSize="11px" 
+                            fontSize="13px" 
                             borderRadius="4px"
                           >
                             Add Investigation
@@ -1003,23 +1019,23 @@ const OPDStartExaminationPage = () => {
                           <Table size="sm" variant="simple">
                             <Thead bg="#EAF9E7">
                               <Tr>
-                                <Th fontSize="10px" color="#166534" py="6px" w="30px">#</Th>
-                                <Th fontSize="10px" color="#166534" py="6px" w="160px">Order Type</Th>
-                                <Th fontSize="10px" color="#166534" py="6px" minW="200px">Test / Investigation Name</Th>
-                                <Th fontSize="10px" color="#166534" py="6px" minW="160px">Clinical Notes / Instructions</Th>
-                                <Th fontSize="10px" color="#166534" py="6px" w="40px"></Th>
+                                <Th fontSize="13px" color="var(--hxp-green-ink)" py="6px" w="30px">#</Th>
+                                <Th fontSize="13px" color="var(--hxp-green-ink)" py="6px" w="160px">Order Type</Th>
+                                <Th fontSize="13px" color="var(--hxp-green-ink)" py="6px" minW="200px">Test / Investigation Name</Th>
+                                <Th fontSize="13px" color="var(--hxp-green-ink)" py="6px" minW="160px">Clinical Notes / Instructions</Th>
+                                <Th fontSize="13px" color="var(--hxp-green-ink)" py="6px" w="40px"></Th>
                               </Tr>
                             </Thead>
                             <Tbody>
                               {(prescriptionData.investigations || [{ order_type: "Lab Test", order_name: "", instructions: "" }]).map((inv, idx) => (
                                 <Tr key={idx} _hover={{ bg: "#F1F1F1" }}>
-                                  <Td fontSize="11px" color="#969696" py="4px">{idx + 1}</Td>
+                                  <Td fontSize="13px" color="var(--hx-muted)" py="4px">{idx + 1}</Td>
                                   <Td py="4px">
                                     <Select 
                                       size="xs" 
                                       value={inv.order_type || "Lab Test"} 
                                       onChange={(e) => handleUpdateInvestigation(idx, "order_type", e.target.value)} 
-                                      fontSize="11px" 
+                                      fontSize="13px" 
                                       border="1px solid #E5E5E5" 
                                       _focus={{ borderColor: "#166534" }}
                                     >
@@ -1036,10 +1052,11 @@ const OPDStartExaminationPage = () => {
                                       size="xs" 
                                       value={inv.order_name} 
                                       onChange={(e) => handleUpdateInvestigation(idx, "order_name", e.target.value)} 
-                                      placeholder="e.g. Complete Blood Count (CBC), ECG..." 
-                                      fontSize="12px" 
-                                      border="1px solid #E5E5E5" 
-                                      _focus={{ borderColor: "#166534" }} 
+                                      list={(inv.order_type || "Lab Test") === "Lab Test" ? "lab-test-options" : undefined}
+                                      placeholder="Start typing a lab test, e.g. CBC" 
+                                      fontSize="13px" 
+                                      border="1px solid var(--hx-line-soft)" 
+                                      _focus={{ borderColor: "var(--hxp-green-ink)" }} 
                                     />
                                   </Td>
                                   <Td py="4px">
@@ -1048,7 +1065,7 @@ const OPDStartExaminationPage = () => {
                                       value={inv.instructions || ""} 
                                       onChange={(e) => handleUpdateInvestigation(idx, "instructions", e.target.value)} 
                                       placeholder="e.g. Fasting 12 hrs, Stat / Urgent..." 
-                                      fontSize="11px" 
+                                      fontSize="13px" 
                                       border="1px solid #E5E5E5" 
                                       _focus={{ borderColor: "#166534" }} 
                                     />
@@ -1075,32 +1092,35 @@ const OPDStartExaminationPage = () => {
                         <Flex justify="space-between" align="center" mb="10px">
                           <HStack spacing="6px">
                             <Icon as={FaPills} color="#111111" boxSize={4} />
-                            <Text fontSize="12px" fontWeight="700" color="#161616" textTransform="uppercase">Medications</Text>
+                            <Text fontSize="13px" fontWeight="700" color="var(--hx-ink)">Medications</Text>
                           </HStack>
-                          <Button size="xs" leftIcon={<AddIcon />} colorScheme="blue" variant="outline" onClick={handleAddMedicineRow} h="26px" fontSize="11px" borderRadius="4px">Add Medicine</Button>
+                          <Button size="xs" leftIcon={<AddIcon />} colorScheme="blue" variant="outline" onClick={handleAddMedicineRow} h="26px" fontSize="13px" borderRadius="4px">Add Medicine</Button>
                         </Flex>
 
                         <Box overflowX="auto" border="1px solid #E5E5E5" borderRadius="8px" bg="white">
                           <Table size="sm" variant="simple">
                             <Thead bg="#F1F1F1">
                               <Tr>
-                                <Th fontSize="10px" color="#969696" py="6px" w="30px">#</Th>
-                                <Th fontSize="10px" color="#969696" py="6px" minW="180px">Drug Name</Th>
-                                <Th fontSize="10px" color="#969696" py="6px" w="120px">Type</Th>
-                                <Th fontSize="10px" color="#969696" py="6px" w="100px">Strength</Th>
-                                <Th fontSize="10px" color="#969696" py="6px" w="80px">Qty</Th>
-                                <Th fontSize="10px" color="#969696" py="6px" w="40px"></Th>
+                                <Th fontSize="13px" color="var(--hx-muted)" py="6px" w="30px">#</Th>
+                                <Th fontSize="13px" color="var(--hx-muted)" py="6px" minW="180px">Drug Name</Th>
+                                <Th fontSize="13px" color="var(--hx-muted)" py="6px" w="120px">Type</Th>
+                                <Th fontSize="13px" color="var(--hx-muted)" py="6px" w="100px">Strength</Th>
+                                <Th fontSize="13px" color="var(--hx-muted)" py="6px" w="110px">How often *</Th>
+                                <Th fontSize="13px" color="var(--hx-muted)" py="6px" w="90px">Days *</Th>
+                                <Th fontSize="13px" color="var(--hx-muted)" py="6px" w="120px">With food</Th>
+                                <Th fontSize="13px" color="var(--hx-muted)" py="6px" w="80px">Qty</Th>
+                                <Th fontSize="13px" color="var(--hx-muted)" py="6px" w="40px"></Th>
                               </Tr>
                             </Thead>
                             <Tbody>
                               {prescriptionData.medicine.map((med, idx) => (
                                 <Tr key={idx} _hover={{ bg: "#F1F1F1" }}>
-                                  <Td fontSize="11px" color="#969696" py="4px">{idx + 1}</Td>
+                                  <Td fontSize="13px" color="var(--hx-muted)" py="4px">{idx + 1}</Td>
                                   <Td py="4px">
-                                    <Input size="xs" value={med.drug_name} onChange={(e) => handleUpdateMedicine(idx, "drug_name", e.target.value)} placeholder="e.g. Paracetamol" fontSize="12px" border="1px solid #E5E5E5" _focus={{ borderColor: "#111111" }} />
+                                    <Input size="xs" list="medicine-options" value={med.drug_name} onChange={(e) => handleUpdateMedicine(idx, "drug_name", e.target.value)} placeholder="e.g. Paracetamol" fontSize="13px" border="1px solid var(--hx-line-soft)" _focus={{ borderColor: "var(--hx-accent)" }} />
                                   </Td>
                                   <Td py="4px">
-                                    <Select size="xs" value={med.type || "Tablet"} onChange={(e) => handleUpdateMedicine(idx, "type", e.target.value)} fontSize="11px" border="1px solid #E5E5E5" _focus={{ borderColor: "#111111" }}>
+                                    <Select size="xs" value={med.type || "Tablet"} onChange={(e) => handleUpdateMedicine(idx, "type", e.target.value)} fontSize="13px" border="1px solid var(--hx-line-soft)" _focus={{ borderColor: "var(--hx-accent)" }}>
                                       <option>Tablet</option>
                                       <option>Capsule</option>
                                       <option>Syrup</option>
@@ -1111,10 +1131,35 @@ const OPDStartExaminationPage = () => {
                                     </Select>
                                   </Td>
                                   <Td py="4px">
-                                    <Input size="xs" value={med.dosage} onChange={(e) => handleUpdateMedicine(idx, "dosage", e.target.value)} placeholder="500mg" fontSize="11px" border="1px solid #E5E5E5" _focus={{ borderColor: "#111111" }} />
+                                    <Input size="xs" value={med.dosage} onChange={(e) => handleUpdateMedicine(idx, "dosage", e.target.value)} placeholder="500mg" fontSize="13px" border="1px solid var(--hx-line-soft)" _focus={{ borderColor: "var(--hx-accent)" }} />
                                   </Td>
                                   <Td py="4px">
-                                    <Input size="xs" type="number" value={med.quantity || ""} onChange={(e) => handleUpdateMedicine(idx, "quantity", e.target.value)} placeholder="10" fontSize="11px" border="1px solid #E5E5E5" _focus={{ borderColor: "#111111" }} />
+                                    <Select size="xs" value={med.frequency || ""} onChange={(e) => handleUpdateMedicine(idx, "frequency", e.target.value)} fontSize="13px" border="1px solid var(--hx-line-soft)" _focus={{ borderColor: "var(--hx-accent)" }}>
+                                      <option value="">Choose</option>
+                                      <option value="1-0-0">Morning (1-0-0)</option>
+                                      <option value="0-1-0">Afternoon (0-1-0)</option>
+                                      <option value="0-0-1">Night (0-0-1)</option>
+                                      <option value="1-0-1">Twice a day (1-0-1)</option>
+                                      <option value="1-1-1">Three times (1-1-1)</option>
+                                      <option value="1-1-1-1">Four times (1-1-1-1)</option>
+                                      <option value="SOS">Only if needed (SOS)</option>
+                                      <option value="Once">Single dose</option>
+                                    </Select>
+                                  </Td>
+                                  <Td py="4px">
+                                    <Input size="xs" type="number" min="1" value={med.duration || ""} onChange={(e) => handleUpdateMedicine(idx, "duration", e.target.value)} placeholder="5" fontSize="13px" border="1px solid var(--hx-line-soft)" _focus={{ borderColor: "var(--hx-accent)" }} />
+                                  </Td>
+                                  <Td py="4px">
+                                    <Select size="xs" value={med.food_timing || ""} onChange={(e) => handleUpdateMedicine(idx, "food_timing", e.target.value)} fontSize="13px" border="1px solid var(--hx-line-soft)" _focus={{ borderColor: "var(--hx-accent)" }}>
+                                      <option value="">Any time</option>
+                                      <option>After food</option>
+                                      <option>Before food</option>
+                                      <option>With food</option>
+                                      <option>Empty stomach</option>
+                                    </Select>
+                                  </Td>
+                                  <Td py="4px">
+                                    <Input size="xs" type="number" value={med.quantity || ""} onChange={(e) => handleUpdateMedicine(idx, "quantity", e.target.value)} placeholder="10" fontSize="13px" border="1px solid var(--hx-line-soft)" _focus={{ borderColor: "var(--hx-accent)" }} />
                                   </Td>
                                   <Td py="4px">
                                     <IconButton size="xs" icon={<DeleteIcon />} variant="ghost" colorScheme="red" onClick={() => handleRemoveMedicine(idx)} aria-label="Remove" />
@@ -1126,20 +1171,23 @@ const OPDStartExaminationPage = () => {
                         </Box>
                       </Box>
 
+                      <datalist id="lab-test-options">{labTestNames.map(n => <option key={n} value={n} />)}</datalist>
+                      <datalist id="medicine-options">{medicineNames.map(n => <option key={n} value={n} />)}</datalist>
+
                       <SimpleGrid columns={{ base: 1, md: 2 }} spacing="12px">
                         <FormControl>
-                          <FormLabel fontSize="10.5px" fontWeight="600" color="#166534" textTransform="uppercase" mb="4px">Diet Advice (Optional)</FormLabel>
-                          <Input size="sm" value={prescriptionData.preferred_diet} onChange={(e) => setPrescriptionData(prev => ({ ...prev, preferred_diet: e.target.value }))} placeholder="e.g. Low sodium, high protein..." fontSize="12px" borderRadius="6px" bg="white" border="1px solid #E5E5E5" _focus={{ borderColor: "#111111" }} />
+                          <FormLabel fontSize="13px" fontWeight="600" color="var(--hxp-green-ink)" mb="4px">Diet Advice (Optional)</FormLabel>
+                          <Input size="sm" value={prescriptionData.preferred_diet} onChange={(e) => setPrescriptionData(prev => ({ ...prev, preferred_diet: e.target.value }))} placeholder="e.g. Low sodium, high protein..." fontSize="13px" borderRadius="6px" bg="white" border="1px solid var(--hx-line-soft)" _focus={{ borderColor: "var(--hx-accent)" }} />
                         </FormControl>
                         <FormControl>
-                          <FormLabel fontSize="10.5px" fontWeight="600" color="#ea580c" textTransform="uppercase" mb="4px">Exercise Advice (Optional)</FormLabel>
-                          <Input size="sm" value={prescriptionData.preferred_excersise} onChange={(e) => setPrescriptionData(prev => ({ ...prev, preferred_excersise: e.target.value }))} placeholder="e.g. 30 min brisk walk..." fontSize="12px" borderRadius="6px" bg="white" border="1px solid #E5E5E5" _focus={{ borderColor: "#111111" }} />
+                          <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-warning-ink)" mb="4px">Exercise Advice (Optional)</FormLabel>
+                          <Input size="sm" value={prescriptionData.preferred_excersise} onChange={(e) => setPrescriptionData(prev => ({ ...prev, preferred_excersise: e.target.value }))} placeholder="e.g. 30 min brisk walk..." fontSize="13px" borderRadius="6px" bg="white" border="1px solid var(--hx-line-soft)" _focus={{ borderColor: "var(--hx-accent)" }} />
                         </FormControl>
                       </SimpleGrid>
 
                       <FormControl>
-                        <FormLabel fontSize="10.5px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">General Advice & Follow-up</FormLabel>
-                        <Textarea value={prescriptionData.instructions} onChange={(e) => setPrescriptionData(prev => ({ ...prev, instructions: e.target.value }))} placeholder="e.g. Drink plenty of warm fluids. Review in OPD after 5 days..." rows={2} fontSize="12px" borderRadius="6px" bg="white" border="1px solid #E5E5E5" _focus={{ borderColor: "#111111" }} />
+                        <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="4px">General Advice & Follow-up</FormLabel>
+                        <Textarea value={prescriptionData.instructions} onChange={(e) => setPrescriptionData(prev => ({ ...prev, instructions: e.target.value }))} placeholder="e.g. Drink plenty of warm fluids. Review in OPD after 5 days..." rows={2} fontSize="13px" borderRadius="6px" bg="white" border="1px solid var(--hx-line-soft)" _focus={{ borderColor: "var(--hx-accent)" }} />
                       </FormControl>
 
                       {/* Removed the Prescription Action Buttons from here */}
@@ -1150,7 +1198,7 @@ const OPDStartExaminationPage = () => {
                   {/* Decision */}
                   <TabPanel px={0} py={1}>
                     <FormControl>
-                      <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="6px">Patient Disposition</FormLabel>
+                      <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="6px">Patient Disposition</FormLabel>
                       <Select value={medicalData.visit_status || ""} onChange={(e) => handleInputChange("visit_status", e.target.value)} placeholder="Select disposition..." size="sm" fontSize="13px" color="#161616" borderRadius="6px" bg="white" border="1px solid #E5E5E5" _hover={{ borderColor: "#cbd5e1" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}>
                         <option value="opd">Continue OPD Treatment</option>
                         <option value="ipd">Admit to IPD</option>
@@ -1160,7 +1208,7 @@ const OPDStartExaminationPage = () => {
                       </Select>
                       {medicalData.visit_status && (
                         <Box mt="12px" p="10px" bg="#f0fdf4" borderRadius="6px" border="1px solid #bbf7d0">
-                          <Text fontSize="12px" color="#166534">Current Decision: <strong>{medicalData.visit_status.toUpperCase()}</strong></Text>
+                          <Text fontSize="13px" color="var(--hxp-green-ink)">Current Decision: <strong>{medicalData.visit_status.toUpperCase()}</strong></Text>
                         </Box>
                       )}
                     </FormControl>
@@ -1174,28 +1222,28 @@ const OPDStartExaminationPage = () => {
           <VStack spacing="16px" align="stretch" h="100%" overflowY="auto" pl="4px" css={{ '&::-webkit-scrollbar': { width: '6px' }, '&::-webkit-scrollbar-thumb': { background: '#cbd5e1', borderRadius: '8px' } }}>
             
             {/* Compact Live Summary */}
-            <Box bg="white" border="1px solid #EFEFEF" borderRadius="24px" boxShadow="0 2px 10px rgba(13, 11, 22, 0.035)" overflow="hidden" flexShrink={0}>
+            <Box bg="white" border="1px solid var(--hx-line-soft)" borderRadius="12px" boxShadow="0 2px 10px rgba(13, 11, 22, 0.035)" overflow="hidden" flexShrink={0}>
               <Flex p="14px 18px" borderBottom="1px solid #EFEFEF" bg="#FAFAFC" align="center">
                 <Icon as={FaFileAlt} color="#4A3FD1" mr="8px" />
-                <Text fontSize="13.5px" fontWeight="700" color="#161616">Live Consultation Summary</Text>
+                <Text fontSize="14px" fontWeight="700" color="var(--hx-ink)">Live Consultation Summary</Text>
               </Flex>
               <Box p="14px">
-                <VStack spacing="10px" align="stretch" fontSize="12px">
+                <VStack spacing="10px" align="stretch" fontSize="13px">
                   <SimpleGrid columns={2} spacing="10px">
                     <Box>
-                      <Text fontSize="9.5px" color="#94a3b8" fontWeight="700" textTransform="uppercase" mb="2px">Pre-Diagnosis</Text>
+                      <Text fontSize="13px" color="var(--hx-muted)" fontWeight="700" mb="2px">Pre-Diagnosis</Text>
                       <Text color={medicalData.pre_diagnosis ? "#161616" : "#cbd5e1"} fontStyle={medicalData.pre_diagnosis ? "normal" : "italic"} noOfLines={2}>{medicalData.pre_diagnosis || "Awaiting input..."}</Text>
                     </Box>
                     <Box>
-                      <Text fontSize="9.5px" color="#94a3b8" fontWeight="700" textTransform="uppercase" mb="2px">Examinations</Text>
+                      <Text fontSize="13px" color="var(--hx-muted)" fontWeight="700" mb="2px">Examinations</Text>
                       <Text color={prescriptionData.examinations ? "#161616" : "#cbd5e1"} fontStyle={prescriptionData.examinations ? "normal" : "italic"} noOfLines={2}>{prescriptionData.examinations || "Awaiting input..."}</Text>
                     </Box>
                   </SimpleGrid>
                   <Box borderTop="1px dashed #E5E5E5" pt="10px">
                     <Flex justify="space-between" align="center" mb="2px">
-                      <Text fontSize="9.5px" color="#94a3b8" fontWeight="700" textTransform="uppercase">Final Diagnosis</Text>
+                      <Text fontSize="13px" color="var(--hx-muted)" fontWeight="700">Final Diagnosis</Text>
                       {selectedIcdCodes.length > 0 && (
-                        <Badge bg="#eff6ff" color="#111111" fontSize="9px" px="4px" borderRadius="3px">
+                        <Badge bg="var(--hx-accent-soft)" color="var(--hx-ink)" fontSize="13px" px="4px" borderRadius="3px">
                           {selectedIcdCodes.length} ICD-11
                         </Badge>
                       )}
@@ -1203,7 +1251,7 @@ const OPDStartExaminationPage = () => {
                     {selectedIcdCodes.length > 0 && (
                       <VStack align="stretch" spacing="3px" mb="4px">
                         {selectedIcdCodes.map((c, idx) => (
-                          <Flex key={idx} align="center" bg="#f1f5f9" px="6px" py="2px" borderRadius="4px" fontSize="10.5px">
+                          <Flex key={idx} align="center" bg="var(--hx-surface-2)" px="6px" py="2px" borderRadius="4px" fontSize="13px">
                             <Text fontWeight="700" color="#111111" mr="4px">[{c.icd_code}]</Text>
                             <Text color="#334155" noOfLines={1}>{c.condition_name}</Text>
                           </Flex>
@@ -1218,34 +1266,34 @@ const OPDStartExaminationPage = () => {
                   {/* Investigations Live Summary */}
                   <Box borderTop="1px dashed #E5E5E5" pt="10px">
                     <Flex justify="space-between" mb="4px">
-                      <Text fontSize="9.5px" color="#94a3b8" fontWeight="700" textTransform="uppercase">Investigations (Lab & Rad)</Text>
-                      {activeInvestigationsCount > 0 && <Text fontSize="9.5px" color="#166534" fontWeight="700">{activeInvestigationsCount} Items</Text>}
+                      <Text fontSize="13px" color="var(--hx-muted)" fontWeight="700">Investigations (Lab & Rad)</Text>
+                      {activeInvestigationsCount > 0 && <Text fontSize="13px" color="var(--hxp-green-ink)" fontWeight="700">{activeInvestigationsCount} item{activeInvestigationsCount === 1 ? "" : "s"}</Text>}
                     </Flex>
                     {activeInvestigationsCount > 0 ? (
                       <VStack align="stretch" spacing="3px">
                         {(prescriptionData.investigations || []).filter(i => i.order_name && i.order_name.trim()).map((inv, i) => (
-                          <Flex key={i} align="start" fontSize="11.5px" color="#161616" bg="#EAF9E7" p="6px" borderRadius="4px" border="1px solid #ccfbf1">
+                          <Flex key={i} align="start" fontSize="13px" color="var(--hx-ink)" bg="var(--hx-success-soft)" p="6px" borderRadius="4px" border="1px solid var(--hx-success-soft)">
                             <Text mr="6px" color="#166534" fontWeight="700">{i + 1}.</Text>
                             <Text>
                               <Text as="span" fontWeight="600">{inv.order_name}</Text>
-                              <Badge ml="6px" colorScheme="teal" fontSize="9px" px="4px">{inv.order_type || 'Lab Test'}</Badge>
-                              {inv.instructions && <Text as="span" color="#969696" fontSize="10.5px"> ({inv.instructions})</Text>}
+                              <Badge ml="6px" colorScheme="teal" fontSize="13px" px="4px">{inv.order_type || 'Lab Test'}</Badge>
+                              {inv.instructions && <Text as="span" color="var(--hx-muted)" fontSize="13px"> ({inv.instructions})</Text>}
                             </Text>
                           </Flex>
                         ))}
                       </VStack>
-                    ) : (<Text fontSize="11px" color="#cbd5e1" fontStyle="italic">No investigations ordered</Text>)}
+                    ) : (<Text fontSize="13px" color="var(--hx-line)" fontStyle="italic">No investigations ordered</Text>)}
                   </Box>
 
                   <Box borderTop="1px dashed #E5E5E5" pt="10px">
                     <Flex justify="space-between" mb="4px">
-                      <Text fontSize="9.5px" color="#94a3b8" fontWeight="700" textTransform="uppercase">Medications (Rx)</Text>
-                      {activeMedicinesCount > 0 && <Text fontSize="9.5px" color="#111111" fontWeight="700">{activeMedicinesCount} Items</Text>}
+                      <Text fontSize="13px" color="var(--hx-muted)" fontWeight="700">Medications (Rx)</Text>
+                      {activeMedicinesCount > 0 && <Text fontSize="13px" color="var(--hx-ink)" fontWeight="700">{activeMedicinesCount} item{activeMedicinesCount === 1 ? "" : "s"}</Text>}
                     </Flex>
                     {activeMedicinesCount > 0 ? (
                       <VStack align="stretch" spacing="3px">
                         {prescriptionData.medicine.filter(m => m.drug_name && m.drug_name.trim()).map((m, i) => (
-                          <Flex key={i} align="start" fontSize="11.5px" color="#161616" bg="#F1F1F1" p="6px" borderRadius="4px">
+                          <Flex key={i} align="start" fontSize="13px" color="var(--hx-ink)" bg="var(--hx-surface-2)" p="6px" borderRadius="4px">
                             <Text mr="6px" color="#111111" fontWeight="700">{i + 1}.</Text>
                             <Text>
                               <Text as="span" fontWeight="600">{m.drug_name}</Text> ({m.type})
@@ -1255,19 +1303,19 @@ const OPDStartExaminationPage = () => {
                           </Flex>
                         ))}
                       </VStack>
-                    ) : (<Text fontSize="11px" color="#cbd5e1" fontStyle="italic">No medications added</Text>)}
+                    ) : (<Text fontSize="13px" color="var(--hx-line)" fontStyle="italic">No medications added</Text>)}
                   </Box>
                   {(prescriptionData.instructions || prescriptionData.preferred_diet || prescriptionData.preferred_excersise || medicalData.visit_status) && (
                     <Box borderTop="1px dashed #E5E5E5" pt="10px">
-                      <Text fontSize="9.5px" color="#94a3b8" fontWeight="700" textTransform="uppercase" mb="4px">Advice & Decision</Text>
+                      <Text fontSize="13px" color="var(--hx-muted)" fontWeight="700" mb="4px">Advice & Decision</Text>
                       <VStack align="stretch" spacing="2px" mb="6px">
-                        {prescriptionData.instructions && <Text fontSize="11.5px" color="#161616"><Text as="span" fontWeight="600" color="#969696">General:</Text> {prescriptionData.instructions}</Text>}
-                        {prescriptionData.preferred_diet && <Text fontSize="11.5px" color="#161616"><Text as="span" fontWeight="600" color="#969696">Diet:</Text> {prescriptionData.preferred_diet}</Text>}
-                        {prescriptionData.preferred_excersise && <Text fontSize="11.5px" color="#161616"><Text as="span" fontWeight="600" color="#969696">Exercise:</Text> {prescriptionData.preferred_excersise}</Text>}
+                        {prescriptionData.instructions && <Text fontSize="13px" color="var(--hx-ink)"><Text as="span" fontWeight="600" color="var(--hx-muted)">General:</Text> {prescriptionData.instructions}</Text>}
+                        {prescriptionData.preferred_diet && <Text fontSize="13px" color="var(--hx-ink)"><Text as="span" fontWeight="600" color="var(--hx-muted)">Diet:</Text> {prescriptionData.preferred_diet}</Text>}
+                        {prescriptionData.preferred_excersise && <Text fontSize="13px" color="var(--hx-ink)"><Text as="span" fontWeight="600" color="var(--hx-muted)">Exercise:</Text> {prescriptionData.preferred_excersise}</Text>}
                       </VStack>
                       {medicalData.visit_status ? (
-                        <Badge bg="#eff6ff" color="#111111" borderRadius="4px" px="8px" py="2px" fontSize="10px" textTransform="capitalize">Decision: {medicalData.visit_status}</Badge>
-                      ) : (<Text fontSize="11px" color="#cbd5e1" fontStyle="italic">Pending decision</Text>)}
+                        <Badge bg="var(--hx-accent-soft)" color="var(--hx-ink)" borderRadius="4px" px="8px" py="2px" fontSize="13px" textTransform="capitalize">Decision: {medicalData.visit_status}</Badge>
+                      ) : (<Text fontSize="13px" color="var(--hx-line)" fontStyle="italic">Pending decision</Text>)}
                     </Box>
                   )}
                 </VStack>
@@ -1282,34 +1330,34 @@ const OPDStartExaminationPage = () => {
               </Flex>
               <Box p="12px">
                 <Box bg="#F1F1F1" p="12px" borderRadius="6px" border="1px solid #E5E5E5" mb="12px">
-                  <Text fontWeight="600" fontSize="11px" mb="6px" color="#161616" textTransform="uppercase">{editingNoteIndex !== null ? "Editing Note" : "Add Clinical Observation"}</Text>
+                  <Text fontWeight="600" fontSize="13px" mb="6px" color="var(--hx-ink)">{editingNoteIndex !== null ? "Editing Note" : "Add Clinical Observation"}</Text>
                   <Textarea value={newDoctorNote} onChange={(e) => setNewDoctorNote(e.target.value)} placeholder="Type observation or note..." rows={3} fontSize="13px" color="#161616" bg="white" borderRadius="6px" border="1px solid #E5E5E5" _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} mb="8px" />
                   <HStack spacing="6px" justify="flex-end">
-                    {editingNoteIndex !== null && (<Button size="sm" h="30px" variant="ghost" color="#969696" fontSize="11px" _hover={{ bg: "#f1f5f9" }} onClick={() => { setNewDoctorNote(""); setEditingNoteIndex(null); }}>Cancel</Button>)}
-                    <Button bg="#111111" color="white" size="sm" h="30px" px="12px" borderRadius="6px" fontSize="11px" fontWeight="600" _hover={{ bg: "#262629" }} onClick={handleAddDoctorNote} leftIcon={editingNoteIndex !== null ? <EditIcon size={9} /> : <AddIcon size={9} />}>{editingNoteIndex !== null ? "Update Note" : "Add Note"}</Button>
+                    {editingNoteIndex !== null && (<Button size="sm" h="30px" variant="ghost" color="var(--hx-muted)" fontSize="13px" _hover={{ bg: "var(--hx-surface-2)" }} onClick={() => { setNewDoctorNote(""); setEditingNoteIndex(null); }}>Cancel</Button>)}
+                    <Button bg="var(--hx-accent)" color="white" size="sm" h="30px" px="12px" borderRadius="6px" fontSize="13px" fontWeight="600" _hover={{ bg: "var(--hx-accent-hover)" }} onClick={handleAddDoctorNote} leftIcon={editingNoteIndex !== null ? <EditIcon size={9} /> : <AddIcon size={9} />}>{editingNoteIndex !== null ? "Update Note" : "Add Note"}</Button>
                   </HStack>
                 </Box>
                 <Box pr="4px">
                   <VStack spacing="8px" align="stretch">
                     {doctorNotes.length > 0 ? (
                       doctorNotes.map((note, index) => (
-                        <Box key={note.id || index} p="10px" bg="white" borderRadius="6px" border="1px solid #E5E5E5" borderLeft="3px solid #111111">
+                        <Box key={note.id || index} p="10px" bg="white" borderRadius="6px" border="1px solid var(--hx-line-soft)" borderLeft="1px solid var(--hx-accent)">
                           <Flex justify="space-between" align="start">
                             <VStack align="start" spacing="3px" flex="1" pr="6px">
-                              <Text fontSize="12.5px" color="#161616" whiteSpace="pre-wrap">{note.text}</Text>
+                              <Text fontSize="14px" color="var(--hx-ink)" whiteSpace="pre-wrap">{note.text}</Text>
                               <HStack spacing="6px">
-                                <Text fontSize="9.5px" color="#94a3b8">{formatDate(note.timestamp || note.created_at)}</Text>
-                                {note.doctor_name && (<Flex bg="#eff6ff" borderRadius="4px" px="4px" py="1px"><Text fontSize="9.5px" color="#111111" fontWeight="600">Dr. {note.doctor_name}</Text></Flex>)}
+                                <Text fontSize="13px" color="var(--hx-muted)">{formatDate(note.timestamp || note.created_at)}</Text>
+                                {note.doctor_name && (<Flex bg="var(--hx-accent-soft)" borderRadius="4px" px="4px" py="1px"><Text fontSize="13px" color="var(--hx-ink)" fontWeight="600">Dr. {note.doctor_name}</Text></Flex>)}
                               </HStack>
                             </VStack>
                             <HStack spacing="2px">
-                              <IconButton icon={<EditIcon />} size="sm" w="22px" h="22px" minW="22px" variant="ghost" color="#969696" borderRadius="4px" _hover={{ bg: "#eff6ff", color: "#111111" }} onClick={() => handleEditDoctorNote(index)} aria-label="Edit note" />
-                              <IconButton icon={<DeleteIcon />} size="sm" w="22px" h="22px" minW="22px" variant="ghost" color="#969696" borderRadius="4px" _hover={{ bg: "#fef2f2", color: "#dc2626" }} onClick={() => handleDeleteDoctorNote(index)} aria-label="Delete note" />
+                              <IconButton icon={<EditIcon />} size="sm" w="22px" h="22px" minW="22px" variant="ghost" color="#6B6B75" borderRadius="4px" _hover={{ bg: "#eff6ff", color: "#111111" }} onClick={() => handleEditDoctorNote(index)} aria-label="Edit note" />
+                              <IconButton icon={<DeleteIcon />} size="sm" w="22px" h="22px" minW="22px" variant="ghost" color="#6B6B75" borderRadius="4px" _hover={{ bg: "#fef2f2", color: "#B91C1C" }} onClick={() => handleDeleteDoctorNote(index)} aria-label="Delete note" />
                             </HStack>
                           </Flex>
                         </Box>
                       ))
-                    ) : (<Text color="#969696" fontSize="12px" textAlign="center" py="20px">No clinical notes recorded yet</Text>)}
+                    ) : (<Text color="var(--hx-muted)" fontSize="13px" textAlign="center" py="20px">No clinical notes recorded yet</Text>)}
                   </VStack>
                 </Box>
               </Box>
@@ -1351,12 +1399,12 @@ const OPDStartExaminationPage = () => {
           <ModalCloseButton top="12px" />
           <ModalBody p="20px">
             <VStack spacing="14px" align="stretch">
-              <Text fontSize="12px" color="#969696">
+              <Text fontSize="13px" color="var(--hx-muted)">
                 Register a new diagnosis or condition into the master ICD-11 database. It will immediately be available for selection and saved to this patient.
               </Text>
 
               <FormControl isRequired>
-                <FormLabel fontSize="11.5px" fontWeight="600" color="#475569" textTransform="uppercase" mb="4px">
+                <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-ink-2)" mb="4px">
                   Category
                 </FormLabel>
                 <Input
@@ -1372,7 +1420,7 @@ const OPDStartExaminationPage = () => {
               </FormControl>
 
               <FormControl isRequired>
-                <FormLabel fontSize="11.5px" fontWeight="600" color="#475569" textTransform="uppercase" mb="4px">
+                <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-ink-2)" mb="4px">
                   ICD-11 Code
                 </FormLabel>
                 <Input
@@ -1388,7 +1436,7 @@ const OPDStartExaminationPage = () => {
               </FormControl>
 
               <FormControl isRequired>
-                <FormLabel fontSize="11.5px" fontWeight="600" color="#475569" textTransform="uppercase" mb="4px">
+                <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-ink-2)" mb="4px">
                   Condition / Disease Name
                 </FormLabel>
                 <Input

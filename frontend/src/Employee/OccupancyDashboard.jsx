@@ -6,7 +6,6 @@ import {
   Heading,
   Text,
   Badge,
-  useColorModeValue,
   SimpleGrid,
   Stat,
   StatLabel,
@@ -174,39 +173,12 @@ const BedOccupationDashboard = () => {
       </VStack>
 
       {/* Statistics */}
-      <SimpleGrid columns={{ base: 1, md: 2, lg: 4 }} spacing={6} mb={8}>
-        <StatCard
-          title="Total Beds"
-          value={stats.totalBeds}
-          icon={FaBed}
-          color="blue"
-          description="All available beds"
-        />
-        <StatCard
-          title="Occupied Beds"
-          value={stats.occupiedBeds}
-          icon={FaUserInjured}
-          color="red"
-          description="Currently in use"
-        />
-        <StatCard
-          title="Available Beds"
-          value={stats.availableBeds}
-          icon={FaBed}
-          color="green"
-          description="Ready for admission"
-        />
-        <StatCard
-          title="Occupancy Rate"
-          value={`${stats.occupancyRate}%`}
-          icon={FaProcedures}
-          color="orange"
-          description="Hospital capacity"
-        />
-      </SimpleGrid>
+      <Text fontSize="md" color="gray.700" mb={8}>
+        <b>{stats.totalBeds}</b> beds, <b>{stats.occupiedBeds}</b> occupied, <b>{stats.availableBeds}</b> available, <b>{stats.occupancyRate}%</b> occupancy
+      </Text>
 
       {/* Filters */}
-      <Card bg={useColorModeValue('white', 'gray.700')} shadow="sm" mb={6}>
+      <Card bg={'white'} shadow="sm" mb={6}>
         <CardBody>
           <Flex justify="space-between" align="center" wrap="wrap" gap={4}>
             <Heading size="md" color="gray.700">Bed Layout</Heading>
@@ -252,7 +224,7 @@ const BedOccupationDashboard = () => {
       </Card>
 
       {/* Bed Layout */}
-      <Card bg={useColorModeValue('white', 'gray.700')} shadow="md">
+      <Card bg={'white'} shadow="md">
         <CardBody p={0}>
           <Tabs variant="enclosed" colorScheme="blue">
             <TabList px={6} pt={4}>
@@ -267,13 +239,13 @@ const BedOccupationDashboard = () => {
                 <TabPanel key={ward}>
                   <Accordion allowMultiple defaultIndex={[]}>
                     {Object.entries(rooms).map(([room, roomBeds]) => (
-                      <AccordionItem key={room} border="1px" borderColor={useColorModeValue('gray.200', 'gray.600')} borderRadius="lg" mb={4}>
+                      <AccordionItem key={room} border="1px" borderColor={'gray.200'} borderRadius="lg" mb={4}>
                         <AccordionButton 
-                          bg={useColorModeValue('gray.50', 'gray.800')}
+                          bg={'gray.50'}
                           borderRadius="lg"
                           p={4}
-                          _hover={{ bg: useColorModeValue('gray.100', 'gray.700') }}
-                          _expanded={{ bg: useColorModeValue('blue.50', 'blue.900'), borderBottomRadius: "0" }}
+                          _hover={{ bg: 'gray.100' }}
+                          _expanded={{ bg: 'blue.50', borderBottomRadius: "0" }}
                         >
                           <Box flex="1" textAlign="left">
                             <Flex justify="space-between" align="center">
@@ -297,7 +269,7 @@ const BedOccupationDashboard = () => {
                           </Box>
                           <AccordionIcon />
                         </AccordionButton>
-                        <AccordionPanel pb={4} bg={useColorModeValue('white', 'gray.700')} borderBottomRadius="lg">
+                        <AccordionPanel pb={4} bg={'white'} borderBottomRadius="lg">
                           <SimpleGrid 
                             columns={{ base: 4, sm: 6, md: 8, lg: 10, xl: 12 }} 
                             spacing={3}
@@ -324,7 +296,7 @@ const BedOccupationDashboard = () => {
 
       {/* Bed Details Modal */}
       <Modal isOpen={isOpen} onClose={onClose} size="lg">
-        <ModalOverlay bg="blackAlpha.600" backdropFilter="blur(4px)" />
+        <ModalOverlay bg="blackAlpha.600" />
         <ModalContent>
           <ModalHeader borderBottom="1px" borderColor="gray.200">
             <Flex align="center" gap={3}>
@@ -352,7 +324,7 @@ const StatCard = ({ title, value, icon, color, description }) => (
     borderColor="gray.100" 
     shadow="sm"
     transition="all 0.3s"
-    _hover={{ shadow: 'md', transform: 'translateY(-2px)' }}
+    _hover={{ shadow: 'md' }}
   >
     <CardBody>
       <Flex justify="space-between" align="flex-start">
@@ -364,7 +336,7 @@ const StatCard = ({ title, value, icon, color, description }) => (
             <StatNumber fontSize="2xl" fontWeight="bold" color={`${color}.600`} mb={1}>
               {value}
             </StatNumber>
-            <StatHelpText fontSize="xs" color="gray.500" m={0}>
+            <StatHelpText fontSize="sm" color="gray.500" m={0}>
               {description}
             </StatHelpText>
           </Stat>
@@ -446,7 +418,7 @@ const BedCard = ({ bed, onClick }) => {
         {/* Bed Number - Proper single line display */}
         <Text 
           fontWeight="bold" 
-          fontSize="12px"
+          fontSize="13px"
           color={config.color}
           textAlign="center"
           lineHeight="1"
@@ -619,7 +591,7 @@ const BedDetails = ({ bed }) => {
       {/* Last Updated */}
       <Flex align="center" justify="center" gap={2} pt={2}>
         <Icon as={FaInfoCircle} color="gray.400" w={3} h={3} />
-        <Text fontSize="xs" color="gray.500">
+        <Text fontSize="sm" color="gray.500">
           Last updated: {formatDate(bed.updated_on)}
         </Text>
       </Flex>

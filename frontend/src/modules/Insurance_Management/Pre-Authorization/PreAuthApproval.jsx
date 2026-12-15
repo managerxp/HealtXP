@@ -384,7 +384,7 @@ const PreAuthApproval = () => {
                 _hover={{
                     shadow: 'md',
                     borderColor: isApproved ? 'green.400' : 'blue.400',
-                    transform: 'translateY(-2px)',
+                    
                     transition: 'all 0.2s'
                 }}
             >
@@ -402,15 +402,15 @@ const PreAuthApproval = () => {
                                 px={3}
                                 py={1}
                                 borderRadius="full"
-                                fontSize="xs"
+                                fontSize="sm"
                             >
                                 {isApproved ? "APPROVED" : "PENDING"}
                             </Badge>
-                            <Badge colorScheme="purple" variant="outline" px={3} py={1} borderRadius="full" fontSize="xs">
+                            <Badge colorScheme="purple" variant="outline" px={3} py={1} borderRadius="full" fontSize="sm">
                                 PreAuth #{preauth.preauth_id}
                             </Badge>
                         </HStack>
-                        <Text fontSize="xs" color={mutedColor}>
+                        <Text fontSize="sm" color={mutedColor}>
                             {format(new Date(preauth.created_at), "dd MMM yyyy")}
                         </Text>
                     </Flex>
@@ -420,19 +420,19 @@ const PreAuthApproval = () => {
                     <VStack align="stretch" spacing={4}>
                         <SimpleGrid columns={2} spacing={4}>
                             <Box>
-                                <Text fontSize="xs" color={mutedColor} mb={1}>Patient</Text>
+                                <Text fontSize="sm" color={mutedColor} mb={1}>Patient</Text>
                                 <Text fontWeight="medium" fontSize="sm">{patientName}</Text>
-                                <Text fontSize="xs" color={mutedColor}>Admission: {preauth.admission_id}</Text>
+                                <Text fontSize="sm" color={mutedColor}>Admission: {preauth.admission_id}</Text>
                             </Box>
                             <Box>
-                                <Text fontSize="xs" color={mutedColor} mb={1}>Insurance</Text>
+                                <Text fontSize="sm" color={mutedColor} mb={1}>Insurance</Text>
                                 <Text fontWeight="medium" fontSize="sm">{insuranceName}</Text>
-                                <Text fontSize="xs" color={mutedColor}>Plan: {preauth.plan_name}</Text>
+                                <Text fontSize="sm" color={mutedColor}>Plan: {preauth.plan_name}</Text>
                             </Box>
                         </SimpleGrid>
 
                         <Box>
-                            <Text fontSize="xs" color={mutedColor} mb={1}>Requested Amount</Text>
+                            <Text fontSize="sm" color={mutedColor} mb={1}>Requested Amount</Text>
                             <Text fontSize="lg" fontWeight="bold" color="blue.600">
                                 ₹{Number(estimatedAmount).toLocaleString()}
                             </Text>
@@ -442,18 +442,18 @@ const PreAuthApproval = () => {
                             <Box bg="green.50" p={4} borderRadius="md">
                                 <SimpleGrid columns={2} spacing={4}>
                                     <Box>
-                                        <Text fontSize="xs" color="gray.600">Approved Amount</Text>
+                                        <Text fontSize="sm" color="gray.600">Approved Amount</Text>
                                         <Text fontSize="md" fontWeight="bold" color="green.600">
                                             ₹{Number(approvedAmount).toLocaleString()}
                                         </Text>
                                     </Box>
                                     <Box>
-                                        <Text fontSize="xs" color="gray.600">Reference No.</Text>
+                                        <Text fontSize="sm" color="gray.600">Reference No.</Text>
                                         <Text fontSize="sm" fontWeight="medium">{preauth.approval_reference_no}</Text>
                                     </Box>
                                 </SimpleGrid>
                                 {preauth.validity_end_date && (
-                                    <HStack mt={2} spacing={2} color={mutedColor} fontSize="xs">
+                                    <HStack mt={2} spacing={2} color={mutedColor} fontSize="sm">
                                         <CalendarIcon boxSize={3} />
                                         <Text>Valid until: {format(new Date(preauth.validity_end_date), "dd MMM yyyy")}</Text>
                                     </HStack>
@@ -541,15 +541,15 @@ const PreAuthApproval = () => {
                             {selectedPatient && (
                                 <HStack spacing={4} justify="flex-end">
                                     <Stat size="sm">
-                                        <StatLabel fontSize="xs">Pending</StatLabel>
+                                        <StatLabel fontSize="sm">Pending</StatLabel>
                                         <StatNumber fontSize="lg" color="blue.500">{stats.pending}</StatNumber>
                                     </Stat>
                                     <Stat size="sm">
-                                        <StatLabel fontSize="xs">Approved</StatLabel>
+                                        <StatLabel fontSize="sm">Approved</StatLabel>
                                         <StatNumber fontSize="lg" color="green.500">{stats.approved}</StatNumber>
                                     </Stat>
                                     <Stat size="sm">
-                                        <StatLabel fontSize="xs">Total Amount</StatLabel>
+                                        <StatLabel fontSize="sm">Total Amount</StatLabel>
                                         <StatNumber fontSize="sm" color="purple.500">
                                             ₹{stats.totalApprovedAmount.toLocaleString()}
                                         </StatNumber>
@@ -684,7 +684,7 @@ const PreAuthApproval = () => {
 
                 {/* Approval Modal */}
                 <Modal isOpen={isOpen} onClose={onClose} size="xl" isCentered>
-                    <ModalOverlay bg="blackAlpha.300" backdropFilter="blur(10px)" />
+                    <ModalOverlay bg="blackAlpha.300" />
                     <ModalContent borderRadius="xl">
                         <ModalHeader bg="green.50" borderTopRadius="xl" py={4}>
                             <HStack spacing={3}>
@@ -714,7 +714,7 @@ const PreAuthApproval = () => {
                                         formatOptionLabel={(data) => (
                                             <Flex direction="column">
                                                 <Text fontWeight="medium">{data.label}</Text>
-                                                <Text fontSize="xs" color={mutedColor}>{data.subtitle}</Text>
+                                                <Text fontSize="sm" color={mutedColor}>{data.subtitle}</Text>
                                             </Flex>
                                         )}
                                     />

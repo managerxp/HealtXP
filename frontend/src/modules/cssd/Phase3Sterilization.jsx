@@ -293,7 +293,7 @@ export default function Phase3Sterilization() {
               {pendingPackages.length === 0 ? (
                 <Box p={4} bg="gray.50" borderRadius="lg" textAlign="center">
                   <Text fontSize="sm" color="gray.400">No packages ready</Text>
-                  <Text fontSize="xs" color="gray.400" mt={1}>Complete Phase 2 inspection first</Text>
+                  <Text fontSize="sm" color="gray.400" mt={1}>Complete Phase 2 inspection first</Text>
                 </Box>
               ) : (
                 <VStack spacing={2} align="stretch" maxH="220px" overflowY="auto"
@@ -312,14 +312,14 @@ export default function Phase3Sterilization() {
                       <Box flex={1}>
                         <Text fontSize="sm" fontWeight="bold">{pkg.instrument_name}</Text>
                         <HStack spacing={2} mt={1}>
-                          <Text fontSize="xs" color="gray.500" fontFamily="mono">{pkg.package_label}</Text>
-                          <Text fontSize="xs" color="gray.400">·</Text>
-                          <Text fontSize="xs" color="gray.500">{pkg.department_name}</Text>
-                          <Text fontSize="xs" color="gray.400">·</Text>
-                          <Text fontSize="xs" color="gray.500">Rcpt: {pkg.receipt_no}</Text>
+                          <Text fontSize="sm" color="gray.500" fontFamily="mono">{pkg.package_label}</Text>
+                          <Text fontSize="sm" color="gray.400">·</Text>
+                          <Text fontSize="sm" color="gray.500">{pkg.department_name}</Text>
+                          <Text fontSize="sm" color="gray.400">·</Text>
+                          <Text fontSize="sm" color="gray.500">Rcpt: {pkg.receipt_no}</Text>
                         </HStack>
                       </Box>
-                      <Badge colorScheme="green" fontSize="xs">Ready</Badge>
+                      <Badge colorScheme="green" fontSize="sm">Ready</Badge>
                     </Flex>
                   ))}
                 </VStack>
@@ -332,17 +332,17 @@ export default function Phase3Sterilization() {
             <Text fontSize="sm" fontWeight="bold" color="medical.700">Cycle Parameters</Text>
             <Grid templateColumns={{ base: "1fr", md: "repeat(3,1fr)" }} gap={3}>
               <FormControl>
-                <FormLabel fontSize="xs" color="gray.500">Temp (°C)</FormLabel>
+                <FormLabel fontSize="sm" color="gray.500">Temp (°C)</FormLabel>
                 <Input variant="filled" type="number" value={form.temperature_celsius}
                   onChange={e => set("temperature_celsius", e.target.value)} />
               </FormControl>
               <FormControl>
-                <FormLabel fontSize="xs" color="gray.500">Pressure (kPa)</FormLabel>
+                <FormLabel fontSize="sm" color="gray.500">Pressure (kPa)</FormLabel>
                 <Input variant="filled" type="number" value={form.pressure_kpa}
                   onChange={e => set("pressure_kpa", e.target.value)} />
               </FormControl>
               <FormControl>
-                <FormLabel fontSize="xs" color="gray.500">Duration (min)</FormLabel>
+                <FormLabel fontSize="sm" color="gray.500">Duration (min)</FormLabel>
                 <Input variant="filled" type="number" value={form.duration_minutes}
                   onChange={e => set("duration_minutes", e.target.value)} />
               </FormControl>
@@ -350,19 +350,19 @@ export default function Phase3Sterilization() {
 
             <Grid templateColumns={{ base: "1fr", md: "1fr 1fr" }} gap={3}>
               <FormControl isRequired>
-                <FormLabel fontSize="xs" color="gray.500">Cycle Start</FormLabel>
+                <FormLabel fontSize="sm" color="gray.500">Cycle Start</FormLabel>
                 <Input variant="filled" type="datetime-local" value={form.cycle_start}
                   onChange={e => set("cycle_start", e.target.value)} />
               </FormControl>
               <FormControl>
-                <FormLabel fontSize="xs" color="gray.500">Cycle End</FormLabel>
+                <FormLabel fontSize="sm" color="gray.500">Cycle End</FormLabel>
                 <Input variant="filled" type="datetime-local" value={form.cycle_end}
                   onChange={e => set("cycle_end", e.target.value)} />
               </FormControl>
             </Grid>
 
             <FormControl>
-              <FormLabel fontSize="xs" color="gray.500">Cycle Result</FormLabel>
+              <FormLabel fontSize="sm" color="gray.500">Cycle Result</FormLabel>
               <Select variant="filled" value={form.cycle_result}
                 onChange={e => set("cycle_result", e.target.value)}>
                 <option>Pass</option>
@@ -372,7 +372,7 @@ export default function Phase3Sterilization() {
             </FormControl>
 
             <FormControl>
-              <FormLabel fontSize="xs" color="gray.500">Notes</FormLabel>
+              <FormLabel fontSize="sm" color="gray.500">Notes</FormLabel>
               <Textarea variant="filled" rows={2} placeholder="Optional notes..."
                 value={form.notes} onChange={e => set("notes", e.target.value)} />
             </FormControl>
@@ -413,41 +413,41 @@ export default function Phase3Sterilization() {
 
               {/* Read-only locked fields */}
               <Box p={3} bg="gray.50" borderRadius="lg" border="1px solid" borderColor="gray.200">
-                <Text fontSize="xs" fontWeight="bold" color="gray.500" mb={2} textTransform="uppercase">
+                <Text fontSize="sm" fontWeight="bold" color="gray.500" mb={2}>
                   Locked — Cannot be changed
                 </Text>
                 <Grid templateColumns={{ base: "1fr", md: "1fr 1fr" }} gap={3}>
                   <Box>
-                    <Text fontSize="xs" color="gray.400">Batch No.</Text>
+                    <Text fontSize="sm" color="gray.400">Batch No.</Text>
                     <Text fontSize="sm" fontWeight="bold" fontFamily="mono">
                       {editingBatch?.batch_no}
                     </Text>
                   </Box>
                   <Box>
-                    <Text fontSize="xs" color="gray.400">Sterilizer</Text>
+                    <Text fontSize="sm" color="gray.400">Sterilizer</Text>
                     <Text fontSize="sm">{editingBatch?.sterilizer_name}</Text>
                   </Box>
                   <Box>
-                    <Text fontSize="xs" color="gray.400">Method</Text>
-                    <Badge colorScheme="orange" fontSize="xs">{editingBatch?.method}</Badge>
+                    <Text fontSize="sm" color="gray.400">Method</Text>
+                    <Badge colorScheme="orange" fontSize="sm">{editingBatch?.method}</Badge>
                   </Box>
                   <Box>
-                    <Text fontSize="xs" color="gray.400">Packages Loaded</Text>
+                    <Text fontSize="sm" color="gray.400">Packages Loaded</Text>
                     <Text fontSize="sm" fontWeight="bold">{editingBatch?.package_count} packages</Text>
                   </Box>
                 </Grid>
 
                 {/* Package list inside this batch */}
                 <Box mt={3}>
-                  <Text fontSize="xs" fontWeight="bold" color="gray.500" mb={2} textTransform="uppercase">
+                  <Text fontSize="sm" fontWeight="bold" color="gray.500" mb={2}>
                     Packages in this Batch
                   </Text>
                   {loadingPackages ? (
                     <Flex justify="center" py={3}>
-                      <Text fontSize="xs" color="gray.400">Loading packages...</Text>
+                      <Text fontSize="sm" color="gray.400">Loading packages...</Text>
                     </Flex>
                   ) : batchPackages.length === 0 ? (
-                    <Text fontSize="xs" color="gray.400" py={2}>No package details available</Text>
+                    <Text fontSize="sm" color="gray.400" py={2}>No package details available</Text>
                   ) : (
                     <VStack spacing={2} align="stretch" maxH="180px" overflowY="auto">
                       {batchPackages.map((pkg, idx) => (
@@ -456,17 +456,17 @@ export default function Phase3Sterilization() {
                           border="1px solid" borderColor="gray.200"
                           align="center" justify="space-between">
                           <HStack spacing={3}>
-                            <Badge colorScheme="medical" fontSize="xs" borderRadius="full" px={2}>
+                            <Badge colorScheme="medical" fontSize="sm" borderRadius="full" px={2}>
                               #{idx + 1}
                             </Badge>
                             <Box>
                               <Text fontSize="sm" fontWeight="bold">{pkg.instrument_name}</Text>
-                              <Text fontSize="xs" color="gray.500" fontFamily="mono">
+                              <Text fontSize="sm" color="gray.500" fontFamily="mono">
                                 {pkg.package_label}
                               </Text>
                             </Box>
                           </HStack>
-                          <Badge colorScheme="green" fontSize="xs">Loaded</Badge>
+                          <Badge colorScheme="green" fontSize="sm">Loaded</Badge>
                         </Flex>
                       ))}
                     </VStack>
@@ -507,19 +507,19 @@ export default function Phase3Sterilization() {
               <Text fontSize="sm" fontWeight="bold" color="medical.700">Cycle Parameters</Text>
               <Grid templateColumns={{ base: "1fr", md: "repeat(3,1fr)" }} gap={3}>
                 <FormControl>
-                  <FormLabel fontSize="xs" color="gray.500">Temp (°C)</FormLabel>
+                  <FormLabel fontSize="sm" color="gray.500">Temp (°C)</FormLabel>
                   <Input variant="filled" type="number"
                     value={editForm.temperature_celsius}
                     onChange={e => setEdit("temperature_celsius", e.target.value)} />
                 </FormControl>
                 <FormControl>
-                  <FormLabel fontSize="xs" color="gray.500">Pressure (kPa)</FormLabel>
+                  <FormLabel fontSize="sm" color="gray.500">Pressure (kPa)</FormLabel>
                   <Input variant="filled" type="number"
                     value={editForm.pressure_kpa}
                     onChange={e => setEdit("pressure_kpa", e.target.value)} />
                 </FormControl>
                 <FormControl>
-                  <FormLabel fontSize="xs" color="gray.500">Duration (min)</FormLabel>
+                  <FormLabel fontSize="sm" color="gray.500">Duration (min)</FormLabel>
                   <Input variant="filled" type="number"
                     value={editForm.duration_minutes}
                     onChange={e => setEdit("duration_minutes", e.target.value)} />

@@ -6,7 +6,7 @@ import { postGRNPurchaseVoucher } from '../../../services/accounting/accountingE
  */
 export const generateGRNId = async (hospitalId, client = pool) => {
   const dateStr = new Date().toISOString().slice(0, 10).replace(/-/g, '');
-  const prefix = `GRN-${dateStr}-`;
+  const prefix = `GRN-${hospitalId}-${dateStr}-`;
 
   const query = `
     SELECT id FROM grn

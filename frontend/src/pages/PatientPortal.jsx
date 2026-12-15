@@ -1,0 +1,180 @@
+import { useCallback, useEffect, useState } from "react";
+import { Navigate, useNavigate } from "react-router-dom";
+import axios from "axios";
+import "./PatientPortal.css";
+
+const API = import.meta.env.VITE_API_URL || "http://localhost:6100/api";
+const read = () => { try { return JSON.parse(sessionStorage.getItem("patientSession")); } catch { return null; } };
+const day = (d) => (d ? new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "");
+
+// Your rights over your own details: download them, ask for a correction, ask for erasure.
+const STATUS = { open: "Received", in_progress: "Being looked at", done: "Done", rejected: "Not possible" };
+
+function MyData({ http }) {
+  const [requests, setRequests] = useState(null);
+  const [type, setType] = useState("correction");
+  const [details, setDetails] = useState("");
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  const load = useCallback(() => http("/portal/requests").then((r) => setRequests(r.data.requests)).catch(() => setRequests([])), [http]);
+  useEffect(() => { load(); }, [load]);
+
+  const download = async () => {
+    try {
+      const r = await http("/portal/my-data", { responseType: "blob" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(r.data);
+      a.download = "my-health-data.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    } catch { setMessage("We could not prepare your download. Please try again."); }
+  };
+
+  const send = async (e) => {
+    e.preventDefault();
+    setBusy(true); setMessage("");
+    try {
+      await http("/portal/requests", { method: "POST", data: { type, details } });
+      setDetails(""); setMessage("Request sent. The hospital will reply here."); load();
+    } catch (err) { setMessage(err.response?.data?.message || "We could not send your request. Please try again."); }
+    setBusy(false);
+  };
+
+  return (
+    <div style={{ display: "grid", gap: 20, marginTop: 8 }}>
+      <div>
+        <strong>Download your data</strong>
+        <p style={{ margin: "4px 0 10px", fontSize: 14, color: "var(--hx-ink-2)" }}>Your profile, visits, appointments, report list and the consents you gave, as one file.</p>
+        <button className="pp-open" onClick={download}>Download my data</button>
+      </div>
+
+      <form onSubmit={send} style={{ display: "grid", gap: 10 }}>
+        <strong>Ask the hospital to change or remove your details</strong>
+        <select className="pp-select" aria-label="Kind of request" value={type} onChange={(e) => setType(e.target.value)}>
+          <option value="correction">Correct something that is wrong</option>
+          <option value="erasure">Erase my details</option>
+        </select>
+        <textarea className="pp-select" rows={3} required maxLength={2000} aria-label="What should change" value={details} onChange={(e) => setDetails(e.target.value)}
+          placeholder={type === "correction" ? "What is wrong, and what it should say" : "What you would like removed, and why"} style={{ height: "auto", padding: 10 }} />
+        <div><button className="pp-open" disabled={busy || !details.trim()}>Send request</button></div>
+        {message && <p role="status" style={{ margin: 0, fontSize: 14 }}>{message}</p>}
+      </form>
+
+      {requests?.length > 0 && (
+        <ul className="pp-list">
+          {requests.map((r) => (
+            <li key={r.request_id} className="pp-item">
+              <div><strong>{r.request_type === "erasure" ? "Erasure" : "Correction"} request</strong><span>{day(r.created_at)}{r.resolution_note ? ` · ${r.resolution_note}` : ""}</span></div>
+              <span>{STATUS[r.status] || r.status}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p style={{ margin: 0, fontSize: 13 }}><a href="/privacy" target="_blank" rel="noreferrer">How your details are used</a></p>
+    </div>
+  );
+}
+
+export default function PatientPortal() {
+  const navigate = useNavigate();
+  const [session, setSession] = useState(read);
+  const [tab, setTab] = useState("reports");
+  const [reports, setReports] = useState(null);
+  const [appointments, setAppointments] = useState(null);
+  const [hospitalName, setHospitalName] = useState("");
+  const [error, setError] = useState("");
+
+  const http = useCallback(
+    (url, opts = {}) => axios({ url: `${API}${url}`, headers: { Authorization: `Bearer ${session.token}` }, ...opts }),
+    [session],
+  );
+  const signOut = useCallback(() => {
+    const h = session?.hospital;
+    sessionStorage.removeItem("patientSession");
+    navigate(`/patient-login?h=${h ?? ""}`, { replace: true });
+  }, [navigate, session]);
+
+  useEffect(() => {
+    if (!session) return;
+    setReports(null); setAppointments(null); setError("");
+    const expired = (e) => (e.response?.status === 401 ? signOut() : setError("Could not load your records. Please try again."));
+    http("/portal/reports").then((r) => setReports(r.data.reports)).catch(expired);
+    http("/portal/appointments").then((r) => setAppointments(r.data.appointments)).catch(expired);
+    axios.get(`${API}/auth/hospital/${session.hospital}`).then((r) => setHospitalName(r.data.name)).catch(() => {});
+  }, [session, http, signOut]);
+
+  if (!session) return <Navigate to="/patient-login" replace />;
+
+  const switchTo = async (id) => {
+    try {
+      const { data } = await http("/auth/select-profile", { method: "post", data: { patient_id: Number(id) } });
+      const next = { ...session, token: data.token, user: { ...session.user, ...data.user } };
+      sessionStorage.setItem("patientSession", JSON.stringify(next));
+      setSession(next);
+    } catch { setError("Could not switch profile."); }
+  };
+
+  const openReport = async (id) => {
+    const win = window.open("", "_blank"); // opened first so the browser does not block it
+    try {
+      const { data } = await http(`/portal/reports/${id}/file`, { responseType: "blob" });
+      if (win) win.location = URL.createObjectURL(data);
+    } catch { win?.close(); setError("This report could not be opened."); }
+  };
+
+  const profiles = session.profiles || [];
+  const loading = (list) => list === null && !error;
+  return (
+    <main className="pp-page">
+      <div className="pp-card pp-wide">
+        <div className="pp-row">
+          <div>
+            <p className="pp-eyebrow">{hospitalName || "Patient portal"}</p>
+            <h1 className="pp-title">{session.user.name || `${session.user.first_name} ${session.user.last_name}`}</h1>
+            {session.user.umr_no && <p className="pp-sub" style={{ margin: 0 }}>UMR {session.user.umr_no}</p>}
+          </div>
+          <div className="pp-row">
+            {profiles.length > 1 && (
+              <select className="pp-select" aria-label="Whose records" value={session.user.id} onChange={(e) => switchTo(e.target.value)}>
+                {profiles.map((p) => <option key={p.patient_id} value={p.patient_id}>{p.name}{p.relationship && p.relationship !== "self" ? ` (${p.relationship})` : ""}</option>)}
+              </select>
+            )}
+            <button className="pp-open" onClick={signOut}>Sign out</button>
+          </div>
+        </div>
+
+        <div className="pp-tabs" role="tablist">
+          {[["reports", "Lab reports"], ["appointments", "Appointments"], ["data", "My data"]].map(([k, label]) => (
+            <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}>{label}</button>
+          ))}
+        </div>
+        {error && <div className="pp-error" role="alert">{error}</div>}
+
+        {tab === "reports" && (loading(reports) ? <p className="pp-empty">Loading…</p> : !reports?.length ? <p className="pp-empty">No reports yet. They appear here as soon as the lab finishes them.</p> : (
+          <ul className="pp-list">
+            {reports.map((r) => (
+              <li key={r.report_id} className="pp-item">
+                <div><strong>{r.test_type ? `${r.test_type[0].toUpperCase()}${r.test_type.slice(1)} report` : "Report"}</strong><span>{day(r.reported_at)}</span></div>
+                {r.has_file && <button className="pp-open" onClick={() => openReport(r.report_id)}>View PDF</button>}
+              </li>
+            ))}
+          </ul>
+        ))}
+
+        {tab === "data" && <MyData http={http} />}
+
+        {tab === "appointments" && (loading(appointments) ? <p className="pp-empty">Loading…</p> : !appointments?.length ? <p className="pp-empty">No appointments found.</p> : (
+          <ul className="pp-list">
+            {appointments.map((a) => (
+              <li key={a.appointment_id} className="pp-item">
+                <div><strong>Dr {a.doctor}</strong><span>{day(a.appointment_date)}{a.start_time ? ` · ${String(a.start_time).slice(0, 5)}` : ""}</span></div>
+                <span style={{ textTransform: "capitalize" }}>{a.status}</span>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </main>
+  );
+}

@@ -128,7 +128,7 @@ export default function CSSDDashboard({ navigate }) {
     <Box bg="gray.50" minH="100vh">
       {/* Modern Gradient Header */}
       <Box
-        bgGradient="linear(135deg, #667eea 0%, #764ba2 100%)"
+        bg="#667eea"
         color="white"
         px={8}
         py={6}
@@ -255,11 +255,11 @@ export default function CSSDDashboard({ navigate }) {
           <CardHeader pb={0}>
             <Tabs variant="soft-rounded" colorScheme="medical" onChange={(index) => setSelectedTab(index)}>
               <TabList>
-                <Tab>📊 Overview</Tab>
-                <Tab>🔄 Sterilization</Tab>
-                <Tab>📦 Inventory</Tab>
+                <Tab>Overview</Tab>
+                <Tab>Sterilization</Tab>
+                <Tab>Inventory</Tab>
                 <Tab>✅ Quality</Tab>
-                <Tab>📈 Analytics</Tab>
+                <Tab>Analytics</Tab>
               </TabList>
             </Tabs>
           </CardHeader>
@@ -297,7 +297,7 @@ export default function CSSDDashboard({ navigate }) {
                           </Box>
                           <VStack spacing={0} align="flex-end">
                             <Text fontSize="2xl" fontWeight="bold">{dept.items_issued}</Text>
-                            <Text fontSize="xs" color="gray.500">items issued</Text>
+                            <Text fontSize="sm" color="gray.500">items issued</Text>
                           </VStack>
                         </Flex>
                         <Divider my={2} />
@@ -393,7 +393,7 @@ export default function CSSDDashboard({ navigate }) {
                         {status.total_available}
                       </Text>
                       <Text fontSize="sm">Units</Text>
-                      <Text fontSize="xs" color="gray.500">{status.lot_count} lots</Text>
+                      <Text fontSize="sm" color="gray.500">{status.lot_count} lots</Text>
                     </Box>
                   ))}
                 </SimpleGrid>
@@ -407,7 +407,7 @@ export default function CSSDDashboard({ navigate }) {
                         <Flex justify="space-between" align="center">
                           <Box>
                             <Text fontWeight="bold">{item.instrument_name}</Text>
-                            <Text fontSize="xs" color="gray.500">{item.issue_count} issues</Text>
+                            <Text fontSize="sm" color="gray.500">{item.issue_count} issues</Text>
                           </Box>
                           <Badge colorScheme="blue" fontSize="lg" px={3} py={1} borderRadius="full">
                             {item.total_issued}
@@ -431,7 +431,7 @@ export default function CSSDDashboard({ navigate }) {
                             {item.turnover_rate_percentage}%
                           </Text>
                         </Flex>
-                        <Flex justify="space-between" fontSize="xs" color="gray.600">
+                        <Flex justify="space-between" fontSize="sm" color="gray.600">
                           <Text>Sterilized: {item.total_sterilized}</Text>
                           <Text>Issued: {item.total_issued}</Text>
                         </Flex>
@@ -488,7 +488,7 @@ export default function CSSDDashboard({ navigate }) {
                             <Text fontSize="2xl" fontWeight="bold">{item.count}</Text>
                           </Flex>
                           {item.incomplete_sets > 0 && (
-                            <Text fontSize="xs" color="orange.500" mt={2}>
+                            <Text fontSize="sm" color="orange.500" mt={2}>
                               {item.incomplete_sets} incomplete sets
                             </Text>
                           )}
@@ -511,7 +511,7 @@ export default function CSSDDashboard({ navigate }) {
                           </Flex>
                           <Text fontSize="sm">Indicator: {failure.indicator_type}</Text>
                           <Text fontSize="sm">Result: {failure.indicator_result}</Text>
-                          <Text fontSize="xs" color="gray.600" mt={2}>{failure.failure_notes}</Text>
+                          <Text fontSize="sm" color="gray.600" mt={2}>{failure.failure_notes}</Text>
                         </Box>
                       ))}
                     </SimpleGrid>
@@ -548,12 +548,12 @@ export default function CSSDDashboard({ navigate }) {
                             </Badge>
                             <Text fontWeight="medium">{activity.reference}</Text>
                           </HStack>
-                          <Text fontSize="xs" color="gray.500">
+                          <Text fontSize="sm" color="gray.500">
                             {new Date(activity.activity_time).toLocaleString()}
                           </Text>
                         </Flex>
                         <Text fontSize="sm" color="gray.600">{activity.description}</Text>
-                        <Text fontSize="xs" color="gray.400" mt={1}>By: {activity.performed_by}</Text>
+                        <Text fontSize="sm" color="gray.400" mt={1}>By: {activity.performed_by}</Text>
                       </Box>
                     ))}
                   </VStack>
@@ -571,10 +571,10 @@ export default function CSSDDashboard({ navigate }) {
                             <Badge colorScheme="red">{recall.status}</Badge>
                           </Flex>
                           <Text fontSize="sm">{recall.recall_reason}</Text>
-                          <Text fontSize="xs" color="gray.600" mt={2}>
+                          <Text fontSize="sm" color="gray.600" mt={2}>
                             Initiated: {new Date(recall.initiated_at).toLocaleDateString()} by {recall.initiated_by}
                           </Text>
-                          <Text fontSize="xs">Items recalled: {recall.items_recalled}</Text>
+                          <Text fontSize="sm">Items recalled: {recall.items_recalled}</Text>
                         </Box>
                       ))}
                     </SimpleGrid>
@@ -601,20 +601,20 @@ export default function CSSDDashboard({ navigate }) {
                   p={4}
                   cursor="pointer"
                   transition="all 0.3s"
-                  _hover={{ transform: 'translateY(-4px)', boxShadow: 'lg', borderColor: `${p.color}.400` }}
+                  _hover={{ boxShadow: 'lg', borderColor: `${p.color}.400` }}
                   border="2px solid"
                   borderColor="gray.100"
                   onClick={() => navigate(p.path)}
                 >
                   <VStack spacing={3}>
                     <Icon as={p.icon} boxSize={8} color={`${p.color}.500`} />
-                    <Badge colorScheme={p.color} fontSize="xs" px={2} py={1} borderRadius="full">
+                    <Badge colorScheme={p.color} fontSize="sm" px={2} py={1} borderRadius="full">
                       Phase {p.no}
                     </Badge>
                     <Text fontWeight="bold" fontSize="sm" textAlign="center">
                       {p.label}
                     </Text>
-                    <Text fontSize="xs" color="gray.500" textAlign="center">
+                    <Text fontSize="sm" color="gray.500" textAlign="center">
                       {p.description}
                     </Text>
                   </VStack>
@@ -637,7 +637,7 @@ const KPICard = ({ title, value, subValue, icon: Icon, color, trend, progress, s
           <Box>
             <Text fontSize="sm" color="gray.500" fontWeight="medium">{title}</Text>
             <Text fontSize="3xl" fontWeight="bold" mt={2}>{value}</Text>
-            <Text fontSize="xs" color="gray.500" mt={1}>{subValue}</Text>
+            <Text fontSize="sm" color="gray.500" mt={1}>{subValue}</Text>
             {trend && (
               <HStack spacing={1} mt={2}>
                 {trend.startsWith('+') ? (
@@ -645,7 +645,7 @@ const KPICard = ({ title, value, subValue, icon: Icon, color, trend, progress, s
                 ) : (
                   <FiTrendingDown color="red" size={12} />
                 )}
-                <Text fontSize="xs" color={trend.startsWith('+') ? 'green.500' : 'red.500'}>
+                <Text fontSize="sm" color={trend.startsWith('+') ? 'green.500' : 'red.500'}>
                   {trend} from yesterday
                 </Text>
               </HStack>

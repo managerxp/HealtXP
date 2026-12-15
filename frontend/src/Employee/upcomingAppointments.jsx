@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../utils/apiOrigin';
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   Box,
@@ -188,7 +189,7 @@ const EmployeeAppointments = () => {
   const getPatientAvatarUrl = (photoUrl) => {
     if (!photoUrl) return null;
     if (photoUrl.startsWith('http')) return photoUrl;
-    if (photoUrl.startsWith('/')) return `http://localhost:6100${photoUrl}`;
+    if (photoUrl.startsWith('/')) return `${API_ORIGIN}${photoUrl}`;
     return photoUrl;
   };
 
@@ -216,7 +217,7 @@ const EmployeeAppointments = () => {
         border="1px"
         borderColor={borderColor}
         boxShadow="sm"
-        _hover={{ boxShadow: 'md', transform: 'translateY(-2px)' }}
+        _hover={{ boxShadow: 'md' }}
         transition="all 0.2s"
       >
         <CardBody py={6}>
@@ -245,7 +246,7 @@ const EmployeeAppointments = () => {
                     </Badge>
                   )}
                 </HStack>
-                <Text fontSize="sm" color="blue.600" fontWeight="700" letterSpacing="wide">
+                <Text fontSize="sm" color="blue.600" fontWeight="700">
                   {appointment.booking_number || `#${appointment.appointment_id}`}
                 </Text>
               </VStack>

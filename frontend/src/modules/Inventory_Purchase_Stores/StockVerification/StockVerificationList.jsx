@@ -239,7 +239,7 @@ const StockVerificationList = () => {
     const calculateStats = () => {
         const totalVerifications = meta.total ?? list.length;
         const totalItems = list.reduce((sum, item) => sum + (item.total_items || 0), 0);
-        const todayStr = new Date().toISOString().slice(0, 10);
+        const todayStr = new Date().toLocaleDateString("en-CA");
         const todayCount = list.filter(item =>
             item.verification_date?.slice(0, 10) === todayStr
         ).length;
@@ -508,7 +508,7 @@ const StockVerificationList = () => {
                                         {filteredList.map((row, index) => {
                                             const hasVariance = row.items_with_variance > 0;
                                             const verifiedDate = row.verification_date?.slice(0, 10);
-                                            const isRecent = verifiedDate === new Date().toISOString().slice(0, 10);
+                                            const isRecent = verifiedDate === new Date().toLocaleDateString("en-CA");
 
                                             return (
                                                 <Tr
@@ -539,7 +539,7 @@ const StockVerificationList = () => {
                                                                 {verifiedDate}
                                                             </Text>
                                                             {row.verification_date && (
-                                                                <Text fontSize="xs" color="gray.500">
+                                                                <Text fontSize="sm" color="gray.500">
                                                                     {row.verification_date.slice(11, 16)}
                                                                 </Text>
                                                             )}
@@ -615,7 +615,7 @@ const StockVerificationList = () => {
                                     <Divider my={4} />
                                     <Flex justify="space-between" align="center">
                                         <Text color="gray.500" fontSize="sm">
-                                            Page {page} of {meta.pages} • {meta.total || 0} total records
+                                            Page {page} of {meta.pages}, {meta.total || 0} total records
                                         </Text>
                                         <HStack spacing={2}>
                                             <Button
@@ -678,7 +678,7 @@ const StockVerificationList = () => {
                             <Heading size="md">Verification Details</Heading>
                             {header && (
                                 <Text fontSize="sm" color="gray.500">
-                                    Verification #{header.sv_id} • {header.store_name}
+                                    Verification #{header.sv_id}, {header.store_name}
                                 </Text>
                             )}
                         </VStack>

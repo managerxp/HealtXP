@@ -272,12 +272,12 @@ const PrescriptionList = ({ onPrescriptionUpdate }) => {
                           {firstMedicine.brand_name}
                         </Text>
                         {firstMedicine.generic_name && (
-                          <Text fontSize="xs" color="gray.600">
+                          <Text fontSize="sm" color="gray.600">
                             {firstMedicine.generic_name}
                           </Text>
                         )}
                         {prescription.medicine && prescription.medicine.length > 1 && (
-                          <Badge colorScheme="blue" variant="subtle" fontSize="xs">
+                          <Badge colorScheme="blue" variant="subtle" fontSize="sm">
                             +{prescription.medicine.length - 1} more
                           </Badge>
                         )}
@@ -289,7 +289,7 @@ const PrescriptionList = ({ onPrescriptionUpdate }) => {
                           {prescription.patient_first_name} {prescription.patient_last_name}
                         </Text>
                         <Text fontSize="sm" color="gray.600">
-                          {prescription.patient_age && `${prescription.patient_age} yrs`} • {prescription.patient_gender}
+                          {prescription.patient_age && `${prescription.patient_age} yrs`}, {prescription.patient_gender}
                         </Text>
                       </VStack>
                     </Td>
@@ -313,7 +313,7 @@ const PrescriptionList = ({ onPrescriptionUpdate }) => {
                         <Text fontSize="sm">
                           {new Date(prescription.prescription_date).toLocaleDateString()}
                         </Text>
-                        <Text fontSize="xs" color="gray.600">
+                        <Text fontSize="sm" color="gray.600">
                           {new Date(prescription.prescription_date).toLocaleTimeString()}
                         </Text>
                       </VStack>

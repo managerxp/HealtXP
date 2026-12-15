@@ -1,0 +1,108 @@
+// Tables and columns the controllers use but createTables() never made. Safe to run on every start.
+
+// every table gets an id, a hospital (filled in by tenant.js) and timestamps
+const table = (name, id, columns) => `
+  CREATE TABLE IF NOT EXISTS ${name} (
+    ${id} SERIAL PRIMARY KEY,
+    hospital_id INTEGER REFERENCES hospital_info(hospital_id) ON DELETE CASCADE,
+    ${columns},
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+  )`;
+const patient = 'patient_id INTEGER REFERENCES patients(patient_id) ON DELETE CASCADE';
+const columns = (name, list) => list.map((c) => `ALTER TABLE ${name} ADD COLUMN IF NOT EXISTS ${c}`);
+
+const STATEMENTS = [
+  table('category_master', 'category_id', `name VARCHAR(150) NOT NULL, description TEXT, status VARCHAR(30) DEFAULT 'Active',
+    category_code VARCHAR(50), created_by VARCHAR(100), updated_by VARCHAR(100)`),
+  table('manufacturer_master', 'manufacturer_id', `name VARCHAR(200) NOT NULL, country VARCHAR(100), status VARCHAR(30) DEFAULT 'Active',
+    description TEXT, contact_number VARCHAR(30), email VARCHAR(150), address TEXT, created_by VARCHAR(100), updated_by VARCHAR(100)`),
+  table('purchase_master', 'purchase_id', `invoice_no VARCHAR(100), invoice_date DATE, purchase_order_no VARCHAR(100), vendor_id INTEGER,
+    vendor_contact VARCHAR(100), vendor_address TEXT, payment_terms VARCHAR(100), payment_status VARCHAR(30), quantity NUMERIC(12,2),
+    unit_price NUMERIC(14,2), total_amount NUMERIC(14,2), tax_amount NUMERIC(14,2), discount NUMERIC(14,2), grand_total NUMERIC(14,2),
+    currency VARCHAR(10), remarks TEXT, created_by VARCHAR(100), updated_by VARCHAR(100)`),
+  table('equipment_name_master', 'equipment_name_id', `equipment_name VARCHAR(200) NOT NULL, prefix VARCHAR(20),
+    category_id INTEGER REFERENCES category_master(category_id), status VARCHAR(30) DEFAULT 'Active',
+    created_by VARCHAR(100), updated_by VARCHAR(100)`),
+  table('equipments', 'id', `equipment_id VARCHAR(100), name VARCHAR(200), category_id INTEGER REFERENCES category_master(category_id),
+    equipment_name_id INTEGER REFERENCES equipment_name_master(equipment_name_id), manufacturer VARCHAR(200), model VARCHAR(100),
+    serial_number VARCHAR(100), purchase_date DATE, warranty_expiry DATE, manufactured_date DATE, amc_vendor VARCHAR(200),
+    amc_start_date DATE, amc_end_date DATE, amc_cost NUMERIC(14,2), amc_contact VARCHAR(100), cost NUMERIC(14,2), description TEXT,
+    current_status VARCHAR(50), is_active BOOLEAN DEFAULT TRUE, created_by VARCHAR(100), updated_by VARCHAR(100)`),
+  table('asset_category', 'category_id', `category_name VARCHAR(150) NOT NULL, category_code VARCHAR(20), description VARCHAR(255),
+    is_biomedical BOOLEAN DEFAULT TRUE, is_active BOOLEAN DEFAULT TRUE, created_by INTEGER, updated_by INTEGER`),
+  table('medicine_categories', 'category_id', 'category_name VARCHAR(150) NOT NULL, is_active BOOLEAN DEFAULT TRUE'),
+  table('medicines_add', 'medicine_id', `medicine_name VARCHAR(200) NOT NULL, category_id INTEGER REFERENCES medicine_categories(category_id),
+    manufacturer_name VARCHAR(200), strength VARCHAR(100), scientific_name VARCHAR(200), mfd_date DATE, exp_date DATE,
+    batch_no VARCHAR(100), purchase_date DATE, invoice_no VARCHAR(100), invoice_upload TEXT, notes TEXT, is_active BOOLEAN DEFAULT TRUE`),
+  table('drugs_items', 'drug_id', `item_id INTEGER, generic_name VARCHAR(200), scientific_name VARCHAR(200),
+    strength VARCHAR(100), brand_name VARCHAR(200), manufacturer VARCHAR(200), form VARCHAR(100), no_of_units_per_pack INTEGER,
+    unit_of_measure VARCHAR(50), indications TEXT, contraindications TEXT, side_effects TEXT, storage_instructions TEXT`),
+  table('emergency_triage', 'triage_id', `${patient}, case_sheet_id INTEGER REFERENCES casesheets(casesheet_id) ON DELETE SET NULL,
+    reason_for_visit TEXT, mode_of_arrival VARCHAR(100), triage_level VARCHAR(50), symptoms TEXT, assessment_notes TEXT,
+    created_by INTEGER REFERENCES employees(employee_id)`),
+  table('insurance', 'insurance_id', `${patient}, provider_name VARCHAR(255) NOT NULL, policy_number VARCHAR(100) NOT NULL,
+    coverage_details TEXT, valid_from DATE, valid_to DATE`),
+  table('master_appointment_slots', 'slot_id', `emp_id INTEGER REFERENCES employees(employee_id) ON DELETE CASCADE, date DATE,
+    total_slots INTEGER DEFAULT 0, reserved_slots INTEGER DEFAULT 0, time_slots JSONB`),
+
+  // which hospital sent each uploaded file (middleware/fileAccess.js)
+  `CREATE TABLE IF NOT EXISTS uploaded_files (
+    name TEXT PRIMARY KEY,
+    hospital_id INTEGER REFERENCES hospital_info(hospital_id) ON DELETE CASCADE,
+    uploaded_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+  )`,
+
+  // reports go to WhatsApp only for patients who said yes at registration
+  ...columns('communication', ['whatsapp_opt_in BOOLEAN NOT NULL DEFAULT FALSE']),
+  ...columns('appointments', ['reminder_sent_at TIMESTAMPTZ']),
+  ...columns('casesheets', ['history_of_present_illness TEXT', 'past_medical_history TEXT', 'medications TEXT', 'allergies TEXT',
+    'nursing_notes JSONB', 'medical_notes TEXT']),
+  ...columns('opd_visits', ['case_sheet_id INTEGER REFERENCES casesheets(casesheet_id) ON DELETE SET NULL', 'visit_status VARCHAR(30)']),
+  // visits created without an id (follow-ups, the second check-in route) get one here
+  'CREATE SEQUENCE IF NOT EXISTS opd_visit_extra_seq',
+  `ALTER TABLE opd_visits ALTER COLUMN visit_id SET DEFAULT to_char(CURRENT_DATE, 'YYMMDD') || '-F' || nextval('opd_visit_extra_seq')`,
+  ...columns('admissions', ['admission_date TIMESTAMPTZ GENERATED ALWAYS AS (admission_time) STORED']),
+  ...columns('asset_location', ['assigned_date TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP']),
+  // items_master is a view of item_master, so add the columns to the table and refresh the view
+  ...columns('item_master', ['is_procedure_asset BOOLEAN DEFAULT FALSE', 'barcode_url TEXT']),
+  'CREATE OR REPLACE VIEW items_master AS SELECT * FROM item_master',
+  ...columns('vendor_master', ['contact_person VARCHAR(100)']),
+  ...columns('asset_location', ['hospital_id INTEGER REFERENCES hospital_info(hospital_id) ON DELETE CASCADE']),
+  `UPDATE asset_location al SET hospital_id = am.hospital_id FROM asset_master am
+    WHERE am.asset_id = al.asset_id AND al.hospital_id IS NULL AND am.hospital_id IS NOT NULL`,
+  ...columns('referrals', [`status VARCHAR(30) DEFAULT 'pending'`]),
+  ...columns('lab_test_sample_collection', ['container_id VARCHAR(100)']),
+  'CREATE UNIQUE INDEX IF NOT EXISTS leave_balance_employee ON leave_balance (employee_id)',
+  // DPDP: what each person agreed to, who looked at their record, and their requests about their data
+  table('consent_records', 'consent_id', `${patient}, purpose VARCHAR(60) NOT NULL, granted BOOLEAN NOT NULL, notice_version VARCHAR(20),
+    given_by VARCHAR(20), given_by_name VARCHAR(150), channel VARCHAR(30)`),
+  table('privacy_audit_log', 'log_id', `actor_id INTEGER, actor_role VARCHAR(50), action VARCHAR(10), path TEXT, entity VARCHAR(40),
+    entity_id VARCHAR(40), status INTEGER, ip VARCHAR(60)`),
+  'CREATE INDEX IF NOT EXISTS privacy_audit_entity ON privacy_audit_log (hospital_id, entity, entity_id, created_at DESC)',
+  table('data_requests', 'request_id', `${patient}, request_type VARCHAR(20) NOT NULL, details TEXT, status VARCHAR(20) DEFAULT 'open',
+    resolution_note TEXT, resolved_by INTEGER, resolved_at TIMESTAMPTZ`),
+  // age is shown on queues, slips and receipts but was only filled when someone typed it: derive it from the date of birth
+  `CREATE OR REPLACE FUNCTION patients_set_age() RETURNS trigger AS $$
+   BEGIN
+     IF NEW.date_of_birth IS NOT NULL THEN
+       NEW.age := date_part('year', age(CURRENT_DATE, NEW.date_of_birth))::int;
+     END IF;
+     RETURN NEW;
+   END $$ LANGUAGE plpgsql`,
+  'DROP TRIGGER IF EXISTS patients_age ON patients',
+  'CREATE TRIGGER patients_age BEFORE INSERT OR UPDATE OF date_of_birth ON patients FOR EACH ROW EXECUTE FUNCTION patients_set_age()',
+  `UPDATE patients SET age = date_part('year', age(CURRENT_DATE, date_of_birth))::int
+    WHERE date_of_birth IS NOT NULL AND age IS DISTINCT FROM date_part('year', age(CURRENT_DATE, date_of_birth))::int`,
+];
+
+export async function applySchemaFixes(pool) {
+  for (const sql of STATEMENTS) {
+    try {
+      await pool.query(sql);
+    } catch (error) {
+      // one screen's table must not stop the whole server
+      console.error('⚠️  Schema fix skipped:', error.message, '::', sql.trim().split('\n')[0]);
+    }
+  }
+}

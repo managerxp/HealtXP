@@ -1,9 +1,10 @@
 import { api } from './api';
 
-export const login = async (email, password) => {
+export const login = async (email, password, hospital_id) => {
   const response = await api.post('/auth/login', {
     email,
-    password
+    password,
+    hospital_id
   });
   return response.data;
 };
@@ -14,6 +15,8 @@ export const verifyToken = async () => {
 };
 
 export const logout = () => {
+  // drop the cookie that allows opening uploaded files; keepalive survives the redirect
+  fetch(`${import.meta.env.VITE_API_URL}/auth/logout`, { method: 'POST', keepalive: true }).catch(() => {});
   localStorage.removeItem('token');
   window.location.href = '/login';
 };

@@ -16,7 +16,7 @@ export default function DataTable({
 }) {
   if (loading) {
     return (
-      <div style={{ padding: "36px 16px", textAlign: "center", color: "#969696", fontSize: "13px" }}>
+      <div style={{ padding: "36px 16px", textAlign: "center", color: "#6B6B75", fontSize: "13px" }}>
         Loading records...
       </div>
     );
@@ -24,7 +24,7 @@ export default function DataTable({
 
   if (!rows.length) {
     return (
-      <div style={{ padding: "36px 16px", textAlign: "center", color: "#969696", fontSize: "13px" }}>
+      <div style={{ padding: "36px 16px", textAlign: "center", color: "#6B6B75", fontSize: "13px" }}>
         {emptyMessage}
       </div>
     );
@@ -75,8 +75,8 @@ export default function DataTable({
             paddingTop: "14px",
             marginTop: "8px",
             borderTop: "1px solid #EFEFEF",
-            fontSize: "12.5px",
-            color: "#969696",
+            fontSize: "14px",
+            color: "#6B6B75",
           }}
         >
           <span>

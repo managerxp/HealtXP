@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../../utils/apiOrigin';
 import {
   Modal,
   ModalOverlay,
@@ -447,7 +448,7 @@ function EditFormModal({
       <GridItem key={field.key} colSpan={field.colSpan || 1}>
         <FormControl isRequired={field.required} isInvalid={!!error}>
           <FormLabel
-            fontSize="11.5px"
+            fontSize="13px"
             fontWeight="500"
             color="#7f8c9b"
             mb="6px"
@@ -534,7 +535,7 @@ function EditFormModal({
                   src={
                     signaturePreviewUrl ||
                     (formData.signature_url
-                      ? "http://localhost:6100/" + formData.signature_url
+                      ? `${API_ORIGIN}/` + formData.signature_url
                       : undefined)
                   }
                   icon={<FaSignature />}
@@ -551,7 +552,7 @@ function EditFormModal({
               type={field.type}
               value={
                 field.type === "date" && value
-                  ? new Date(value).toISOString().split("T")[0]
+                  ? new Date(value).toLocaleDateString("en-CA")
                   : value
               }
               isDisabled={
@@ -570,7 +571,7 @@ function EditFormModal({
           )}
 
           {error && (
-            <Text color="#dc2626" fontSize="11px" mt="4px">
+            <Text color="var(--hx-danger)" fontSize="13px" mt="4px">
               {error}
             </Text>
           )}
@@ -581,7 +582,7 @@ function EditFormModal({
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} isCentered size="xl">
-      <ModalOverlay bg="rgba(0,0,0,0.3)" backdropFilter="blur(4px)" />
+      <ModalOverlay bg="rgba(0,0,0,0.3)" />
 
       <ModalContent
         className={entityType === "patient" ? "pt-editor" : undefined}
@@ -610,7 +611,7 @@ function EditFormModal({
               src={
                 previewUrl ||
                 (formData.photo_url
-                  ? "http://localhost:6100/" + formData.photo_url
+                  ? `${API_ORIGIN}/` + formData.photo_url
                   : undefined)
               }
               name={formData.first_name + " " + formData.last_name}
@@ -631,7 +632,7 @@ function EditFormModal({
               {config.title}
             </Text>
             {formData.first_name && (
-              <Text fontSize="11px" color="#7f8c9b" lineHeight="1.3" mt="2px">
+              <Text fontSize="13px" color="var(--hx-muted)" lineHeight="1.3" mt="2px">
                 {formData.first_name + " " + formData.last_name}
               </Text>
             )}
@@ -639,7 +640,7 @@ function EditFormModal({
 
           {formData.first_name && (
             <Text
-              fontSize="10px"
+              fontSize="13px"
               fontWeight="500"
               color="#7f8c9b"
               bg="#f0f2f5"
@@ -696,7 +697,7 @@ function EditFormModal({
                     },
                   }}
                 />
-                <Text fontSize="12px" color="#7f8c9b">
+                <Text fontSize="13px" color="var(--hx-muted)">
                   Loading data…
                 </Text>
               </VStack>
@@ -726,7 +727,7 @@ function EditFormModal({
                     src={
                       previewUrl ||
                       (formData.photo_url
-                        ? "http://localhost:6100/" + formData.photo_url
+                        ? `${API_ORIGIN}/` + formData.photo_url
                         : undefined)
                     }
                     name={formData.first_name + " " + formData.last_name}
@@ -738,11 +739,11 @@ function EditFormModal({
                     }}
                   />
                   <Box>
-                    <Text fontSize="12px" fontWeight="500" color="#2c3e50">
+                    <Text fontSize="13px" fontWeight="500" color="var(--hx-ink-2)">
                       {formData.first_name + " " + formData.last_name}
                     </Text>
                     <Text
-                      fontSize="11px"
+                      fontSize="13px"
                       color="#1a73e8"
                       cursor="pointer"
                       onClick={function () {
@@ -774,11 +775,11 @@ function EditFormModal({
                         px="16px"
                       >
                         <Text
-                          fontSize="11px"
+                          fontSize="13px"
                           fontWeight="600"
                           color="#5f6b7a"
-                          textTransform="uppercase"
-                          letterSpacing="0.06em"
+
+
                           flex="1"
                           textAlign="left"
                         >
@@ -816,7 +817,7 @@ function EditFormModal({
             h="32px"
             px="16px"
             borderRadius="6px"
-            fontSize="12px"
+            fontSize="13px"
             fontWeight="500"
             borderColor="#d0d5dd"
             color="#5f6b7a"
@@ -832,7 +833,7 @@ function EditFormModal({
             h="32px"
             px="16px"
             borderRadius="6px"
-            fontSize="12px"
+            fontSize="13px"
             fontWeight="500"
             _hover={{ bg: "#1557b0" }}
             _active={{ bg: "#0d47a1" }}

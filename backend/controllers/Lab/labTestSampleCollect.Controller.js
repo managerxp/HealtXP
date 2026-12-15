@@ -27,6 +27,7 @@ export const createSampleCollection = async (req, res) => {
 
     // Validate required fields
     if (!test_order_id || !test_id || !patient_id || !hospital_id ) {
+      await client.query("ROLLBACK");
       return res.status(400).json({
         success: false,
         message: "test_order_id, test_id, patient_id, and hospital_id are required."
@@ -53,6 +54,7 @@ export const createSampleCollection = async (req, res) => {
       );
       console.log(`All orders for hospital ${hospital_id}:`, allOrders.rows);
       
+      await client.query("ROLLBACK");
       return res.status(404).json({
         success: false,
         message: `Investigation order ${test_order_id} not found for hospital ${hospital_id}`,
@@ -91,6 +93,7 @@ export const createSampleCollection = async (req, res) => {
       );
 
       if (labelCheck.rows.length === 0) {
+        await client.query("ROLLBACK");
         return res.status(404).json({
           success: false,
           message: `Label ID ${label_id} not found`
@@ -98,6 +101,7 @@ export const createSampleCollection = async (req, res) => {
       }
 
       if (labelCheck.rows[0].is_used === true) {
+        await client.query("ROLLBACK");
         return res.status(400).json({
           success: false,
           message: `Label ID ${label_id} is already used`
@@ -379,7 +383,7 @@ export const updateSampleCollection = async (req, res) => {
         sample_collected = COALESCE($8, sample_collected),
         collected_by = COALESCE($9, collected_by),
         collection_date = CASE 
-          WHEN $10 IS NOT NULL THEN $10
+          WHEN $10::timestamptz IS NOT NULL THEN $10::timestamptz
           WHEN $8 = true AND collection_date IS NULL THEN CURRENT_TIMESTAMP
           ELSE collection_date
         END

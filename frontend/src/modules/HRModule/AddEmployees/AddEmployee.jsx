@@ -109,12 +109,12 @@ const AddEmployee = () => {
               align="center"
               h="20px"
             >
-              <Text fontSize="11px" fontWeight="600" color="#111111">
+              <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                 Step {Math.max(1, currentStepIndex + 1)} of {steps.length}
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#969696">
+          <Text fontSize="13px" color="var(--hx-muted)">
             Register an employee record with employment details, roles, credentials, and banking data
           </Text>
         </Box>
@@ -129,9 +129,9 @@ const AddEmployee = () => {
           h="32px"
           px="14px"
           borderRadius="6px"
-          fontSize="12px"
+          fontSize="13px"
           fontWeight="500"
-          leftIcon={<FaArrowLeft fontSize="10px" />}
+          leftIcon={<FaArrowLeft fontSize="13px" />}
           _hover={{ bg: "#f5f7fa" }}
           transition="background 0.1s"
         >
@@ -175,7 +175,7 @@ const AddEmployee = () => {
                     borderRadius="50%"
                     align="center"
                     justify="center"
-                    fontSize="10px"
+                    fontSize="13px"
                     fontWeight="600"
                     bg={
                       isCurrent
@@ -184,25 +184,25 @@ const AddEmployee = () => {
                         ? "#27ae60"
                         : "#f0f2f5"
                     }
-                    color={isCurrent || isCompleted ? "white" : "#969696"}
+                    color={isCurrent || isCompleted ? "white" : "#6B6B75"}
                     flexShrink={0}
                   >
                     {isCompleted ? (
-                      <Icon as={FaCheck} fontSize="9px" />
+                      <Icon as={FaCheck} fontSize="13px" />
                     ) : (
                       index + 1
                     )}
                   </Flex>
 
                   <Text
-                    fontSize="12px"
+                    fontSize="13px"
                     fontWeight={isCurrent ? "600" : "500"}
                     color={
                       isCurrent
                         ? "#111111"
                         : isCompleted
                         ? "#161616"
-                        : "#969696"
+                        : "#6B6B75"
                     }
                     whiteSpace="nowrap"
                     lineHeight="1.2"

@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../utils/apiOrigin';
 import React, { useState, useEffect, useRef } from 'react';
 import {
   Modal,
@@ -23,7 +24,7 @@ import axios from 'axios';
 import { useAuth } from '../../context/AuthContext';
 import DocumentPrintRenderer from './DocumentPrintRenderer';
 
-const BaseUrl = import.meta.env.VITE_API_URL || 'http://localhost:6100/api';
+const BaseUrl = import.meta.env.VITE_API_URL || `${API_ORIGIN}/api`;
 
 const DocumentPrintModal = ({
   isOpen = false,
@@ -105,7 +106,7 @@ const DocumentPrintModal = ({
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} size="6xl" scrollBehavior="inside">
-      <ModalOverlay backdropFilter="blur(4px)" bg="rgba(0,0,0,0.3)" />
+      <ModalOverlay bg="rgba(0,0,0,0.3)" />
       <ModalContent borderRadius="xl" border="1px solid #cbd5e1" overflow="hidden" maxW="1100px">
         {/* Header */}
         <ModalHeader bg="white" borderBottom="1px solid #E5E5E5" py={3} px={5}>

@@ -124,13 +124,14 @@ const OPDVisitsDashboard = () => {
     setError('');
     try {
       const response = await fetch(`${BaseUrl}/opd-visits`);
-      const data = await response.json();
+      const body = await response.json();
+      const data = body.data ?? body;
       if (response.ok) {
         setVisits(data);
         setStats(prev => ({ ...prev, total: data.length }));
         setTotalPages(Math.ceil(data.length / itemsPerPage));
       } else {
-        setError(data.message || 'Failed to fetch visits');
+        setError(body.message || 'Failed to fetch visits');
       }
     } catch (err) {
       setError('Failed to fetch visits');
@@ -145,13 +146,14 @@ const OPDVisitsDashboard = () => {
     setError('');
     try {
       const response = await fetch(`${BaseUrl}/opd-visits/today`);
-      const data = await response.json();
+      const body = await response.json();
+      const data = body.data ?? body;
       if (response.ok) {
         setVisits(data);
         setStats(prev => ({ ...prev, today: data.length }));
         setTotalPages(Math.ceil(data.length / itemsPerPage));
       } else {
-        setError(data.message || 'Failed to fetch today\'s visits');
+        setError(body.message || 'Failed to fetch today\'s visits');
       }
     } catch (err) {
       setError('Failed to fetch today\'s visits');
@@ -358,7 +360,7 @@ const OPDVisitsDashboard = () => {
                     <Icon as={Users} size={16} />
                     <Text>All Visits</Text>
                     {stats.total > 0 && (
-                      <Badge colorScheme="blue" variant="solid" borderRadius="full" fontSize="xs">
+                      <Badge colorScheme="blue" variant="solid" borderRadius="full" fontSize="sm">
                         {stats.total}
                       </Badge>
                     )}
@@ -369,7 +371,7 @@ const OPDVisitsDashboard = () => {
                     <Icon as={Calendar} size={16} />
                     <Text>Today's Visits</Text>
                     {stats.today > 0 && (
-                      <Badge colorScheme="green" variant="solid" borderRadius="full" fontSize="xs">
+                      <Badge colorScheme="green" variant="solid" borderRadius="full" fontSize="sm">
                         {stats.today}
                       </Badge>
                     )}
@@ -812,8 +814,8 @@ const VisitsTable = ({
                     <Text fontSize="sm" color="gray.600">
                       ID: {visit.patient_id}
                     </Text>
-                    <Text fontSize="xs" color="gray.500">
-                      Age: {visit.age || 'N/A'} • {visit.gender || 'N/A'}
+                    <Text fontSize="sm" color="gray.500">
+                      Age: {visit.age || 'N/A'}, {visit.gender || 'N/A'}
                     </Text>
                   </Box>
                 </HStack>
@@ -829,12 +831,12 @@ const VisitsTable = ({
                   <Badge 
                     colorScheme={getVisitTypeColor(visit.visit_type)}
                     variant="subtle"
-                    fontSize="xs"
+                    fontSize="sm"
                   >
                     {visit.visit_type || 'Regular'}
                   </Badge>
                   {visit.cheif_complaint && (
-                    <Text fontSize="xs" color="gray.600" fontStyle="italic" maxW="200px" noOfLines={2}>
+                    <Text fontSize="sm" color="gray.600" fontStyle="italic" maxW="200px" noOfLines={2}>
                       {visit.cheif_complaint}
                     </Text>
                   )}
@@ -855,7 +857,7 @@ const VisitsTable = ({
                     </HStack>
                   )}
                   {visit.emergency_contact_name && (
-                    <Text fontSize="xs" color="gray.600">
+                    <Text fontSize="sm" color="gray.600">
                       Emergency: {visit.emergency_contact_name} ({visit.emergency_contact_no})
                     </Text>
                   )}
@@ -874,7 +876,7 @@ const VisitsTable = ({
                     </Text>
                   )}
                   {visit.casesheet_id && (
-                    <Badge colorScheme="purple" variant="subtle" fontSize="xs">
+                    <Badge colorScheme="purple" variant="subtle" fontSize="sm">
                       Case Sheet: #{visit.casesheet_id}
                     </Badge>
                   )}

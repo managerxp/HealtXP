@@ -43,7 +43,7 @@ export const SIDEBAR_TABS = [
   // OPD
   { name: "OPD", code: "8", route: "/opd-checkin", section_code: "OPD" },
   { name: "OPD - Check-in", code: "8.1", route: "/opd-checkin", section_code: "OPD" },
-  { name: "OPD - Case Sheet", code: "8.2", route: "/opd-casesheets", section_code: "OPD" },
+  { name: "OPD - Triage & Vitals", code: "8.2", route: "/opd-casesheets", section_code: "OPD" },
   { name: "OPD - Examine", code: "8.3", route: "/opd-consultation", section_code: "OPD" },
   { name: "OPD - Lab Reports", code: "8.4", route: "/lab-reports", section_code: "OPD" },
   { name: "OPD - Prescriptions", code: "8.5", route: "/opd-prescriptions", section_code: "OPD" },

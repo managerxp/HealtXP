@@ -313,7 +313,7 @@ const ItemsMaster = () => {
 
   // Avatar initial color generator
   const getItemAvatar = (item) => {
-    const colors = ["#111111", "#166534", "#4A3FD1", "#ea580c", "#dc2626", "#0284c7"];
+    const colors = ["#111111", "#166534", "#4A3FD1", "#C2410C", "#B91C1C", "#0284c7"];
     const color = colors[(item.item_id || 0) % colors.length];
     return (
       <Avatar
@@ -321,7 +321,7 @@ const ItemsMaster = () => {
         name={item.item_name}
         bg={color}
         color="white"
-        icon={<FaCube fontSize="12px" />}
+        icon={<FaCube fontSize="13px" />}
       />
     );
   };
@@ -516,9 +516,9 @@ const ItemsMaster = () => {
       borderBottom="1px solid #f0f2f5"
     >
       <Text
-        fontSize="12px"
+        fontSize="13px"
         fontWeight="500"
-        color="#969696"
+        color="#6B6B75"
         flexShrink={0}
         mr="16px"
       >
@@ -540,11 +540,11 @@ const ItemsMaster = () => {
   const SectionBlock = ({ label, children }) => (
     <Box>
       <Text
-        fontSize="10px"
+        fontSize="13px"
         fontWeight="600"
         color="#b0b8c4"
-        textTransform="uppercase"
-        letterSpacing="0.08em"
+
+
         mb="8px"
         pb="8px"
         borderBottom="1px solid #EFEFEF"
@@ -614,12 +614,12 @@ const ItemsMaster = () => {
               align="center"
               h="20px"
             >
-              <Text fontSize="11px" fontWeight="600" color="#111111">
+              <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                 {pagination.total || items.length}
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#969696">
+          <Text fontSize="13px" color="var(--hx-muted)">
             Manage inventory item catalog, categories, HSN codes, and units of measurement
           </Text>
         </Box>
@@ -631,9 +631,9 @@ const ItemsMaster = () => {
           h="32px"
           px="14px"
           borderRadius="6px"
-          fontSize="12px"
+          fontSize="13px"
           fontWeight="500"
-          leftIcon={<FaPlus fontSize="10px" />}
+          leftIcon={<FaPlus fontSize="13px" />}
           _hover={{ bg: "#262629" }}
           _active={{ bg: "#111111" }}
           transition="background 0.1s"
@@ -655,7 +655,7 @@ const ItemsMaster = () => {
         py="10px"
         wrap="wrap"
       >
-        <Text fontSize="12px" color="#b0b8c4" flexShrink={0}>
+        <Text fontSize="13px" color="var(--hx-placeholder)" flexShrink={0}>
           ⌕
         </Text>
         <Input
@@ -666,7 +666,7 @@ const ItemsMaster = () => {
             setCurrentPage(1);
           }}
           variant="unstyled"
-          fontSize="12.5px"
+          fontSize="14px"
           color="#161616"
           _placeholder={{ color: "#b0b8c4" }}
           flex="1"
@@ -679,8 +679,8 @@ const ItemsMaster = () => {
             h="16px"
             borderRadius="4px"
             bg="#EFEFEF"
-            color="#969696"
-            fontSize="10px"
+            color="#6B6B75"
+            fontSize="13px"
             fontWeight="700"
             display="flex"
             alignItems="center"
@@ -703,7 +703,7 @@ const ItemsMaster = () => {
           size="sm"
           w="160px"
           h="30px"
-          fontSize="12px"
+          fontSize="13px"
           color="#161616"
           borderColor="#EFEFEF"
           borderRadius="6px"
@@ -728,7 +728,7 @@ const ItemsMaster = () => {
           size="sm"
           w="160px"
           h="30px"
-          fontSize="12px"
+          fontSize="13px"
           color="#161616"
           borderColor="#EFEFEF"
           borderRadius="6px"
@@ -752,7 +752,7 @@ const ItemsMaster = () => {
           size="sm"
           w="140px"
           h="30px"
-          fontSize="12px"
+          fontSize="13px"
           color="#161616"
           borderColor="#EFEFEF"
           borderRadius="6px"
@@ -776,7 +776,7 @@ const ItemsMaster = () => {
           size="sm"
           w="130px"
           h="30px"
-          fontSize="12px"
+          fontSize="13px"
           color="#161616"
           borderColor="#EFEFEF"
           borderRadius="6px"
@@ -797,7 +797,7 @@ const ItemsMaster = () => {
           size="sm"
           w="135px"
           h="30px"
-          fontSize="12px"
+          fontSize="13px"
           color="#161616"
           borderColor="#EFEFEF"
           borderRadius="6px"
@@ -819,8 +819,8 @@ const ItemsMaster = () => {
             h="28px"
             px="10px"
             variant="ghost"
-            fontSize="11px"
-            color="#dc2626"
+            fontSize="13px"
+            color="#B91C1C"
             onClick={handleClearFilters}
             _hover={{ bg: "#fef2f2" }}
           >
@@ -831,8 +831,8 @@ const ItemsMaster = () => {
         <Box w="1px" h="20px" bg="#EFEFEF" flexShrink={0} />
 
         <Text
-          fontSize="11px"
-          color="#969696"
+          fontSize="13px"
+          color="#6B6B75"
           flexShrink={0}
           whiteSpace="nowrap"
         >
@@ -855,7 +855,7 @@ const ItemsMaster = () => {
                 "@keyframes spin": { to: { transform: "rotate(360deg)" } },
               }}
             />
-            <Text fontSize="12px" color="#969696">
+            <Text fontSize="13px" color="var(--hx-muted)">
               Loading inventory items…
             </Text>
           </VStack>
@@ -874,81 +874,81 @@ const ItemsMaster = () => {
                 <Th
                   py="10px"
                   pl="16px"
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Item
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Category / Subcategory
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   HSN Code
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   UOM / Unit
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Asset / Issuance
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Description
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Created
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                   w="100px"
                   textAlign="center"
@@ -973,14 +973,14 @@ const ItemsMaster = () => {
                       {getItemAvatar(item)}
                       <Box>
                         <Text
-                          fontSize="12.5px"
+                          fontSize="14px"
                           fontWeight="500"
                           color="#161616"
                           lineHeight="1.3"
                         >
                           {item.item_name}
                         </Text>
-                        <Text fontSize="11px" color="#969696" lineHeight="1.3">
+                        <Text fontSize="13px" color="var(--hx-muted)" lineHeight="1.3">
                           CODE:{" "}
                           <Text as="span" fontWeight="600" color="#111111">
                             {item.item_code}
@@ -1003,14 +1003,14 @@ const ItemsMaster = () => {
                       mb="2px"
                     >
                       <Box w="3px" h="3px" borderRadius="50%" bg="#111111" />
-                      <Text fontSize="11px" fontWeight="500" color="#111111">
+                      <Text fontSize="13px" fontWeight="500" color="var(--hx-ink)">
                         {item.category_name || "—"}
                       </Text>
                     </Flex>
                     {item.subcategory_name && (
                       <Text
-                        fontSize="11px"
-                        color="#969696"
+                        fontSize="13px"
+                        color="#6B6B75"
                         lineHeight="1.3"
                         noOfLines={1}
                       >
@@ -1022,7 +1022,7 @@ const ItemsMaster = () => {
                   {/* HSN Code */}
                   <Td py="10px">
                     <Text
-                      fontSize="11.5px"
+                      fontSize="13px"
                       fontFamily="monospace"
                       fontWeight="600"
                       color="#475569"
@@ -1039,11 +1039,11 @@ const ItemsMaster = () => {
                   {/* UOM / Unit */}
                   <Td py="10px">
                     <HStack spacing="4px">
-                      <Text fontSize="12px" color="#161616" fontWeight="500">
+                      <Text fontSize="13px" color="var(--hx-ink)" fontWeight="500">
                         {item.uom_name || "—"}
                       </Text>
                       {item.unit && (
-                        <Text fontSize="11px" color="#969696">
+                        <Text fontSize="13px" color="var(--hx-muted)">
                           ({item.unit})
                         </Text>
                       )}
@@ -1071,7 +1071,7 @@ const ItemsMaster = () => {
                         <Tag
                           size="sm"
                           bg="#F1F1F1"
-                          color="#969696"
+                          color="#6B6B75"
                           border="1px solid #E5E5E5"
                           borderRadius="4px"
                           px="6px"
@@ -1116,7 +1116,7 @@ const ItemsMaster = () => {
                   {/* Description */}
                   <Td py="10px">
                     <Text
-                      fontSize="11.5px"
+                      fontSize="13px"
                       color="#5f6b7a"
                       noOfLines={1}
                       maxW="200px"
@@ -1127,7 +1127,7 @@ const ItemsMaster = () => {
 
                   {/* Created Date */}
                   <Td py="10px">
-                    <Text fontSize="11.5px" color="#5f6b7a" lineHeight="1.3">
+                    <Text fontSize="13px" color="var(--hx-ink-2)" lineHeight="1.3">
                       {formatDate(item.created_at)}
                     </Text>
                   </Td>
@@ -1137,13 +1137,13 @@ const ItemsMaster = () => {
                     <HStack spacing="2px" justify="center">
                       <Tooltip label="View Item" hasArrow placement="top">
                         <IconButton
-                          icon={<FaEye fontSize="11px" />}
+                          icon={<FaEye fontSize="13px" />}
                           size="sm"
                           w="28px"
                           h="28px"
                           minW="28px"
                           variant="ghost"
-                          color="#969696"
+                          color="#6B6B75"
                           borderRadius="6px"
                           _hover={{ bg: "#F0EEFE", color: "#111111" }}
                           onClick={() => handleViewItem(item)}
@@ -1152,30 +1152,30 @@ const ItemsMaster = () => {
                       </Tooltip>
                       <Tooltip label="Edit Item" hasArrow placement="top">
                         <IconButton
-                          icon={<FaEdit fontSize="11px" />}
+                          icon={<FaEdit fontSize="13px" />}
                           size="sm"
                           w="28px"
                           h="28px"
                           minW="28px"
                           variant="ghost"
-                          color="#969696"
+                          color="#6B6B75"
                           borderRadius="6px"
-                          _hover={{ bg: "#fef3c7", color: "#d97706" }}
+                          _hover={{ bg: "#fef3c7", color: "#92400E" }}
                           onClick={() => handleOpenEditModal(item)}
                           aria-label="Edit"
                         />
                       </Tooltip>
                       <Tooltip label="Delete Item" hasArrow placement="top">
                         <IconButton
-                          icon={<FaTrash fontSize="11px" />}
+                          icon={<FaTrash fontSize="13px" />}
                           size="sm"
                           w="28px"
                           h="28px"
                           minW="28px"
                           variant="ghost"
-                          color="#969696"
+                          color="#6B6B75"
                           borderRadius="6px"
-                          _hover={{ bg: "#fef2f2", color: "#dc2626" }}
+                          _hover={{ bg: "#fef2f2", color: "#B91C1C" }}
                           onClick={() => {
                             setDeleteItemTarget(item);
                             onDeleteOpen();
@@ -1200,7 +1200,7 @@ const ItemsMaster = () => {
             bg="#fafbfc"
           >
             <HStack spacing="12px">
-              <Text fontSize="11.5px" color="#969696">
+              <Text fontSize="13px" color="var(--hx-muted)">
                 Showing{" "}
                 {pagination.total > 0
                   ? (currentPage - 1) * itemsPerPage + 1
@@ -1211,14 +1211,14 @@ const ItemsMaster = () => {
               </Text>
 
               <HStack spacing="6px">
-                <Text fontSize="11px" color="#969696">
+                <Text fontSize="13px" color="var(--hx-muted)">
                   Rows:
                 </Text>
                 <Select
                   size="xs"
                   w="65px"
                   h="24px"
-                  fontSize="11px"
+                  fontSize="13px"
                   borderRadius="4px"
                   borderColor="#EFEFEF"
                   bg="white"
@@ -1241,7 +1241,7 @@ const ItemsMaster = () => {
                 size="sm"
                 h="28px"
                 px="10px"
-                fontSize="11.5px"
+                fontSize="13px"
                 variant="outline"
                 borderColor="#d0d5dd"
                 color="#5f6b7a"
@@ -1251,14 +1251,14 @@ const ItemsMaster = () => {
               >
                 Previous
               </Button>
-              <Text fontSize="11.5px" color="#5f6b7a" px="4px">
+              <Text fontSize="13px" color="var(--hx-ink-2)" px="4px">
                 Page {currentPage} of {pagination.pages || 1}
               </Text>
               <Button
                 size="sm"
                 h="28px"
                 px="10px"
-                fontSize="11.5px"
+                fontSize="13px"
                 variant="outline"
                 borderColor="#d0d5dd"
                 color="#5f6b7a"
@@ -1303,7 +1303,7 @@ const ItemsMaster = () => {
                 ? "No items match your filters"
                 : "No inventory items yet"}
             </Text>
-            <Text fontSize="11px" color="#b0b8c4">
+            <Text fontSize="13px" color="var(--hx-placeholder)">
               {hasActiveFilters
                 ? "Try clearing or adjusting your search filters"
                 : "Add your first item to get started"}
@@ -1316,9 +1316,9 @@ const ItemsMaster = () => {
                 h="30px"
                 px="12px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
-                leftIcon={<FaPlus fontSize="10px" />}
+                leftIcon={<FaPlus fontSize="13px" />}
                 _hover={{ bg: "#262629" }}
                 mt="8px"
                 onClick={handleOpenCreateModal}
@@ -1333,7 +1333,7 @@ const ItemsMaster = () => {
                 h="30px"
                 px="12px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 color="#5f6b7a"
                 borderColor="#d0d5dd"
                 mt="8px"
@@ -1353,7 +1353,7 @@ const ItemsMaster = () => {
         isCentered
         size="xl"
       >
-        <ModalOverlay bg="rgba(0,0,0,0.3)" backdropFilter="blur(4px)" />
+        <ModalOverlay bg="rgba(0,0,0,0.3)" />
         <ModalContent
           bg="white"
           borderRadius="12px"
@@ -1384,7 +1384,7 @@ const ItemsMaster = () => {
                 {selectedItem?.item_name || "Item Details"}
               </Text>
               {selectedItem && (
-                <Text fontSize="12px" color="#969696" lineHeight="1.3" mt="2px">
+                <Text fontSize="13px" color="var(--hx-muted)" lineHeight="1.3" mt="2px">
                   Item Code:{" "}
                   <Text as="span" fontWeight="600" color="#111111">
                     {selectedItem.item_code}
@@ -1402,7 +1402,7 @@ const ItemsMaster = () => {
               gap="5px"
             >
               <Box w="6px" h="6px" borderRadius="50%" bg="#27ae60" />
-              <Text fontSize="11px" fontWeight="500" color="#111111">
+              <Text fontSize="13px" fontWeight="500" color="var(--hx-ink)">
                 Active Item
               </Text>
             </Flex>
@@ -1413,7 +1413,7 @@ const ItemsMaster = () => {
               w="28px"
               h="28px"
               ml="8px"
-              color="#969696"
+              color="#6B6B75"
               borderRadius="6px"
               _hover={{ bg: "#f5f7fa", color: "#161616" }}
             />
@@ -1436,11 +1436,11 @@ const ItemsMaster = () => {
                 >
                   <Flex align="center" gap="6px">
                     <Text
-                      fontSize="10px"
+                      fontSize="13px"
                       color="#b0b8c4"
                       fontWeight="600"
-                      textTransform="uppercase"
-                      letterSpacing="0.04em"
+
+
                     >
                       Category
                     </Text>
@@ -1451,11 +1451,11 @@ const ItemsMaster = () => {
 
                   <Flex align="center" gap="6px">
                     <Text
-                      fontSize="10px"
+                      fontSize="13px"
                       color="#b0b8c4"
                       fontWeight="600"
-                      textTransform="uppercase"
-                      letterSpacing="0.04em"
+
+
                     >
                       Subcategory
                     </Text>
@@ -1466,11 +1466,11 @@ const ItemsMaster = () => {
 
                   <Flex align="center" gap="6px">
                     <Text
-                      fontSize="10px"
+                      fontSize="13px"
                       color="#b0b8c4"
                       fontWeight="600"
-                      textTransform="uppercase"
-                      letterSpacing="0.04em"
+
+
                     >
                       UOM
                     </Text>
@@ -1482,16 +1482,16 @@ const ItemsMaster = () => {
 
                   <Flex align="center" gap="6px">
                     <Text
-                      fontSize="10px"
+                      fontSize="13px"
                       color="#b0b8c4"
                       fontWeight="600"
-                      textTransform="uppercase"
-                      letterSpacing="0.04em"
+
+
                     >
                       HSN
                     </Text>
                     <Text
-                      fontSize="12px"
+                      fontSize="13px"
                       fontFamily="monospace"
                       fontWeight="600"
                       color="#475569"
@@ -1502,11 +1502,11 @@ const ItemsMaster = () => {
 
                   <Flex align="center" gap="6px">
                     <Text
-                      fontSize="10px"
+                      fontSize="13px"
                       color="#b0b8c4"
                       fontWeight="600"
-                      textTransform="uppercase"
-                      letterSpacing="0.04em"
+
+
                     >
                       Type
                     </Text>
@@ -1515,7 +1515,7 @@ const ItemsMaster = () => {
                         <TagLeftIcon as={FaCube} boxSize="10px" /> Asset Item
                       </Tag>
                     ) : (
-                      <Tag size="sm" bg="#F1F1F1" color="#969696" border="1px solid #E5E5E5" borderRadius="4px" px="6px" py="1px" fontWeight="500">
+                      <Tag size="sm" bg="#F1F1F1" color="#6B6B75" border="1px solid #E5E5E5" borderRadius="4px" px="6px" py="1px" fontWeight="500">
                         Consumable
                       </Tag>
                     )}
@@ -1523,11 +1523,11 @@ const ItemsMaster = () => {
 
                   <Flex align="center" gap="6px">
                     <Text
-                      fontSize="10px"
+                      fontSize="13px"
                       color="#b0b8c4"
                       fontWeight="600"
-                      textTransform="uppercase"
-                      letterSpacing="0.04em"
+
+
                     >
                       Issuance
                     </Text>
@@ -1639,7 +1639,7 @@ const ItemsMaster = () => {
               h="32px"
               px="16px"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               fontWeight="500"
               borderColor="#d0d5dd"
               color="#5f6b7a"
@@ -1654,11 +1654,11 @@ const ItemsMaster = () => {
               h="32px"
               px="16px"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               fontWeight="500"
               _hover={{ bg: "#262629" }}
               _active={{ bg: "#111111" }}
-              leftIcon={<FaEdit fontSize="11px" />}
+              leftIcon={<FaEdit fontSize="13px" />}
               onClick={() => handleOpenEditModal(selectedItem)}
             >
               Edit Item
@@ -1674,7 +1674,7 @@ const ItemsMaster = () => {
         isCentered
         size="lg"
       >
-        <ModalOverlay bg="rgba(0,0,0,0.3)" backdropFilter="blur(4px)" />
+        <ModalOverlay bg="rgba(0,0,0,0.3)" />
         <ModalContent
           bg="white"
           borderRadius="12px"
@@ -1713,7 +1713,7 @@ const ItemsMaster = () => {
               >
                 {isEditMode ? "Edit Item" : "New Item"}
               </Text>
-              <Text fontSize="11px" color="#969696" lineHeight="1.3" mt="2px">
+              <Text fontSize="13px" color="var(--hx-muted)" lineHeight="1.3" mt="2px">
                 {isEditMode
                   ? `Updating ${selectedItem?.item_name || "item"}`
                   : "Add a new inventory master record"}
@@ -1721,9 +1721,9 @@ const ItemsMaster = () => {
             </Box>
 
             <Text
-              fontSize="10px"
+              fontSize="13px"
               fontWeight="500"
-              color="#969696"
+              color="#6B6B75"
               bg="#f0f2f5"
               borderRadius="4px"
               px="8px"
@@ -1738,7 +1738,7 @@ const ItemsMaster = () => {
               w="28px"
               h="28px"
               ml="8px"
-              color="#969696"
+              color="#6B6B75"
               borderRadius="6px"
               _hover={{ bg: "#f5f7fa", color: "#161616" }}
             />
@@ -1751,9 +1751,9 @@ const ItemsMaster = () => {
               <GridItem colSpan={{ base: 2, sm: 1 }}>
                 <FormControl isRequired isInvalid={!!formErrors.item_code}>
                   <FormLabel
-                    fontSize="11.5px"
+                    fontSize="13px"
                     fontWeight="500"
-                    color="#969696"
+                    color="#6B6B75"
                     mb="6px"
                   >
                     Item Code
@@ -1770,7 +1770,7 @@ const ItemsMaster = () => {
                     sx={inputStyles}
                   />
                   {formErrors.item_code && (
-                    <FormErrorMessage fontSize="11px">
+                    <FormErrorMessage fontSize="13px">
                       {formErrors.item_code}
                     </FormErrorMessage>
                   )}
@@ -1781,9 +1781,9 @@ const ItemsMaster = () => {
               <GridItem colSpan={{ base: 2, sm: 1 }}>
                 <FormControl isRequired isInvalid={!!formErrors.item_name}>
                   <FormLabel
-                    fontSize="11.5px"
+                    fontSize="13px"
                     fontWeight="500"
-                    color="#969696"
+                    color="#6B6B75"
                     mb="6px"
                   >
                     Item Name
@@ -1797,7 +1797,7 @@ const ItemsMaster = () => {
                     sx={inputStyles}
                   />
                   {formErrors.item_name && (
-                    <FormErrorMessage fontSize="11px">
+                    <FormErrorMessage fontSize="13px">
                       {formErrors.item_name}
                     </FormErrorMessage>
                   )}
@@ -1814,8 +1814,8 @@ const ItemsMaster = () => {
                 >
                   <Flex justify="space-between" align="center" mb="12px">
                     <HStack spacing="6px">
-                      <Icon as={FaTag} color="#111111" fontSize="12px" />
-                      <Text fontSize="12px" fontWeight="600" color="#161616">
+                      <Icon as={FaTag} color="var(--hx-ink)" fontSize="13px" />
+                      <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                         HSN / SAC Code Selection
                       </Text>
                     </HStack>
@@ -1826,7 +1826,7 @@ const ItemsMaster = () => {
                         borderRadius="50%"
                         bg={isHsnLoading ? "#f59e0b" : "#10b981"}
                       />
-                      <Text fontSize="10px" color="#969696" fontWeight="500">
+                      <Text fontSize="13px" color="var(--hx-muted)" fontWeight="500">
                         {isHsnLoading
                           ? "Connecting to HSN API…"
                           : "Free Harmonized System API"}
@@ -1843,7 +1843,7 @@ const ItemsMaster = () => {
                     <GridItem colSpan={1}>
                       <FormControl>
                         <FormLabel
-                          fontSize="11px"
+                          fontSize="13px"
                           fontWeight="500"
                           color="#5f6b7a"
                           mb="4px"
@@ -1859,7 +1859,7 @@ const ItemsMaster = () => {
                             setSelectedHsnCode("");
                           }}
                           sx={selectStyles}
-                          fontSize="12px"
+                          fontSize="13px"
                         >
                           {hsnCategories.map((cat) => (
                             <option key={cat.id} value={cat.id}>
@@ -1874,7 +1874,7 @@ const ItemsMaster = () => {
                     <GridItem colSpan={1}>
                       <FormControl isRequired isInvalid={!!formErrors.hsn_code}>
                         <FormLabel
-                          fontSize="11px"
+                          fontSize="13px"
                           fontWeight="500"
                           color="#5f6b7a"
                           mb="4px"
@@ -1893,7 +1893,7 @@ const ItemsMaster = () => {
                             handleSelectHsnCode(code);
                           }}
                           sx={selectStyles}
-                          fontSize="12px"
+                          fontSize="13px"
                         >
                           {availableHsnCodes.slice(0, 150).map((item) => (
                             <option key={item.code} value={item.code}>
@@ -1914,7 +1914,7 @@ const ItemsMaster = () => {
                     <GridItem colSpan={1}>
                       <FormControl isRequired isInvalid={!!formErrors.hsn_code}>
                         <FormLabel
-                          fontSize="11px"
+                          fontSize="13px"
                           fontWeight="500"
                           color="#5f6b7a"
                           mb="4px"
@@ -1940,7 +1940,7 @@ const ItemsMaster = () => {
                           fontWeight="600"
                         />
                         {formErrors.hsn_code && (
-                          <FormErrorMessage fontSize="11px">
+                          <FormErrorMessage fontSize="13px">
                             {formErrors.hsn_code}
                           </FormErrorMessage>
                         )}
@@ -1960,15 +1960,15 @@ const ItemsMaster = () => {
                         >
                           <Box pr="8px">
                             <Text
-                              fontSize="10px"
+                              fontSize="13px"
                               fontWeight="700"
                               color="#111111"
-                              letterSpacing="0.04em"
+
                             >
                               HSN {selectedHsnItem.code}
                             </Text>
                             <Text
-                              fontSize="11.5px"
+                              fontSize="13px"
                               color="#161616"
                               lineHeight="1.3"
                               noOfLines={2}
@@ -1981,7 +1981,7 @@ const ItemsMaster = () => {
                             h="20px"
                             px="6px"
                             variant="ghost"
-                            color="#969696"
+                            color="#6B6B75"
                             onClick={() => {
                               setSelectedHsnItem(null);
                               setSelectedHsnCode("");
@@ -1994,7 +1994,7 @@ const ItemsMaster = () => {
                         </Flex>
                       ) : (
                         <Box mt={{ base: "2px", md: "20px" }}>
-                          <Text fontSize="11px" color="#969696">
+                          <Text fontSize="13px" color="var(--hx-muted)">
                             Choose an HSN category above to pick from official GST medical & inventory codes, or enter a custom code directly.
                           </Text>
                         </Box>
@@ -2008,9 +2008,9 @@ const ItemsMaster = () => {
               <GridItem colSpan={{ base: 2, sm: 1 }}>
                 <FormControl isRequired isInvalid={!!formErrors.category_id}>
                   <FormLabel
-                    fontSize="11.5px"
+                    fontSize="13px"
                     fontWeight="500"
-                    color="#969696"
+                    color="#6B6B75"
                     mb="6px"
                   >
                     Category
@@ -2034,7 +2034,7 @@ const ItemsMaster = () => {
                     ))}
                   </Select>
                   {formErrors.category_id && (
-                    <FormErrorMessage fontSize="11px">
+                    <FormErrorMessage fontSize="13px">
                       {formErrors.category_id}
                     </FormErrorMessage>
                   )}
@@ -2045,9 +2045,9 @@ const ItemsMaster = () => {
               <GridItem colSpan={{ base: 2, sm: 1 }}>
                 <FormControl>
                   <FormLabel
-                    fontSize="11.5px"
+                    fontSize="13px"
                     fontWeight="500"
-                    color="#969696"
+                    color="#6B6B75"
                     mb="6px"
                   >
                     Subcategory (Optional)
@@ -2081,9 +2081,9 @@ const ItemsMaster = () => {
               <GridItem colSpan={2}>
                 <FormControl isRequired isInvalid={!!formErrors.uom_id}>
                   <FormLabel
-                    fontSize="11.5px"
+                    fontSize="13px"
                     fontWeight="500"
-                    color="#969696"
+                    color="#6B6B75"
                     mb="6px"
                   >
                     Unit of Measurement (UOM)
@@ -2103,7 +2103,7 @@ const ItemsMaster = () => {
                     ))}
                   </Select>
                   {formErrors.uom_id && (
-                    <FormErrorMessage fontSize="11px">
+                    <FormErrorMessage fontSize="13px">
                       {formErrors.uom_id}
                     </FormErrorMessage>
                   )}
@@ -2119,11 +2119,11 @@ const ItemsMaster = () => {
                   borderRadius="8px"
                 >
                   <Text
-                    fontSize="11px"
+                    fontSize="13px"
                     fontWeight="600"
                     color="#475569"
-                    textTransform="uppercase"
-                    letterSpacing="0.05em"
+
+
                     mb="10px"
                   >
                     Inventory & Asset Policy
@@ -2149,7 +2149,7 @@ const ItemsMaster = () => {
                         <HStack spacing="6px">
                           <Icon as={FaCube} color={formData.is_asset ? "#2563eb" : "#94a3b8"} boxSize={3.5} />
                           <Text
-                            fontSize="12.5px"
+                            fontSize="14px"
                             fontWeight="600"
                             color={formData.is_asset ? "#1e40af" : "#161616"}
                           >
@@ -2169,7 +2169,7 @@ const ItemsMaster = () => {
                           }}
                         />
                       </HStack>
-                      <Text fontSize="11px" color={formData.is_asset ? "#3b82f6" : "#969696"} lineHeight="1.3">
+                      <Text fontSize="13px" color={formData.is_asset ? "var(--hx-accent)" : "var(--hx-muted)"} lineHeight="1.3">
                         On GRN entry, automatically registers unit records in the Assets register with unique asset codes.
                       </Text>
                     </Box>
@@ -2194,7 +2194,7 @@ const ItemsMaster = () => {
                         <HStack spacing="6px">
                           <Icon as={FaCheckCircle} color={formData.is_issueable ? "#16a34a" : "#94a3b8"} boxSize={3.5} />
                           <Text
-                            fontSize="12.5px"
+                            fontSize="14px"
                             fontWeight="600"
                             color={formData.is_issueable ? "#14532d" : "#161616"}
                           >
@@ -2214,7 +2214,7 @@ const ItemsMaster = () => {
                           }}
                         />
                       </HStack>
-                      <Text fontSize="11px" color={formData.is_issueable ? "#16a34a" : "#969696"} lineHeight="1.3">
+                      <Text fontSize="13px" color={formData.is_issueable ? "var(--hxp-green-ink)" : "var(--hx-muted)"} lineHeight="1.3">
                         Can be issued to hospital wards, clinical departments, and staff requisitions.
                       </Text>
                     </Box>
@@ -2226,9 +2226,9 @@ const ItemsMaster = () => {
               <GridItem colSpan={2}>
                 <FormControl>
                   <FormLabel
-                    fontSize="11.5px"
+                    fontSize="13px"
                     fontWeight="500"
-                    color="#969696"
+                    color="#6B6B75"
                     mb="6px"
                   >
                     Description
@@ -2272,7 +2272,7 @@ const ItemsMaster = () => {
               h="32px"
               px="16px"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               fontWeight="500"
               borderColor="#d0d5dd"
               color="#5f6b7a"
@@ -2288,7 +2288,7 @@ const ItemsMaster = () => {
               h="32px"
               px="16px"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               fontWeight="500"
               _hover={{ bg: "#262629" }}
               _active={{ bg: "#111111" }}
@@ -2310,7 +2310,7 @@ const ItemsMaster = () => {
       >
         <AlertDialogOverlay bg="blackAlpha.200">
           <AlertDialogContent
-            borderRadius="10px"
+            borderRadius="8px"
             boxShadow="0 8px 32px rgba(0,0,0,0.12)"
             border="1px solid #EFEFEF"
           >
@@ -2323,7 +2323,7 @@ const ItemsMaster = () => {
               Delete Item
             </AlertDialogHeader>
 
-            <AlertDialogBody fontSize="12px" color="#5f6b7a" pb="4px">
+            <AlertDialogBody fontSize="13px" color="var(--hx-ink-2)" pb="4px">
               Are you sure you want to delete item{" "}
               <Text as="span" fontWeight="600" color="#161616">
                 "{deleteItemTarget?.item_name}"
@@ -2338,7 +2338,7 @@ const ItemsMaster = () => {
                 size="sm"
                 h="30px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
                 variant="outline"
                 borderColor="#d0d5dd"
@@ -2348,12 +2348,12 @@ const ItemsMaster = () => {
                 Cancel
               </Button>
               <Button
-                bg="#dc2626"
+                bg="#B91C1C"
                 color="white"
                 size="sm"
                 h="30px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
                 _hover={{ bg: "#b91c1c" }}
                 onClick={handleDeleteItem}

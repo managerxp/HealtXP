@@ -397,6 +397,7 @@ export const updateOrder = async (req, res) => {
        WHERE id=$5 RETURNING *`,
       [total_sessions, priority, notes, status, req.params.id],
     );
+    if (!order) return res.status(404).json({ success: false, error: "Procedure order not found" });
     res.json({ success: true, data: order });
   } catch (e) {
     res.status(500).json({ success: false, error: e.message });

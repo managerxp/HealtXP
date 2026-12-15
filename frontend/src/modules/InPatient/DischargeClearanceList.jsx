@@ -266,7 +266,7 @@ const DischargeClearanceList = () => {
                                 _hover={{ 
                                     shadow: 'md', 
                                     borderColor: 'blue.300',
-                                    transform: 'translateY(-1px)'
+                                   
                                 }}
                                 transition="all 0.2s ease-in-out"
                                 cursor="pointer"
@@ -297,14 +297,14 @@ const DischargeClearanceList = () => {
                                                         {summary.patient_first_name} {summary.patient_last_name}
                                                     </Heading>
                                                     <Wrap spacing={2}>
-                                                        <Badge colorScheme="blue" fontSize="xs" borderRadius="md">
+                                                        <Badge colorScheme="blue" fontSize="sm" borderRadius="md">
                                                             PID: {summary.patient_id}
                                                         </Badge>
-                                                        <Badge colorScheme="purple" fontSize="xs" borderRadius="md">
+                                                        <Badge colorScheme="purple" fontSize="sm" borderRadius="md">
                                                             {summary.gender}, {calculateAge(summary.date_of_birth)}y
                                                         </Badge>
                                                         {summary.blood_group && (
-                                                            <Badge colorScheme="red" fontSize="xs" borderRadius="md">
+                                                            <Badge colorScheme="red" fontSize="sm" borderRadius="md">
                                                                 {summary.blood_group}
                                                             </Badge>
                                                         )}
@@ -318,22 +318,22 @@ const DischargeClearanceList = () => {
                                             <VStack align="start" spacing={3}>
                                                 <HStack spacing={6}>
                                                     <VStack align="start" spacing={0}>
-                                                        <Text fontSize="xs" color="gray.500" fontWeight="medium">SUMMARY ID</Text>
+                                                        <Text fontSize="sm" color="gray.500" fontWeight="medium">SUMMARY ID</Text>
                                                         <Text fontSize="sm" fontWeight="600" color="gray.700">#{summary.summary_id}</Text>
                                                     </VStack>
                                                     <VStack align="start" spacing={0}>
-                                                        <Text fontSize="xs" color="gray.500" fontWeight="medium">ADMISSION ID</Text>
+                                                        <Text fontSize="sm" color="gray.500" fontWeight="medium">ADMISSION ID</Text>
                                                         <Text fontSize="sm" fontWeight="600" color="gray.700">#{summary.admission_id}</Text>
                                                     </VStack>
                                                     <VStack align="start" spacing={0}>
-                                                        <Text fontSize="xs" color="gray.500" fontWeight="medium">CASE SHEET</Text>
+                                                        <Text fontSize="sm" color="gray.500" fontWeight="medium">CASE SHEET</Text>
                                                         <Text fontSize="sm" fontWeight="600" color="gray.700">#{summary.casesheet_id}</Text>
                                                     </VStack>
                                                 </HStack>
                                                 
                                                 {summary.chief_complaint && (
                                                     <HStack spacing={2}>
-                                                        <Stethoscope size={14} color="#718096" />
+                                                        <Stethoscope size={14} color="#556072" />
                                                         <Text fontSize="sm" color="gray.600" noOfLines={1} fontStyle="italic">
                                                             {summary.chief_complaint}
                                                         </Text>
@@ -347,13 +347,13 @@ const DischargeClearanceList = () => {
                                             <VStack align="start" spacing={3}>
                                                 <HStack spacing={4}>
                                                     <VStack align="start" spacing={0}>
-                                                        <Text fontSize="xs" color="gray.500" fontWeight="medium">DISCHARGE</Text>
+                                                        <Text fontSize="sm" color="gray.500" fontWeight="medium">DISCHARGE</Text>
                                                         <Text fontSize="sm" fontWeight="600" color="gray.700">
                                                             {formatDate(summary.discharge_date)}
                                                         </Text>
                                                     </VStack>
                                                     <VStack align="start" spacing={0}>
-                                                        <Text fontSize="xs" color="gray.500" fontWeight="medium">STAY</Text>
+                                                        <Text fontSize="sm" color="gray.500" fontWeight="medium">STAY</Text>
                                                         <Text fontSize="sm" fontWeight="600" color="gray.700">
                                                             {summary.length_of_stay_days}d
                                                         </Text>
@@ -363,7 +363,7 @@ const DischargeClearanceList = () => {
                                                 <HStack spacing={2}>
                                                     <Badge 
                                                         colorScheme={getDischargeTypeColor(summary.discharge_type)}
-                                                        fontSize="xs"
+                                                        fontSize="sm"
                                                         px={2}
                                                         py={1}
                                                         borderRadius="md"
@@ -372,7 +372,7 @@ const DischargeClearanceList = () => {
                                                     </Badge>
                                                     <Badge 
                                                         colorScheme={getConditionColor(summary.condition_at_discharge)}
-                                                        fontSize="xs"
+                                                        fontSize="sm"
                                                         px={2}
                                                         py={1}
                                                         borderRadius="md"
@@ -402,7 +402,7 @@ const DischargeClearanceList = () => {
                                                     bg="blue.600"
                                                     _hover={{
                                                         bg: "blue.700",
-                                                        transform: "translateY(-1px)",
+                                                        
                                                         shadow: "md"
                                                     }}
                                                     _active={{

@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --blue:#155EEF; --teal:#12B8A6; --navy:#102A43; --ink:#102A43; --muted:#5B6B7C; --line:#E3E8EF; --soft:#F5F7FA; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Plus Jakarta Sans", sans-serif; color: var(--ink); background: #fff; width: 1400px; }
+  section { padding: 72px 96px; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 15px; font-weight: 600; color: var(--muted); margin: 0 0 32px; }
+  .hero { height: 560px; display: grid; place-items: center; position: relative; }
+  .hero img { width: 520px; }
+  .hero .foot { position: absolute; left: 96px; right: 96px; bottom: 36px; display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); }
+  .row { display: grid; gap: 24px; }
+  .tile { border-radius: 18px; display: grid; place-items: center; min-height: 220px; border: 1px solid var(--line); position: relative; }
+  .tile small { position: absolute; left: 20px; bottom: 16px; font-size: 13px; color: var(--muted); }
+  .tile.dark small, .tile.blue small { color: rgb(255 255 255 / .7); }
+  .dark { background: var(--navy); border-color: var(--navy); }
+  .blue { background: var(--blue); border-color: var(--blue); }
+  .soft { background: var(--soft); }
+  .sym-grid { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 20px 20px; background-position: center; }
+  .sw { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); }
+  .sw div:first-child { height: 140px; }
+  .sw p { margin: 0; padding: 14px 18px; font-size: 15px; } .sw p b { display: block; font-size: 16px; }
+  .icons { display: flex; align-items: end; gap: 40px; }
+  .icons figure { margin: 0; text-align: center; font-size: 13px; color: var(--muted); }
+  .icons figure img { display: block; margin: 0 auto 10px; }
+  .r16 { border-radius: 22%; }
+  /* applications */
+  .app { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; }
+  .topbar { height: 64px; display: flex; align-items: center; gap: 24px; padding: 0 22px; background: var(--navy); }
+  .topbar span { color: rgb(255 255 255 / .7); font-size: 14px; } .topbar span.on { color: #fff; font-weight: 600; }
+  .appbody { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding: 22px; background: var(--soft); }
+  .kpi { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px; font-size: 13px; color: var(--muted); }
+  .kpi b { display: block; font-size: 22px; color: var(--ink); margin-top: 6px; }
+  .card { width: 100%; aspect-ratio: 1.75; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 10px 30px rgb(16 42 67 / .12); }
+  .card p { margin: 0; font-size: 13px; line-height: 1.6; }
+  .rx { border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: 0 10px 30px rgb(16 42 67 / .08); }
+  .rx header { display: flex; justify-content: space-between; align-items: center; padding: 22px 26px; border-bottom: 3px solid var(--blue); }
+  .rx header p { margin: 0; text-align: right; font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .rx .lines { padding: 22px 26px; display: grid; gap: 12px; }
+  .rx .lines i { display: block; height: 9px; border-radius: 5px; background: var(--soft); }
+  .rx .sym { font-size: 30px; font-weight: 800; color: var(--blue); }
+  .phone { width: 250px; height: 500px; border-radius: 38px; background: var(--navy); padding: 12px; margin: 0 auto; }
+  .screen { height: 100%; border-radius: 28px; background: linear-gradient(#0E2236, #102A43); display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding: 56px 16px; align-content: start; }
+  .screen div { aspect-ratio: 1; border-radius: 22%; background: rgb(255 255 255 / .08); }
+  .screen img { width: 100%; border-radius: 22%; }
+  .note { font-size: 15px; color: var(--muted); max-width: 60ch; line-height: 1.6; margin: 0; }
+</style></head>
+<body>
+
+<section class="hero">
+  <img src="out/healthxp-logo-primary.svg" alt="HealthXP primary logo">
+  <div class="foot"><span>HealthXP brand identity</span><span>ManagerXP Private Limited, India</span></div>
+</section>
+
+<section>
+  <h2>The symbol</h2>
+  <div class="row" style="grid-template-columns: 1fr 1fr; align-items: center;">
+    <div class="tile sym-grid" style="min-height: 380px;"><img src="out/healthxp-symbol.svg" width="260" alt=""></div>
+    <div>
+      <p class="note" style="font-size:22px;color:var(--ink);line-height:1.45;margin-bottom:20px">A framework built around care.</p>
+      <p class="note">A hexagon, the shape of structure and connected systems, with a medical cross cut cleanly through it: healthcare held inside a dependable framework. The teal facet along the top edge is the technology layer over care, set apart by a thin channel. Drawn on a 64-unit grid with 5-unit corner radii, so it stays crisp from a 16px favicon to a hospital signboard.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Colour</h2>
+  <div class="row" style="grid-template-columns: repeat(4, 1fr);">
+    <div class="sw"><div style="background:#155EEF"></div><p><b>Deep medical blue</b>#155EEF, primary</p></div>
+    <div class="sw"><div style="background:#12B8A6"></div><p><b>Healthcare teal</b>#12B8A6, secondary</p></div>
+    <div class="sw"><div style="background:#102A43"></div><p><b>Midnight navy</b>#102A43, dark</p></div>
+    <div class="sw"><div style="background:#FFFFFF"></div><p><b>Pure white</b>#FFFFFF, background</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Logo versions</h2>
+  <div class="row" style="grid-template-columns: repeat(3, 1fr);">
+    <div class="tile"><img src="out/healthxp-logo-horizontal.svg" width="320" alt=""><small>Horizontal, full colour</small></div>
+    <div class="tile dark"><img src="out/healthxp-logo-horizontal-dark.svg" width="320" alt=""><small>Dark background</small></div>
+    <div class="tile blue"><img src="out/healthxp-logo-horizontal-white.svg" width="320" alt=""><small>Solid white</small></div>
+    <div class="tile"><img src="out/healthxp-logo-horizontal-black.svg" width="320" alt=""><small>Solid black</small></div>
+    <div class="tile soft"><img src="out/healthxp-logo-horizontal-mono.svg" width="320" alt=""><small>Single colour, navy</small></div>
+    <div class="tile"><img src="out/healthxp-logo-primary.svg" width="170" alt=""><small>Primary, stacked</small></div>
+  </div>
+</section>
+
+<section>
+  <h2>App icon and favicon</h2>
+  <div class="icons">
+    <figure><img class="r16" src="out/healthxp-app-icon.svg" width="180" alt="">App icon, dark</figure>
+    <figure><img class="r16" src="out/healthxp-app-icon-light.svg" width="180" style="box-shadow:0 0 0 1px var(--line)" alt="">App icon, light</figure>
+    <figure><img src="out/healthxp-symbol.svg" width="64" alt="">64px</figure>
+    <figure><img src="out/healthxp-symbol.svg" width="32" alt="">32px</figure>
+    <figure><img src="out/healthxp-symbol.svg" width="16" alt="">16px favicon</figure>
+  </div>
+</section>
+
+<section>
+  <h2>In use</h2>
+  <div class="row" style="grid-template-columns: 1.6fr 1fr; align-items: start;">
+    <div class="app">
+      <div class="topbar"><img src="out/healthxp-logo-horizontal-dark.svg" height="30" alt=""><span class="on" style="margin-left:24px">Dashboard</span><span>Patients</span><span>OPD</span><span>Billing</span></div>
+      <div class="appbody"><div class="kpi">Visits today<b>—</b></div><div class="kpi">Admissions<b>—</b></div><div class="kpi">Lab orders<b>—</b></div><div class="kpi">Unpaid bills<b>—</b></div></div>
+    </div>
+    <div class="phone"><div class="screen"><img src="out/healthxp-app-icon.svg" alt=""><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></div>
+  </div>
+  <div class="row" style="grid-template-columns: 1fr 1fr 1fr; margin-top: 28px; align-items: start;">
+    <div class="card" style="background:#fff;border:1px solid var(--line)"><img src="out/healthxp-logo-horizontal.svg" height="34" alt=""><p><b>hello@managerxp.com</b><br>+91 96795 49136<br>Banjara Hills, Hyderabad</p></div>
+    <div class="card" style="background:var(--navy);color:#fff;justify-content:center;align-items:center"><img src="out/healthxp-logo-primary.svg" height="0" alt="" style="display:none"><img src="out/healthxp-symbol-white.svg" width="74" alt=""></div>
+    <div class="rx"><header><img src="out/healthxp-logo-horizontal.svg" height="28" alt=""><p>Prescription<br>Patient name, UMR</p></header><div class="lines"><span class="sym">Rx</span><i style="width:80%"></i><i style="width:65%"></i><i style="width:72%"></i></div></div>
+  </div>
+</section>
+
+</body></html>

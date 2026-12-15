@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../utils/apiOrigin';
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import {
@@ -30,7 +31,7 @@ import {
 const MotionBox = motion(Box);
 const MotionCard = motion(Card);
 
-const IMG_BASE = (import.meta.env.VITE_API_URL || "http://localhost:6100/api").replace("/api", "");
+const IMG_BASE = (import.meta.env.VITE_API_URL || `${API_ORIGIN}/api`).replace("/api", "");
 
 const ComplaintDetail = () => {
   const { id }       = useParams();
@@ -187,7 +188,7 @@ const ComplaintDetail = () => {
       <Container maxW="1200px">
         {/* Header */}
         <MotionBox
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
@@ -243,7 +244,7 @@ const ComplaintDetail = () => {
                     borderRadius="full" 
                     bg={idx * 20 <= progressValue ? "blue.500" : "gray.200"} 
                   />
-                  <Text fontSize="xs" color={idx * 20 <= progressValue ? "blue.600" : "gray.400"}>
+                  <Text fontSize="sm" color={idx * 20 <= progressValue ? "blue.600" : "gray.400"}>
                     {stage}
                   </Text>
                 </Flex>
@@ -258,7 +259,7 @@ const ComplaintDetail = () => {
               <VStack spacing={6} align="stretch">
                 {/* Description */}
                 <MotionCard
-                  initial={{ opacity: 0, x: -20 }}
+                  initial={false}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.1 }}
                   bg={cardBg}
@@ -278,7 +279,7 @@ const ComplaintDetail = () => {
                 {/* Housekeeping Details */}
                 {complaint.area_type && (
                   <MotionCard
-                    initial={{ opacity: 0, x: -20 }}
+                    initial={false}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.2 }}
                     bg="orange.50"
@@ -293,22 +294,22 @@ const ComplaintDetail = () => {
                     </Flex>
                     <SimpleGrid columns={{ base: 1, md: 2 }} spacing={3}>
                       <Box>
-                        <Text fontSize="xs" color="orange.600" fontWeight="semibold">Area Type</Text>
+                        <Text fontSize="sm" color="orange.600" fontWeight="semibold">Area Type</Text>
                         <Text fontSize="sm">{complaint.area_type}</Text>
                       </Box>
                       <Box>
-                        <Text fontSize="xs" color="orange.600" fontWeight="semibold">Issue Type</Text>
+                        <Text fontSize="sm" color="orange.600" fontWeight="semibold">Issue Type</Text>
                         <Text fontSize="sm">{complaint.issue_type}</Text>
                       </Box>
                       <Box>
-                        <Text fontSize="xs" color="orange.600" fontWeight="semibold">Severity</Text>
+                        <Text fontSize="sm" color="orange.600" fontWeight="semibold">Severity</Text>
                         <Badge colorScheme={complaint.severity === "Infection Risk" ? "red" : "orange"}>
                           {complaint.severity}
                         </Badge>
                       </Box>
                       {complaint.location_description && (
                         <Box>
-                          <Text fontSize="xs" color="orange.600" fontWeight="semibold">Location</Text>
+                          <Text fontSize="sm" color="orange.600" fontWeight="semibold">Location</Text>
                           <Text fontSize="sm">{complaint.location_description}</Text>
                         </Box>
                       )}
@@ -319,7 +320,7 @@ const ComplaintDetail = () => {
                 {/* Attachments */}
                 {complaint.attachments?.length > 0 && (
                   <MotionCard
-                    initial={{ opacity: 0, x: -20 }}
+                    initial={false}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.3 }}
                     bg={cardBg}
@@ -335,7 +336,7 @@ const ComplaintDetail = () => {
                       {complaint.attachments.map((att, idx) => (
                         <MotionBox
                           key={att.attachment_id}
-                          initial={{ scale: 0.8, opacity: 0 }}
+                          initial={false}
                           animate={{ scale: 1, opacity: 1 }}
                           transition={{ delay: idx * 0.05 }}
                           cursor="pointer"
@@ -349,7 +350,7 @@ const ComplaintDetail = () => {
                             overflow="hidden"
                             border="1px solid"
                             borderColor={borderColor}
-                            _hover={{ transform: "translateY(-4px)", boxShadow: "md" }}
+                            _hover={{ boxShadow: "md" }}
                             transition="all 0.2s"
                           >
                             <Image
@@ -360,8 +361,8 @@ const ComplaintDetail = () => {
                               objectFit="cover"
                             />
                             <Box p={2}>
-                              <Text fontSize="xs" noOfLines={1}>{att.file_name}</Text>
-                              <Text fontSize="xs" color="gray.500">
+                              <Text fontSize="sm" noOfLines={1}>{att.file_name}</Text>
+                              <Text fontSize="sm" color="gray.500">
                                 {Math.round(att.file_size / 1024)} KB
                               </Text>
                             </Box>
@@ -374,7 +375,7 @@ const ComplaintDetail = () => {
 
                 {/* Comments Section */}
                 <MotionCard
-                  initial={{ opacity: 0, x: -20 }}
+                  initial={false}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.4 }}
                   bg={cardBg}
@@ -392,7 +393,7 @@ const ComplaintDetail = () => {
                       {complaint.comments?.map((c, idx) => (
                         <MotionBox
                           key={c.comment_id}
-                          initial={{ opacity: 0, y: 20 }}
+                          initial={false}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: idx * 0.05 }}
                           bg={hoverBg}
@@ -404,7 +405,7 @@ const ComplaintDetail = () => {
                               <Avatar size="xs" name={c.commenter_name} />
                               <Text fontWeight="medium" fontSize="sm">{c.commenter_name}</Text>
                             </HStack>
-                            <Text fontSize="xs" color="gray.500">
+                            <Text fontSize="sm" color="gray.500">
                               {new Date(c.created_at).toLocaleString()}
                             </Text>
                           </Flex>
@@ -447,7 +448,7 @@ const ComplaintDetail = () => {
               <VStack spacing={6} align="stretch" position="sticky" top="20px">
                 {/* Info Card */}
                 <MotionCard
-                  initial={{ opacity: 0, x: 20 }}
+                  initial={false}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.1 }}
                   bg={cardBg}
@@ -458,7 +459,7 @@ const ComplaintDetail = () => {
                   <Heading size="sm" mb={4}>Complaint Information</Heading>
                   <VStack align="stretch" spacing={3}>
                     <Box>
-                      <Text fontSize="xs" color="gray.500" mb={1}>Category</Text>
+                      <Text fontSize="sm" color="gray.500" mb={1}>Category</Text>
                       <Tag colorScheme="blue" borderRadius="full">
                         <TagLeftIcon as={FaTag} />
                         <TagLabel>{complaint.category}</TagLabel>
@@ -466,7 +467,7 @@ const ComplaintDetail = () => {
                     </Box>
 
                     <Box>
-                      <Text fontSize="xs" color="gray.500" mb={1}>Raised By</Text>
+                      <Text fontSize="sm" color="gray.500" mb={1}>Raised By</Text>
                       <HStack spacing={2}>
                         <Avatar size="xs" name={complaint.raised_by_name} />
                         <Text fontSize="sm">{complaint.raised_by_name}</Text>
@@ -474,7 +475,7 @@ const ComplaintDetail = () => {
                     </Box>
 
                     <Box>
-                      <Text fontSize="xs" color="gray.500" mb={1}>Assigned To</Text>
+                      <Text fontSize="sm" color="gray.500" mb={1}>Assigned To</Text>
                       {complaint.assigned_to_name ? (
                         <HStack spacing={2}>
                           <Avatar size="xs" name={complaint.assigned_to_name} />
@@ -486,7 +487,7 @@ const ComplaintDetail = () => {
                     </Box>
 
                     <Box>
-                      <Text fontSize="xs" color="gray.500" mb={1}>Created Date</Text>
+                      <Text fontSize="sm" color="gray.500" mb={1}>Created Date</Text>
                       <HStack spacing={2}>
                         <Icon as={FaCalendarAlt} color="gray.500" boxSize={3} />
                         <Text fontSize="sm">{new Date(complaint.created_at).toLocaleString()}</Text>
@@ -495,7 +496,7 @@ const ComplaintDetail = () => {
 
                     {complaint.resolved_at && (
                       <Box>
-                        <Text fontSize="xs" color="gray.500" mb={1}>Resolved Date</Text>
+                        <Text fontSize="sm" color="gray.500" mb={1}>Resolved Date</Text>
                         <HStack spacing={2}>
                           <Icon as={FaCheckCircle} color="green.500" boxSize={3} />
                           <Text fontSize="sm">{new Date(complaint.resolved_at).toLocaleString()}</Text>
@@ -505,7 +506,7 @@ const ComplaintDetail = () => {
 
                     {complaint.closed_at && (
                       <Box>
-                        <Text fontSize="xs" color="gray.500" mb={1}>Closed Date</Text>
+                        <Text fontSize="sm" color="gray.500" mb={1}>Closed Date</Text>
                         <HStack spacing={2}>
                           <Icon as={FaLock} color="gray.500" boxSize={3} />
                           <Text fontSize="sm">{new Date(complaint.closed_at).toLocaleString()}</Text>
@@ -525,7 +526,7 @@ const ComplaintDetail = () => {
                       onClick={() => handleStatusUpdate(nextStatus)}
                       leftIcon={nextStatus === "IN_PROGRESS" ? <FaClock /> : <FaCheckCircle />}
                       borderRadius="full"
-                      _hover={{ transform: "translateY(-2px)", boxShadow: "lg" }}
+                      _hover={{ boxShadow: "lg" }}
                       transition="all 0.2s"
                     >
                       Mark as {nextStatus.replace(/_/g, " ")}
@@ -536,7 +537,7 @@ const ComplaintDetail = () => {
                 {/* OTP Section */}
                 {complaint.status === "RESOLVED_PENDING_CONFIRMATION" && (
                   <MotionCard
-                    initial={{ opacity: 0, x: 20 }}
+                    initial={false}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.2 }}
                     bg="blue.50"
@@ -561,7 +562,7 @@ const ComplaintDetail = () => {
                         size="lg"
                         textAlign="center"
                         fontSize="lg"
-                        letterSpacing="wider"
+
                         borderRadius="full"
                       />
                       <HStack spacing={2}>
@@ -593,7 +594,7 @@ const ComplaintDetail = () => {
                 {/* Audit Log Accordion */}
                 {complaint.logs?.length > 0 && (
                   <MotionCard
-                    initial={{ opacity: 0, x: 20 }}
+                    initial={false}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.3 }}
                     bg={cardBg}
@@ -616,20 +617,20 @@ const ComplaintDetail = () => {
                               <Box key={l.log_id} p={2} bg={hoverBg} borderRadius="md">
                                 <Flex justify="space-between" mb={1}>
                                   <Badge colorScheme="blue">{l.action}</Badge>
-                                  <Text fontSize="xs" color="gray.500">
+                                  <Text fontSize="sm" color="gray.500">
                                     {new Date(l.created_at).toLocaleString()}
                                   </Text>
                                 </Flex>
                                 {l.old_status && (
-                                  <Text fontSize="xs">
+                                  <Text fontSize="sm">
                                     Status: {l.old_status} → {l.new_status}
                                   </Text>
                                 )}
-                                <Text fontSize="xs" color="gray.600">
+                                <Text fontSize="sm" color="gray.600">
                                   By: {l.performed_by_name}
                                 </Text>
                                 {l.notes && (
-                                  <Text fontSize="xs" color="gray.500" mt={1}>
+                                  <Text fontSize="sm" color="gray.500" mt={1}>
                                     Note: {l.notes}
                                   </Text>
                                 )}
@@ -649,7 +650,7 @@ const ComplaintDetail = () => {
 
       {/* Lightbox Modal */}
       <Modal isOpen={lightbox.isOpen} onClose={lightbox.onClose} size="xl" isCentered>
-        <ModalOverlay backdropFilter="blur(10px)" />
+        <ModalOverlay />
         <ModalContent bg="transparent" boxShadow="none" maxW="90vw">
           <ModalCloseButton color="white" zIndex={10} bg="blackAlpha.500" borderRadius="full" />
           <Image 

@@ -440,19 +440,10 @@ const AdminLeaveManagement = () => {
 
 // Stat Card Component
 const StatCard = ({ title, value, color, icon }) => (
-  <Card>
-    <CardBody>
-      <HStack justify="space-between">
-        <Stat>
-          <StatLabel>{title}</StatLabel>
-          <StatNumber color={color}>{value}</StatNumber>
-        </Stat>
-        <Box color={color} fontSize="2xl">
-          {icon}
-        </Box>
-      </HStack>
-    </CardBody>
-  </Card>
+  <div style={{ borderTop: "2px solid var(--hx-line)", padding: "10px 0 4px" }}>
+    <div style={{ fontSize: "13px", fontWeight: 600, color: "var(--hx-muted)" }}>{title}</div>
+    <div style={{ fontSize: "26px", fontWeight: 700, lineHeight: 1.2, color: "var(--hx-ink)", marginTop: "4px" }}>{value ?? "—"}</div>
+  </div>
 );
 
 // Leave Table Component

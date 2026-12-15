@@ -217,7 +217,7 @@ const EquipmentStatusTracker = () => {
         ...item, 
         status: newStatus,
         statusHistory: [
-          { status: newStatus, date: new Date().toISOString().split('T')[0], notes: 'Status updated' },
+          { status: newStatus, date: new Date().toLocaleDateString("en-CA"), notes: 'Status updated' },
           ...item.statusHistory
         ]
       } : item
@@ -490,20 +490,20 @@ const EquipmentStatusTracker = () => {
                     <Table variant="simple" size="sm">
                       <Thead>
                         <Tr>
-                          <Th px={2} py={2} fontSize="xs">Equipment</Th>
-                          <Th px={2} py={2} fontSize="xs">Department</Th>
-                          <Th px={2} py={2} fontSize="xs">Location</Th>
-                          <Th px={2} py={2} fontSize="xs">Last Maintenance</Th>
-                          <Th px={2} py={2} fontSize="xs">Status</Th>
-                          <Th px={2} py={2} fontSize="xs">Actions</Th>
+                          <Th px={2} py={2} fontSize="sm">Equipment</Th>
+                          <Th px={2} py={2} fontSize="sm">Department</Th>
+                          <Th px={2} py={2} fontSize="sm">Location</Th>
+                          <Th px={2} py={2} fontSize="sm">Last Maintenance</Th>
+                          <Th px={2} py={2} fontSize="sm">Status</Th>
+                          <Th px={2} py={2} fontSize="sm">Actions</Th>
                         </Tr>
                       </Thead>
                       <Tbody>
                         {filteredEquipment.map(item => (
                           <Tr key={item.id} _hover={{ bg: "gray.50" }}>
                             <Td px={2} py={3}>
-                              <Text fontWeight="medium" fontSize="xs">{item.name}</Text>
-                              <Text fontSize="xs" color="gray.600">{item.equipmentId} • {item.model}</Text>
+                              <Text fontWeight="medium" fontSize="sm">{item.name}</Text>
+                              <Text fontSize="sm" color="gray.600">{item.equipmentId}, {item.model}</Text>
                             </Td>
                             <Td px={2} py={3}>
                               <Tag size="sm" colorScheme="blue" borderRadius="full">
@@ -511,11 +511,11 @@ const EquipmentStatusTracker = () => {
                               </Tag>
                             </Td>
                             <Td px={2} py={3}>
-                              <Text fontSize="xs">{item.location}</Text>
+                              <Text fontSize="sm">{item.location}</Text>
                             </Td>
                             <Td px={2} py={3}>
-                              <Text fontSize="xs">{item.lastMaintenance}</Text>
-                              <Text fontSize="xs" color="gray.600">
+                              <Text fontSize="sm">{item.lastMaintenance}</Text>
+                              <Text fontSize="sm" color="gray.600">
                                 <Icon as={FiClock} mr={1} /> 
                                 Due {new Date(item.nextMaintenance).toLocaleDateString()}
                               </Text>
@@ -582,7 +582,7 @@ const EquipmentStatusTracker = () => {
                       <Flex key={item.id} justify="space-between" align="center" p={2} bg="orange.50" borderRadius="md">
                         <Box>
                           <Text fontSize="sm" fontWeight="medium">{item.name}</Text>
-                          <Text fontSize="xs">Due: {new Date(item.nextMaintenance).toLocaleDateString()}</Text>
+                          <Text fontSize="sm">Due: {new Date(item.nextMaintenance).toLocaleDateString()}</Text>
                         </Box>
                         <Badge colorScheme="orange">Maintenance Due</Badge>
                       </Flex>

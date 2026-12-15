@@ -73,7 +73,7 @@ export default function HospitalWorkspace({ children }) {
           path: "/monitoring-dashboard",
           label: "Monitoring",
         },
-        { tab_code: "8.2", path: "/opd-casesheets", label: "Case Sheet" },
+        { tab_code: "8.2", path: "/opd-casesheets", label: "Triage & Vitals" },
         { tab_code: "8.3", path: "/opd-consultation", label: "Examine" },
         { tab_code: "8.4", path: "/lab-reports", label: "Lab Reports" },
         { tab_code: "8.5", path: "/opd-prescriptions", label: "Prescriptions" },
@@ -443,7 +443,7 @@ export default function HospitalWorkspace({ children }) {
             tab_code: "MY_PLAN",
             path: "/my-plan",
             label: "My Plan",
-            section: "facility",
+            section: "plan",
           },
         ]
       : []),
@@ -473,6 +473,7 @@ export default function HospitalWorkspace({ children }) {
   const modules = filterItems(menuItems)
     .map(item => ({
       label: item.label,
+      section: item.section,
       hasChildren: Boolean(item.children),
       items: item.children || [item],
     }))

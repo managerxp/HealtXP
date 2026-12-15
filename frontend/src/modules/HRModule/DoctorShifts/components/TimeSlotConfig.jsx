@@ -168,7 +168,7 @@ const TimeSlot = ({
         {/* Sample slots preview */}
         {slotCount > 0 && sampleSlots.length > 0 && (
           <Box>
-            <Text fontSize="xs" color="gray.500" mb={1}>
+            <Text fontSize="sm" color="gray.500" mb={1}>
               Sample slots:
             </Text>
             <HStack spacing={2}>
@@ -191,7 +191,7 @@ const TimeSlot = ({
         )}
 
         {slotCount === 0 && (
-          <Text fontSize="xs" color="red.500">
+          <Text fontSize="sm" color="red.500">
             Please ensure "To Time" is after "From Time"
           </Text>
         )}

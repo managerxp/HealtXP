@@ -669,7 +669,7 @@ const LeaveCreditManagement = () => {
                                                                 </Text>
                                                             </Td>
                                                             <Td fontSize="sm">{history.credited_by || 'System'}</Td>
-                                                            <Td fontSize="xs">{formatDate(history.credited_at)}</Td>
+                                                            <Td fontSize="sm">{formatDate(history.credited_at)}</Td>
                                                         </Tr>
                                                     ))}
                                                 </Tbody>

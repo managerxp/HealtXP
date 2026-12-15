@@ -176,7 +176,7 @@ export default function PayrollPage() {
                 <Tr key={r.payroll_id}>
                   <Td>{i + 1}</Td>
                   <Td fontWeight="medium">{r.first_name} {r.last_name}</Td>
-                  <Td color="gray.600" fontSize="xs">{r.department || "—"}</Td>
+                  <Td color="gray.600" fontSize="sm">{r.department || "—"}</Td>
                   <Td isNumeric>{r.working_days}</Td>
                   <Td isNumeric>{r.present_days}</Td>
                   <Td isNumeric>₹{Number(r.basic).toLocaleString("en-IN")}</Td>

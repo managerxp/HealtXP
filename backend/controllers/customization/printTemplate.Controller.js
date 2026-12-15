@@ -13,12 +13,12 @@ export const getTableName = (docType) => {
 
 // Helper to build default template data
 const buildDefaultTemplate = (docType, hospitalInfo = {}) => {
-  const baseHospitalName = hospitalInfo.hospital_name || "City Care Multispeciality Hospital";
-  const baseTagline = "Excellence in Healthcare & Compassion";
-  const baseAddress = hospitalInfo.address || "123 Healthcare Boulevard, Medical District, City - 560001";
-  const baseContact = hospitalInfo.contact_number || "+91 98765 43210 / 080-23456789";
-  const baseEmail = hospitalInfo.email || "care@cityhospital.com";
-  const baseWebsite = "www.citycarehospital.org";
+  const baseHospitalName = hospitalInfo.hospital_name || "Hospital";
+  const baseTagline = "";
+  const baseAddress = hospitalInfo.address || "";
+  const baseContact = hospitalInfo.contact_number || "";
+  const baseEmail = hospitalInfo.email || "";
+  const baseWebsite = "";
   const baseLogo = hospitalInfo.logo_url || "";
 
   const initialLogos = baseLogo
@@ -44,8 +44,8 @@ const buildDefaultTemplate = (docType, hospitalInfo = {}) => {
     hospital_contact: baseContact,
     hospital_email: baseEmail,
     hospital_website: baseWebsite,
-    hospital_reg_no: "REG-HOSP-2024-9988",
-    hospital_gstin: "29AAAAA0000A1Z5",
+    hospital_reg_no: "",
+    hospital_gstin: "",
     header_custom_html: "",
     logos: initialLogos,
     badges: [],
@@ -102,7 +102,7 @@ const buildDefaultTemplate = (docType, hospitalInfo = {}) => {
       signatures: [
         {
           id: "sig-1",
-          title: "Dr. Rajesh K. Varma",
+          title: "",
           designation: "Consultant Pathologist",
           signature_url: "",
         },
@@ -120,8 +120,8 @@ const buildDefaultTemplate = (docType, hospitalInfo = {}) => {
       signatures: [
         {
           id: "sig-1",
-          title: "Dr. Arvind Ramesh",
-          designation: "General Medicine | Reg No: MCI-2018-7744",
+          title: "",
+          designation: "",
           signature_url: "",
         },
       ],
@@ -179,19 +179,19 @@ const buildDefaultTemplate = (docType, hospitalInfo = {}) => {
         show_follow_up: true,
         show_emergency_red_flags: true,
       },
-      footer_text: "This is an accredited hospital clinical discharge record. In case of emergency, contact the 24x7 Emergency Casualty Department.",
+      footer_text: "This is a hospital clinical discharge record. In case of emergency, contact the 24x7 Emergency Casualty Department.",
       terms_and_conditions: "1. Follow the prescribed discharge medication plan carefully.\n2. In case of acute warning symptoms (high fever, severe breathlessness, acute chest pain), report immediately to Emergency Casualty.\n3. Please bring this discharge summary and previous records during OPD follow-up consultations.",
       signatures: [
         {
           id: "sig-nurse",
           title: "Staff Nurse In-Charge",
-          designation: "IPD Ward Services | Registered Nurse",
+          designation: "IPD Ward Services",
           signature_url: "",
         },
         {
           id: "sig-doctor",
           title: "Attending Consultant Doctor",
-          designation: "Consultant Physician | Reg No: MCI-2018-7744",
+          designation: "Consultant Physician",
           signature_url: "",
         },
       ],
@@ -206,11 +206,11 @@ const buildDefaultTemplate = (docType, hospitalInfo = {}) => {
     footer_text: "This is a computer generated invoice and does not require physical signature.",
     terms_and_conditions: "1. Payment once made is non-refundable.\n2. Please retain this invoice for tax/insurance claims.",
     bank_details: {
-      bank_name: "State Bank of India",
-      account_no: "338829910022",
-      ifsc_code: "SBIN0001234",
-      branch: "Medical District Branch",
-      upi_id: "citycare@sbi",
+      bank_name: "",
+      account_no: "",
+      ifsc_code: "",
+      branch: "",
+      upi_id: "",
     },
     signatures: [
       {
@@ -1405,13 +1405,13 @@ export const getSamplePreviewData = async (req, res) => {
           {
             id: "sig-nurse",
             title: "Staff Nurse In-Charge",
-            designation: "IPD Ward Services | Registered Nurse",
+            designation: "IPD Ward Services",
             signature_url: "",
           },
           {
             id: "sig-doctor",
             title: "Dr. Arvind Ramesh",
-            designation: "Consultant Physician | Reg No: MCI-2018-7744",
+            designation: "Consultant Physician",
             signature_url: "",
           },
         ],

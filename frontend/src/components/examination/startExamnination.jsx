@@ -418,14 +418,14 @@ const StartExaminationPage = () => {
               <Heading size="md" color="gray.800" fontSize="lg" fontWeight="600">
                 {title}
               </Heading>
-              <Text fontSize="xs" color="gray.500">
+              <Text fontSize="sm" color="gray.500">
                 {getSectionDescription(title)}
               </Text>
             </VStack>
           </HStack>
           <HStack spacing={2}>
             {badge && (
-              <Badge colorScheme={badge.color} variant="subtle" fontSize="xs">
+              <Badge colorScheme={badge.color} variant="subtle" fontSize="sm">
                 {badge.text}
               </Badge>
             )}
@@ -525,7 +525,7 @@ const StartExaminationPage = () => {
               {casesheet.first_name} {casesheet.last_name}
             </Heading>
             <Text color="gray.600" fontSize="sm">
-              Patient ID: {casesheet.patient_id} • Registered since {new Date(casesheet.created_at).getFullYear()}
+              Patient ID: {casesheet.patient_id}, Registered since {new Date(casesheet.created_at).getFullYear()}
             </Text>
           </VStack>
         </Flex>
@@ -542,7 +542,7 @@ const StartExaminationPage = () => {
                 <Text fontSize="sm" color="gray.600">Age & Gender</Text>
               </HStack>
               <Text fontWeight="500" fontSize="md">
-                {new Date().getFullYear() - new Date(casesheet.date_of_birth).getFullYear()} yrs • {casesheet.gender}
+                {new Date().getFullYear() - new Date(casesheet.date_of_birth).getFullYear()} yrs, {casesheet.gender}
               </Text>
             </Box>
             
@@ -578,7 +578,7 @@ const StartExaminationPage = () => {
             bg="red.50" 
             p={3} 
             borderRadius="md" 
-            borderLeft="3px solid"
+            borderLeft="1px solid"
             borderColor="red.500"
           >
             <Text fontSize="sm" fontWeight="500" color="gray.800">
@@ -638,11 +638,11 @@ const StartExaminationPage = () => {
                     p={3}
                     bg="purple.50"
                     borderRadius="md"
-                    borderLeft="3px solid"
+                    borderLeft="1px solid"
                     borderColor="purple.500"
                   >
                     <HStack spacing={3} align="start">
-                      <Badge colorScheme="purple" fontSize="xs" px={2} py={1}>
+                      <Badge colorScheme="purple" fontSize="sm" px={2} py={1}>
                         {icd.icd_code}
                       </Badge>
                       <VStack align="start" spacing={1} flex="1">
@@ -650,7 +650,7 @@ const StartExaminationPage = () => {
                           {icd.condition_name}
                         </Text>
                         {icd.icd_category && (
-                          <Text fontSize="xs" color="gray.600">
+                          <Text fontSize="sm" color="gray.600">
                             Category: {icd.icd_category}
                           </Text>
                         )}
@@ -770,8 +770,8 @@ const StartExaminationPage = () => {
                 </VStack>
                 <Box w="200px">
                   <Flex justify="space-between" mb={1}>
-                    <Text fontSize="xs" color="gray.600">Progress</Text>
-                    <Text fontSize="xs" color="gray.600" fontWeight="600">60%</Text>
+                    <Text fontSize="sm" color="gray.600">Progress</Text>
+                    <Text fontSize="sm" color="gray.600" fontWeight="600">60%</Text>
                   </Flex>
                   <Box w="100%" h="2" bg="gray.200" borderRadius="full" overflow="hidden">
                     <Box w="60%" h="100%" bg={accentColor} borderRadius="full" />
@@ -837,7 +837,7 @@ const StartExaminationPage = () => {
                   fontSize="sm"
                   focusBorderColor={accentColor}
                 />
-                <Text fontSize="xs" color="gray.500" mt={2}>
+                <Text fontSize="sm" color="gray.500" mt={2}>
                   Include prescription medications, OTC drugs, supplements, and traditional remedies
                 </Text>
               </FormControl>
@@ -937,7 +937,7 @@ const StartExaminationPage = () => {
                   
                   <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} spacing={3}>
                     <FormControl>
-                      <FormLabel fontSize="xs" fontWeight="medium">Drug Name</FormLabel>
+                      <FormLabel fontSize="sm" fontWeight="medium">Drug Name</FormLabel>
                       <Input
                         defaultValue={med.name || ''}
                         onChange={(e) => updateMedication(index, 'name', e.target.value)}
@@ -949,7 +949,7 @@ const StartExaminationPage = () => {
                     </FormControl>
                     
                     <FormControl>
-                      <FormLabel fontSize="xs" fontWeight="medium">Dosage</FormLabel>
+                      <FormLabel fontSize="sm" fontWeight="medium">Dosage</FormLabel>
                       <Input
                         defaultValue={med.dosage || ''}
                         onChange={(e) => updateMedication(index, 'dosage', e.target.value)}
@@ -961,7 +961,7 @@ const StartExaminationPage = () => {
                     </FormControl>
                     
                     <FormControl>
-                      <FormLabel fontSize="xs" fontWeight="medium">Frequency</FormLabel>
+                      <FormLabel fontSize="sm" fontWeight="medium">Frequency</FormLabel>
                       <Select
                         defaultValue={med.frequency || ''}
                         onChange={(e) => updateMedication(index, 'frequency', e.target.value)}
@@ -979,7 +979,7 @@ const StartExaminationPage = () => {
                     </FormControl>
                     
                     <FormControl>
-                      <FormLabel fontSize="xs" fontWeight="medium">Route</FormLabel>
+                      <FormLabel fontSize="sm" fontWeight="medium">Route</FormLabel>
                       <Select
                         defaultValue={med.route || 'oral'}
                         onChange={(e) => updateMedication(index, 'route', e.target.value)}
@@ -996,7 +996,7 @@ const StartExaminationPage = () => {
                     </FormControl>
                     
                     <FormControl>
-                      <FormLabel fontSize="xs" fontWeight="medium">Duration</FormLabel>
+                      <FormLabel fontSize="sm" fontWeight="medium">Duration</FormLabel>
                       <Input
                         defaultValue={med.duration || ''}
                         onChange={(e) => updateMedication(index, 'duration', e.target.value)}
@@ -1008,7 +1008,7 @@ const StartExaminationPage = () => {
                     </FormControl>
                     
                     <FormControl>
-                      <FormLabel fontSize="xs" fontWeight="medium">Instructions</FormLabel>
+                      <FormLabel fontSize="sm" fontWeight="medium">Instructions</FormLabel>
                       <Input
                         defaultValue={med.instructions || ''}
                         onChange={(e) => updateMedication(index, 'instructions', e.target.value)}
@@ -1149,7 +1149,7 @@ const StartExaminationPage = () => {
                 <VStack spacing={3}>
                   <HStack spacing={3} w="full">
                     <FormControl flex={1}>
-                      <FormLabel fontSize="xs" fontWeight="medium">Search by code or condition</FormLabel>
+                      <FormLabel fontSize="sm" fontWeight="medium">Search by code or condition</FormLabel>
                       <Input
                         value={searchTerm}
                         onChange={(e) => handleSearchChange(e.target.value)}
@@ -1161,7 +1161,7 @@ const StartExaminationPage = () => {
                     </FormControl>
                     <Text fontSize="sm" color="gray.500" alignSelf="end" pb={1}>OR</Text>
                     <FormControl flex={1}>
-                      <FormLabel fontSize="xs" fontWeight="medium">Filter by category</FormLabel>
+                      <FormLabel fontSize="sm" fontWeight="medium">Filter by category</FormLabel>
                       <Select
                         value={selectedCategory}
                         onChange={(e) => handleCategoryChange(e.target.value)}
@@ -1198,7 +1198,7 @@ const StartExaminationPage = () => {
                                 <Text fontWeight="600" fontSize="sm" color="blue.600">
                                   {icd.icd_code}
                                 </Text>
-                                <Text fontSize="xs" color="gray.600" noOfLines={2}>
+                                <Text fontSize="sm" color="gray.600" noOfLines={2}>
                                   {icd.condition_name}
                                 </Text>
                                 {icd.icd_category && (
@@ -1226,7 +1226,7 @@ const StartExaminationPage = () => {
                   )}
                   
                   {searchTerm.length > 0 && searchTerm.length <= 2 && (
-                    <Text fontSize="xs" color="gray.500">
+                    <Text fontSize="sm" color="gray.500">
                       Type at least 3 characters to search
                     </Text>
                   )}

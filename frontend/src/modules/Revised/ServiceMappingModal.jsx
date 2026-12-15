@@ -51,7 +51,7 @@ const ServiceMappingModal = ({
   const userCurrency = user?.currency || user?.currency_code || "INR";
 
   const getTodayDateString = () => {
-    return new Date().toISOString().split("T")[0];
+    return new Date().toLocaleDateString("en-CA");
   };
 
   const formatDateForInput = (val) => {
@@ -558,7 +558,7 @@ const ServiceMappingModal = ({
       case "bed":
         return { icon: FaBed, color: "#16a34a", bg: "#f0fdf4" };
       case "meal":
-        return { icon: FaUtensils, color: "#ea580c", bg: "#fff7ed" };
+        return { icon: FaUtensils, color: "#C2410C", bg: "#fff7ed" };
       default:
         return { icon: FaLayerGroup, color: "#1a73e8", bg: "#e8f0fe" };
     }
@@ -568,7 +568,7 @@ const ServiceMappingModal = ({
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} isCentered size="xl">
-      <ModalOverlay bg="rgba(0,0,0,0.3)" backdropFilter="blur(4px)" />
+      <ModalOverlay bg="rgba(0,0,0,0.3)" />
 
       <ModalContent
         bg="white"
@@ -621,7 +621,7 @@ const ServiceMappingModal = ({
               <Badge
                 bg={mode === "create" ? "#e8f0fe" : "#fef3c7"}
                 color={mode === "create" ? "#1a73e8" : "#b45309"}
-                fontSize="10.5px"
+                fontSize="13px"
                 fontWeight="600"
                 px="7px"
                 py="2px"
@@ -630,7 +630,7 @@ const ServiceMappingModal = ({
                 {mode === "create" ? "New Mapping" : `ID: #${selectedMapping?.service_id || ""}`}
               </Badge>
             </Flex>
-            <Text fontSize="11.5px" color="#7f8c9b" lineHeight="1.3" mt="2px">
+            <Text fontSize="13px" color="var(--hx-muted)" lineHeight="1.3" mt="2px">
               Configure master reference links, billing price, and tax attributes
             </Text>
           </Box>
@@ -671,11 +671,11 @@ const ServiceMappingModal = ({
               border="1px solid #e2e8f0"
             >
               <Text
-                fontSize="10px"
+                fontSize="13px"
                 fontWeight="600"
                 color="#5f6b7a"
-                textTransform="uppercase"
-                letterSpacing="0.08em"
+
+
                 mb="12px"
               >
                 1. Service Classification & Reference Link
@@ -684,7 +684,7 @@ const ServiceMappingModal = ({
               <VStack spacing="12px" align="stretch">
                 {/* Service Type Selection */}
                 <FormControl isRequired>
-                  <FormLabel fontSize="12px" fontWeight="500" color="#2c3e50" mb="6px">
+                  <FormLabel fontSize="13px" fontWeight="500" color="var(--hx-ink-2)" mb="6px">
                     Service Type
                   </FormLabel>
                   <Select
@@ -692,7 +692,7 @@ const ServiceMappingModal = ({
                     value={formData.service_type}
                     onChange={handleServiceTypeChange}
                     isDisabled={mode === "edit"}
-                    fontSize="12.5px"
+                    fontSize="14px"
                     h="36px"
                     borderRadius="6px"
                     borderColor="#d0d5dd"
@@ -726,8 +726,8 @@ const ServiceMappingModal = ({
                         border="1px solid #e8ecf1"
                       >
                         <Flex align="center" gap="6px" mb="10px">
-                          <Icon as={FaBed} color="#16a34a" fontSize="12px" />
-                          <Text fontSize="11px" fontWeight="600" color="#166534" textTransform="uppercase" letterSpacing="0.04em">
+                          <Icon as={FaBed} color="var(--hxp-green-ink)" fontSize="13px" />
+                          <Text fontSize="13px" fontWeight="600" color="var(--hxp-green-ink)">
                             Locate Bed in Hospital Hierarchy
                           </Text>
                         </Flex>
@@ -735,19 +735,19 @@ const ServiceMappingModal = ({
                         <Grid templateColumns={{ base: "1fr", sm: "1fr 1fr" }} gap="10px">
                           {/* Building */}
                           <FormControl isRequired>
-                            <FormLabel fontSize="11px" fontWeight="500" color="#475569" mb="4px">
+                            <FormLabel fontSize="13px" fontWeight="500" color="var(--hx-ink-2)" mb="4px">
                               Building
                             </FormLabel>
                             {loadingBedHierarchy ? (
                               <Flex align="center" gap="6px" h="34px">
                                 <Spinner size="xs" color="#1a73e8" />
-                                <Text fontSize="11px" color="#7f8c9b">Loading buildings…</Text>
+                                <Text fontSize="13px" color="var(--hx-muted)">Loading buildings…</Text>
                               </Flex>
                             ) : (
                               <Select
                                 placeholder="Select building..."
                                 value={selectedBuilding}
-                                fontSize="12px"
+                                fontSize="13px"
                                 h="34px"
                                 borderRadius="6px"
                                 borderColor="#d0d5dd"
@@ -784,19 +784,19 @@ const ServiceMappingModal = ({
                           {/* Floor */}
                           {selectedBuilding && (
                             <FormControl isRequired>
-                              <FormLabel fontSize="11px" fontWeight="500" color="#475569" mb="4px">
+                              <FormLabel fontSize="13px" fontWeight="500" color="var(--hx-ink-2)" mb="4px">
                                 Floor
                               </FormLabel>
                               {loadingBedHierarchy ? (
                                 <Flex align="center" gap="6px" h="34px">
                                   <Spinner size="xs" color="#1a73e8" />
-                                  <Text fontSize="11px" color="#7f8c9b">Loading floors…</Text>
+                                  <Text fontSize="13px" color="var(--hx-muted)">Loading floors…</Text>
                                 </Flex>
                               ) : (
                                 <Select
                                   placeholder="Select floor..."
                                   value={selectedFloor}
-                                  fontSize="12px"
+                                  fontSize="13px"
                                   h="34px"
                                   borderRadius="6px"
                                   borderColor="#d0d5dd"
@@ -832,19 +832,19 @@ const ServiceMappingModal = ({
                           {/* Ward */}
                           {selectedFloor && (
                             <FormControl isRequired>
-                              <FormLabel fontSize="11px" fontWeight="500" color="#475569" mb="4px">
+                              <FormLabel fontSize="13px" fontWeight="500" color="var(--hx-ink-2)" mb="4px">
                                 Ward
                               </FormLabel>
                               {loadingBedHierarchy ? (
                                 <Flex align="center" gap="6px" h="34px">
                                   <Spinner size="xs" color="#1a73e8" />
-                                  <Text fontSize="11px" color="#7f8c9b">Loading wards…</Text>
+                                  <Text fontSize="13px" color="var(--hx-muted)">Loading wards…</Text>
                                 </Flex>
                               ) : (
                                 <Select
                                   placeholder="Select ward..."
                                   value={selectedWard}
-                                  fontSize="12px"
+                                  fontSize="13px"
                                   h="34px"
                                   borderRadius="6px"
                                   borderColor="#d0d5dd"
@@ -888,19 +888,19 @@ const ServiceMappingModal = ({
                           {/* Room (optional) */}
                           {selectedWard && rooms.length > 0 && (
                             <FormControl>
-                              <FormLabel fontSize="11px" fontWeight="500" color="#475569" mb="4px">
+                              <FormLabel fontSize="13px" fontWeight="500" color="var(--hx-ink-2)" mb="4px">
                                 Room (Optional)
                               </FormLabel>
                               {loadingBedHierarchy ? (
                                 <Flex align="center" gap="6px" h="34px">
                                   <Spinner size="xs" color="#1a73e8" />
-                                  <Text fontSize="11px" color="#7f8c9b">Loading rooms…</Text>
+                                  <Text fontSize="13px" color="var(--hx-muted)">Loading rooms…</Text>
                                 </Flex>
                               ) : (
                                 <Select
                                   placeholder="Select room..."
                                   value={selectedRoom}
-                                  fontSize="12px"
+                                  fontSize="13px"
                                   h="34px"
                                   borderRadius="6px"
                                   borderColor="#d0d5dd"
@@ -941,19 +941,19 @@ const ServiceMappingModal = ({
                           {/* Room Bed */}
                           {selectedRoom && (
                             <FormControl isRequired>
-                              <FormLabel fontSize="11px" fontWeight="500" color="#475569" mb="4px">
+                              <FormLabel fontSize="13px" fontWeight="500" color="var(--hx-ink-2)" mb="4px">
                                 Room Bed
                               </FormLabel>
                               {loadingBedHierarchy ? (
                                 <Flex align="center" gap="6px" h="34px">
                                   <Spinner size="xs" color="#1a73e8" />
-                                  <Text fontSize="11px" color="#7f8c9b">Loading beds…</Text>
+                                  <Text fontSize="13px" color="var(--hx-muted)">Loading beds…</Text>
                                 </Flex>
                               ) : (
                                 <Select
                                   placeholder="Select available bed..."
                                   value={formData.service_ref_id}
-                                  fontSize="12px"
+                                  fontSize="13px"
                                   h="34px"
                                   borderRadius="6px"
                                   borderColor="#d0d5dd"
@@ -985,19 +985,19 @@ const ServiceMappingModal = ({
                           {/* Ward Bed (no room) */}
                           {selectedWard && wardBeds.length > 0 && !selectedRoom && (
                             <FormControl>
-                              <FormLabel fontSize="11px" fontWeight="500" color="#475569" mb="4px">
+                              <FormLabel fontSize="13px" fontWeight="500" color="var(--hx-ink-2)" mb="4px">
                                 Ward Bed (No Room)
                               </FormLabel>
                               {loadingBedHierarchy ? (
                                 <Flex align="center" gap="6px" h="34px">
                                   <Spinner size="xs" color="#1a73e8" />
-                                  <Text fontSize="11px" color="#7f8c9b">Loading beds…</Text>
+                                  <Text fontSize="13px" color="var(--hx-muted)">Loading beds…</Text>
                                 </Flex>
                               ) : (
                                 <Select
                                   placeholder="Select available ward bed..."
                                   value={!selectedRoom ? formData.service_ref_id : ""}
-                                  fontSize="12px"
+                                  fontSize="13px"
                                   h="34px"
                                   borderRadius="6px"
                                   borderColor="#d0d5dd"
@@ -1031,20 +1031,20 @@ const ServiceMappingModal = ({
                       </Box>
                     ) : formData.service_type === "meal" ? (
                       <FormControl isRequired>
-                        <FormLabel fontSize="12px" fontWeight="500" color="#2c3e50" mb="6px">
+                        <FormLabel fontSize="13px" fontWeight="500" color="var(--hx-ink-2)" mb="6px">
                           Select Food / Meal Item
                         </FormLabel>
                         {loadingDietTypes ? (
                           <Flex align="center" gap="8px" h="36px" px="10px" bg="white" border="1px solid #d0d5dd" borderRadius="6px">
                             <Spinner size="xs" color="#1a73e8" />
-                            <Text fontSize="12px" color="#7f8c9b">Loading meal items…</Text>
+                            <Text fontSize="13px" color="var(--hx-muted)">Loading meal items…</Text>
                           </Flex>
                         ) : (
                           <Select
                             placeholder="Choose meal item..."
                             value={formData.service_ref_id}
                             onChange={handleDietTypeSelect}
-                            fontSize="12.5px"
+                            fontSize="14px"
                             h="36px"
                             borderRadius="6px"
                             borderColor="#d0d5dd"
@@ -1064,7 +1064,7 @@ const ServiceMappingModal = ({
                       </FormControl>
                     ) : (
                       <FormControl isRequired>
-                        <FormLabel fontSize="12px" fontWeight="500" color="#2c3e50" mb="6px">
+                        <FormLabel fontSize="13px" fontWeight="500" color="var(--hx-ink-2)" mb="6px">
                           Select{" "}
                           {serviceTypes.find((t) => t.value === formData.service_type)?.label ||
                             "Reference Item"}
@@ -1072,7 +1072,7 @@ const ServiceMappingModal = ({
                         {loadingRefItems ? (
                           <Flex align="center" gap="8px" h="36px" px="10px" bg="white" border="1px solid #d0d5dd" borderRadius="6px">
                             <Spinner size="xs" color="#1a73e8" />
-                            <Text fontSize="12px" color="#7f8c9b">
+                            <Text fontSize="13px" color="var(--hx-muted)">
                               Loading available items…
                             </Text>
                           </Flex>
@@ -1084,7 +1084,7 @@ const ServiceMappingModal = ({
                             }...`}
                             value={formData.service_ref_id}
                             onChange={handleRefItemSelect}
-                            fontSize="12.5px"
+                            fontSize="14px"
                             h="36px"
                             borderRadius="6px"
                             borderColor="#d0d5dd"
@@ -1119,18 +1119,18 @@ const ServiceMappingModal = ({
                   >
                     <Flex justify="space-between" align="center" mb="6px">
                       <HStack spacing="6px">
-                        <Icon as={FaFlask} color="#1a73e8" fontSize="12px" />
-                        <Text fontSize="12px" fontWeight="600" color="#1e40af">
+                        <Icon as={FaFlask} color="var(--hx-accent)" fontSize="13px" />
+                        <Text fontSize="13px" fontWeight="600" color="var(--hx-accent-ink)">
                           {selectedRefItem.test_name}
                         </Text>
                       </HStack>
-                      <Badge colorScheme="blue" fontSize="10px" px="6px" py="1px" borderRadius="4px">
+                      <Badge colorScheme="blue" fontSize="13px" px="6px" py="1px" borderRadius="4px">
                         Test #{selectedRefItem.test_id}
                       </Badge>
                     </Flex>
                     {selectedRefItem.parameters && selectedRefItem.parameters.length > 0 && (
                       <Box pt="6px" borderTop="1px dashed #bfdbfe">
-                        <Text fontSize="10.5px" fontWeight="600" color="#3b82f6" mb="4px">
+                        <Text fontSize="13px" fontWeight="600" color="var(--hx-accent)" mb="4px">
                           Parameters:
                         </Text>
                         <Flex wrap="wrap" gap="4px">
@@ -1140,7 +1140,7 @@ const ServiceMappingModal = ({
                               bg="white"
                               border="1px solid #dbeafe"
                               color="#1d4ed8"
-                              fontSize="10px"
+                              fontSize="13px"
                               fontWeight="500"
                               px="6px"
                               py="1px"
@@ -1150,7 +1150,7 @@ const ServiceMappingModal = ({
                             </Badge>
                           ))}
                           {selectedRefItem.parameters.length > 4 && (
-                            <Text fontSize="10.5px" color="#60a5fa" alignSelf="center">
+                            <Text fontSize="13px" color="#60a5fa" alignSelf="center">
                               +{selectedRefItem.parameters.length - 4} more
                             </Text>
                           )}
@@ -1170,29 +1170,29 @@ const ServiceMappingModal = ({
                   >
                     <Flex justify="space-between" align="center" mb="6px">
                       <HStack spacing="6px">
-                        <Icon as={FaUtensils} color="#16a34a" fontSize="12px" />
-                        <Text fontSize="12px" fontWeight="600" color="#166534">
+                        <Icon as={FaUtensils} color="var(--hxp-green-ink)" fontSize="13px" />
+                        <Text fontSize="13px" fontWeight="600" color="var(--hxp-green-ink)">
                           {selectedDietType.item_name}
                         </Text>
                       </HStack>
                       <HStack spacing="6px">
                         {selectedDietType.category && (
-                          <Badge colorScheme="green" fontSize="10px" px="6px" py="1px" borderRadius="4px">
+                          <Badge colorScheme="green" fontSize="13px" px="6px" py="1px" borderRadius="4px">
                             {selectedDietType.category}
                           </Badge>
                         )}
-                        <Badge bg="#dcfce7" color="#15803d" fontSize="10px" px="6px" py="1px" borderRadius="4px">
+                        <Badge bg="var(--hx-success-soft)" color="var(--hxp-green-ink)" fontSize="13px" px="6px" py="1px" borderRadius="4px">
                           #{selectedDietType.food_item_id}
                         </Badge>
                       </HStack>
                     </Flex>
                     {selectedDietType.calorie_range && (
-                      <Text fontSize="11px" color="#15803d" mb="4px">
+                      <Text fontSize="13px" color="var(--hxp-green-ink)" mb="4px">
                         Calories: <b>{selectedDietType.calorie_range}</b>
                       </Text>
                     )}
                     {selectedDietType.description && (
-                      <Text fontSize="11px" color="#475569">
+                      <Text fontSize="13px" color="var(--hx-ink-2)">
                         {selectedDietType.description}
                       </Text>
                     )}
@@ -1209,11 +1209,11 @@ const ServiceMappingModal = ({
               border="1px solid #e2e8f0"
             >
               <Text
-                fontSize="10px"
+                fontSize="13px"
                 fontWeight="600"
                 color="#5f6b7a"
-                textTransform="uppercase"
-                letterSpacing="0.08em"
+
+
                 mb="12px"
               >
                 2. Billing Service Identity
@@ -1221,14 +1221,14 @@ const ServiceMappingModal = ({
 
               <Grid templateColumns={{ base: "1fr", sm: "3fr 1.2fr" }} gap="12px">
                 <FormControl isRequired>
-                  <FormLabel fontSize="12px" fontWeight="500" color="#2c3e50" mb="6px">
+                  <FormLabel fontSize="13px" fontWeight="500" color="var(--hx-ink-2)" mb="6px">
                     Service Name
                   </FormLabel>
                   <Input
                     value={formData.service_name}
                     onChange={(e) => handleInputChange("service_name", e.target.value)}
                     placeholder="Enter service name..."
-                    fontSize="12.5px"
+                    fontSize="14px"
                     h="36px"
                     borderRadius="6px"
                     borderColor="#d0d5dd"
@@ -1238,7 +1238,7 @@ const ServiceMappingModal = ({
                 </FormControl>
 
                 <FormControl isRequired>
-                  <FormLabel fontSize="12px" fontWeight="500" color="#2c3e50" mb="6px">
+                  <FormLabel fontSize="13px" fontWeight="500" color="var(--hx-ink-2)" mb="6px">
                     Ref ID
                   </FormLabel>
                   <Input
@@ -1246,7 +1246,7 @@ const ServiceMappingModal = ({
                     cursor="not-allowed"
                     value={formData.service_ref_id}
                     placeholder="ID"
-                    fontSize="12.5px"
+                    fontSize="14px"
                     h="36px"
                     borderRadius="6px"
                     borderColor="#e8ecf1"
@@ -1266,11 +1266,11 @@ const ServiceMappingModal = ({
               border="1px solid #e2e8f0"
             >
               <Text
-                fontSize="10px"
+                fontSize="13px"
                 fontWeight="600"
                 color="#5f6b7a"
-                textTransform="uppercase"
-                letterSpacing="0.08em"
+
+
                 mb="12px"
               >
                 3. Pricing & Applicable Tax
@@ -1278,13 +1278,13 @@ const ServiceMappingModal = ({
 
               <Grid templateColumns={{ base: "1fr", sm: "1fr 1fr" }} gap="12px">
                 <FormControl isRequired>
-                  <FormLabel fontSize="12px" fontWeight="500" color="#2c3e50" mb="6px">
+                  <FormLabel fontSize="13px" fontWeight="500" color="var(--hx-ink-2)" mb="6px">
                     Price ({userCurrency})
                   </FormLabel>
                   <InputGroup>
                     <InputLeftAddon
                       h="36px"
-                      fontSize="12px"
+                      fontSize="13px"
                       fontWeight="600"
                       bg="#f8fafc"
                       color="#475569"
@@ -1299,7 +1299,7 @@ const ServiceMappingModal = ({
                       placeholder="0.00"
                       value={formData.price}
                       onChange={(e) => handleInputChange("price", e.target.value)}
-                      fontSize="12.5px"
+                      fontSize="14px"
                       h="36px"
                       borderRadius="0 6px 6px 0"
                       borderColor="#d0d5dd"
@@ -1310,13 +1310,13 @@ const ServiceMappingModal = ({
                 </FormControl>
 
                 <FormControl>
-                  <FormLabel fontSize="12px" fontWeight="500" color="#2c3e50" mb="6px">
+                  <FormLabel fontSize="13px" fontWeight="500" color="var(--hx-ink-2)" mb="6px">
                     Tax Category (Optional)
                   </FormLabel>
                   {loadingTaxes ? (
                     <Flex align="center" gap="6px" h="36px" px="10px" bg="white" border="1px solid #d0d5dd" borderRadius="6px">
                       <Spinner size="xs" color="#1a73e8" />
-                      <Text fontSize="12px" color="#7f8c9b">Loading taxes…</Text>
+                      <Text fontSize="13px" color="var(--hx-muted)">Loading taxes…</Text>
                     </Flex>
                   ) : (
                     <Select
@@ -1328,7 +1328,7 @@ const ServiceMappingModal = ({
                           e.target.value ? parseInt(e.target.value) : null
                         )
                       }
-                      fontSize="12.5px"
+                      fontSize="14px"
                       h="36px"
                       borderRadius="6px"
                       borderColor="#d0d5dd"
@@ -1354,11 +1354,11 @@ const ServiceMappingModal = ({
               border="1px solid #e2e8f0"
             >
               <Text
-                fontSize="10px"
+                fontSize="13px"
                 fontWeight="600"
                 color="#5f6b7a"
-                textTransform="uppercase"
-                letterSpacing="0.08em"
+
+
                 mb="12px"
               >
                 4. Validity & Availability
@@ -1366,14 +1366,14 @@ const ServiceMappingModal = ({
 
               <Grid templateColumns={{ base: "1fr", sm: "1fr 1fr auto" }} gap="12px" alignItems="flex-end">
                 <FormControl isRequired>
-                  <FormLabel fontSize="12px" fontWeight="500" color="#2c3e50" mb="6px">
+                  <FormLabel fontSize="13px" fontWeight="500" color="var(--hx-ink-2)" mb="6px">
                     Valid From
                   </FormLabel>
                   <Input
                     type="date"
                     value={formData.valid_from}
                     onChange={(e) => handleInputChange("valid_from", e.target.value)}
-                    fontSize="12.5px"
+                    fontSize="14px"
                     h="36px"
                     borderRadius="6px"
                     borderColor="#d0d5dd"
@@ -1383,7 +1383,7 @@ const ServiceMappingModal = ({
                 </FormControl>
 
                 <FormControl>
-                  <FormLabel fontSize="12px" fontWeight="500" color="#2c3e50" mb="6px">
+                  <FormLabel fontSize="13px" fontWeight="500" color="var(--hx-ink-2)" mb="6px">
                     Valid To (Optional)
                   </FormLabel>
                   <Input
@@ -1391,7 +1391,7 @@ const ServiceMappingModal = ({
                     min={formData.valid_from || undefined}
                     value={formData.valid_to}
                     onChange={(e) => handleInputChange("valid_to", e.target.value)}
-                    fontSize="12.5px"
+                    fontSize="14px"
                     h="36px"
                     borderRadius="6px"
                     borderColor="#d0d5dd"
@@ -1425,7 +1425,7 @@ const ServiceMappingModal = ({
                       bg={formData.is_active ? "#16a34a" : "#94a3b8"}
                     />
                     <Text
-                      fontSize="11.5px"
+                      fontSize="13px"
                       fontWeight="500"
                       color={formData.is_active ? "#15803d" : "#64748b"}
                     >
@@ -1448,7 +1448,7 @@ const ServiceMappingModal = ({
           bg="#fafbfc"
           flexShrink={0}
         >
-          <Text fontSize="11px" color="#7f8c9b">
+          <Text fontSize="13px" color="var(--hx-muted)">
             Currency: <b style={{ color: "#2c3e50" }}>{userCurrency}</b> (Auth Context)
           </Text>
 
@@ -1460,7 +1460,7 @@ const ServiceMappingModal = ({
               h="32px"
               px="16px"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               fontWeight="500"
               borderColor="#d0d5dd"
               color="#5f6b7a"
@@ -1476,7 +1476,7 @@ const ServiceMappingModal = ({
               h="32px"
               px="18px"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               fontWeight="500"
               _hover={{ bg: "#1557b0" }}
               _active={{ bg: "#0d47a1" }}
@@ -1484,9 +1484,9 @@ const ServiceMappingModal = ({
               isLoading={isSubmitting}
               leftIcon={
                 mode === "create" ? (
-                  <FaPlus fontSize="10px" />
+                  <FaPlus fontSize="13px" />
                 ) : (
-                  <FaEdit fontSize="10px" />
+                  <FaEdit fontSize="13px" />
                 )
               }
               transition="background 0.1s"

@@ -41,14 +41,14 @@ const CheckedInPatientsTab = ({
     if (daysRemaining === null) return null;
     let bg = '', color = '', text = '';
     
-    if (daysRemaining < 0) { bg = '#fef2f2'; color = '#dc2626'; text = 'Expired'; }
-    else if (daysRemaining === 0) { bg = '#fff7ed'; color = '#ea580c'; text = 'Expires Today'; }
-    else if (daysRemaining <= 3) { bg = '#fffbeb'; color = '#d97706'; text = 'Expiring Soon'; }
+    if (daysRemaining < 0) { bg = '#fef2f2'; color = '#B91C1C'; text = 'Expired'; }
+    else if (daysRemaining === 0) { bg = '#fff7ed'; color = '#C2410C'; text = 'Expires Today'; }
+    else if (daysRemaining <= 3) { bg = '#fffbeb'; color = '#92400E'; text = 'Expiring Soon'; }
     else { bg = '#f0fdf4'; color = '#166534'; text = 'Active'; }
     
     return (
       <Flex bg={bg} borderRadius="4px" px="8px" py="4px" display="inline-flex">
-        <Text fontSize="11px" fontWeight="500" color={color}>{text}</Text>
+        <Text fontSize="13px" fontWeight="500" color={color}>{text}</Text>
       </Flex>
     );
   };
@@ -136,7 +136,7 @@ const CheckedInPatientsTab = ({
         <Heading fontSize="14px" fontWeight="600" color="#161616">Active Visits</Heading>
         {activeVisits && activeVisits.length > 0 && (
           <Flex bg="#f0fdf4" borderRadius="6px" px="10px" py="6px" align="center">
-            <Text fontSize="12px" fontWeight="600" color="#166534">{activeVisits.length} Active</Text>
+            <Text fontSize="13px" fontWeight="600" color="var(--hxp-green-ink)">{activeVisits.length} Active</Text>
           </Flex>
         )}
       </Flex>
@@ -145,19 +145,19 @@ const CheckedInPatientsTab = ({
         {isLoading ? (
           <Flex py="80px" justify="center" align="center" flexDirection="column">
             <Spinner size="xl" color="#111111" thickness="4px" />
-            <Text mt="16px" fontSize="12px" color="#969696">Loading active visits...</Text>
+            <Text mt="16px" fontSize="13px" color="var(--hx-muted)">Loading active visits...</Text>
           </Flex>
         ) : (
           <>
             <Table variant="simple" size="sm">
               <Thead bg="#fafbfc">
                 <Tr>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Patient Info</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Visit Details</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Valid Until</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Department</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Status</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="center">Action</Th>
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Patient Info</Th>
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Visit Details</Th>
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Valid Until</Th>
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Department</Th>
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Status</Th>
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" textAlign="center">Action</Th>
                 </Tr>
               </Thead>
               <Tbody>
@@ -176,28 +176,28 @@ const CheckedInPatientsTab = ({
                             color="#111111"
                           />
                           <Box>
-                            <Text fontSize="12px" fontWeight="600" color="#161616">
+                            <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                               {item.patient_name || getCheckedInPatientName(item)}
                             </Text>
-                            <Text fontSize="11px" color="#b0b8c4">
-                              UMR: {item.umr_no || 'N/A'} • ID: {item.patient_id}
+                            <Text fontSize="13px" color="var(--hx-placeholder)">
+                              UMR: {item.umr_no || 'N/A'}, ID: {item.patient_id}
                             </Text>
                           </Box>
                         </HStack>
                       </Td>
                       <Td>
                         <VStack align="start" spacing="4px">
-                          <Text fontSize="12px" fontWeight="500" color="#161616">
+                          <Text fontSize="13px" fontWeight="500" color="var(--hx-ink)">
                             Visit ID: {item.visit_id || item.id}
                           </Text>
                           {item.chief_complaint && (
-                            <Text fontSize="11px" color="#969696">
+                            <Text fontSize="13px" color="var(--hx-muted)">
                               CC: {item.chief_complaint}
                             </Text>
                           )}
                           <HStack spacing="4px">
                             <Clock size={10} color="#b0b8c4" />
-                            <Text fontSize="11px" color="#969696">
+                            <Text fontSize="13px" color="var(--hx-muted)">
                               {formatDateTime(item.visit_date || item.created_at)}
                             </Text>
                           </HStack>
@@ -207,11 +207,11 @@ const CheckedInPatientsTab = ({
                         <VStack align="start" spacing="4px">
                           {item.valid_date ? (
                             <>
-                              <Text fontSize="12px" fontWeight="500" color="#161616">
+                              <Text fontSize="13px" fontWeight="500" color="var(--hx-ink)">
                                 {formatDate(item.valid_date)}
                               </Text>
                               {daysRemaining !== null && (
-                                <Text fontSize="11px" color={daysRemaining <= 3 ? '#ea580c' : '#b0b8c4'}>
+                                <Text fontSize="13px" color={daysRemaining <= 3 ? 'var(--hx-warning-ink)' : 'var(--hx-placeholder)'}>
                                   {daysRemaining > 0 
                                     ? `${daysRemaining} days remaining` 
                                     : daysRemaining === 0 
@@ -221,16 +221,16 @@ const CheckedInPatientsTab = ({
                               )}
                             </>
                           ) : (
-                            <Text fontSize="12px" color="#b0b8c4">N/A</Text>
+                            <Text fontSize="13px" color="var(--hx-placeholder)">N/A</Text>
                           )}
                         </VStack>
                       </Td>
                       <Td>
-                        <Text fontSize="12px" fontWeight="500" color="#161616">
+                        <Text fontSize="13px" fontWeight="500" color="var(--hx-ink)">
                           {item.department || 'N/A'}
                         </Text>
                         {item.doctor && (
-                          <Text fontSize="11px" color="#b0b8c4">
+                          <Text fontSize="13px" color="var(--hx-placeholder)">
                             Dr. {item.doctor}
                           </Text>
                         )}
@@ -241,19 +241,19 @@ const CheckedInPatientsTab = ({
                             getStatusBadge(daysRemaining)
                           ) : (
                             <Flex bg="#F0EEFE" borderRadius="4px" px="8px" py="4px" display="inline-flex">
-                              <Text fontSize="11px" fontWeight="500" color="#111111">Checked In</Text>
+                              <Text fontSize="13px" fontWeight="500" color="var(--hx-ink)">Checked In</Text>
                             </Flex>
                           )}
                           {item.queue_stage === 'nurse_queue' && (
                             <Flex bg="#FFFBEB" borderRadius="4px" px="7px" py="2px" display="inline-flex">
-                              <Text fontSize="10px" fontWeight="600" color="#B45309">
+                              <Text fontSize="13px" fontWeight="600" color="var(--hx-warning-ink)">
                                 Nurse Queue {item.nurse_queue_no ? `N-${String(item.nurse_queue_no).padStart(2, '0')}` : ''}
                               </Text>
                             </Flex>
                           )}
                           {item.queue_stage === 'doctor_queue' && item.doctor_queue_no && (
                             <Flex bg="#EAF9E7" borderRadius="4px" px="7px" py="2px" display="inline-flex">
-                              <Text fontSize="10px" fontWeight="600" color="#166534">
+                              <Text fontSize="13px" fontWeight="600" color="var(--hxp-green-ink)">
                                 Doctor Queue D-{String(item.doctor_queue_no).padStart(2, '0')}
                               </Text>
                             </Flex>
@@ -270,7 +270,7 @@ const CheckedInPatientsTab = ({
                                 h="28px"
                                 px="10px"
                                 borderRadius="6px"
-                                fontSize="11px"
+                                fontSize="13px"
                                 fontWeight="500"
                                 bg="#166534"
                                 color="white"
@@ -286,7 +286,7 @@ const CheckedInPatientsTab = ({
                                 h="28px"
                                 px="10px"
                                 borderRadius="6px"
-                                fontSize="11px"
+                                fontSize="13px"
                                 fontWeight="500"
                                 bg="#111111"
                                 color="white"
@@ -300,11 +300,11 @@ const CheckedInPatientsTab = ({
                           )}
                           {item.qr_code_value && !isActiveVisit && (
                             <Flex bg="#f5f3ff" borderRadius="4px" px="8px" py="4px" display="inline-flex">
-                              <Text fontSize="11px" fontWeight="500" color="#4A3FD1">QR: {item.qr_code_value}</Text>
+                              <Text fontSize="13px" fontWeight="500" color="var(--hx-accent-ink)">QR: {item.qr_code_value}</Text>
                             </Flex>
                           )}
                           {!isActiveVisit && !item.qr_code_value && (
-                            <Text fontSize="11px" color="#b0b8c4">—</Text>
+                            <Text fontSize="13px" color="var(--hx-placeholder)">—</Text>
                           )}
                         </HStack>
                       </Td>
@@ -317,8 +317,8 @@ const CheckedInPatientsTab = ({
             {displayData.length === 0 && (
               <Flex py="80px" justify="center" align="center" flexDirection="column" bg="#F1F1F1">
                 <Users size={24} color="#b0b8c4" />
-                <Text mt="12px" fontSize="13px" color="#969696" fontWeight="500">No active visits</Text>
-                <Text mt="4px" fontSize="11px" color="#b0b8c4">Active visits will appear here</Text>
+                <Text mt="12px" fontSize="13px" color="#6B6B75" fontWeight="500">No active visits</Text>
+                <Text mt="4px" fontSize="13px" color="var(--hx-placeholder)">Active visits will appear here</Text>
               </Flex>
             )}
           </>

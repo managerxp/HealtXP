@@ -63,7 +63,7 @@ const EquipmentMapping = () => {
     equipment: '',
     room: '',
     bed: '',
-    assignmentDate: new Date().toISOString().split('T')[0],
+    assignmentDate: new Date().toLocaleDateString("en-CA"),
     notes: '',
     status: 'Active'
   });
@@ -187,7 +187,7 @@ const EquipmentMapping = () => {
       equipment: '',
       room: '',
       bed: '',
-      assignmentDate: new Date().toISOString().split('T')[0],
+      assignmentDate: new Date().toLocaleDateString("en-CA"),
       notes: '',
       status: 'Active'
     });
@@ -449,24 +449,24 @@ const EquipmentMapping = () => {
                     <Table variant="simple" size="sm">
                       <Thead>
                         <Tr>
-                          <Th px={2} py={2} fontSize="xs">Equipment</Th>
-                          <Th px={2} py={2} fontSize="xs">Room</Th>
-                          <Th px={2} py={2} fontSize="xs">Bed</Th>
-                          <Th px={2} py={2} fontSize="xs">Assigned</Th>
-                          <Th px={2} py={2} fontSize="xs">Status</Th>
-                          <Th px={2} py={2} fontSize="xs">Actions</Th>
+                          <Th px={2} py={2} fontSize="sm">Equipment</Th>
+                          <Th px={2} py={2} fontSize="sm">Room</Th>
+                          <Th px={2} py={2} fontSize="sm">Bed</Th>
+                          <Th px={2} py={2} fontSize="sm">Assigned</Th>
+                          <Th px={2} py={2} fontSize="sm">Status</Th>
+                          <Th px={2} py={2} fontSize="sm">Actions</Th>
                         </Tr>
                       </Thead>
                       <Tbody>
                         {filteredMappings.map(mapping => (
                           <Tr key={mapping.id} _hover={{ bg: "gray.50" }}>
                             <Td px={2} py={3}>
-                              <Text fontWeight="medium" fontSize="xs">{mapping.equipment.name}</Text>
-                              <Text fontSize="xs" color="gray.600">{mapping.equipment.category}</Text>
+                              <Text fontWeight="medium" fontSize="sm">{mapping.equipment.name}</Text>
+                              <Text fontSize="sm" color="gray.600">{mapping.equipment.category}</Text>
                             </Td>
                             <Td px={2} py={3}>
-                              <Text fontSize="xs">Room {mapping.room.number}</Text>
-                              <Text fontSize="xs" color="gray.600">{mapping.room.department}</Text>
+                              <Text fontSize="sm">Room {mapping.room.number}</Text>
+                              <Text fontSize="sm" color="gray.600">{mapping.room.department}</Text>
                             </Td>
                             <Td px={2} py={3}>
                               <Tag size="sm" colorScheme="blue" borderRadius="full">
@@ -474,12 +474,12 @@ const EquipmentMapping = () => {
                               </Tag>
                             </Td>
                             <Td px={2} py={3}>
-                              <Text fontSize="xs">{mapping.assignedDate}</Text>
+                              <Text fontSize="sm">{mapping.assignedDate}</Text>
                             </Td>
                             <Td px={2} py={3}>
                               <Badge 
                                 colorScheme={getStatusColor(mapping.status)} 
-                                fontSize="2xs" 
+                                fontSize="sm" 
                                 px={2}
                                 py={1}
                                 borderRadius="md"
@@ -543,7 +543,7 @@ const EquipmentMapping = () => {
                     return (
                       <Box key={dept} p={3} bg="gray.50" borderRadius="md">
                         <Text fontSize="sm" fontWeight="bold">{dept}</Text>
-                        <Text fontSize="xs" color="gray.600">
+                        <Text fontSize="sm" color="gray.600">
                           {activeMappings.length} active of {deptMappings.length} total
                         </Text>
                       </Box>

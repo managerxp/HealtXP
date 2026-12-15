@@ -286,7 +286,7 @@ const CategoryMasterPage = () => {
 
       {/* ADD / EDIT MODAL */}
       <Modal isOpen={modal.isOpen} onClose={modal.onClose} isCentered size="lg">
-        <ModalOverlay bg="blackAlpha.300" backdropFilter="blur(3px)" />
+        <ModalOverlay bg="blackAlpha.300" />
         <ModalContent borderRadius="lg">
           <ModalHeader>{editId ? "Edit Category" : "Add Category"}</ModalHeader>
           <ModalCloseButton />

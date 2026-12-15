@@ -365,7 +365,7 @@ const AssetDisposalRequest = () => {
                                         )}
                                         value={assetOptions.find(option => option.value === form.asset_id) || null}
                                     />
-                                    <Text fontSize="xs" color="gray.500" mt={1}>
+                                    <Text fontSize="sm" color="gray.500" mt={1}>
                                         Select the asset you want to dispose
                                     </Text>
                                 </FormControl>
@@ -392,7 +392,7 @@ const AssetDisposalRequest = () => {
                                         }}
                                         value={DISPOSAL_TYPE_OPTIONS.find(option => option.value === form.disposal_type) || null}
                                     />
-                                    <Text fontSize="xs" color="gray.500" mt={1}>
+                                    <Text fontSize="sm" color="gray.500" mt={1}>
                                         How do you want to dispose this asset?
                                     </Text>
                                 </FormControl>
@@ -419,25 +419,25 @@ const AssetDisposalRequest = () => {
                                     </Heading>
                                     <Grid templateColumns={{ base: "1fr", md: "repeat(2, 1fr)", lg: "repeat(3, 1fr)" }} gap={4}>
                                         <GridItem>
-                                            <Text fontSize="xs" color="gray.500" mb={1}>Asset Code</Text>
+                                            <Text fontSize="sm" color="gray.500" mb={1}>Asset Code</Text>
                                             <Text fontWeight="medium">{assetDetails.asset_code}</Text>
                                         </GridItem>
                                         <GridItem>
-                                            <Text fontSize="xs" color="gray.500" mb={1}>Asset Name</Text>
+                                            <Text fontSize="sm" color="gray.500" mb={1}>Asset Name</Text>
                                             <Text fontWeight="medium">{assetDetails.asset_name}</Text>
                                         </GridItem>
                                         <GridItem>
-                                            <Text fontSize="xs" color="gray.500" mb={1}>Category</Text>
+                                            <Text fontSize="sm" color="gray.500" mb={1}>Category</Text>
                                             <Tag colorScheme="blue" size="sm">
                                                 <TagLabel>{assetDetails.category_name}</TagLabel>
                                             </Tag>
                                         </GridItem>
                                         <GridItem>
-                                            <Text fontSize="xs" color="gray.500" mb={1}>Serial Number</Text>
+                                            <Text fontSize="sm" color="gray.500" mb={1}>Serial Number</Text>
                                             <Text fontWeight="medium">{assetDetails.serial_number || "N/A"}</Text>
                                         </GridItem>
                                         <GridItem>
-                                            <Text fontSize="xs" color="gray.500" mb={1}>Purchase Date</Text>
+                                            <Text fontSize="sm" color="gray.500" mb={1}>Purchase Date</Text>
                                             <Text fontWeight="medium">
                                                 {assetDetails.purchase_date
                                                     ? new Date(assetDetails.purchase_date).toLocaleDateString("en-IN")
@@ -445,20 +445,20 @@ const AssetDisposalRequest = () => {
                                             </Text>
                                         </GridItem>
                                         <GridItem>
-                                            <Text fontSize="xs" color="gray.500" mb={1}>Purchase Cost</Text>
+                                            <Text fontSize="sm" color="gray.500" mb={1}>Purchase Cost</Text>
                                             <Badge colorScheme="green" fontSize="sm" p={1}>
                                                 ₹{assetDetails.purchase_cost}
                                             </Badge>
                                         </GridItem>
                                         <GridItem>
-                                            <Text fontSize="xs" color="gray.500" mb={1}>Location</Text>
+                                            <Text fontSize="sm" color="gray.500" mb={1}>Location</Text>
                                             <Flex align="center" gap={2}>
                                                 <Icon as={FaWarehouse} size="xs" />
                                                 <Text>{assetDetails.location_name}</Text>
                                             </Flex>
                                         </GridItem>
                                         <GridItem>
-                                            <Text fontSize="xs" color="gray.500" mb={1}>Status</Text>
+                                            <Text fontSize="sm" color="gray.500" mb={1}>Status</Text>
                                             <Badge
                                                 colorScheme={
                                                     assetDetails.status === "Active" ? "green" :
@@ -469,7 +469,7 @@ const AssetDisposalRequest = () => {
                                             </Badge>
                                         </GridItem>
                                         <GridItem>
-                                            <Text fontSize="xs" color="gray.500" mb={1}>Model</Text>
+                                            <Text fontSize="sm" color="gray.500" mb={1}>Model</Text>
                                             <Text fontWeight="medium">{assetDetails.model || "N/A"}</Text>
                                         </GridItem>
                                     </Grid>
@@ -499,7 +499,7 @@ const AssetDisposalRequest = () => {
                                             boxShadow: `0 0 0 1px var(--chakra-colors-${primaryColor})`,
                                         }}
                                     />
-                                    <Text fontSize="xs" color="gray.500" mt={2}>
+                                    <Text fontSize="sm" color="gray.500" mt={2}>
                                         Provide detailed justification for disposal
                                     </Text>
                                 </FormControl>
@@ -522,7 +522,7 @@ const AssetDisposalRequest = () => {
                                                 boxShadow: `0 0 0 1px var(--chakra-colors-${primaryColor})`,
                                             }}
                                         />
-                                        <Text fontSize="xs" color="gray.500" mt={1}>
+                                        <Text fontSize="sm" color="gray.500" mt={1}>
                                             When do you plan to dispose?
                                         </Text>
                                     </FormControl>
@@ -547,7 +547,7 @@ const AssetDisposalRequest = () => {
                                                 boxShadow: `0 0 0 1px var(--chakra-colors-${primaryColor})`,
                                             }}
                                         />
-                                        <Text fontSize="xs" color="gray.500" mt={1}>
+                                        <Text fontSize="sm" color="gray.500" mt={1}>
                                             Estimated value if sold as scrap
                                         </Text>
                                     </FormControl>
@@ -600,7 +600,7 @@ const AssetDisposalRequest = () => {
                                         borderRadius="lg"
                                         boxShadow="md"
                                         _hover={{
-                                            transform: "translateY(-1px)",
+                                            
                                             boxShadow: "lg",
                                         }}
                                         transition="all 0.2s"
@@ -614,7 +614,7 @@ const AssetDisposalRequest = () => {
                 </Card>
 
                 {/* Footer Note */}
-                <Text fontSize="xs" color="gray.500" textAlign="center" pt={4}>
+                <Text fontSize="sm" color="gray.500" textAlign="center" pt={4}>
                     <Icon as={FaInfoCircle} mr={1} />
                     This request will be reviewed by the Asset Management team. You'll be notified of the approval status.
                 </Text>

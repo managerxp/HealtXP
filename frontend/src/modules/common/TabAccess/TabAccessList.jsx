@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../../utils/apiOrigin';
 import React, { useState, useEffect, useRef } from 'react';
 import {
   Box,
@@ -84,7 +85,7 @@ const TabAccessList = () => {
   const { isOpen, onOpen, onClose } = useDisclosure();
   const cancelRef = useRef();
 
-  const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:6100/api';
+  const API_BASE_URL = import.meta.env.VITE_API_URL || `${API_ORIGIN}/api`;
   const toast = useToast();
 
   const fetchTabAccessData = async (page = 1) => {
@@ -214,7 +215,7 @@ const TabAccessList = () => {
           <Flex align="center" wrap="wrap" gap={3}>
             <Box>
               <Heading size="lg">Tab Access Management (RBAC)</Heading>
-              <Text fontSize="xs" color="gray.500">
+              <Text fontSize="sm" color="gray.500">
                 Manage employee and role permissions: view, add more tabs, or revoke access
               </Text>
             </Box>
@@ -395,11 +396,11 @@ const TabAccessList = () => {
                               {record.employee_name || "Employee #" + record.emp_id}
                             </Text>
                             <HStack spacing={1}>
-                              <Badge fontSize="10px" colorScheme="gray">
+                              <Badge fontSize="13px" colorScheme="gray">
                                 ID: {record.emp_id}
                               </Badge>
                               {record.employee_role && (
-                                <Badge fontSize="10px" colorScheme="purple">
+                                <Badge fontSize="13px" colorScheme="purple">
                                   {record.employee_role}
                                 </Badge>
                               )}
@@ -408,16 +409,16 @@ const TabAccessList = () => {
                         </Td>
                         <Td fontWeight="medium">{record.tab_name}</Td>
                         <Td>
-                          <Badge colorScheme="blue" fontSize="xs">
+                          <Badge colorScheme="blue" fontSize="sm">
                             {record.tab_code}
                           </Badge>
                         </Td>
-                        <Td fontSize="xs">{formatDate(record.started_at)}</Td>
-                        <Td fontSize="xs">{formatDate(record.ended_at)}</Td>
+                        <Td fontSize="sm">{formatDate(record.started_at)}</Td>
+                        <Td fontSize="sm">{formatDate(record.ended_at)}</Td>
                         <Td>
                           <Badge
                             colorScheme={record.is_active ? 'green' : 'red'}
-                            fontSize="xs"
+                            fontSize="sm"
                           >
                             {record.is_active ? 'Active' : 'Inactive'}
                           </Badge>
@@ -526,7 +527,7 @@ const TabAccessList = () => {
               Are you sure you want to revoke access to{" "}
               <b>{recordToDelete?.tab_name} ({recordToDelete?.tab_code})</b> for employee{" "}
               <b>{recordToDelete?.employee_name || recordToDelete?.emp_id}</b>?
-              <Text fontSize="xs" color="gray.500" mt={2}>
+              <Text fontSize="sm" color="gray.500" mt={2}>
                 This tab will no longer be visible or accessible to this employee in their sidebar navigation.
               </Text>
             </AlertDialogBody>

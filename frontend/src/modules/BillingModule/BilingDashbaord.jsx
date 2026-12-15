@@ -129,7 +129,7 @@ const BillingDashboard = () => {
       <Flex justify="center" align="center" minH="60vh">
         <VStack spacing={3}>
           <Spinner size="lg" color="#111111" thickness="3px" />
-          <Text color="#969696" fontSize="13px">
+          <Text color="#6B6B75" fontSize="13px">
             Loading billing analytics...
           </Text>
         </VStack>
@@ -166,7 +166,7 @@ const BillingDashboard = () => {
         {/* Custom Date Range Strip */}
         <SurfacePanel compact>
           <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
-            <span style={{ fontSize: "12.5px", fontWeight: 600, color: "#5C5C66" }}>
+            <span style={{ fontSize: "14px", fontWeight: 600, color: "#5C5C66" }}>
               Custom range:
             </span>
             <input
@@ -178,10 +178,10 @@ const BillingDashboard = () => {
                 padding: "0 12px",
                 borderRadius: "12px",
                 border: "1px solid #E5E5E5",
-                fontSize: "12.5px",
+                fontSize: "14px",
               }}
             />
-            <span style={{ fontSize: "12px", color: "#969696" }}>to</span>
+            <span style={{ fontSize: "13px", color: "#6B6B75" }}>to</span>
             <input
               type="date"
               value={endDate}
@@ -191,7 +191,7 @@ const BillingDashboard = () => {
                 padding: "0 12px",
                 borderRadius: "12px",
                 border: "1px solid #E5E5E5",
-                fontSize: "12.5px",
+                fontSize: "14px",
               }}
             />
             <button type="button" className="hxp-pill-btn is-sm" onClick={handleCustomFilter}>
@@ -203,7 +203,7 @@ const BillingDashboard = () => {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(190px, 100%), 1fr))",
             gap: "14px",
           }}
         >
@@ -239,7 +239,7 @@ const BillingDashboard = () => {
         <SurfacePanel
           title="Daily billing vs payments"
           right={
-            <div style={{ display: "flex", gap: "14px", fontSize: "12px", color: "#5C5C66" }}>
+            <div style={{ display: "flex", gap: "14px", fontSize: "13px", color: "#5C5C66" }}>
               <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
                 <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#111111" }} />
                 Billed
@@ -267,7 +267,7 @@ const BillingDashboard = () => {
                 <CartesianGrid strokeDasharray="3 3" stroke="#F0F0F3" vertical={false} />
                 <XAxis
                   dataKey="date"
-                  tick={{ fontSize: 11, fill: "#969696" }}
+                  tick={{ fontSize: 11, fill: "#6B6B75" }}
                   tickFormatter={(d) =>
                     new Date(d).toLocaleDateString("en-GB", { day: "2-digit", month: "short" })
                   }
@@ -275,16 +275,16 @@ const BillingDashboard = () => {
                   tickLine={false}
                 />
                 <YAxis
-                  tick={{ fontSize: 11, fill: "#969696" }}
+                  tick={{ fontSize: 11, fill: "#6B6B75" }}
                   tickFormatter={(val) => `₹${val > 999 ? `${(val / 1000).toFixed(0)}k` : val}`}
                   axisLine={false}
                   tickLine={false}
                 />
                 <RechartsTooltip
                   contentStyle={{
-                    borderRadius: "14px",
+                    borderRadius: "12px",
                     border: "1px solid #E5E5E5",
-                    fontSize: "12px",
+                    fontSize: "13px",
                   }}
                   formatter={(value) => formatCurrency(value)}
                 />
@@ -312,7 +312,7 @@ const BillingDashboard = () => {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))",
             gap: "18px",
           }}
         >
@@ -328,7 +328,7 @@ const BillingDashboard = () => {
                   render: (p) => (
                     <div>
                       <strong>{p.name}</strong>
-                      <div style={{ fontSize: "11px", color: "#969696" }}>UMR: {p.umr_no}</div>
+                      <div style={{ fontSize: "13px", color: "#6B6B75" }}>UMR: {p.umr_no}</div>
                     </div>
                   ),
                 },
@@ -353,7 +353,7 @@ const BillingDashboard = () => {
                   label: "Unpaid",
                   align: "right",
                   render: (p) => (
-                    <span style={{ color: "#DC2626", fontWeight: 600 }}>
+                    <span style={{ color: "#B91C1C", fontWeight: 600 }}>
                       {formatCurrency(p.total_unpaid)}
                     </span>
                   ),
@@ -374,7 +374,7 @@ const BillingDashboard = () => {
                   render: (d) => (
                     <div>
                       <strong>{d.discount_code}</strong>
-                      <div style={{ fontSize: "11px", color: "#969696" }}>{d.discount_name}</div>
+                      <div style={{ fontSize: "13px", color: "#6B6B75" }}>{d.discount_name}</div>
                     </div>
                   ),
                 },
@@ -444,7 +444,7 @@ const BillingDashboard = () => {
               {effPct}%
             </div>
           </div>
-          <div style={{ fontSize: "12.5px", color: "#5C5C66" }}>
+          <div style={{ fontSize: "14px", color: "#5C5C66" }}>
             <strong style={{ display: "block", fontSize: "14px", color: "#161616" }}>
               Collection rate
             </strong>
@@ -462,7 +462,7 @@ const BillingDashboard = () => {
                   style={{
                     display: "flex",
                     justifyContent: "space-between",
-                    fontSize: "12.5px",
+                    fontSize: "14px",
                     marginBottom: "4px",
                   }}
                 >
@@ -478,14 +478,14 @@ const BillingDashboard = () => {
                   sx={{ "& > div": { background: "#A39AF5" } }}
                   borderRadius="full"
                 />
-                <div style={{ fontSize: "11px", color: "#969696", marginTop: "2px" }}>
+                <div style={{ fontSize: "13px", color: "#6B6B75", marginTop: "2px" }}>
                   {data.count} transactions
                 </div>
               </div>
             );
           })}
           {Object.keys(stats?.payment_modes || {}).length === 0 && (
-            <div style={{ fontSize: "12.5px", color: "#969696" }}>No payment records yet.</div>
+            <div style={{ fontSize: "14px", color: "#6B6B75" }}>No payment records yet.</div>
           )}
         </div>
       </RightContextPanel>

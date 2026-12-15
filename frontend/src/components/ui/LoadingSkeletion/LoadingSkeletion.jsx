@@ -10,7 +10,7 @@ const LoadingSkeleton = () => (
             </VStack>
         </HStack>
         <Divider />
-        <Grid templateColumns="repeat(auto-fit, minmax(300px, 1fr))" gap={6}>
+        <Grid templateColumns="repeat(auto-fit, minmax(min(300px, 100%), 1fr))" gap={6}>
             {[1, 2, 3, 4, 5, 6].map((i) => (
                 <GridItem key={i}>
                     <SkeletonText mt="4" noOfLines={2} spacing="2" skeletonHeight="2" />

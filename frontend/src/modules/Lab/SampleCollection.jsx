@@ -25,8 +25,8 @@ const ITEMS_PER_PAGE = 5;
 // Helper functions for flat badge colors
 const getPriorityColors = (priority) => {
   switch (priority?.toLowerCase()) {
-    case 'stat': return { bg: '#fef2f2', color: '#dc2626' };
-    case 'urgent': return { bg: '#fff7ed', color: '#ea580c' };
+    case 'stat': return { bg: '#fef2f2', color: '#B91C1C' };
+    case 'urgent': return { bg: '#fff7ed', color: '#C2410C' };
     case 'routine': return { bg: '#F0EEFE', color: '#111111' };
     default: return { bg: '#f5f7fa', color: '#5f6b7a' };
   }
@@ -38,9 +38,9 @@ const getStatusColors = (status) => {
     case 'sample collected':
       return { bg: '#f0fdf4', color: '#166534' };
     case 'pending':
-      return { bg: '#fffbeb', color: '#d97706' };
+      return { bg: '#fffbeb', color: '#92400E' };
     case 'rejected':
-      return { bg: '#fef2f2', color: '#dc2626' };
+      return { bg: '#fef2f2', color: '#B91C1C' };
     case 'in_progress':
       return { bg: '#F0EEFE', color: '#111111' };
     default: return { bg: '#f5f7fa', color: '#5f6b7a' };
@@ -54,7 +54,7 @@ const getLabQueueStatusColors = (status) => {
     case 'completed':
       return { bg: '#f0fdf4', color: '#16a34a' };
     case 'cancelled':
-      return { bg: '#fef2f2', color: '#dc2626' };
+      return { bg: '#fef2f2', color: '#B91C1C' };
     default: return { bg: '#f5f7fa', color: '#5f6b7a' };
   }
 };
@@ -87,14 +87,14 @@ const CustomPagination = ({ currentPage, totalPages, onPageChange }) => {
         onClick={() => onPageChange(Math.max(1, currentPage - 1))}
         isDisabled={currentPage === 1}
         leftIcon={<ChevronLeftIcon size={12} />}
-        variant="outline" borderColor="#EFEFEF" color="#5f6b7a" borderRadius="6px" fontSize="11px"
+        variant="outline" borderColor="var(--hx-line-soft)" color="var(--hx-ink-2)" borderRadius="6px" fontSize="13px"
         _hover={{ bg: "#F1F1F1" }} _disabled={{ opacity: 0.5 }}
       >
         Prev
       </Button>
       
       {pages.map((page, index) => {
-        if (page === '...') return <Text key={`ellipsis-${index}`} px="4px" color="#969696" fontSize="12px">...</Text>;
+        if (page === '...') return <Text key={`ellipsis-${index}`} px="4px" color="var(--hx-muted)" fontSize="13px">...</Text>;
         
         return (
           <Button
@@ -104,7 +104,7 @@ const CustomPagination = ({ currentPage, totalPages, onPageChange }) => {
             bg={currentPage === page ? "#111111" : "white"}
             color={currentPage === page ? "white" : "#5f6b7a"}
             borderColor={currentPage === page ? "#111111" : "#EFEFEF"}
-            borderRadius="6px" fontSize="11px" fontWeight="500"
+            borderRadius="6px" fontSize="13px" fontWeight="500"
             _hover={currentPage === page ? { bg: "#262629" } : { bg: "#F1F1F1" }}
           >
             {page}
@@ -117,7 +117,7 @@ const CustomPagination = ({ currentPage, totalPages, onPageChange }) => {
         onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))}
         isDisabled={currentPage === totalPages}
         rightIcon={<ChevronRightIcon size={12} />}
-        variant="outline" borderColor="#EFEFEF" color="#5f6b7a" borderRadius="6px" fontSize="11px"
+        variant="outline" borderColor="var(--hx-line-soft)" color="var(--hx-ink-2)" borderRadius="6px" fontSize="13px"
         _hover={{ bg: "#F1F1F1" }} _disabled={{ opacity: 0.5 }}
       >
         Next
@@ -217,7 +217,7 @@ const SampleCollectionPage = () => {
 
       if (investigationsResponse.data.success) {
         const transformedData = investigationsResponse.data.data
-          .filter(item => item.invoice_is_paid === true)
+          .filter(item => item.invoice_is_paid === true || !item.invoice_id) // unpriced tests have no invoice and go straight to the lab
           .map(item => ({
             order_id: item.order_id, 
             test_name: item.test_name, 
@@ -441,11 +441,11 @@ const SampleCollectionPage = () => {
 
         {/* QR Code Modal */}
         <Modal isOpen={isQROpen} onClose={onQRClose} size="md">
-          <ModalOverlay backdropFilter="blur(4px)" bg="rgba(0,0,0,0.1)" />
+          <ModalOverlay bg="rgba(0,0,0,0.1)" />
           <ModalContent borderRadius="8px" border="1px solid #EFEFEF" overflow="hidden">
             <ModalHeader bg="white" borderBottom="1px solid #EFEFEF" py="16px" px="20px">
               <Text fontSize="14px" fontWeight="600" color="#161616">QR Code Details</Text>
-              <Text fontSize="12px" color="#969696" mt="2px">Collection #{selectedQRCode?.collection_id}</Text>
+              <Text fontSize="13px" color="var(--hx-muted)" mt="2px">Collection #{selectedQRCode?.collection_id}</Text>
             </ModalHeader>
             <ModalCloseButton />
             <ModalBody p="24px" bg="#F1F1F1">
@@ -455,17 +455,17 @@ const SampleCollectionPage = () => {
                     <Image src={selectedQRCode.qr_code_url} alt="QR Code" width="180px" height="180px" objectFit="contain" />
                   </Center>
                   <SimpleGrid columns={2} spacing="16px" w="full">
-                    <Box><Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600" mb="4px">Test</Text><Text fontSize="12px" color="#161616" fontWeight="500">{selectedQRCode.test_name}</Text></Box>
-                    <Box><Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600" mb="4px">Patient</Text><Text fontSize="12px" color="#161616" fontWeight="500">{selectedQRCode.patient_first_name} {selectedQRCode.patient_last_name}</Text></Box>
-                    <Box><Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600" mb="4px">Collection ID</Text><Text fontSize="12px" color="#161616" fontWeight="500">#{selectedQRCode.collection_id}</Text></Box>
+                    <Box><Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" mb="4px">Test</Text><Text fontSize="13px" color="var(--hx-ink)" fontWeight="500">{selectedQRCode.test_name}</Text></Box>
+                    <Box><Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" mb="4px">Patient</Text><Text fontSize="13px" color="var(--hx-ink)" fontWeight="500">{selectedQRCode.patient_first_name} {selectedQRCode.patient_last_name}</Text></Box>
+                    <Box><Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" mb="4px">Collection ID</Text><Text fontSize="13px" color="var(--hx-ink)" fontWeight="500">#{selectedQRCode.collection_id}</Text></Box>
                     <Box>
-                      <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600" mb="4px">Status</Text>
+                      <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" mb="4px">Status</Text>
                       <Flex bg={getStatusColors(selectedQRCode.status).bg} borderRadius="4px" px="6px" py="2px" display="inline-flex">
-                        <Text fontSize="11px" fontWeight="500" color={getStatusColors(selectedQRCode.status).color}>{selectedQRCode.status}</Text>
+                        <Text fontSize="13px" fontWeight="500" color={getStatusColors(selectedQRCode.status).color}>{selectedQRCode.status}</Text>
                       </Flex>
                     </Box>
-                    <Box><Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600" mb="4px">Sample Type</Text><Text fontSize="12px" color="#161616" fontWeight="500">{selectedQRCode.sample_type}</Text></Box>
-                    <Box><Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600" mb="4px">Container ID</Text><Text fontSize="12px" color="#161616" fontWeight="500">{selectedQRCode.container_id || 'N/A'}</Text></Box>
+                    <Box><Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" mb="4px">Sample Type</Text><Text fontSize="13px" color="var(--hx-ink)" fontWeight="500">{selectedQRCode.sample_type}</Text></Box>
+                    <Box><Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" mb="4px">Container ID</Text><Text fontSize="13px" color="var(--hx-ink)" fontWeight="500">{selectedQRCode.container_id || 'N/A'}</Text></Box>
                   </SimpleGrid>
                 </VStack>
               )}
@@ -476,13 +476,13 @@ const SampleCollectionPage = () => {
         {/* Header */}
         <Flex justify="space-between" align="center" mb="20px" flexWrap="wrap" gap="12px">
           <Box>
-            <Text fontSize="11.5px" fontWeight="600" color="#969696" mb="2px">
+            <Text fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="2px">
               Diagnostics / Laboratory
             </Text>
             <Heading fontSize="26px" fontWeight="700" color="#161616" letterSpacing="-0.03em">
               Laboratory sample collection
             </Heading>
-            <Text fontSize="13px" color="#969696" mt="2px">
+            <Text fontSize="13px" color="#6B6B75" mt="2px">
               Manage laboratory orders, sample collection, QR labels, and queue sequence
             </Text>
           </Box>
@@ -497,7 +497,7 @@ const SampleCollectionPage = () => {
               h="38px"
               px="16px"
               borderRadius="full"
-              fontSize="12.5px"
+              fontSize="14px"
               _hover={{ bg: "#F7F7F9" }}
               onClick={onQrScannerOpen}
             >
@@ -511,7 +511,7 @@ const SampleCollectionPage = () => {
               h="38px"
               px="18px"
               borderRadius="full"
-              fontSize="12.5px"
+              fontSize="14px"
               _hover={{ bg: "#262629" }}
               onClick={activeTab === 0 ? fetchInvestigations : fetchSampleCollections}
             >
@@ -522,30 +522,30 @@ const SampleCollectionPage = () => {
 
         {/* Statistics Cards (Pastel Green, Lavender, Cream, White) */}
         <SimpleGrid columns={{ base: 1, sm: 2, lg: 5 }} spacing="14px" mb="20px">
-          <Box bg="#A6E89B" borderRadius="22px" p="18px">
-            <Text fontSize="11.5px" color="rgba(22,22,22,0.72)" fontWeight="600">Tests for Collection</Text>
+          <Box bg="white" border="1px solid var(--hx-line-soft)" borderRadius="12px" p="18px">
+            <Text fontSize="13px" color="rgba(22,22,22,0.72)" fontWeight="600">Tests for Collection</Text>
             <Text fontSize="26px" fontWeight="700" color="#161616" mt="4px">{newCollectionData.investigations.length}</Text>
-            <Text fontSize="11.5px" color="rgba(22,22,22,0.68)" mt="4px">Awaiting collection</Text>
+            <Text fontSize="13px" color="rgba(22,22,22,0.68)" mt="4px">Awaiting collection</Text>
           </Box>
-          <Box bg="#F0EEFE" borderRadius="22px" p="18px">
-            <Text fontSize="11.5px" color="#4A3FD1" fontWeight="600">Collected Samples</Text>
+          <Box bg="white" border="1px solid var(--hx-line-soft)" borderRadius="12px" p="18px">
+            <Text fontSize="13px" color="var(--hx-accent-ink)" fontWeight="600">Collected Samples</Text>
             <Text fontSize="26px" fontWeight="700" color="#161616" mt="4px">{collectedSamplesData.collections.length}</Text>
-            <Text fontSize="11.5px" color="#5C5C66" mt="4px">Total samples collected</Text>
+            <Text fontSize="13px" color="var(--hx-ink-2)" mt="4px">Total samples collected</Text>
           </Box>
-          <Box bg="#F3F4E3" borderRadius="22px" p="18px">
-            <Text fontSize="11.5px" color="#3D3E2B" fontWeight="600">With QR Codes</Text>
+          <Box bg="white" border="1px solid var(--hx-line-soft)" borderRadius="12px" p="18px">
+            <Text fontSize="13px" color="#3D3E2B" fontWeight="600">With QR Codes</Text>
             <Text fontSize="26px" fontWeight="700" color="#161616" mt="4px">{qrGeneratedCount}</Text>
-            <Text fontSize="11.5px" color="#5C5C66" mt="4px">QR tracking enabled</Text>
+            <Text fontSize="13px" color="var(--hx-ink-2)" mt="4px">QR tracking enabled</Text>
           </Box>
-          <Box bg="white" border="1px solid #EFEFEF" borderRadius="22px" p="18px">
-            <Text fontSize="11.5px" color="#969696" fontWeight="600">Lab Queue Entries</Text>
+          <Box bg="white" border="1px solid var(--hx-line-soft)" borderRadius="12px" p="18px">
+            <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">Lab Queue Entries</Text>
             <Text fontSize="26px" fontWeight="700" color="#161616" mt="4px">{labQueueCount}</Text>
-            <Text fontSize="11.5px" color="#969696" mt="4px">With sequence numbers</Text>
+            <Text fontSize="13px" color="var(--hx-muted)" mt="4px">With sequence numbers</Text>
           </Box>
-          <Box bg="white" border="1px solid #EFEFEF" borderRadius="22px" p="18px">
-            <Text fontSize="11.5px" color="#969696" fontWeight="600">Today's Date</Text>
+          <Box bg="white" border="1px solid var(--hx-line-soft)" borderRadius="12px" p="18px">
+            <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">Today's Date</Text>
             <Text fontSize="18px" fontWeight="700" color="#161616" mt="6px">{format(new Date(), 'dd MMM yyyy')}</Text>
-            <Text fontSize="11.5px" color="#969696" mt="4px">{format(new Date(), 'EEEE')}</Text>
+            <Text fontSize="13px" color="var(--hx-muted)" mt="4px">{format(new Date(), 'EEEE')}</Text>
           </Box>
         </SimpleGrid>
 
@@ -557,7 +557,7 @@ const SampleCollectionPage = () => {
             value={globalSearch}
             onChange={(e) => setGlobalSearch(e.target.value)}
             variant="unstyled"
-            fontSize="12.5px"
+            fontSize="14px"
             color="#161616"
             _placeholder={{ color: "#b0b8c4" }}
             flex="1"
@@ -573,7 +573,7 @@ const SampleCollectionPage = () => {
                 onClick={handleClearGlobalSearch}
                 _hover={{ bg: "#d0d5dd" }}
               >
-                <Text fontSize="10px" color="#5f6b7a" fontWeight="500">Clear</Text>
+                <Text fontSize="13px" color="var(--hx-ink-2)" fontWeight="500">Clear</Text>
               </Flex>
             )}
             <Tooltip label="Scan QR Code" placement="top">
@@ -593,11 +593,11 @@ const SampleCollectionPage = () => {
         {/* Tabs */}
         <Tabs onChange={setActiveTab} variant="unstyled">
           <TabList borderBottom="1px solid #EFEFEF" mb="16px">
-            <Tab _selected={{ color: "#111111", borderColor: "#111111", borderBottom: "2px solid" }} color="#969696" fontWeight="500" fontSize="12.5px" py="10px" px="16px" borderBottom="2px solid transparent" mb="-1px">
-              <HStack spacing="6px"><AddIcon size={12} /><Text>New Collection</Text>{newCollectionData.filteredInvestigations.length > 0 && <Flex bg="#F0EEFE" borderRadius="4px" px="4px" py="1px"><Text fontSize="10px" fontWeight="600" color="#111111">{newCollectionData.filteredInvestigations.length}</Text></Flex>}</HStack>
+            <Tab _selected={{ color: "var(--hx-ink)", borderColor: "var(--hx-accent)", borderBottom: "2px solid" }} color="var(--hx-muted)" fontWeight="500" fontSize="14px" py="10px" px="16px" borderBottom="2px solid transparent" mb="-1px">
+              <HStack spacing="6px"><AddIcon size={12} /><Text>New Collection</Text>{newCollectionData.filteredInvestigations.length > 0 && <Flex bg="var(--hx-accent-soft)" borderRadius="4px" px="4px" py="1px"><Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">{newCollectionData.filteredInvestigations.length}</Text></Flex>}</HStack>
             </Tab>
-            <Tab _selected={{ color: "#111111", borderColor: "#111111", borderBottom: "2px solid" }} color="#969696" fontWeight="500" fontSize="12.5px" py="10px" px="16px" borderBottom="2px solid transparent" mb="-1px">
-              <HStack spacing="6px"><TimeIcon size={12} /><Text>Collected Samples</Text>{collectedSamplesData.filteredCollections.length > 0 && <Flex bg="#f0fdf4" borderRadius="4px" px="4px" py="1px"><Text fontSize="10px" fontWeight="600" color="#166534">{collectedSamplesData.filteredCollections.length}</Text></Flex>}</HStack>
+            <Tab _selected={{ color: "var(--hx-ink)", borderColor: "var(--hx-accent)", borderBottom: "2px solid" }} color="var(--hx-muted)" fontWeight="500" fontSize="14px" py="10px" px="16px" borderBottom="2px solid transparent" mb="-1px">
+              <HStack spacing="6px"><TimeIcon size={12} /><Text>Collected Samples</Text>{collectedSamplesData.filteredCollections.length > 0 && <Flex bg="var(--hx-success-soft)" borderRadius="4px" px="4px" py="1px"><Text fontSize="13px" fontWeight="600" color="var(--hxp-green-ink)">{collectedSamplesData.filteredCollections.length}</Text></Flex>}</HStack>
             </Tab>
           </TabList>
 
@@ -606,28 +606,28 @@ const SampleCollectionPage = () => {
             <TabPanel p={0}>
               {/* Additional Filters for New Collection */}
               <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="16px" mb="16px">
-                <Text fontSize="11px" color="#969696" textTransform="uppercase" letterSpacing="0.06em" mb="12px" fontWeight="600">Filter Tests</Text>
+                <Text fontSize="13px" color="var(--hx-muted)" mb="12px" fontWeight="600">Filter Tests</Text>
                 <Stack direction={{ base: 'column', md: 'row' }} spacing="8px" flexWrap="wrap">
                   <InputGroup size="sm" width="160px">
                     <InputLeftElement pointerEvents="none"><FaQrcode size={12} color="#b0b8c4" /></InputLeftElement>
-                    <Input placeholder="UMR No..." value={newCollectionData.searchUmr} onChange={(e) => updateNewCollectionData({ searchUmr: e.target.value })} bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _placeholder={{ color: "#b0b8c4" }} _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
+                    <Input placeholder="UMR No..." value={newCollectionData.searchUmr} onChange={(e) => updateNewCollectionData({ searchUmr: e.target.value })} bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _placeholder={{ color: "var(--hx-placeholder)" }} _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }} />
                   </InputGroup>
                   <InputGroup size="sm" width="160px">
                     <InputLeftElement pointerEvents="none"><FaHospital size={12} color="#b0b8c4" /></InputLeftElement>
-                    <Input placeholder="Visit ID..." value={newCollectionData.searchVisitId} onChange={(e) => updateNewCollectionData({ searchVisitId: e.target.value })} bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _placeholder={{ color: "#b0b8c4" }} _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
+                    <Input placeholder="Visit ID..." value={newCollectionData.searchVisitId} onChange={(e) => updateNewCollectionData({ searchVisitId: e.target.value })} bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _placeholder={{ color: "var(--hx-placeholder)" }} _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }} />
                   </InputGroup>
-                  <Select size="sm" placeholder="Status" value={newCollectionData.statusFilter} onChange={(e) => updateNewCollectionData({ statusFilter: e.target.value })} width="120px" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}>
+                  <Select size="sm" placeholder="Status" value={newCollectionData.statusFilter} onChange={(e) => updateNewCollectionData({ statusFilter: e.target.value })} width="120px" bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }}>
                     <option value="all">All Status</option><option value="ordered">Ordered</option><option value="pending">Pending</option><option value="sample collected">Collected</option>
                   </Select>
-                  <Select size="sm" placeholder="Priority" value={newCollectionData.priorityFilter} onChange={(e) => updateNewCollectionData({ priorityFilter: e.target.value })} width="120px" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}>
+                  <Select size="sm" placeholder="Priority" value={newCollectionData.priorityFilter} onChange={(e) => updateNewCollectionData({ priorityFilter: e.target.value })} width="120px" bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }}>
                     <option value="all">All Priority</option><option value="routine">Routine</option><option value="urgent">Urgent</option><option value="stat">STAT</option>
                   </Select>
                   <InputGroup size="sm" width="160px">
                     <InputLeftElement pointerEvents="none"><FaFlask size={12} color="#b0b8c4" /></InputLeftElement>
-                    <Input placeholder="Test Name..." value={newCollectionData.testNameFilter} onChange={(e) => updateNewCollectionData({ testNameFilter: e.target.value })} bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _placeholder={{ color: "#b0b8c4" }} _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
+                    <Input placeholder="Test Name..." value={newCollectionData.testNameFilter} onChange={(e) => updateNewCollectionData({ testNameFilter: e.target.value })} bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _placeholder={{ color: "var(--hx-placeholder)" }} _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }} />
                   </InputGroup>
-                  <Button leftIcon={<FaFilter size={10} />} size="sm" h="30px" px="12px" bg="#111111" color="white" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#262629" }} onClick={applyFiltersToInvestigations}>Apply</Button>
-                  <Button size="sm" h="30px" px="12px" variant="outline" borderColor="#EFEFEF" color="#5f6b7a" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#F1F1F1" }} onClick={handleClearNewCollectionFilters}>Clear</Button>
+                  <Button leftIcon={<FaFilter size={10} />} size="sm" h="30px" px="12px" bg="var(--hx-accent)" color="white" borderRadius="6px" fontSize="13px" fontWeight="500" _hover={{ bg: "var(--hx-accent-hover)" }} onClick={applyFiltersToInvestigations}>Apply</Button>
+                  <Button size="sm" h="30px" px="12px" variant="outline" borderColor="var(--hx-line-soft)" color="var(--hx-ink-2)" borderRadius="6px" fontSize="13px" fontWeight="500" _hover={{ bg: "var(--hx-surface-2)" }} onClick={handleClearNewCollectionFilters}>Clear</Button>
                 </Stack>
               </Box>
 
@@ -635,8 +635,8 @@ const SampleCollectionPage = () => {
               <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" overflow="hidden">
                 <Flex justify="space-between" align="center" px="16px" py="10px" bg="#fafbfc" borderBottom="1px solid #EFEFEF">
                   <Box>
-                    <Text fontSize="12.5px" fontWeight="600" color="#161616">Available Tests ({newCollectionData.filteredInvestigations.length})</Text>
-                    <Text fontSize="11px" color="#969696" mt="2px">
+                    <Text fontSize="14px" fontWeight="600" color="var(--hx-ink)">Available Tests ({newCollectionData.filteredInvestigations.length})</Text>
+                    <Text fontSize="13px" color="var(--hx-muted)" mt="2px">
                       Sorted by Sequence {newCollectionData.sortOrder === 'asc' ? '↑' : '↓'}
                       <Button size="xs" ml="2" variant="ghost" onClick={toggleSortOrder}>
                         {newCollectionData.sortOrder === 'asc' ? 'Desc' : 'Asc'}
@@ -648,7 +648,7 @@ const SampleCollectionPage = () => {
                 {newCollectionData.filteredInvestigations.length === 0 ? (
                   <Flex justify="center" align="center" h="200px" flexDirection="column">
                     <FaFlask size={24} color="#b0b8c4" />
-                    <Text fontSize="13px" color="#969696" fontWeight="500" mt="8px">No tests available</Text>
+                    <Text fontSize="13px" color="#6B6B75" fontWeight="500" mt="8px">No tests available</Text>
                   </Flex>
                 ) : (
                   <>
@@ -656,15 +656,15 @@ const SampleCollectionPage = () => {
                       <Table variant="simple" size="sm">
                         <Thead bg="#fafbfc">
                           <Tr>
-                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">#</Th>
-                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Test Name</Th>
-                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Patient</Th>
-                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">UMR</Th>
-                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Priority</Th>
-                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Status</Th>
-                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Lab Seq</Th>
-                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Ordered</Th>
-                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="right">Action</Th>
+                            <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">#</Th>
+                            <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Test Name</Th>
+                            <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Patient</Th>
+                            <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">UMR</Th>
+                            <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Priority</Th>
+                            <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Status</Th>
+                            <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Lab Seq</Th>
+                            <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Ordered</Th>
+                            <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" textAlign="right">Action</Th>
                           </Tr>
                         </Thead>
                         <Tbody>
@@ -683,25 +683,25 @@ const SampleCollectionPage = () => {
                             return (
                               <Tr key={test.order_id} _hover={{ bg: "#F1F1F1" }} borderBottom="1px solid #f0f2f5">
                                 <Td>
-                                  <Text fontSize="11px" color="#b0b8c4">{rowNumber}</Text>
+                                  <Text fontSize="13px" color="var(--hx-placeholder)">{rowNumber}</Text>
                                 </Td>
                                 <Td>
-                                  <Text fontSize="12px" fontWeight="600" color="#161616">{test.test_name}</Text>
-                                  <Text fontSize="11px" color="#b0b8c4">Order #{test.order_id}</Text>
+                                  <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">{test.test_name}</Text>
+                                  <Text fontSize="13px" color="var(--hx-placeholder)">Order #{test.order_id}</Text>
                                 </Td>
                                 <Td>
-                                  <Text fontSize="12px" color="#161616">{test.patient_name}</Text>
-                                  <Text fontSize="11px" color="#b0b8c4">ID: {test.patient_id}</Text>
+                                  <Text fontSize="13px" color="var(--hx-ink)">{test.patient_name}</Text>
+                                  <Text fontSize="13px" color="var(--hx-placeholder)">ID: {test.patient_id}</Text>
                                 </Td>
-                                <Td fontSize="12px" color="#5f6b7a">{test.patient_umr || '—'}</Td>
+                                <Td fontSize="13px" color="var(--hx-ink-2)">{test.patient_umr || '—'}</Td>
                                 <Td>
                                   <Flex bg={pColors.bg} borderRadius="4px" px="6px" py="2px" display="inline-flex">
-                                    <Text fontSize="11px" fontWeight="500" color={pColors.color} textTransform="capitalize">{test.priority}</Text>
+                                    <Text fontSize="13px" fontWeight="500" color={pColors.color} textTransform="capitalize">{test.priority}</Text>
                                   </Flex>
                                 </Td>
                                 <Td>
                                   <Flex bg={sColors.bg} borderRadius="4px" px="6px" py="2px" display="inline-flex">
-                                    <Text fontSize="11px" fontWeight="500" color={sColors.color} textTransform="capitalize">{test.status}</Text>
+                                    <Text fontSize="13px" fontWeight="500" color={sColors.color} textTransform="capitalize">{test.status}</Text>
                                   </Flex>
                                 </Td>
                                 <Td>
@@ -709,25 +709,25 @@ const SampleCollectionPage = () => {
                                     <VStack spacing={0} align="start">
                                       <Tag size="sm" colorScheme="blue" variant="subtle" borderRadius="4px">
                                         <TagLeftIcon as={FaHashtag} size={10} />
-                                        <TagLabel fontSize="11px" fontWeight="600">{labSeq}</TagLabel>
+                                        <TagLabel fontSize="13px" fontWeight="600">{labSeq}</TagLabel>
                                       </Tag>
                                       {labStatus && (
                                         <Flex bg={lqColors.bg} borderRadius="3px" px="4px" py="1px" mt="2px">
-                                          <Text fontSize="9px" fontWeight="500" color={lqColors.color}>{labStatus}</Text>
+                                          <Text fontSize="13px" fontWeight="500" color={lqColors.color}>{labStatus}</Text>
                                         </Flex>
                                       )}
                                     </VStack>
                                   ) : (
-                                    <Text fontSize="11px" color="#b0b8c4">—</Text>
+                                    <Text fontSize="13px" color="var(--hx-placeholder)">—</Text>
                                   )}
                                 </Td>
                                 <Td>
-                                  <Text fontSize="12px" color="#5f6b7a">{format(new Date(test.created_at), 'dd/MM/yy')}</Text>
-                                  <Text fontSize="11px" color="#b0b8c4">{format(new Date(test.created_at), 'HH:mm')}</Text>
+                                  <Text fontSize="13px" color="var(--hx-ink-2)">{format(new Date(test.created_at), 'dd/MM/yy')}</Text>
+                                  <Text fontSize="13px" color="var(--hx-placeholder)">{format(new Date(test.created_at), 'HH:mm')}</Text>
                                 </Td>
                                 <Td textAlign="right">
                                   <Tooltip label={isMatched ? "Open collection form" : "Master test not found"} placement="top">
-                                    <Button leftIcon={<AddIcon size={10} />} size="sm" h="28px" px="10px" bg="#111111" color="white" borderRadius="6px" fontSize="11px" fontWeight="500" _hover={{ bg: "#262629" }} onClick={() => handleCollectClick(test)} isDisabled={!isMatched}>Collect</Button>
+                                    <Button leftIcon={<AddIcon size={10} />} size="sm" h="28px" px="10px" bg="var(--hx-accent)" color="white" borderRadius="6px" fontSize="13px" fontWeight="500" _hover={{ bg: "var(--hx-accent-hover)" }} onClick={() => handleCollectClick(test)} isDisabled={!isMatched}>Collect</Button>
                                   </Tooltip>
                                 </Td>
                               </Tr>
@@ -737,7 +737,7 @@ const SampleCollectionPage = () => {
                       </Table>
                     </Box>
                     <Flex p="12px 16px" justify="space-between" align="center" borderTop="1px solid #EFEFEF">
-                      <Text fontSize="11px" color="#969696">Page {newCollectionData.currentPage} of {newCollectionTotalPages} • {newCollectionData.filteredInvestigations.length} records</Text>
+                      <Text fontSize="13px" color="var(--hx-muted)">Page {newCollectionData.currentPage} of {newCollectionTotalPages}, {newCollectionData.filteredInvestigations.length} records</Text>
                       <CustomPagination currentPage={newCollectionData.currentPage} totalPages={newCollectionTotalPages} onPageChange={(page) => updateNewCollectionData({ currentPage: page })} />
                     </Flex>
                   </>
@@ -749,27 +749,27 @@ const SampleCollectionPage = () => {
             <TabPanel p={0}>
               {/* Additional Filters for Collected Samples */}
               <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="16px" mb="16px">
-                <Text fontSize="11px" color="#969696" textTransform="uppercase" letterSpacing="0.06em" mb="12px" fontWeight="600">Filter Collected Samples</Text>
+                <Text fontSize="13px" color="var(--hx-muted)" mb="12px" fontWeight="600">Filter Collected Samples</Text>
                 <Stack direction={{ base: 'column', md: 'row' }} spacing="8px" flexWrap="wrap">
                   <InputGroup size="sm" width="160px">
                     <InputLeftElement pointerEvents="none"><FaQrcode size={12} color="#b0b8c4" /></InputLeftElement>
-                    <Input placeholder="UMR No..." value={collectedSamplesData.searchUmr} onChange={(e) => updateCollectedSamplesData({ searchUmr: e.target.value })} bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _placeholder={{ color: "#b0b8c4" }} _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
+                    <Input placeholder="UMR No..." value={collectedSamplesData.searchUmr} onChange={(e) => updateCollectedSamplesData({ searchUmr: e.target.value })} bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _placeholder={{ color: "var(--hx-placeholder)" }} _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }} />
                   </InputGroup>
                   <InputGroup size="sm" width="160px">
                     <InputLeftElement pointerEvents="none"><FaHospital size={12} color="#b0b8c4" /></InputLeftElement>
-                    <Input placeholder="Visit ID..." value={collectedSamplesData.searchVisitId} onChange={(e) => updateCollectedSamplesData({ searchVisitId: e.target.value })} bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _placeholder={{ color: "#b0b8c4" }} _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
+                    <Input placeholder="Visit ID..." value={collectedSamplesData.searchVisitId} onChange={(e) => updateCollectedSamplesData({ searchVisitId: e.target.value })} bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _placeholder={{ color: "var(--hx-placeholder)" }} _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }} />
                   </InputGroup>
-                  <Select size="sm" placeholder="Status" value={collectedSamplesData.statusFilter} onChange={(e) => updateCollectedSamplesData({ statusFilter: e.target.value })} width="120px" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}>
+                  <Select size="sm" placeholder="Status" value={collectedSamplesData.statusFilter} onChange={(e) => updateCollectedSamplesData({ statusFilter: e.target.value })} width="120px" bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }}>
                     <option value="all">All Status</option><option value="Pending">Pending</option><option value="Collected">Collected</option><option value="In Progress">In Progress</option><option value="Rejected">Rejected</option>
                   </Select>
-                  <Select size="sm" placeholder="Priority" value={collectedSamplesData.priorityFilter} onChange={(e) => updateCollectedSamplesData({ priorityFilter: e.target.value })} width="120px" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}>
+                  <Select size="sm" placeholder="Priority" value={collectedSamplesData.priorityFilter} onChange={(e) => updateCollectedSamplesData({ priorityFilter: e.target.value })} width="120px" bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }}>
                     <option value="all">All Priority</option><option value="Routine">Routine</option><option value="Urgent">Urgent</option><option value="STAT">STAT</option>
                   </Select>
-                  <Select size="sm" placeholder="Sample Type" value={collectedSamplesData.sampleTypeFilter} onChange={(e) => updateCollectedSamplesData({ sampleTypeFilter: e.target.value })} width="130px" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}>
+                  <Select size="sm" placeholder="Sample Type" value={collectedSamplesData.sampleTypeFilter} onChange={(e) => updateCollectedSamplesData({ sampleTypeFilter: e.target.value })} width="130px" bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }}>
                     <option value="all">All Types</option><option value="Blood">Blood</option><option value="Urine">Urine</option><option value="Stool">Stool</option><option value="Sputum">Sputum</option><option value="CSF">CSF</option><option value="Other">Other</option>
                   </Select>
-                  <Button leftIcon={<FaFilter size={10} />} size="sm" h="30px" px="12px" bg="#111111" color="white" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#262629" }} onClick={applyFiltersToCollections}>Apply</Button>
-                  <Button size="sm" h="30px" px="12px" variant="outline" borderColor="#EFEFEF" color="#5f6b7a" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#F1F1F1" }} onClick={handleClearCollectedSamplesFilters}>Clear</Button>
+                  <Button leftIcon={<FaFilter size={10} />} size="sm" h="30px" px="12px" bg="var(--hx-accent)" color="white" borderRadius="6px" fontSize="13px" fontWeight="500" _hover={{ bg: "var(--hx-accent-hover)" }} onClick={applyFiltersToCollections}>Apply</Button>
+                  <Button size="sm" h="30px" px="12px" variant="outline" borderColor="var(--hx-line-soft)" color="var(--hx-ink-2)" borderRadius="6px" fontSize="13px" fontWeight="500" _hover={{ bg: "var(--hx-surface-2)" }} onClick={handleClearCollectedSamplesFilters}>Clear</Button>
                 </Stack>
               </Box>
 
@@ -777,8 +777,8 @@ const SampleCollectionPage = () => {
               <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" overflow="hidden">
                 <Flex justify="space-between" align="center" px="16px" py="10px" bg="#fafbfc" borderBottom="1px solid #EFEFEF">
                   <Box>
-                    <Text fontSize="12.5px" fontWeight="600" color="#161616">Collected Samples ({collectedSamplesData.filteredCollections.length})</Text>
-                    <Text fontSize="11px" color="#969696" mt="2px">View all collected records</Text>
+                    <Text fontSize="14px" fontWeight="600" color="var(--hx-ink)">Collected Samples ({collectedSamplesData.filteredCollections.length})</Text>
+                    <Text fontSize="13px" color="var(--hx-muted)" mt="2px">View all collected records</Text>
                   </Box>
                 </Flex>
 
@@ -789,7 +789,7 @@ const SampleCollectionPage = () => {
                 ) : collectedSamplesData.filteredCollections.length === 0 ? (
                   <Flex justify="center" align="center" h="200px" flexDirection="column">
                     <FaVial size={24} color="#b0b8c4" />
-                    <Text fontSize="13px" color="#969696" fontWeight="500" mt="8px">No samples collected</Text>
+                    <Text fontSize="13px" color="#6B6B75" fontWeight="500" mt="8px">No samples collected</Text>
                   </Flex>
                 ) : (
                   <>
@@ -797,15 +797,15 @@ const SampleCollectionPage = () => {
                       <Table variant="simple" size="sm">
                         <Thead bg="#fafbfc">
                           <Tr>
-                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">#</Th>
-                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Collection ID</Th>
-                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">QR Code</Th>
-                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Test Name</Th>
-                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Patient</Th>
-                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">UMR</Th>
-                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Sample Type</Th>
-                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Status</Th>
-                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="right">Actions</Th>
+                            <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">#</Th>
+                            <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Collection ID</Th>
+                            <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">QR Code</Th>
+                            <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Test Name</Th>
+                            <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Patient</Th>
+                            <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">UMR</Th>
+                            <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Sample Type</Th>
+                            <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Status</Th>
+                            <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" textAlign="right">Actions</Th>
                           </Tr>
                         </Thead>
                         <Tbody>
@@ -816,30 +816,30 @@ const SampleCollectionPage = () => {
                             return (
                               <Tr key={collection.collection_id} _hover={{ bg: "#F1F1F1" }} borderBottom="1px solid #f0f2f5">
                                 <Td>
-                                  <Text fontSize="11px" color="#b0b8c4">{rowNumber}</Text>
+                                  <Text fontSize="13px" color="var(--hx-placeholder)">{rowNumber}</Text>
                                 </Td>
-                                <Td fontSize="12px" fontWeight="600" color="#161616">#{collection.collection_id}</Td>
+                                <Td fontSize="13px" fontWeight="600" color="var(--hx-ink)">#{collection.collection_id}</Td>
                                 <Td>
                                   {collection.qr_code_url ? (
                                     <Box onClick={() => handleViewQRCode(collection)} cursor="pointer" _hover={{ opacity: 0.8 }}>
                                       <Image src={collection.qr_code_url} alt={`QR Code`} boxSize="32px" objectFit="contain" borderRadius="4px" border="1px solid #EFEFEF" />
                                     </Box>
-                                  ) : <Text fontSize="11px" color="#b0b8c4">—</Text>}
+                                  ) : <Text fontSize="13px" color="var(--hx-placeholder)">—</Text>}
                                 </Td>
-                                <Td fontSize="12px" fontWeight="500" color="#161616">{collection.test_name}</Td>
+                                <Td fontSize="13px" fontWeight="500" color="var(--hx-ink)">{collection.test_name}</Td>
                                 <Td>
-                                  <Text fontSize="12px" color="#161616">{collection.patient_first_name} {collection.patient_last_name}</Text>
-                                  <Text fontSize="11px" color="#b0b8c4">ID: {collection.patient_id}</Text>
+                                  <Text fontSize="13px" color="var(--hx-ink)">{collection.patient_first_name} {collection.patient_last_name}</Text>
+                                  <Text fontSize="13px" color="var(--hx-placeholder)">ID: {collection.patient_id}</Text>
                                 </Td>
-                                <Td fontSize="12px" color="#5f6b7a">{collection.umr_no || '—'}</Td>
+                                <Td fontSize="13px" color="var(--hx-ink-2)">{collection.umr_no || '—'}</Td>
                                 <Td>
                                   <Flex bg="#F0EEFE" borderRadius="4px" px="6px" py="2px" display="inline-flex">
-                                    <Text fontSize="11px" fontWeight="500" color="#111111">{collection.sample_type || 'N/A'}</Text>
+                                    <Text fontSize="13px" fontWeight="500" color="var(--hx-ink)">{collection.sample_type || 'N/A'}</Text>
                                   </Flex>
                                 </Td>
                                 <Td>
                                   <Flex bg={sColors.bg} borderRadius="4px" px="6px" py="2px" display="inline-flex">
-                                    <Text fontSize="11px" fontWeight="500" color={sColors.color}>{collection.status}</Text>
+                                    <Text fontSize="13px" fontWeight="500" color={sColors.color}>{collection.status}</Text>
                                   </Flex>
                                 </Td>
                                 <Td>
@@ -848,7 +848,7 @@ const SampleCollectionPage = () => {
                                       <IconButton 
                                         icon={<ViewIcon size={11} />} 
                                         size="sm" w="28px" h="28px" minW="28px" 
-                                        variant="ghost" color="#969696" borderRadius="6px" 
+                                        variant="ghost" color="#6B6B75" borderRadius="6px" 
                                         _hover={{ bg: "#F0EEFE", color: "#111111" }} 
                                         onClick={() => handleViewQRCode(collection)} 
                                         aria-label="View QR" 
@@ -857,7 +857,7 @@ const SampleCollectionPage = () => {
                                     <IconButton 
                                       icon={<InfoIcon size={11} />} 
                                       size="sm" w="28px" h="28px" minW="28px" 
-                                      variant="ghost" color="#969696" borderRadius="6px" 
+                                      variant="ghost" color="#6B6B75" borderRadius="6px" 
                                       _hover={{ bg: "#f5f7fa", color: "#5f6b7a" }} 
                                       aria-label="Details" 
                                     />
@@ -870,7 +870,7 @@ const SampleCollectionPage = () => {
                       </Table>
                     </Box>
                     <Flex p="12px 16px" justify="space-between" align="center" borderTop="1px solid #EFEFEF">
-                      <Text fontSize="11px" color="#969696">Page {collectedSamplesData.currentPage} of {collectedSamplesTotalPages} • {collectedSamplesData.filteredCollections.length} records</Text>
+                      <Text fontSize="13px" color="var(--hx-muted)">Page {collectedSamplesData.currentPage} of {collectedSamplesTotalPages}, {collectedSamplesData.filteredCollections.length} records</Text>
                       <CustomPagination currentPage={collectedSamplesData.currentPage} totalPages={collectedSamplesTotalPages} onPageChange={(page) => updateCollectedSamplesData({ currentPage: page })} />
                     </Flex>
                   </>

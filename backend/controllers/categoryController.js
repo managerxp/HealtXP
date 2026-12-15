@@ -65,7 +65,8 @@ export const updateCategory = async (req, res) => {
 export const deleteCategory = async (req, res) => {
     const { id } = req.params;
     try {
-        await pool.query('DELETE FROM category_master WHERE category_id=$1', [id]);
+        const r = await pool.query('DELETE FROM category_master WHERE category_id=$1', [id]);
+        if (!r.rowCount) return res.status(404).json({ msg: 'Category not found' });
         res.json({ msg: "Category deleted" });
     } catch (err) {
         console.error(err.message);

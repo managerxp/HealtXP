@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../utils/apiOrigin';
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
@@ -41,11 +42,32 @@ import {
   SurfacePanel,
 } from "../components/hims";
 
-const BaseUrl = import.meta.env.VITE_API_URL || "http://localhost:6100/api";
+const BaseUrl = import.meta.env.VITE_API_URL || `${API_ORIGIN}/api`;
 
 const PharmacyDashboard = () => {
   const { user } = useAuth();
   const toast = useToast();
+  // hospital admins only: the server enforces this on PUT /hospital-info/:id
+  const isAdmin = String(user?.role || "").toLowerCase().split(",").some((r) => r.trim() === "admin");
+  const [licence, setLicence] = useState("");
+
+  useEffect(() => {
+    if (!isAdmin || !user?.hospital_id) return;
+    axios
+      .get(`${BaseUrl}/hospital-info/${user.hospital_id}`)
+      .then((res) => setLicence(res.data.data?.drug_license_no || ""))
+      .catch((err) => console.error("Error loading drug licence:", err));
+  }, [isAdmin, user?.hospital_id]);
+
+  const saveLicence = async (e) => {
+    e.preventDefault();
+    try {
+      await axios.put(`${BaseUrl}/hospital-info/${user.hospital_id}`, { drug_license_no: licence.trim() });
+      toast({ title: "Drug licence number saved", status: "success" });
+    } catch (err) {
+      toast({ title: err.response?.data?.message || "Could not save licence number", status: "error" });
+    }
+  };
   const hospitalId = user?.hospital_id || 1;
 
   const {
@@ -184,7 +206,7 @@ const PharmacyDashboard = () => {
       render: (item) => (
         <div>
           <strong style={{ color: "#4A3FD1" }}>{item.dispense_number}</strong>
-          <div style={{ fontSize: "11.5px", color: "#969696" }}>{item.dispense_type}</div>
+          <div style={{ fontSize: "13px", color: "var(--hx-muted)" }}>{item.dispense_type}</div>
         </div>
       ),
     },
@@ -196,7 +218,7 @@ const PharmacyDashboard = () => {
           <div style={{ fontWeight: 700, color: "#161616" }}>
             {item.first_name ? `${item.first_name} ${item.last_name || ""}` : "Walk-in OTC"}
           </div>
-          <div style={{ fontSize: "11.5px", color: "#969696" }}>UMR {item.umr_no || "N/A"}</div>
+          <div style={{ fontSize: "13px", color: "var(--hx-muted)" }}>UMR {item.umr_no || "N/A"}</div>
         </div>
       ),
     },
@@ -231,7 +253,7 @@ const PharmacyDashboard = () => {
       render: (item) => (
         <div>
           <div>{new Date(item.created_at).toLocaleDateString()}</div>
-          <div style={{ fontSize: "11px", color: "#969696" }}>
+          <div style={{ fontSize: "13px", color: "var(--hx-muted)" }}>
             {new Date(item.created_at).toLocaleTimeString([], {
               hour: "2-digit",
               minute: "2-digit",
@@ -260,7 +282,7 @@ const PharmacyDashboard = () => {
             <button
               type="button"
               className="hxp-circle-btn is-white"
-              style={{ width: "32px", height: "32px", color: "#DC2626" }}
+              style={{ width: "32px", height: "32px", color: "#B91C1C" }}
               title="Cancel & Reverse Dispensing"
               aria-label="Cancel Dispense"
               onClick={() => handleInitiateCancel(item)}
@@ -324,7 +346,7 @@ const PharmacyDashboard = () => {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(190px, 100%), 1fr))",
             gap: "14px",
           }}
         >
@@ -360,6 +382,22 @@ const PharmacyDashboard = () => {
             detail={`+${metrics?.near_expiry_batches || 0} near expiry (<30d)`}
           />
         </div>
+
+        {isAdmin && (
+          <SurfacePanel title="Drug licence number" subtitle="Printed on every pharmacy receipt">
+            <form onSubmit={saveLicence} style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
+              <input
+                aria-label="Drug licence number"
+                value={licence}
+                maxLength={100}
+                onChange={(e) => setLicence(e.target.value)}
+                placeholder="As written on your licence"
+                style={{ flex: "1 1 220px", height: "38px", padding: "0 14px", borderRadius: "999px", border: "1px solid var(--hx-line-soft)", fontSize: "13px" }}
+              />
+              <button type="submit" className="hxp-pill-btn">Save</button>
+            </form>
+          </SurfacePanel>
+        )}
 
         <SurfacePanel
           title="Recent dispensing transactions"
@@ -429,19 +467,19 @@ const PharmacyDashboard = () => {
                 marginBottom: "14px",
                 padding: "12px",
                 background: "#FEF2F2",
-                borderRadius: "14px",
+                borderRadius: "12px",
                 border: "1px solid #FECACA",
               }}
             >
-              <Text fontSize="12.5px" fontWeight="700" color="#DC2626">
+              <Text fontSize="14px" fontWeight="700" color="var(--hx-danger)">
                 Permanent Stock & Billing Reversal
               </Text>
-              <Text fontSize="12px" color="#991B1B" mt="4px">
+              <Text fontSize="13px" color="var(--hx-danger)" mt="4px">
                 Cancelling will restock dispensed batches in inventory, mark the bill void, and record an audit log.
               </Text>
             </div>
 
-            <Text fontSize="12px" fontWeight="600" color="#4B4B55" mb="6px">
+            <Text fontSize="13px" fontWeight="600" color="var(--hx-ink-2)" mb="6px">
               Cancellation Reason *
             </Text>
             <Textarea
@@ -456,7 +494,7 @@ const PharmacyDashboard = () => {
               Close
             </Button>
             <Button
-              bg="#DC2626"
+              bg="#B91C1C"
               color="white"
               isLoading={cancelLoading}
               _hover={{ bg: "#B91C1C" }}

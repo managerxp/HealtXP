@@ -102,7 +102,7 @@ const MyComplaints = () => {
     <Box minH="100vh" bg="gray.50" py={8}>
       <Container maxW="1400px">
         <MotionBox
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
@@ -128,7 +128,7 @@ const MyComplaints = () => {
               onClick={() => navigate("/complaints/create")}
               leftIcon={<Icon as={FaPaperclip} />}
               borderRadius="full"
-              _hover={{ transform: "translateY(-2px)", boxShadow: "lg" }}
+              _hover={{ boxShadow: "lg" }}
               transition="all 0.2s"
             >
               Raise New Complaint
@@ -138,7 +138,7 @@ const MyComplaints = () => {
           {/* Statistics Cards */}
           <SimpleGrid columns={{ base: 2, md: 4 }} spacing={4} mb={6}>
             <MotionBox
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
             >
@@ -154,7 +154,7 @@ const MyComplaints = () => {
             </MotionBox>
 
             <MotionBox
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
             >
@@ -170,7 +170,7 @@ const MyComplaints = () => {
             </MotionBox>
 
             <MotionBox
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
             >
@@ -186,7 +186,7 @@ const MyComplaints = () => {
             </MotionBox>
 
             <MotionBox
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
             >
@@ -266,7 +266,7 @@ const MyComplaints = () => {
             </Flex>
           ) : filteredComplaints.length === 0 ? (
             <MotionBox
-              initial={{ opacity: 0 }}
+              initial={false}
               animate={{ opacity: 1 }}
               textAlign="center"
               py={12}
@@ -286,7 +286,7 @@ const MyComplaints = () => {
           ) : (
             <>
               <MotionTableContainer
-                initial={{ opacity: 0 }}
+                initial={false}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.2 }}
                 borderRadius="lg"
@@ -311,14 +311,14 @@ const MyComplaints = () => {
                       {currentComplaints.map((c, index) => (
                         <MotionTr
                           key={c.complaint_id}
-                          initial={{ opacity: 0, x: -20 }}
+                          initial={false}
                           animate={{ opacity: 1, x: 0 }}
                           exit={{ opacity: 0, x: 20 }}
                           transition={{ delay: index * 0.05 }}
                           _hover={{ bg: hoverBg, cursor: "pointer" }}
                           onClick={() => navigate(`/complaints/${c.complaint_id}`)}
                         >
-                          <Td fontFamily="mono" fontSize="xs" color="blue.700" fontWeight="semibold">
+                          <Td fontFamily="mono" fontSize="sm" color="blue.700" fontWeight="semibold">
                             {c.complaint_number || `#${c.complaint_id}`}
                           </Td>
                           <Td>
@@ -369,7 +369,7 @@ const MyComplaints = () => {
                               <Tooltip label={`${c.attachment_count} image(s)`}>
                                 <HStack spacing={1} color="blue.500" justify="center">
                                   <Icon as={FaPaperclip} boxSize={3} />
-                                  <Text fontSize="xs">{c.attachment_count}</Text>
+                                  <Text fontSize="sm">{c.attachment_count}</Text>
                                 </HStack>
                               </Tooltip>
                             )}
@@ -468,7 +468,7 @@ const MyComplaints = () => {
 
       {/* Quick View Modal */}
       <Modal isOpen={isOpen} onClose={onClose} size="lg" isCentered>
-        <ModalOverlay backdropFilter="blur(10px)" />
+        <ModalOverlay />
         <ModalContent>
           <ModalHeader bg="blue.600" color="white" borderTopRadius="lg">
             Complaint Details

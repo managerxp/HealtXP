@@ -490,3 +490,40 @@ export const sendAppointmentCancelledTemplate = async ({
         throw error;
     }
 };
+// ---- Plain template messages (login code, report ready) ----
+export const whatsappReady = () =>
+    Boolean(process.env.WHATSAPP_API_URL && process.env.WHATSAPP_PRODUCT_TOKEN && process.env.WHATSAPP_FROM_NUMBER);
+
+// 10 digit Indian numbers get the 91 prefix; anything longer is taken as already international
+export const toWhatsAppNumber = (phone) => {
+    const digits = String(phone ?? "").replace(/\D/g, "");
+    return digits.length === 10 ? `91${digits}` : digits;
+};
+
+// Templates must be approved by WhatsApp first; name them in .env (see deploy/backend.env.example).
+export const sendTemplateText = async ({ to, template, params = [] }) => {
+    const payload = {
+        messages: {
+            authentication: { producttoken: process.env.WHATSAPP_PRODUCT_TOKEN },
+            msg: [{
+                from: process.env.WHATSAPP_FROM_NUMBER,
+                to: [{ number: toWhatsAppNumber(to) }],
+                allowedChannels: ["WhatsApp"],
+                body: { type: "auto", content: params.join(" ") },
+                richContent: {
+                    conversation: [{
+                        template: {
+                            whatsapp: {
+                                namespace: process.env.WHATSAPP_NAMESPACE || "6229e00f_b19c_46a7_ae0d_db6b43fca2e6",
+                                element_name: template,
+                                language: { policy: "deterministic", code: process.env.WHATSAPP_LANGUAGE || "en_GB" },
+                                components: [{ type: "body", parameters: params.map((text) => ({ type: "text", text: String(text) })) }],
+                            },
+                        },
+                    }],
+                },
+            }],
+        },
+    };
+    return (await axios.post(process.env.WHATSAPP_API_URL, payload, { headers: { "Content-Type": "application/json" } })).data;
+};

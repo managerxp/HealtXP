@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../utils/apiOrigin';
 import React, { useState, useEffect } from 'react';
 import {
   Box,
@@ -66,7 +67,7 @@ const MARAdministration = () => {
   const fetchMarData = async () => {
     try {
       setLoading(true);
-      const response = await fetch('http://localhost:6100/api/tasks/mar-administration');
+      const response = await fetch(`${API_ORIGIN}/api/tasks/mar-administration`);
       const data = await response.json();
       if (data.success) {
         setMarTickets(data.data);
@@ -100,7 +101,7 @@ const MARAdministration = () => {
   const handleStageSubmit = async (stageId) => {
     try {
       // API call to update stage status
-      const response = await fetch(`http://localhost:6100/api/tasks/${stageId}/complete`, {
+      const response = await fetch(`${API_ORIGIN}/api/tasks/${stageId}/complete`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ emp_id: 2 }),
@@ -161,7 +162,7 @@ const MARAdministration = () => {
   const handleStageDecline = async (stageId, stageName) => {
     try {
       // API call to update stage status to declined
-      const response = await fetch(`http://localhost:6100/api/stages/${stageId}`, {
+      const response = await fetch(`${API_ORIGIN}/api/stages/${stageId}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: 'DECLINED' }),
@@ -191,7 +192,7 @@ const MARAdministration = () => {
     if (!selectedTicket) return;
 
     try {
-      const response = await fetch(`http://localhost:6100/api/tasks/${selectedTicket.ticket_id}/close`, {
+      const response = await fetch(`${API_ORIGIN}/api/tasks/${selectedTicket.ticket_id}/close`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ emp_id: 2 }),
@@ -402,7 +403,7 @@ const MARAdministration = () => {
                         <Heading size="sm" color="blue.700">
                           Scheduled for Next 24 Hours
                         </Heading>
-                        <Text fontSize="xs" color="gray.600">
+                        <Text fontSize="sm" color="gray.600">
                           Pending medication administrations
                         </Text>
                       </VStack>
@@ -433,17 +434,17 @@ const MARAdministration = () => {
                                     <Heading size="sm" color="blue.700">
                                       {stage.stage_name}
                                     </Heading>
-                                    <Text fontSize="xs" color="gray.600">
+                                    <Text fontSize="sm" color="gray.600">
                                       Patient: {ticket.logs?.patient_name}
                                     </Text>
                                   </VStack>
-                                  <Badge colorScheme="yellow" fontSize="xs">
+                                  <Badge colorScheme="yellow" fontSize="sm">
                                     Pending
                                   </Badge>
                                 </HStack>
                                 <HStack spacing={8} fontSize="sm" w="100%">
                                   <Box>
-                                    <Text color="gray.600" fontWeight="bold" fontSize="xs">
+                                    <Text color="gray.600" fontWeight="bold" fontSize="sm">
                                       Scheduled:
                                     </Text>
                                     <Text fontWeight="bold" color="red.600">
@@ -454,7 +455,7 @@ const MARAdministration = () => {
                                     </Text>
                                   </Box>
                                   <Box>
-                                    <Text color="gray.600" fontWeight="bold" fontSize="xs">
+                                    <Text color="gray.600" fontWeight="bold" fontSize="sm">
                                       Duration:
                                     </Text>
                                     <Text fontWeight="bold">{stage.logs?.estimated_duration} min</Text>
@@ -535,7 +536,7 @@ const MARAdministration = () => {
                               {ticket.status}
                             </Badge>
                           </HStack>
-                          <HStack spacing={4} fontSize="xs" color="gray.600">
+                          <HStack spacing={4} fontSize="sm" color="gray.600">
                             <Text>
                               <span style={{ fontWeight: 'bold' }}>Patient ID:</span> {ticket.logs?.patient_id}
                             </Text>
@@ -550,7 +551,7 @@ const MARAdministration = () => {
 
                         {/* Progress Indicator */}
                         <Box minW="120px" textAlign="right">
-                          <Text fontSize="xs" color="gray.600" mb={1}>
+                          <Text fontSize="sm" color="gray.600" mb={1}>
                             Progress
                           </Text>
                           <Progress
@@ -559,7 +560,7 @@ const MARAdministration = () => {
                             colorScheme="blue"
                             borderRadius="full"
                           />
-                          <Text fontSize="xs" fontWeight="bold" color="blue.700" mt={1}>
+                          <Text fontSize="sm" fontWeight="bold" color="blue.700" mt={1}>
                             {calculateProgress(ticket.stages)}%
                           </Text>
                         </Box>
@@ -581,7 +582,7 @@ const MARAdministration = () => {
                           <CardBody>
                             <SimpleGrid columns={2} spacing={6}>
                               <Box>
-                                <Text fontSize="xs" color="gray.600" fontWeight="bold">
+                                <Text fontSize="sm" color="gray.600" fontWeight="bold">
                                   Patient Name
                                 </Text>
                                 <Text fontSize="md" fontWeight="bold">
@@ -589,7 +590,7 @@ const MARAdministration = () => {
                                 </Text>
                               </Box>
                               <Box>
-                                <Text fontSize="xs" color="gray.600" fontWeight="bold">
+                                <Text fontSize="sm" color="gray.600" fontWeight="bold">
                                   Patient ID
                                 </Text>
                                 <Text fontSize="md" fontWeight="bold" color="blue.700">
@@ -597,7 +598,7 @@ const MARAdministration = () => {
                                 </Text>
                               </Box>
                               <Box>
-                                <Text fontSize="xs" color="gray.600" fontWeight="bold">
+                                <Text fontSize="sm" color="gray.600" fontWeight="bold">
                                   Ticket ID
                                 </Text>
                                 <Text fontSize="md" fontWeight="bold" color="blue.700">
@@ -605,7 +606,7 @@ const MARAdministration = () => {
                                 </Text>
                               </Box>
                               <Box>
-                                <Text fontSize="xs" color="gray.600" fontWeight="bold">
+                                <Text fontSize="sm" color="gray.600" fontWeight="bold">
                                   Assigned Role
                                 </Text>
                                 <Text fontSize="md" fontWeight="bold">
@@ -613,7 +614,7 @@ const MARAdministration = () => {
                                 </Text>
                               </Box>
                               <Box>
-                                <Text fontSize="xs" color="gray.600" fontWeight="bold">
+                                <Text fontSize="sm" color="gray.600" fontWeight="bold">
                                   Start Date
                                 </Text>
                                 <Text fontSize="sm" fontWeight="bold">
@@ -621,7 +622,7 @@ const MARAdministration = () => {
                                 </Text>
                               </Box>
                               <Box>
-                                <Text fontSize="xs" color="gray.600" fontWeight="bold">
+                                <Text fontSize="sm" color="gray.600" fontWeight="bold">
                                   End Date
                                 </Text>
                                 <Text fontSize="sm" fontWeight="bold">
@@ -802,7 +803,7 @@ const MARAdministration = () => {
                                 </HStack>
                                 <Badge
                                   colorScheme={getStatusColor(stage.status)}
-                                  fontSize="xs"
+                                  fontSize="sm"
                                 >
                                   {stage.status}
                                 </Badge>
@@ -814,9 +815,9 @@ const MARAdministration = () => {
                           <Box pl={11}>
                             <SimpleGrid columns={2} spacing={4} fontSize="sm">
                               {stage.stage_time && (
-                                <Box bg="orange.50" p={3} borderRadius="md" borderLeft="4px" borderColor="orange.400">
+                                <Box bg="orange.50" p={3} borderRadius="md" borderLeft="1px" borderColor="orange.400">
                                   <Text color="gray.600" fontWeight="bold" mb={1}>
-                                    📅 Decline Deadline
+                                    Decline Deadline
                                   </Text>
                                   <Text fontWeight="bold" color="orange.700">
                                     {new Date(stage.stage_time).toLocaleString()}

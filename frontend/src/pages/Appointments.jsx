@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../utils/apiOrigin';
 import React, { useState, useEffect } from "react";
 import {
   Box,
@@ -280,7 +281,7 @@ const AppointmentsPage = () => {
   const getPhotoUrl = (photoUrl) => {
     if (!photoUrl) return null;
     if (photoUrl.startsWith("http")) return photoUrl;
-    return `http://localhost:6100${photoUrl}`;
+    return `${API_ORIGIN}${photoUrl}`;
   };
 
   // Fetch appointments from backend
@@ -527,7 +528,7 @@ const AppointmentsPage = () => {
           {days.map((day) => (
             <Text
               key={day}
-              fontSize="xs"
+              fontSize="sm"
               fontWeight="600"
               color="gray.500"
               textAlign="center"
@@ -626,7 +627,7 @@ const AppointmentsPage = () => {
             <HStack spacing={3}>
               <HStack spacing={1}>
                 <Box w="8px" h="8px" borderRadius="full" bg="green.500" />
-                <Text fontSize="xs" color="gray.600">
+                <Text fontSize="sm" color="gray.600">
                   Confirmed
                 </Text>
               </HStack>
@@ -634,13 +635,13 @@ const AppointmentsPage = () => {
             <HStack spacing={3}>
               <HStack spacing={1}>
                 <Box w="8px" h="8px" borderRadius="full" bg="#111111" />
-                <Text fontSize="xs" color="gray.600">
+                <Text fontSize="sm" color="gray.600">
                   Completed
                 </Text>
               </HStack>
               <HStack spacing={1}>
                 <Box w="8px" h="8px" borderRadius="full" bg="red.500" />
-                <Text fontSize="xs" color="gray.600">
+                <Text fontSize="sm" color="gray.600">
                   Cancelled
                 </Text>
               </HStack>
@@ -660,7 +661,7 @@ const AppointmentsPage = () => {
             <Th
               color="gray.600"
               fontWeight="600"
-              fontSize="xs"
+              fontSize="sm"
               py={4}
               pl={6}
               width="25%"
@@ -670,7 +671,7 @@ const AppointmentsPage = () => {
             <Th
               color="gray.600"
               fontWeight="600"
-              fontSize="xs"
+              fontSize="sm"
               py={4}
               width="25%"
             >
@@ -679,7 +680,7 @@ const AppointmentsPage = () => {
             <Th
               color="gray.600"
               fontWeight="600"
-              fontSize="xs"
+              fontSize="sm"
               py={4}
               width="20%"
             >
@@ -688,7 +689,7 @@ const AppointmentsPage = () => {
             <Th
               color="gray.600"
               fontWeight="600"
-              fontSize="xs"
+              fontSize="sm"
               py={4}
               width="12%"
             >
@@ -697,16 +698,16 @@ const AppointmentsPage = () => {
             <Th
               color="gray.600"
               fontWeight="600"
-              fontSize="xs"
+              fontSize="sm"
               py={4}
               width="12%"
             >
-              STATUS
+              Status
             </Th>
             <Th
               color="gray.600"
               fontWeight="600"
-              fontSize="xs"
+              fontSize="sm"
               py={4}
               pr={6}
               width="6%"
@@ -753,7 +754,7 @@ const AppointmentsPage = () => {
                     >
                       {appointment.patientName}
                     </Text>
-                    <Text fontSize="xs" color="gray.500">
+                    <Text fontSize="sm" color="gray.500">
                       ID: {appointment.patientId}
                     </Text>
                   </Box>
@@ -792,7 +793,7 @@ const AppointmentsPage = () => {
                     >
                       {appointment.doctorName}
                     </Text>
-                    <Text fontSize="xs" color="gray.500" noOfLines={1}>
+                    <Text fontSize="sm" color="gray.500" noOfLines={1}>
                       {appointment.doctorSpecialty}
                     </Text>
                   </Box>
@@ -809,8 +810,8 @@ const AppointmentsPage = () => {
                     {appointment.date}
                   </Text>
                   <HStack spacing={1}>
-                    <Icon as={Clock} size={12} color="gray.400" />
-                    <Text fontSize="xs" color="gray.600">
+                    <Icon as={Clock} size={12} color="gray.500" />
+                    <Text fontSize="sm" color="gray.600">
                       {appointment.time}
                     </Text>
                   </HStack>
@@ -825,7 +826,7 @@ const AppointmentsPage = () => {
                   px={3}
                   py={1}
                 >
-                  <TagLabel fontSize="xs">{appointment.type}</TagLabel>
+                  <TagLabel fontSize="sm">{appointment.type}</TagLabel>
                 </Tag>
               </Td>
               <Td py={4}>
@@ -839,7 +840,7 @@ const AppointmentsPage = () => {
                     colorScheme={getStatusColor(appointment.status)}
                     variant="subtle"
                     textTransform="capitalize"
-                    fontSize="xs"
+                    fontSize="sm"
                     px={2}
                     py={1}
                     borderRadius="full"
@@ -857,7 +858,7 @@ const AppointmentsPage = () => {
                     colorScheme="gray"
                     leftIcon={<Eye size={16} />}
                     onClick={() => handleViewDetails(appointment)}
-                    fontSize="xs"
+                    fontSize="sm"
                     fontWeight="500"
                   >
                     View
@@ -882,12 +883,12 @@ const AppointmentsPage = () => {
             mx="auto"
             mb={4}
           >
-            <Icon as={Calendar} size={32} color="gray.400" />
+            <Icon as={Calendar} size={32} color="gray.500" />
           </Box>
           <Text color="gray.500" fontSize="lg" fontWeight="500" mb={2}>
             No appointments found
           </Text>
-          <Text color="gray.400" fontSize="sm" mb={4}>
+          <Text color="gray.500" fontSize="sm" mb={4}>
             {selectedDate
               ? `No appointments scheduled for ${selectedDate.toLocaleDateString(
                   "en-US",
@@ -1010,32 +1011,9 @@ const AppointmentsPage = () => {
           </Flex>
 
           {/* Stats Grid */}
-          <SimpleGrid columns={{ base: 2, md: 4 }} spacing={4}>
-            <StatCard
-              label="Total"
-              value={stats.total}
-              color="blue"
-              icon={Calendar}
-            />
-            <StatCard
-              label="Confirmed"
-              value={stats.confirmed}
-              color="green"
-              icon={CheckCircle}
-            />
-            <StatCard
-              label="Completed"
-              value={stats.completed}
-              color="blue"
-              icon={CheckCircle}
-            />
-            <StatCard
-              label="Cancelled"
-              value={stats.cancelled}
-              color="red"
-              icon={XCircle}
-            />
-          </SimpleGrid>
+          <Text fontSize="sm" color="gray.600">
+            <b>{stats.total}</b> total, <b>{stats.confirmed}</b> confirmed, <b>{stats.completed}</b> completed, <b>{stats.cancelled}</b> cancelled
+          </Text>
         </Container>
       </Box>
 
@@ -1058,19 +1036,20 @@ const AppointmentsPage = () => {
               {/* Search Field */}
               <FormControl flex={2}>
                 <FormLabel
-                  fontSize="xs"
+                  fontSize="sm"
                   fontWeight="600"
                   color="gray.600"
                   mb={1.5}
                 >
-                  SEARCH
+                  Search
                 </FormLabel>
                 <InputGroup size="md">
                   <InputLeftElement pointerEvents="none">
-                    <Icon as={Search} color="gray.400" size={18} />
+                    <Icon as={Search} color="gray.500" size={18} />
                   </InputLeftElement>
                   <Input
                     placeholder="Search by patient, doctor, specialty..."
+                    style={{ paddingLeft: 40 }}
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     bg="white"
@@ -1087,7 +1066,7 @@ const AppointmentsPage = () => {
                         size="xs"
                         variant="ghost"
                         onClick={() => setSearchTerm("")}
-                        color="gray.400"
+                        color="gray.500"
                       />
                     </InputRightElement>
                   )}
@@ -1097,12 +1076,12 @@ const AppointmentsPage = () => {
               {/* Status Filter */}
               <FormControl width={{ base: "100%", md: "180px" }}>
                 <FormLabel
-                  fontSize="xs"
+                  fontSize="sm"
                   fontWeight="600"
                   color="gray.600"
                   mb={1.5}
                 >
-                  STATUS
+                  Status
                 </FormLabel>
                 <Select
                   size="md"
@@ -1123,12 +1102,12 @@ const AppointmentsPage = () => {
               {/* Date Filter with Popover */}
               <FormControl width={{ base: "100%", md: "200px" }}>
                 <FormLabel
-                  fontSize="xs"
+                  fontSize="sm"
                   fontWeight="600"
                   color="gray.600"
                   mb={1.5}
                 >
-                  DATE
+                  Date
                 </FormLabel>
                 <Popover
                   isOpen={isCalendarOpen}
@@ -1405,7 +1384,7 @@ const AppointmentsPage = () => {
                           )}
                           <Box>
                             <Text
-                              fontSize="xs"
+                              fontSize="sm"
                               color="#4A3FD1"
                               fontWeight="600"
                               mb={1}
@@ -1462,7 +1441,7 @@ const AppointmentsPage = () => {
                           )}
                           <Box>
                             <Text
-                              fontSize="xs"
+                              fontSize="sm"
                               color="green.600"
                               fontWeight="600"
                               mb={1}
@@ -1496,7 +1475,7 @@ const AppointmentsPage = () => {
                           </Box>
                           <Box>
                             <Text
-                              fontSize="xs"
+                              fontSize="sm"
                               color="gray.500"
                               fontWeight="600"
                             >
@@ -1515,7 +1494,7 @@ const AppointmentsPage = () => {
                                 {selectedAppointment.time}
                               </Text>
                             </HStack>
-                            <Text fontSize="xs" color="gray.500">
+                            <Text fontSize="sm" color="gray.500">
                               {selectedAppointment.day}
                             </Text>
                           </Box>
@@ -1533,7 +1512,7 @@ const AppointmentsPage = () => {
                           </Box>
                           <Box>
                             <Text
-                              fontSize="xs"
+                              fontSize="sm"
                               color="gray.500"
                               fontWeight="600"
                             >
@@ -1578,7 +1557,7 @@ const AppointmentsPage = () => {
                             </Box>
                             <Box flex={1}>
                               <Text
-                                fontSize="xs"
+                                fontSize="sm"
                                 color="gray.500"
                                 fontWeight="600"
                                 mb={2}
@@ -1589,7 +1568,7 @@ const AppointmentsPage = () => {
                                 p={3}
                                 bg="gray.50"
                                 borderRadius="lg"
-                                borderLeft="4px solid"
+                                borderLeft="1px solid"
                                 borderLeftColor="#A39AF5"
                               >
                                 <Text
@@ -1609,20 +1588,20 @@ const AppointmentsPage = () => {
                   {/* Timestamps */}
                   <Flex justify="space-between" px={2} py={1}>
                     <HStack spacing={1}>
-                      <Text fontSize="xs" color="gray.400">
+                      <Text fontSize="sm" color="gray.500">
                         Created:
                       </Text>
-                      <Text fontSize="xs" color="gray.500" fontWeight="500">
+                      <Text fontSize="sm" color="gray.500" fontWeight="500">
                         {new Date(
                           selectedAppointment.createdAt,
                         ).toLocaleString()}
                       </Text>
                     </HStack>
                     <HStack spacing={1}>
-                      <Text fontSize="xs" color="gray.400">
+                      <Text fontSize="sm" color="gray.500">
                         Updated:
                       </Text>
-                      <Text fontSize="xs" color="gray.500" fontWeight="500">
+                      <Text fontSize="sm" color="gray.500" fontWeight="500">
                         {new Date(
                           selectedAppointment.updatedAt,
                         ).toLocaleString()}
@@ -1656,7 +1635,7 @@ const StatCard = ({ label, value, color, icon }) => (
     _hover={{
       shadow: "md",
       borderColor: `${color}.200`,
-      transform: "translateY(-2px)",
+      
     }}
     position="relative"
     overflow="hidden"
@@ -1673,11 +1652,11 @@ const StatCard = ({ label, value, color, icon }) => (
       <Flex justify="space-between" align="center">
         <Box>
           <Text
-            fontSize="xs"
+            fontSize="sm"
             color="gray.500"
             fontWeight="500"
             mb={1}
-            letterSpacing="wide"
+
           >
             {label}
           </Text>

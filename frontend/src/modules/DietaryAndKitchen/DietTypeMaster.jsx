@@ -522,7 +522,7 @@ const DietTypeMaster = () => {
                               key={index}
                               colorScheme="green"
                               variant="subtle"
-                              fontSize="xs"
+                              fontSize="sm"
                               px={2}
                               py={1}
                             >
@@ -533,7 +533,7 @@ const DietTypeMaster = () => {
                             <Badge
                               colorScheme="gray"
                               variant="subtle"
-                              fontSize="xs"
+                              fontSize="sm"
                             >
                               +{diet.allowed_foods.length - 2} more
                             </Badge>
@@ -549,7 +549,7 @@ const DietTypeMaster = () => {
                                 key={index}
                                 colorScheme="red"
                                 variant="subtle"
-                                fontSize="xs"
+                                fontSize="sm"
                                 px={2}
                                 py={1}
                               >
@@ -560,7 +560,7 @@ const DietTypeMaster = () => {
                             <Badge
                               colorScheme="gray"
                               variant="subtle"
-                              fontSize="xs"
+                              fontSize="sm"
                             >
                               +{diet.restricted_foods.length - 2} more
                             </Badge>

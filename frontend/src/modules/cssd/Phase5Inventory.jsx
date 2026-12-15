@@ -39,7 +39,7 @@ export default function Phase5Inventory() {
     batch_id: "",
     instrument_id: "",
     qty_sterilized: 1,
-    sterilized_on: new Date().toISOString().slice(0, 10),
+    sterilized_on: new Date().toLocaleDateString("en-CA"),
     storage_location: "",
   });
   const [isEditing, setIsEditing] = useState(false);
@@ -86,7 +86,7 @@ export default function Phase5Inventory() {
         batch_id: "",
         instrument_id: "",
         qty_sterilized: 1,
-        sterilized_on: new Date().toISOString().slice(0, 10),
+        sterilized_on: new Date().toLocaleDateString("en-CA"),
         storage_location: "",
       });
     } catch (e) {
@@ -103,8 +103,8 @@ export default function Phase5Inventory() {
       instrument_id: i.instrument_id || "",
       qty_sterilized: i.qty_sterilized || 1,
       sterilized_on: i.sterilized_on
-        ? new Date(i.sterilized_on).toISOString().slice(0, 10)
-        : new Date().toISOString().slice(0, 10),
+        ? new Date(i.sterilized_on).toLocaleDateString("en-CA")
+        : new Date().toLocaleDateString("en-CA"),
       storage_location: i.storage_location || "",
     });
 
@@ -117,7 +117,7 @@ export default function Phase5Inventory() {
       batch_id: "",
       instrument_id: "",
       qty_sterilized: 1,
-      sterilized_on: new Date().toISOString().slice(0, 10),
+      sterilized_on: new Date().toLocaleDateString("en-CA"),
       storage_location: "",
     });
     setIsEditing(false);

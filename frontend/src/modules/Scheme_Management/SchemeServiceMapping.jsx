@@ -540,7 +540,7 @@ const SchemeServiceMapping = () => {
                                       width="180px"
                                     />
                                     {servicePrices[service.service_id] && (
-                                      <Badge colorScheme="green" variant="solid" fontSize="xs">
+                                      <Badge colorScheme="green" variant="solid" fontSize="sm">
                                         Defined
                                       </Badge>
                                     )}
@@ -616,7 +616,7 @@ const SchemeServiceMapping = () => {
                                       w="180px"
                                     />
                                     {categoryPercentages[type] && (
-                                      <Badge colorScheme="purple" variant="solid" fontSize="xs">
+                                      <Badge colorScheme="purple" variant="solid" fontSize="sm">
                                         Defined
                                       </Badge>
                                     )}
@@ -690,7 +690,7 @@ const SchemeServiceMapping = () => {
                   </FormControl>
 
                   {discountPercentage && (
-                    <Box bg="blue.50" p={4} borderRadius="md" borderLeft="4px" borderColor="blue.500">
+                    <Box bg="blue.50" p={4} borderRadius="md" borderLeft="1px" borderColor="blue.500">
                       <Text fontSize="lg" fontWeight="600" color="blue.800">
                         Discount Amount: {discountPercentage}%
                       </Text>

@@ -376,7 +376,7 @@ const InvestigationListPage = () => {
         _hover={{ 
           shadow: 'md', 
           borderColor: priority.border,
-          transform: 'translateY(-2px)' 
+          
         }}
         transition="all 0.2s ease-in-out"
         onClick={(e) => handleCardClick(order, e)}
@@ -398,7 +398,7 @@ const InvestigationListPage = () => {
                   </Text>
                   <Badge 
                     colorScheme="blue" 
-                    fontSize="xs" 
+                    fontSize="sm" 
                     px={2} 
                     py={0.5}
                     borderRadius="full"
@@ -407,18 +407,18 @@ const InvestigationListPage = () => {
                   </Badge>
                 </HStack>
                 <Text fontSize="sm" color="gray.600" mb={2}>
-                  {order.test_name} • {order.test_type.toUpperCase()}
+                  {order.test_name}, {order.test_type.toUpperCase()}
                 </Text>
                 <HStack spacing={3}>
                   <HStack spacing={1}>
-                    <FaUserMd size="12px" color="#718096" />
-                    <Text fontSize="xs" color="gray.500">
+                    <FaUserMd size="12px" color="#556072" />
+                    <Text fontSize="sm" color="gray.500">
                       Dr. {order.doctor_name}
                     </Text>
                   </HStack>
                   <HStack spacing={1}>
-                    <CalendarIcon boxSize="12px" color="#718096" />
-                    <Text fontSize="xs" color="gray.500">
+                    <CalendarIcon boxSize="12px" color="#556072" />
+                    <Text fontSize="sm" color="gray.500">
                       {formatShortDate(order.created_at)}
                     </Text>
                   </HStack>
@@ -435,7 +435,7 @@ const InvestigationListPage = () => {
                 px={3}
                 py={1}
                 borderRadius="full"
-                fontSize="xs"
+                fontSize="sm"
                 fontWeight="semibold"
               >
                 <HStack spacing={1}>
@@ -446,7 +446,7 @@ const InvestigationListPage = () => {
               
               <Badge 
                 colorScheme={statusColors[order.status]}
-                fontSize="xs"
+                fontSize="sm"
                 px={2}
                 py={1}
                 borderRadius="full"
@@ -472,15 +472,15 @@ const InvestigationListPage = () => {
             <Box pt={4} borderTop="1px solid" borderColor="gray.100">
               <SimpleGrid columns={{ base: 1, md: 2 }} spacing={4} mb={4}>
                 <Box>
-                  <Text fontWeight="semibold" color="gray.600" fontSize="xs" mb={1}>
+                  <Text fontWeight="semibold" color="gray.600" fontSize="sm" mb={1}>
                     PATIENT DETAILS
                   </Text>
                   <Text fontSize="sm" color="gray.800">
-                    {order.age || 'N/A'} years • {order.gender || 'N/A'}
+                    {order.age || 'N/A'} years, {order.gender || 'N/A'}
                   </Text>
                 </Box>
                 <Box>
-                  <Text fontWeight="semibold" color="gray.600" fontSize="xs" mb={1}>
+                  <Text fontWeight="semibold" color="gray.600" fontSize="sm" mb={1}>
                     ORDER ID
                   </Text>
                   <Text fontSize="sm" color="gray.800" fontFamily="mono">
@@ -488,7 +488,7 @@ const InvestigationListPage = () => {
                   </Text>
                 </Box>
                 <Box>
-                  <Text fontWeight="semibold" color="gray.600" fontSize="xs" mb={1}>
+                  <Text fontWeight="semibold" color="gray.600" fontSize="sm" mb={1}>
                     CLINICAL NOTES
                   </Text>
                   <Text fontSize="sm" color="gray.800">
@@ -496,7 +496,7 @@ const InvestigationListPage = () => {
                   </Text>
                 </Box>
                 <Box>
-                  <Text fontWeight="semibold" color="gray.600" fontSize="xs" mb={1}>
+                  <Text fontWeight="semibold" color="gray.600" fontSize="sm" mb={1}>
                     ORDERED TIME
                   </Text>
                   <Text fontSize="sm" color="gray.800">
@@ -584,7 +584,7 @@ const InvestigationListPage = () => {
         _hover={{ 
           shadow: 'md', 
           borderColor: 'green.200',
-          transform: 'translateY(-2px)' 
+          
         }}
         transition="all 0.2s ease-in-out"
         onClick={(e) => handleCardClick(order, e)}
@@ -606,7 +606,7 @@ const InvestigationListPage = () => {
                   </Text>
                   <Badge 
                     colorScheme="green" 
-                    fontSize="xs" 
+                    fontSize="sm" 
                     px={2} 
                     py={0.5}
                     borderRadius="full"
@@ -615,18 +615,18 @@ const InvestigationListPage = () => {
                   </Badge>
                 </HStack>
                 <Text fontSize="sm" color="gray.600" mb={2}>
-                  {order.test_name} • {order.test_type.toUpperCase()}
+                  {order.test_name}, {order.test_type.toUpperCase()}
                 </Text>
                 <HStack spacing={3}>
                   <HStack spacing={1}>
-                    <FaUserMd size="12px" color="#718096" />
-                    <Text fontSize="xs" color="gray.500">
+                    <FaUserMd size="12px" color="#556072" />
+                    <Text fontSize="sm" color="gray.500">
                       Dr. {order.doctor_name}
                     </Text>
                   </HStack>
                   <HStack spacing={1}>
-                    <CalendarIcon boxSize="12px" color="#718096" />
-                    <Text fontSize="xs" color="gray.500">
+                    <CalendarIcon boxSize="12px" color="#556072" />
+                    <Text fontSize="sm" color="gray.500">
                       {formatShortDate(order.completed_at || order.created_at)}
                     </Text>
                   </HStack>
@@ -643,7 +643,7 @@ const InvestigationListPage = () => {
                 px={3}
                 py={1}
                 borderRadius="full"
-                fontSize="xs"
+                fontSize="sm"
                 fontWeight="semibold"
               >
                 <HStack spacing={1}>
@@ -656,7 +656,7 @@ const InvestigationListPage = () => {
                 {hasFile && (
                   <Badge 
                     colorScheme="blue"
-                    fontSize="xs"
+                    fontSize="sm"
                     px={2}
                     py={1}
                     borderRadius="full"
@@ -686,15 +686,15 @@ const InvestigationListPage = () => {
             <Box pt={4} borderTop="1px solid" borderColor="gray.100">
               <SimpleGrid columns={{ base: 1, md: 2 }} spacing={4} mb={4}>
                 <Box>
-                  <Text fontWeight="semibold" color="gray.600" fontSize="xs" mb={1}>
+                  <Text fontWeight="semibold" color="gray.600" fontSize="sm" mb={1}>
                     PATIENT DETAILS
                   </Text>
                   <Text fontSize="sm" color="gray.800">
-                    {order.age || 'N/A'} years • {order.gender || 'N/A'}
+                    {order.age || 'N/A'} years, {order.gender || 'N/A'}
                   </Text>
                 </Box>
                 <Box>
-                  <Text fontWeight="semibold" color="gray.600" fontSize="xs" mb={1}>
+                  <Text fontWeight="semibold" color="gray.600" fontSize="sm" mb={1}>
                     ORDER ID
                   </Text>
                   <Text fontSize="sm" color="gray.800" fontFamily="mono">
@@ -702,7 +702,7 @@ const InvestigationListPage = () => {
                   </Text>
                 </Box>
                 <Box>
-                  <Text fontWeight="semibold" color="gray.600" fontSize="xs" mb={1}>
+                  <Text fontWeight="semibold" color="gray.600" fontSize="sm" mb={1}>
                     COMPLETED ON
                   </Text>
                   <Text fontSize="sm" color="gray.800">
@@ -710,7 +710,7 @@ const InvestigationListPage = () => {
                   </Text>
                 </Box>
                 <Box>
-                  <Text fontWeight="semibold" color="gray.600" fontSize="xs" mb={1}>
+                  <Text fontWeight="semibold" color="gray.600" fontSize="sm" mb={1}>
                     RESULT STATUS
                   </Text>
                   <Text fontSize="sm" color="green.600" fontWeight="medium">
@@ -721,7 +721,7 @@ const InvestigationListPage = () => {
               
               {order.result_text && (
                 <Box mb={4} p={3} bg="gray.50" borderRadius="md">
-                  <Text fontWeight="semibold" color="gray.600" fontSize="xs" mb={1}>
+                  <Text fontWeight="semibold" color="gray.600" fontSize="sm" mb={1}>
                     INTERPRETATION
                   </Text>
                   <Text fontSize="sm" color="gray.800">
@@ -1059,7 +1059,7 @@ const InvestigationListPage = () => {
                   borderRadius="full" 
                   px={2}
                   py={1}
-                  fontSize="xs"
+                  fontSize="sm"
                 >
                   {newOrdersCount}
                 </Badge>
@@ -1082,7 +1082,7 @@ const InvestigationListPage = () => {
                   borderRadius="full" 
                   px={2}
                   py={1}
-                  fontSize="xs"
+                  fontSize="sm"
                 >
                   {completedInvestigations.length}
                 </Badge>

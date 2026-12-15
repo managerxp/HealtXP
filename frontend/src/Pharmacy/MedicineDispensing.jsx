@@ -1,3 +1,5 @@
+import QRCodeScanner from "../components/QRCodeScanner";
+import { API_ORIGIN } from '../utils/apiOrigin';
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import {
   Box,
@@ -48,8 +50,10 @@ import axios from "axios";
 import DispensingReceiptModal from "./DispensingReceiptModal";
 import { useAuth } from "../context/AuthContext";
 import usePharmacyStore from "./usePharmacyStore";
+import SplitPayment, { splitIsValid, splitPayload } from "../components/hims/SplitPayment";
+import { autoPrintReceipt } from "../utils/printing";
 
-const BaseUrl = import.meta.env.VITE_API_URL || "http://localhost:6100/api";
+const BaseUrl = import.meta.env.VITE_API_URL || `${API_ORIGIN}/api`;
 
 const MedicineDispensing = () => {
   const { user } = useAuth();
@@ -76,6 +80,7 @@ const MedicineDispensing = () => {
   const [storeStockList, setStoreStockList] = useState([]);
   const [storeStockLoading, setStoreStockLoading] = useState(false);
   const [stockSearchQuery, setStockSearchQuery] = useState("");
+  const [scanOpen, setScanOpen] = useState(false);
   const [stockFilterTab, setStockFilterTab] = useState("ALL"); // 'ALL' | 'IN_STOCK' | 'LOW_STOCK' | 'NEAR_EXPIRY'
 
   // Patient Info
@@ -97,6 +102,7 @@ const MedicineDispensing = () => {
   // Financials & Payment
   const [paymentMethod, setPaymentMethod] = useState("Cash");
   const [isPaid, setIsPaid] = useState(true);
+  const [splitRows, setSplitRows] = useState(null);
   const [dispenseNotes, setDispenseNotes] = useState("");
   const [dispenseSubmitting, setDispenseSubmitting] = useState(false);
 
@@ -649,7 +655,9 @@ const MedicineDispensing = () => {
     (acc, item) => acc + (parseFloat(item.discount_amount) || 0),
     0
   );
-  const netTotal = Math.max(0, subtotal - totalDiscount);
+  // Same sum as the server: subtotal + tax - discount
+  const totalTax = cartItems.reduce((acc, item) => acc + ((item.quantity * item.unit_price || 0) * (parseFloat(item.tax_rate) || 0)) / 100, 0);
+  const netTotal = Math.max(0, subtotal + totalTax - totalDiscount);
   const totalQuantityUnits = cartItems.reduce((acc, item) => acc + (parseInt(item.quantity, 10) || 0), 0);
   const pendingMedicinesCount = cartItems.filter((item) => item.out_of_stock || (item.pending_quantity && item.quantity < item.pending_quantity)).length;
 
@@ -689,6 +697,11 @@ const MedicineDispensing = () => {
       }
     }
 
+    if (isPaid && !splitIsValid(splitRows, netTotal)) {
+      toast({ title: "Split payment does not match the bill", description: `The methods must add up to ₹${netTotal.toFixed(2)}.`, status: "error", duration: 5000, isClosable: true });
+      return;
+    }
+
     setDispenseSubmitting(true);
     try {
       const payload = {
@@ -713,6 +726,7 @@ const MedicineDispensing = () => {
           dosage_instructions: item.dosage_instructions,
         })),
         payment_method: paymentMethod,
+        ...(isPaid && splitRows ? { payments: splitPayload(splitRows) } : {}),
         is_paid: isPaid,
         notes: dispenseNotes,
         dispensed_by: user?.employee_id || user?.id || 1,
@@ -721,6 +735,7 @@ const MedicineDispensing = () => {
       const res = await axios.post(`${BaseUrl}/pharmacy/dispense`, payload);
 
       if (res.data?.success) {
+        if (isPaid) autoPrintReceipt(res.data.data?.invoice_id, payload.payments || [{ mode: paymentMethod }]).catch((e) => toast({ title: `Receipt not printed: ${e.message}`, status: "warning", duration: 6000, isClosable: true }));
         toast({
           title: "Dispensing Successful!",
           description: `Dispense #${res.data.data?.dispense_number} recorded & billed. Stock deducted strictly from ${selectedStore?.store_name}.`,
@@ -756,6 +771,7 @@ const MedicineDispensing = () => {
         setSelectedWardRequest(null);
         setSelectedPatient(null);
         setDispenseNotes("");
+        setSplitRows(null);
       }
     } catch (err) {
       console.error("Dispensing error:", err);
@@ -794,17 +810,17 @@ const MedicineDispensing = () => {
               <Heading fontSize="18px" fontWeight="700" color="#161616" lineHeight="1.2">
                 Pharmacy Medicine Dispensing
               </Heading>
-              <Badge colorScheme="blue" fontSize="10px" px="6px">
+              <Badge colorScheme="blue" fontSize="13px" px="6px">
                 Branch #{hospitalId}
               </Badge>
               {pendingIndentsCount > 0 && (
-                <Badge colorScheme="purple" fontSize="10px" px="6px">
+                <Badge colorScheme="purple" fontSize="13px" px="6px">
                   {pendingIndentsCount} Store Indents
                 </Badge>
               )}
             </Flex>
-            <Text fontSize="12px" color="#969696">
-              Store-isolated FEFO batch dispensing, automated patient billing, and partial fulfillment tracking
+            <Text fontSize="13px" color="var(--hx-muted)">
+              Pick the prescription or add medicines, then take payment. The oldest stock is used first.
             </Text>
           </Box>
 
@@ -812,13 +828,13 @@ const MedicineDispensing = () => {
           <HStack spacing="12px" flexWrap="wrap">
             {/* Store Selection Dropdown */}
             <Box minW="260px">
-              <Text fontSize="10px" fontWeight="700" color="#111111" textTransform="uppercase" mb="2px">
+              <Text fontSize="13px" fontWeight="700" color="var(--hx-ink)" mb="2px">
                 Active Dispensing Store *
               </Text>
-              <Select
+              <Select aria-label="Store"
                 size="sm"
                 h="32px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="600"
                 borderRadius="6px"
                 borderColor={selectedStoreId ? "#111111" : "#f59e0b"}
@@ -847,11 +863,11 @@ const MedicineDispensing = () => {
             >
               <Icon as={FaUserCheck} color="#111111" boxSize="14px" />
               <Box>
-                <Text fontSize="11px" fontWeight="600" color="#161616" lineHeight="1.2">
+                <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)" lineHeight="1.2">
                   {user?.name || user?.employee_name || "Pharmacist"}
                 </Text>
-                <Text fontSize="10px" color="#969696">
-                  Emp #{user?.employee_id || user?.id || 1} · {user?.role || "Pharmacist"}
+                <Text fontSize="13px" color="var(--hx-muted)">
+                  Emp #{user?.employee_id || user?.id || 1}, {user?.role || "Pharmacist"}
                 </Text>
               </Box>
             </Flex>
@@ -865,14 +881,14 @@ const MedicineDispensing = () => {
                 h="32px"
                 variant="outline"
                 borderColor="#EFEFEF"
-                fontSize="11.5px"
+                fontSize="13px"
                 color="#5f6b7a"
               >
                 Stock Visibility
               </Button>
-              <Tooltip label="Refresh store stock" fontSize="11px">
+              <Tooltip label="Refresh store stock" fontSize="13px">
                 <IconButton
-                  icon={<FaSyncAlt fontSize="11px" />}
+                  icon={<FaSyncAlt fontSize="13px" />}
                   size="sm"
                   h="32px"
                   w="32px"
@@ -901,15 +917,15 @@ const MedicineDispensing = () => {
           >
             <HStack spacing="8px">
               <Box w="8px" h="8px" borderRadius="50%" bg="#15803d" />
-              <Text fontSize="11.5px" fontWeight="600" color="#15803d">
+              <Text fontSize="13px" fontWeight="600" color="var(--hxp-green-ink)">
                 {selectedStore.store_name} ({selectedStore.store_code || "STORE"})
               </Text>
-              <Text fontSize="11px" color="#166534">
-                · {distinctItemsCount} Items · {storeStockList.length} Batches · {totalStoreUnits.toLocaleString()} Units Available
+              <Text fontSize="13px" color="var(--hxp-green-ink)">
+                · {distinctItemsCount} Items, {storeStockList.length} Batches, {totalStoreUnits.toLocaleString()} Units Available
               </Text>
             </HStack>
-            <Text fontSize="10.5px" color="#166534" fontWeight="500">
-              🔒 Strict Store Boundary: Dispensing restricted to goods physically in <b>{selectedStore.store_name}</b>.
+            <Text fontSize="13px" color="var(--hxp-green-ink)" fontWeight="500">
+              Strict Store Boundary: Dispensing restricted to goods physically in <b>{selectedStore.store_name}</b>.
             </Text>
           </Flex>
         ) : (
@@ -922,8 +938,8 @@ const MedicineDispensing = () => {
             align="center"
             gap="8px"
           >
-            <Icon as={FaExclamationTriangle} color="#d97706" boxSize="13px" />
-            <Text fontSize="11.5px" color="#92400e" fontWeight="500">
+            <Icon as={FaExclamationTriangle} color="#92400E" boxSize="13px" />
+            <Text fontSize="13px" color="var(--hx-warning-ink)" fontWeight="500">
               Please select a pharmacy store in the header dropdown above. Stock inventory, prescriptions, and dispensing are locked until a store is selected.
             </Text>
           </Flex>
@@ -937,14 +953,14 @@ const MedicineDispensing = () => {
           <Box gridColumn={{ xl: "span 4" }} bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="14px">
             <Flex justify="space-between" align="center" mb="8px">
               <Box>
-                <Text fontSize="11px" fontWeight="700" color="#969696" textTransform="uppercase" letterSpacing="0.06em">
+                <Text fontSize="13px" fontWeight="700" color="var(--hx-muted)">
                   Store Inventory
                 </Text>
                 <Heading fontSize="13px" fontWeight="600" color="#161616">
                   {selectedStore?.store_name}
                 </Heading>
               </Box>
-              <Badge colorScheme="blue" fontSize="10px">
+              <Badge colorScheme="blue" fontSize="13px">
                 {filteredStoreStock.length} Batches
               </Badge>
             </Flex>
@@ -960,21 +976,25 @@ const MedicineDispensing = () => {
               mb="8px"
               bg="#fafbfc"
             >
-              <Icon as={FaSearch} color="#969696" boxSize="11px" />
+              <Icon as={FaSearch} color="#6B6B75" boxSize="11px" />
               <Input
                 variant="unstyled"
-                placeholder="Search medicine name, code, generic, batch..."
-                fontSize="11.5px"
+                placeholder="Scan or search medicine..."
+                aria-label="Find medicine"
+                fontSize="13px"
                 color="#161616"
                 value={stockSearchQuery}
                 onChange={(e) => setStockSearchQuery(e.target.value)}
               />
               {stockSearchQuery && (
-                <Button size="2xs" variant="ghost" color="#969696" onClick={() => setStockSearchQuery("")}>
+                <Button size="2xs" variant="ghost" color="#6B6B75" onClick={() => setStockSearchQuery("")}>
                   ×
                 </Button>
               )}
             </Flex>
+
+            <Button size="sm" variant="outline" w="100%" mb="8px" onClick={() => setScanOpen(true)}>Scan barcode or QR</Button>
+            <QRCodeScanner isOpen={scanOpen} onClose={() => setScanOpen(false)} onScanSuccess={setStockSearchQuery} />
 
             {/* Filter Tabs */}
             <HStack spacing="4px" mb="10px" overflowX="auto" pb="2px">
@@ -983,7 +1003,7 @@ const MedicineDispensing = () => {
                 h="22px"
                 px="8px"
                 borderRadius="4px"
-                fontSize="10px"
+                fontSize="13px"
                 bg={stockFilterTab === "ALL" ? "#111111" : "#f1f5f9"}
                 color={stockFilterTab === "ALL" ? "white" : "#475569"}
                 onClick={() => setStockFilterTab("ALL")}
@@ -995,7 +1015,7 @@ const MedicineDispensing = () => {
                 h="22px"
                 px="8px"
                 borderRadius="4px"
-                fontSize="10px"
+                fontSize="13px"
                 bg={stockFilterTab === "IN_STOCK" ? "#111111" : "#f1f5f9"}
                 color={stockFilterTab === "IN_STOCK" ? "white" : "#475569"}
                 onClick={() => setStockFilterTab("IN_STOCK")}
@@ -1007,7 +1027,7 @@ const MedicineDispensing = () => {
                 h="22px"
                 px="8px"
                 borderRadius="4px"
-                fontSize="10px"
+                fontSize="13px"
                 bg={stockFilterTab === "LOW_STOCK" ? "#111111" : "#f1f5f9"}
                 color={stockFilterTab === "LOW_STOCK" ? "white" : "#475569"}
                 onClick={() => setStockFilterTab("LOW_STOCK")}
@@ -1019,7 +1039,7 @@ const MedicineDispensing = () => {
                 h="22px"
                 px="8px"
                 borderRadius="4px"
-                fontSize="10px"
+                fontSize="13px"
                 bg={stockFilterTab === "NEAR_EXPIRY" ? "#111111" : "#f1f5f9"}
                 color={stockFilterTab === "NEAR_EXPIRY" ? "white" : "#475569"}
                 onClick={() => setStockFilterTab("NEAR_EXPIRY")}
@@ -1032,15 +1052,15 @@ const MedicineDispensing = () => {
             {storeStockLoading ? (
               <Flex justify="center" align="center" py="40px" gap="8px">
                 <Spinner size="sm" color="#111111" />
-                <Text fontSize="11.5px" color="#969696">Loading store inventory...</Text>
+                <Text fontSize="13px" color="var(--hx-muted)">Loading store inventory...</Text>
               </Flex>
             ) : filteredStoreStock.length === 0 ? (
               <Box textAlign="center" py="30px" bg="#fafbfc" borderRadius="6px" border="1px dashed #EFEFEF">
                 <Icon as={FaPills} boxSize="22px" color="#cbd5e1" mb="6px" />
-                <Text fontSize="12px" fontWeight="600" color="#475569">
+                <Text fontSize="13px" fontWeight="600" color="var(--hx-ink-2)">
                   No stock found in {selectedStore?.store_name}
                 </Text>
-                <Text fontSize="11px" color="#94a3b8" mt="2px">
+                <Text fontSize="13px" color="var(--hx-muted)" mt="2px">
                   Only goods physically in this store are displayed.
                 </Text>
               </Box>
@@ -1068,32 +1088,32 @@ const MedicineDispensing = () => {
                         <Flex justify="space-between" align="flex-start" gap="8px">
                           <Box flex="1">
                             <Flex align="center" gap="6px" mb="1px">
-                              <Text fontSize="12px" fontWeight="600" color="#161616" noOfLines={1}>
+                              <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)" noOfLines={1}>
                                 {b.item_name}
                               </Text>
                               {isNonIssuable && (
-                                <Badge colorScheme="red" fontSize="8.5px">NON-ISSUABLE</Badge>
+                                <Badge colorScheme="red" fontSize="13px">NON-ISSUABLE</Badge>
                               )}
                             </Flex>
-                            <Text fontSize="10px" color="#969696" noOfLines={1}>
+                            <Text fontSize="13px" color="var(--hx-muted)" noOfLines={1}>
                               Code: {b.item_code} {b.varient_name ? `· ${b.varient_name}` : ""}
                             </Text>
 
                             <HStack spacing="6px" mt="3px" flexWrap="wrap">
-                              <Text fontSize="10.5px" fontWeight="600" color="#7e22ce">
+                              <Text fontSize="13px" fontWeight="600" color="var(--hx-accent-ink)">
                                 Batch: {b.batch_no}
                               </Text>
-                              <Text fontSize="10px" color="#969696">
+                              <Text fontSize="13px" color="var(--hx-muted)">
                                 Exp: {b.expiry_date}
                               </Text>
                               <Text
-                                fontSize="11px"
+                                fontSize="13px"
                                 fontWeight="700"
-                                color={isOutOfStock ? "#dc2626" : "#15803d"}
+                                color={isOutOfStock ? "#B91C1C" : "#15803d"}
                               >
                                 {b.quantity} {b.uom_name || "units"}
                               </Text>
-                              <Text fontSize="11px" fontWeight="600" color="#111111">
+                              <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                                 ₹{parseFloat(b.selling_price || 0).toFixed(2)}
                               </Text>
                             </HStack>
@@ -1103,7 +1123,7 @@ const MedicineDispensing = () => {
                             size="xs"
                             h="26px"
                             px="8px"
-                            fontSize="10.5px"
+                            fontSize="13px"
                             bg={inCart ? "#F0EEFE" : "#111111"}
                             color={inCart ? "#111111" : "white"}
                             isDisabled={isBlocked}
@@ -1138,7 +1158,7 @@ const MedicineDispensing = () => {
                 h="26px"
                 px="10px"
                 borderRadius="4px"
-                fontSize="11.5px"
+                fontSize="13px"
                 fontWeight="600"
                 bg={dispenseMode === "PRESCRIPTION" ? "#111111" : "transparent"}
                 color={dispenseMode === "PRESCRIPTION" ? "white" : "#5f6b7a"}
@@ -1156,7 +1176,7 @@ const MedicineDispensing = () => {
                 h="26px"
                 px="10px"
                 borderRadius="4px"
-                fontSize="11.5px"
+                fontSize="13px"
                 fontWeight="600"
                 bg={dispenseMode === "OTC" ? "#111111" : "transparent"}
                 color={dispenseMode === "OTC" ? "white" : "#5f6b7a"}
@@ -1174,7 +1194,7 @@ const MedicineDispensing = () => {
                 h="26px"
                 px="10px"
                 borderRadius="4px"
-                fontSize="11.5px"
+                fontSize="13px"
                 fontWeight="600"
                 bg={dispenseMode === "WARD_REQUEST" ? "#111111" : "transparent"}
                 color={dispenseMode === "WARD_REQUEST" ? "white" : "#5f6b7a"}
@@ -1193,7 +1213,7 @@ const MedicineDispensing = () => {
             {dispenseMode === "PRESCRIPTION" && (
               <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="12px" mb="12px">
                 <Flex justify="space-between" align="center" mb="6px">
-                  <Text fontSize="11px" fontWeight="700" color="#969696" textTransform="uppercase">
+                  <Text fontSize="13px" fontWeight="700" color="var(--hx-muted)">
                     Choose Doctor Prescription
                   </Text>
                   <Button size="2xs" variant="ghost" color="#111111" onClick={fetchActivePrescriptions}>
@@ -1202,14 +1222,14 @@ const MedicineDispensing = () => {
                 </Flex>
 
                 {activePrescriptions.length === 0 ? (
-                  <Text fontSize="11.5px" color="#969696" py="4px">
+                  <Text fontSize="13px" color="var(--hx-muted)" py="4px">
                     No pending doctor prescriptions found.
                   </Text>
                 ) : (
-                  <Select
+                  <Select aria-label="Patient prescription"
                     size="sm"
                     h="32px"
-                    fontSize="12px"
+                    fontSize="13px"
                     borderRadius="6px"
                     placeholder="Select patient prescription..."
                     value={selectedPrescription?.prescription_id || ""}
@@ -1232,11 +1252,11 @@ const MedicineDispensing = () => {
 
             {dispenseMode === "WARD_REQUEST" && (
               <Box bg="#F0EEFE" border="1px solid #bfdbfe" borderRadius="8px" p="12px" mb="12px">
-                <Text fontSize="11px" fontWeight="700" color="#1e40af" textTransform="uppercase" mb="4px">
+                <Text fontSize="13px" fontWeight="700" color="var(--hx-accent-ink)" mb="4px">
                   Ward Requisitions for {selectedStore?.store_name}
                 </Text>
                 {storeIndents.length === 0 ? (
-                  <Text fontSize="11.5px" color="#3b82f6">No active requisitions directed to this store.</Text>
+                  <Text fontSize="13px" color="var(--hx-accent)">No active requisitions directed to this store.</Text>
                 ) : (
                   <VStack spacing="4px" align="stretch" maxH="120px" overflowY="auto">
                     {storeIndents.map((ind) => (
@@ -1250,11 +1270,11 @@ const MedicineDispensing = () => {
                         align="center"
                       >
                         <Box>
-                          <Text fontSize="11.5px" fontWeight="600" color="#1e40af">
+                          <Text fontSize="13px" fontWeight="600" color="var(--hx-accent-ink)">
                             #{ind.request_number} — {ind.requesting_department || "Ward"}
                           </Text>
-                          <Text fontSize="10px" color="#969696">
-                            Patient: {ind.patient_name || "N/A"} · {ind.item_count || 1} items
+                          <Text fontSize="13px" color="var(--hx-muted)">
+                            Patient: {ind.patient_name || "N/A"}, {ind.item_count || 1} items
                           </Text>
                         </Box>
                         <Button
@@ -1276,11 +1296,11 @@ const MedicineDispensing = () => {
             {/* Patient Header Card */}
             <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="12px" mb="12px">
               <Flex justify="space-between" align="center" mb="6px">
-                <Text fontSize="10.5px" fontWeight="700" color="#969696" textTransform="uppercase">
+                <Text fontSize="13px" fontWeight="700" color="var(--hx-muted)">
                   Patient Profile
                 </Text>
                 {selectedPatient && dispenseMode === "OTC" && (
-                  <Button size="2xs" variant="ghost" color="#dc2626" onClick={() => setSelectedPatient(null)}>
+                  <Button size="2xs" variant="ghost" color="#B91C1C" onClick={() => setSelectedPatient(null)}>
                     Change
                   </Button>
                 )}
@@ -1292,7 +1312,7 @@ const MedicineDispensing = () => {
                     <Icon as={FaSearch} color="#b0b8c4" boxSize="10px" />
                     <Input
                       variant="unstyled"
-                      fontSize="11px"
+                      fontSize="13px"
                       placeholder="Lookup registered patient by UMR or name..."
                       value={patientSearch}
                       onChange={(e) => handleSearchPatient(e.target.value)}
@@ -1317,8 +1337,8 @@ const MedicineDispensing = () => {
                             setPatientSearch("");
                           }}
                         >
-                          <Text fontSize="11px" fontWeight="600">{p.first_name} {p.last_name}</Text>
-                          <Text fontSize="10px" color="#969696">{p.umr_no}</Text>
+                          <Text fontSize="13px" fontWeight="600">{p.first_name} {p.last_name}</Text>
+                          <Text fontSize="13px" color="var(--hx-muted)">{p.umr_no}</Text>
                         </Flex>
                       ))}
                     </Box>
@@ -1329,21 +1349,21 @@ const MedicineDispensing = () => {
               {selectedPatient ? (
                 <Flex justify="space-between" align="center">
                   <Box>
-                    <Text fontSize="12.5px" fontWeight="700" color="#161616">
+                    <Text fontSize="14px" fontWeight="700" color="var(--hx-ink)">
                       {selectedPatient.patient_name}
                     </Text>
-                    <Text fontSize="10.5px" color="#969696">
+                    <Text fontSize="13px" color="var(--hx-muted)">
                       UMR: {selectedPatient.umr_no || "Walk-in OTC"} {selectedPatient.gender ? `· ${selectedPatient.gender}` : ""}
                     </Text>
                   </Box>
                   {selectedPatient.allergies && (
-                    <Badge colorScheme="red" fontSize="10px">
+                    <Badge colorScheme="red" fontSize="13px">
                       Allergy: {selectedPatient.allergies}
                     </Badge>
                   )}
                 </Flex>
               ) : (
-                <Text fontSize="11px" color="#969696" fontStyle="italic">
+                <Text fontSize="13px" color="var(--hx-muted)" fontStyle="italic">
                   Direct OTC Sale / Walk-in Customer
                 </Text>
               )}
@@ -1353,13 +1373,13 @@ const MedicineDispensing = () => {
             <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" overflow="hidden">
               <Flex justify="space-between" align="center" px="14px" py="10px" borderBottom="1px solid #EFEFEF" bg="#fafbfc">
                 <HStack spacing="6px">
-                  <Text fontSize="11px" fontWeight="700" color="#969696" textTransform="uppercase" letterSpacing="0.05em">
+                  <Text fontSize="13px" fontWeight="700" color="var(--hx-muted)">
                     Dispensing Basket ({cartItems.length} items)
                   </Text>
-                  <Badge colorScheme="blue" fontSize="9.5px">{selectedStore?.store_name}</Badge>
+                  <Badge colorScheme="blue" fontSize="13px">{selectedStore?.store_name}</Badge>
                 </HStack>
                 {cartItems.length > 0 && (
-                  <Button size="2xs" variant="ghost" color="#dc2626" onClick={() => setCartItems([])}>
+                  <Button size="2xs" variant="ghost" color="#B91C1C" onClick={() => setCartItems([])}>
                     Clear
                   </Button>
                 )}
@@ -1368,10 +1388,10 @@ const MedicineDispensing = () => {
               {cartItems.length === 0 ? (
                 <Box textAlign="center" py="40px">
                   <Icon as={FaPills} boxSize="28px" color="#d0d5dd" mb="6px" />
-                  <Text fontSize="12px" fontWeight="600" color="#161616">
+                  <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                     No medicines in dispensing panel
                   </Text>
-                  <Text fontSize="11px" color="#969696">
+                  <Text fontSize="13px" color="var(--hx-muted)">
                     Select medicines from the inventory panel on the left or choose a prescription.
                   </Text>
                 </Box>
@@ -1379,14 +1399,14 @@ const MedicineDispensing = () => {
                 <Table variant="simple" size="sm">
                   <Thead bg="#fafbfc">
                     <Tr>
-                      <Th fontSize="9.5px" color="#969696" py="6px">Medicine / Batch</Th>
-                      <Th fontSize="9.5px" color="#969696" py="6px" isNumeric>Prescribed</Th>
-                      <Th fontSize="9.5px" color="#969696" py="6px" isNumeric>Pending</Th>
-                      <Th fontSize="9.5px" color="#969696" py="6px" w="70px" textAlign="center">Dispense Qty</Th>
-                      <Th fontSize="9.5px" color="#969696" py="6px" isNumeric>Rate</Th>
-                      <Th fontSize="9.5px" color="#969696" py="6px" isNumeric>Total</Th>
-                      <Th fontSize="9.5px" color="#969696" py="6px" textAlign="center">Fulfilment</Th>
-                      <Th fontSize="9.5px" color="#969696" py="6px" w="30px"></Th>
+                      <Th fontSize="13px" color="var(--hx-muted)" py="6px">Medicine / Batch</Th>
+                      <Th fontSize="13px" color="var(--hx-muted)" py="6px" isNumeric>Prescribed</Th>
+                      <Th fontSize="13px" color="var(--hx-muted)" py="6px" isNumeric>Pending</Th>
+                      <Th fontSize="13px" color="var(--hx-muted)" py="6px" w="70px" textAlign="center">Dispense Qty</Th>
+                      <Th fontSize="13px" color="var(--hx-muted)" py="6px" isNumeric>Rate</Th>
+                      <Th fontSize="13px" color="var(--hx-muted)" py="6px" isNumeric>Total</Th>
+                      <Th fontSize="13px" color="var(--hx-muted)" py="6px" textAlign="center">Fulfilment</Th>
+                      <Th fontSize="13px" color="var(--hx-muted)" py="6px" w="30px"></Th>
                     </Tr>
                   </Thead>
                   <Tbody>
@@ -1398,10 +1418,10 @@ const MedicineDispensing = () => {
                       return (
                         <Tr key={idx} borderBottom="1px solid #f1f5f9" bg={isNonIssuable ? "#fff1f2" : isOutOfStock ? "#fef2f2" : "white"}>
                           <Td py="6px">
-                            <Text fontSize="11.5px" fontWeight="600" color={isOutOfStock ? "#dc2626" : "#161616"}>
+                            <Text fontSize="13px" fontWeight="600" color={isOutOfStock ? "var(--hx-danger)" : "var(--hx-ink)"}>
                               {item.item_name}
                             </Text>
-                            <Text fontSize="10px" color="#969696">
+                            <Text fontSize="13px" color="var(--hx-muted)">
                               {isNonIssuable
                                 ? "NON-ISSUABLE ITEM"
                                 : isOutOfStock
@@ -1410,11 +1430,11 @@ const MedicineDispensing = () => {
                             </Text>
                           </Td>
 
-                          <Td py="6px" isNumeric fontSize="11px">
+                          <Td py="6px" isNumeric fontSize="13px">
                             {item.prescribed_quantity || item.quantity}
                           </Td>
 
-                          <Td py="6px" isNumeric fontSize="11px" fontWeight="600" color="#7e22ce">
+                          <Td py="6px" isNumeric fontSize="13px" fontWeight="600" color="var(--hx-accent-ink)">
                             {item.pending_quantity || item.quantity}
                           </Td>
 
@@ -1434,35 +1454,35 @@ const MedicineDispensing = () => {
                             />
                           </Td>
 
-                          <Td py="6px" isNumeric fontSize="11px">
+                          <Td py="6px" isNumeric fontSize="13px">
                             ₹{parseFloat(item.unit_price || 0).toFixed(2)}
                           </Td>
 
-                          <Td py="6px" isNumeric fontSize="11.5px" fontWeight="700" color="#111111">
+                          <Td py="6px" isNumeric fontSize="13px" fontWeight="700" color="var(--hx-ink)">
                             ₹{(item.total_amount || 0).toFixed(2)}
                           </Td>
 
                           <Td py="6px" textAlign="center">
                             {isNonIssuable ? (
-                              <Badge colorScheme="red" fontSize="8.5px">BLOCKED</Badge>
+                              <Badge colorScheme="red" fontSize="13px">BLOCKED</Badge>
                             ) : isOutOfStock ? (
-                              <Badge colorScheme="gray" fontSize="8.5px">UNAVAILABLE</Badge>
+                              <Badge colorScheme="gray" fontSize="13px">UNAVAILABLE</Badge>
                             ) : isPartial ? (
-                              <Badge colorScheme="orange" fontSize="8.5px">
+                              <Badge colorScheme="orange" fontSize="13px">
                                 PARTIAL ({item.quantity}/{item.pending_quantity})
                               </Badge>
                             ) : (
-                              <Badge colorScheme="green" fontSize="8.5px">FULL</Badge>
+                              <Badge colorScheme="green" fontSize="13px">FULL</Badge>
                             )}
                           </Td>
 
                           <Td py="6px">
                             <IconButton
-                              icon={<FaTrash fontSize="9px" />}
+                              icon={<FaTrash fontSize="13px" />}
                               size="2xs"
                               variant="ghost"
-                              color="#969696"
-                              _hover={{ color: "#dc2626", bg: "#fef2f2" }}
+                              color="#6B6B75"
+                              _hover={{ color: "#B91C1C", bg: "#fef2f2" }}
                               onClick={() => handleRemoveCartItem(idx)}
                               aria-label="Remove"
                             />
@@ -1479,23 +1499,23 @@ const MedicineDispensing = () => {
           {/* ──────────────── 4. SUMMARY & BILLING PANEL (Cols 10-12) ──────────────── */}
           <Box gridColumn={{ xl: "span 3" }}>
             <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="14px">
-              <Text fontSize="11px" fontWeight="700" color="#969696" textTransform="uppercase" letterSpacing="0.06em" mb="10px">
+              <Text fontSize="13px" fontWeight="700" color="var(--hx-muted)" mb="10px">
                 Dispensing & Billing Summary
               </Text>
 
               {/* Summary Stats */}
               <SimpleGrid columns={3} spacing="6px" mb="12px" p="8px" bg="#fafbfc" borderRadius="6px" border="1px solid #EFEFEF">
                 <Box textAlign="center">
-                  <Text fontSize="9.5px" color="#969696" textTransform="uppercase">Medicines</Text>
+                  <Text fontSize="13px" color="var(--hx-muted)">Items</Text>
                   <Text fontSize="14px" fontWeight="700" color="#161616">{cartItems.length}</Text>
                 </Box>
                 <Box textAlign="center">
-                  <Text fontSize="9.5px" color="#969696" textTransform="uppercase">Units</Text>
+                  <Text fontSize="13px" color="var(--hx-muted)">Units</Text>
                   <Text fontSize="14px" fontWeight="700" color="#15803d">{totalQuantityUnits}</Text>
                 </Box>
                 <Box textAlign="center">
-                  <Text fontSize="9.5px" color="#969696" textTransform="uppercase">Pending</Text>
-                  <Text fontSize="14px" fontWeight="700" color={pendingMedicinesCount > 0 ? "#d97706" : "#161616"}>
+                  <Text fontSize="13px" color="var(--hx-muted)">Pending</Text>
+                  <Text fontSize="14px" fontWeight="700" color={pendingMedicinesCount > 0 ? "#92400E" : "#161616"}>
                     {pendingMedicinesCount}
                   </Text>
                 </Box>
@@ -1504,27 +1524,33 @@ const MedicineDispensing = () => {
               {/* Financial Breakdown */}
               <VStack spacing="6px" align="stretch" mb="12px">
                 <Flex justify="space-between">
-                  <Text fontSize="11.5px" color="#969696">Subtotal:</Text>
-                  <Text fontSize="11.5px" fontWeight="600" color="#161616">₹{subtotal.toFixed(2)}</Text>
+                  <Text fontSize="13px" color="var(--hx-muted)">Subtotal:</Text>
+                  <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">₹{subtotal.toFixed(2)}</Text>
                 </Flex>
                 <Flex justify="space-between">
-                  <Text fontSize="11.5px" color="#969696">Discount:</Text>
-                  <Text fontSize="11.5px" fontWeight="600" color="#dc2626">-₹{totalDiscount.toFixed(2)}</Text>
+                  <Text fontSize="13px" color="var(--hx-muted)">Discount:</Text>
+                  <Text fontSize="13px" fontWeight="600" color="var(--hx-danger)">-₹{totalDiscount.toFixed(2)}</Text>
                 </Flex>
-                <Divider borderColor="#EFEFEF" />
+                {totalTax > 0 && (
+                  <Flex justify="space-between">
+                    <Text fontSize="13px" color="var(--hx-muted)">Tax:</Text>
+                    <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">₹{totalTax.toFixed(2)}</Text>
+                  </Flex>
+                )}
+                <Divider borderColor="var(--hx-line-soft)" />
                 <Flex justify="space-between" align="center">
-                  <Text fontSize="12px" fontWeight="700" color="#161616">Net Payable:</Text>
+                  <Text fontSize="13px" fontWeight="700" color="var(--hx-ink)">Net Payable:</Text>
                   <Heading fontSize="17px" fontWeight="700" color="#111111">₹{netTotal.toFixed(2)}</Heading>
                 </Flex>
               </VStack>
 
               {/* Payment Details */}
               <Box mb="10px">
-                <Text fontSize="10.5px" fontWeight="600" color="#969696" mb="3px">Payment Mode</Text>
-                <Select
+                <Text fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="3px">Payment Mode</Text>
+                <Select aria-label="Payment method"
                   size="sm"
                   h="30px"
-                  fontSize="11.5px"
+                  fontSize="13px"
                   borderRadius="6px"
                   value={paymentMethod}
                   onChange={(e) => setPaymentMethod(e.target.value)}
@@ -1535,14 +1561,15 @@ const MedicineDispensing = () => {
                   <option value="Credit">Hospital IPD / Credit Bill</option>
                   <option value="Insurance">Insurance / TPA</option>
                 </Select>
+                {isPaid && <SplitPayment total={netTotal} mode={paymentMethod} value={splitRows} onChange={setSplitRows} />}
               </Box>
 
               <Box mb="14px">
-                <Text fontSize="10.5px" fontWeight="600" color="#969696" mb="3px">Pharmacist Notes</Text>
+                <Text fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="3px">Pharmacist Notes</Text>
                 <Input
                   size="sm"
                   h="30px"
-                  fontSize="11.5px"
+                  fontSize="13px"
                   borderRadius="6px"
                   placeholder="e.g. Instructions with food..."
                   value={dispenseNotes}
@@ -1558,9 +1585,9 @@ const MedicineDispensing = () => {
                 w="100%"
                 h="36px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="600"
-                leftIcon={<FaReceipt fontSize="11px" />}
+                leftIcon={<FaReceipt fontSize="13px" />}
                 isLoading={dispenseSubmitting}
                 isDisabled={
                   !selectedStoreId ||
@@ -1572,7 +1599,7 @@ const MedicineDispensing = () => {
                 onClick={handleConfirmDispense}
                 _hover={{ bg: "#262629" }}
               >
-                Confirm Dispense ({selectedStore?.store_name}) · ₹{netTotal.toFixed(2)}
+                Charge ₹{netTotal.toFixed(2)}
               </Button>
             </Box>
           </Box>
@@ -1584,7 +1611,7 @@ const MedicineDispensing = () => {
           <Heading fontSize="15px" fontWeight="600" color="#161616" mb="4px">
             Dispensing Locked: No Pharmacy Store Selected
           </Heading>
-          <Text fontSize="12px" color="#969696" maxW="450px" mx="auto">
+          <Text fontSize="13px" color="var(--hx-muted)" maxW="450px" mx="auto">
             Please choose a dispensing pharmacy store in the header above to load its real-time inventory and start dispensing.
           </Text>
         </Box>

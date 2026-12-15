@@ -114,7 +114,7 @@ export const createPrescription = async (req, res) => {
 
     const todayCount = parseInt(countResult.rows[0]?.count || 0) + 1;
     const sequence = String(todayCount).padStart(4, '0');
-    const prescription_id = `${hospitalCode}-${dateStr}-${sequence}`;
+    const prescription_id = `${hospitalCode}-${hospital_id}-${dateStr}-${sequence}`;
 
     // Insert prescription
     const query = `
@@ -153,13 +153,71 @@ export const createPrescription = async (req, res) => {
 
     const result = await client.query(query, values);
 
+    // Every lab test the doctor picked becomes a real lab order, so the lab queue sees it.
+    // A test typed by hand is matched to the lab test list by name; anything else stays on the prescription only.
+    const labOrders = [];
+    const wanted = (Array.isArray(investigations) ? investigations : []).filter((i) => i && (i.order_type || 'Lab Test') === 'Lab Test');
+    for (const inv of wanted) {
+      const found = await client.query(
+        `SELECT test_id, test_name FROM master_lab_tests
+          WHERE hospital_id = $1 AND (test_id = $2 OR LOWER(test_name) = LOWER($3)) ORDER BY (test_id = $2) DESC LIMIT 1`,
+        [hospital_id, Number(inv.test_id) || null, String(inv.order_name || '').trim()],
+      );
+      const test = found.rows[0];
+      if (!test) continue;
+      const already = await client.query(
+        `SELECT 1 FROM investigation_orders WHERE visit_id = $1 AND test_id = $2 AND status <> 'cancelled'`,
+        [visit_id, test.test_id],
+      );
+      if (already.rowCount) continue;
+      const priority = /stat|urgent/i.test(inv.instructions || '') ? 'urgent' : 'routine';
+      const order = await client.query(
+        `INSERT INTO investigation_orders (hospital_id, test_id, patient_id, visit_id, umr_no, test_type, test_name, priority, status, ordered_by, notes)
+         VALUES ($1, $2, $3, $4, $5, 'lab', $6, $7, 'ordered', $8, $9::jsonb) RETURNING order_id, test_name`,
+        [hospital_id, test.test_id, visitCheck.rows[0].patient_id, visit_id, resolvedUmrNo, test.test_name, priority, prescribed_by,
+         inv.instructions ? JSON.stringify({ instructions: inv.instructions }) : null],
+      );
+      labOrders.push(order.rows[0]);
+
+      // Bill the test: add a line to the visit's unpaid invoice when a price is set.
+      const price = await client.query(
+        `SELECT service_id, service_name, price FROM service_item_mapping
+         WHERE service_type = 'labtest' AND service_ref_id = $1 AND hospital_id = $2 AND is_active = true LIMIT 1`,
+        [test.test_id, hospital_id],
+      );
+      if (price.rowCount) {
+        const p = price.rows[0];
+        let inv_ = await client.query(
+          `SELECT id, invoice_number FROM billing_invoice WHERE visits_id = $1 AND hospital_id = $2 AND is_paid = false ORDER BY created_at DESC LIMIT 1`,
+          [visit_id, hospital_id],
+        );
+        if (!inv_.rowCount) {
+          const n = await client.query(`SELECT COUNT(*) AS c FROM billing_invoice WHERE DATE(invoice_date) = CURRENT_DATE AND hospital_id = $1`, [hospital_id]);
+          const d = new Date();
+          const num = `INV-${String(d.getFullYear()).slice(-2)}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}-${String(+n.rows[0].c + 1).padStart(4, '0')}`;
+          inv_ = await client.query(
+            `INSERT INTO billing_invoice (patient_id, hospital_id, visits_id, umr_number, invoice_number, invoice_date, total_amount, is_paid, created_by, updated_by)
+             VALUES ($1, $2, $3, $4, $5, CURRENT_TIMESTAMP, 0, false, $6, $6) RETURNING id, invoice_number`,
+            [visitCheck.rows[0].patient_id, hospital_id, visit_id, resolvedUmrNo, num, prescribed_by],
+          );
+        }
+        await client.query(
+          `INSERT INTO billing_invoice_items (invoice_id, service_id, service_name, quantity, unit_price, total_price) VALUES ($1, $2, $3, 1, $4, $4)`,
+          [inv_.rows[0].id, p.service_id, p.service_name, p.price],
+        );
+        await client.query(`UPDATE billing_invoice SET total_amount = total_amount + $1, updated_at = CURRENT_TIMESTAMP WHERE id = $2`, [p.price, inv_.rows[0].id]);
+        await client.query(`UPDATE investigation_orders SET invoice_id = $1 WHERE order_id = $2`, [inv_.rows[0].invoice_number, order.rows[0].order_id]);
+      }
+    }
+
     // Commit transaction
     await client.query('COMMIT');
 
     res.status(201).json({
       success: true,
       message: 'Prescription created successfully',
-      data: result.rows[0]
+      data: result.rows[0],
+      lab_orders: labOrders
     });
 
   } catch (error) {
@@ -541,6 +599,10 @@ export const getPrescriptionById = async (req, res) => {
         p.prescription_date,
         p.created_at,
         pat.consult_doctor_id,
+        -- who actually wrote it, for the printed slip: no fallback to another doctor
+        NULLIF(TRIM(CONCAT(e.first_name, ' ', e.last_name)), '') AS prescriber_name,
+        COALESCE(NULLIF(e.specialization, ''), e.designation) AS prescriber_specialization,
+        e.signature_url AS prescriber_signature,
         COALESCE(
           NULLIF(TRIM(CONCAT(e.first_name, ' ', e.last_name)), ''),
           NULLIF(TRIM(CONCAT(doc.first_name, ' ', doc.last_name)), ''),

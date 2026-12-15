@@ -414,13 +414,13 @@ const IndentList = () => {
                                                 <Td>
                                                     <VStack align="flex-start" spacing={1}>
                                                         <HStack spacing={2}>
-                                                            <FiHash size={14} color="#718096" />
+                                                            <FiHash size={14} color="#556072" />
                                                             <Text fontWeight="600" color="blue.600">
                                                                 {it.indent_no}
                                                             </Text>
                                                         </HStack>
                                                         <HStack spacing={2}>
-                                                            <FiUser size={12} color="#718096" />
+                                                            <FiUser size={12} color="#556072" />
                                                             <Text fontSize="sm" color="gray.600">
                                                                 {it.created_by_name || 'N/A'}
                                                             </Text>
@@ -460,7 +460,7 @@ const IndentList = () => {
                                                         <Text fontSize="sm" fontWeight="500">
                                                             {formatDate(it.indent_date)}
                                                         </Text>
-                                                        <Text fontSize="xs" color="gray.500">
+                                                        <Text fontSize="sm" color="gray.500">
                                                             {it.indent_date?.split('T')[1]?.substring(0, 5) || ''}
                                                         </Text>
                                                     </VStack>
@@ -490,7 +490,7 @@ const IndentList = () => {
 
             {/* Details Modal */}
             <Modal isOpen={isOpen} onClose={onClose} size="4xl">
-                <ModalOverlay bg="blackAlpha.300" backdropFilter="blur(10px)" />
+                <ModalOverlay bg="blackAlpha.300" />
                 <ModalContent borderRadius="xl">
                     <ModalHeader borderBottom="1px" borderColor="gray.200">
                         <VStack align="flex-start" spacing={2}>
@@ -610,7 +610,7 @@ const IndentList = () => {
                                                     <Box
                                                         key={log.log_id ?? log.approval_id ?? index}
                                                         p={4}
-                                                        borderLeft="4px"
+                                                        borderLeft="1px"
                                                         borderColor={getStatusColor(log.action)}
                                                         bg="gray.50"
                                                         borderRadius="md"

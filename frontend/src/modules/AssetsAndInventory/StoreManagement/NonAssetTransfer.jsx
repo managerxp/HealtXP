@@ -716,7 +716,7 @@ const NonAssetTransferPage = () => {
             px={3}
             py={1}
             borderRadius="full"
-            fontSize="xs"
+            fontSize="sm"
             fontWeight="bold"
             display="inline-flex"
             alignItems="center"
@@ -733,7 +733,7 @@ const NonAssetTransferPage = () => {
             px={3}
             py={1}
             borderRadius="full"
-            fontSize="xs"
+            fontSize="sm"
             fontWeight="bold"
             display="inline-flex"
             alignItems="center"
@@ -750,7 +750,7 @@ const NonAssetTransferPage = () => {
             px={3}
             py={1}
             borderRadius="full"
-            fontSize="xs"
+            fontSize="sm"
             fontWeight="bold"
             display="inline-flex"
             alignItems="center"
@@ -870,7 +870,7 @@ const NonAssetTransferPage = () => {
             colorScheme="teal"
             size="md"
             boxShadow="0 4px 14px rgba(49, 151, 149, 0.4)"
-            _hover={{ bg: "teal.600", transform: "translateY(-1px)" }}
+            _hover={{ bg: "teal.600" }}
             onClick={() => {
               // Pre-clear form and open
               setNewFromStore("");
@@ -901,10 +901,10 @@ const NonAssetTransferPage = () => {
             border="1px solid"
             borderColor="gray.200"
             boxShadow="xs"
-            borderLeft="4px solid"
+            borderLeft="1px solid"
             borderLeftColor="blue.500"
           >
-            <Text fontSize="xs" fontWeight="bold" color="gray.500" textTransform="uppercase">
+            <Text fontSize="sm" fontWeight="bold" color="gray.500">
               Total Transfers
             </Text>
             <HStack justify="space-between" mt={2}>
@@ -924,10 +924,10 @@ const NonAssetTransferPage = () => {
             border="1px solid"
             borderColor="gray.200"
             boxShadow="xs"
-            borderLeft="4px solid"
+            borderLeft="1px solid"
             borderLeftColor="yellow.400"
           >
-            <Text fontSize="xs" fontWeight="bold" color="yellow.600" textTransform="uppercase">
+            <Text fontSize="sm" fontWeight="bold" color="yellow.600">
               Pending Approvals
             </Text>
             <HStack justify="space-between" mt={2}>
@@ -947,10 +947,10 @@ const NonAssetTransferPage = () => {
             border="1px solid"
             borderColor="gray.200"
             boxShadow="xs"
-            borderLeft="4px solid"
+            borderLeft="1px solid"
             borderLeftColor="green.500"
           >
-            <Text fontSize="xs" fontWeight="bold" color="green.600" textTransform="uppercase">
+            <Text fontSize="sm" fontWeight="bold" color="green.600">
               Approved & Transferred
             </Text>
             <HStack justify="space-between" mt={2}>
@@ -970,10 +970,10 @@ const NonAssetTransferPage = () => {
             border="1px solid"
             borderColor="gray.200"
             boxShadow="xs"
-            borderLeft="4px solid"
+            borderLeft="1px solid"
             borderLeftColor="purple.500"
           >
-            <Text fontSize="xs" fontWeight="bold" color="purple.600" textTransform="uppercase">
+            <Text fontSize="sm" fontWeight="bold" color="purple.600">
               Units Transferred
             </Text>
             <HStack justify="space-between" mt={2}>
@@ -1101,7 +1101,7 @@ const NonAssetTransferPage = () => {
                       onChange={(e) => setReqDateFrom(e.target.value)}
                       borderRadius="md"
                     />
-                    <Text fontSize="xs" color="gray.500">to</Text>
+                    <Text fontSize="sm" color="gray.500">to</Text>
                     <Input
                       type="date"
                       size="sm"
@@ -1191,7 +1191,7 @@ const NonAssetTransferPage = () => {
                           <Td fontWeight="bold" color="teal.600">
                             {reqItem.transfer_number}
                           </Td>
-                          <Td fontSize="xs" color="gray.600">
+                          <Td fontSize="sm" color="gray.600">
                             {formatDate(reqItem.requested_at)}
                           </Td>
                           <Td>
@@ -1200,7 +1200,7 @@ const NonAssetTransferPage = () => {
                                 {reqItem.from_store_name || `Store #${reqItem.from_store_id}`}
                               </Text>
                               {reqItem.from_store_code && (
-                                <Text fontSize="xs" color="gray.500">
+                                <Text fontSize="sm" color="gray.500">
                                   {reqItem.from_store_code}
                                 </Text>
                               )}
@@ -1215,7 +1215,7 @@ const NonAssetTransferPage = () => {
                                 {reqItem.to_store_name || `Store #${reqItem.to_store_id}`}
                               </Text>
                               {reqItem.to_store_code && (
-                                <Text fontSize="xs" color="gray.500">
+                                <Text fontSize="sm" color="gray.500">
                                   {reqItem.to_store_code}
                                 </Text>
                               )}
@@ -1223,21 +1223,21 @@ const NonAssetTransferPage = () => {
                           </Td>
                           <Td>
                             <VStack align="start" spacing={0}>
-                              <Text fontWeight="medium" fontSize="xs">
+                              <Text fontWeight="medium" fontSize="sm">
                                 {reqItem.total_items_count} item{reqItem.total_items_count !== 1 ? "s" : ""}
                               </Text>
-                              <Badge colorScheme="blue" variant="subtle" fontSize="2xs">
+                              <Badge colorScheme="blue" variant="subtle" fontSize="sm">
                                 {reqItem.total_requested_quantity} units total
                               </Badge>
                             </VStack>
                           </Td>
                           <Td>
                             <VStack align="start" spacing={0}>
-                              <Text fontSize="xs" fontWeight="medium">
+                              <Text fontSize="sm" fontWeight="medium">
                                 {reqItem.requested_by_name || "Store User"}
                               </Text>
                               {reqItem.request_reason && (
-                                <Text fontSize="2xs" color="gray.500" noOfLines={1} maxW="150px">
+                                <Text fontSize="sm" color="gray.500" noOfLines={1} maxW="150px">
                                   {reqItem.request_reason}
                                 </Text>
                               )}
@@ -1293,7 +1293,7 @@ const NonAssetTransferPage = () => {
               {/* Pagination */}
               {reqTotalPages > 1 && (
                 <Flex justify="space-between" align="center" mt={4} pt={2}>
-                  <Text fontSize="xs" color="gray.500">
+                  <Text fontSize="sm" color="gray.500">
                     Showing page {reqPage} of {reqTotalPages} ({reqTotalCount} total records)
                   </Text>
                   <HStack spacing={2}>
@@ -1324,7 +1324,7 @@ const NonAssetTransferPage = () => {
                 <Heading size="sm" color="gray.700" mb={1}>
                   Non-Asset Stock Movement Ledger
                 </Heading>
-                <Text fontSize="xs" color="gray.500">
+                <Text fontSize="sm" color="gray.500">
                   Comprehensive audit trail recording every inter-store transfer request, approval, and stock dispatch.
                 </Text>
               </Box>
@@ -1409,7 +1409,7 @@ const NonAssetTransferPage = () => {
                       onChange={(e) => setHistDateFrom(e.target.value)}
                       borderRadius="md"
                     />
-                    <Text fontSize="xs" color="gray.500">to</Text>
+                    <Text fontSize="sm" color="gray.500">to</Text>
                     <Input
                       type="date"
                       size="sm"
@@ -1486,37 +1486,37 @@ const NonAssetTransferPage = () => {
                           _hover={{ bg: "gray.50" }}
                           transition="background 0.15s"
                         >
-                          <Td fontSize="xs" color="gray.600" whiteSpace="nowrap">
+                          <Td fontSize="sm" color="gray.600" whiteSpace="nowrap">
                             {formatDate(hItem.created_at)}
                           </Td>
-                          <Td fontWeight="bold" fontSize="xs" color="teal.600">
+                          <Td fontWeight="bold" fontSize="sm" color="teal.600">
                             {hItem.transfer_number || "—"}
                           </Td>
                           <Td>{renderActionBadge(hItem.action)}</Td>
                           <Td>
                             <VStack align="start" spacing={0}>
-                              <Text fontWeight="semibold" fontSize="xs">
+                              <Text fontWeight="semibold" fontSize="sm">
                                 {hItem.item_name}
                               </Text>
-                              <Text fontSize="2xs" color="gray.500">
+                              <Text fontSize="sm" color="gray.500">
                                 {hItem.varient_name} ({hItem.item_code})
                               </Text>
                             </VStack>
                           </Td>
                           <Td>
                             <VStack align="start" spacing={0}>
-                              <Badge colorScheme="purple" variant="outline" fontSize="2xs">
+                              <Badge colorScheme="purple" variant="outline" fontSize="sm">
                                 Batch: {hItem.batch_no}
                               </Badge>
                               {hItem.expiry_date && (
-                                <Text fontSize="2xs" color="gray.500">
+                                <Text fontSize="sm" color="gray.500">
                                   Exp: {formatShortDate(hItem.expiry_date)}
                                 </Text>
                               )}
                             </VStack>
                           </Td>
                           <Td>
-                            <HStack spacing={1.5} fontSize="xs">
+                            <HStack spacing={1.5} fontSize="sm">
                               <Text fontWeight="medium" color="blue.700">
                                 {hItem.from_store_name}
                               </Text>
@@ -1533,7 +1533,7 @@ const NonAssetTransferPage = () => {
                                   ? "green"
                                   : "blue"
                               }
-                              fontSize="xs"
+                              fontSize="sm"
                               px={2}
                               py={0.5}
                               borderRadius="md"
@@ -1541,10 +1541,10 @@ const NonAssetTransferPage = () => {
                               {hItem.quantity} {hItem.uom_unit || "units"}
                             </Badge>
                           </Td>
-                          <Td fontSize="xs" color="gray.700">
+                          <Td fontSize="sm" color="gray.700">
                             {hItem.performed_by_name || "System"}
                           </Td>
-                          <Td fontSize="2xs" color="gray.500" maxW="200px" noOfLines={2}>
+                          <Td fontSize="sm" color="gray.500" maxW="200px" noOfLines={2}>
                             {hItem.remarks || "—"}
                           </Td>
                         </Tr>
@@ -1557,7 +1557,7 @@ const NonAssetTransferPage = () => {
               {/* History Pagination */}
               {histTotalPages > 1 && (
                 <Flex justify="space-between" align="center" mt={4} pt={2}>
-                  <Text fontSize="xs" color="gray.500">
+                  <Text fontSize="sm" color="gray.500">
                     Showing page {histPage} of {histTotalPages} ({histTotalCount} total records)
                   </Text>
                   <HStack spacing={2}>
@@ -1645,7 +1645,7 @@ const NonAssetTransferPage = () => {
                   <Heading size="xs" color="gray.600">
                     No Non-Asset Stock Found in this Store
                   </Heading>
-                  <Text fontSize="xs" color="gray.500" mt={1}>
+                  <Text fontSize="sm" color="gray.500" mt={1}>
                     This store currently has zero non-asset items in stock.
                   </Text>
                 </Box>
@@ -1668,40 +1668,40 @@ const NonAssetTransferPage = () => {
                         <Tr key={stockItem.stock_id} _hover={{ bg: "gray.50" }}>
                           <Td>
                             <VStack align="start" spacing={0}>
-                              <Text fontWeight="semibold" fontSize="xs">
+                              <Text fontWeight="semibold" fontSize="sm">
                                 {stockItem.item_name}
                               </Text>
-                              <Text fontSize="2xs" color="gray.500">
+                              <Text fontSize="sm" color="gray.500">
                                 {stockItem.item_code}
                               </Text>
                             </VStack>
                           </Td>
                           <Td>
                             <VStack align="start" spacing={0}>
-                              <Text fontSize="xs">{stockItem.varient_name}</Text>
+                              <Text fontSize="sm">{stockItem.varient_name}</Text>
                               {stockItem.pack_size && (
-                                <Text fontSize="2xs" color="gray.500">
+                                <Text fontSize="sm" color="gray.500">
                                   Pack: {stockItem.pack_size}
                                 </Text>
                               )}
                             </VStack>
                           </Td>
-                          <Td fontSize="xs" color="gray.600">
+                          <Td fontSize="sm" color="gray.600">
                             {stockItem.category_name || "General"}
                           </Td>
                           <Td>
-                            <Badge colorScheme="purple" fontSize="2xs" px={2} py={0.5}>
+                            <Badge colorScheme="purple" fontSize="sm" px={2} py={0.5}>
                               {stockItem.batch_no}
                             </Badge>
                           </Td>
-                          <Td fontSize="xs" color="gray.600">
+                          <Td fontSize="sm" color="gray.600">
                             {formatShortDate(stockItem.expiry_date)}
                           </Td>
                           <Td textAlign="right">
                             <Badge
                               colorScheme="green"
                               variant="solid"
-                              fontSize="xs"
+                              fontSize="sm"
                               px={2.5}
                               py={0.5}
                               borderRadius="full"
@@ -1765,7 +1765,7 @@ const NonAssetTransferPage = () => {
         size="2xl"
         closeOnOverlayClick={false}
       >
-        <ModalOverlay backdropFilter="blur(3px)" />
+        <ModalOverlay />
         <ModalContent borderRadius="xl" overflow="hidden">
           <ModalHeader bg="teal.600" color="white" py={4}>
             <HStack spacing={2}>
@@ -1781,7 +1781,7 @@ const NonAssetTransferPage = () => {
             <VStack spacing={5} align="stretch">
               <Alert status="info" borderRadius="md" py={2} px={3}>
                 <AlertIcon />
-                <Text fontSize="xs">
+                <Text fontSize="sm">
                   Transfers must be requested from a source store holding stock and approved by an authorized in-charge before stock is deducted and credited.
                 </Text>
               </Alert>
@@ -1808,7 +1808,7 @@ const NonAssetTransferPage = () => {
                       </option>
                     ))}
                   </Select>
-                  <FormHelperText fontSize="2xs">
+                  <FormHelperText fontSize="sm">
                     Store from which stock will be dispatched.
                   </FormHelperText>
                 </FormControl>
@@ -1833,7 +1833,7 @@ const NonAssetTransferPage = () => {
                       </option>
                     ))}
                   </Select>
-                  <FormHelperText fontSize="2xs">
+                  <FormHelperText fontSize="sm">
                     Store receiving the items.
                   </FormHelperText>
                 </FormControl>
@@ -1847,23 +1847,23 @@ const NonAssetTransferPage = () => {
                 border="1px solid"
                 borderColor="gray.200"
               >
-                <Text fontSize="xs" fontWeight="bold" color="gray.700" mb={3} textTransform="uppercase">
+                <Text fontSize="sm" fontWeight="bold" color="gray.700" mb={3}>
                   Add Non-Asset Items to Requisition
                 </Text>
 
                 {!newFromStore ? (
-                  <Text fontSize="xs" color="gray.500" fontStyle="italic">
+                  <Text fontSize="sm" color="gray.500" fontStyle="italic">
                     Please select a Source Store above to view available non-asset items and batches.
                   </Text>
                 ) : loadingAvailableItems ? (
                   <Flex align="center" gap={2} py={3}>
                     <Spinner size="sm" color="teal.500" />
-                    <Text fontSize="xs" color="gray.600">Loading available store stock...</Text>
+                    <Text fontSize="sm" color="gray.600">Loading available store stock...</Text>
                   </Flex>
                 ) : availableItemsForFromStore.length === 0 ? (
                   <Alert status="warning" borderRadius="md" py={2}>
                     <AlertIcon />
-                    <Text fontSize="xs">
+                    <Text fontSize="sm">
                       No positive non-asset stock found in this source store. Please choose another store.
                     </Text>
                   </Alert>
@@ -1871,7 +1871,7 @@ const NonAssetTransferPage = () => {
                   <VStack spacing={3} align="stretch">
                     <Grid templateColumns={{ base: "1fr", md: "2.5fr 1fr auto" }} gap={3} align="end">
                       <FormControl isRequired>
-                        <FormLabel fontSize="xs" fontWeight="semibold">
+                        <FormLabel fontSize="sm" fontWeight="semibold">
                           Select Item & Batch
                         </FormLabel>
                         <Select
@@ -1893,7 +1893,7 @@ const NonAssetTransferPage = () => {
                       </FormControl>
 
                       <FormControl isRequired>
-                        <FormLabel fontSize="xs" fontWeight="semibold">
+                        <FormLabel fontSize="sm" fontWeight="semibold">
                           Quantity
                         </FormLabel>
                         <NumberInput
@@ -1924,7 +1924,7 @@ const NonAssetTransferPage = () => {
                     </Grid>
 
                     {currentlyPickedStock && (
-                      <HStack spacing={4} fontSize="2xs" color="gray.600" bg="white" p={2} borderRadius="md" border="1px dashed" borderColor="teal.300">
+                      <HStack spacing={4} fontSize="sm" color="gray.600" bg="white" p={2} borderRadius="md" border="1px dashed" borderColor="teal.300">
                         <Text><strong>Item Code:</strong> {currentlyPickedStock.item_code}</Text>
                         <Text><strong>Expiry Date:</strong> {formatShortDate(currentlyPickedStock.expiry_date)}</Text>
                         <Text><strong>Available in Store:</strong> {currentlyPickedStock.available_quantity} units</Text>
@@ -1948,15 +1948,15 @@ const NonAssetTransferPage = () => {
                       <Tbody>
                         {stagedItems.map((item, idx) => (
                           <Tr key={`staged_${idx}`}>
-                            <Td fontSize="xs" fontWeight="medium">
+                            <Td fontSize="sm" fontWeight="medium">
                               {item.item_name} ({item.varient_name})
                             </Td>
-                            <Td fontSize="xs">
-                              <Badge colorScheme="purple" fontSize="2xs">
+                            <Td fontSize="sm">
+                              <Badge colorScheme="purple" fontSize="sm">
                                 {item.batch_no}
                               </Badge>
                             </Td>
-                            <Td fontSize="xs" textAlign="right" fontWeight="bold" color="teal.700">
+                            <Td fontSize="sm" textAlign="right" fontWeight="bold" color="teal.700">
                               {item.requested_quantity} {item.uom_name || "units"}
                             </Td>
                             <Td textAlign="center">
@@ -2020,7 +2020,7 @@ const NonAssetTransferPage = () => {
         size="lg"
         closeOnOverlayClick={false}
       >
-        <ModalOverlay backdropFilter="blur(3px)" />
+        <ModalOverlay />
         <ModalContent borderRadius="xl" overflow="hidden">
           <ModalHeader bg="green.600" color="white" py={4}>
             <HStack spacing={2}>
@@ -2037,7 +2037,7 @@ const NonAssetTransferPage = () => {
               <VStack spacing={4} align="stretch">
                 <Alert status="warning" borderRadius="md">
                   <AlertIcon />
-                  <Box fontSize="xs">
+                  <Box fontSize="sm">
                     <AlertTitle>Important Action</AlertTitle>
                     <AlertDescription>
                       Approving this request will immediately deduct the specified batches from{" "}
@@ -2048,7 +2048,7 @@ const NonAssetTransferPage = () => {
                 </Alert>
 
                 <Box bg="gray.50" p={3} borderRadius="md" border="1px solid" borderColor="gray.200">
-                  <Grid templateColumns="repeat(2, 1fr)" gap={2} fontSize="xs">
+                  <Grid templateColumns="repeat(2, 1fr)" gap={2} fontSize="sm">
                     <Text><strong>Transfer #:</strong> {selectedTransfer.transfer_number}</Text>
                     <Text><strong>Requested Date:</strong> {formatDate(selectedTransfer.requested_at)}</Text>
                     <Text><strong>From Store:</strong> {selectedTransfer.from_store_name}</Text>
@@ -2060,7 +2060,7 @@ const NonAssetTransferPage = () => {
 
                 {/* Items to transfer */}
                 <Box>
-                  <Text fontSize="xs" fontWeight="bold" color="gray.700" mb={2}>
+                  <Text fontSize="sm" fontWeight="bold" color="gray.700" mb={2}>
                     Items to be Transferred:
                   </Text>
                   <Box border="1px solid" borderColor="gray.200" borderRadius="md" overflow="hidden">
@@ -2075,15 +2075,15 @@ const NonAssetTransferPage = () => {
                       <Tbody>
                         {(selectedTransfer.items || []).map((it, idx) => (
                           <Tr key={`app_it_${idx}`}>
-                            <Td fontSize="xs" fontWeight="medium">
+                            <Td fontSize="sm" fontWeight="medium">
                               {it.item_name} ({it.varient_name || it.item_code})
                             </Td>
-                            <Td fontSize="xs">
-                              <Badge colorScheme="purple" fontSize="2xs">
+                            <Td fontSize="sm">
+                              <Badge colorScheme="purple" fontSize="sm">
                                 {it.batch_no}
                               </Badge>
                             </Td>
-                            <Td fontSize="xs" textAlign="right" fontWeight="bold" color="green.700">
+                            <Td fontSize="sm" textAlign="right" fontWeight="bold" color="green.700">
                               {it.requested_quantity} units
                             </Td>
                           </Tr>
@@ -2135,7 +2135,7 @@ const NonAssetTransferPage = () => {
         size="md"
         closeOnOverlayClick={false}
       >
-        <ModalOverlay backdropFilter="blur(3px)" />
+        <ModalOverlay />
         <ModalContent borderRadius="xl" overflow="hidden">
           <ModalHeader bg="red.600" color="white" py={4}>
             <HStack spacing={2}>
@@ -2166,7 +2166,7 @@ const NonAssetTransferPage = () => {
                     rows={3}
                     borderRadius="md"
                   />
-                  <FormHelperText fontSize="2xs">
+                  <FormHelperText fontSize="sm">
                     Please provide an explanation for the requesting store.
                   </FormHelperText>
                 </FormControl>
@@ -2200,7 +2200,7 @@ const NonAssetTransferPage = () => {
         onClose={detailsModal.onClose}
         size="2xl"
       >
-        <ModalOverlay backdropFilter="blur(3px)" />
+        <ModalOverlay />
         <ModalContent borderRadius="xl" overflow="hidden">
           <ModalHeader bg="gray.800" color="white" py={4}>
             <Flex justify="space-between" align="center" pr={8}>
@@ -2229,51 +2229,51 @@ const NonAssetTransferPage = () => {
                   borderColor="teal.200"
                 >
                   <Box>
-                    <Text fontSize="2xs" textTransform="uppercase" fontWeight="bold" color="teal.600">
+                    <Text fontSize="sm" fontWeight="bold" color="teal.600">
                       Supplying Store
                     </Text>
                     <Heading size="sm" color="gray.800">
                       {selectedTransfer.from_store_name}
                     </Heading>
-                    <Text fontSize="xs" color="gray.500">{selectedTransfer.from_store_code}</Text>
+                    <Text fontSize="sm" color="gray.500">{selectedTransfer.from_store_code}</Text>
                   </Box>
 
                   <Icon as={FaArrowRight} boxSize={5} color="teal.500" />
 
                   <Box textAlign="right">
-                    <Text fontSize="2xs" textTransform="uppercase" fontWeight="bold" color="teal.600">
+                    <Text fontSize="sm" fontWeight="bold" color="teal.600">
                       Receiving Store
                     </Text>
                     <Heading size="sm" color="gray.800">
                       {selectedTransfer.to_store_name}
                     </Heading>
-                    <Text fontSize="xs" color="gray.500">{selectedTransfer.to_store_code}</Text>
+                    <Text fontSize="sm" color="gray.500">{selectedTransfer.to_store_code}</Text>
                   </Box>
                 </Flex>
 
                 {/* Metadata Grid */}
                 <Grid templateColumns={{ base: "1fr", md: "repeat(3, 1fr)" }} gap={3} p={3} bg="gray.50" borderRadius="md">
                   <Box>
-                    <Text fontSize="2xs" color="gray.500">Requested By:</Text>
-                    <Text fontSize="xs" fontWeight="semibold">{selectedTransfer.requested_by_name || "—"}</Text>
-                    <Text fontSize="2xs" color="gray.400">{formatDate(selectedTransfer.requested_at)}</Text>
+                    <Text fontSize="sm" color="gray.500">Requested By:</Text>
+                    <Text fontSize="sm" fontWeight="semibold">{selectedTransfer.requested_by_name || "—"}</Text>
+                    <Text fontSize="sm" color="gray.400">{formatDate(selectedTransfer.requested_at)}</Text>
                   </Box>
 
                   <Box>
-                    <Text fontSize="2xs" color="gray.500">Status Actioned By:</Text>
-                    <Text fontSize="xs" fontWeight="semibold">{selectedTransfer.approved_by_name || "Pending"}</Text>
+                    <Text fontSize="sm" color="gray.500">Status Actioned By:</Text>
+                    <Text fontSize="sm" fontWeight="semibold">{selectedTransfer.approved_by_name || "Pending"}</Text>
                     {selectedTransfer.actioned_at && (
-                      <Text fontSize="2xs" color="gray.400">{formatDate(selectedTransfer.actioned_at)}</Text>
+                      <Text fontSize="sm" color="gray.400">{formatDate(selectedTransfer.actioned_at)}</Text>
                     )}
                   </Box>
 
                   <Box>
-                    <Text fontSize="2xs" color="gray.500">Reason / Notes:</Text>
-                    <Text fontSize="xs" color="gray.700">
+                    <Text fontSize="sm" color="gray.500">Reason / Notes:</Text>
+                    <Text fontSize="sm" color="gray.700">
                       {selectedTransfer.request_reason || "None specified"}
                     </Text>
                     {selectedTransfer.rejection_reason && (
-                      <Text fontSize="xs" color="red.600" fontWeight="semibold">
+                      <Text fontSize="sm" color="red.600" fontWeight="semibold">
                         Rejection: {selectedTransfer.rejection_reason}
                       </Text>
                     )}
@@ -2282,7 +2282,7 @@ const NonAssetTransferPage = () => {
 
                 {/* Items Breakdown */}
                 <Box>
-                  <Text fontSize="xs" fontWeight="bold" color="gray.700" mb={2} textTransform="uppercase">
+                  <Text fontSize="sm" fontWeight="bold" color="gray.700" mb={2}>
                     Transferred Items Breakdown
                   </Text>
                   <Box border="1px solid" borderColor="gray.200" borderRadius="md" overflow="hidden">
@@ -2301,30 +2301,30 @@ const NonAssetTransferPage = () => {
                           <Tr key={`det_it_${idx}`}>
                             <Td>
                               <VStack align="start" spacing={0}>
-                                <Text fontWeight="semibold" fontSize="xs">
+                                <Text fontWeight="semibold" fontSize="sm">
                                   {it.item_name}
                                 </Text>
-                                <Text fontSize="2xs" color="gray.500">
+                                <Text fontSize="sm" color="gray.500">
                                   {it.varient_name} ({it.item_code})
                                 </Text>
                               </VStack>
                             </Td>
                             <Td>
                               <VStack align="start" spacing={0}>
-                                <Badge colorScheme="purple" fontSize="2xs">
+                                <Badge colorScheme="purple" fontSize="sm">
                                   {it.batch_no}
                                 </Badge>
                                 {it.expiry_date && (
-                                  <Text fontSize="2xs" color="gray.500">
+                                  <Text fontSize="sm" color="gray.500">
                                     Exp: {formatShortDate(it.expiry_date)}
                                   </Text>
                                 )}
                               </VStack>
                             </Td>
-                            <Td textAlign="right" fontSize="xs" fontWeight="medium">
+                            <Td textAlign="right" fontSize="sm" fontWeight="medium">
                               {it.requested_quantity}
                             </Td>
-                            <Td textAlign="right" fontSize="xs" fontWeight="bold" color={it.status === "TRANSFERRED" ? "green.600" : "gray.600"}>
+                            <Td textAlign="right" fontSize="sm" fontWeight="bold" color={it.status === "TRANSFERRED" ? "green.600" : "gray.600"}>
                               {it.transferred_quantity || 0}
                             </Td>
                             <Td>
@@ -2337,7 +2337,7 @@ const NonAssetTransferPage = () => {
                                     ? "red"
                                     : "yellow"
                                 }
-                                fontSize="2xs"
+                                fontSize="sm"
                               >
                                 {it.status}
                               </Badge>
@@ -2352,7 +2352,7 @@ const NonAssetTransferPage = () => {
                 {/* Audit Movement Trail if available */}
                 {selectedTransfer.history && selectedTransfer.history.length > 0 && (
                   <Box>
-                    <Text fontSize="xs" fontWeight="bold" color="gray.700" mb={2} textTransform="uppercase">
+                    <Text fontSize="sm" fontWeight="bold" color="gray.700" mb={2}>
                       Movement Audit Logs
                     </Text>
                     <VStack spacing={2} align="stretch">
@@ -2364,8 +2364,8 @@ const NonAssetTransferPage = () => {
                           p={2}
                           bg="gray.50"
                           borderRadius="md"
-                          fontSize="2xs"
-                          borderLeft="3px solid"
+                          fontSize="sm"
+                          borderLeft="1px solid"
                           borderLeftColor={
                             h.action === "APPROVED_AND_TRANSFERRED"
                               ? "green.500"

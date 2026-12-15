@@ -410,7 +410,7 @@ const IPDPatientProfile = () => {
               "@keyframes spin": { to: { transform: "rotate(360deg)" } },
             }}
           />
-          <Text fontSize="12px" color="#969696">
+          <Text fontSize="13px" color="#6B6B75">
             Loading Inpatient Clinical Chart…
           </Text>
         </VStack>
@@ -424,7 +424,7 @@ const IPDPatientProfile = () => {
         <Heading size="md" color="#161616" mb="10px">
           Admission Record Not Found
         </Heading>
-        <Text fontSize="12.5px" color="#969696" mb="18px">
+        <Text fontSize="14px" color="#6B6B75" mb="18px">
           The requested inpatient admission record does not exist or has been removed.
         </Text>
         <Button as={Link} to="/ipd/patients" bg="#111111" color="white" _hover={{ bg: "#262629" }} size="sm" h="32px">
@@ -465,17 +465,17 @@ const IPDPatientProfile = () => {
             h="32px"
             px="12px"
             variant="outline"
-            leftIcon={<FaArrowLeft fontSize="10px" />}
+            leftIcon={<FaArrowLeft fontSize="13px" />}
             borderColor="#EFEFEF"
             bg="white"
             color="#161616"
             borderRadius="6px"
-            fontSize="12px"
+            fontSize="13px"
             _hover={{ bg: "#F1F1F1" }}
           >
             Admitted Patients
           </Button>
-          <Text fontSize="12px" color="#cbd5e1">/</Text>
+          <Text fontSize="13px" color="#cbd5e1">/</Text>
           <Text fontSize="13px" fontWeight="600" color="#161616">
             Inpatient Clinical Chart
           </Text>
@@ -487,7 +487,7 @@ const IPDPatientProfile = () => {
             align="center"
             h="20px"
           >
-            <Text fontSize="11px" fontWeight="600" color="#111111">
+            <Text fontSize="13px" fontWeight="600" color="#111111">
               {admission.admission_number}
             </Text>
           </Flex>
@@ -498,7 +498,7 @@ const IPDPatientProfile = () => {
             size="sm"
             h="32px"
             px="12px"
-            fontSize="12px"
+            fontSize="13px"
             leftIcon={<Heart size={13} color="#e11d48" />}
             bg="white"
             border="1px solid #EFEFEF"
@@ -514,7 +514,7 @@ const IPDPatientProfile = () => {
             size="sm"
             h="32px"
             px="12px"
-            fontSize="12px"
+            fontSize="13px"
             leftIcon={<FaNotesMedical color="#166534" />}
             bg="white"
             border="1px solid #EFEFEF"
@@ -530,7 +530,7 @@ const IPDPatientProfile = () => {
             size="sm"
             h="32px"
             px="12px"
-            fontSize="12px"
+            fontSize="13px"
             leftIcon={<FaUserMd color="#2563eb" />}
             bg="white"
             border="1px solid #EFEFEF"
@@ -546,9 +546,9 @@ const IPDPatientProfile = () => {
             size="sm"
             h="32px"
             px="12px"
-            fontSize="12px"
+            fontSize="13px"
             fontWeight="500"
-            leftIcon={<FaExchangeAlt fontSize="10px" />}
+            leftIcon={<FaExchangeAlt fontSize="13px" />}
             bg="#111111"
             color="white"
             _hover={{ bg: "#262629" }}
@@ -562,7 +562,7 @@ const IPDPatientProfile = () => {
           </Button>
 
           <IconButton
-            icon={<FaSyncAlt fontSize="11px" />}
+            icon={<FaSyncAlt fontSize="13px" />}
             size="sm"
             h="32px"
             w="32px"
@@ -606,12 +606,12 @@ const IPDPatientProfile = () => {
                 <Heading size="md" color="#161616">
                   {admission.first_name} {admission.last_name}
                 </Heading>
-                <Badge colorScheme="purple" fontSize="11px" borderRadius="full" px="8px">
+                <Badge colorScheme="purple" fontSize="13px" borderRadius="full" px="8px">
                   UMR: {admission.umr_no || "N/A"}
                 </Badge>
                 <Badge
                   colorScheme={admission.status === "admitted" ? "green" : "gray"}
-                  fontSize="11px"
+                  fontSize="13px"
                   borderRadius="full"
                   px="8px"
                 >
@@ -619,7 +619,7 @@ const IPDPatientProfile = () => {
                 </Badge>
               </HStack>
 
-              <HStack spacing="14px" color="#969696" fontSize="12.5px" mt="4px" flexWrap="wrap">
+              <HStack spacing="14px" color="#6B6B75" fontSize="14px" mt="4px" flexWrap="wrap">
                 <Text>
                   <strong>Gender:</strong> {admission.gender || "N/A"}
                 </Text>
@@ -646,20 +646,20 @@ const IPDPatientProfile = () => {
 
           {/* Bed & Admission Meta Pill */}
           <HStack spacing="12px" flexWrap="wrap">
-            <Box p="10px 14px" bg="#f1f5f9" borderRadius="10px" textAlign="center" minW="130px">
-              <Text fontSize="10px" color="#969696" fontWeight="700" textTransform="uppercase">
+            <Box p="10px 14px" bg="#f1f5f9" borderRadius="8px" textAlign="center" minW="130px">
+              <Text fontSize="13px" color="#6B6B75" fontWeight="700">
                 Current Bed
               </Text>
               <Text fontSize="14px" fontWeight="700" color="#14532D">
                 {admission.bed_number || "Unassigned"}
               </Text>
-              <Text fontSize="11px" color="#969696">
+              <Text fontSize="13px" color="#6B6B75">
                 {admission.ward_name || "General Ward"}
               </Text>
             </Box>
 
-            <Box p="10px 14px" bg="#f1f5f9" borderRadius="10px" textAlign="center" minW="130px">
-              <Text fontSize="10px" color="#969696" fontWeight="700" textTransform="uppercase">
+            <Box p="10px 14px" bg="#f1f5f9" borderRadius="8px" textAlign="center" minW="130px">
+              <Text fontSize="13px" color="#6B6B75" fontWeight="700">
                 Admission Date
               </Text>
               <Text fontSize="13px" fontWeight="700" color="#161616">
@@ -667,7 +667,7 @@ const IPDPatientProfile = () => {
                   ? new Date(admission.admission_time).toLocaleDateString()
                   : "N/A"}
               </Text>
-              <Text fontSize="11px" color="#969696">
+              <Text fontSize="13px" color="#6B6B75">
                 Stay: {admission.length_of_stay_days || "0"} Days
               </Text>
             </Box>
@@ -678,70 +678,70 @@ const IPDPatientProfile = () => {
       {/* ── 3. LATEST VITALS QUICK KPI STRIP ── */}
       <SimpleGrid columns={{ base: 2, sm: 3, md: 4, lg: 8 }} spacing="12px" mb="20px">
         <Box bg="white" p="12px" borderRadius="8px" border="1px solid #EFEFEF">
-          <Text fontSize="10.5px" color="#969696" fontWeight="600" textTransform="uppercase">Blood Pressure</Text>
+          <Text fontSize="13px" color="#6B6B75" fontWeight="600">Blood Pressure</Text>
           <Heading size="sm" color="#161616" mt="2px">
             {latestVital?.blood_pressure_systolic && latestVital?.blood_pressure_diastolic
               ? `${latestVital.blood_pressure_systolic}/${latestVital.blood_pressure_diastolic}`
               : "—"}
           </Heading>
-          <Text fontSize="10.5px" color="#969696">Target: 120/80 mmHg</Text>
+          <Text fontSize="13px" color="#6B6B75">Target: 120/80 mmHg</Text>
         </Box>
 
         <Box bg="white" p="12px" borderRadius="8px" border="1px solid #EFEFEF">
-          <Text fontSize="10.5px" color="#969696" fontWeight="600" textTransform="uppercase">Pulse Rate</Text>
+          <Text fontSize="13px" color="#6B6B75" fontWeight="600">Pulse Rate</Text>
           <Heading size="sm" color="#e11d48" mt="2px">
             {latestVital?.pulse_rate ? `${latestVital.pulse_rate} bpm` : "—"}
           </Heading>
-          <Text fontSize="10.5px" color="#969696">Normal: 60 - 100 bpm</Text>
+          <Text fontSize="13px" color="#6B6B75">Normal: 60 - 100 bpm</Text>
         </Box>
 
         <Box bg="white" p="12px" borderRadius="8px" border="1px solid #EFEFEF">
-          <Text fontSize="10.5px" color="#969696" fontWeight="600" textTransform="uppercase">Temperature</Text>
-          <Heading size="sm" color="#d97706" mt="2px">
+          <Text fontSize="13px" color="#6B6B75" fontWeight="600">Temperature</Text>
+          <Heading size="sm" color="#92400E" mt="2px">
             {latestVital?.temperature ? `${latestVital.temperature} °F` : "—"}
           </Heading>
-          <Text fontSize="10.5px" color="#969696">Normal: 98.6 °F</Text>
+          <Text fontSize="13px" color="#6B6B75">Normal: 98.6 °F</Text>
         </Box>
 
         <Box bg="white" p="12px" borderRadius="8px" border="1px solid #EFEFEF">
-          <Text fontSize="10.5px" color="#969696" fontWeight="600" textTransform="uppercase">SpO2 Oxygen</Text>
+          <Text fontSize="13px" color="#6B6B75" fontWeight="600">SpO2 Oxygen</Text>
           <Heading size="sm" color="#111111" mt="2px">
             {latestVital?.spo2 ? `${latestVital.spo2} %` : "—"}
           </Heading>
-          <Text fontSize="10.5px" color="#969696">Target: &gt;95%</Text>
+          <Text fontSize="13px" color="#6B6B75">Target: &gt;95%</Text>
         </Box>
 
         <Box bg="white" p="12px" borderRadius="8px" border="1px solid #EFEFEF">
-          <Text fontSize="10.5px" color="#969696" fontWeight="600" textTransform="uppercase">Respiratory Rate</Text>
+          <Text fontSize="13px" color="#6B6B75" fontWeight="600">Respiratory Rate</Text>
           <Heading size="sm" color="#14532D" mt="2px">
             {latestVital?.respiratory_rate ? `${latestVital.respiratory_rate} /min` : "—"}
           </Heading>
-          <Text fontSize="10.5px" color="#969696">Normal: 12 - 20 /min</Text>
+          <Text fontSize="13px" color="#6B6B75">Normal: 12 - 20 /min</Text>
         </Box>
 
         <Box bg="white" p="12px" borderRadius="8px" border="1px solid #EFEFEF">
-          <Text fontSize="10.5px" color="#969696" fontWeight="600" textTransform="uppercase">Blood Glucose</Text>
+          <Text fontSize="13px" color="#6B6B75" fontWeight="600">Blood Glucose</Text>
           <Heading size="sm" color="#4A3FD1" mt="2px">
             {latestVital?.blood_glucose ? `${latestVital.blood_glucose} mg/dL` : "—"}
           </Heading>
-          <Text fontSize="10.5px" color="#969696">Random Blood Sugar</Text>
+          <Text fontSize="13px" color="#6B6B75">Random Blood Sugar</Text>
         </Box>
 
         <Box bg="white" p="12px" borderRadius="8px" border="1px solid #EFEFEF">
-          <Text fontSize="10.5px" color="#969696" fontWeight="600" textTransform="uppercase">Pain Score</Text>
-          <Heading size="sm" color="#dc2626" mt="2px">
+          <Text fontSize="13px" color="#6B6B75" fontWeight="600">Pain Score</Text>
+          <Heading size="sm" color="#B91C1C" mt="2px">
             {latestVital?.pain_score !== undefined && latestVital?.pain_score !== null ? `${latestVital.pain_score}/10` : "—"}
           </Heading>
-          <Text fontSize="10.5px" color="#969696">0: None • 1-10 Scale</Text>
+          <Text fontSize="13px" color="#6B6B75">0: None, 1-10 Scale</Text>
         </Box>
 
         <Box bg="white" p="12px" borderRadius="8px" border="1px solid #EFEFEF">
-          <Text fontSize="10.5px" color="#969696" fontWeight="600" textTransform="uppercase">Weight / Height</Text>
+          <Text fontSize="13px" color="#6B6B75" fontWeight="600">Weight / Height</Text>
           <Heading size="sm" color="#0284c7" mt="2px">
             {latestVital?.weight_kg || latestVital?.weight ? `${latestVital.weight_kg || latestVital.weight} kg` : "—"}
             {(latestVital?.height_cm || latestVital?.height) ? ` • ${latestVital.height_cm || latestVital.height} cm` : ""}
           </Heading>
-          <Text fontSize="10.5px" color="#969696">
+          <Text fontSize="13px" color="#6B6B75">
             {(latestVital?.weight_kg || latestVital?.weight) && (latestVital?.height_cm || latestVital?.height)
               ? `BMI: ${(parseFloat(latestVital.weight_kg || latestVital.weight) / Math.pow(parseFloat(latestVital.height_cm || latestVital.height) / 100, 2)).toFixed(1)} kg/m²`
               : "Body Mass Index"}
@@ -782,7 +782,7 @@ const IPDPatientProfile = () => {
 
             <Tab fontWeight="700" fontSize="13px" py="10px">
               <HStack spacing="6px">
-                <Icon as={FaBed} color="#d97706" />
+                <Icon as={FaBed} color="#92400E" />
                 <Text>Bed Transfers & Movements ({bed_transfers.length})</Text>
               </HStack>
             </Tab>
@@ -798,7 +798,7 @@ const IPDPatientProfile = () => {
                   <Heading size="sm" color="#161616">
                     Admission Vital Signs Timeline
                   </Heading>
-                  <Text fontSize="12px" color="#969696">
+                  <Text fontSize="13px" color="#6B6B75">
                     Chronological record of vitals taken during this admission. Synchronized in real-time with OPD vitals and health graphs.
                   </Text>
                 </Box>
@@ -867,19 +867,19 @@ const IPDPatientProfile = () => {
                     <Table size="sm" variant="simple">
                       <Thead bg="#F1F1F1">
                         <Tr>
-                          <Th fontSize="11px">Recorded Date & Time</Th>
-                          <Th fontSize="11px">BP (mmHg)</Th>
-                          <Th fontSize="11px">Pulse (bpm)</Th>
-                          <Th fontSize="11px">Temp (°F)</Th>
-                          <Th fontSize="11px">SpO2 (%)</Th>
-                          <Th fontSize="11px">Resp (/min)</Th>
-                          <Th fontSize="11px">Glucose (mg/dL)</Th>
-                          <Th fontSize="11px">Pain (0-10)</Th>
-                          <Th fontSize="11px">Weight (kg)</Th>
-                          <Th fontSize="11px">Height (cm)</Th>
-                          <Th fontSize="11px">BMI</Th>
-                          <Th fontSize="11px">Recorded By</Th>
-                          <Th fontSize="11px">Clinical Notes</Th>
+                          <Th fontSize="13px">Recorded Date & Time</Th>
+                          <Th fontSize="13px">BP (mmHg)</Th>
+                          <Th fontSize="13px">Pulse (bpm)</Th>
+                          <Th fontSize="13px">Temp (°F)</Th>
+                          <Th fontSize="13px">SpO2 (%)</Th>
+                          <Th fontSize="13px">Resp (/min)</Th>
+                          <Th fontSize="13px">Glucose (mg/dL)</Th>
+                          <Th fontSize="13px">Pain (0-10)</Th>
+                          <Th fontSize="13px">Weight (kg)</Th>
+                          <Th fontSize="13px">Height (cm)</Th>
+                          <Th fontSize="13px">BMI</Th>
+                          <Th fontSize="13px">Recorded By</Th>
+                          <Th fontSize="13px">Clinical Notes</Th>
                         </Tr>
                       </Thead>
                       <Tbody>
@@ -889,36 +889,36 @@ const IPDPatientProfile = () => {
                           const vBmi = (vWeight > 0 && vHeight > 0) ? (vWeight / Math.pow(vHeight / 100, 2)).toFixed(1) : "—";
                           return (
                             <Tr key={v.vital_id || i} _hover={{ bg: "#F1F1F1" }}>
-                              <Td fontSize="12px" fontWeight="600" color="#161616">
+                              <Td fontSize="13px" fontWeight="600" color="#161616">
                                 {new Date(v.recorded_at || v.created_at).toLocaleString()}
                               </Td>
-                              <Td fontSize="12px" fontWeight="600" color="#0f172a">
+                              <Td fontSize="13px" fontWeight="600" color="#0f172a">
                                 {v.blood_pressure_systolic && v.blood_pressure_diastolic
                                   ? `${v.blood_pressure_systolic}/${v.blood_pressure_diastolic}`
                                   : "—"}
                               </Td>
-                              <Td fontSize="12px" fontWeight="600" color="#e11d48">
+                              <Td fontSize="13px" fontWeight="600" color="#e11d48">
                                 {v.pulse_rate || "—"}
                               </Td>
-                              <Td fontSize="12px" fontWeight="600" color="#d97706">
+                              <Td fontSize="13px" fontWeight="600" color="#92400E">
                                 {v.temperature ? `${v.temperature}°F` : "—"}
                               </Td>
-                              <Td fontSize="12px" fontWeight="600" color="#2563eb">
+                              <Td fontSize="13px" fontWeight="600" color="#2563eb">
                                 {v.spo2 ? `${v.spo2}%` : "—"}
                               </Td>
-                              <Td fontSize="12px" color="#475569">
+                              <Td fontSize="13px" color="#475569">
                                 {v.respiratory_rate || "—"}
                               </Td>
-                              <Td fontSize="12px" color="#4A3FD1" fontWeight="600">
+                              <Td fontSize="13px" color="#4A3FD1" fontWeight="600">
                                 {v.blood_glucose || "—"}
                               </Td>
-                              <Td fontSize="12px">
+                              <Td fontSize="13px">
                                 {v.pain_score !== null && v.pain_score !== undefined ? (
                                   <Badge
                                     colorScheme={
                                       v.pain_score > 6 ? "red" : v.pain_score > 3 ? "orange" : "green"
                                     }
-                                    fontSize="10px"
+                                    fontSize="13px"
                                   >
                                     {v.pain_score}/10
                                   </Badge>
@@ -926,23 +926,23 @@ const IPDPatientProfile = () => {
                                   "—"
                                 )}
                               </Td>
-                              <Td fontSize="12px" fontWeight="600" color="#0284c7">
+                              <Td fontSize="13px" fontWeight="600" color="#0284c7">
                                 {v.weight_kg || v.weight ? `${v.weight_kg || v.weight} kg` : "—"}
                               </Td>
-                              <Td fontSize="12px" color="#475569">
+                              <Td fontSize="13px" color="#475569">
                                 {v.height_cm || v.height ? `${v.height_cm || v.height} cm` : "—"}
                               </Td>
-                              <Td fontSize="12px">
+                              <Td fontSize="13px">
                                 {vBmi !== "—" ? (
-                                  <Badge colorScheme={parseFloat(vBmi) < 18.5 ? "blue" : parseFloat(vBmi) < 25 ? "green" : "orange"} fontSize="10px">
+                                  <Badge colorScheme={parseFloat(vBmi) < 18.5 ? "blue" : parseFloat(vBmi) < 25 ? "green" : "orange"} fontSize="13px">
                                     {vBmi}
                                   </Badge>
                                 ) : "—"}
                               </Td>
-                              <Td fontSize="12px" color="#969696">
+                              <Td fontSize="13px" color="#6B6B75">
                                 {v.recorded_by_name || "Staff Nurse"}
                               </Td>
-                              <Td fontSize="12px" color="#475569" maxW="200px" isTruncated>
+                              <Td fontSize="13px" color="#475569" maxW="200px" isTruncated>
                                 {v.notes || "—"}
                               </Td>
                             </Tr>
@@ -974,7 +974,7 @@ const IPDPatientProfile = () => {
                     return (
                       <VStack align="stretch" spacing={4}>
                         <Alert status="info" size="sm" borderRadius="8px" bg="blue.50" border="1px solid" borderColor="blue.200">
-                          <Text fontSize="12px" color="blue.800">
+                          <Text fontSize="13px" color="blue.800">
                             📊 <b>Live Vitals Graphs:</b> All inpatient vitals are saved into the central OPD vitals repository and dynamically rendered below.
                           </Text>
                         </Alert>
@@ -986,11 +986,11 @@ const IPDPatientProfile = () => {
                               <Flex justify="space-between" align="center">
                                 <HStack spacing={2}>
                                   <Box w="8px" h="8px" borderRadius="full" bg="#2563eb" />
-                                  <Text fontSize="12px" fontWeight="700" color="#161616">Blood Pressure (mmHg)</Text>
+                                  <Text fontSize="13px" fontWeight="700" color="#161616">Blood Pressure (mmHg)</Text>
                                 </HStack>
-                                <HStack spacing={3} fontSize="11px">
-                                  <HStack spacing={1}><Box w="6px" h="2px" bg="#2563eb" /><Text color="#969696">Systolic</Text></HStack>
-                                  <HStack spacing={1}><Box w="6px" h="2px" bg="#93c5fd" /><Text color="#969696">Diastolic</Text></HStack>
+                                <HStack spacing={3} fontSize="13px">
+                                  <HStack spacing={1}><Box w="6px" h="2px" bg="#2563eb" /><Text color="#6B6B75">Systolic</Text></HStack>
+                                  <HStack spacing={1}><Box w="6px" h="2px" bg="#93c5fd" /><Text color="#6B6B75">Diastolic</Text></HStack>
                                 </HStack>
                               </Flex>
                             </CardHeader>
@@ -1015,8 +1015,8 @@ const IPDPatientProfile = () => {
                             <CardHeader py={2.5} px={4} bg="gray.50" borderBottom="1px solid #E5E5E5">
                               <HStack spacing={2}>
                                 <Box w="8px" h="8px" borderRadius="full" bg="#e11d48" />
-                                <Text fontSize="12px" fontWeight="700" color="#161616">Pulse / Heart Rate (bpm)</Text>
-                                <Text fontSize="10px" color="#94a3b8">(Ref: 60 - 100 bpm)</Text>
+                                <Text fontSize="13px" fontWeight="700" color="#161616">Pulse / Heart Rate (bpm)</Text>
+                                <Text fontSize="13px" color="#94a3b8">(Ref: 60 - 100 bpm)</Text>
                               </HStack>
                             </CardHeader>
                             <CardBody p={3}>
@@ -1040,9 +1040,9 @@ const IPDPatientProfile = () => {
                           <Card variant="outline" borderRadius="8px">
                             <CardHeader py={2.5} px={4} bg="gray.50" borderBottom="1px solid #E5E5E5">
                               <HStack spacing={2}>
-                                <Box w="8px" h="8px" borderRadius="full" bg="#d97706" />
-                                <Text fontSize="12px" fontWeight="700" color="#161616">Body Temperature (°F)</Text>
-                                <Text fontSize="10px" color="#94a3b8">(Ref: 97.5 - 99.0°F)</Text>
+                                <Box w="8px" h="8px" borderRadius="full" bg="#92400E" />
+                                <Text fontSize="13px" fontWeight="700" color="#161616">Body Temperature (°F)</Text>
+                                <Text fontSize="13px" color="#94a3b8">(Ref: 97.5 - 99.0°F)</Text>
                               </HStack>
                             </CardHeader>
                             <CardBody p={3}>
@@ -1055,7 +1055,7 @@ const IPDPatientProfile = () => {
                                     <RechartsTooltip />
                                     <ReferenceLine y={99.0} stroke="#cbd5e1" strokeDasharray="3 3" />
                                     <ReferenceLine y={97.5} stroke="#cbd5e1" strokeDasharray="3 3" />
-                                    <Area type="monotone" dataKey="temp" name="Temperature (°F)" stroke="#d97706" fill="#fef3c7" strokeWidth={2} />
+                                    <Area type="monotone" dataKey="temp" name="Temperature (°F)" stroke="#92400E" fill="#fef3c7" strokeWidth={2} />
                                   </AreaChart>
                                 </ResponsiveContainer>
                               </Box>
@@ -1067,8 +1067,8 @@ const IPDPatientProfile = () => {
                             <CardHeader py={2.5} px={4} bg="gray.50" borderBottom="1px solid #E5E5E5">
                               <HStack spacing={2}>
                                 <Box w="8px" h="8px" borderRadius="full" bg="#166534" />
-                                <Text fontSize="12px" fontWeight="700" color="#161616">Oxygen Saturation SpO2 (%)</Text>
-                                <Text fontSize="10px" color="#94a3b8">(Ref: 95 - 100%)</Text>
+                                <Text fontSize="13px" fontWeight="700" color="#161616">Oxygen Saturation SpO2 (%)</Text>
+                                <Text fontSize="13px" color="#94a3b8">(Ref: 95 - 100%)</Text>
                               </HStack>
                             </CardHeader>
                             <CardBody p={3}>
@@ -1092,8 +1092,8 @@ const IPDPatientProfile = () => {
                             <CardHeader py={2.5} px={4} bg="gray.50" borderBottom="1px solid #E5E5E5">
                               <HStack spacing={2}>
                                 <Box w="8px" h="8px" borderRadius="full" bg="#4A3FD1" />
-                                <Text fontSize="12px" fontWeight="700" color="#161616">Blood Glucose (mg/dL)</Text>
-                                <Text fontSize="10px" color="#94a3b8">(Ref: 70 - 140 mg/dL)</Text>
+                                <Text fontSize="13px" fontWeight="700" color="#161616">Blood Glucose (mg/dL)</Text>
+                                <Text fontSize="13px" color="#94a3b8">(Ref: 70 - 140 mg/dL)</Text>
                               </HStack>
                             </CardHeader>
                             <CardBody p={3}>
@@ -1118,8 +1118,8 @@ const IPDPatientProfile = () => {
                             <CardHeader py={2.5} px={4} bg="gray.50" borderBottom="1px solid #E5E5E5">
                               <HStack spacing={2}>
                                 <Box w="8px" h="8px" borderRadius="full" bg="#475569" />
-                                <Text fontSize="12px" fontWeight="700" color="#161616">Respiratory Rate (/min)</Text>
-                                <Text fontSize="10px" color="#94a3b8">(Ref: 12 - 20 /min)</Text>
+                                <Text fontSize="13px" fontWeight="700" color="#161616">Respiratory Rate (/min)</Text>
+                                <Text fontSize="13px" color="#94a3b8">(Ref: 12 - 20 /min)</Text>
                               </HStack>
                             </CardHeader>
                             <CardBody p={3}>
@@ -1149,7 +1149,7 @@ const IPDPatientProfile = () => {
                   <Heading size="xs" color="#475569" mb="4px">
                     No Vitals Logged for this Admission Yet
                   </Heading>
-                  <Text fontSize="12px" color="#94a3b8" mb="14px">
+                  <Text fontSize="13px" color="#94a3b8" mb="14px">
                     Start monitoring by recording the patient's first set of inpatient vitals.
                   </Text>
                   <Button size="xs" colorScheme="teal" onClick={onVitalsOpen}>
@@ -1168,7 +1168,7 @@ const IPDPatientProfile = () => {
                   <Heading size="sm" color="#161616">
                     Nursing Notes & Shift Observations
                   </Heading>
-                  <Text fontSize="12px" color="#969696">
+                  <Text fontSize="13px" color="#6B6B75">
                     Daily shift logs, nurse evaluations, fluid balance, and clinical handover notes
                   </Text>
                 </Box>
@@ -1205,7 +1205,7 @@ const IPDPatientProfile = () => {
                         key={n.note_id || i}
                         variant="outline"
                         borderColor="#E5E5E5"
-                        borderRadius="10px"
+                        borderRadius="8px"
                         shadow="xs"
                       >
                         <CardHeader bg="#F1F1F1" py="10px" px="16px" borderBottom="1px solid #edf2f7">
@@ -1222,7 +1222,7 @@ const IPDPatientProfile = () => {
                                 px="8px"
                                 py="2px"
                                 borderRadius="full"
-                                fontSize="11px"
+                                fontSize="13px"
                               >
                                 {n.shift || "Day"} Shift
                               </Badge>
@@ -1238,12 +1238,12 @@ const IPDPatientProfile = () => {
                                 px="8px"
                                 py="2px"
                                 borderRadius="full"
-                                fontSize="11px"
+                                fontSize="13px"
                               >
                                 {n.patient_condition || "Stable"}
                               </Badge>
 
-                              <HStack spacing="4px" color="#969696" fontSize="12px">
+                              <HStack spacing="4px" color="#6B6B75" fontSize="13px">
                                 <Clock size={13} />
                                 <Text fontWeight="600">
                                   {new Date(n.note_date || n.created_at).toLocaleString()}
@@ -1251,7 +1251,7 @@ const IPDPatientProfile = () => {
                               </HStack>
                             </HStack>
 
-                            <Text fontSize="12px" color="#475569">
+                            <Text fontSize="13px" color="#475569">
                               Nurse: <strong>{n.nurse_name || "Staff Nurse"}</strong>
                             </Text>
                           </Flex>
@@ -1261,7 +1261,7 @@ const IPDPatientProfile = () => {
                           <VStack spacing="12px" align="stretch">
                             {/* Observations */}
                             <Box>
-                              <Text fontSize="11px" fontWeight="700" color="#969696" textTransform="uppercase">
+                              <Text fontSize="13px" fontWeight="700" color="#6B6B75">
                                 Shift Observations & Clinical Assessment
                               </Text>
                               <Text fontSize="13px" color="#161616" mt="2px" whiteSpace="pre-wrap">
@@ -1272,7 +1272,7 @@ const IPDPatientProfile = () => {
                             {/* Interventions */}
                             {n.interventions && (
                               <Box>
-                                <Text fontSize="11px" fontWeight="700" color="#969696" textTransform="uppercase">
+                                <Text fontSize="13px" fontWeight="700" color="#6B6B75">
                                   Nursing Interventions & Care Provided
                                 </Text>
                                 <Text fontSize="13px" color="#334155" mt="2px">
@@ -1286,32 +1286,32 @@ const IPDPatientProfile = () => {
                               <SimpleGrid columns={{ base: 2, sm: 4 }} spacing="8px" pt="4px">
                                 {parsedVitals.bp_systolic && (
                                   <Box p="6px 10px" bg="#f1f5f9" borderRadius="6px">
-                                    <Text fontSize="10px" color="#969696">BP</Text>
-                                    <Text fontSize="12px" fontWeight="700" color="#161616">
+                                    <Text fontSize="13px" color="#6B6B75">BP</Text>
+                                    <Text fontSize="13px" fontWeight="700" color="#161616">
                                       {parsedVitals.bp_systolic}/{parsedVitals.bp_diastolic || "80"} mmHg
                                     </Text>
                                   </Box>
                                 )}
                                 {parsedVitals.pulse && (
                                   <Box p="6px 10px" bg="#f1f5f9" borderRadius="6px">
-                                    <Text fontSize="10px" color="#969696">Pulse</Text>
-                                    <Text fontSize="12px" fontWeight="700" color="#e11d48">
+                                    <Text fontSize="13px" color="#6B6B75">Pulse</Text>
+                                    <Text fontSize="13px" fontWeight="700" color="#e11d48">
                                       {parsedVitals.pulse} bpm
                                     </Text>
                                   </Box>
                                 )}
                                 {parsedVitals.temperature && (
                                   <Box p="6px 10px" bg="#f1f5f9" borderRadius="6px">
-                                    <Text fontSize="10px" color="#969696">Temp</Text>
-                                    <Text fontSize="12px" fontWeight="700" color="#d97706">
+                                    <Text fontSize="13px" color="#6B6B75">Temp</Text>
+                                    <Text fontSize="13px" fontWeight="700" color="#92400E">
                                       {parsedVitals.temperature} °F
                                     </Text>
                                   </Box>
                                 )}
                                 {parsedIO.urine_output && (
                                   <Box p="6px 10px" bg="#f1f5f9" borderRadius="6px">
-                                    <Text fontSize="10px" color="#969696">Urine Output</Text>
-                                    <Text fontSize="12px" fontWeight="700" color="#2563eb">
+                                    <Text fontSize="13px" color="#6B6B75">Urine Output</Text>
+                                    <Text fontSize="13px" fontWeight="700" color="#2563eb">
                                       {parsedIO.urine_output} ml
                                     </Text>
                                   </Box>
@@ -1321,11 +1321,11 @@ const IPDPatientProfile = () => {
 
                             {/* Handover Remarks */}
                             {n.remarks && (
-                              <Box p="8px 12px" bg="#F0EEFE" borderRadius="6px" borderLeft="3px solid #3b82f6">
-                                <Text fontSize="10.5px" color="#1e40af" fontWeight="700">
+                              <Box p="8px 12px" bg="#F0EEFE" borderRadius="6px" borderLeft="1px solid #3b82f6">
+                                <Text fontSize="13px" color="#1e40af" fontWeight="700">
                                   Handover Instructions / Remarks
                                 </Text>
-                                <Text fontSize="12px" color="#1e3a8a" mt="1px">
+                                <Text fontSize="13px" color="#1e3a8a" mt="1px">
                                   {n.remarks}
                                 </Text>
                               </Box>
@@ -1342,7 +1342,7 @@ const IPDPatientProfile = () => {
                   <Heading size="xs" color="#475569" mb="4px">
                     No Nursing Notes Recorded for this Admission
                   </Heading>
-                  <Text fontSize="12px" color="#94a3b8" mb="14px">
+                  <Text fontSize="13px" color="#94a3b8" mb="14px">
                     Record regular shift rounds and patient observations.
                   </Text>
                   <Button size="xs" colorScheme="teal" onClick={onNursingOpen}>
@@ -1361,7 +1361,7 @@ const IPDPatientProfile = () => {
                   <Heading size="sm" color="#161616">
                     Doctor Progress Notes & Clinical Rounds
                   </Heading>
-                  <Text fontSize="12px" color="#969696">
+                  <Text fontSize="13px" color="#6B6B75">
                     Structured SOAP clinical notes (Subjective, Objective, Assessment, Plan) and treatment orders
                   </Text>
                 </Box>
@@ -1382,23 +1382,23 @@ const IPDPatientProfile = () => {
                       key={d.progress_id || i}
                       variant="outline"
                       borderColor="#E5E5E5"
-                      borderRadius="10px"
+                      borderRadius="8px"
                       shadow="xs"
                     >
                       <CardHeader bg="#F1F1F1" py="10px" px="16px" borderBottom="1px solid #edf2f7">
                         <Flex justify="space-between" align="center" flexWrap="wrap" gap="8px">
                           <HStack spacing="10px">
-                            <Badge colorScheme="blue" px="8px" py="2px" borderRadius="full" fontSize="11px">
+                            <Badge colorScheme="blue" px="8px" py="2px" borderRadius="full" fontSize="13px">
                               Doctor Round
                             </Badge>
-                            <HStack spacing="4px" color="#969696" fontSize="12px">
+                            <HStack spacing="4px" color="#6B6B75" fontSize="13px">
                               <Calendar size={13} />
                               <Text fontWeight="600">
                                 {new Date(d.progress_date || d.created_at).toLocaleString()}
                               </Text>
                             </HStack>
                           </HStack>
-                          <Text fontSize="12.5px" color="#161616">
+                          <Text fontSize="14px" color="#161616">
                             Physician: <strong>Dr. {d.doctor_name || "Attending Doctor"}</strong>
                           </Text>
                         </Flex>
@@ -1408,40 +1408,40 @@ const IPDPatientProfile = () => {
                         <SimpleGrid columns={{ base: 1, md: 2 }} spacing="14px">
                           {/* S: Subjective */}
                           <Box p="10px" bg="#F1F1F1" borderRadius="8px" border="1px solid #E5E5E5">
-                            <Text fontSize="11px" fontWeight="700" color="#2563eb" textTransform="uppercase">
+                            <Text fontSize="13px" fontWeight="700" color="#2563eb">
                               Subjective (Patient Complaints & Symptoms)
                             </Text>
-                            <Text fontSize="12.5px" color="#334155" mt="3px">
+                            <Text fontSize="14px" color="#334155" mt="3px">
                               {d.subjective || "No complaints reported."}
                             </Text>
                           </Box>
 
                           {/* O: Objective */}
                           <Box p="10px" bg="#F1F1F1" borderRadius="8px" border="1px solid #E5E5E5">
-                            <Text fontSize="11px" fontWeight="700" color="#14532D" textTransform="uppercase">
+                            <Text fontSize="13px" fontWeight="700" color="#14532D">
                               Objective (Clinical Examination & Findings)
                             </Text>
-                            <Text fontSize="12.5px" color="#334155" mt="3px">
+                            <Text fontSize="14px" color="#334155" mt="3px">
                               {d.objective || "Vitals stable, chest clear, abdomen soft."}
                             </Text>
                           </Box>
 
                           {/* A: Assessment */}
                           <Box p="10px" bg="#F1F1F1" borderRadius="8px" border="1px solid #E5E5E5">
-                            <Text fontSize="11px" fontWeight="700" color="#d97706" textTransform="uppercase">
+                            <Text fontSize="13px" fontWeight="700" color="#92400E">
                               Assessment (Diagnostic Progress & Condition)
                             </Text>
-                            <Text fontSize="12.5px" color="#334155" mt="3px">
+                            <Text fontSize="14px" color="#334155" mt="3px">
                               {d.assessment || d.progress_notes || "Patient showing satisfactory improvement."}
                             </Text>
                           </Box>
 
                           {/* P: Plan */}
                           <Box p="10px" bg="#F0EEFE" borderRadius="8px" border="1px solid #bfdbfe">
-                            <Text fontSize="11px" fontWeight="700" color="#1d4ed8" textTransform="uppercase">
+                            <Text fontSize="13px" fontWeight="700" color="#1d4ed8">
                               Plan & Treatment Modifications
                             </Text>
-                            <Text fontSize="12.5px" color="#1e3a8a" mt="3px">
+                            <Text fontSize="14px" color="#1e3a8a" mt="3px">
                               {d.plan || d.treatment_modifications || "Continue current medical regimen."}
                             </Text>
                           </Box>
@@ -1456,7 +1456,7 @@ const IPDPatientProfile = () => {
                   <Heading size="xs" color="#475569" mb="4px">
                     No Doctor Progress Notes Recorded Yet
                   </Heading>
-                  <Text fontSize="12px" color="#94a3b8" mb="14px">
+                  <Text fontSize="13px" color="#94a3b8" mb="14px">
                     Attending doctors can document daily progress notes in SOAP format.
                   </Text>
                   <Button size="xs" colorScheme="blue" onClick={onDoctorOpen}>
@@ -1475,7 +1475,7 @@ const IPDPatientProfile = () => {
                   <Heading size="sm" color="#161616">
                     Bed Transfer & Movement History
                   </Heading>
-                  <Text fontSize="12px" color="#969696">
+                  <Text fontSize="13px" color="#6B6B75">
                     Complete tracking of bed movements, ward transfers, and room changes for this admission
                   </Text>
                 </Box>
@@ -1493,12 +1493,12 @@ const IPDPatientProfile = () => {
               </Flex>
 
               {/* Current Active Bed Banner */}
-              <Box p="14px" bg="#f0fdf4" borderRadius="10px" border="1px solid #bbf7d0" mb="16px">
+              <Box p="14px" bg="#f0fdf4" borderRadius="8px" border="1px solid #bbf7d0" mb="16px">
                 <Flex justify="space-between" align="center" flexWrap="wrap" gap="10px">
                   <HStack spacing="10px">
                     <Icon as={FaBed} color="#16a34a" fontSize="20px" />
                     <Box>
-                      <Text fontSize="11px" color="#166534" fontWeight="700" textTransform="uppercase">
+                      <Text fontSize="13px" color="#166534" fontWeight="700">
                         Current Inpatient Bed
                       </Text>
                       <Heading size="sm" color="#15803d">
@@ -1508,10 +1508,10 @@ const IPDPatientProfile = () => {
                   </HStack>
 
                   <HStack spacing="8px">
-                    <Badge colorScheme="green" variant="solid" fontSize="11px" px="8px" py="2px">
+                    <Badge colorScheme="green" variant="solid" fontSize="13px" px="8px" py="2px">
                       Currently Occupied
                     </Badge>
-                    <Text fontSize="12px" color="#166534">
+                    <Text fontSize="13px" color="#166534">
                       Ward: <strong>{admission.ward_name || "General Ward"}</strong> • Floor: {admission.floor_name || "Floor 1"}
                     </Text>
                   </HStack>
@@ -1523,46 +1523,46 @@ const IPDPatientProfile = () => {
                   <Table size="sm" variant="simple">
                     <Thead bg="#F1F1F1">
                       <Tr>
-                        <Th fontSize="11px">Movement Time</Th>
-                        <Th fontSize="11px">From Bed</Th>
-                        <Th fontSize="11px">To Bed (New)</Th>
-                        <Th fontSize="11px">Transfer Reason</Th>
-                        <Th fontSize="11px">Requested By</Th>
-                        <Th fontSize="11px">Notes</Th>
+                        <Th fontSize="13px">Movement Time</Th>
+                        <Th fontSize="13px">From Bed</Th>
+                        <Th fontSize="13px">To Bed (New)</Th>
+                        <Th fontSize="13px">Transfer Reason</Th>
+                        <Th fontSize="13px">Requested By</Th>
+                        <Th fontSize="13px">Notes</Th>
                       </Tr>
                     </Thead>
                     <Tbody>
                       {bed_transfers.map((t, i) => (
                         <Tr key={t.transfer_id || i} _hover={{ bg: "#F1F1F1" }}>
-                          <Td fontSize="12px" fontWeight="600" color="#161616">
+                          <Td fontSize="13px" fontWeight="600" color="#161616">
                             {new Date(t.transferred_at).toLocaleString()}
                           </Td>
-                          <Td fontSize="12px">
-                            <Badge colorScheme="gray" fontSize="11px">
+                          <Td fontSize="13px">
+                            <Badge colorScheme="gray" fontSize="13px">
                               {t.from_bed_number ? `Bed ${t.from_bed_number}` : `Bed #${t.from_bed_id}`}
                             </Badge>
-                            <Text fontSize="10.5px" color="#969696">
+                            <Text fontSize="13px" color="#6B6B75">
                               {t.from_ward_name || ""}
                             </Text>
                           </Td>
-                          <Td fontSize="12px">
+                          <Td fontSize="13px">
                             <HStack spacing="4px">
                               <ArrowRight size={12} color="#166534" />
-                              <Badge colorScheme="teal" fontSize="11px">
+                              <Badge colorScheme="teal" fontSize="13px">
                                 {t.to_bed_number ? `Bed ${t.to_bed_number}` : `Bed #${t.to_bed_id}`}
                               </Badge>
                             </HStack>
-                            <Text fontSize="10.5px" color="#969696">
+                            <Text fontSize="13px" color="#6B6B75">
                               {t.to_ward_name || ""}
                             </Text>
                           </Td>
-                          <Td fontSize="12px" fontWeight="600" color="#334155">
+                          <Td fontSize="13px" fontWeight="600" color="#334155">
                             {t.transfer_reason || "Clinical reallocation"}
                           </Td>
-                          <Td fontSize="12px" color="#969696">
+                          <Td fontSize="13px" color="#6B6B75">
                             {t.requested_by_name || "Hospital Staff"}
                           </Td>
-                          <Td fontSize="12px" color="#969696" maxW="200px" isTruncated>
+                          <Td fontSize="13px" color="#6B6B75" maxW="200px" isTruncated>
                             {t.notes || "—"}
                           </Td>
                         </Tr>
@@ -1572,10 +1572,10 @@ const IPDPatientProfile = () => {
                 </Box>
               ) : (
                 <Box p="30px" textAlign="center" bg="#F1F1F1" borderRadius="8px" border="1px dashed #cbd5e1">
-                  <Text fontSize="12.5px" color="#969696">
+                  <Text fontSize="14px" color="#6B6B75">
                     Initial bed assignment: <strong>{admission.bed_number}</strong> on admission.
                   </Text>
-                  <Text fontSize="11.5px" color="#94a3b8" mt="2px">
+                  <Text fontSize="13px" color="#94a3b8" mt="2px">
                     No bed transfers have occurred yet for this admission.
                   </Text>
                 </Box>
@@ -1589,7 +1589,7 @@ const IPDPatientProfile = () => {
           MODAL 1: RECORD VITALS
       ══════════════════════════════════════════════════ */}
       <Modal isOpen={isVitalsOpen} onClose={onVitalsClose} size="lg" isCentered>
-        <ModalOverlay bg="blackAlpha.600" backdropFilter="blur(2px)" />
+        <ModalOverlay bg="blackAlpha.600" />
         <ModalContent borderRadius="12px">
           <form onSubmit={handleSaveVitals}>
             <ModalHeader bg="#F1F1F1" borderBottom="1px solid #E5E5E5" borderTopRadius="12px" py="14px">
@@ -1605,7 +1605,7 @@ const IPDPatientProfile = () => {
               <VStack spacing="12px">
                 <SimpleGrid columns={2} spacing="12px" w="100%">
                   <FormControl>
-                    <FormLabel fontSize="12px" fontWeight="600">BP Systolic (mmHg)</FormLabel>
+                    <FormLabel fontSize="13px" fontWeight="600">BP Systolic (mmHg)</FormLabel>
                     <InputGroup size="sm">
                       <Input
                         type="number"
@@ -1613,12 +1613,12 @@ const IPDPatientProfile = () => {
                         value={vitalsForm.blood_pressure_systolic}
                         onChange={(e) => setVitalsForm({ ...vitalsForm, blood_pressure_systolic: e.target.value })}
                       />
-                      <InputRightAddon children="mmHg" fontSize="10px" />
+                      <InputRightAddon children="mmHg" fontSize="13px" />
                     </InputGroup>
                   </FormControl>
 
                   <FormControl>
-                    <FormLabel fontSize="12px" fontWeight="600">BP Diastolic (mmHg)</FormLabel>
+                    <FormLabel fontSize="13px" fontWeight="600">BP Diastolic (mmHg)</FormLabel>
                     <InputGroup size="sm">
                       <Input
                         type="number"
@@ -1626,12 +1626,12 @@ const IPDPatientProfile = () => {
                         value={vitalsForm.blood_pressure_diastolic}
                         onChange={(e) => setVitalsForm({ ...vitalsForm, blood_pressure_diastolic: e.target.value })}
                       />
-                      <InputRightAddon children="mmHg" fontSize="10px" />
+                      <InputRightAddon children="mmHg" fontSize="13px" />
                     </InputGroup>
                   </FormControl>
 
                   <FormControl>
-                    <FormLabel fontSize="12px" fontWeight="600">Pulse Rate (bpm)</FormLabel>
+                    <FormLabel fontSize="13px" fontWeight="600">Pulse Rate (bpm)</FormLabel>
                     <InputGroup size="sm">
                       <Input
                         type="number"
@@ -1639,12 +1639,12 @@ const IPDPatientProfile = () => {
                         value={vitalsForm.pulse_rate}
                         onChange={(e) => setVitalsForm({ ...vitalsForm, pulse_rate: e.target.value })}
                       />
-                      <InputRightAddon children="bpm" fontSize="10px" />
+                      <InputRightAddon children="bpm" fontSize="13px" />
                     </InputGroup>
                   </FormControl>
 
                   <FormControl>
-                    <FormLabel fontSize="12px" fontWeight="600">Body Temperature (°F)</FormLabel>
+                    <FormLabel fontSize="13px" fontWeight="600">Body Temperature (°F)</FormLabel>
                     <InputGroup size="sm">
                       <Input
                         type="number"
@@ -1653,12 +1653,12 @@ const IPDPatientProfile = () => {
                         value={vitalsForm.temperature}
                         onChange={(e) => setVitalsForm({ ...vitalsForm, temperature: e.target.value })}
                       />
-                      <InputRightAddon children="°F" fontSize="10px" />
+                      <InputRightAddon children="°F" fontSize="13px" />
                     </InputGroup>
                   </FormControl>
 
                   <FormControl>
-                    <FormLabel fontSize="12px" fontWeight="600">SpO2 Oxygen (%)</FormLabel>
+                    <FormLabel fontSize="13px" fontWeight="600">SpO2 Oxygen (%)</FormLabel>
                     <InputGroup size="sm">
                       <Input
                         type="number"
@@ -1666,12 +1666,12 @@ const IPDPatientProfile = () => {
                         value={vitalsForm.spo2}
                         onChange={(e) => setVitalsForm({ ...vitalsForm, spo2: e.target.value })}
                       />
-                      <InputRightAddon children="%" fontSize="10px" />
+                      <InputRightAddon children="%" fontSize="13px" />
                     </InputGroup>
                   </FormControl>
 
                   <FormControl>
-                    <FormLabel fontSize="12px" fontWeight="600">Respiratory Rate (/min)</FormLabel>
+                    <FormLabel fontSize="13px" fontWeight="600">Respiratory Rate (/min)</FormLabel>
                     <InputGroup size="sm">
                       <Input
                         type="number"
@@ -1679,12 +1679,12 @@ const IPDPatientProfile = () => {
                         value={vitalsForm.respiratory_rate}
                         onChange={(e) => setVitalsForm({ ...vitalsForm, respiratory_rate: e.target.value })}
                       />
-                      <InputRightAddon children="/min" fontSize="10px" />
+                      <InputRightAddon children="/min" fontSize="13px" />
                     </InputGroup>
                   </FormControl>
 
                   <FormControl>
-                    <FormLabel fontSize="12px" fontWeight="600">Blood Glucose (mg/dL)</FormLabel>
+                    <FormLabel fontSize="13px" fontWeight="600">Blood Glucose (mg/dL)</FormLabel>
                     <InputGroup size="sm">
                       <Input
                         type="number"
@@ -1692,12 +1692,12 @@ const IPDPatientProfile = () => {
                         value={vitalsForm.blood_glucose}
                         onChange={(e) => setVitalsForm({ ...vitalsForm, blood_glucose: e.target.value })}
                       />
-                      <InputRightAddon children="mg/dL" fontSize="10px" />
+                      <InputRightAddon children="mg/dL" fontSize="13px" />
                     </InputGroup>
                   </FormControl>
 
                   <FormControl>
-                    <FormLabel fontSize="12px" fontWeight="600">Pain Score (0 - 10)</FormLabel>
+                    <FormLabel fontSize="13px" fontWeight="600">Pain Score (0 - 10)</FormLabel>
                     <InputGroup size="sm">
                       <Input
                         type="number"
@@ -1707,12 +1707,12 @@ const IPDPatientProfile = () => {
                         value={vitalsForm.pain_score}
                         onChange={(e) => setVitalsForm({ ...vitalsForm, pain_score: e.target.value })}
                       />
-                      <InputRightAddon children="/10" fontSize="10px" />
+                      <InputRightAddon children="/10" fontSize="13px" />
                     </InputGroup>
                   </FormControl>
 
                   <FormControl>
-                    <FormLabel fontSize="12px" fontWeight="600">Body Weight (kg)</FormLabel>
+                    <FormLabel fontSize="13px" fontWeight="600">Body Weight (kg)</FormLabel>
                     <InputGroup size="sm">
                       <Input
                         type="number"
@@ -1721,12 +1721,12 @@ const IPDPatientProfile = () => {
                         value={vitalsForm.weight_kg}
                         onChange={(e) => setVitalsForm({ ...vitalsForm, weight_kg: e.target.value })}
                       />
-                      <InputRightAddon children="kg" fontSize="10px" />
+                      <InputRightAddon children="kg" fontSize="13px" />
                     </InputGroup>
                   </FormControl>
 
                   <FormControl>
-                    <FormLabel fontSize="12px" fontWeight="600">Height (cm)</FormLabel>
+                    <FormLabel fontSize="13px" fontWeight="600">Height (cm)</FormLabel>
                     <InputGroup size="sm">
                       <Input
                         type="number"
@@ -1735,7 +1735,7 @@ const IPDPatientProfile = () => {
                         value={vitalsForm.height_cm}
                         onChange={(e) => setVitalsForm({ ...vitalsForm, height_cm: e.target.value })}
                       />
-                      <InputRightAddon children="cm" fontSize="10px" />
+                      <InputRightAddon children="cm" fontSize="13px" />
                     </InputGroup>
                   </FormControl>
                 </SimpleGrid>
@@ -1743,7 +1743,7 @@ const IPDPatientProfile = () => {
                 {/* Live BMI indicator when Height and Weight are entered */}
                 {parseFloat(vitalsForm.weight_kg) > 0 && parseFloat(vitalsForm.height_cm) > 0 && (
                   <Flex w="100%" justify="space-between" align="center" p="8px 12px" bg="#f0f9ff" borderRadius="8px" border="1px solid #bae6fd">
-                    <Text fontSize="12px" color="#0369a1" fontWeight="600">
+                    <Text fontSize="13px" color="#0369a1" fontWeight="600">
                       Calculated Body Mass Index (BMI):
                     </Text>
                     {(() => {
@@ -1753,7 +1753,7 @@ const IPDPatientProfile = () => {
                           <Text fontSize="13px" fontWeight="700" color="#0284c7">
                             {bmiVal} kg/m²
                           </Text>
-                          <Badge colorScheme={parseFloat(bmiVal) < 18.5 ? "blue" : parseFloat(bmiVal) < 25 ? "green" : parseFloat(bmiVal) < 30 ? "orange" : "red"} fontSize="11px">
+                          <Badge colorScheme={parseFloat(bmiVal) < 18.5 ? "blue" : parseFloat(bmiVal) < 25 ? "green" : parseFloat(bmiVal) < 30 ? "orange" : "red"} fontSize="13px">
                             {parseFloat(bmiVal) < 18.5 ? "Underweight" : parseFloat(bmiVal) < 25 ? "Normal Weight" : parseFloat(bmiVal) < 30 ? "Overweight" : "Obese"}
                           </Badge>
                         </HStack>
@@ -1763,7 +1763,7 @@ const IPDPatientProfile = () => {
                 )}
 
                 <FormControl w="100%">
-                  <FormLabel fontSize="12px" fontWeight="600">Clinical Vitals Notes</FormLabel>
+                  <FormLabel fontSize="13px" fontWeight="600">Clinical Vitals Notes</FormLabel>
                   <Input
                     size="sm"
                     placeholder="e.g. Patient resting comfortably, post-medication evaluation..."
@@ -1791,7 +1791,7 @@ const IPDPatientProfile = () => {
           MODAL 2: ADD NURSING NOTE
       ══════════════════════════════════════════════════ */}
       <Modal isOpen={isNursingOpen} onClose={onNursingClose} size="lg" isCentered>
-        <ModalOverlay bg="blackAlpha.600" backdropFilter="blur(2px)" />
+        <ModalOverlay bg="blackAlpha.600" />
         <ModalContent borderRadius="12px">
           <form onSubmit={handleSaveNursingNote}>
             <ModalHeader bg="#F1F1F1" borderBottom="1px solid #E5E5E5" borderTopRadius="12px" py="14px">
@@ -1807,7 +1807,7 @@ const IPDPatientProfile = () => {
               <VStack spacing="12px">
                 <SimpleGrid columns={2} spacing="10px" w="100%">
                   <FormControl isRequired>
-                    <FormLabel fontSize="12px" fontWeight="600">Shift</FormLabel>
+                    <FormLabel fontSize="13px" fontWeight="600">Shift</FormLabel>
                     <Select
                       size="sm"
                       value={nursingForm.shift}
@@ -1820,7 +1820,7 @@ const IPDPatientProfile = () => {
                   </FormControl>
 
                   <FormControl isRequired>
-                    <FormLabel fontSize="12px" fontWeight="600">Condition</FormLabel>
+                    <FormLabel fontSize="13px" fontWeight="600">Condition</FormLabel>
                     <Select
                       size="sm"
                       value={nursingForm.patient_condition}
@@ -1835,7 +1835,7 @@ const IPDPatientProfile = () => {
                 </SimpleGrid>
 
                 <FormControl isRequired w="100%">
-                  <FormLabel fontSize="12px" fontWeight="600">Shift Observations</FormLabel>
+                  <FormLabel fontSize="13px" fontWeight="600">Shift Observations</FormLabel>
                   <Textarea
                     size="sm"
                     rows={3}
@@ -1846,7 +1846,7 @@ const IPDPatientProfile = () => {
                 </FormControl>
 
                 <FormControl w="100%">
-                  <FormLabel fontSize="12px" fontWeight="600">Nursing Interventions Provided</FormLabel>
+                  <FormLabel fontSize="13px" fontWeight="600">Nursing Interventions Provided</FormLabel>
                   <Textarea
                     size="sm"
                     rows={2}
@@ -1857,7 +1857,7 @@ const IPDPatientProfile = () => {
                 </FormControl>
 
                 <FormControl w="100%">
-                  <FormLabel fontSize="12px" fontWeight="600">Handover Remarks for Next Shift</FormLabel>
+                  <FormLabel fontSize="13px" fontWeight="600">Handover Remarks for Next Shift</FormLabel>
                   <Input
                     size="sm"
                     placeholder="Important handover instructions for incoming nurse..."
@@ -1885,7 +1885,7 @@ const IPDPatientProfile = () => {
           MODAL 3: ADD DOCTOR NOTE (SOAP)
       ══════════════════════════════════════════════════ */}
       <Modal isOpen={isDoctorOpen} onClose={onDoctorClose} size="lg" isCentered>
-        <ModalOverlay bg="blackAlpha.600" backdropFilter="blur(2px)" />
+        <ModalOverlay bg="blackAlpha.600" />
         <ModalContent borderRadius="12px">
           <form onSubmit={handleSaveDoctorNote}>
             <ModalHeader bg="#F1F1F1" borderBottom="1px solid #E5E5E5" borderTopRadius="12px" py="14px">
@@ -1900,7 +1900,7 @@ const IPDPatientProfile = () => {
             <ModalBody py="16px">
               <VStack spacing="12px">
                 <FormControl isRequired w="100%">
-                  <FormLabel fontSize="12px" fontWeight="600">Subjective (S) - Patient Complaints</FormLabel>
+                  <FormLabel fontSize="13px" fontWeight="600">Subjective (S) - Patient Complaints</FormLabel>
                   <Textarea
                     size="sm"
                     rows={2}
@@ -1911,7 +1911,7 @@ const IPDPatientProfile = () => {
                 </FormControl>
 
                 <FormControl isRequired w="100%">
-                  <FormLabel fontSize="12px" fontWeight="600">Objective (O) - Physical Exam Findings</FormLabel>
+                  <FormLabel fontSize="13px" fontWeight="600">Objective (O) - Physical Exam Findings</FormLabel>
                   <Textarea
                     size="sm"
                     rows={2}
@@ -1922,7 +1922,7 @@ const IPDPatientProfile = () => {
                 </FormControl>
 
                 <FormControl isRequired w="100%">
-                  <FormLabel fontSize="12px" fontWeight="600">Assessment (A) - Clinical Progression</FormLabel>
+                  <FormLabel fontSize="13px" fontWeight="600">Assessment (A) - Clinical Progression</FormLabel>
                   <Textarea
                     size="sm"
                     rows={2}
@@ -1933,7 +1933,7 @@ const IPDPatientProfile = () => {
                 </FormControl>
 
                 <FormControl isRequired w="100%">
-                  <FormLabel fontSize="12px" fontWeight="600">Plan (P) - Treatment & Orders</FormLabel>
+                  <FormLabel fontSize="13px" fontWeight="600">Plan (P) - Treatment & Orders</FormLabel>
                   <Textarea
                     size="sm"
                     rows={2}
@@ -1962,7 +1962,7 @@ const IPDPatientProfile = () => {
           MODAL 4: TRANSFER BED
       ══════════════════════════════════════════════════ */}
       <Modal isOpen={isTransferOpen} onClose={onTransferClose} size="md" isCentered>
-        <ModalOverlay bg="blackAlpha.600" backdropFilter="blur(2px)" />
+        <ModalOverlay bg="blackAlpha.600" />
         <ModalContent borderRadius="12px">
           <form onSubmit={handleSaveBedTransfer}>
             <ModalHeader bg="#F1F1F1" borderBottom="1px solid #E5E5E5" borderTopRadius="12px" py="14px">
@@ -1977,16 +1977,16 @@ const IPDPatientProfile = () => {
             <ModalBody py="16px">
               <VStack spacing="12px">
                 <Box p="10px" bg="#f1f5f9" borderRadius="8px" w="100%">
-                  <Text fontSize="12px" color="#475569">
+                  <Text fontSize="13px" color="#475569">
                     Current Bed: <strong>{admission.bed_number}</strong> ({admission.bed_type || "General"})
                   </Text>
-                  <Text fontSize="11px" color="#969696">
-                    Location: {admission.ward_name || "General Ward"} • Floor {admission.floor_name || "1"}
+                  <Text fontSize="13px" color="#6B6B75">
+                    Location: {admission.ward_name || "General Ward"}, Floor {admission.floor_name || "1"}
                   </Text>
                 </Box>
 
                 <FormControl isRequired w="100%">
-                  <FormLabel fontSize="12px" fontWeight="600">Select New Available Bed</FormLabel>
+                  <FormLabel fontSize="13px" fontWeight="600">Select New Available Bed</FormLabel>
                   <Select
                     size="sm"
                     placeholder="-- Select Available Bed --"
@@ -2002,7 +2002,7 @@ const IPDPatientProfile = () => {
                 </FormControl>
 
                 <FormControl isRequired w="100%">
-                  <FormLabel fontSize="12px" fontWeight="600">Reason for Bed Transfer</FormLabel>
+                  <FormLabel fontSize="13px" fontWeight="600">Reason for Bed Transfer</FormLabel>
                   <Select
                     size="sm"
                     placeholder="-- Choose Transfer Reason --"
@@ -2019,7 +2019,7 @@ const IPDPatientProfile = () => {
                 </FormControl>
 
                 <FormControl w="100%">
-                  <FormLabel fontSize="12px" fontWeight="600">Transfer Notes (Optional)</FormLabel>
+                  <FormLabel fontSize="13px" fontWeight="600">Transfer Notes (Optional)</FormLabel>
                   <Input
                     size="sm"
                     placeholder="Authorized by Dr. / shift in-charge..."

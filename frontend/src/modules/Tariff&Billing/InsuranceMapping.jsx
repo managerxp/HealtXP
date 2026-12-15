@@ -317,7 +317,7 @@ const InsuranceMapping = () => {
                       </Select>
                     </FormControl>
 
-                    <Grid templateColumns="1fr 1fr" gap={4}>
+                    <Grid templateColumns={{ base: "1fr", md: "1fr 1fr" }} gap={4}>
                       <FormControl isRequired>
                         <FormLabel>Coverage Percentage</FormLabel>
                         <InputGroup>

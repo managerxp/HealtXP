@@ -112,12 +112,16 @@ export const updateStatus = async (req, res) => {
 
     await client.query("BEGIN");
 
-    await client.query(
+    const updated = await client.query(
       `UPDATE documents_master
        SET is_active=$1, updated_at=NOW()
        WHERE document_id=$2 AND hospital_id=$3`,
       [is_active === true || is_active === "true", id, hospital_id]
     );
+    if (!updated.rowCount) {
+      await client.query("ROLLBACK");
+      return res.status(404).json({ success: false, message: "Document not found" });
+    }
 
     await client.query("COMMIT");
 

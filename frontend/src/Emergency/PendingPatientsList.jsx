@@ -78,12 +78,12 @@ const PendingPatientsList = ({ patients, onSelectPatient }) => {
         red: {
             50: '#FEF2F2',
             500: '#EF4444',
-            600: '#DC2626',
+            600: '#B91C1C',
         },
         yellow: {
             50: '#FFFBEB',
             500: '#F59E0B',
-            600: '#D97706',
+            600: '#92400E',
         },
         green: {
             50: '#F0FDF4',
@@ -105,12 +105,12 @@ const PendingPatientsList = ({ patients, onSelectPatient }) => {
 
     // Professional gradient backgrounds
     const gradients = {
-        card: 'linear-gradient(135deg, #FFFFFF 0%, #F1F1F1 100%)',
-        header: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-        red: 'linear-gradient(135deg, #EF4444 0%, #DC2626 100%)',
-        yellow: 'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)',
-        green: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
-        blue: 'linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%)',
+        card: '#FFFFFF',
+        header: 'var(--hx-accent-ink)',
+        red: 'var(--hx-danger)',
+        yellow: 'var(--hx-warning-ink)',
+        green: 'var(--hxp-green-ink)',
+        blue: 'var(--hx-accent)',
     };
 
     const getTriageConfig = (level) => {
@@ -144,7 +144,7 @@ const PendingPatientsList = ({ patients, onSelectPatient }) => {
                 priority: 'Minor'
             },
             'Black': {
-                gradient: 'linear-gradient(135deg, #374151 0%, #1F2937 100%)',
+                gradient: '#374151',
                 color: colors.gray[800],
                 bg: colors.gray[50],
                 icon: AlertTriangle,
@@ -389,16 +389,16 @@ const PendingPatientsList = ({ patients, onSelectPatient }) => {
                                             px={2}
                                             py={1}
                                             borderRadius="full"
-                                            fontSize="2xs"
+                                            fontSize="sm"
                                             fontWeight="bold"
-                                            textTransform="uppercase"
+
                                         >
                                             {patient.triage_level}
                                         </Badge>
                                     </Flex>
                                     
                                     <Text color={colors.gray[600]} fontSize="sm">
-                                        {patient.age}y • {patient.gender}
+                                        {patient.age}y, {patient.gender}
                                     </Text>
 
                                     <Flex gap={2} align="center" flexWrap="wrap">
@@ -408,7 +408,7 @@ const PendingPatientsList = ({ patients, onSelectPatient }) => {
                                             px={2}
                                             py={0.5}
                                             borderRadius="md"
-                                            fontSize="2xs"
+                                            fontSize="sm"
                                             fontWeight="semibold"
                                         >
                                             {patient.emergency_id}
@@ -416,7 +416,7 @@ const PendingPatientsList = ({ patients, onSelectPatient }) => {
                                         
                                         <Flex align="center" gap={1} color={colors.gray[500]}>
                                             <Clock size={12} />
-                                            <Text fontSize="xs" fontWeight="medium">
+                                            <Text fontSize="sm" fontWeight="medium">
                                                 {formatTime(patient.arrival_time)}
                                             </Text>
                                         </Flex>
@@ -434,7 +434,7 @@ const PendingPatientsList = ({ patients, onSelectPatient }) => {
                             >
                                 <Icon as={ArrivalIcon} color={colors.primary[500]} boxSize={4} />
                                 <VStack align="start" spacing={0} flex="1">
-                                    <Text fontSize="2xs" color={colors.gray[500]}>
+                                    <Text fontSize="sm" color={colors.gray[500]}>
                                         Arrival Mode
                                     </Text>
                                     <Text fontSize="sm" color={colors.gray[700]} fontWeight="semibold">
@@ -452,10 +452,10 @@ const PendingPatientsList = ({ patients, onSelectPatient }) => {
                             gap={2}
                         >
                             <Text 
-                                fontSize="2xs" 
+                                fontSize="sm" 
                                 color={colors.gray[500]} 
                                 fontWeight="semibold"
-                                letterSpacing="wide"
+
                                 mb={1}
                             >
                                 VITAL SIGNS
@@ -504,7 +504,7 @@ const PendingPatientsList = ({ patients, onSelectPatient }) => {
                                                     </Text>
                                                     
                                                     <Text 
-                                                        fontSize="2xs" 
+                                                        fontSize="sm" 
                                                         color={colors.gray[500]} 
                                                         fontWeight="medium"
                                                     >
@@ -558,7 +558,7 @@ const PendingPatientsList = ({ patients, onSelectPatient }) => {
                                                         </Text>
                                                         
                                                         <Text 
-                                                            fontSize="2xs" 
+                                                            fontSize="sm" 
                                                             color={colors.gray[500]} 
                                                             fontWeight="medium"
                                                         >
@@ -591,7 +591,7 @@ const PendingPatientsList = ({ patients, onSelectPatient }) => {
                                     borderColor={colors.gray[300]}
                                     color={colors.gray[700]}
                                     fontWeight="semibold"
-                                    fontSize="xs"
+                                    fontSize="sm"
                                     _hover={{
                                         bg: colors.gray[50],
                                         borderColor: colors.primary[500],
@@ -610,7 +610,7 @@ const PendingPatientsList = ({ patients, onSelectPatient }) => {
                                     height="36px"
                                     borderRadius="md"
                                     fontWeight="semibold"
-                                    fontSize="xs"
+                                    fontSize="sm"
                                     _hover={{
                                         bg: colors.primary[600],
                                         shadow: 'md',
@@ -653,7 +653,7 @@ const PendingPatientsList = ({ patients, onSelectPatient }) => {
                                 borderRadius="full"
                                 fontSize="sm"
                                 fontWeight="bold"
-                                textTransform="uppercase"
+
                             >
                                 {patient.triage_level} Priority
                             </Badge>
@@ -669,15 +669,15 @@ const PendingPatientsList = ({ patients, onSelectPatient }) => {
                                 <CardBody>
                                     <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} gap={4}>
                                         <VStack align="start" spacing={1}>
-                                            <Text fontSize="xs" color={colors.gray[500]} fontWeight="semibold">Patient Name</Text>
+                                            <Text fontSize="sm" color={colors.gray[500]} fontWeight="semibold">Patient Name</Text>
                                             <Text fontSize="lg" fontWeight="semibold" color={colors.gray[800]}>{patient.patient_name}</Text>
                                         </VStack>
                                         <VStack align="start" spacing={1}>
-                                            <Text fontSize="xs" color={colors.gray[500]} fontWeight="semibold">Age & Gender</Text>
-                                            <Text fontSize="lg" fontWeight="semibold" color={colors.gray[800]}>{patient.age} years • {patient.gender}</Text>
+                                            <Text fontSize="sm" color={colors.gray[500]} fontWeight="semibold">Age & Gender</Text>
+                                            <Text fontSize="lg" fontWeight="semibold" color={colors.gray[800]}>{patient.age} years, {patient.gender}</Text>
                                         </VStack>
                                         <VStack align="start" spacing={1}>
-                                            <Text fontSize="xs" color={colors.gray[500]} fontWeight="semibold">Emergency ID</Text>
+                                            <Text fontSize="sm" color={colors.gray[500]} fontWeight="semibold">Emergency ID</Text>
                                             <Text fontSize="lg" fontWeight="semibold" color={colors.gray[800]}>{patient.emergency_id}</Text>
                                         </VStack>
                                     </SimpleGrid>
@@ -726,10 +726,10 @@ const PendingPatientsList = ({ patients, onSelectPatient }) => {
                                                         </Text>
                                                         
                                                         <Text 
-                                                            fontSize="xs" 
+                                                            fontSize="sm" 
                                                             color={colors.gray[500]} 
                                                             fontWeight="medium"
-                                                            textTransform="uppercase"
+
                                                         >
                                                             {vitalConfig.label}
                                                         </Text>

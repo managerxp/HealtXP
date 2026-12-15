@@ -99,7 +99,7 @@ const IPDDashboard = () => {
       render: (adm) => (
         <div>
           <div style={{ fontWeight: 700, color: "#161616" }}>{adm.patient_name}</div>
-          <div style={{ fontSize: "11.5px", color: "#969696" }}>UMR: {adm.umr_no || "—"}</div>
+          <div style={{ fontSize: "13px", color: "var(--hx-muted)" }}>UMR: {adm.umr_no || "—"}</div>
         </div>
       ),
     },
@@ -108,7 +108,7 @@ const IPDDashboard = () => {
       label: "Ward & Bed",
       render: (adm) => (
         <StatusBadge
-          label={`${adm.ward_name ? `${adm.ward_name} · ` : ""}Bed ${adm.bed_number || "—"}`}
+          label={`${adm.ward_name ? `${adm.ward_name}, ` : ""}Bed ${adm.bed_number || "—"}`}
           tone="lavender"
         />
       ),
@@ -203,7 +203,7 @@ const IPDDashboard = () => {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(190px, 100%), 1fr))",
             gap: "14px",
           }}
         >
@@ -240,7 +240,7 @@ const IPDDashboard = () => {
         <SurfacePanel
           title="Hospital bed status distribution"
           right={
-            <Link to="/ipd/bed-chart" style={{ fontSize: "12.5px", fontWeight: 600, color: "#4A3FD1" }}>
+            <Link to="/ipd/bed-chart" style={{ fontSize: "14px", fontWeight: 600, color: "var(--hx-accent-ink)" }}>
               Open bed chart →
             </Link>
           }
@@ -248,7 +248,7 @@ const IPDDashboard = () => {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(115px, 1fr))",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(115px, 100%), 1fr))",
               gap: "10px",
             }}
           >
@@ -256,20 +256,20 @@ const IPDDashboard = () => {
               ["Available", stats.bed_stats?.available || 0, "#EAF9E7", "#166534"],
               ["Occupied", stats.bed_stats?.occupied || 0, "#F0EEFE", "#4A3FD1"],
               ["Reserved", stats.bed_stats?.reserved || 0, "#F3F4E3", "#3D3E2B"],
-              ["Cleaning", stats.bed_stats?.cleaning || 0, "#FFFBEB", "#D97706"],
-              ["Maintenance", stats.bed_stats?.maintenance || 0, "#FEF2F2", "#DC2626"],
+              ["Cleaning", stats.bed_stats?.cleaning || 0, "#FFFBEB", "#92400E"],
+              ["Maintenance", stats.bed_stats?.maintenance || 0, "#FEF2F2", "#B91C1C"],
               ["Total Beds", stats.bed_stats?.total || 0, "#F7F7F9", "#161616"],
             ].map(([label, val, bg, color]) => (
               <div
                 key={label}
                 style={{
                   background: bg,
-                  borderRadius: "16px",
+                  borderRadius: "12px",
                   padding: "14px 12px",
                   textAlign: "center",
                 }}
               >
-                <div style={{ fontSize: "11.5px", fontWeight: 600, color }}>{label}</div>
+                <div style={{ fontSize: "13px", fontWeight: 600, color }}>{label}</div>
                 <div style={{ fontSize: "22px", fontWeight: 700, color: "#161616", marginTop: "4px" }}>
                   {val}
                 </div>
@@ -281,7 +281,7 @@ const IPDDashboard = () => {
         <SurfacePanel
           title="Recent inpatient admissions"
           right={
-            <Link to="/ipd/patients" style={{ fontSize: "12.5px", fontWeight: 600, color: "#4A3FD1" }}>
+            <Link to="/ipd/patients" style={{ fontSize: "14px", fontWeight: 600, color: "var(--hx-accent-ink)" }}>
               View all admitted →
             </Link>
           }
@@ -348,7 +348,7 @@ const IPDDashboard = () => {
               {occupancyPct}%
             </div>
           </div>
-          <div style={{ display: "grid", gap: "6px", fontSize: "12.5px", flex: 1 }}>
+          <div style={{ display: "grid", gap: "6px", fontSize: "14px", flex: 1 }}>
             <div style={{ display: "flex", justifyContent: "space-between" }}>
               <span style={{ color: "#5C5C66" }}>Occupied</span>
               <strong>{occupiedBeds}</strong>

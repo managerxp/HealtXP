@@ -142,8 +142,8 @@ const EditScheduleModal = ({
                 <AlertIcon />
                 <Box>
                   <Text fontWeight="medium">Shift Information</Text>
-                  <Text fontSize="xs">
-                    Date: {scheduleDetail.date} • Schedule ID:{" "}
+                  <Text fontSize="sm">
+                    Date: {scheduleDetail.date}, Schedule ID:{" "}
                     {scheduleDetail.schedule_id}
                   </Text>
                 </Box>
@@ -266,7 +266,7 @@ const EditScheduleModal = ({
                 )}
 
                 {formData.work_location_id && (
-                  <Text fontSize="xs" color="gray.500" mt={1}>
+                  <Text fontSize="sm" color="gray.500" mt={1}>
                     Location ID: {formData.work_location_id}
                   </Text>
                 )}

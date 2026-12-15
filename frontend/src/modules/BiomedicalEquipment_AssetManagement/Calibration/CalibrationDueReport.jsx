@@ -556,7 +556,7 @@ const CalibrationDueReport = () => {
                 isCentered
                 scrollBehavior="outside"
             >
-                <ModalOverlay backdropFilter="blur(2px)" />
+                <ModalOverlay />
                 <ModalContent borderRadius="xl" overflow="hidden">
                     <ModalHeader bg={modalHeaderBg} color="white" py={4}>
                         <HStack spacing={3}>
@@ -566,7 +566,7 @@ const CalibrationDueReport = () => {
                             <VStack align="start" spacing={0}>
                                 <Text fontSize="lg" fontWeight="bold">Calibration Details</Text>
                                 <Text fontSize="sm" color="blue.100">
-                                    {selectedCalibration?.asset_name} • {selectedCalibration?.asset_code}
+                                    {selectedCalibration?.asset_name}, {selectedCalibration?.asset_code}
                                 </Text>
                             </VStack>
                         </HStack>
@@ -593,23 +593,23 @@ const CalibrationDueReport = () => {
                                             </HStack>
                                             <Grid templateColumns="repeat(2, 1fr)" gap={4} width="100%">
                                                 <Box>
-                                                    <Text fontSize="xs" color="gray.600" fontWeight="medium">Asset Name</Text>
+                                                    <Text fontSize="sm" color="gray.600" fontWeight="medium">Asset Name</Text>
                                                     <Text fontWeight="semibold">{selectedCalibration.asset_name}</Text>
                                                 </Box>
                                                 <Box>
-                                                    <Text fontSize="xs" color="gray.600" fontWeight="medium">Asset Code</Text>
+                                                    <Text fontSize="sm" color="gray.600" fontWeight="medium">Asset Code</Text>
                                                     <Text fontWeight="semibold">{selectedCalibration.asset_code}</Text>
                                                 </Box>
                                                 <Box>
-                                                    <Text fontSize="xs" color="gray.600" fontWeight="medium">Model</Text>
+                                                    <Text fontSize="sm" color="gray.600" fontWeight="medium">Model</Text>
                                                     <Text>{selectedCalibration.model || "N/A"}</Text>
                                                 </Box>
                                                 <Box>
-                                                    <Text fontSize="xs" color="gray.600" fontWeight="medium">Serial Number</Text>
+                                                    <Text fontSize="sm" color="gray.600" fontWeight="medium">Serial Number</Text>
                                                     <Text>{selectedCalibration.serial_number || "N/A"}</Text>
                                                 </Box>
                                                 <GridItem colSpan={2}>
-                                                    <Text fontSize="xs" color="gray.600" fontWeight="medium">Current Status</Text>
+                                                    <Text fontSize="sm" color="gray.600" fontWeight="medium">Current Status</Text>
                                                     <Badge colorScheme="blue">{selectedCalibration.current_status}</Badge>
                                                 </GridItem>
                                             </Grid>
@@ -627,14 +627,14 @@ const CalibrationDueReport = () => {
                                             </HStack>
                                             <SimpleGrid columns={2} spacing={4} width="100%">
                                                 <Box>
-                                                    <Text fontSize="xs" color="gray.600" fontWeight="medium">Calibration Date</Text>
+                                                    <Text fontSize="sm" color="gray.600" fontWeight="medium">Calibration Date</Text>
                                                     <HStack spacing={2}>
                                                         <Icon as={FiCalendar} color="blue.500" size="14px" />
                                                         <Text fontWeight="semibold">{formatDate(selectedCalibration.calibration_date)}</Text>
                                                     </HStack>
                                                 </Box>
                                                 <Box>
-                                                    <Text fontSize="xs" color="gray.600" fontWeight="medium">Next Due Date</Text>
+                                                    <Text fontSize="sm" color="gray.600" fontWeight="medium">Next Due Date</Text>
                                                     <HStack spacing={2}>
                                                         <Icon as={FiCal} color={selectedCalibration.due_status === "Overdue" ? "red.500" : "green.500"} size="14px" />
                                                         <Text
@@ -646,11 +646,11 @@ const CalibrationDueReport = () => {
                                                     </HStack>
                                                 </Box>
                                                 <Box>
-                                                    <Text fontSize="xs" color="gray.600" fontWeight="medium">Calibration Type</Text>
+                                                    <Text fontSize="sm" color="gray.600" fontWeight="medium">Calibration Type</Text>
                                                     <Text>{selectedCalibration.calibration_type}</Text>
                                                 </Box>
                                                 <Box>
-                                                    <Text fontSize="xs" color="gray.600" fontWeight="medium">Calibration Result</Text>
+                                                    <Text fontSize="sm" color="gray.600" fontWeight="medium">Calibration Result</Text>
                                                     <Tag
                                                         colorScheme={getResultColor(selectedCalibration.calibration_result)}
                                                         size="md"
@@ -663,11 +663,11 @@ const CalibrationDueReport = () => {
                                                     </Tag>
                                                 </Box>
                                                 <Box>
-                                                    <Text fontSize="xs" color="gray.600" fontWeight="medium">Calibration Status</Text>
+                                                    <Text fontSize="sm" color="gray.600" fontWeight="medium">Calibration Status</Text>
                                                     {getStatusBadge(selectedCalibration.status)}
                                                 </Box>
                                                 <Box>
-                                                    <Text fontSize="xs" color="gray.600" fontWeight="medium">Due Status</Text>
+                                                    <Text fontSize="sm" color="gray.600" fontWeight="medium">Due Status</Text>
                                                     {getDueBadge(selectedCalibration.due_status)}
                                                 </Box>
                                             </SimpleGrid>
@@ -711,7 +711,7 @@ const CalibrationDueReport = () => {
                                                     p={3}
                                                     bg="orange.50"
                                                     borderRadius="md"
-                                                    borderLeft="4px"
+                                                    borderLeft="1px"
                                                     borderColor="orange.300"
                                                     width="100%"
                                                 >

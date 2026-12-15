@@ -6,7 +6,7 @@ import { visualizer } from "rollup-plugin-visualizer";
 export default defineConfig({
   plugins: [react(), visualizer({
     filename: "bundle-stats.html", // output file
-    open: true,                    // auto open in browser
+    open: false,
     gzipSize: true,
     brotliSize: true
   })],

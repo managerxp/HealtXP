@@ -239,7 +239,7 @@ const PrescriptionList = () => {
                             {prescription.patient_first_name} {prescription.patient_last_name}
                           </Text>
                           <Text fontSize="sm" color="gray.600">
-                            Age: {prescription.patient_age} • ID: {prescription.patient_id}
+                            Age: {prescription.patient_age}, ID: {prescription.patient_id}
                           </Text>
                         </Box>
                       </Td>
@@ -259,14 +259,14 @@ const PrescriptionList = () => {
                         <Text fontSize="sm">
                           Dr. {prescription.prescribed_by_first_name} {prescription.prescribed_by_last_name}
                         </Text>
-                        <Text fontSize="xs" color="gray.500">
+                        <Text fontSize="sm" color="gray.500">
                           {prescription.prescribed_by_designation}
                         </Text>
                       </Td>
                       <Td>
                         <VStack align="start" spacing={0}>
                           <Text fontSize="sm">{formatDate(prescription.prescription_date)}</Text>
-                          <Text fontSize="xs" color="gray.500">
+                          <Text fontSize="sm" color="gray.500">
                             {new Date(prescription.prescription_date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                           </Text>
                         </VStack>
@@ -281,7 +281,7 @@ const PrescriptionList = () => {
                           </HStack>
                           {prescription.medicine && prescription.medicine.length > 0 && (
                             <Box>
-                              <Text fontSize="xs" color="gray.600" noOfLines={1}>
+                              <Text fontSize="sm" color="gray.600" noOfLines={1}>
                                 {prescription.medicine.map(m => m.drug_name).join(', ')}
                               </Text>
                             </Box>

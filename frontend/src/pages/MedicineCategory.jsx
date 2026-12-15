@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../utils/apiOrigin';
 import React, { useState, useEffect } from 'react';
 import {
   Box,
@@ -60,7 +61,7 @@ const MedicineCategories = () => {
   const fetchCategories = async () => {
     setLoading(true);
     try {
-      const response = await fetch('http://localhost:6100/api/medicine-categories');
+      const response = await fetch(`${API_ORIGIN}/api/medicine-categories`);
       const result = await response.json();
       if (result.success) {
         setCategories(result.data);
@@ -113,7 +114,7 @@ const MedicineCategories = () => {
     setSaving(true);
     
     try {
-      const response = await fetch('http://localhost:6100/api/medicine-categories/create', {
+      const response = await fetch(`${API_ORIGIN}/api/medicine-categories/create`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -154,7 +155,7 @@ const MedicineCategories = () => {
     setSaving(true);
     
     try {
-      const response = await fetch(`http://localhost:6100/api/medicine-categories/${editingCategory.category_id}`, {
+      const response = await fetch(`${API_ORIGIN}/api/medicine-categories/${editingCategory.category_id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -203,7 +204,7 @@ const MedicineCategories = () => {
     if (!window.confirm('Are you sure you want to delete this category?')) return;
     
     try {
-      const response = await fetch(`http://localhost:6100/api/medicine-categories/${categoryId}`, {
+      const response = await fetch(`${API_ORIGIN}/api/medicine-categories/${categoryId}`, {
         method: 'DELETE',
       });
       

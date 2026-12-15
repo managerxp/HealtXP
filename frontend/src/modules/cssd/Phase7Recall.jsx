@@ -153,7 +153,7 @@ export default function Phase7Recall() {
             Resolve
           </Button>
         ) : (
-          <Text fontSize="xs" color="gray.400">
+          <Text fontSize="sm" color="gray.400">
             Closed
           </Text>
         ),
@@ -170,7 +170,7 @@ export default function Phase7Recall() {
       key: "action_type",
       label: "Action",
       render: (r) => (
-        <Badge colorScheme="blue" fontSize="xs">
+        <Badge colorScheme="blue" fontSize="sm">
           {r.action_type}
         </Badge>
       ),
@@ -254,7 +254,7 @@ export default function Phase7Recall() {
                     isLoading={saving}
                     onClick={submit}
                   >
-                    🔔 Initiate Recall
+                    Initiate Recall
                   </Button>
                 </VStack>
               </FormCard>

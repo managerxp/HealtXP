@@ -15,7 +15,7 @@ export const StatusBadge = ({ status }) => {
     Issued: 'blue', Expired: 'gray', Damaged: 'red', Soiled: 'orange', Good: 'green',
   };
   return (
-    <Badge colorScheme={map[status] || 'gray'} borderRadius="full" px={3} py={1} fontSize="xs">
+    <Badge colorScheme={map[status] || 'gray'} borderRadius="full" px={3} py={1} fontSize="sm">
       {status}
     </Badge>
   );
@@ -24,7 +24,7 @@ export const StatusBadge = ({ status }) => {
 // ─── PHASE HEADER ─────────────────────────────────────────────────────────────
 export const PhaseHeader = ({ phase, title, description, icon }) => (
   <Box
-    bgGradient="linear(to-r, medical.600, medical.800)"
+    bg="medical.600"
     color="white" p={6} borderRadius="xl" mb={6}
     boxShadow="lg"
   >
@@ -40,20 +40,11 @@ export const PhaseHeader = ({ phase, title, description, icon }) => (
 
 // ─── STAT CARD ────────────────────────────────────────────────────────────────
 export const StatCard = ({ label, value, sub, color = 'medical', icon }) => (
-  <Box
-    bg="white" p={5} borderRadius="xl" boxShadow="md"
-    borderLeft="4px solid" borderLeftColor={`${color}.500`}
-    transition="all 0.2s" _hover={{ transform: 'translateY(-2px)', boxShadow: 'lg' }}
-  >
-    <Flex justify="space-between" align="flex-start">
-      <Box>
-        <Text fontSize="sm" color="gray.500" fontWeight="medium">{label}</Text>
-        <Text fontSize="3xl" fontWeight="bold" color={`${color}.700`} mt={1}>{value}</Text>
-        {sub && <Text fontSize="xs" color="gray.400" mt={1}>{sub}</Text>}
-      </Box>
-      {icon && <Box fontSize="2xl" opacity={0.6}>{icon}</Box>}
-    </Flex>
-  </Box>
+  <div style={{ borderTop: "2px solid var(--hx-line)", padding: "10px 0 4px" }}>
+    <div style={{ fontSize: "13px", fontWeight: 600, color: "var(--hx-muted)" }}>{label}</div>
+    <div style={{ fontSize: "26px", fontWeight: 700, lineHeight: 1.2, color: "var(--hx-ink)", marginTop: "4px" }}>{value ?? "—"}</div>
+    {sub && <div style={{ fontSize: "13px", color: "var(--hx-muted)", marginTop: "2px" }}>{sub}</div>}
+  </div>
 );
 
 // ─── DATA TABLE ───────────────────────────────────────────────────────────────
@@ -64,8 +55,8 @@ export const DataTable = ({ columns, rows, emptyMsg = 'No records found' }) => (
         <Box as="tr" bg="medical.50">
           {columns.map((col) => (
             <Box as="th" key={col.key}
-              p={3} textAlign="left" fontSize="xs" fontWeight="700"
-              color="#4A5568" textTransform="uppercase" letterSpacing="wider"
+              p={3} textAlign="left" fontSize="sm" fontWeight="700"
+              color="var(--hx-ink-2)"
               borderBottom="2px solid" borderColor="medical.100"
             >
               {col.label}

@@ -226,7 +226,7 @@ const DepartmentWiseIssueReport = () => {
         <Box p={6} bg="gray.50" minH="100vh">
             {/* Header */}
             <Box
-                bg="linear-gradient(135deg, #4F46E5 0%, #4A3FD1 100%)"
+                bg="var(--hx-accent)"
                 borderRadius="xl"
                 p={8}
                 mb={8}
@@ -289,8 +289,8 @@ const DepartmentWiseIssueReport = () => {
 
             {/* Stats Cards */}
             <SimpleGrid columns={[1, 2, 4]} spacing={6} mb={8}>
-                <Card bg="white" shadow="lg" borderRadius="xl" borderLeft="4px solid" borderColor="purple.500"
-                    _hover={{ transform: "translateY(-4px)", shadow: "xl" }} transition="all 0.3s ease">
+                <Card bg="white" shadow="lg" borderRadius="xl" borderLeft="1px solid" borderColor="purple.500"
+                    _hover={{ shadow: "xl" }} transition="all 0.3s ease">
                     <CardBody>
                         <Flex align="center" justify="space-between">
                             <Box>
@@ -313,8 +313,8 @@ const DepartmentWiseIssueReport = () => {
                     </CardBody>
                 </Card>
 
-                <Card bg="white" shadow="lg" borderRadius="xl" borderLeft="4px solid" borderColor="blue.500"
-                    _hover={{ transform: "translateY(-4px)", shadow: "xl" }} transition="all 0.3s ease">
+                <Card bg="white" shadow="lg" borderRadius="xl" borderLeft="1px solid" borderColor="blue.500"
+                    _hover={{ shadow: "xl" }} transition="all 0.3s ease">
                     <CardBody>
                         <Flex align="center" justify="space-between">
                             <Box>
@@ -335,8 +335,8 @@ const DepartmentWiseIssueReport = () => {
                     </CardBody>
                 </Card>
 
-                <Card bg="white" shadow="lg" borderRadius="xl" borderLeft="4px solid" borderColor="green.500"
-                    _hover={{ transform: "translateY(-4px)", shadow: "xl" }} transition="all 0.3s ease">
+                <Card bg="white" shadow="lg" borderRadius="xl" borderLeft="1px solid" borderColor="green.500"
+                    _hover={{ shadow: "xl" }} transition="all 0.3s ease">
                     <CardBody>
                         <Flex align="center" justify="space-between">
                             <Box>
@@ -357,8 +357,8 @@ const DepartmentWiseIssueReport = () => {
                     </CardBody>
                 </Card>
 
-                <Card bg="white" shadow="lg" borderRadius="xl" borderLeft="4px solid" borderColor="orange.500"
-                    _hover={{ transform: "translateY(-4px)", shadow: "xl" }} transition="all 0.3s ease">
+                <Card bg="white" shadow="lg" borderRadius="xl" borderLeft="1px solid" borderColor="orange.500"
+                    _hover={{ shadow: "xl" }} transition="all 0.3s ease">
                     <CardBody>
                         <Flex align="center" justify="space-between">
                             <Box>
@@ -495,7 +495,7 @@ const DepartmentWiseIssueReport = () => {
                         <Box>
                             <Text fontSize="sm" fontWeight="medium" mb={2} color="gray.700">From Date</Text>
                             <InputGroup>
-                                <InputLeftElement><FiCalendar color="#718096" /></InputLeftElement>
+                                <InputLeftElement><FiCalendar color="#556072" /></InputLeftElement>
                                 <Input type="date" bg="white" borderRadius="8px" borderColor="#E5E5E5"
                                     _hover={{ borderColor: "#CBD5E0" }}
                                     _focus={{ borderColor: "#3B82F6", boxShadow: "0 0 0 1px #3B82F6" }}
@@ -507,7 +507,7 @@ const DepartmentWiseIssueReport = () => {
                         <Box>
                             <Text fontSize="sm" fontWeight="medium" mb={2} color="gray.700">To Date</Text>
                             <InputGroup>
-                                <InputLeftElement><FiCalendar color="#718096" /></InputLeftElement>
+                                <InputLeftElement><FiCalendar color="#556072" /></InputLeftElement>
                                 <Input type="date" bg="white" borderRadius="8px" borderColor="#E5E5E5"
                                     _hover={{ borderColor: "#CBD5E0" }}
                                     _focus={{ borderColor: "#3B82F6", boxShadow: "0 0 0 1px #3B82F6" }}
@@ -519,7 +519,7 @@ const DepartmentWiseIssueReport = () => {
                         <Box>
                             <Text fontSize="sm" fontWeight="medium" mb={2} color="gray.700">Search Records</Text>
                             <InputGroup>
-                                <InputLeftElement><FiSearch color="#718096" /></InputLeftElement>
+                                <InputLeftElement><FiSearch color="#556072" /></InputLeftElement>
                                 <Input
                                     placeholder="Search reference, remarks..."
                                     bg="white"
@@ -611,7 +611,7 @@ const DepartmentWiseIssueReport = () => {
                                                     <Center py={16}>
                                                         <VStack spacing={4}>
                                                             <Box p={4} bg="gray.100" borderRadius="full">
-                                                                <FiFileText size={32} color="#718096" />
+                                                                <FiFileText size={32} color="#556072" />
                                                             </Box>
                                                             <Text color="gray.600" fontSize="lg">
                                                                 No issue records found
@@ -653,7 +653,7 @@ const DepartmentWiseIssueReport = () => {
                                                                     {r.item_name}
                                                                 </Text>
                                                                 {r.specifications && typeof r.specifications === "object" && (
-                                                                    <Text fontSize="xs" color="gray.500" noOfLines={1}>
+                                                                    <Text fontSize="sm" color="gray.500" noOfLines={1}>
                                                                         {Object.values(r.specifications).filter(Boolean).join(" • ")}
                                                                     </Text>
                                                                 )}
@@ -662,7 +662,7 @@ const DepartmentWiseIssueReport = () => {
 
                                                         <Td>
                                                             <HStack spacing={2}>
-                                                                <FiMapPin color="#718096" size={14} />
+                                                                <FiMapPin color="#556072" size={14} />
                                                                 <Badge colorScheme="blue" px={2} py={1}
                                                                     borderRadius="md" fontWeight="normal">
                                                                     {r.store_name || "—"}

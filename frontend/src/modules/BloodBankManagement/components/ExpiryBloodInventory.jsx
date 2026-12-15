@@ -518,7 +518,7 @@ const ExpiryBloodInventory = ({ bloodExpiry: mockInventory }) => {
                           >
                             {item.component_id}
                           </Text>
-                          <Text fontSize="xs" color="gray.600" wordBreak="break-word">
+                          <Text fontSize="sm" color="gray.600" wordBreak="break-word">
                             Bag: {item.bag_number}
                           </Text>
                         </VStack>
@@ -599,7 +599,7 @@ const ExpiryBloodInventory = ({ bloodExpiry: mockInventory }) => {
                           <Text fontSize={{ base: "xs", md: "sm" }} wordBreak="break-word">
                             {item.storage_location}
                           </Text>
-                          <Text fontSize="xs" color="gray.600">
+                          <Text fontSize="sm" color="gray.600">
                             {item.storage_temperature}
                           </Text>
                         </VStack>

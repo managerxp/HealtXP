@@ -555,7 +555,7 @@ const MARFulfillmentPage = () => {
               colorScheme="gray"
               onClick={() => navigate('/mar-list')}
               size="md"
-              _hover={{ bg: 'gray.50', transform: 'translateY(-1px)', shadow: 'md' }}
+              _hover={{ bg: 'gray.50', shadow: 'md' }}
               transition="all 0.2s"
             >
               Back to List
@@ -585,7 +585,7 @@ const MARFulfillmentPage = () => {
                 <Tooltip label={selectedMAR.administered_by_name} placement="top">
                   <Text fontWeight="bold" fontSize="md" noOfLines={1}>{selectedMAR.administered_by_name}</Text>
                 </Tooltip>
-                <Badge colorScheme="purple" fontSize="xs">{selectedMAR.administered_by_designation}</Badge>
+                <Badge colorScheme="purple" fontSize="sm">{selectedMAR.administered_by_designation}</Badge>
               </VStack>
             </Box>
 
@@ -615,7 +615,7 @@ const MARFulfillmentPage = () => {
                 <Heading size="md" color="gray.800">Select Store</Heading>
               </HStack>
               {!selectedStore && (
-                <Text fontSize="xs" color="gray.600" mt={2}>Choose a pharmacy store to begin fulfillment</Text>
+                <Text fontSize="sm" color="gray.600" mt={2}>Choose a pharmacy store to begin fulfillment</Text>
               )}
             </CardHeader>
             <CardBody maxH="650px" overflowY="auto" p={4} css={{
@@ -624,11 +624,11 @@ const MARFulfillmentPage = () => {
               },
               '&::-webkit-scrollbar-track': {
                 background: '#f1f1f1',
-                borderRadius: '10px',
+                borderRadius: '8px',
               },
               '&::-webkit-scrollbar-thumb': {
                 background: '#888',
-                borderRadius: '10px',
+                borderRadius: '8px',
               },
               '&::-webkit-scrollbar-thumb:hover': {
                 background: '#555',
@@ -661,7 +661,7 @@ const MARFulfillmentPage = () => {
                       onClick={() => handleStoreSelect(store)}
                       _hover={{ 
                         shadow: 'lg', 
-                        transform: 'translateY(-2px)', 
+                        
                         borderColor: 'blue.300',
                         bg: selectedStore?.store_id === store.store_id ? 'blue.50' : 'gray.50'
                       }}
@@ -676,7 +676,7 @@ const MARFulfillmentPage = () => {
                                 {store.store_name}
                               </Text>
                             </Tooltip>
-                            <Badge colorScheme="purple" fontSize="xs">{store.store_type}</Badge>
+                            <Badge colorScheme="purple" fontSize="sm">{store.store_type}</Badge>
                           </VStack>
                           {selectedStore?.store_id === store.store_id && (
                             <Icon as={FaCheckCircle} color="blue.500" boxSize={6} />
@@ -702,7 +702,7 @@ const MARFulfillmentPage = () => {
                 </HStack>
                 <HStack spacing={6}>
                   <Stat size="sm" textAlign="right">
-                    <StatLabel fontSize="xs" color="gray.600">Progress</StatLabel>
+                    <StatLabel fontSize="sm" color="gray.600">Progress</StatLabel>
                     <StatNumber fontSize="2xl" color="green.600">
                       {calculateTotalAssigned()} / {assignedMedicines.length}
                     </StatNumber>
@@ -711,10 +711,10 @@ const MARFulfillmentPage = () => {
               </Flex>
               <Box mt={4}>
                 <Flex justify="space-between" align="center" mb={2}>
-                  <Text fontSize="xs" color="gray.600" fontWeight="medium">
+                  <Text fontSize="sm" color="gray.600" fontWeight="medium">
                     {Math.round((calculateTotalAssigned() / assignedMedicines.length) * 100)}% Complete
                   </Text>
-                  <Text fontSize="xs" color="gray.600">
+                  <Text fontSize="sm" color="gray.600">
                     {assignedMedicines.length - calculateTotalAssigned()} remaining
                   </Text>
                 </Flex>
@@ -735,11 +735,11 @@ const MARFulfillmentPage = () => {
               },
               '&::-webkit-scrollbar-track': {
                 background: '#f1f1f1',
-                borderRadius: '10px',
+                borderRadius: '8px',
               },
               '&::-webkit-scrollbar-thumb': {
                 background: '#888',
-                borderRadius: '10px',
+                borderRadius: '8px',
               },
               '&::-webkit-scrollbar-thumb:hover': {
                 background: '#555',
@@ -792,25 +792,25 @@ const MARFulfillmentPage = () => {
                               </HStack>
                               <SimpleGrid columns={2} spacing={3} w="full">
                                 <Box p={2} bg="gray.50" borderRadius="md">
-                                  <Text fontSize="xs" color="gray.600" fontWeight="medium">Dosage</Text>
+                                  <Text fontSize="sm" color="gray.600" fontWeight="medium">Dosage</Text>
                                   <Tooltip label={med.dosage} placement="top">
                                     <Text fontSize="sm" fontWeight="semibold" color="gray.800" noOfLines={1}>{med.dosage}</Text>
                                   </Tooltip>
                                 </Box>
                                 <Box p={2} bg="gray.50" borderRadius="md">
-                                  <Text fontSize="xs" color="gray.600" fontWeight="medium">Quantity</Text>
+                                  <Text fontSize="sm" color="gray.600" fontWeight="medium">Quantity</Text>
                                   <Text fontSize="sm" fontWeight="semibold" color="gray.800">{med.quantity}</Text>
                                 </Box>
                                 <Box p={2} bg="gray.50" borderRadius="md" colSpan={2}>
-                                  <Text fontSize="xs" color="gray.600" fontWeight="medium">Interval</Text>
+                                  <Text fontSize="sm" color="gray.600" fontWeight="medium">Interval</Text>
                                   <Tooltip label={med.interval} placement="top">
                                     <Text fontSize="sm" fontWeight="semibold" color="gray.800" noOfLines={1}>{med.interval}</Text>
                                   </Tooltip>
                                 </Box>
                               </SimpleGrid>
                               {med.remarks && (
-                                <Box p={3} bg="blue.50" borderRadius="md" w="full" borderLeft="3px solid" borderColor="blue.400">
-                                  <Text fontSize="xs" color="blue.700" fontWeight="medium" mb={1}>Remarks</Text>
+                                <Box p={3} bg="blue.50" borderRadius="md" w="full" borderLeft="1px solid" borderColor="blue.400">
+                                  <Text fontSize="sm" color="blue.700" fontWeight="medium" mb={1}>Remarks</Text>
                                   <Text fontSize="sm" color="blue.900" noOfLines={2}>{med.remarks}</Text>
                                 </Box>
                               )}
@@ -841,7 +841,7 @@ const MARFulfillmentPage = () => {
                                     <Divider />
                                     <VStack align="start" spacing={2} w="full">
                                       <Box w="full">
-                                        <Text fontSize="xs" color="gray.600" fontWeight="medium">Store</Text>
+                                        <Text fontSize="sm" color="gray.600" fontWeight="medium">Store</Text>
                                         <Tooltip label={med.store_name} placement="top">
                                           <Text fontSize="sm" fontWeight="semibold" color="gray.800" noOfLines={1}>
                                             {med.store_name}
@@ -849,7 +849,7 @@ const MARFulfillmentPage = () => {
                                         </Tooltip>
                                       </Box>
                                       <Box w="full">
-                                        <Text fontSize="xs" color="gray.600" fontWeight="medium">Item</Text>
+                                        <Text fontSize="sm" color="gray.600" fontWeight="medium">Item</Text>
                                         <Tooltip label={med.item_name} placement="top">
                                           <Text fontSize="sm" fontWeight="semibold" color="gray.800" noOfLines={1}>
                                             {med.item_name}
@@ -857,7 +857,7 @@ const MARFulfillmentPage = () => {
                                         </Tooltip>
                                       </Box>
                                       <Box w="full">
-                                        <Text fontSize="xs" color="gray.600" fontWeight="medium">Batch Number</Text>
+                                        <Text fontSize="sm" color="gray.600" fontWeight="medium">Batch Number</Text>
                                         <Text fontSize="sm" fontWeight="semibold" color="gray.800">
                                           {med.batch_no}
                                         </Text>
@@ -866,13 +866,13 @@ const MARFulfillmentPage = () => {
                                     <Divider />
                                     <Flex justify="space-between" w="full" align="center">
                                       <VStack align="start" spacing={0}>
-                                        <Text fontSize="xs" color="gray.600">Quantity</Text>
+                                        <Text fontSize="sm" color="gray.600">Quantity</Text>
                                         <Text fontSize="lg" fontWeight="bold" color="blue.600">
                                           {med.quantity_assigned} units
                                         </Text>
                                       </VStack>
                                       <VStack align="end" spacing={0}>
-                                        <Text fontSize="xs" color="gray.600">Price</Text>
+                                        <Text fontSize="sm" color="gray.600">Price</Text>
                                         <Text fontSize="lg" fontWeight="bold" color="green.600">
                                           ₹{med.unit_price}
                                         </Text>
@@ -891,13 +891,13 @@ const MARFulfillmentPage = () => {
                                     onClick={() => openAssignmentModal(index)}
                                     isDisabled={!selectedStore}
                                     size="lg"
-                                    _hover={{ transform: 'translateY(-2px)', shadow: 'lg' }}
+                                    _hover={{ shadow: 'lg' }}
                                     transition="all 0.2s"
                                   >
                                     Assign from Stock
                                   </Button>
                                   {!selectedStore && (
-                                    <Text fontSize="xs" color="red.500" textAlign="center">
+                                    <Text fontSize="sm" color="red.500" textAlign="center">
                                       Please select a store first
                                     </Text>
                                   )}
@@ -941,9 +941,9 @@ const MARFulfillmentPage = () => {
                     <Card w="full" bg="white" shadow="sm" borderWidth="1px">
                       <CardBody>
                         <Stat textAlign="center">
-                          <StatLabel fontSize="xs" color="gray.600">Total Quantity</StatLabel>
+                          <StatLabel fontSize="sm" color="gray.600">Total Quantity</StatLabel>
                           <StatNumber fontSize="3xl" color="blue.600">{calculateTotalQuantity()}</StatNumber>
-                          <StatHelpText fontSize="xs" mb={0}>units to dispense</StatHelpText>
+                          <StatHelpText fontSize="sm" mb={0}>units to dispense</StatHelpText>
                         </Stat>
                       </CardBody>
                     </Card>
@@ -956,7 +956,7 @@ const MARFulfillmentPage = () => {
                       isLoading={submitting}
                       loadingText="Processing..."
                       isDisabled={!allMedicinesAssigned() || !selectedStore}
-                      _hover={{ transform: 'translateY(-2px)', shadow: 'xl' }}
+                      _hover={{ shadow: 'xl' }}
                       _active={{ transform: 'translateY(0)' }}
                       transition="all 0.2s"
                       py={6}
@@ -964,7 +964,7 @@ const MARFulfillmentPage = () => {
                       Complete Fulfillment
                     </Button>
                     {!allMedicinesAssigned() && (
-                      <Alert status="warning" borderRadius="md" fontSize="xs">
+                      <Alert status="warning" borderRadius="md" fontSize="sm">
                         <AlertIcon boxSize={4} />
                         Assign all medications to proceed
                       </Alert>
@@ -984,7 +984,7 @@ const MARFulfillmentPage = () => {
         size="5xl"
         scrollBehavior="inside"
       >
-        <ModalOverlay bg="blackAlpha.600" backdropFilter="blur(4px)" />
+        <ModalOverlay bg="blackAlpha.600" />
         <ModalContent maxH="90vh">
           <ModalHeader bg="blue.50" borderBottom="2px" borderColor="blue.100" py={4}>
             <HStack spacing={3}>
@@ -1048,11 +1048,11 @@ const MARFulfillmentPage = () => {
                   },
                   '&::-webkit-scrollbar-track': {
                     background: '#f1f1f1',
-                    borderRadius: '10px',
+                    borderRadius: '8px',
                   },
                   '&::-webkit-scrollbar-thumb': {
                     background: '#888',
-                    borderRadius: '10px',
+                    borderRadius: '8px',
                   },
                   '&::-webkit-scrollbar-thumb:hover': {
                     background: '#555',
@@ -1071,7 +1071,7 @@ const MARFulfillmentPage = () => {
                         _hover={{ 
                           shadow: 'lg', 
                           borderColor: 'blue.300',
-                          transform: 'translateY(-2px)'
+                         
                         }}
                         transition="all 0.3s"
                       >
@@ -1084,12 +1084,12 @@ const MARFulfillmentPage = () => {
                                 </Text>
                               </Tooltip>
                               <Wrap spacing={2}>
-                                <Badge fontSize="xs" colorScheme="gray">{item.item_code}</Badge>
-                                <Badge fontSize="xs" colorScheme="green" fontWeight="bold">
+                                <Badge fontSize="sm" colorScheme="gray">{item.item_code}</Badge>
+                                <Badge fontSize="sm" colorScheme="green" fontWeight="bold">
                                   {item.total_available_qty} {item.uom_name}
                                 </Badge>
                                 {item.batches?.length > 0 && (
-                                  <Badge fontSize="xs" colorScheme="purple">
+                                  <Badge fontSize="sm" colorScheme="purple">
                                     {item.batches.length} {item.batches.length === 1 ? 'batch' : 'batches'}
                                   </Badge>
                                 )}
@@ -1118,15 +1118,15 @@ const MARFulfillmentPage = () => {
                   <CardBody p={5}>
                     <SimpleGrid columns={{ base: 1, md: 2 }} spacing={4} mb={5}>
                       <Box p={3} bg="white" borderRadius="md" shadow="sm">
-                        <Text fontSize="xs" color="gray.600" fontWeight="medium" mb={1}>Batch Number</Text>
+                        <Text fontSize="sm" color="gray.600" fontWeight="medium" mb={1}>Batch Number</Text>
                         <Text fontWeight="bold" fontSize="lg" color="gray.800">{autoSelectedBatch.batch_no}</Text>
                       </Box>
                       <Box p={3} bg="white" borderRadius="md" shadow="sm">
-                        <Text fontSize="xs" color="gray.600" fontWeight="medium" mb={1}>Available Quantity</Text>
+                        <Text fontSize="sm" color="gray.600" fontWeight="medium" mb={1}>Available Quantity</Text>
                         <Text fontWeight="bold" fontSize="lg" color="green.600">{autoSelectedBatch.current_qty} units</Text>
                       </Box>
                       <Box p={3} bg="white" borderRadius="md" shadow="sm">
-                        <Text fontSize="xs" color="gray.600" fontWeight="medium" mb={1}>Expiry Date</Text>
+                        <Text fontSize="sm" color="gray.600" fontWeight="medium" mb={1}>Expiry Date</Text>
                         <HStack>
                           <Icon as={FaCalendarAlt} color="orange.500" boxSize={4} />
                           <Text fontWeight="bold" fontSize="md" color="gray.800">
@@ -1135,7 +1135,7 @@ const MARFulfillmentPage = () => {
                         </HStack>
                       </Box>
                       <Box p={3} bg="white" borderRadius="md" shadow="sm">
-                        <Text fontSize="xs" color="gray.600" fontWeight="medium" mb={1}>Days to Expiry</Text>
+                        <Text fontSize="sm" color="gray.600" fontWeight="medium" mb={1}>Days to Expiry</Text>
                         <Badge 
                           colorScheme={autoSelectedBatch.days_to_expiry < 90 ? 'orange' : 'green'}
                           fontSize="md"
@@ -1176,7 +1176,7 @@ const MARFulfillmentPage = () => {
                           <NumberDecrementStepper />
                         </NumberInputStepper>
                       </NumberInput>
-                      <Text fontSize="xs" color="gray.600" mt={2}>
+                      <Text fontSize="sm" color="gray.600" mt={2}>
                         Maximum: {Math.min(
                           autoSelectedBatch.current_qty,
                           parseInt(assignedMedicines[currentMedicineIndex]?.quantity) || 1
@@ -1205,7 +1205,7 @@ const MARFulfillmentPage = () => {
               leftIcon={<FaCheck />}
               size="lg"
               px={8}
-              _hover={{ transform: 'translateY(-2px)', shadow: 'lg' }}
+              _hover={{ shadow: 'lg' }}
               _active={{ transform: 'translateY(0)' }}
               transition="all 0.2s"
             >

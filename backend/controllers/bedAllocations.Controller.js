@@ -369,7 +369,8 @@ export const getBedAllocationById = async (req, res) => {
       INNER JOIN floors fl ON w.floor_id = fl.floor_id
       INNER JOIN buildings bd ON fl.building_id = bd.building_id
       LEFT JOIN rooms r ON b.room_code = r.room_code
-      LEFT JOIN casesheets cs ON ci.case_sheet_id = cs.casesheet_id
+      LEFT JOIN check_ins ci ON ci.patient_id = ba.patient_id AND ci.case_sheet_id = ba.casesheet_id
+      LEFT JOIN casesheets cs ON ba.casesheet_id = cs.casesheet_id
       WHERE ba.allocation_id = $1`,
       [allocation_id]
     );

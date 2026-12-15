@@ -745,7 +745,7 @@ const DietPrescription = () => {
                                                 <Badge
                                                   colorScheme="gray"
                                                   variant="subtle"
-                                                  fontSize="xs"
+                                                  fontSize="sm"
                                                 >
                                                   {item.quantity} {item.unit}
                                                 </Badge>
@@ -757,7 +757,7 @@ const DietPrescription = () => {
                                         {template.meal_items.length > 0 && (
                                           <Box>
                                             <Text
-                                              fontSize="xs"
+                                              fontSize="sm"
                                               color="gray.500"
                                               fontWeight="medium"
                                             >

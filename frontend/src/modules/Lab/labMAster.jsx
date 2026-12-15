@@ -202,25 +202,25 @@ const LabTestManager = () => {
                 <Box bg="#F0EEFE" p="8px" borderRadius="6px"><FaFlask size={16} color="#111111" /></Box>
                 <Heading fontSize="18px" fontWeight="600" color="#161616">Lab Test Manager</Heading>
               </Flex>
-              <Text fontSize="12px" color="#969696">Create and manage laboratory tests with parameters</Text>
+              <Text fontSize="13px" color="var(--hx-muted)">Create and manage laboratory tests with parameters</Text>
             </Box>
-            <Button leftIcon={<ArrowBackIcon size={12} />} variant="outline" size="sm" h="32px" px="14px" borderColor="#EFEFEF" color="#5f6b7a" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#f5f7fa" }} onClick={() => navigate('/master-lab-tests')}>Back to List</Button>
+            <Button leftIcon={<ArrowBackIcon size={12} />} variant="outline" size="sm" h="32px" px="14px" borderColor="var(--hx-line-soft)" color="var(--hx-ink-2)" borderRadius="6px" fontSize="13px" fontWeight="500" _hover={{ bg: "var(--hx-surface-2)" }} onClick={() => navigate('/master-lab-tests')}>Back to List</Button>
           </Flex>
 
           {/* Main Form */}
           <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" overflow="hidden">
             <Flex px="16px" py="10px" bg="#fafbfc" borderBottom="1px solid #EFEFEF">
-              <Text fontSize="11px" fontWeight="600" color="#5f6b7a" textTransform="uppercase">Test Information</Text>
+              <Text fontSize="13px" fontWeight="600" color="var(--hx-ink-2)">Test Information</Text>
             </Flex>
             <Box p="16px">
               <Grid templateColumns="repeat(2, 1fr)" gap="16px">
                 <FormControl isRequired>
-                  <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Test Name</FormLabel>
-                  <Input value={testName} onChange={(e) => setTestName(e.target.value)} placeholder="Enter test name" size="sm" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
+                  <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="4px">Test Name</FormLabel>
+                  <Input value={testName} onChange={(e) => setTestName(e.target.value)} placeholder="Enter test name" size="sm" bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }} />
                 </FormControl>
                 <FormControl isRequired>
-                  <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Test Category</FormLabel>
-                  <Select placeholder="Select category" value={selectedCategory} onChange={(e) => setSelectedCategory(e.target.value)} size="sm" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}>
+                  <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="4px">Test Category</FormLabel>
+                  <Select placeholder="Select category" value={selectedCategory} onChange={(e) => setSelectedCategory(e.target.value)} size="sm" bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }}>
                     {categories.map((category) => <option key={category.category_id} value={category.category_id}>{category.category_name}</option>)}
                   </Select>
                 </FormControl>
@@ -231,39 +231,39 @@ const LabTestManager = () => {
           {/* Parameters Section */}
           <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" overflow="hidden">
             <Flex justify="space-between" align="center" px="16px" py="10px" bg="#fafbfc" borderBottom="1px solid #EFEFEF">
-              <Text fontSize="11px" fontWeight="600" color="#5f6b7a" textTransform="uppercase">Test Parameters</Text>
-              <Button leftIcon={<AddIcon size={12} />} bg="#111111" color="white" size="sm" h="28px" px="12px" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#262629" }} onClick={handleAddParameter}>Add Parameter</Button>
+              <Text fontSize="13px" fontWeight="600" color="var(--hx-ink-2)">Test Parameters</Text>
+              <Button leftIcon={<AddIcon size={12} />} bg="var(--hx-accent)" color="white" size="sm" h="28px" px="12px" borderRadius="6px" fontSize="13px" fontWeight="500" _hover={{ bg: "var(--hx-accent-hover)" }} onClick={handleAddParameter}>Add Parameter</Button>
             </Flex>
             <Box p={parameters.length === 0 ? 6 : 0}>
               {parameters.length === 0 ? (
                 <Flex justify="center" align="center" h="150px" flexDirection="column">
-                  <Text fontSize="12px" color="#969696">No parameters added. Click "Add Parameter" to create test parameters.</Text>
+                  <Text fontSize="13px" color="var(--hx-muted)">No parameters added. Click "Add Parameter" to create test parameters.</Text>
                 </Flex>
               ) : (
                 <Box overflowX="auto">
                   <Table variant="simple" size="sm">
                     <Thead bg="#fafbfc">
                       <Tr>
-                        <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Parameter Name</Th>
-                        <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Type</Th>
-                        <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Unit</Th>
-                        <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">LOINC</Th>
-                        <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Ranges/Options</Th>
-                        <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="right">Actions</Th>
+                        <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Parameter Name</Th>
+                        <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Type</Th>
+                        <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Unit</Th>
+                        <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">LOINC</Th>
+                        <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Ranges/Options</Th>
+                        <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" textAlign="right">Actions</Th>
                       </Tr>
                     </Thead>
                     <Tbody>
                       {parameters.map((param, index) => (
                         <Tr key={index} _hover={{ bg: "#F1F1F1" }} borderBottom="1px solid #f0f2f5">
-                          <Td fontSize="12px" fontWeight="600" color="#161616">{param.name}</Td>
+                          <Td fontSize="13px" fontWeight="600" color="var(--hx-ink)">{param.name}</Td>
                           <Td>
                             <Flex bg="#f5f3ff" borderRadius="4px" px="6px" py="2px" display="inline-flex">
-                              <Text fontSize="11px" fontWeight="500" color="#4A3FD1">{param.type}</Text>
+                              <Text fontSize="13px" fontWeight="500" color="var(--hx-accent-ink)">{param.type}</Text>
                             </Flex>
                           </Td>
-                          <Td fontSize="12px" color="#5f6b7a">{param.unit || '—'}</Td>
-                          <Td fontSize="12px" color="#5f6b7a">{param.loincCode || '—'}</Td>
-                          <Td fontSize="11.5px" color="#5f6b7a" maxW="250px" isTruncated>
+                          <Td fontSize="13px" color="var(--hx-ink-2)">{param.unit || '—'}</Td>
+                          <Td fontSize="13px" color="var(--hx-ink-2)">{param.loincCode || '—'}</Td>
+                          <Td fontSize="13px" color="var(--hx-ink-2)" maxW="250px" isTruncated>
                             {param.type === 'quantitative' ? 'Multiple ranges configured' : 
                              param.type === 'qualitative' ? param.qualitativeOptions?.join(', ') : 
                              param.type === 'semi-quantitative' ? param.semiQuantitativeOptions?.join(', ') : 
@@ -271,9 +271,9 @@ const LabTestManager = () => {
                           </Td>
                           <Td>
                             <HStack spacing="2px" justify="flex-end">
-                              <IconButton icon={<EditIcon size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#969696" borderRadius="6px" _hover={{ bg: "#F0EEFE", color: "#111111" }} onClick={() => handleEditParameter(index)} aria-label="Edit" />
-                              <IconButton icon={<CopyIcon size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#969696" borderRadius="6px" _hover={{ bg: "#f0fdf4", color: "#166534" }} onClick={() => handleCopyParameter(index)} aria-label="Copy" />
-                              <IconButton icon={<DeleteIcon size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#969696" borderRadius="6px" _hover={{ bg: "#fef2f2", color: "#dc2626" }} onClick={() => handleDeleteParameter(index)} aria-label="Delete" />
+                              <IconButton icon={<EditIcon size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#6B6B75" borderRadius="6px" _hover={{ bg: "#F0EEFE", color: "#111111" }} onClick={() => handleEditParameter(index)} aria-label="Edit" />
+                              <IconButton icon={<CopyIcon size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#6B6B75" borderRadius="6px" _hover={{ bg: "#f0fdf4", color: "#166534" }} onClick={() => handleCopyParameter(index)} aria-label="Copy" />
+                              <IconButton icon={<DeleteIcon size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#6B6B75" borderRadius="6px" _hover={{ bg: "#fef2f2", color: "#B91C1C" }} onClick={() => handleDeleteParameter(index)} aria-label="Delete" />
                             </HStack>
                           </Td>
                         </Tr>
@@ -287,14 +287,14 @@ const LabTestManager = () => {
 
           {/* Submit Button */}
           <Flex justify="flex-end" gap="8px" mt="4px">
-            <Button variant="ghost" onClick={() => { setTestName(''); setSelectedCategory(''); setParameters([]); }} isDisabled={loading} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" fontWeight="500" color="#5f6b7a" _hover={{ bg: "#f5f7fa" }}>Reset</Button>
-            <Button bg="#111111" color="white" onClick={handleSubmitTest} isLoading={loading} loadingText="Creating..." size="sm" h="32px" px="16px" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#262629" }}>Create Test</Button>
+            <Button variant="ghost" onClick={() => { setTestName(''); setSelectedCategory(''); setParameters([]); }} isDisabled={loading} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="13px" fontWeight="500" color="var(--hx-ink-2)" _hover={{ bg: "var(--hx-surface-2)" }}>Reset</Button>
+            <Button bg="var(--hx-accent)" color="white" onClick={handleSubmitTest} isLoading={loading} loadingText="Creating..." size="sm" h="32px" px="16px" borderRadius="6px" fontSize="13px" fontWeight="500" _hover={{ bg: "var(--hx-accent-hover)" }}>Create Test</Button>
           </Flex>
         </VStack>
 
         {/* Parameter Modal */}
         <Modal isOpen={isOpen} onClose={handleModalClose} size="4xl">
-          <ModalOverlay backdropFilter="blur(4px)" bg="rgba(0,0,0,0.1)" />
+          <ModalOverlay bg="rgba(0,0,0,0.1)" />
           <ModalContent borderRadius="8px" border="1px solid #EFEFEF" overflow="hidden">
             <ModalHeader bg="white" borderBottom="1px solid #EFEFEF" py="16px" px="20px">
               <Text fontSize="14px" fontWeight="600" color="#161616">{editingIndex === -1 ? 'Add Parameter' : 'Edit Parameter'}</Text>
@@ -304,28 +304,28 @@ const LabTestManager = () => {
               <VStack spacing="20px" align="stretch">
                 <Grid templateColumns="repeat(2, 1fr)" gap="16px">
                   <FormControl isRequired>
-                    <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Parameter Name</FormLabel>
-                    <Input value={currentParameter?.name || ''} onChange={(e) => setCurrentParameter({ ...currentParameter, name: e.target.value })} placeholder="e.g., Hemoglobin" size="sm" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
+                    <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="4px">Parameter Name</FormLabel>
+                    <Input value={currentParameter?.name || ''} onChange={(e) => setCurrentParameter({ ...currentParameter, name: e.target.value })} placeholder="e.g., Hemoglobin" size="sm" bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }} />
                   </FormControl>
                   <FormControl>
-                    <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Unit</FormLabel>
-                    <Input value={currentParameter?.unit || ''} onChange={(e) => setCurrentParameter({ ...currentParameter, unit: e.target.value })} placeholder="e.g., g/dL" size="sm" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
+                    <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="4px">Unit</FormLabel>
+                    <Input value={currentParameter?.unit || ''} onChange={(e) => setCurrentParameter({ ...currentParameter, unit: e.target.value })} placeholder="e.g., g/dL" size="sm" bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }} />
                   </FormControl>
                   <FormControl>
-                    <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">LOINC Class</FormLabel>
-                    <Select value={selectedLonicClass} onChange={(e) => handleLonicClassChange(e.target.value)} placeholder="Select LOINC class" size="sm" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}>
+                    <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="4px">LOINC Class</FormLabel>
+                    <Select value={selectedLonicClass} onChange={(e) => handleLonicClassChange(e.target.value)} placeholder="Select LOINC class" size="sm" bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }}>
                       {lonicClasses.map((cls) => <option key={cls} value={cls}>{cls}</option>)}
                     </Select>
                   </FormControl>
                   <FormControl>
-                    <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">LOINC Code</FormLabel>
-                    <Select value={currentParameter?.loincCode || ''} onChange={(e) => setCurrentParameter({ ...currentParameter, loincCode: e.target.value })} placeholder={selectedLonicClass ? "Select LOINC code" : "Select class first"} isDisabled={!selectedLonicClass || loadingLonicCodes} size="sm" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}>
+                    <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="4px">LOINC Code</FormLabel>
+                    <Select value={currentParameter?.loincCode || ''} onChange={(e) => setCurrentParameter({ ...currentParameter, loincCode: e.target.value })} placeholder={selectedLonicClass ? "Select LOINC code" : "Select class first"} isDisabled={!selectedLonicClass || loadingLonicCodes} size="sm" bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }}>
                       {loadingLonicCodes ? <option>Loading...</option> : lonicCodes.map((code) => <option key={code.lonic_id} value={code.code}>{code.code} - {code.short_name || code.long_name}</option>)}
                     </Select>
                   </FormControl>
                   <FormControl isRequired>
-                    <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Parameter Type</FormLabel>
-                    <Select value={currentParameter?.type || 'quantitative'} onChange={(e) => setCurrentParameter({ ...currentParameter, type: e.target.value, qualitativeOptions: [], categoricalOptions: [], semiQuantitativeOptions: [] })} size="sm" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}>
+                    <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="4px">Parameter Type</FormLabel>
+                    <Select value={currentParameter?.type || 'quantitative'} onChange={(e) => setCurrentParameter({ ...currentParameter, type: e.target.value, qualitativeOptions: [], categoricalOptions: [], semiQuantitativeOptions: [] })} size="sm" bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }}>
                       {parameterTypes.map((type) => <option key={type.value} value={type.value}>{type.label}</option>)}
                     </Select>
                   </FormControl>
@@ -333,36 +333,36 @@ const LabTestManager = () => {
 
                 {currentParameter?.type === 'quantitative' && (
                   <Box>
-                    <Text fontSize="11px" fontWeight="600" color="#5f6b7a" textTransform="uppercase" mb="12px">Reference Ranges</Text>
+                    <Text fontSize="13px" fontWeight="600" color="var(--hx-ink-2)" mb="12px">Reference Ranges</Text>
                     <Checkbox mb="12px" size="sm" isChecked={currentParameter?.ranges?.useSameRange} onChange={(e) => setCurrentParameter({ ...currentParameter, ranges: { ...currentParameter.ranges, useSameRange: e.target.checked } })}>Use same range for all demographics</Checkbox>
 
                     {currentParameter?.ranges?.useSameRange ? (
                       <Grid templateColumns="repeat(2, 1fr)" gap="12px">
                         <FormControl>
-                          <FormLabel fontSize="10px" color="#969696" mb="4px">Min Value</FormLabel>
-                          <Input size="sm" value={currentParameter?.ranges?.adultMale?.min || ''} onChange={(e) => setCurrentParameter({ ...currentParameter, ranges: { ...currentParameter.ranges, adultMale: { ...currentParameter.ranges.adultMale, min: e.target.value } } })} bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
+                          <FormLabel fontSize="13px" color="var(--hx-muted)" mb="4px">Min Value</FormLabel>
+                          <Input size="sm" value={currentParameter?.ranges?.adultMale?.min || ''} onChange={(e) => setCurrentParameter({ ...currentParameter, ranges: { ...currentParameter.ranges, adultMale: { ...currentParameter.ranges.adultMale, min: e.target.value } } })} bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }} />
                         </FormControl>
                         <FormControl>
-                          <FormLabel fontSize="10px" color="#969696" mb="4px">Max Value</FormLabel>
-                          <Input size="sm" value={currentParameter?.ranges?.adultMale?.max || ''} onChange={(e) => setCurrentParameter({ ...currentParameter, ranges: { ...currentParameter.ranges, adultMale: { ...currentParameter.ranges.adultMale, max: e.target.value } } })} bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
+                          <FormLabel fontSize="13px" color="var(--hx-muted)" mb="4px">Max Value</FormLabel>
+                          <Input size="sm" value={currentParameter?.ranges?.adultMale?.max || ''} onChange={(e) => setCurrentParameter({ ...currentParameter, ranges: { ...currentParameter.ranges, adultMale: { ...currentParameter.ranges.adultMale, max: e.target.value } } })} bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }} />
                         </FormControl>
                       </Grid>
                     ) : (
                       <Tabs variant="soft-rounded" colorScheme="blue" size="sm">
                         <TabList flexWrap="wrap" gap="4px" mb="12px">
-                          {rangesConfig.map(r => <Tab key={r.key} fontSize="11px">{r.label}</Tab>)}
+                          {rangesConfig.map(r => <Tab key={r.key} fontSize="13px">{r.label}</Tab>)}
                         </TabList>
                         <TabPanels>
                           {rangesConfig.map(r => (
                             <TabPanel key={r.key} p="8px">
                               <Grid templateColumns="repeat(2, 1fr)" gap="12px">
                                 <FormControl>
-                                  <FormLabel fontSize="10px" color="#969696" mb="4px">Min Value</FormLabel>
-                                  <Input size="sm" value={currentParameter?.ranges?.[r.key]?.min || ''} onChange={(e) => setCurrentParameter({ ...currentParameter, ranges: { ...currentParameter.ranges, [r.key]: { ...currentParameter.ranges[r.key], min: e.target.value } } })} bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
+                                  <FormLabel fontSize="13px" color="var(--hx-muted)" mb="4px">Min Value</FormLabel>
+                                  <Input size="sm" value={currentParameter?.ranges?.[r.key]?.min || ''} onChange={(e) => setCurrentParameter({ ...currentParameter, ranges: { ...currentParameter.ranges, [r.key]: { ...currentParameter.ranges[r.key], min: e.target.value } } })} bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }} />
                                 </FormControl>
                                 <FormControl>
-                                  <FormLabel fontSize="10px" color="#969696" mb="4px">Max Value</FormLabel>
-                                  <Input size="sm" value={currentParameter?.ranges?.[r.key]?.max || ''} onChange={(e) => setCurrentParameter({ ...currentParameter, ranges: { ...currentParameter.ranges, [r.key]: { ...currentParameter.ranges[r.key], max: e.target.value } } })} bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
+                                  <FormLabel fontSize="13px" color="var(--hx-muted)" mb="4px">Max Value</FormLabel>
+                                  <Input size="sm" value={currentParameter?.ranges?.[r.key]?.max || ''} onChange={(e) => setCurrentParameter({ ...currentParameter, ranges: { ...currentParameter.ranges, [r.key]: { ...currentParameter.ranges[r.key], max: e.target.value } } })} bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }} />
                                 </FormControl>
                               </Grid>
                             </TabPanel>
@@ -375,10 +375,10 @@ const LabTestManager = () => {
 
                 {(currentParameter?.type === 'qualitative' || currentParameter?.type === 'semi-quantitative' || currentParameter?.type === 'categorical') && (
                   <Box>
-                    <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">{currentParameter.type === 'qualitative' ? 'Qualitative Options' : currentParameter.type === 'semi-quantitative' ? 'Semi-Quantitative Options' : 'Categorical Options'}</FormLabel>
+                    <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="4px">{currentParameter.type === 'qualitative' ? 'Qualitative Options' : currentParameter.type === 'semi-quantitative' ? 'Semi-Quantitative Options' : 'Categorical Options'}</FormLabel>
                     <HStack>
-                      <Input placeholder="Add option" value={currentParameter?.newOption || ''} onChange={(e) => setCurrentParameter({ ...currentParameter, newOption: e.target.value })} size="sm" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
-                      <Button size="sm" h="30px" px="12px" variant="outline" borderColor="#111111" color="#111111" borderRadius="6px" fontSize="12px" _hover={{ bg: "#F0EEFE" }} onClick={() => {
+                      <Input placeholder="Add option" value={currentParameter?.newOption || ''} onChange={(e) => setCurrentParameter({ ...currentParameter, newOption: e.target.value })} size="sm" bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }} />
+                      <Button size="sm" h="30px" px="12px" variant="outline" borderColor="var(--hx-accent)" color="var(--hx-ink)" borderRadius="6px" fontSize="13px" _hover={{ bg: "var(--hx-accent-soft)" }} onClick={() => {
                         if (currentParameter.newOption) {
                           const key = currentParameter.type === 'qualitative' ? 'qualitativeOptions' : currentParameter.type === 'semi-quantitative' ? 'semiQuantitativeOptions' : 'categoricalOptions';
                           setCurrentParameter({ ...currentParameter, [key]: [...(currentParameter[key] || []), currentParameter.newOption], newOption: '' });
@@ -388,8 +388,8 @@ const LabTestManager = () => {
                     <HStack mt="8px" spacing="6px" flexWrap="wrap">
                       {(currentParameter.type === 'qualitative' ? currentParameter.qualitativeOptions : currentParameter.type === 'semi-quantitative' ? currentParameter.semiQuantitativeOptions : currentParameter.categoricalOptions)?.map((option, idx) => (
                         <Flex key={idx} align="center" bg="#f5f7fa" borderRadius="4px" pl="8px" pr="4px" py="2px">
-                          <Text fontSize="11px" color="#161616">{option}</Text>
-                          <IconButton icon={<FaTimes size={9} />} size="xs" w="16px" h="16px" minW="16px" ml="4px" variant="ghost" color="#b0b8c4" _hover={{ color: "#dc2626" }} onClick={() => {
+                          <Text fontSize="13px" color="var(--hx-ink)">{option}</Text>
+                          <IconButton icon={<FaTimes size={9} />} size="xs" w="16px" h="16px" minW="16px" ml="4px" variant="ghost" color="#b0b8c4" _hover={{ color: "#B91C1C" }} onClick={() => {
                             const key = currentParameter.type === 'qualitative' ? 'qualitativeOptions' : currentParameter.type === 'semi-quantitative' ? 'semiQuantitativeOptions' : 'categoricalOptions';
                             setCurrentParameter({ ...currentParameter, [key]: currentParameter[key].filter((_, i) => i !== idx) });
                           }} aria-label="Remove" />
@@ -401,8 +401,8 @@ const LabTestManager = () => {
               </VStack>
             </ModalBody>
             <ModalFooter bg="white" borderTop="1px solid #EFEFEF">
-              <Button variant="ghost" mr="8px" onClick={handleModalClose} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" fontWeight="500" color="#5f6b7a" _hover={{ bg: "#f5f7fa" }}>Cancel</Button>
-              <Button bg="#111111" color="white" onClick={handleSaveParameter} size="sm" h="32px" px="16px" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#262629" }}>{editingIndex === -1 ? 'Add Parameter' : 'Update Parameter'}</Button>
+              <Button variant="ghost" mr="8px" onClick={handleModalClose} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="13px" fontWeight="500" color="var(--hx-ink-2)" _hover={{ bg: "var(--hx-surface-2)" }}>Cancel</Button>
+              <Button bg="var(--hx-accent)" color="white" onClick={handleSaveParameter} size="sm" h="32px" px="16px" borderRadius="6px" fontSize="13px" fontWeight="500" _hover={{ bg: "var(--hx-accent-hover)" }}>{editingIndex === -1 ? 'Add Parameter' : 'Update Parameter'}</Button>
             </ModalFooter>
           </ModalContent>
         </Modal>

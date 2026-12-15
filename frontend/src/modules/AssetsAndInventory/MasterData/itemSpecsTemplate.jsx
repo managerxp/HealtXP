@@ -192,8 +192,8 @@ const ItemSpecsTemplatePage = () => {
       "#111111",
       "#166534",
       "#4A3FD1",
-      "#ea580c",
-      "#dc2626",
+      "#C2410C",
+      "#B91C1C",
       "#0284c7",
     ];
     const idVal = tpl?.id || tpl?.template_name?.length || 0;
@@ -206,8 +206,8 @@ const ItemSpecsTemplatePage = () => {
         bg={color}
         color="white"
         fontWeight="600"
-        fontSize="11px"
-        icon={<FaLayerGroup fontSize="12px" />}
+        fontSize="13px"
+        icon={<FaLayerGroup fontSize="13px" />}
       />
     );
   };
@@ -357,7 +357,7 @@ const ItemSpecsTemplatePage = () => {
     bg: "#fafbfc",
     border: "1px solid #EFEFEF",
     borderRadius: "6px",
-    fontSize: "12.5px",
+    fontSize: "14px",
     color: "#161616",
     h: "34px",
     _hover: { borderColor: "#d0d5dd" },
@@ -396,12 +396,12 @@ const ItemSpecsTemplatePage = () => {
               align="center"
               h="20px"
             >
-              <Text fontSize="11px" fontWeight="600" color="#111111">
+              <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                 {pagination.total}
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#969696">
+          <Text fontSize="13px" color="var(--hx-muted)">
             Standardized technical specification templates for equipment
             categories and item models
           </Text>
@@ -414,9 +414,9 @@ const ItemSpecsTemplatePage = () => {
           h="32px"
           px="14px"
           borderRadius="6px"
-          fontSize="12px"
+          fontSize="13px"
           fontWeight="500"
-          leftIcon={<FaPlus fontSize="10px" />}
+          leftIcon={<FaPlus fontSize="13px" />}
           _hover={{ bg: "#262629" }}
           _active={{ bg: "#111111" }}
           transition="background 0.1s"
@@ -438,7 +438,7 @@ const ItemSpecsTemplatePage = () => {
         py="10px"
         wrap="wrap"
       >
-        <Text fontSize="12px" color="#b0b8c4" flexShrink={0}>
+        <Text fontSize="13px" color="var(--hx-placeholder)" flexShrink={0}>
           ⌕
         </Text>
         <Input
@@ -446,7 +446,7 @@ const ItemSpecsTemplatePage = () => {
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           variant="unstyled"
-          fontSize="12.5px"
+          fontSize="14px"
           color="#161616"
           _placeholder={{ color: "#b0b8c4" }}
           flex="1"
@@ -460,8 +460,8 @@ const ItemSpecsTemplatePage = () => {
             h="16px"
             borderRadius="4px"
             bg="#EFEFEF"
-            color="#969696"
-            fontSize="10px"
+            color="#6B6B75"
+            fontSize="13px"
             fontWeight="700"
             display="flex"
             alignItems="center"
@@ -486,8 +486,8 @@ const ItemSpecsTemplatePage = () => {
         />
 
         <Text
-          fontSize="11px"
-          color="#969696"
+          fontSize="13px"
+          color="#6B6B75"
           flexShrink={0}
           whiteSpace="nowrap"
         >
@@ -510,7 +510,7 @@ const ItemSpecsTemplatePage = () => {
                 "@keyframes spin": { to: { transform: "rotate(360deg)" } },
               }}
             />
-            <Text fontSize="12px" color="#969696">
+            <Text fontSize="13px" color="var(--hx-muted)">
               Loading specification templates…
             </Text>
           </VStack>
@@ -528,54 +528,54 @@ const ItemSpecsTemplatePage = () => {
                 <Th
                   py="10px"
                   pl="16px"
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Template Name
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                   w="200px"
                 >
                   Facility / Hospital
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                   w="140px"
                 >
                   Created Date
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                   w="140px"
                 >
                   Last Updated
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                   w="110px"
                   textAlign="center"
@@ -601,7 +601,7 @@ const ItemSpecsTemplatePage = () => {
                         {getTemplateAvatar(tpl)}
                         <Box minW="0">
                           <Text
-                            fontSize="12.5px"
+                            fontSize="14px"
                             fontWeight="500"
                             color="#161616"
                             lineHeight="1.3"
@@ -610,8 +610,8 @@ const ItemSpecsTemplatePage = () => {
                             {tpl.template_name}
                           </Text>
                           <Text
-                            fontSize="11px"
-                            color="#969696"
+                            fontSize="13px"
+                            color="#6B6B75"
                             lineHeight="1.3"
                             fontFamily="mono"
                           >
@@ -624,7 +624,7 @@ const ItemSpecsTemplatePage = () => {
                     {/* Facility */}
                     <Td py="10px">
                       <Text
-                        fontSize="12px"
+                        fontSize="13px"
                         color="#161616"
                         lineHeight="1.3"
                         noOfLines={1}
@@ -632,7 +632,7 @@ const ItemSpecsTemplatePage = () => {
                         {tpl.hospital_name || `Hospital #${tpl.hospital_id}`}
                       </Text>
                       {tpl.hospital_code && (
-                        <Text fontSize="10.5px" color="#969696" fontFamily="mono">
+                        <Text fontSize="13px" color="var(--hx-muted)" fontFamily="mono">
                           {tpl.hospital_code}
                         </Text>
                       )}
@@ -640,14 +640,14 @@ const ItemSpecsTemplatePage = () => {
 
                     {/* Created Date */}
                     <Td py="10px">
-                      <Text fontSize="11.5px" color="#5f6b7a" lineHeight="1.3">
+                      <Text fontSize="13px" color="var(--hx-ink-2)" lineHeight="1.3">
                         {formatDate(tpl.created_at)}
                       </Text>
                     </Td>
 
                     {/* Last Updated */}
                     <Td py="10px">
-                      <Text fontSize="11.5px" color="#5f6b7a" lineHeight="1.3">
+                      <Text fontSize="13px" color="var(--hx-ink-2)" lineHeight="1.3">
                         {formatDate(tpl.updated_at || tpl.created_at)}
                       </Text>
                     </Td>
@@ -657,13 +657,13 @@ const ItemSpecsTemplatePage = () => {
                       <HStack spacing="2px" justify="center">
                         <Tooltip label="View Details" hasArrow placement="top">
                           <IconButton
-                            icon={<FaEye fontSize="11px" />}
+                            icon={<FaEye fontSize="13px" />}
                             size="sm"
                             w="28px"
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#969696"
+                            color="#6B6B75"
                             borderRadius="6px"
                             _hover={{ bg: "#F0EEFE", color: "#111111" }}
                             onClick={() => handleViewTemplate(tpl)}
@@ -673,15 +673,15 @@ const ItemSpecsTemplatePage = () => {
 
                         <Tooltip label="Edit Template" hasArrow placement="top">
                           <IconButton
-                            icon={<FaEdit fontSize="11px" />}
+                            icon={<FaEdit fontSize="13px" />}
                             size="sm"
                             w="28px"
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#969696"
+                            color="#6B6B75"
                             borderRadius="6px"
-                            _hover={{ bg: "#fef3c7", color: "#d97706" }}
+                            _hover={{ bg: "#fef3c7", color: "#92400E" }}
                             onClick={() => handleOpenEdit(tpl)}
                             aria-label="Edit Template"
                           />
@@ -689,15 +689,15 @@ const ItemSpecsTemplatePage = () => {
 
                         <Tooltip label="Delete" hasArrow placement="top">
                           <IconButton
-                            icon={<FaTrash fontSize="11px" />}
+                            icon={<FaTrash fontSize="13px" />}
                             size="sm"
                             w="28px"
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#969696"
+                            color="#6B6B75"
                             borderRadius="6px"
-                            _hover={{ bg: "#fef2f2", color: "#dc2626" }}
+                            _hover={{ bg: "#fef2f2", color: "#B91C1C" }}
                             onClick={() => handleConfirmDelete(tpl)}
                             aria-label="Delete Template"
                           />
@@ -722,13 +722,13 @@ const ItemSpecsTemplatePage = () => {
             gap="8px"
           >
             <HStack spacing="8px">
-              <Text fontSize="11.5px" color="#969696">
+              <Text fontSize="13px" color="var(--hx-muted)">
                 Page {pagination.page} of {pagination.pages || 1}
               </Text>
-              <Text fontSize="11px" color="#cbd5e1">
+              <Text fontSize="13px" color="var(--hx-line)">
                 •
               </Text>
-              <Text fontSize="11.5px" color="#969696">
+              <Text fontSize="13px" color="var(--hx-muted)">
                 Showing {templates.length} templates
               </Text>
             </HStack>
@@ -742,7 +742,7 @@ const ItemSpecsTemplatePage = () => {
                 borderColor="#d0d5dd"
                 color="#5f6b7a"
                 borderRadius="5px"
-                fontSize="11.5px"
+                fontSize="13px"
                 isDisabled={page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 _hover={{ bg: "#f1f5f9" }}
@@ -770,7 +770,7 @@ const ItemSpecsTemplatePage = () => {
                         h="26px"
                         p={0}
                         borderRadius="5px"
-                        fontSize="11.5px"
+                        fontSize="13px"
                         variant={page === pNum ? "solid" : "ghost"}
                         bg={page === pNum ? "#111111" : "transparent"}
                         color={page === pNum ? "white" : "#5f6b7a"}
@@ -792,7 +792,7 @@ const ItemSpecsTemplatePage = () => {
                 borderColor="#d0d5dd"
                 color="#5f6b7a"
                 borderRadius="5px"
-                fontSize="11.5px"
+                fontSize="13px"
                 isDisabled={page >= (pagination.pages || 1)}
                 onClick={() =>
                   setPage((p) => Math.min(pagination.pages || 1, p + 1))
@@ -832,7 +832,7 @@ const ItemSpecsTemplatePage = () => {
                 ? "No specification templates match your search"
                 : "No specification templates created yet"}
             </Text>
-            <Text fontSize="11px" color="#b0b8c4">
+            <Text fontSize="13px" color="var(--hx-placeholder)">
               {searchTerm
                 ? "Try adjusting your search terms"
                 : "Add your first specification template to standardize equipment requirements"}
@@ -845,9 +845,9 @@ const ItemSpecsTemplatePage = () => {
                 h="30px"
                 px="12px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
-                leftIcon={<FaPlus fontSize="10px" />}
+                leftIcon={<FaPlus fontSize="13px" />}
                 _hover={{ bg: "#262629" }}
                 mt="8px"
                 onClick={handleOpenAdd}
@@ -868,7 +868,7 @@ const ItemSpecsTemplatePage = () => {
         isCentered
         size="lg"
       >
-        <ModalOverlay bg="rgba(0,0,0,0.3)" backdropFilter="blur(4px)" />
+        <ModalOverlay bg="rgba(0,0,0,0.3)" />
         <ModalContent
           bg="white"
           borderRadius="12px"
@@ -901,8 +901,8 @@ const ItemSpecsTemplatePage = () => {
               >
                 {selectedTemplate?.template_name || "Template Details"}
               </Text>
-              <Text fontSize="12px" color="#969696" lineHeight="1.3" mt="2px">
-                Template ID #{selectedTemplate?.id} • Facility:{" "}
+              <Text fontSize="13px" color="var(--hx-muted)" lineHeight="1.3" mt="2px">
+                Template ID #{selectedTemplate?.id}, Facility:{" "}
                 {selectedTemplate?.hospital_name || `#${selectedTemplate?.hospital_id}`}
               </Text>
             </Box>
@@ -913,7 +913,7 @@ const ItemSpecsTemplatePage = () => {
               w="28px"
               h="28px"
               ml="8px"
-              color="#969696"
+              color="#6B6B75"
               borderRadius="6px"
               _hover={{ bg: "#f5f7fa", color: "#161616" }}
             />
@@ -950,11 +950,11 @@ const ItemSpecsTemplatePage = () => {
                 >
                   <Flex align="center" gap="6px">
                     <Text
-                      fontSize="10px"
+                      fontSize="13px"
                       color="#b0b8c4"
                       fontWeight="600"
-                      textTransform="uppercase"
-                      letterSpacing="0.04em"
+
+
                     >
                       Template ID
                     </Text>
@@ -970,11 +970,11 @@ const ItemSpecsTemplatePage = () => {
 
                   <Flex align="center" gap="6px">
                     <Text
-                      fontSize="10px"
+                      fontSize="13px"
                       color="#b0b8c4"
                       fontWeight="600"
-                      textTransform="uppercase"
-                      letterSpacing="0.04em"
+
+
                     >
                       Facility
                     </Text>
@@ -985,11 +985,11 @@ const ItemSpecsTemplatePage = () => {
 
                   <Flex align="center" gap="6px">
                     <Text
-                      fontSize="10px"
+                      fontSize="13px"
                       color="#b0b8c4"
                       fontWeight="600"
-                      textTransform="uppercase"
-                      letterSpacing="0.04em"
+
+
                     >
                       Created
                     </Text>
@@ -1003,11 +1003,11 @@ const ItemSpecsTemplatePage = () => {
                 <VStack spacing="18px" align="stretch">
                   <Box>
                     <Text
-                      fontSize="10px"
+                      fontSize="13px"
                       fontWeight="600"
                       color="#b0b8c4"
-                      textTransform="uppercase"
-                      letterSpacing="0.08em"
+
+
                       mb="8px"
                       pb="8px"
                       borderBottom="1px solid #EFEFEF"
@@ -1020,7 +1020,7 @@ const ItemSpecsTemplatePage = () => {
                         py="8px"
                         borderBottom="1px solid #f0f2f5"
                       >
-                        <Text fontSize="12px" fontWeight="500" color="#969696">
+                        <Text fontSize="13px" fontWeight="500" color="var(--hx-muted)">
                           Template Name
                         </Text>
                         <Text fontSize="13px" color="#161616" fontWeight="500">
@@ -1032,7 +1032,7 @@ const ItemSpecsTemplatePage = () => {
                         py="8px"
                         borderBottom="1px solid #f0f2f5"
                       >
-                        <Text fontSize="12px" fontWeight="500" color="#969696">
+                        <Text fontSize="13px" fontWeight="500" color="var(--hx-muted)">
                           System Identifier
                         </Text>
                         <Text fontSize="13px" color="#161616" fontFamily="mono">
@@ -1044,11 +1044,11 @@ const ItemSpecsTemplatePage = () => {
 
                   <Box>
                     <Text
-                      fontSize="10px"
+                      fontSize="13px"
                       fontWeight="600"
                       color="#b0b8c4"
-                      textTransform="uppercase"
-                      letterSpacing="0.08em"
+
+
                       mb="8px"
                       pb="8px"
                       borderBottom="1px solid #EFEFEF"
@@ -1061,7 +1061,7 @@ const ItemSpecsTemplatePage = () => {
                         py="8px"
                         borderBottom="1px solid #f0f2f5"
                       >
-                        <Text fontSize="12px" fontWeight="500" color="#969696">
+                        <Text fontSize="13px" fontWeight="500" color="var(--hx-muted)">
                           Hospital
                         </Text>
                         <Text fontSize="13px" color="#161616">
@@ -1074,7 +1074,7 @@ const ItemSpecsTemplatePage = () => {
                         py="8px"
                         borderBottom="1px solid #f0f2f5"
                       >
-                        <Text fontSize="12px" fontWeight="500" color="#969696">
+                        <Text fontSize="13px" fontWeight="500" color="var(--hx-muted)">
                           Registration Date
                         </Text>
                         <Text fontSize="13px" color="#161616">
@@ -1086,7 +1086,7 @@ const ItemSpecsTemplatePage = () => {
                         py="8px"
                         borderBottom="1px solid #f0f2f5"
                       >
-                        <Text fontSize="12px" fontWeight="500" color="#969696">
+                        <Text fontSize="13px" fontWeight="500" color="var(--hx-muted)">
                           Last Modified
                         </Text>
                         <Text fontSize="13px" color="#161616">
@@ -1109,14 +1109,14 @@ const ItemSpecsTemplatePage = () => {
                       <Icon as={FaInfoCircle} color="#111111" mt="2px" />
                       <Box>
                         <Text
-                          fontSize="12px"
+                          fontSize="13px"
                           fontWeight="600"
                           color="#161616"
                           mb="2px"
                         >
                           Specification Fields Association
                         </Text>
-                        <Text fontSize="11.5px" color="#969696" lineHeight="1.4">
+                        <Text fontSize="13px" color="var(--hx-muted)" lineHeight="1.4">
                           Specification parameters can be mapped to this
                           template to define standard properties for specific
                           equipment types and item variants.
@@ -1145,7 +1145,7 @@ const ItemSpecsTemplatePage = () => {
               h="32px"
               px="16px"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               fontWeight="500"
               borderColor="#d0d5dd"
               color="#5f6b7a"
@@ -1160,7 +1160,7 @@ const ItemSpecsTemplatePage = () => {
               h="32px"
               px="16px"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               fontWeight="500"
               _hover={{ bg: "#262629" }}
               _active={{ bg: "#111111" }}
@@ -1181,7 +1181,7 @@ const ItemSpecsTemplatePage = () => {
         isCentered
         size="md"
       >
-        <ModalOverlay bg="rgba(0,0,0,0.3)" backdropFilter="blur(4px)" />
+        <ModalOverlay bg="rgba(0,0,0,0.3)" />
         <ModalContent
           bg="white"
           borderRadius="12px"
@@ -1218,7 +1218,7 @@ const ItemSpecsTemplatePage = () => {
                   ? "Edit Specification Template"
                   : "New Specification Template"}
               </Text>
-              <Text fontSize="11.5px" color="#969696" lineHeight="1.3" mt="2px">
+              <Text fontSize="13px" color="var(--hx-muted)" lineHeight="1.3" mt="2px">
                 {isEditing
                   ? `Updating template name for ${selectedTemplate?.template_name}`
                   : "Define a standardized specification template name for items and equipment"}
@@ -1227,13 +1227,13 @@ const ItemSpecsTemplatePage = () => {
 
             <Badge
               bg={isEditing ? "#fef3c7" : "#F0EEFE"}
-              color={isEditing ? "#d97706" : "#111111"}
+              color={isEditing ? "#92400E" : "#111111"}
               borderRadius="4px"
               px="8px"
               py="3px"
-              fontSize="10px"
+              fontSize="13px"
               fontWeight="600"
-              textTransform="uppercase"
+
             >
               {isEditing ? "Editing" : "New"}
             </Badge>
@@ -1244,7 +1244,7 @@ const ItemSpecsTemplatePage = () => {
               w="28px"
               h="28px"
               ml="8px"
-              color="#969696"
+              color="#6B6B75"
               borderRadius="6px"
               _hover={{ bg: "#f5f7fa", color: "#161616" }}
             />
@@ -1255,9 +1255,9 @@ const ItemSpecsTemplatePage = () => {
             <VStack spacing="18px" align="stretch">
               <FormControl isRequired isInvalid={!!formErrors.template_name}>
                 <FormLabel
-                  fontSize="11.5px"
+                  fontSize="13px"
                   fontWeight="500"
-                  color="#969696"
+                  color="#6B6B75"
                   mb="4px"
                 >
                   Template Name
@@ -1272,11 +1272,11 @@ const ItemSpecsTemplatePage = () => {
                   sx={inputStyles}
                 />
                 {formErrors.template_name ? (
-                  <FormErrorMessage fontSize="11px">
+                  <FormErrorMessage fontSize="13px">
                     {formErrors.template_name}
                   </FormErrorMessage>
                 ) : (
-                  <Text fontSize="11px" color="#94a3b8" mt="3px">
+                  <Text fontSize="13px" color="var(--hx-muted)" mt="3px">
                     Template name must be unique within your hospital
                   </Text>
                 )}
@@ -1285,7 +1285,7 @@ const ItemSpecsTemplatePage = () => {
               {/* Suggestions Chips for quick inspiration */}
               {!isEditing && (
                 <Box>
-                  <Text fontSize="10.5px" color="#969696" mb="6px">
+                  <Text fontSize="13px" color="var(--hx-muted)" mb="6px">
                     Quick suggestions:
                   </Text>
                   <Wrap spacing="6px">
@@ -1296,7 +1296,7 @@ const ItemSpecsTemplatePage = () => {
                           h="22px"
                           px="8px"
                           borderRadius="4px"
-                          fontSize="10.5px"
+                          fontSize="13px"
                           fontWeight="500"
                           variant="outline"
                           borderColor={
@@ -1345,7 +1345,7 @@ const ItemSpecsTemplatePage = () => {
               h="32px"
               px="16px"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               fontWeight="500"
               borderColor="#d0d5dd"
               color="#5f6b7a"
@@ -1360,7 +1360,7 @@ const ItemSpecsTemplatePage = () => {
               h="32px"
               px="18px"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               fontWeight="500"
               _hover={{ bg: "#262629" }}
               _active={{ bg: "#111111" }}
@@ -1384,7 +1384,7 @@ const ItemSpecsTemplatePage = () => {
       >
         <AlertDialogOverlay bg="blackAlpha.200">
           <AlertDialogContent
-            borderRadius="10px"
+            borderRadius="8px"
             boxShadow="0 8px 32px rgba(0,0,0,0.12)"
             border="1px solid #EFEFEF"
           >
@@ -1397,7 +1397,7 @@ const ItemSpecsTemplatePage = () => {
               Delete Specification Template
             </AlertDialogHeader>
 
-            <AlertDialogBody fontSize="12px" color="#5f6b7a" pb="4px">
+            <AlertDialogBody fontSize="13px" color="var(--hx-ink-2)" pb="4px">
               Are you sure you want to delete template{" "}
               <Text as="span" fontWeight="600" color="#161616">
                 "{deleteTarget?.template_name}"
@@ -1413,7 +1413,7 @@ const ItemSpecsTemplatePage = () => {
                 size="sm"
                 h="30px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
                 variant="outline"
                 borderColor="#d0d5dd"
@@ -1423,12 +1423,12 @@ const ItemSpecsTemplatePage = () => {
                 Cancel
               </Button>
               <Button
-                bg="#dc2626"
+                bg="#B91C1C"
                 color="white"
                 size="sm"
                 h="30px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
                 _hover={{ bg: "#b91c1c" }}
                 onClick={handleDeleteTemplate}

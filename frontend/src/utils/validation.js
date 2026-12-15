@@ -14,107 +14,42 @@ export const validateBasicInfo = (formData) => {
   return newErrors;
 };
 
+// A mobile number may be typed with spaces, dashes or +91; it must hold 10 to 13 digits.
+const validPhone = (v) => /^\d{10,13}$/.test(String(v ?? "").replace(/[\s()-]/g, "").replace(/^\+/, ""));
+const inherited = (f) => f.is_main_profile === false && f.parent_patient_id; // family members use the head's contact and address
+
 export const validateContactInfo = (formData) => {
-  // If this is a family sub-profile linked to a parent, contact is inherited automatically
-  if (formData.is_main_profile === false && formData.parent_patient_id) {
-    return {};
+  if (inherited(formData)) return {};
+  const e = {};
+  if (!formData.PhoneNumber.trim()) e.PhoneNumber = "Mobile number is required";
+  else if (!validPhone(formData.PhoneNumber)) e.PhoneNumber = "Enter a valid mobile number (10 digits)";
+  if (!formData.PrivacyConsent) e.PrivacyConsent = "The patient must agree to the privacy notice to register";
+  const dob = formData.DateOfBirth ? new Date(formData.DateOfBirth) : null;
+  if (dob && !isNaN(dob) && (Date.now() - dob.getTime()) / 31557600000 < 18) {
+    if (!formData.GuardianName?.trim()) e.GuardianName = "A guardian is required for a patient under 18";
+    if (!formData.GuardianContactNo?.trim()) e.GuardianContactNo = "Guardian phone is required for a patient under 18";
   }
-
-  const newErrors = {};
-
-  // Attender phone number
-  if (!formData.AttenderPhNo.trim()) {
-    newErrors.AttenderPhNo = "Attender phone number is required";
+  if (formData.EmailID.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(formData.EmailID.trim())) e.EmailID = "Enter a valid email address";
+  for (const k of ["EmergencyContactNo", "AttenderPhNo", "GuardianContactNo"]) {
+    if (formData[k]?.trim() && !validPhone(formData[k])) e[k] = "Enter a valid phone number";
   }
-  //   else if (!/^\d{10}$/.test(formData.AttenderPhNo.trim())) {
-  //     newErrors.AttenderPhNo = "Enter a valid 10-digit phone number";
-  //   }
-
-  // Primary phone number
-  if (!formData.PhoneNumber.trim()) {
-    newErrors.PhoneNumber = "Phone number is required";
-  }
-  //   else if (!/^\d{10}$/.test(formData.PhoneNumber.trim())) {
-  //     newErrors.PhoneNumber = "Enter a valid 10-digit phone number";
-  //   }
-
-  // Email ID
-  if (!formData.EmailID.trim()) {
-    newErrors.EmailID = "Email ID is required";
-  } else if (
-    !/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(formData.EmailID.trim())
-  ) {
-    newErrors.EmailID = "Enter a valid email address";
-  }
-
-  // Emergency contact number
-  if (!formData.EmergencyContactNo.trim()) {
-    newErrors.EmergencyContactNo = "Emergency contact number is required";
-  }
-  //   else if (!/^\d{10}$/.test(formData.EmergencyContactNo.trim())) {
-  //     newErrors.EmergencyContactNo = "Enter a valid 10-digit phone number";
-  //   }
-
-  return newErrors;
+  return e;
 };
 
 export const validateAddressInfo = (formData) => {
-  // If this is a family sub-profile linked to a parent, address is inherited automatically
-  if (formData.is_main_profile === false && formData.parent_patient_id) {
-    return {};
-  }
-
-  const newErrors = {};
-
-  // Address line 1
-  if (!formData.AddressLine1.trim()) {
-    newErrors.AddressLine1 = "Address Line 1 is required";
-  }
-
-  // Landmark
-  if (!formData.Landmark.trim()) {
-    newErrors.Landmark = "Landmark is required";
-  }
-
-  // City
-  if (!formData.City.trim()) {
-    newErrors.City = "City is required";
-  }
-
-  // District
-  if (!formData.District.trim()) {
-    newErrors.District = "District is required";
-  }
-
-  // State
-  if (!formData.State.trim()) {
-    newErrors.State = "State is required";
-  }
-
-  // Postal Code
-  if (!formData.PostalCode.trim()) {
-    newErrors.PostalCode = "Postal Code is required";
-  } else if (!/^\d{5,6}$/.test(formData.PostalCode.trim())) {
-    newErrors.PostalCode = "Enter a valid 5 or 6-digit postal code";
-  }
-
-  // Country
-  if (!formData.Country.trim()) {
-    newErrors.Country = "Country is required";
-  }
-
-  return newErrors;
+  if (inherited(formData)) return {};
+  const e = {};
+  if (!formData.AddressLine1.trim()) e.AddressLine1 = "Address is required";
+  if (!formData.City.trim()) e.City = "City is required";
+  if (!formData.State.trim()) e.State = "State is required";
+  if (!formData.Country.trim()) e.Country = "Country is required";
+  if (!formData.PostalCode.trim()) e.PostalCode = "Postal code is required";
+  else if (!/^\d{5,6}$/.test(formData.PostalCode.trim())) e.PostalCode = "Enter a valid 5 or 6-digit postal code";
+  return e;
 };
 
-export const validateIdentificationInfo = (formData) => {
-  const newErrors = {};
-
-  if (!formData.GovernmentID.trim()) {
-    newErrors.GovernmentID = "Government ID is required";
-  }
-
-  return newErrors;
-};
+// nothing here is needed to register a patient: government, ABHA and insurance IDs can be added later
+export const validateIdentificationInfo = () => ({});
 
 //add-employee validations
 

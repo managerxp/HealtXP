@@ -151,7 +151,7 @@ const DiscountModal = ({ isOpen, onClose, mode = "create", discountData = null, 
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} size="lg">
-      <ModalOverlay backdropFilter="blur(4px)" bg="rgba(0,0,0,0.1)" />
+      <ModalOverlay bg="rgba(0,0,0,0.1)" />
       <ModalContent borderRadius="8px" border="1px solid #EFEFEF" overflow="hidden">
         <ModalHeader bg="white" borderBottom="1px solid #EFEFEF" py="16px" px="20px">
           <Text fontSize="14px" fontWeight="600" color="#161616">
@@ -164,7 +164,7 @@ const DiscountModal = ({ isOpen, onClose, mode = "create", discountData = null, 
           <ModalBody p="24px" bg="#F1F1F1">
             <VStack spacing="16px" align="stretch">
               <FormControl isRequired isInvalid={errors.discount_code}>
-                <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Discount Code</FormLabel>
+                <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="4px">Discount Code</FormLabel>
                 <Input
                   name="discount_code"
                   placeholder="e.g., WELCOME10"
@@ -175,16 +175,16 @@ const DiscountModal = ({ isOpen, onClose, mode = "create", discountData = null, 
                   bg="white"
                   borderColor="#EFEFEF"
                   borderRadius="6px"
-                  fontSize="12px"
+                  fontSize="13px"
                   _placeholder={{ color: "#b0b8c4" }}
                   _hover={{ borderColor: "#d0d5dd" }}
                   _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}
                 />
-                <FormErrorMessage fontSize="11px">{errors.discount_code}</FormErrorMessage>
+                <FormErrorMessage fontSize="13px">{errors.discount_code}</FormErrorMessage>
               </FormControl>
 
               <FormControl isRequired isInvalid={errors.discount_name}>
-                <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Discount Name</FormLabel>
+                <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="4px">Discount Name</FormLabel>
                 <Input
                   name="discount_name"
                   placeholder="Enter discount name"
@@ -195,16 +195,16 @@ const DiscountModal = ({ isOpen, onClose, mode = "create", discountData = null, 
                   bg="white"
                   borderColor="#EFEFEF"
                   borderRadius="6px"
-                  fontSize="12px"
+                  fontSize="13px"
                   _placeholder={{ color: "#b0b8c4" }}
                   _hover={{ borderColor: "#d0d5dd" }}
                   _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}
                 />
-                <FormErrorMessage fontSize="11px">{errors.discount_name}</FormErrorMessage>
+                <FormErrorMessage fontSize="13px">{errors.discount_name}</FormErrorMessage>
               </FormControl>
 
               <FormControl isRequired isInvalid={errors.discount_value}>
-                <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Discount Value (%)</FormLabel>
+                <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="4px">Discount Value (%)</FormLabel>
                 <HStack spacing="12px">
                   <NumberInput
                     min={0}
@@ -221,7 +221,7 @@ const DiscountModal = ({ isOpen, onClose, mode = "create", discountData = null, 
                       bg="white"
                       borderColor="#EFEFEF"
                       borderRadius="6px"
-                      fontSize="12px"
+                      fontSize="13px"
                       _placeholder={{ color: "#b0b8c4" }}
                       _hover={{ borderColor: "#d0d5dd" }}
                       _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}
@@ -234,17 +234,17 @@ const DiscountModal = ({ isOpen, onClose, mode = "create", discountData = null, 
 
                   <Flex bg="#f0fdf4" borderRadius="6px" px="10px" py="6px" align="center" border="1px solid #bbf7d0">
                     <FaPercentage size={10} color="#166534" />
-                    <Text fontSize="12px" fontWeight="600" color="#166534" ml="4px">
+                    <Text fontSize="13px" fontWeight="600" color="var(--hxp-green-ink)" ml="4px">
                       {formData.discount_value || "0"}%
                     </Text>
                   </Flex>
                 </HStack>
-                <FormErrorMessage fontSize="11px">{errors.discount_value}</FormErrorMessage>
+                <FormErrorMessage fontSize="13px">{errors.discount_value}</FormErrorMessage>
               </FormControl>
 
               <HStack width="100%" spacing="16px">
                 <FormControl isRequired isInvalid={errors.valid_from} flex={1}>
-                  <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Valid From</FormLabel>
+                  <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="4px">Valid From</FormLabel>
                   <DatePicker
                     selected={formData.valid_from}
                     onChange={(date) => handleDateChange(date, "valid_from")}
@@ -255,18 +255,18 @@ const DiscountModal = ({ isOpen, onClose, mode = "create", discountData = null, 
                         bg="white" 
                         borderColor="#EFEFEF" 
                         borderRadius="6px" 
-                        fontSize="12px"
+                        fontSize="13px"
                         _hover={{ borderColor: "#d0d5dd" }}
                         _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}
                       />
                     }
                     minDate={new Date()}
                   />
-                  <FormErrorMessage fontSize="11px">{errors.valid_from}</FormErrorMessage>
+                  <FormErrorMessage fontSize="13px">{errors.valid_from}</FormErrorMessage>
                 </FormControl>
 
                 <FormControl isInvalid={errors.valid_to} flex={1}>
-                  <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Valid To (Optional)</FormLabel>
+                  <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="4px">Valid To (Optional)</FormLabel>
                   <DatePicker
                     selected={formData.valid_to}
                     onChange={(date) => handleDateChange(date, "valid_to")}
@@ -277,7 +277,7 @@ const DiscountModal = ({ isOpen, onClose, mode = "create", discountData = null, 
                         bg="white" 
                         borderColor="#EFEFEF" 
                         borderRadius="6px" 
-                        fontSize="12px"
+                        fontSize="13px"
                         _placeholder={{ color: "#b0b8c4" }}
                         _hover={{ borderColor: "#d0d5dd" }}
                         _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}
@@ -287,26 +287,26 @@ const DiscountModal = ({ isOpen, onClose, mode = "create", discountData = null, 
                     isClearable
                     placeholderText="No end date"
                   />
-                  <FormErrorMessage fontSize="11px">{errors.valid_to}</FormErrorMessage>
+                  <FormErrorMessage fontSize="13px">{errors.valid_to}</FormErrorMessage>
                 </FormControl>
               </HStack>
 
               <FormControl display="flex" alignItems="center" mt="8px" bg="white" border="1px solid #EFEFEF" borderRadius="6px" p="12px" justifyContent="space-between">
-                <FormLabel htmlFor="is_active" mb="0" fontSize="12px" color="#161616" fontWeight="500">Active Status</FormLabel>
+                <FormLabel htmlFor="is_active" mb="0" fontSize="13px" color="var(--hx-ink)" fontWeight="500">Active Status</FormLabel>
                 <Switch id="is_active" name="is_active" isChecked={formData.is_active} onChange={handleChange} colorScheme="green" />
               </FormControl>
 
               {parseFloat(formData.discount_value) > 50 && (
                 <Alert status="warning" bg="#fffbeb" border="1px solid #fef3c7" borderRadius="6px" py="8px">
-                  <AlertIcon color="#d97706" boxSize={3} />
-                  <Text fontSize="11px" color="#5f6b7a">High percentage discount ({formData.discount_value}%). Consider business impact.</Text>
+                  <AlertIcon color="#92400E" boxSize={3} />
+                  <Text fontSize="13px" color="var(--hx-ink-2)">High percentage discount ({formData.discount_value}%). Consider business impact.</Text>
                 </Alert>
               )}
             </VStack>
           </ModalBody>
 
           <ModalFooter bg="white" borderTop="1px solid #EFEFEF">
-            <Button variant="ghost" mr="8px" onClick={onClose} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" color="#5f6b7a" _hover={{ bg: "#f5f7fa" }}>
+            <Button variant="ghost" mr="8px" onClick={onClose} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="13px" color="var(--hx-ink-2)" _hover={{ bg: "var(--hx-surface-2)" }}>
               Cancel
             </Button>
             <Button
@@ -319,7 +319,7 @@ const DiscountModal = ({ isOpen, onClose, mode = "create", discountData = null, 
               h="32px"
               px="16px"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               fontWeight="500"
               _hover={{ bg: "#262629" }}
             >

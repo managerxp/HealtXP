@@ -158,12 +158,12 @@
 }
 
 .hxp-auth-input::placeholder {
-  color: #969696;
+  color: #6B6B75;
 }
 
 .hxp-auth-label {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: #4B4B55;
   margin-bottom: 3px;

@@ -36,14 +36,14 @@ const KPICard = ({ label, value, subtext, icon, accentColor = "#111111", bg = "#
   <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="16px">
     <Flex justify="space-between" align="flex-start">
       <Box>
-        <Text fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em">
+        <Text fontSize="13px" fontWeight="600" color="var(--hx-muted)">
           {label}
         </Text>
         <Text fontSize="20px" fontWeight="600" color="#161616" mt="6px" lineHeight="1.2">
           {value}
         </Text>
         {subtext && (
-          <Text fontSize="11px" color="#969696" mt="4px">
+          <Text fontSize="13px" color="var(--hx-muted)" mt="4px">
             {subtext}
           </Text>
         )}
@@ -130,7 +130,7 @@ const AccountingDashboard = () => {
               h="32px"
               px="12px"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               fontWeight="500"
               variant="outline"
               borderColor="#EFEFEF"
@@ -149,7 +149,7 @@ const AccountingDashboard = () => {
               h="32px"
               px="14px"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               fontWeight="500"
               bg="#111111"
               color="white"
@@ -185,7 +185,7 @@ const AccountingDashboard = () => {
           value={formatINR(kpis.total_receivables)}
           subtext="Sundry Debtors"
           icon={FiTrendingUp}
-          accentColor="#d97706"
+          accentColor="#92400E"
           bg="#fffbeb"
         />
         <KPICard
@@ -193,27 +193,27 @@ const AccountingDashboard = () => {
           value={formatINR(kpis.total_payables)}
           subtext="Sundry Creditors"
           icon={FiTrendingDown}
-          accentColor="#dc2626"
+          accentColor="#B91C1C"
           bg="#fef2f2"
         />
       </SimpleGrid>
 
       <SimpleGrid columns={{ base: 1, md: 3 }} spacing="12px" mb="20px">
         <KPICard label="Operating Income" value={formatINR(kpis.total_income)} icon={FiTrendingUp} accentColor="#166534" bg="#f0fdf4" />
-        <KPICard label="Operating Expenses" value={formatINR(kpis.total_expense)} icon={FiTrendingDown} accentColor="#dc2626" bg="#fef2f2" />
+        <KPICard label="Operating Expenses" value={formatINR(kpis.total_expense)} icon={FiTrendingDown} accentColor="#B91C1C" bg="#fef2f2" />
         <KPICard
           label="Net Profit / Loss"
           value={formatINR(kpis.net_profit)}
           subtext={kpis.net_profit >= 0 ? "Surplus" : "Deficit"}
           icon={FiBarChart2}
-          accentColor={kpis.net_profit >= 0 ? "#166534" : "#dc2626"}
+          accentColor={kpis.net_profit >= 0 ? "#166534" : "#B91C1C"}
           bg="#f5f7fa"
         />
       </SimpleGrid>
 
       <SimpleGrid columns={{ base: 1, lg: 3 }} spacing="16px" mb="20px">
         <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="16px">
-          <Text fontSize="10px" fontWeight="600" color="#969696" mb="10px" textTransform="uppercase" letterSpacing="0.06em">
+          <Text fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="10px">
             Gateway Navigation
           </Text>
           <VStack spacing="4px" align="stretch">
@@ -230,12 +230,12 @@ const AccountingDashboard = () => {
                 h="32px"
                 justifyContent="flex-start"
                 variant="ghost"
-                fontSize="12.5px"
+                fontSize="14px"
                 fontWeight="500"
                 color="#161616"
                 borderRadius="6px"
                 _hover={{ bg: "#F0EEFE", color: "#111111" }}
-                leftIcon={<Icon as={nav.icon} boxSize="13px" color="#969696" />}
+                leftIcon={<Icon as={nav.icon} boxSize="13px" color="#6B6B75" />}
                 onClick={() => navigate(nav.path)}
               >
                 {nav.label}
@@ -247,20 +247,20 @@ const AccountingDashboard = () => {
         <Box gridColumn={{ lg: "span 2" }}>
           <TableCard>
             <Flex justify="space-between" align="center" px="16px" py="12px" borderBottom="1px solid #EFEFEF">
-              <Text fontSize="12.5px" fontWeight="600" color="#161616">
+              <Text fontSize="14px" fontWeight="600" color="var(--hx-ink)">
                 Bank Accounts (Independent Balances)
               </Text>
-              <Button size="xs" variant="link" color="#111111" fontSize="11.5px" onClick={() => navigate("/finance/chart-of-accounts")}>
+              <Button size="xs" variant="link" color="var(--hx-ink)" fontSize="13px" onClick={() => navigate("/finance/chart-of-accounts")}>
                 Manage Bank Accounts →
               </Button>
             </Flex>
             {banks.length === 0 ? (
-              <Flex direction="column" align="center" py="42px" color="#969696">
+              <Flex direction="column" align="center" py="42px" color="#6B6B75">
                 <Icon as={FiShield} boxSize="22px" color="#b0b8c4" mb="8px" />
-                <Text fontSize="12.5px" fontWeight="500" color="#5f6b7a">
+                <Text fontSize="14px" fontWeight="500" color="var(--hx-ink-2)">
                   No Hospital Bank Accounts configured yet
                 </Text>
-                <Text fontSize="11px" color="#b0b8c4" mt="2px">
+                <Text fontSize="13px" color="var(--hx-placeholder)" mt="2px">
                   Register your hospital bank accounts under Accounting Masters
                 </Text>
               </Flex>
@@ -277,17 +277,17 @@ const AccountingDashboard = () => {
                 <Tbody>
                   {banks.map((b) => (
                     <Tr key={b.bank_account_id} _hover={{ bg: "#F1F1F1" }} borderBottom="1px solid #f0f2f5">
-                      <Td py="10px" pl="16px" fontSize="12.5px" fontWeight="500" color="#161616">
+                      <Td py="10px" pl="16px" fontSize="14px" fontWeight="500" color="var(--hx-ink)">
                         {b.bank_name}{" "}
                         {b.is_default && <StatusPill label="Default" tone="blue" showDot={false} />}
                       </Td>
-                      <Td py="10px" fontSize="12px" color="#5f6b7a" fontFamily="mono">
+                      <Td py="10px" fontSize="13px" color="var(--hx-ink-2)" fontFamily="mono">
                         {b.account_number}
                       </Td>
                       <Td py="10px">
                         <StatusPill label={b.account_type} tone="gray" showDot={false} />
                       </Td>
-                      <Td py="10px" pr="16px" isNumeric fontSize="12.5px" fontWeight="600" color={Number(b.current_balance) >= 0 ? "#166534" : "#dc2626"}>
+                      <Td py="10px" pr="16px" isNumeric fontSize="14px" fontWeight="600" color={Number(b.current_balance) >= 0 ? "var(--hxp-green-ink)" : "var(--hx-danger)"}>
                         {formatINR(b.current_balance)}
                       </Td>
                     </Tr>
@@ -304,7 +304,7 @@ const AccountingDashboard = () => {
           <Text fontSize="13px" fontWeight="600" color="#161616">
             Recent Accounting Vouchers
           </Text>
-          <Button size="xs" variant="link" color="#111111" fontSize="11.5px" onClick={() => navigate("/finance/vouchers")}>
+          <Button size="xs" variant="link" color="var(--hx-ink)" fontSize="13px" onClick={() => navigate("/finance/vouchers")}>
             Open Full Day Book →
           </Button>
         </Flex>
@@ -337,22 +337,22 @@ const AccountingDashboard = () => {
                     cursor="pointer"
                     onClick={() => navigate("/finance/vouchers")}
                   >
-                    <Td py="10px" pl="16px" fontSize="12px" color="#5f6b7a">
+                    <Td py="10px" pl="16px" fontSize="13px" color="var(--hx-ink-2)">
                       {new Date(v.voucher_date).toLocaleDateString("en-IN")}
                     </Td>
-                    <Td py="10px" fontSize="12.5px" fontWeight="500" color="#111111">
+                    <Td py="10px" fontSize="14px" fontWeight="500" color="var(--hx-ink)">
                       {v.voucher_number}
                     </Td>
                     <Td py="10px">
                       <StatusPill label={v.voucher_type} tone="purple" showDot={false} />
                     </Td>
-                    <Td py="10px" fontSize="11.5px" color="#5f6b7a">
+                    <Td py="10px" fontSize="13px" color="var(--hx-ink-2)">
                       {v.source_module}
                     </Td>
-                    <Td py="10px" fontSize="12px" color="#161616">
+                    <Td py="10px" fontSize="13px" color="var(--hx-ink)">
                       {v.reference_number || "—"}
                     </Td>
-                    <Td py="10px" isNumeric fontSize="12.5px" fontWeight="600" color="#161616">
+                    <Td py="10px" isNumeric fontSize="14px" fontWeight="600" color="var(--hx-ink)">
                       {formatINR(v.total_debit)}
                     </Td>
                     <Td py="10px" pr="16px">

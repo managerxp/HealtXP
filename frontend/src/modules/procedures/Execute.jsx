@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../utils/apiOrigin';
 // src/pages/Step4Execute.jsx
 import React, { useEffect, useState, useRef } from 'react';
 import {
@@ -93,7 +94,7 @@ const StatusBadge = ({ status }) => {
       px={3}
       py={1.5}
       borderRadius="full"
-      fontSize="xs"
+      fontSize="sm"
       fontWeight="semibold"
       display="inline-flex"
       alignItems="center"
@@ -115,28 +116,11 @@ const LoadingSpinner = () => (
 
 // Stat Card Component
 const StatCard = ({ label, value, icon: Icon, color, subtitle }) => (
-  <Card border="none" shadow="sm" borderRadius="2xl" variant="outline">
-    <CardBody p={4}>
-      <Flex justify="space-between" align="start">
-        <Box>
-          <Text fontSize="xs" color="gray.400" fontWeight="500" letterSpacing="wider">
-            {label}
-          </Text>
-          <Heading size="xl" color={color} mt={2} fontWeight="bold">
-            {value || 0}
-          </Heading>
-          {subtitle && (
-            <Text fontSize="xs" color="gray.400" mt={1}>
-              {subtitle}
-            </Text>
-          )}
-        </Box>
-        <Box bg={`${color}.50`} p={3} borderRadius="xl">
-          <Icon w={5} h={5} color={color} />
-        </Box>
-      </Flex>
-    </CardBody>
-  </Card>
+  <div style={{ borderTop: "2px solid var(--hx-line)", padding: "10px 0 4px" }}>
+    <div style={{ fontSize: "13px", fontWeight: 600, color: "var(--hx-muted)" }}>{label}</div>
+    <div style={{ fontSize: "26px", fontWeight: 700, lineHeight: 1.2, color: "var(--hx-ink)", marginTop: "4px" }}>{value ?? "—"}</div>
+    {subtitle && <div style={{ fontSize: "13px", color: "var(--hx-muted)", marginTop: "2px" }}>{subtitle}</div>}
+  </div>
 );
 
 // Pagination Component
@@ -355,7 +339,7 @@ const ResponsiveTable = ({ data, type, onStartSession, onViewResults, onRecordVi
             <VStack align="start" spacing={3}>
               <Flex justify="space-between" w="100%">
                 <StatusBadge status={item.status} />
-                <Text fontFamily="mono" fontSize="xs" color="gray.500">
+                <Text fontFamily="mono" fontSize="sm" color="gray.500">
                   {safeToString(item.session_no) || '—'}
                 </Text>
               </Flex>
@@ -363,10 +347,10 @@ const ResponsiveTable = ({ data, type, onStartSession, onViewResults, onRecordVi
               <Box>
                 <Text fontWeight="600" fontSize="md">{safeToString(item.procedure_name) || '—'}</Text>
                 <Text fontSize="sm" color="gray.600">{safeToString(item.patient_name) || '—'}</Text>
-                <Text fontSize="xs" color="gray.400">ID: {safeToString(item.patient_id) || '—'}</Text>
+                <Text fontSize="sm" color="gray.400">ID: {safeToString(item.patient_id) || '—'}</Text>
               </Box>
               
-              <Flex justify="space-between" w="100%" fontSize="xs" color="gray.500">
+              <Flex justify="space-between" w="100%" fontSize="sm" color="gray.500">
                 <HStack spacing={1}>
                   <CalendarIcon w={3} h={3} />
                   <Text>{fmtDate(item.scheduled_time)}</Text>
@@ -394,14 +378,14 @@ const ResponsiveTable = ({ data, type, onStartSession, onViewResults, onRecordVi
       <Table variant="simple">
         <Thead bg="gray.50">
           <Tr>
-            <Th fontSize="xs" fontWeight="600" color="gray.500" textTransform="uppercase">Session</Th>
-            <Th fontSize="xs" fontWeight="600" color="gray.500" textTransform="uppercase">Order No</Th>
-            <Th fontSize="xs" fontWeight="600" color="gray.500" textTransform="uppercase">Patient</Th>
-            <Th fontSize="xs" fontWeight="600" color="gray.500" textTransform="uppercase">Procedure</Th>
-            <Th fontSize="xs" fontWeight="600" color="gray.500" textTransform="uppercase">Date & Time</Th>
-            <Th fontSize="xs" fontWeight="600" color="gray.500" textTransform="uppercase">Room</Th>
-            <Th fontSize="xs" fontWeight="600" color="gray.500" textTransform="uppercase">Status</Th>
-            <Th fontSize="xs" fontWeight="600" color="gray.500" textTransform="uppercase">Actions</Th>
+            <Th fontSize="sm" fontWeight="600" color="gray.500">Session</Th>
+            <Th fontSize="sm" fontWeight="600" color="gray.500">Order No</Th>
+            <Th fontSize="sm" fontWeight="600" color="gray.500">Patient</Th>
+            <Th fontSize="sm" fontWeight="600" color="gray.500">Procedure</Th>
+            <Th fontSize="sm" fontWeight="600" color="gray.500">Date & Time</Th>
+            <Th fontSize="sm" fontWeight="600" color="gray.500">Room</Th>
+            <Th fontSize="sm" fontWeight="600" color="gray.500">Status</Th>
+            <Th fontSize="sm" fontWeight="600" color="gray.500">Actions</Th>
           </Tr>
         </Thead>
         <Tbody>
@@ -416,7 +400,7 @@ const ResponsiveTable = ({ data, type, onStartSession, onViewResults, onRecordVi
               <Td py={3}>
                 <VStack align="start" spacing={0}>
                   <Text fontWeight="500" fontSize="sm">{safeToString(item.patient_name) || '—'}</Text>
-                  <Text fontSize="xs" color="gray.400">{safeToString(item.patient_id) || '—'}</Text>
+                  <Text fontSize="sm" color="gray.400">{safeToString(item.patient_id) || '—'}</Text>
                 </VStack>
               </Td>
               <Td py={3}>
@@ -543,13 +527,13 @@ const InProgressSessionCard = ({ session, onRecordVitals, onComplete }) => {
   
   return (
     <Card border="none" shadow="md" borderRadius="2xl" overflow="hidden">
-      <Box bg="linear-gradient(135deg, #ED8936 0%, #DD6B20 100%)" h={1} />
+      <Box bg="var(--hx-warning-ink)" h={1} />
       <CardBody p={6}>
         <Flex justify="space-between" align="start" wrap="wrap" gap={4}>
           <VStack align="start" spacing={3} flex={1}>
             <HStack spacing={3}>
               <StatusBadge status="In Progress" />
-              <Text fontFamily="mono" fontSize="xs" color="gray.500" bg="gray.100" px={2} py={1} borderRadius="md">
+              <Text fontFamily="mono" fontSize="sm" color="gray.500" bg="gray.100" px={2} py={1} borderRadius="md">
                 {safeToString(session.session_no)}
               </Text>
             </HStack>
@@ -573,13 +557,13 @@ const InProgressSessionCard = ({ session, onRecordVitals, onComplete }) => {
             <HStack spacing={4}>
               <HStack spacing={1}>
                 <TimeIcon w={3} h={3} color="gray.400" />
-                <Text fontSize="xs" color="gray.500">
+                <Text fontSize="sm" color="gray.500">
                   Started: {fmtDate(session.start_time)}
                 </Text>
               </HStack>
               <HStack spacing={1}>
                 <CalendarIcon w={3} h={3} color="gray.400" />
-                <Text fontSize="xs" color="gray.500">
+                <Text fontSize="sm" color="gray.500">
                   Duration: {formatDuration(session.start_time)}
                 </Text>
               </HStack>
@@ -741,7 +725,7 @@ export default function Execute() {
           <Flex align="center" justify="space-between" wrap="wrap" gap={4}>
             <HStack spacing={4}>
               <Box
-                bg="linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+                bg="var(--hx-accent-ink)"
                 w={12}
                 h={12}
                 borderRadius="2xl"
@@ -801,7 +785,7 @@ export default function Execute() {
             >
               Scheduled
               {scheduledSessions.length > 0 && (
-                <Badge ml={2} bg="#667eea" color="white" borderRadius="full" fontSize="xs">
+                <Badge ml={2} bg="var(--hx-accent)" color="white" borderRadius="full" fontSize="sm">
                   {scheduledSessions.length}
                 </Badge>
               )}
@@ -815,7 +799,7 @@ export default function Execute() {
             >
               In Progress
               {inProgressSessions.length > 0 && (
-                <Badge ml={2} bg="#ED8936" color="white" borderRadius="full" fontSize="xs">
+                <Badge ml={2} bg="var(--hx-warning-ink)" color="white" borderRadius="full" fontSize="sm">
                   {inProgressSessions.length}
                 </Badge>
               )}
@@ -829,7 +813,7 @@ export default function Execute() {
             >
               Completed
               {completedSessions.length > 0 && (
-                <Badge ml={2} bg="#48BB78" color="white" borderRadius="full" fontSize="xs">
+                <Badge ml={2} bg="var(--hxp-green-ink)" color="white" borderRadius="full" fontSize="sm">
                   {completedSessions.length}
                 </Badge>
               )}
@@ -898,7 +882,7 @@ export default function Execute() {
 
       {/* Complete Session Modal */}
       <Modal isOpen={isCompleteOpen} onClose={onCompleteClose} size="lg" motionPreset="slideInBottom">
-        <ModalOverlay backdropFilter="blur(10px)" />
+        <ModalOverlay />
         <ModalContent borderRadius="2xl">
           <ModalHeader borderBottom="1px solid" borderColor="gray.100" py={5}>
             <HStack spacing={3}>
@@ -909,7 +893,7 @@ export default function Execute() {
                 <Text fontWeight="600" fontSize="lg">Complete Session</Text>
                 {activeSession && (
                   <Text fontSize="sm" color="gray.500">
-                    {activeSession.session_no || '—'} • {activeSession.procedure_name || '—'}
+                    {activeSession.session_no || '—'}, {activeSession.procedure_name || '—'}
                   </Text>
                 )}
               </Box>
@@ -949,7 +933,7 @@ export default function Execute() {
                   borderRadius="xl"
                   _focus={{ borderColor: "#667eea" }}
                 />
-                <Text fontSize="xs" color="gray.400" mt={1}>
+                <Text fontSize="sm" color="gray.400" mt={1}>
                   Optional: Upload the completed procedure report
                 </Text>
               </FormControl>
@@ -977,7 +961,7 @@ export default function Execute() {
 
       {/* Record Vitals / Results Modal */}
       <Modal isOpen={isResultOpen} onClose={onResultClose} size="4xl" motionPreset="slideInBottom">
-        <ModalOverlay backdropFilter="blur(10px)" />
+        <ModalOverlay />
         <ModalContent borderRadius="2xl">
           <ModalHeader borderBottom="1px solid" borderColor="gray.100" py={5}>
             <HStack spacing={3}>
@@ -990,7 +974,7 @@ export default function Execute() {
                 </Text>
                 {activeSession && (
                   <Text fontSize="sm" color="gray.500">
-                    {activeSession.session_no || '—'} • {activeSession.procedure_name || '—'} • {activeSession.patient_name || '—'}({activeSession.patient_id || '—'})
+                    {activeSession.session_no || '—'}, {activeSession.procedure_name || '—'}, {activeSession.patient_name || '—'}({activeSession.patient_id || '—'})
                   </Text>
                 )}
               </Box>
@@ -1001,7 +985,7 @@ export default function Execute() {
             <VStack spacing={6} align="stretch">
               {/* Vitals Section */}
               <Box>
-                <Text fontSize="sm" fontWeight="600" color="#667eea" mb={4} letterSpacing="wider">
+                <Text fontSize="sm" fontWeight="600" color="var(--hx-accent)" mb={4}>
                   PATIENT VITALS
                 </Text>
                 {isReadOnly ? (
@@ -1009,35 +993,35 @@ export default function Execute() {
                     <Box bg="gray.50" p={4} borderRadius="xl">
                       <HStack spacing={2} mb={2}>
                         <FiHeart color="#667eea" size={16} />
-                        <Text fontSize="xs" color="gray.500" fontWeight="500">Blood Pressure</Text>
+                        <Text fontSize="sm" color="gray.500" fontWeight="500">Blood Pressure</Text>
                       </HStack>
                       <Text fontSize="lg" fontWeight="600">{resultForm.blood_pressure || '—'}</Text>
                     </Box>
                     <Box bg="gray.50" p={4} borderRadius="xl">
                       <HStack spacing={2} mb={2}>
                         <FiActivity color="#667eea" size={16} />
-                        <Text fontSize="xs" color="gray.500" fontWeight="500">Pulse Rate</Text>
+                        <Text fontSize="sm" color="gray.500" fontWeight="500">Pulse Rate</Text>
                       </HStack>
                       <Text fontSize="lg" fontWeight="600">{resultForm.pulse_rate || '—'} <Text as="span" fontSize="sm" color="gray.400">bpm</Text></Text>
                     </Box>
                     <Box bg="gray.50" p={4} borderRadius="xl">
                       <HStack spacing={2} mb={2}>
                         <FiThermometer color="#667eea" size={16} />
-                        <Text fontSize="xs" color="gray.500" fontWeight="500">Temperature</Text>
+                        <Text fontSize="sm" color="gray.500" fontWeight="500">Temperature</Text>
                       </HStack>
                       <Text fontSize="lg" fontWeight="600">{resultForm.temperature || '—'} <Text as="span" fontSize="sm" color="gray.400">°C</Text></Text>
                     </Box>
                     <Box bg="gray.50" p={4} borderRadius="xl">
                       <HStack spacing={2} mb={2}>
                         <FiWind color="#667eea" size={16} />
-                        <Text fontSize="xs" color="gray.500" fontWeight="500">SpO₂</Text>
+                        <Text fontSize="sm" color="gray.500" fontWeight="500">SpO₂</Text>
                       </HStack>
                       <Text fontSize="lg" fontWeight="600">{resultForm.spo2 || '—'} <Text as="span" fontSize="sm" color="gray.400">%</Text></Text>
                     </Box>
                     <Box bg="gray.50" p={4} borderRadius="xl">
                       <HStack spacing={2} mb={2}>
                         <FiMonitor color="#667eea" size={16} />
-                        <Text fontSize="xs" color="gray.500" fontWeight="500">Weight</Text>
+                        <Text fontSize="sm" color="gray.500" fontWeight="500">Weight</Text>
                       </HStack>
                       <Text fontSize="lg" fontWeight="600">{resultForm.weight || '—'} <Text as="span" fontSize="sm" color="gray.400">kg</Text></Text>
                     </Box>
@@ -1045,7 +1029,7 @@ export default function Execute() {
                 ) : (
                   <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} spacing={4}>
                     <FormControl>
-                      <FormLabel fontSize="xs" fontWeight="500" color="gray.500">Blood Pressure</FormLabel>
+                      <FormLabel fontSize="sm" fontWeight="500" color="gray.500">Blood Pressure</FormLabel>
                       <InputGroup>
                         <InputLeftElement>
                           <FiHeart color="#CBD5E0" />
@@ -1060,7 +1044,7 @@ export default function Execute() {
                     </FormControl>
 
                     <FormControl>
-                      <FormLabel fontSize="xs" fontWeight="500" color="gray.500">Pulse Rate (bpm)</FormLabel>
+                      <FormLabel fontSize="sm" fontWeight="500" color="gray.500">Pulse Rate (bpm)</FormLabel>
                       <InputGroup>
                         <InputLeftElement>
                           <FiActivity color="#CBD5E0" />
@@ -1076,7 +1060,7 @@ export default function Execute() {
                     </FormControl>
 
                     <FormControl>
-                      <FormLabel fontSize="xs" fontWeight="500" color="gray.500">Temperature (°C)</FormLabel>
+                      <FormLabel fontSize="sm" fontWeight="500" color="gray.500">Temperature (°C)</FormLabel>
                       <InputGroup>
                         <InputLeftElement>
                           <FiThermometer color="#CBD5E0" />
@@ -1093,7 +1077,7 @@ export default function Execute() {
                     </FormControl>
 
                     <FormControl>
-                      <FormLabel fontSize="xs" fontWeight="500" color="gray.500">SpO₂ (%)</FormLabel>
+                      <FormLabel fontSize="sm" fontWeight="500" color="gray.500">SpO₂ (%)</FormLabel>
                       <InputGroup>
                         <InputLeftElement>
                           <FiWind color="#CBD5E0" />
@@ -1109,7 +1093,7 @@ export default function Execute() {
                     </FormControl>
 
                     <FormControl>
-                      <FormLabel fontSize="xs" fontWeight="500" color="gray.500">Weight (kg)</FormLabel>
+                      <FormLabel fontSize="sm" fontWeight="500" color="gray.500">Weight (kg)</FormLabel>
                       <InputGroup>
                         <InputLeftElement>
                           <FiMonitor color="#CBD5E0" />
@@ -1133,12 +1117,12 @@ export default function Execute() {
               {/* PDF Report Viewer */}
               {isReadOnly && activeSession?.report_url && (
                 <Box>
-                  <Text fontSize="sm" fontWeight="600" color="#667eea" mb={4} letterSpacing="wider">
+                  <Text fontSize="sm" fontWeight="600" color="var(--hx-accent)" mb={4}>
                     PROCEDURE REPORT
                   </Text>
                   <Box border="1px solid" borderColor="gray.200" borderRadius="xl" overflow="hidden">
                     <iframe
-                      src={`http://localhost:6100/${activeSession.report_url}#toolbar=0&navpanes=0&scrollbar=0&status=0&view=FitH`}
+                      src={`${API_ORIGIN}/${activeSession.report_url}#toolbar=0&navpanes=0&scrollbar=0&status=0&view=FitH`}
                       width="100%"
                       height="500px"
                       style={{ border: 'none' }}
@@ -1150,7 +1134,7 @@ export default function Execute() {
 
               {/* Observations */}
               <Box>
-                <Text fontSize="sm" fontWeight="600" color="#667eea" mb={4} letterSpacing="wider">
+                <Text fontSize="sm" fontWeight="600" color="var(--hx-accent)" mb={4}>
                   CLINICAL OBSERVATIONS
                 </Text>
                 {isReadOnly ? (
@@ -1212,7 +1196,7 @@ export default function Execute() {
                 <Flex justify="space-between" align="center" p={4} bg="gray.50" borderRadius="2xl">
                   <Box>
                     <Text fontWeight="500" fontSize="sm">Follow-up Required?</Text>
-                    <Text fontSize="xs" color="gray.500">Mark if patient needs further review</Text>
+                    <Text fontSize="sm" color="gray.500">Mark if patient needs further review</Text>
                   </Box>
                   <Switch
                     colorScheme="orange"
@@ -1231,7 +1215,7 @@ export default function Execute() {
             </Button>
             {!isReadOnly && (
               <Button
-                bg="linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+                bg="var(--hx-accent-ink)"
                 color="white"
                 _hover={{ opacity: 0.9 }}
                 isLoading={saving}

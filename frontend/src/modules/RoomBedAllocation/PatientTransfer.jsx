@@ -144,7 +144,7 @@ const PatientTransfer = () => {
                                             onClick={() => handlePatientSelect(patient)}
                                             transition="all 0.2s"
                                             _hover={{
-                                                transform: 'translateY(-2px)',
+                                                
                                                 shadow: 'md',
                                                 borderColor: 'medical.300'
                                             }}
@@ -154,7 +154,7 @@ const PatientTransfer = () => {
                                                     <Avatar name={patient.name} size="md" />
                                                     <Box>
                                                         <Text fontWeight="bold">{patient.name}</Text>
-                                                        <Text fontSize="sm" color="gray.600">{patient.age} years • {patient.condition}</Text>
+                                                        <Text fontSize="sm" color="gray.600">{patient.age} years, {patient.condition}</Text>
                                                     </Box>
                                                 </HStack>
                                                 <Badge colorScheme={getLocationColor(patient.currentLocation)} fontSize="md" p={2}>

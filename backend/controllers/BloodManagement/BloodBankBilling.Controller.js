@@ -180,6 +180,7 @@ export const getAvailableInventoryAndPrices = async (req, res) => {
 
 // ISSUE BLOOD + CREATE CUSTOMER + CREATE BILL
 export const issueOutsiderBloodAndCreateBill = async (req, res) => {
+  if (!req.body?.customer || !Array.isArray(req.body?.items)) return res.status(400).json({ success: false, message: 'customer and items are required' });
   try {
     const {
       hospital_id,

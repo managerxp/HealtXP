@@ -98,7 +98,7 @@ const SlotCard = ({ slot, onBook }) => {
             <Badge
               colorScheme={isAvailable ? "green" : "orange"}
               variant="subtle"
-              fontSize="xs"
+              fontSize="sm"
             >
               {slot.slot_end_time}
             </Badge>
@@ -112,7 +112,7 @@ const SlotCard = ({ slot, onBook }) => {
                 boxSize={3}
               />
               <Text
-                fontSize="xs"
+                fontSize="sm"
                 color={isAvailable ? "green.600" : "orange.600"}
               >
                 {slot.status}

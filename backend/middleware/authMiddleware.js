@@ -38,3 +38,31 @@ export const optionalAuthenticateToken = (req, res, next) => {
     next();
   });
 };
+
+// Endpoints reachable without a login. Paths are relative to /api. Everything else needs a valid token.
+const PUBLIC_ENDPOINTS = [
+  ['*', /^\/auth\/(?!(select|switch)-profile)/],
+  ['GET', /^\/health\/?$/],
+  ['GET', /^\/country-currencies(\/active)?\/?$/],   // sign-up form
+  ['POST', /^\/hospital-info\/?$/],                  // hospital sign-up
+  ['POST', /^\/patients\/public-register\/?$/],      // patient self-registration
+  ['GET', /^\/feedback\/(?!report\/?$)[^/]+\/?$/],   // feedback link sent to a patient
+  ['POST', /^\/feedback\/submit\/?$/],
+];
+
+export const requireLogin = (req, res, next) => {
+  if (PUBLIC_ENDPOINTS.some(([method, path]) => (method === '*' || method === req.method) && path.test(req.path))) {
+    return next();
+  }
+  const token = req.headers['authorization']?.split(' ')[1];
+  if (!token) {
+    return res.status(401).json({ message: 'Access token required' });
+  }
+  jwt.verify(token, process.env.JWT_SECRET, (err, user) => {
+    if (err) {
+      return res.status(401).json({ message: 'Invalid or expired token' });
+    }
+    req.user = user;
+    next();
+  });
+};

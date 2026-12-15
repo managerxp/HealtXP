@@ -1,4 +1,5 @@
 import pool from '../../config/database.js'; 
+import { normalizeTenders } from '../../utils/tenders.js';
 
 // Function 1: Create OPD Check-in
 export const createOpdCheckIn = async (req, res) => {
@@ -68,7 +69,7 @@ export const createOpdCheckIn = async (req, res) => {
     // Start from 001 if no visits today, otherwise increment
     const visitCount = parseInt(countResult.rows[0].visit_count) + 1;
     const sequentialNumber = String(visitCount).padStart(3, '0');
-    const visit_id = `${datePrefix}${sequentialNumber}`;
+    const visit_id = `${datePrefix}-${hospital_id}-${sequentialNumber}`;
 
     console.log('Generated visit_id:', visit_id);
 
@@ -355,7 +356,9 @@ export const createOpdCheckIn = async (req, res) => {
 
     // 8. Create payment ONLY if payment_mode is provided from frontend
     let payment_id = null;
-    if (payment_mode) {
+    const tenders = normalizeTenders(req.body, total_amount);
+    const payment_ids = [];
+    if (tenders.length) {
       console.log('\n=== Creating Payment for Invoice ===');
       console.log('Invoice ID:', invoice_id);
       console.log('Invoice Number:', invoice_number);
@@ -363,6 +366,7 @@ export const createOpdCheckIn = async (req, res) => {
       console.log('Amount:', total_amount);
       
       try {
+        for (const tender of tenders) {
         const paymentResult = await client.query(`
           INSERT INTO billing_payments (
             invoice_id,
@@ -386,20 +390,19 @@ export const createOpdCheckIn = async (req, res) => {
           visit_id,
           umr_no,
           hospital_id,
-          total_amount,
+          tender.amount,
           currency,
-          payment_mode,
-          payment_reference || null,
+          tender.mode,
+          tender.reference || payment_reference || null,
           true,
           employee_id
         ]);
 
-        payment_id = paymentResult.rows[0].id;
+        payment_ids.push(paymentResult.rows[0].id);
+        payment_id = payment_id || paymentResult.rows[0].id;
+        }
         console.log('✅ Payment created successfully for Invoice:', invoice_id);
         console.log('   Payment ID:', payment_id);
-        console.log('   Amount:', paymentResult.rows[0].amount);
-        console.log('   Mode:', paymentResult.rows[0].payment_mode);
-        console.log('   Is Clear:', paymentResult.rows[0].is_clear);
 
         await client.query(`
           UPDATE billing_invoice 
@@ -472,12 +475,12 @@ export const createOpdCheckIn = async (req, res) => {
           id: invoice_id,
           number: invoice_number,
           total_amount: total_amount,
-          is_paid: payment_mode ? true : is_paid
+          is_paid: tenders.length ? true : is_paid
         },
         payment: payment_id ? {
           id: payment_id,
           amount: total_amount,
-          mode: payment_mode,
+          mode: tenders.map((t) => t.mode).join(' + '),
           is_clear: true
         } : null,
         hospital_id: hospital_id,
@@ -493,9 +496,9 @@ export const createOpdCheckIn = async (req, res) => {
     console.error('❌ Error detail:', error.detail);
     console.error('❌ Error code:', error.code);
     
-    res.status(500).json({
+    res.status(error.statusCode || 500).json({
       success: false,
-      message: 'Error creating OPD check-in',
+      message: error.statusCode ? error.message : 'Error creating OPD check-in',
       error: error.message,
       details: error.detail || null,
       code: error.code || null
@@ -615,7 +618,7 @@ export const createOpdCheckInWithoutPayment = async (req, res) => {
 
     const visitCount = parseInt(countResult.rows[0].visit_count) + 1;
     const sequentialNumber = String(visitCount).padStart(3, '0');
-    const visit_id = `${datePrefix}${sequentialNumber}`;
+    const visit_id = `${datePrefix}-${hospital_id}-${sequentialNumber}`;
 
     console.log('Generated visit_id:', visit_id);
 
@@ -828,8 +831,8 @@ export const getOpdCheckIns = async (req, res) => {
         ci.appointment_id,
         p.first_name,
         p.last_name,
-        p.phone,
-        p.email,
+        (SELECT phone_number FROM communication WHERE contact_id = p.contact_id) AS phone,
+        (SELECT email_id FROM communication WHERE contact_id = p.contact_id) AS email,
         cs.chief_complaint,
         cs.daiagnosis as diagnosis,
         cs.observation,

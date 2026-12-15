@@ -541,7 +541,7 @@ console.log(limit);
                   borderRadius="lg"
                   px={4}
                   boxShadow="sm"
-                  _hover={{ transform: "translateY(-1px)", boxShadow: "md" }}
+                  _hover={{ boxShadow: "md" }}
                   transition="all 0.2s"
                 >
                   Delete
@@ -625,7 +625,7 @@ console.log(limit);
     const url = window.URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `procedure_limits_${new Date().toISOString().split("T")[0]}.csv`;
+    a.download = `procedure_limits_${new Date().toLocaleDateString("en-CA")}.csv`;
     a.click();
     
     toast({
@@ -767,7 +767,7 @@ console.log(limit);
                 onClick={handleCreateNew}
                 size={{ base: "sm", md: "md" }}
                 boxShadow="sm"
-                _hover={{ transform: "translateY(-2px)", boxShadow: "md" }}
+                _hover={{ boxShadow: "md" }}
                 transition="all 0.2s"
               >
                 Add Procedure
@@ -801,7 +801,7 @@ console.log(limit);
             <Card
               borderRadius="xl"
               boxShadow="sm"
-              _hover={{ boxShadow: "md", transform: "translateY(-2px)" }}
+              _hover={{ boxShadow: "md" }}
               transition="all 0.2s"
               border="1px solid"
               borderColor="gray.200"
@@ -816,7 +816,7 @@ console.log(limit);
                     <Heading size="xl" color="blue.600">
                       {totalLimits}
                     </Heading>
-                    <Text fontSize="xs" color="gray.500" mt={1}>
+                    <Text fontSize="sm" color="gray.500" mt={1}>
                       Active procedure limits
                     </Text>
                   </Box>
@@ -836,7 +836,7 @@ console.log(limit);
             <Card
               borderRadius="xl"
               boxShadow="sm"
-              _hover={{ boxShadow: "md", transform: "translateY(-2px)" }}
+              _hover={{ boxShadow: "md" }}
               transition="all 0.2s"
               border="1px solid"
               borderColor="gray.200"
@@ -851,7 +851,7 @@ console.log(limit);
                     <Heading size="xl" color="green.600">
                       {uniqueCompanies}
                     </Heading>
-                    <Text fontSize="xs" color="gray.500" mt={1}>
+                    <Text fontSize="sm" color="gray.500" mt={1}>
                       With procedure limits
                     </Text>
                   </Box>
@@ -871,7 +871,7 @@ console.log(limit);
             <Card
               borderRadius="xl"
               boxShadow="sm"
-              _hover={{ boxShadow: "md", transform: "translateY(-2px)" }}
+              _hover={{ boxShadow: "md" }}
               transition="all 0.2s"
               border="1px solid"
               borderColor="gray.200"
@@ -1236,7 +1236,7 @@ console.log(limit);
                       boxShadow="sm"
                       border="1px solid"
                       borderColor="gray.200"
-                      _hover={{ transform: "translateY(-4px)", boxShadow: "md", borderColor: "blue.200" }}
+                      _hover={{ boxShadow: "md", borderColor: "blue.200" }}
                       transition="all 0.3s"
                     >
                       <CardBody p={5}>
@@ -1275,7 +1275,7 @@ console.log(limit);
                           <Divider />
 
                           <Box>
-                            <Text fontSize="xs" color="gray.500" mb={1}>
+                            <Text fontSize="sm" color="gray.500" mb={1}>
                               Procedure
                             </Text>
                             <Text fontSize="sm" fontWeight="medium" color="gray.800" noOfLines={2}>
@@ -1284,14 +1284,14 @@ console.log(limit);
                           </Box>
 
                           <Flex justify="space-between" align="center">
-                            <Text fontSize="xs" color="gray.500">Max Limit:</Text>
+                            <Text fontSize="sm" color="gray.500">Max Limit:</Text>
                             <Badge colorScheme="green" variant="solid" fontSize="sm">
                               ₹{Number(l?.max_limit || 0).toLocaleString()}
                             </Badge>
                           </Flex>
 
                           <Flex justify="space-between" align="center">
-                            <Text fontSize="xs" color="gray.500">Status:</Text>
+                            <Text fontSize="sm" color="gray.500">Status:</Text>
                             <Badge colorScheme="green" variant="subtle">
                               Active
                             </Badge>
@@ -1383,7 +1383,7 @@ console.log(limit);
           size={modalSize}
           motionPreset="slideInBottom"
         >
-          <ModalOverlay bg="blackAlpha.300" backdropFilter="blur(10px)" />
+          <ModalOverlay bg="blackAlpha.300" />
           <ModalContent borderRadius="xl">
             <ModalHeader bg="blue.50" borderTopRadius="xl">
               <HStack>
@@ -1413,7 +1413,7 @@ console.log(limit);
                     styles={selectStyles}
                   />
                   {errors.insurance_id && (
-                    <Text fontSize="xs" color="red.500" mt={1}>
+                    <Text fontSize="sm" color="red.500" mt={1}>
                       {errors.insurance_id}
                     </Text>
                   )}
@@ -1431,7 +1431,7 @@ console.log(limit);
                     styles={selectStyles}
                   />
                   {errors.plan_id && (
-                    <Text fontSize="xs" color="red.500" mt={1}>
+                    <Text fontSize="sm" color="red.500" mt={1}>
                       {errors.plan_id}
                     </Text>
                   )}
@@ -1447,7 +1447,7 @@ console.log(limit);
                     borderRadius="lg"
                   />
                   {errors.procedure_name && (
-                    <Text fontSize="xs" color="red.500" mt={1}>
+                    <Text fontSize="sm" color="red.500" mt={1}>
                       {errors.procedure_name}
                     </Text>
                   )}
@@ -1473,7 +1473,7 @@ console.log(limit);
                     </NumberInputStepper>
                   </NumberInput>
                   {errors.max_limit && (
-                    <Text fontSize="xs" color="red.500" mt={1}>
+                    <Text fontSize="sm" color="red.500" mt={1}>
                       {errors.max_limit}
                     </Text>
                   )}

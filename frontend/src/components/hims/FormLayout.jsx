@@ -11,7 +11,7 @@ export function FormSection({ icon: Icon, title, subtitle, badge, right, childre
               style={{
                 width: "34px",
                 height: "34px",
-                borderRadius: "11px",
+                borderRadius: "8px",
                 background: "#F0EEFE",
                 color: "#4A3FD1",
                 display: "grid",
@@ -28,7 +28,7 @@ export function FormSection({ icon: Icon, title, subtitle, badge, right, childre
               {badge}
             </div>
             {subtitle && (
-              <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#969696" }}>{subtitle}</p>
+              <p style={{ margin: "2px 0 0", fontSize: "13px", color: "var(--hx-muted)" }}>{subtitle}</p>
             )}
           </div>
         </div>
@@ -56,23 +56,23 @@ export function FormField({ label, required, error, helper, children, fullWidth 
           style={{
             display: "block",
             marginBottom: "6px",
-            fontSize: "12px",
+            fontSize: "13px",
             fontWeight: 600,
             color: "#4B4B55",
           }}
         >
           {label}
-          {required && <span style={{ color: "#DC2626", marginLeft: "3px" }}>*</span>}
+          {required && <span style={{ color: "#B91C1C", marginLeft: "3px" }}>*</span>}
         </label>
       )}
       {children}
       {error && (
-        <p style={{ margin: "4px 0 0", fontSize: "11.5px", fontWeight: 500, color: "#DC2626" }}>
+        <p style={{ margin: "4px 0 0", fontSize: "13px", fontWeight: 500, color: "var(--hx-danger)" }}>
           {error}
         </p>
       )}
       {!error && helper && (
-        <p style={{ margin: "4px 0 0", fontSize: "11.5px", color: "#969696" }}>{helper}</p>
+        <p style={{ margin: "4px 0 0", fontSize: "13px", color: "var(--hx-muted)" }}>{helper}</p>
       )}
     </div>
   );
@@ -91,7 +91,7 @@ const selectStyles = {
   }),
   menu: (base) => ({
     ...base,
-    borderRadius: "14px",
+    borderRadius: "12px",
     border: "1px solid #E5E5E5",
     boxShadow: "0 14px 36px rgba(13, 11, 22, 0.12)",
     overflow: "hidden",
@@ -108,7 +108,7 @@ const selectStyles = {
     color: state.isSelected ? "#FFFFFF" : "#161616",
     cursor: "pointer",
   }),
-  placeholder: (base) => ({ ...base, color: "#969696" }),
+  placeholder: (base) => ({ ...base, color: "#6B6B75" }),
 };
 
 export function SearchableSelect({

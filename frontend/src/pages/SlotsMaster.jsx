@@ -467,7 +467,7 @@ const MasterData = () => {
     // Set form data
     setFormData({
       emp_id: slot.emp_id,
-      date: new Date(slot.date).toISOString().split('T')[0],
+      date: new Date(slot.date).toLocaleDateString("en-CA"),
       start_time: formatTimeForInput(timeSlots[0]?.start_time) || '09:00',
       end_time: formatTimeForInput(timeSlots[timeSlots.length - 1]?.end_time) || '17:00',
       total_slots: slot.total_slots,
@@ -476,7 +476,7 @@ const MasterData = () => {
 
     // Set selected doctor and date
     setSelectedDoctor(slot.emp_id);
-    setSelectedDate(new Date(slot.date).toISOString().split('T')[0]);
+    setSelectedDate(new Date(slot.date).toLocaleDateString("en-CA"));
 
     // For editing, we need to find the department of the doctor
     const doctor = doctors.find(d => d.employee_id === parseInt(slot.emp_id));
@@ -1122,7 +1122,7 @@ const MasterData = () => {
                             name="date"
                             value={selectedDate}
                             onChange={handleDateChange}
-                            min={new Date().toISOString().split('T')[0]}
+                            min={new Date().toLocaleDateString("en-CA")}
                             isDisabled={isEditMode}
                           />
                           {isEditMode && (
@@ -1182,7 +1182,7 @@ const MasterData = () => {
                               {formData.reserved_slots} out of {formData.total_slots} slots are reserved
                             </Text>
                             <Text fontSize="sm" color="blue.600" mt={1}>
-                              💡 Click the lock icons below to reserve specific slots
+                              Click the lock icons below to reserve specific slots
                             </Text>
                           </FormControl>
                         </HStack>
@@ -1270,7 +1270,7 @@ const MasterData = () => {
                                     position="absolute" 
                                     top={2} 
                                     right={2}
-                                    fontSize="xs"
+                                    fontSize="sm"
                                   >
                                     Reserved
                                   </Badge>

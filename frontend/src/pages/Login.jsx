@@ -1,3 +1,5 @@
+import ThemeToggle from "../components/ui/ThemeToggle";
+import { API_ORIGIN } from "../utils/apiOrigin";
 import React, { useEffect, useMemo, useState } from "react";
 import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { Alert, AlertIcon, Text, useToast } from "@chakra-ui/react";
@@ -16,10 +18,10 @@ import {
   UserCheck,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
-import healthxpLogo from "../assets/healthxp.png";
+import healthxpLogo from "../assets/logo/healthxp-mark-light.svg";
 import "./Login.css";
 
-const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:6100/api";
+const API_BASE = import.meta.env.VITE_API_URL || `${API_ORIGIN}/api`;
 
 const initialHospitalForm = {
   // Stage 1: Hospital details
@@ -44,6 +46,8 @@ const initialHospitalForm = {
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [hospitals, setHospitals] = useState([]); // set when one email belongs to several hospitals
+  const [hospitalId, setHospitalId] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -159,8 +163,12 @@ const Login = () => {
     setError("");
 
     try {
-      const result = await login(email, password);
-      if (result.success) {
+      const result = await login(email, password, hospitalId || undefined);
+      if (result.hospitals) {
+        setHospitals(result.hospitals);
+        setHospitalId("");
+        setError("This email is used at more than one hospital. Choose yours, then sign in again.");
+      } else if (result.success) {
         toast({
           title: "Login Successful",
           description: "Welcome to HealthXP Workspace",
@@ -476,6 +484,7 @@ const Login = () => {
 
   return (
     <div className="hxp-auth-shell">
+      <ThemeToggle className="hx-theme-toggle hx-theme-corner" />
       <div className="hxp-auth-card">
         <div className="hxp-auth-stage">
           {/* LEFT HALF: Stage-Wise Hospital Registration Form (revealed when black tile glides right) */}
@@ -484,6 +493,7 @@ const Login = () => {
               isRegisterMode ? "is-visible" : "is-hidden"
             }`}
             aria-hidden={!isRegisterMode}
+            inert={!isRegisterMode ? "" : undefined}
           >
             <div style={{ maxWidth: "430px", width: "100%", margin: "0 auto" }}>
               <div className="hxp-auth-top-bar">
@@ -499,7 +509,7 @@ const Login = () => {
                     color: "#161616",
                     borderRadius: "999px",
                     padding: "4px 10px",
-                    fontSize: "11.5px",
+                    fontSize: "12px",
                     fontWeight: 600,
                     cursor: "pointer",
                   }}
@@ -529,7 +539,7 @@ const Login = () => {
                         border: 0,
                         borderRadius: "999px",
                         padding: "4px 10px",
-                        fontSize: "11px",
+                        fontSize: "12px",
                         fontWeight: 700,
                         cursor: "pointer",
                         background: registerStep === 1 ? "#111111" : "transparent",
@@ -548,7 +558,7 @@ const Login = () => {
                         border: 0,
                         borderRadius: "999px",
                         padding: "4px 10px",
-                        fontSize: "11px",
+                        fontSize: "12px",
                         fontWeight: 700,
                         cursor: "pointer",
                         background: registerStep === 2 ? "#111111" : "transparent",
@@ -608,19 +618,19 @@ const Login = () => {
                     }}
                   >
                     <div style={{ display: "flex", justifyContent: "space-between", fontSize: "12.5px" }}>
-                      <span style={{ color: "#969696" }}>Hospital ID</span>
+                      <span style={{ color: "#6B6B75" }}>Hospital ID</span>
                       <span style={{ fontWeight: 700, color: "#161616" }}>
                         #{registeredInfo.hospital_id || "Assigned"}
                       </span>
                     </div>
                     <div style={{ display: "flex", justifyContent: "space-between", fontSize: "12.5px" }}>
-                      <span style={{ color: "#969696" }}>Administrator</span>
+                      <span style={{ color: "#6B6B75" }}>Administrator</span>
                       <span style={{ fontWeight: 600, color: "#161616" }}>
                         {registeredInfo.admin_name}
                       </span>
                     </div>
                     <div style={{ display: "flex", justifyContent: "space-between", fontSize: "12.5px" }}>
-                      <span style={{ color: "#969696" }}>Login Email</span>
+                      <span style={{ color: "#6B6B75" }}>Login Email</span>
                       <span style={{ fontWeight: 600, color: "#161616" }}>
                         {registeredInfo.email}
                       </span>
@@ -668,7 +678,7 @@ const Login = () => {
                       ? "Register your hospital"
                       : "Hospital login credentials"}
                   </h2>
-                  <p style={{ margin: "0 0 11px", fontSize: "12px", color: "#969696" }}>
+                  <p style={{ margin: "0 0 11px", fontSize: "12px", color: "#6B6B75" }}>
                     {registerStep === 1
                       ? "Step 1 of 2: Hospital profile, address, and currency."
                       : "Step 2 of 2: Primary administrator login account."}
@@ -684,8 +694,8 @@ const Login = () => {
                       bg="#FEF2F2"
                       border="1px solid #FECACA"
                     >
-                      <AlertIcon color="#DC2626" boxSize={3.5} />
-                      <Text fontSize="11.5px" color="#DC2626" fontWeight="500">
+                      <AlertIcon color="#B91C1C" boxSize={3.5} />
+                      <Text fontSize="12px" color="#B91C1C" fontWeight="500">
                         {regError}
                       </Text>
                     </Alert>
@@ -865,7 +875,7 @@ const Login = () => {
                           borderRadius: "10px",
                           background: "#F5F7FA",
                           border: "1px solid #EFEFEF",
-                          fontSize: "11.5px",
+                          fontSize: "12px",
                         }}
                       >
                         <span style={{ fontWeight: 600, color: "#161616", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
@@ -977,7 +987,7 @@ const Login = () => {
                                 transform: "translateY(-50%)",
                                 border: 0,
                                 background: "transparent",
-                                color: "#969696",
+                                color: "#6B6B75",
                                 cursor: "pointer",
                                 display: "grid",
                                 placeItems: "center",
@@ -1042,6 +1052,7 @@ const Login = () => {
               !isRegisterMode ? "is-visible" : "is-hidden"
             }`}
             aria-hidden={isRegisterMode}
+            inert={isRegisterMode ? "" : undefined}
           >
             <div style={{ maxWidth: "380px", width: "100%", margin: "0 auto" }}>
               {isForgotMode ? (
@@ -1067,7 +1078,7 @@ const Login = () => {
                         color: "#161616",
                         borderRadius: "999px",
                         padding: "5px 11px",
-                        fontSize: "11.5px",
+                        fontSize: "12px",
                         fontWeight: 600,
                         cursor: "pointer",
                       }}
@@ -1085,7 +1096,7 @@ const Login = () => {
                         borderRadius: "999px",
                         background: "#F0EEFE",
                         color: "#4A3FD1",
-                        fontSize: "11.5px",
+                        fontSize: "12px",
                         fontWeight: 600,
                       }}
                     >
@@ -1105,7 +1116,7 @@ const Login = () => {
                   >
                     Reset your password
                   </h2>
-                  <p style={{ margin: "0 0 14px", fontSize: "12.5px", color: "#969696" }}>
+                  <p style={{ margin: "0 0 14px", fontSize: "12.5px", color: "#6B6B75" }}>
                     {resetStep === 1
                       ? "Enter your account email to receive a 6-digit OTP."
                       : "Enter the OTP from your email and choose a new password."}
@@ -1121,8 +1132,8 @@ const Login = () => {
                       bg="#FEF2F2"
                       border="1px solid #FECACA"
                     >
-                      <AlertIcon color="#DC2626" boxSize={3.5} />
-                      <Text fontSize="12px" color="#DC2626" fontWeight="500">
+                      <AlertIcon color="#B91C1C" boxSize={3.5} />
+                      <Text fontSize="12px" color="#B91C1C" fontWeight="500">
                         {resetError}
                       </Text>
                     </Alert>
@@ -1161,7 +1172,7 @@ const Login = () => {
                           Registered Email Address
                         </label>
                         <div className="hxp-search-box" style={{ height: "44px" }}>
-                          <Mail size={16} color="#969696" />
+                          <Mail size={16} color="#6B6B75" />
                           <input
                             id="reset-email"
                             type="email"
@@ -1195,7 +1206,7 @@ const Login = () => {
                           borderRadius: "10px",
                           background: "#FAFAFC",
                           border: "1px solid #EBEBF0",
-                          fontSize: "11.5px",
+                          fontSize: "12px",
                         }}
                       >
                         <span
@@ -1218,7 +1229,7 @@ const Login = () => {
                               border: "none",
                               background: "transparent",
                               color: "#4A3FD1",
-                              fontSize: "11.5px",
+                              fontSize: "12px",
                               fontWeight: 600,
                               cursor: "pointer",
                               padding: 0,
@@ -1237,7 +1248,7 @@ const Login = () => {
                               border: "none",
                               background: "transparent",
                               color: "#6F6F7B",
-                              fontSize: "11.5px",
+                              fontSize: "12px",
                               fontWeight: 600,
                               cursor: "pointer",
                               padding: 0,
@@ -1292,7 +1303,7 @@ const Login = () => {
                                 transform: "translateY(-50%)",
                                 border: "none",
                                 background: "transparent",
-                                color: "#969696",
+                                color: "#6B6B75",
                                 cursor: "pointer",
                                 padding: 0,
                                 display: "grid",
@@ -1373,7 +1384,7 @@ const Login = () => {
                         color: "#161616",
                         borderRadius: "999px",
                         padding: "5px 11px",
-                        fontSize: "11.5px",
+                        fontSize: "12px",
                         fontWeight: 600,
                         cursor: "pointer",
                       }}
@@ -1394,7 +1405,7 @@ const Login = () => {
                   >
                     Welcome back
                   </h2>
-                  <p style={{ margin: "0 0 22px", fontSize: "13.5px", color: "#969696" }}>
+                  <p style={{ margin: "0 0 22px", fontSize: "13.5px", color: "#6B6B75" }}>
                     Sign in with your HealthXP staff credentials to continue.
                   </p>
 
@@ -1408,8 +1419,8 @@ const Login = () => {
                       bg="#FEF2F2"
                       border="1px solid #FECACA"
                     >
-                      <AlertIcon color="#DC2626" boxSize={4} />
-                      <Text fontSize="12.5px" color="#DC2626" fontWeight="500">
+                      <AlertIcon color="#B91C1C" boxSize={4} />
+                      <Text fontSize="12.5px" color="#B91C1C" fontWeight="500">
                         {error}
                       </Text>
                     </Alert>
@@ -1430,7 +1441,7 @@ const Login = () => {
                         Email Address
                       </label>
                       <div className="hxp-search-box" style={{ height: "44px" }}>
-                        <Mail size={16} color="#969696" />
+                        <Mail size={16} color="#6B6B75" />
                         <input
                           id="login-email"
                           type="email"
@@ -1478,7 +1489,7 @@ const Login = () => {
                         </button>
                       </div>
                       <div className="hxp-search-box" style={{ height: "44px" }}>
-                        <Lock size={16} color="#969696" />
+                        <Lock size={16} color="#6B6B75" />
                         <input
                           id="login-password"
                           type="password"
@@ -1489,6 +1500,22 @@ const Login = () => {
                         />
                       </div>
                     </div>
+
+                    {hospitals.length > 0 && (
+                      <div style={{ display: "grid", gap: "6px" }}>
+                        <label htmlFor="login-hospital" style={{ fontSize: "12px", fontWeight: 600 }}>Hospital</label>
+                        <select
+                          id="login-hospital"
+                          required
+                          value={hospitalId}
+                          onChange={(e) => setHospitalId(e.target.value)}
+                          style={{ height: "44px", borderRadius: "12px", border: "1px solid #D9D9E0", padding: "0 12px", background: "transparent", color: "inherit" }}
+                        >
+                          <option value="">Choose your hospital</option>
+                          {hospitals.map((h) => <option key={h.hospital_id} value={h.hospital_id}>{h.hospital_name}</option>)}
+                        </select>
+                      </div>
+                    )}
 
                     <button
                       type="submit"
@@ -1514,7 +1541,7 @@ const Login = () => {
                     </button>
                   </div>
 
-                  <p style={{ margin: "12px 0 0", fontSize: "12px", color: "#969696", textAlign: "center" }}>
+                  <p style={{ margin: "12px 0 0", fontSize: "12px", color: "#6B6B75", textAlign: "center" }}>
                     Protected HealthXP Clinical Workspace
                   </p>
                 </>
@@ -1548,7 +1575,7 @@ const Login = () => {
                   <span style={{ fontSize: "22px", fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1.1 }}>
                     HealthXP
                   </span>
-                  <span style={{ fontSize: "11.5px", fontWeight: 500, color: "rgba(255, 255, 255, 0.62)", letterSpacing: "0.01em" }}>
+                  <span style={{ fontSize: "12px", fontWeight: 500, color: "rgba(255, 255, 255, 0.62)", letterSpacing: "0.01em" }}>
                     powered by ManagerXP
                   </span>
                 </div>
@@ -1580,7 +1607,7 @@ const Login = () => {
                       transition: "all 0.25s ease",
                     }}
                   >
-                    <div style={{ fontSize: "11px", fontWeight: 700, textTransform: "uppercase", opacity: 0.78 }}>
+                    <div style={{ fontSize: "12px", fontWeight: 700, }}>
                       Stage 01
                     </div>
                     <div style={{ fontSize: "14px", fontWeight: 700, marginTop: "6px" }}>
@@ -1597,7 +1624,7 @@ const Login = () => {
                       transition: "all 0.25s ease",
                     }}
                   >
-                    <div style={{ fontSize: "11px", fontWeight: 700, textTransform: "uppercase", opacity: 0.78 }}>
+                    <div style={{ fontSize: "12px", fontWeight: 700, }}>
                       Stage 02
                     </div>
                     <div style={{ fontSize: "14px", fontWeight: 700, marginTop: "6px" }}>
@@ -1638,7 +1665,7 @@ const Login = () => {
                     padding: "16px",
                   }}
                 >
-                  <div style={{ fontSize: "11px", fontWeight: 700, textTransform: "uppercase", opacity: 0.7 }}>
+                  <div style={{ fontSize: "12px", fontWeight: 700, }}>
                     OPD &amp; IPD
                   </div>
                   <div style={{ fontSize: "15px", fontWeight: 700, marginTop: "6px" }}>
@@ -1653,7 +1680,7 @@ const Login = () => {
                     padding: "16px",
                   }}
                 >
-                  <div style={{ fontSize: "11px", fontWeight: 700, textTransform: "uppercase", opacity: 0.7 }}>
+                  <div style={{ fontSize: "12px", fontWeight: 700, }}>
                     LAB &amp; PHARMACY
                   </div>
                   <div style={{ fontSize: "15px", fontWeight: 700, marginTop: "6px" }}>

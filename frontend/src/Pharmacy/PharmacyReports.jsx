@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../utils/apiOrigin';
 import React, { useState, useEffect } from "react";
 import {
   Box,
@@ -32,7 +33,7 @@ import axios from "axios";
 import { useAuth } from "../context/AuthContext";
 import usePharmacyStore from "./usePharmacyStore";
 
-const BaseUrl = import.meta.env.VITE_API_URL || "http://localhost:6100/api";
+const BaseUrl = import.meta.env.VITE_API_URL || `${API_ORIGIN}/api`;
 
 const PharmacyReports = () => {
   const { user } = useAuth();
@@ -48,7 +49,7 @@ const PharmacyReports = () => {
   } = usePharmacyStore();
 
   // Date Filters
-  const todayStr = new Date().toISOString().split("T")[0];
+  const todayStr = new Date().toLocaleDateString("en-CA");
   const firstDayOfMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString().split("T")[0];
   const [startDate, setStartDate] = useState(firstDayOfMonth);
   const [endDate, setEndDate] = useState(todayStr);
@@ -182,12 +183,12 @@ const PharmacyReports = () => {
               Pharmacy Analytics & Audit Reports
             </Heading>
             <Flex bg="#F0EEFE" borderRadius="6px" px="8px" py="2px" align="center" h="20px">
-              <Text fontSize="11px" fontWeight="600" color="#111111">
+              <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                 ₹{totalSalesRevenue.toLocaleString(undefined, { maximumFractionDigits: 0 })} Period Revenue
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#969696">
+          <Text fontSize="13px" color="var(--hx-muted)">
             Audit daily dispensing sales, top drug consumption reach, and patient return credits
           </Text>
         </Box>
@@ -204,7 +205,7 @@ const PharmacyReports = () => {
               gap="6px"
             >
               <Box w="6px" h="6px" borderRadius="50%" bg="#15803d" />
-              <Text fontSize="11.5px" fontWeight="600" color="#15803d">
+              <Text fontSize="13px" fontWeight="600" color="var(--hxp-green-ink)">
                 {selectedStore.store_name}
               </Text>
             </Flex>
@@ -215,7 +216,7 @@ const PharmacyReports = () => {
               size="sm"
               h="32px"
               w="180px"
-              fontSize="12px"
+              fontSize="13px"
               borderRadius="6px"
               borderColor="#EFEFEF"
               bg="white"
@@ -234,10 +235,10 @@ const PharmacyReports = () => {
             h="32px"
             variant="outline"
             borderColor="#EFEFEF"
-            fontSize="12px"
+            fontSize="13px"
             fontWeight="500"
             color="#5f6b7a"
-            leftIcon={<FaFileDownload fontSize="10px" />}
+            leftIcon={<FaFileDownload fontSize="13px" />}
             onClick={handleExportCSV}
             _hover={{ bg: "#F1F1F1" }}
           >
@@ -249,43 +250,43 @@ const PharmacyReports = () => {
       {/* ── KPI Summary Cards ── */}
       <SimpleGrid columns={{ base: 1, sm: 2, lg: 4 }} spacing="16px" mb="24px">
         <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="16px">
-          <Text fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.05em">
+          <Text fontSize="13px" fontWeight="600" color="var(--hx-muted)">
             Period Sales Revenue
           </Text>
           <Heading fontSize="20px" fontWeight="600" color="#161616" mt="6px">
             ₹{totalSalesRevenue.toLocaleString(undefined, { minimumFractionDigits: 2 })}
           </Heading>
-          <Text fontSize="11px" color="#969696" mt="4px">{totalBillsCount} dispensing bills</Text>
+          <Text fontSize="13px" color="var(--hx-muted)" mt="4px">{totalBillsCount} dispensing bills</Text>
         </Box>
 
         <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="16px">
-          <Text fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.05em">
+          <Text fontSize="13px" fontWeight="600" color="var(--hx-muted)">
             Medicines Dispensed
           </Text>
           <Heading fontSize="20px" fontWeight="600" color="#161616" mt="6px">
             {totalUnitsDispensed.toLocaleString()} units
           </Heading>
-          <Text fontSize="11px" color="#969696" mt="4px">Total units consumed</Text>
+          <Text fontSize="13px" color="var(--hx-muted)" mt="4px">Total units consumed</Text>
         </Box>
 
         <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="16px">
-          <Text fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.05em">
+          <Text fontSize="13px" fontWeight="600" color="var(--hx-muted)">
             Returns & Credit Notes
           </Text>
           <Heading fontSize="20px" fontWeight="600" color="#b45309" mt="6px">
             ₹{totalReturnsAmount.toLocaleString(undefined, { minimumFractionDigits: 2 })}
           </Heading>
-          <Text fontSize="11px" color="#969696" mt="4px">{returnsReport.length} return transactions</Text>
+          <Text fontSize="13px" color="var(--hx-muted)" mt="4px">{returnsReport.length} return transactions</Text>
         </Box>
 
         <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="16px">
-          <Text fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.05em">
+          <Text fontSize="13px" fontWeight="600" color="var(--hx-muted)">
             Net Cash Collected
           </Text>
           <Heading fontSize="20px" fontWeight="600" color="#15803d" mt="6px">
             ₹{salesReport.reduce((acc, r) => acc + parseFloat(r.cash_collected || 0), 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}
           </Heading>
-          <Text fontSize="11px" color="#969696" mt="4px">Direct counter collection</Text>
+          <Text fontSize="13px" color="var(--hx-muted)" mt="4px">Direct counter collection</Text>
         </Box>
       </SimpleGrid>
 
@@ -307,7 +308,7 @@ const PharmacyReports = () => {
             h="30px"
             px="14px"
             borderRadius="6px"
-            fontSize="12px"
+            fontSize="13px"
             fontWeight="500"
             bg={activeReportType === 0 ? "#111111" : "transparent"}
             color={activeReportType === 0 ? "white" : "#5f6b7a"}
@@ -322,7 +323,7 @@ const PharmacyReports = () => {
             h="30px"
             px="14px"
             borderRadius="6px"
-            fontSize="12px"
+            fontSize="13px"
             fontWeight="500"
             bg={activeReportType === 1 ? "#111111" : "transparent"}
             color={activeReportType === 1 ? "white" : "#5f6b7a"}
@@ -337,7 +338,7 @@ const PharmacyReports = () => {
             h="30px"
             px="14px"
             borderRadius="6px"
-            fontSize="12px"
+            fontSize="13px"
             fontWeight="500"
             bg={activeReportType === 2 ? "#111111" : "transparent"}
             color={activeReportType === 2 ? "white" : "#5f6b7a"}
@@ -350,13 +351,13 @@ const PharmacyReports = () => {
 
         <HStack spacing="10px">
           <HStack spacing="4px">
-            <Text fontSize="11px" fontWeight="600" color="#969696">From:</Text>
+            <Text fontSize="13px" fontWeight="600" color="var(--hx-muted)">From:</Text>
             <Input
               type="date"
               size="sm"
               h="30px"
               w="135px"
-              fontSize="11.5px"
+              fontSize="13px"
               borderRadius="6px"
               borderColor="#EFEFEF"
               value={startDate}
@@ -365,13 +366,13 @@ const PharmacyReports = () => {
           </HStack>
 
           <HStack spacing="4px">
-            <Text fontSize="11px" fontWeight="600" color="#969696">To:</Text>
+            <Text fontSize="13px" fontWeight="600" color="var(--hx-muted)">To:</Text>
             <Input
               type="date"
               size="sm"
               h="30px"
               w="135px"
-              fontSize="11.5px"
+              fontSize="13px"
               borderRadius="6px"
               borderColor="#EFEFEF"
               value={endDate}
@@ -379,7 +380,7 @@ const PharmacyReports = () => {
             />
           </HStack>
 
-          <Button size="sm" h="30px" bg="#111111" color="white" fontSize="11.5px" onClick={fetchReportData}>
+          <Button size="sm" h="30px" bg="var(--hx-accent)" color="white" fontSize="13px" onClick={fetchReportData}>
             Apply
           </Button>
         </HStack>
@@ -397,28 +398,28 @@ const PharmacyReports = () => {
             <Table variant="simple" size="sm">
               <Thead>
                 <Tr bg="#fafbfc">
-                  <Th py="10px" pl="16px" fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
+                  <Th py="10px" pl="16px" fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">
                     Sale Date
                   </Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">
                     Store Location
                   </Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF" isNumeric>
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" isNumeric>
                     Bills Count
                   </Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF" isNumeric>
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" isNumeric>
                     Gross (₹)
                   </Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF" isNumeric>
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" isNumeric>
                     Discounts (₹)
                   </Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF" isNumeric>
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" isNumeric>
                     Taxes (₹)
                   </Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF" isNumeric>
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" isNumeric>
                     Net Sales (₹)
                   </Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF" isNumeric>
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" isNumeric>
                     Cash Collected (₹)
                   </Th>
                 </Tr>
@@ -427,19 +428,19 @@ const PharmacyReports = () => {
                 {salesReport.map((row, idx) => (
                   <Tr key={idx} _hover={{ bg: "#F1F1F1" }} transition="background 0.1s" borderBottom="1px solid #f0f2f5">
                     <Td py="10px" pl="16px">
-                      <Text fontSize="12px" fontWeight="600" color="#161616">
+                      <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                         {new Date(row.sale_date).toLocaleDateString()}
                       </Text>
                     </Td>
-                    <Td py="10px" fontSize="12px" color="#5f6b7a">{row.store_name}</Td>
-                    <Td py="10px" isNumeric fontSize="12px" fontWeight="600">{row.total_bills}</Td>
-                    <Td py="10px" isNumeric fontSize="11.5px">₹{parseFloat(row.gross_sales || 0).toFixed(2)}</Td>
-                    <Td py="10px" isNumeric fontSize="11.5px" color="#dc2626">-₹{parseFloat(row.total_discounts || 0).toFixed(2)}</Td>
-                    <Td py="10px" isNumeric fontSize="11.5px">₹{parseFloat(row.total_taxes || 0).toFixed(2)}</Td>
-                    <Td py="10px" isNumeric fontSize="12px" fontWeight="600" color="#111111">
+                    <Td py="10px" fontSize="13px" color="var(--hx-ink-2)">{row.store_name}</Td>
+                    <Td py="10px" isNumeric fontSize="13px" fontWeight="600">{row.total_bills}</Td>
+                    <Td py="10px" isNumeric fontSize="13px">₹{parseFloat(row.gross_sales || 0).toFixed(2)}</Td>
+                    <Td py="10px" isNumeric fontSize="13px" color="var(--hx-danger)">-₹{parseFloat(row.total_discounts || 0).toFixed(2)}</Td>
+                    <Td py="10px" isNumeric fontSize="13px">₹{parseFloat(row.total_taxes || 0).toFixed(2)}</Td>
+                    <Td py="10px" isNumeric fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                       ₹{parseFloat(row.net_sales || 0).toFixed(2)}
                     </Td>
-                    <Td py="10px" isNumeric fontSize="12px" fontWeight="600" color="#15803d">
+                    <Td py="10px" isNumeric fontSize="13px" fontWeight="600" color="var(--hxp-green-ink)">
                       ₹{parseFloat(row.cash_collected || 0).toFixed(2)}
                     </Td>
                   </Tr>
@@ -457,25 +458,25 @@ const PharmacyReports = () => {
             <Table variant="simple" size="sm">
               <Thead>
                 <Tr bg="#fafbfc">
-                  <Th py="10px" pl="16px" fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
+                  <Th py="10px" pl="16px" fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">
                     Medicine Name
                   </Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">
                     Item Code
                   </Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">
                     UOM
                   </Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF" isNumeric>
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" isNumeric>
                     Units Dispensed
                   </Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF" isNumeric>
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" isNumeric>
                     Revenue Generated
                   </Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF" isNumeric>
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" isNumeric>
                     Prescriptions
                   </Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF" isNumeric>
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" isNumeric>
                     Unique Patients
                   </Th>
                 </Tr>
@@ -484,14 +485,14 @@ const PharmacyReports = () => {
                 {consumptionReport.map((row, idx) => (
                   <Tr key={idx} _hover={{ bg: "#F1F1F1" }} transition="background 0.1s" borderBottom="1px solid #f0f2f5">
                     <Td py="10px" pl="16px">
-                      <Text fontSize="12.5px" fontWeight="600" color="#161616">{row.item_name}</Text>
+                      <Text fontSize="14px" fontWeight="600" color="var(--hx-ink)">{row.item_name}</Text>
                     </Td>
-                    <Td py="10px" fontSize="11.5px" color="#969696">{row.item_code}</Td>
-                    <Td py="10px" fontSize="11.5px">{row.uom_name || "Units"}</Td>
-                    <Td py="10px" isNumeric fontSize="12px" fontWeight="600">{row.total_units_dispensed}</Td>
-                    <Td py="10px" isNumeric fontSize="12px" fontWeight="600" color="#111111">₹{parseFloat(row.total_revenue || 0).toFixed(2)}</Td>
-                    <Td py="10px" isNumeric fontSize="11.5px">{row.total_prescriptions_served}</Td>
-                    <Td py="10px" isNumeric fontSize="11.5px" fontWeight="600">{row.unique_patients}</Td>
+                    <Td py="10px" fontSize="13px" color="var(--hx-muted)">{row.item_code}</Td>
+                    <Td py="10px" fontSize="13px">{row.uom_name || "Units"}</Td>
+                    <Td py="10px" isNumeric fontSize="13px" fontWeight="600">{row.total_units_dispensed}</Td>
+                    <Td py="10px" isNumeric fontSize="13px" fontWeight="600" color="var(--hx-ink)">₹{parseFloat(row.total_revenue || 0).toFixed(2)}</Td>
+                    <Td py="10px" isNumeric fontSize="13px">{row.total_prescriptions_served}</Td>
+                    <Td py="10px" isNumeric fontSize="13px" fontWeight="600">{row.unique_patients}</Td>
                   </Tr>
                 ))}
               </Tbody>
@@ -507,22 +508,22 @@ const PharmacyReports = () => {
             <Table variant="simple" size="sm">
               <Thead>
                 <Tr bg="#fafbfc">
-                  <Th py="10px" pl="16px" fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
+                  <Th py="10px" pl="16px" fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">
                     Return Ref #
                   </Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">
                     Dispense #
                   </Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">
                     Patient / UMR
                   </Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">
                     Return Reason
                   </Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF" isNumeric>
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" isNumeric>
                     Refund Amount
                   </Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">
                     Date
                   </Th>
                 </Tr>
@@ -531,17 +532,17 @@ const PharmacyReports = () => {
                 {returnsReport.map((row) => (
                   <Tr key={row.return_id} _hover={{ bg: "#F1F1F1" }} transition="background 0.1s" borderBottom="1px solid #f0f2f5">
                     <Td py="10px" pl="16px">
-                      <Text fontSize="12.5px" fontWeight="600" color="#111111">{row.return_number}</Text>
+                      <Text fontSize="14px" fontWeight="600" color="var(--hx-ink)">{row.return_number}</Text>
                     </Td>
-                    <Td py="10px" fontSize="12px">{row.dispense_number}</Td>
-                    <Td py="10px" fontSize="12px">
+                    <Td py="10px" fontSize="13px">{row.dispense_number}</Td>
+                    <Td py="10px" fontSize="13px">
                       {row.first_name ? `${row.first_name} ${row.last_name || ""}` : "OTC"} ({row.umr_no || "N/A"})
                     </Td>
-                    <Td py="10px" fontSize="12px" color="#5f6b7a">{row.return_reason}</Td>
-                    <Td py="10px" isNumeric fontSize="12px" fontWeight="600" color="#111111">
+                    <Td py="10px" fontSize="13px" color="var(--hx-ink-2)">{row.return_reason}</Td>
+                    <Td py="10px" isNumeric fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                       ₹{parseFloat(row.total_refund_amount || 0).toFixed(2)}
                     </Td>
-                    <Td py="10px" fontSize="11.5px" color="#969696">{new Date(row.created_at).toLocaleDateString()}</Td>
+                    <Td py="10px" fontSize="13px" color="var(--hx-muted)">{new Date(row.created_at).toLocaleDateString()}</Td>
                   </Tr>
                 ))}
               </Tbody>

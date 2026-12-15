@@ -160,7 +160,7 @@ const ClinicalDecisionForm = ({ patient, onSubmit, onCancel }) => {
                 Clinical Decision Form
               </Heading>
               <Text color="gray.600" fontSize="sm" mt={1}>
-                Emergency #{patient.emergency_id} • {patient.patient_name}
+                Emergency #{patient.emergency_id}, {patient.patient_name}
               </Text>
             </Box>
           </HStack>
@@ -236,7 +236,7 @@ const ClinicalDecisionForm = ({ patient, onSubmit, onCancel }) => {
                     p={3} 
                     bg="orange.50" 
                     borderRadius="md" 
-                    borderLeft="4px" 
+                    borderLeft="1px" 
                     borderColor="orange.400"
                   >
                     <Flex align="center" mb={1}>
@@ -261,43 +261,43 @@ const ClinicalDecisionForm = ({ patient, onSubmit, onCancel }) => {
                 {patient.vital_sign && (
                   <SimpleGrid columns={3} spacing={3}>
                     <Box textAlign="center">
-                      <Text fontSize="xs" color="gray.600">HR</Text>
+                      <Text fontSize="sm" color="gray.600">HR</Text>
                       <Text fontSize="lg" fontWeight="bold" color="gray.800">
                         {patient.vital_sign?.heart_rate || '--'}
                       </Text>
-                      <Text fontSize="xs" color="gray.500">bpm</Text>
+                      <Text fontSize="sm" color="gray.500">bpm</Text>
                     </Box>
                     <Box textAlign="center">
-                      <Text fontSize="xs" color="gray.600">BP</Text>
+                      <Text fontSize="sm" color="gray.600">BP</Text>
                       <Text fontSize="lg" fontWeight="bold" color="gray.800">
                         {patient.vital_sign?.blood_pressure || '--'}
                       </Text>
-                      <Text fontSize="xs" color="gray.500">mmHg</Text>
+                      <Text fontSize="sm" color="gray.500">mmHg</Text>
                     </Box>
                     <Box textAlign="center">
-                      <Text fontSize="xs" color="gray.600">RR</Text>
+                      <Text fontSize="sm" color="gray.600">RR</Text>
                       <Text fontSize="lg" fontWeight="bold" color="gray.800">
                         {patient.vital_sign?.respiratory_rate || '--'}
                       </Text>
-                      <Text fontSize="xs" color="gray.500">/min</Text>
+                      <Text fontSize="sm" color="gray.500">/min</Text>
                     </Box>
                     <Box textAlign="center">
-                      <Text fontSize="xs" color="gray.600">Temp</Text>
+                      <Text fontSize="sm" color="gray.600">Temp</Text>
                       <Text fontSize="lg" fontWeight="bold" color={
                         patient.vital_sign?.temperature > 38 ? 'red.600' : 'gray.800'
                       }>
                         {patient.vital_sign?.temperature || '--'}
                       </Text>
-                      <Text fontSize="xs" color="gray.500">°C</Text>
+                      <Text fontSize="sm" color="gray.500">°C</Text>
                     </Box>
                     <Box textAlign="center">
-                      <Text fontSize="xs" color="gray.600">SpO₂</Text>
+                      <Text fontSize="sm" color="gray.600">SpO₂</Text>
                       <Text fontSize="lg" fontWeight="bold" color={
                         patient.vital_sign?.oxygen_saturation < 95 ? 'red.600' : 'gray.800'
                       }>
                         {patient.vital_sign?.oxygen_saturation || '--'}
                       </Text>
-                      <Text fontSize="xs" color="gray.500">%</Text>
+                      <Text fontSize="sm" color="gray.500">%</Text>
                     </Box>
                   </SimpleGrid>
                 )}
@@ -484,7 +484,7 @@ const ClinicalDecisionForm = ({ patient, onSubmit, onCancel }) => {
                           flex="1"
                           minH="120px"
                         />
-                        <Text fontSize="xs" color="gray.500" mt={1}>
+                        <Text fontSize="sm" color="gray.500" mt={1}>
                           List all medications with dosage and instructions
                         </Text>
                       </Box>
@@ -510,7 +510,7 @@ const ClinicalDecisionForm = ({ patient, onSubmit, onCancel }) => {
                           flex="1"
                           minH="120px"
                         />
-                        <Text fontSize="xs" color="gray.500" mt={1}>
+                        <Text fontSize="sm" color="gray.500" mt={1}>
                           List all treatments, procedures, and therapies
                         </Text>
                       </Box>
@@ -611,7 +611,7 @@ const ClinicalDecisionForm = ({ patient, onSubmit, onCancel }) => {
                     Finalizing clinical decision for:
                   </Text>
                   <Text fontWeight="medium" color="gray.800">
-                    {patient.patient_name} • ER #{patient.emergency_id}
+                    {patient.patient_name}, ER #{patient.emergency_id}
                   </Text>
                 </Box>
                 
@@ -637,7 +637,7 @@ const ClinicalDecisionForm = ({ patient, onSubmit, onCancel }) => {
                     width="200px"
                     boxShadow="md"
                     _hover={{
-                      transform: 'translateY(-1px)',
+                      
                       boxShadow: 'lg'
                     }}
                     transition="all 0.2s"
@@ -649,7 +649,7 @@ const ClinicalDecisionForm = ({ patient, onSubmit, onCancel }) => {
               
               <Divider my={4} />
               
-              <Text fontSize="xs" color="gray.500" textAlign="center">
+              <Text fontSize="sm" color="gray.500" textAlign="center">
                 This clinical decision will be permanently recorded in the patient's electronic medical record.
                 Ensure all information is accurate before submission.
               </Text>

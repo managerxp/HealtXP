@@ -557,7 +557,7 @@ const BedAllocationNewPage = () => {
                                         bg={isSelected ? 'green.50' : 'blue.50'}
                                         transition="all 0.2s ease"
                                         _hover={{
-                                            transform: 'translateY(-2px)',
+                                            
                                             shadow: 'md',
                                             borderColor: isSelected ? 'green.600' : 'blue.400'
                                         }}
@@ -581,7 +581,7 @@ const BedAllocationNewPage = () => {
                                         <Badge
                                             colorScheme={getBedTypeColor(bed.bed_type)}
                                             variant="subtle"
-                                            fontSize="2xs"
+                                            fontSize="sm"
                                             px={1}
                                         >
                                             {bed.bed_type}
@@ -672,10 +672,10 @@ const BedAllocationNewPage = () => {
                                     {patientInfo.patientName}
                                 </Text>
                                 <Text fontSize="sm" color="gray.600">
-                                    Patient ID: {patientInfo.patientId} • Casesheet ID: {patientInfo.casesheetId} • Hospital ID: {hospital_id}
+                                    Patient ID: {patientInfo.patientId}, Casesheet ID: {patientInfo.casesheetId}, Hospital ID: {hospital_id}
                                 </Text>
                                 <Text fontSize="sm" color="gray.600">
-                                    Gender: {patientInfo.gender || 'N/A'} • Blood Group: {patientInfo.blood_group || 'N/A'}
+                                    Gender: {patientInfo.gender || 'N/A'}, Blood Group: {patientInfo.blood_group || 'N/A'}
                                 </Text>
                             </Box>
                         </HStack>
@@ -805,7 +805,7 @@ const BedAllocationNewPage = () => {
                                                     colorScheme={roomBedsCount > 0 ? "blue" : "gray"} 
                                                     variant="solid" 
                                                     borderRadius="full" 
-                                                    fontSize="xs"
+                                                    fontSize="sm"
                                                 >
                                                     {roomBedsCount}
                                                 </Badge>
@@ -821,7 +821,7 @@ const BedAllocationNewPage = () => {
                                                     colorScheme={wardBedsCount > 0 ? "green" : "gray"} 
                                                     variant="solid" 
                                                     borderRadius="full" 
-                                                    fontSize="xs"
+                                                    fontSize="sm"
                                                 >
                                                     {wardBedsCount}
                                                 </Badge>
@@ -940,7 +940,7 @@ const BedAllocationNewPage = () => {
                                 <Box>
                                     <Text fontSize="sm" color="gray.600" fontWeight="medium">Patient</Text>
                                     <Text color="gray.800" fontWeight="500">{patientInfo.patientName}</Text>
-                                    <Text fontSize="xs" color="gray.500">Hospital ID: {hospital_id}</Text>
+                                    <Text fontSize="sm" color="gray.500">Hospital ID: {hospital_id}</Text>
                                 </Box>
                                 <Box>
                                     <Text fontSize="sm" color="gray.600" fontWeight="medium">New Bed</Text>

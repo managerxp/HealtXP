@@ -185,7 +185,7 @@ const BedReleasePage = () => {
                                     {patientInfo?.patientName}
                                 </Text>
                                 <Text fontSize="sm" color="gray.600">
-                                    Patient ID: {patientInfo?.patientId} • Casesheet ID: {patientInfo?.casesheetId}
+                                    Patient ID: {patientInfo?.patientId}, Casesheet ID: {patientInfo?.casesheetId}
                                 </Text>
                             </Box>
                         </HStack>

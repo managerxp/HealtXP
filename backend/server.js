@@ -1,15 +1,25 @@
 import express from "express";
+import { noDuplicateSave } from "./middleware/noDuplicateSave.js";
 import cors from "cors";
 import dotenv from "dotenv";
 import path from "path";
 import session from "express-session";
+import { sendDueReminders } from "./services/appointmentNotify.js";
 import cron from "node-cron";
 import passport from "./services/googleAuth.js";
+import { requireLogin } from "./middleware/authMiddleware.js";
+import { databaseErrors } from "./middleware/dbErrors.js";
+import { safeSortParams, limitLogins, rememberForFiles, forgetFiles, requireFileLogin, requireManualLogin } from "./middleware/security.js";
+import { authorize } from "./middleware/authz.js";
+import { auditAccess } from "./middleware/auditAccess.js";
+import privacyRoutes from "./routes/privacy.js";
+import printRoutes from "./routes/print.js";
 import { checkAndSendExpiringSubscriptionEmails } from "./controllers/common/plan.Controller.js";
 
 dotenv.config();
 
 import authRoutes from "./routes/auth.js";
+import portalRoutes from "./routes/portal.js";
 import patientRoutes from "./routes/patients.js";
 import employeesRouter from "./routes/employees.js";
 import rolesRouter from "./routes/roles.Routes.js";
@@ -221,6 +231,9 @@ app.use(
 
 app.use(express.json());
 
+// behind nginx: take the visitor's address and https from its headers (login limits use the address)
+if (process.env.NODE_ENV === "production") app.set("trust proxy", 1);
+
 // Session middleware (required for Passport)
 app.use(
   session({
@@ -228,7 +241,7 @@ app.use(
     resave: false,
     saveUninitialized: false,
     cookie: {
-      secure: false, // ⚠️ set to true in production with HTTPS
+      secure: process.env.NODE_ENV === "production", // needs HTTPS
       maxAge: 24 * 60 * 60 * 1000, // 24 hours
     },
   }),
@@ -238,12 +251,23 @@ app.use(
 app.use(passport.initialize());
 app.use(passport.session());
 app.use(express.json());
+app.use(noDuplicateSave());
 
 // Serve static files (for uploaded images)
-app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
+app.use("/uploads/manual", requireManualLogin, express.static(path.join(process.cwd(), "user-manual")));
+app.use("/uploads", requireFileLogin, express.static(path.join(process.cwd(), "uploads")));
+
+// Every /api route needs a login unless listed in authMiddleware.js
+app.use("/api", databaseErrors);
+app.use("/api", limitLogins);
+app.post("/api/auth/logout", forgetFiles);
+app.use("/api", requireLogin, rememberForFiles, safeSortParams, authorize, auditAccess);
 
 // Routes
 app.use("/api/auth", authRoutes);
+app.use("/api/portal", portalRoutes);
+app.use("/api/privacy", privacyRoutes);
+app.use("/api/print", printRoutes);
 app.use("/api/dashboard", dashboardRouter);
 app.use("/api/patients", patientRoutes);
 app.use("/api/employees", employeesRouter);
@@ -380,7 +404,11 @@ app.use("/api/drugs-items", drugsItemsRouter);
 app.use("/api/documents-master", documentsmasterrouter);
 
 //opd vist routes
-//app.use("/api/opd-visits", opdVisistRouter);
+// Express matches paths case-insensitively, so "/api/OPD-visits" (the nurse/doctor queue router
+// mounted further down) used to be answered by this router instead. Only serve the exact lowercase path here.
+app.use("/api/opd-visits", (req, res, next) =>
+  req.baseUrl === "/api/opd-visits" ? opdVisistRouter(req, res, next) : next()
+);
 //rates routes
 app.use("/api/rates-master", ratesRouter);
 
@@ -691,6 +719,7 @@ app.listen(PORT, () => {
   cron.schedule("0 */6 * * *", () => {
     checkAndSendExpiringSubscriptionEmails();
   });
+  cron.schedule("*/15 * * * *", sendDueReminders);
   setTimeout(() => {
     checkAndSendExpiringSubscriptionEmails();
   }, 15000);

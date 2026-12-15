@@ -592,7 +592,7 @@ const InsurancePlanPolicyRules = () => {
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `policy_rules_${new Date().toISOString().split("T")[0]}.csv`;
+        a.download = `policy_rules_${new Date().toLocaleDateString("en-CA")}.csv`;
         a.click();
         
         toast({
@@ -734,7 +734,7 @@ const InsurancePlanPolicyRules = () => {
                                 onClick={handleCreateNew}
                                 size={{ base: "sm", md: "md" }}
                                 boxShadow="sm"
-                                _hover={{ transform: "translateY(-2px)", boxShadow: "md" }}
+                                _hover={{ boxShadow: "md" }}
                                 transition="all 0.2s"
                             >
                                 Add Rule
@@ -768,7 +768,7 @@ const InsurancePlanPolicyRules = () => {
                         <Card
                             borderRadius="xl"
                             boxShadow="sm"
-                            _hover={{ boxShadow: "md", transform: "translateY(-2px)" }}
+                            _hover={{ boxShadow: "md" }}
                             transition="all 0.2s"
                             border="1px solid"
                             borderColor="gray.200"
@@ -783,7 +783,7 @@ const InsurancePlanPolicyRules = () => {
                                         <Heading size="xl" color="blue.600">
                                             {totalRules}
                                         </Heading>
-                                        <Text fontSize="xs" color="gray.500" mt={1}>
+                                        <Text fontSize="sm" color="gray.500" mt={1}>
                                             Active policy rules
                                         </Text>
                                     </Box>
@@ -803,7 +803,7 @@ const InsurancePlanPolicyRules = () => {
                         <Card
                             borderRadius="xl"
                             boxShadow="sm"
-                            _hover={{ boxShadow: "md", transform: "translateY(-2px)" }}
+                            _hover={{ boxShadow: "md" }}
                             transition="all 0.2s"
                             border="1px solid"
                             borderColor="gray.200"
@@ -820,7 +820,7 @@ const InsurancePlanPolicyRules = () => {
                                         </Heading>
                                         <HStack spacing={1} mt={1}>
                                             <CheckCircleIcon boxSize={3} color="green.500" />
-                                            <Text fontSize="xs" color="gray.500">
+                                            <Text fontSize="sm" color="gray.500">
                                                 {totalRules > 0 ? Math.round((rulesWithCopay / totalRules) * 100) : 0}% of total
                                             </Text>
                                         </HStack>
@@ -841,7 +841,7 @@ const InsurancePlanPolicyRules = () => {
                         <Card
                             borderRadius="xl"
                             boxShadow="sm"
-                            _hover={{ boxShadow: "md", transform: "translateY(-2px)" }}
+                            _hover={{ boxShadow: "md" }}
                             transition="all 0.2s"
                             border="1px solid"
                             borderColor="gray.200"
@@ -1203,7 +1203,7 @@ const InsurancePlanPolicyRules = () => {
                                             boxShadow="sm"
                                             border="1px solid"
                                             borderColor="gray.200"
-                                            _hover={{ transform: "translateY(-4px)", boxShadow: "md", borderColor: "blue.200" }}
+                                            _hover={{ boxShadow: "md", borderColor: "blue.200" }}
                                             transition="all 0.3s"
                                         >
                                             <CardBody p={5}>
@@ -1243,19 +1243,19 @@ const InsurancePlanPolicyRules = () => {
 
                                                     <SimpleGrid columns={2} spacing={2}>
                                                         <Box>
-                                                            <Text fontSize="xs" color="gray.500">Co-Pay</Text>
+                                                            <Text fontSize="sm" color="gray.500">Co-Pay</Text>
                                                             <Text fontSize="md" fontWeight="medium" color="blue.600">
                                                                 {r?.co_pay_percent ? `${r.co_pay_percent}%` : "—"}
                                                             </Text>
                                                         </Box>
                                                         <Box>
-                                                            <Text fontSize="xs" color="gray.500">Room Rent</Text>
+                                                            <Text fontSize="sm" color="gray.500">Room Rent</Text>
                                                             <Text fontSize="md" fontWeight="medium" color="green.600">
                                                                 {r?.room_rent_limit ? `₹${Number(r.room_rent_limit).toLocaleString()}` : "No Limit"}
                                                             </Text>
                                                         </Box>
                                                         <Box gridColumn="span 2">
-                                                            <Text fontSize="xs" color="gray.500">ICU Limit</Text>
+                                                            <Text fontSize="sm" color="gray.500">ICU Limit</Text>
                                                             <Text fontSize="md" fontWeight="medium" color="purple.600">
                                                                 {r?.icu_limit ? `₹${Number(r.icu_limit).toLocaleString()}` : "No Limit"}
                                                             </Text>
@@ -1348,7 +1348,7 @@ const InsurancePlanPolicyRules = () => {
                     size={modalSize}
                     motionPreset="slideInBottom"
                 >
-                    <ModalOverlay bg="blackAlpha.300" backdropFilter="blur(10px)" />
+                    <ModalOverlay bg="blackAlpha.300" />
                     <ModalContent borderRadius="xl">
                         <ModalHeader bg="blue.50" borderTopRadius="xl">
                             <HStack>
@@ -1378,7 +1378,7 @@ const InsurancePlanPolicyRules = () => {
                                         styles={selectStyles}
                                     />
                                     {errors.insurance_id && (
-                                        <Text fontSize="xs" color="red.500" mt={1}>
+                                        <Text fontSize="sm" color="red.500" mt={1}>
                                             {errors.insurance_id}
                                         </Text>
                                     )}
@@ -1396,7 +1396,7 @@ const InsurancePlanPolicyRules = () => {
                                         styles={selectStyles}
                                     />
                                     {errors.plan_id && (
-                                        <Text fontSize="xs" color="red.500" mt={1}>
+                                        <Text fontSize="sm" color="red.500" mt={1}>
                                             {errors.plan_id}
                                         </Text>
                                     )}

@@ -218,7 +218,7 @@ const DietPrescriptionsList = () => {
           <CardBody>
             <VStack spacing={4}>
               {/* Search Row */}
-              <Grid templateColumns="3fr 0.5fr" gap={4} w="full">
+              <Grid templateColumns={{ base: "1fr", md: "3fr 0.5fr" }} gap={4} w="full">
                 <GridItem>
                   <InputGroup>
                     <InputLeftElement pointerEvents="none">

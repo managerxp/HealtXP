@@ -58,7 +58,7 @@ const DonorScreening = () => {
 
   const [formData, setFormData] = useState({
     donor_id: "",
-    screening_date: new Date().toISOString().split("T")[0],
+    screening_date: new Date().toLocaleDateString("en-CA"),
 
     weight_kg: "",
     hemoglobin_level: "",
@@ -314,7 +314,7 @@ const DonorScreening = () => {
   const resetForm = () => {
     setFormData({
       donor_id: "",
-      screening_date: new Date().toISOString().split("T")[0],
+      screening_date: new Date().toLocaleDateString("en-CA"),
       weight_kg: "",
       hemoglobin_level: "",
       blood_pressure_systolic: "",

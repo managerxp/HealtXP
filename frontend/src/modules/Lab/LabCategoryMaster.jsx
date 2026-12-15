@@ -205,7 +205,7 @@ const LabCategoryMaster = () => {
               </Box>
               <Heading fontSize="18px" fontWeight="600" color="#161616">Lab Test Category Master</Heading>
             </Flex>
-            <Text fontSize="12px" color="#969696">Create and manage laboratory test categories</Text>
+            <Text fontSize="13px" color="var(--hx-muted)">Create and manage laboratory test categories</Text>
           </Box>
         </Flex>
 
@@ -214,7 +214,7 @@ const LabCategoryMaster = () => {
           <Flex justify="space-between" align="center" bg="#fafbfc" px="16px" py="10px" borderBottom="1px solid #EFEFEF">
             <HStack spacing="8px">
               <FiPlus size={12} color="#111111" />
-              <Text fontSize="11px" fontWeight="600" color="#5f6b7a" textTransform="uppercase">
+              <Text fontSize="13px" fontWeight="600" color="var(--hx-ink-2)">
                 {editingId ? "Edit Category" : "Add New Category"}
               </Text>
             </HStack>
@@ -225,7 +225,7 @@ const LabCategoryMaster = () => {
               h="24px"
               minW="24px"
               variant="ghost"
-              color="#969696"
+              color="#6B6B75"
               borderRadius="4px"
               _hover={{ bg: "#f5f7fa" }}
               onClick={onToggle}
@@ -237,7 +237,7 @@ const LabCategoryMaster = () => {
               <form onSubmit={handleSubmit}>
                 <VStack spacing="12px" align="stretch">
                   <FormControl isRequired>
-                    <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Category Name</FormLabel>
+                    <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="4px">Category Name</FormLabel>
                     <Input
                       value={formData.category_name}
                       onChange={(e) => setFormData({ ...formData, category_name: e.target.value })}
@@ -246,7 +246,7 @@ const LabCategoryMaster = () => {
                       bg="white"
                       borderColor="#EFEFEF"
                       borderRadius="6px"
-                      fontSize="12px"
+                      fontSize="13px"
                       color="#161616"
                       _placeholder={{ color: "#b0b8c4" }}
                       _hover={{ borderColor: "#d0d5dd" }}
@@ -255,7 +255,7 @@ const LabCategoryMaster = () => {
                   </FormControl>
                   
                   <FormControl>
-                    <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Description</FormLabel>
+                    <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="4px">Description</FormLabel>
                     <Textarea
                       value={formData.description}
                       onChange={(e) => setFormData({ ...formData, description: e.target.value })}
@@ -265,7 +265,7 @@ const LabCategoryMaster = () => {
                       bg="white"
                       borderColor="#EFEFEF"
                       borderRadius="6px"
-                      fontSize="12px"
+                      fontSize="13px"
                       color="#161616"
                       _placeholder={{ color: "#b0b8c4" }}
                       _hover={{ borderColor: "#d0d5dd" }}
@@ -293,7 +293,7 @@ const LabCategoryMaster = () => {
                       bg="#111111" 
                       color="white"
                       borderRadius="6px"
-                      fontSize="12px"
+                      fontSize="13px"
                       fontWeight="500"
                       _hover={{ bg: "#262629" }}
                       isLoading={submitting}
@@ -311,7 +311,7 @@ const LabCategoryMaster = () => {
                         borderColor="#EFEFEF"
                         color="#5f6b7a"
                         borderRadius="6px"
-                        fontSize="12px"
+                        fontSize="13px"
                         fontWeight="500"
                         _hover={{ bg: "#F1F1F1" }}
                         onClick={handleCancelEdit}
@@ -329,7 +329,7 @@ const LabCategoryMaster = () => {
         {/* Categories Table */}
         <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" overflow="hidden">
           <Flex justify="space-between" align="center" px="16px" py="10px" bg="#fafbfc" borderBottom="1px solid #EFEFEF">
-            <Text fontSize="12.5px" fontWeight="600" color="#161616">Categories List</Text>
+            <Text fontSize="14px" fontWeight="600" color="var(--hx-ink)">Categories List</Text>
             <Flex gap="8px" align="center" bg="white" border="1px solid #EFEFEF" borderRadius="6px" px="10px" py="6px" w={{ base: "full", md: "250px" }}>
               <FiSearch size={12} color="#b0b8c4" />
               <Input
@@ -340,7 +340,7 @@ const LabCategoryMaster = () => {
                   setCurrentPage(1); 
                 }}
                 variant="unstyled"
-                fontSize="12px"
+                fontSize="13px"
                 color="#161616"
                 _placeholder={{ color: "#b0b8c4" }}
               />
@@ -351,7 +351,7 @@ const LabCategoryMaster = () => {
             <Flex justify="center" align="center" h="200px">
               <VStack spacing={3}>
                 <Box w="24px" h="24px" border="2.5px solid #EFEFEF" borderTopColor="#111111" borderRadius="50%" animation="spin 0.6s linear infinite" sx={{ "@keyframes spin": { to: { transform: "rotate(360deg)" } } }} />
-                <Text fontSize="12px" color="#969696">Loading categories…</Text>
+                <Text fontSize="13px" color="var(--hx-muted)">Loading categories…</Text>
               </VStack>
             </Flex>
           ) : filteredCategories.length === 0 ? (
@@ -359,10 +359,10 @@ const LabCategoryMaster = () => {
               <Box w="40px" h="40px" borderRadius="8px" bg="#f5f7fa" border="1px solid #EFEFEF" display="flex" alignItems="center" justifyContent="center" mb="8px">
                 <FiLayers size={16} color="#b0b8c4" />
               </Box>
-              <Text fontSize="12px" color="#969696" fontWeight="500">
+              <Text fontSize="13px" color="var(--hx-muted)" fontWeight="500">
                 {searchTerm ? "No categories match your search" : "No categories found"}
               </Text>
-              {!searchTerm && <Text fontSize="11px" color="#b0b8c4" mt="2px">Add one using the form above</Text>}
+              {!searchTerm && <Text fontSize="13px" color="var(--hx-placeholder)" mt="2px">Add one using the form above</Text>}
             </Flex>
           ) : (
             <>
@@ -370,20 +370,20 @@ const LabCategoryMaster = () => {
                 <Table variant="simple" size="sm">
                   <Thead bg="#fafbfc">
                     <Tr>
-                      <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">S.No</Th>
-                      <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Category Name</Th>
-                      <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Description</Th>
-                      <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Created At</Th>
-                      <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="right">Actions</Th>
+                      <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">S.No</Th>
+                      <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Category Name</Th>
+                      <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Description</Th>
+                      <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Created At</Th>
+                      <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" textAlign="right">Actions</Th>
                     </Tr>
                   </Thead>
                   <Tbody>
                     {currentItems.map((cat, index) => (
                       <Tr key={cat.category_id} _hover={{ bg: "#F1F1F1" }} borderBottom="1px solid #f0f2f5">
-                        <Td fontSize="12px" color="#969696">{indexOfFirstItem + index + 1}</Td>
-                        <Td fontSize="12px" fontWeight="600" color="#161616">{cat.category_name}</Td>
-                        <Td fontSize="12px" color="#5f6b7a" maxW="300px" isTruncated>{cat.description || "—"}</Td>
-                        <Td fontSize="12px" color="#969696">
+                        <Td fontSize="13px" color="var(--hx-muted)">{indexOfFirstItem + index + 1}</Td>
+                        <Td fontSize="13px" fontWeight="600" color="var(--hx-ink)">{cat.category_name}</Td>
+                        <Td fontSize="13px" color="var(--hx-ink-2)" maxW="300px" isTruncated>{cat.description || "—"}</Td>
+                        <Td fontSize="13px" color="var(--hx-muted)">
                           {cat.created_at ? new Date(cat.created_at).toLocaleDateString() : "—"}
                         </Td>
                         <Td>
@@ -396,7 +396,7 @@ const LabCategoryMaster = () => {
                                 h="28px"
                                 minW="28px"
                                 variant="ghost"
-                                color="#969696"
+                                color="#6B6B75"
                                 borderRadius="6px"
                                 _hover={{ bg: "#F0EEFE", color: "#111111" }}
                                 onClick={() => handleEdit(cat)}
@@ -411,9 +411,9 @@ const LabCategoryMaster = () => {
                                 h="28px"
                                 minW="28px"
                                 variant="ghost"
-                                color="#969696"
+                                color="#6B6B75"
                                 borderRadius="6px"
-                                _hover={{ bg: "#fef2f2", color: "#dc2626" }}
+                                _hover={{ bg: "#fef2f2", color: "#B91C1C" }}
                                 onClick={() => handleDelete(cat.category_id)}
                                 aria-label="Delete category"
                               />
@@ -428,7 +428,7 @@ const LabCategoryMaster = () => {
 
               {totalPages > 1 && (
                 <Flex p="16px" justify="space-between" align="center" flexWrap="wrap" gap="8px" borderTop="1px solid #EFEFEF">
-                  <Text fontSize="11px" color="#969696">
+                  <Text fontSize="13px" color="var(--hx-muted)">
                     Showing {indexOfFirstItem + 1} to {Math.min(indexOfLastItem, filteredCategories.length)} of {filteredCategories.length} entries
                   </Text>
                   <HStack spacing="8px">
@@ -442,14 +442,14 @@ const LabCategoryMaster = () => {
                       borderColor="#EFEFEF"
                       color="#5f6b7a"
                       borderRadius="6px"
-                      fontSize="12px"
+                      fontSize="13px"
                       fontWeight="500"
                       _hover={{ bg: "#F1F1F1" }}
                       _disabled={{ opacity: 0.5, cursor: "not-allowed" }}
                     >
                       Previous
                     </Button>
-                    <Text fontSize="12px" px="4px" fontWeight="600" color="#161616">
+                    <Text fontSize="13px" px="4px" fontWeight="600" color="var(--hx-ink)">
                       Page {currentPage} of {totalPages}
                     </Text>
                     <Button 
@@ -462,7 +462,7 @@ const LabCategoryMaster = () => {
                       borderColor="#EFEFEF"
                       color="#5f6b7a"
                       borderRadius="6px"
-                      fontSize="12px"
+                      fontSize="13px"
                       fontWeight="500"
                       _hover={{ bg: "#F1F1F1" }}
                       _disabled={{ opacity: 0.5, cursor: "not-allowed" }}

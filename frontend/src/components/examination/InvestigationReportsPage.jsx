@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../utils/apiOrigin';
 // InvestigationReportsPage.js - WITH BOTH PDF AND ATTACHMENT LINKS
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
@@ -591,7 +592,7 @@ const generateProfessionalPDF = async (completedReports, patientInfo) => {
       const fileExtension = fileName.split('.').pop().toLowerCase();
       const fullFileUrl = report.result_file_url.startsWith('http') 
         ? report.result_file_url 
-        : `http://localhost:6100${report.result_file_url}`;
+        : `${API_ORIGIN}${report.result_file_url}`;
       
       // File info box
       pdf.setFillColor(255, 255, 240);
@@ -1158,7 +1159,7 @@ const ReportCard = ({ report, bg, borderColor, onViewAttachment }) => {
                   onClick={() => {
                     const fullUrl = report.result_file_url.startsWith('http') 
                       ? report.result_file_url 
-                      : `http://localhost:6100${report.result_file_url}`;
+                      : `${API_ORIGIN}${report.result_file_url}`;
                     window.open(fullUrl, '_blank');
                   }}
                 >
@@ -1269,7 +1270,7 @@ const ReportCard = ({ report, bg, borderColor, onViewAttachment }) => {
                                 onClick={() => {
                                   const fullUrl = report.result_file_url.startsWith('http') 
                                     ? report.result_file_url 
-                                    : `http://localhost:6100${report.result_file_url}`;
+                                    : `${API_ORIGIN}${report.result_file_url}`;
                                   window.open(fullUrl, '_blank');
                                 }}
                               >

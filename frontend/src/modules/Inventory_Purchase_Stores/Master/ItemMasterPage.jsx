@@ -255,7 +255,7 @@ const ItemMasterPage = () => {
                     m="auto"
                     mt="25vh"
                     textAlign="center"
-                    backdropFilter="blur(10px)"
+
                 >
                     <Box
                         bg="red.100"

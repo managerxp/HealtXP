@@ -503,11 +503,11 @@ const DrugIssuePage = () => {
                 {fulfillments.map((fulfillment) => (
                   <Card 
                     key={fulfillment.fulfillment_id} 
-                    borderLeft="6px solid"
+                    borderLeft="1px solid"
                     borderColor="blue.500"
                     boxShadow="lg"
                     borderRadius="xl"
-                    _hover={{ boxShadow: '2xl', transform: 'translateY(-2px)', transition: 'all 0.3s' }}
+                    _hover={{ boxShadow: '2xl', transition: 'all 0.3s' }}
                     transition="all 0.3s"
                   >
                     <CardBody p={6}>
@@ -676,11 +676,11 @@ const DrugIssuePage = () => {
                 {filteredHistory.map((issue) => (
                   <Card 
                     key={issue.issue_id}
-                    borderLeft="6px solid"
+                    borderLeft="1px solid"
                     borderColor="green.500"
                     boxShadow="md"
                     borderRadius="xl"
-                    _hover={{ boxShadow: 'lg', transform: 'translateY(-1px)', transition: 'all 0.2s' }}
+                    _hover={{ boxShadow: 'lg', transition: 'all 0.2s' }}
                     transition="all 0.2s"
                   >
                     <CardBody p={5}>

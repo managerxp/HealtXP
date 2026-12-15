@@ -1,6 +1,7 @@
 import pool from "../config/database.js";
 import jwt from "jsonwebtoken";
 import { generateUMR } from "../utils/generateUMR.js";
+import { NOTICE_VERSION } from "../services/privacy.js";
 
 export const createPublicPatient = async (req, res) => {
   const client = await pool.connect();
@@ -21,6 +22,9 @@ export const createPublicPatient = async (req, res) => {
       return res
         .status(400)
         .json({ message: "First name and last name are required" });
+    }
+    if (String(req.body.PrivacyConsent) !== "true") {
+      return res.status(400).json({ message: "Accept the privacy notice to register" });
     }
 
     // 1. Always create an address record (even if empty)
@@ -67,6 +71,10 @@ export const createPublicPatient = async (req, res) => {
     ];
     const patientResult = await client.query(patientQuery, patientValues);
     const patientId = patientResult.rows[0].patient_id;
+    await client.query(
+      "INSERT INTO consent_records (hospital_id, patient_id, purpose, granted, notice_version, given_by, channel) VALUES ($1, $2, $3, true, $4, $5, $6)",
+      [hospital_id, patientId, "care_and_records", NOTICE_VERSION, "patient", "self_registration"],
+    );
     await client.query("COMMIT");
     // Fetch the complete patient data
     const completePatientQuery = `

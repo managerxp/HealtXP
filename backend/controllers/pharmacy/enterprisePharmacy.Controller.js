@@ -1,4 +1,5 @@
 import pool from "../../config/database.js";
+import { normalizeTenders } from "../../utils/tenders.js";
 import {
   postPatientInvoiceVoucher,
   postPatientPaymentVoucher,
@@ -652,6 +653,13 @@ export const getPharmacyPrescriptions = async (req, res) => {
   }
 };
 
+// Units for the whole course, e.g. 1-0-1 for 5 days = 10. SOS and unknown patterns fall back to 1.
+const quantityFromDose = (med) => {
+  const f = String(med.frequency || '');
+  const perDay = /^\d+(-\d+)+$/.test(f) ? f.split('-').reduce((a, b) => a + Number(b), 0) : 0;
+  return perDay * (parseInt(med.duration, 10) || 0) || 1;
+};
+
 export const getPrescriptionStockAvailability = async (req, res) => {
   try {
     const { id } = req.params;
@@ -689,7 +697,7 @@ export const getPrescriptionStockAvailability = async (req, res) => {
     const availabilityResults = await Promise.all(
       medicines.map(async (med) => {
         const drugName = med.drug_name || med.medicine_name || '';
-        const requiredQty = parseInt(med.quantity || med.quantity_prescribed || 1, 10);
+        const requiredQty = parseInt(med.quantity || med.quantity_prescribed, 10) || quantityFromDose(med);
 
         // Find item details from item_master including is_issueable
         const itemRes = await pool.query(
@@ -1153,7 +1161,9 @@ export const executeMedicineDispensing = async (req, res) => {
 
       // If immediate payment collected at pharmacy counter
       let pharmacyPaymentRecord = null;
-      if (is_paid && payment_method) {
+      const pharmacyPaymentRecords = [];
+      const tenders = is_paid ? normalizeTenders(req.body, netAmount, { modeKey: "payment_method" }) : [];
+      for (const tender of tenders) {
         const pmtRes = await client.query(
           `INSERT INTO billing_payments (
             invoice_id, patient_id, visits_id, umr_no, hospital_id,
@@ -1165,14 +1175,15 @@ export const executeMedicineDispensing = async (req, res) => {
             visit_id || null,
             resolvedUmr,
             resolvedHospitalId,
-            netAmount,
-            payment_method,
+            tender.amount,
+            tender.mode,
             req.body.bank_account_id || null,
-            payment_reference || `DISP-${Date.now()}`,
+            tender.reference || payment_reference || `DISP-${Date.now()}`,
             resolvedPharmacistId,
           ]
         );
-        pharmacyPaymentRecord = pmtRes.rows[0];
+        pharmacyPaymentRecords.push(pmtRes.rows[0]);
+        pharmacyPaymentRecord = pharmacyPaymentRecord || pmtRes.rows[0];
       }
 
       // Accounting Integration: Auto-post Pharmacy Sales & Receipt Vouchers
@@ -1192,17 +1203,17 @@ export const executeMedicineDispensing = async (req, res) => {
         createdBy: resolvedPharmacistId,
       });
 
-      if (pharmacyPaymentRecord) {
+      for (const rec of pharmacyPaymentRecords) {
         await postPatientPaymentVoucher(client, {
           hospitalId: resolvedHospitalId,
-          paymentId: pharmacyPaymentRecord.id,
+          paymentId: rec.id,
           invoiceNumber: generatedInvoiceNumber,
           patientId: resolvedPatientId,
-          amount: netAmount,
-          paymentMode: payment_method,
+          amount: Number(rec.amount),
+          paymentMode: rec.payment_mode,
           bankAccountId: req.body.bank_account_id || null,
-          paymentReference: pharmacyPaymentRecord.payment_reference,
-          paymentDate: pharmacyPaymentRecord.received_at,
+          paymentReference: rec.payment_reference,
+          paymentDate: rec.received_at,
           sourceModule: "PHARMACY",
           createdBy: resolvedPharmacistId,
         });
@@ -1364,7 +1375,7 @@ export const executeMedicineDispensing = async (req, res) => {
   } catch (error) {
     await client.query("ROLLBACK");
     console.error("Error executing medicine dispensing:", error);
-    return res.status(500).json({
+    return res.status(error.statusCode || 500).json({
       success: false,
       message: "Dispensing failed: " + error.message,
       error: error.message,
@@ -1485,7 +1496,7 @@ export const getDispenseDetails = async (req, res) => {
         bi.invoice_number, bi.is_paid as invoice_paid,
         sm.store_name, sm.store_code,
         CONCAT(e.first_name, ' ', e.last_name) as pharmacist_name,
-        hi.hospital_name, hi.address as hospital_address, hi.contact_number as hospital_contact
+        hi.hospital_name, hi.address as hospital_address, hi.contact_number as hospital_contact, hi.drug_license_no
       FROM pharmacy_dispenses pd
       LEFT JOIN patients p ON p.patient_id = pd.patient_id
       LEFT JOIN communication c ON c.contact_id = p.contact_id

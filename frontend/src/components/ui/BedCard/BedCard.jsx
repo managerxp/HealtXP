@@ -7,7 +7,7 @@ const BedCard = ({ bed, onClick, isSelected = false, size = "md" }) => {
     sm: {
       padding: 2,
       iconSize: 12,
-      fontSize: "xs",
+      fontSize: "sm",
       badgeSize: "xs",
     },
     md: {
@@ -42,7 +42,7 @@ const BedCard = ({ bed, onClick, isSelected = false, size = "md" }) => {
         cursor="pointer"
         transition="all 0.2s"
         _hover={{
-          transform: "translateY(-2px)",
+          
           boxShadow: "md",
           borderColor: isSelected
             ? "blue.400"
@@ -144,7 +144,7 @@ const getIconColor = (status) => {
     Maintenance: "#DD6B20",
     Reserved: "#3182CE",
   };
-  return colors[status] || "#718096";
+  return colors[status] || "#556072";
 };
 
 export default BedCard;

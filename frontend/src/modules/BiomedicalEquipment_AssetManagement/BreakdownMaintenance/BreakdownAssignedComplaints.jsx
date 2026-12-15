@@ -286,7 +286,7 @@ const BreakdownAssignedComplaints = () => {
                             </Tag>
                             <HStack spacing={1}>
                               <FiClock size={12} />
-                              <Text fontSize="xs" color="gray.500">
+                              <Text fontSize="sm" color="gray.500">
                                 {new Date(c.reported_date).toLocaleDateString()}
                               </Text>
                             </HStack>
@@ -297,7 +297,7 @@ const BreakdownAssignedComplaints = () => {
                       <Td>
                         <VStack align="start" spacing={1}>
                           <Text fontWeight="500">{c.asset_name}</Text>
-                          <Text fontSize="xs" color="gray.500">
+                          <Text fontSize="sm" color="gray.500">
                             {c.asset_code}
                           </Text>
                         </VStack>
@@ -314,7 +314,7 @@ const BreakdownAssignedComplaints = () => {
                               ? "yellow"
                               : "green"
                           }
-                          fontSize="xs"
+                          fontSize="sm"
                           px={3}
                           py={1}
                           borderRadius="full"
@@ -329,7 +329,7 @@ const BreakdownAssignedComplaints = () => {
                           <Text fontSize="sm" fontWeight="500">
                             {getWaitTime(c.reported_date)}
                           </Text>
-                          <Text fontSize="xs" color="gray.500">
+                          <Text fontSize="sm" color="gray.500">
                             Since report
                           </Text>
                         </VStack>
@@ -346,7 +346,7 @@ const BreakdownAssignedComplaints = () => {
                               ? "green"
                               : "gray"
                           }
-                          fontSize="xs"
+                          fontSize="sm"
                           px={3}
                           py={1}
                           borderRadius="full"
@@ -426,7 +426,7 @@ const BreakdownAssignedComplaints = () => {
                 {/* Header Info */}
                 <SimpleGrid columns={2} spacing={4}>
                   <Box>
-                    <Text fontSize="xs" color="gray.500">Priority</Text>
+                    <Text fontSize="sm" color="gray.500">Priority</Text>
                     <Badge
                       colorScheme={
                         selectedComplaint.priority === "Critical"
@@ -444,7 +444,7 @@ const BreakdownAssignedComplaints = () => {
                     </Badge>
                   </Box>
                   <Box>
-                    <Text fontSize="xs" color="gray.500">Status</Text>
+                    <Text fontSize="sm" color="gray.500">Status</Text>
                     <Badge
                       colorScheme={
                         selectedComplaint.status === "Assigned"
@@ -494,8 +494,8 @@ const BreakdownAssignedComplaints = () => {
                         <Text fontSize="sm">
                           {selectedComplaint.building_name}
                         </Text>
-                        <Text fontSize="xs" color="gray.500">
-                          {selectedComplaint.floor_name} • {selectedComplaint.ward_name}
+                        <Text fontSize="sm" color="gray.500">
+                          {selectedComplaint.floor_name}, {selectedComplaint.ward_name}
                           <br />
                           Room: {selectedComplaint.room_name || "N/A"}
                         </Text>
@@ -552,7 +552,7 @@ const BreakdownAssignedComplaints = () => {
                       </Box>
                       <Box>
                         <Text fontSize="sm">Reported</Text>
-                        <Text fontSize="xs" color="gray.500">
+                        <Text fontSize="sm" color="gray.500">
                           {new Date(selectedComplaint.reported_date).toLocaleString()}
                         </Text>
                       </Box>
@@ -564,7 +564,7 @@ const BreakdownAssignedComplaints = () => {
                         </Box>
                         <Box>
                           <Text fontSize="sm">Assigned</Text>
-                          <Text fontSize="xs" color="gray.500">
+                          <Text fontSize="sm" color="gray.500">
                             {new Date(selectedComplaint.assigned_date).toLocaleString()}
                           </Text>
                         </Box>
@@ -637,7 +637,7 @@ const BreakdownAssignedComplaints = () => {
               <Box>
                 <Text fontSize="lg" fontWeight="600">Close Breakdown</Text>
                 <Text fontSize="sm" color="gray.500" fontWeight="normal">
-                  {selectedComplaint?.complaint_no} • {selectedComplaint?.asset_name}
+                  {selectedComplaint?.complaint_no}, {selectedComplaint?.asset_name}
                 </Text>
               </Box>
             </HStack>

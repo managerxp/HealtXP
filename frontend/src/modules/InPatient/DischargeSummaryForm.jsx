@@ -53,7 +53,7 @@ const DischargeSummaryForm = () => {
         admission_id: '',
         bed_id: '',
         admission_time: '',
-        discharge_date: new Date().toISOString().split('T')[0],
+        discharge_date: new Date().toLocaleDateString("en-CA"),
         discharge_time: new Date().toTimeString().slice(0, 5),
         discharge_type: '',
         length_of_stay_days: 0,

@@ -73,7 +73,7 @@ export default function FeedbackPage() {
   return (
     <Box
       minH="100vh"
-      bgGradient="linear(160deg, blue.50 0%, purple.50 40%, white 100%)"
+      bg="blue.50"
       py={{ base: 6, md: 8 }}
       px={{ base: 4, md: 6 }}
     >
@@ -85,7 +85,7 @@ export default function FeedbackPage() {
               w={16}
               h={16}
               rounded="full"
-              bgGradient="linear(135deg, blue.600, blue.400)"
+              bg="blue.600"
               align="center"
               justify="center"
               boxShadow="lg"
@@ -199,7 +199,7 @@ export default function FeedbackPage() {
                 color="blue.700"
                 w="100%"
               >
-                🏥 &nbsp;We hope to see you again at VGHIMS Hospital.
+                🏥 &nbsp;We hope to see you again at our hospital.
                 <br />
                 Take care and stay healthy!
               </Box>
@@ -207,8 +207,8 @@ export default function FeedbackPage() {
           )}
 
           {/* Footer */}
-          <Text fontSize="xs" color="gray.400" textAlign="center" pt={4}>
-            © VGHIMS Hospitals · Patient Feedback System
+          <Text fontSize="sm" color="gray.400" textAlign="center" pt={4}>
+            Patient Feedback, HealthXP
           </Text>
         </VStack>
       </Container>

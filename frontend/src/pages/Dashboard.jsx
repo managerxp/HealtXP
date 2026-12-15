@@ -120,6 +120,7 @@ const ComprehensiveDashboard = () => {
   const navigate = useNavigate();
 
   const isAdmin = role?.toLowerCase() === "admin" || role?.toLowerCase() === "super admin";
+  const isDoctor = String(role || "").toLowerCase().split(",").map((r) => r.trim()).includes("doctor");
 
   const [loading, setLoading] = useState(true);
   const [patientData, setPatientData] = useState(null);
@@ -336,7 +337,7 @@ const ComprehensiveDashboard = () => {
         ? `Dr. ${[a.doctor.first_name, a.doctor.last_name].filter(Boolean).join(" ")}`
         : a.department_name || a.doctor?.specialization || "Consultation";
       const dateRaw = a.appointment_date || a.scheduled_date || a.created_at;
-      const dateKey = dateRaw ? new Date(dateRaw).toISOString().slice(0, 10) : "";
+      const dateKey = dateRaw ? new Date(dateRaw).toLocaleDateString("en-CA") : "";
       const timeLabel =
         a.slot_time ||
         a.appointment_time ||
@@ -386,14 +387,12 @@ const ComprehensiveDashboard = () => {
   const showFinancialAnalytics = hasAccess("financial_billing");
 
   const primaryVisitsCount =
-    timeframe === "all"
-      ? patientData?.summary?.total_patients ?? 0
-      : patientData?.summary?.total_visits_today ??
+    patientData?.summary?.total_visits_today ??
         myClinicData?.stats?.total_visits ??
         0;
 
   const primaryVisitsLabel =
-    timeframe === "all" ? "Total registered patients" : "Visits & appointments today";
+    "Visits & appointments today";
 
   const latestVisit = todayVisitsList[0] || appointmentsList[0];
   const latestVisitName = latestVisit
@@ -406,8 +405,8 @@ const ComprehensiveDashboard = () => {
       <Flex className="hd-loading" justify="center" align="center" minH="56vh">
         <VStack spacing={3}>
           <Spinner size="lg" color="#111111" thickness="3px" />
-          <Text color="#969696" fontSize="13px" fontWeight="500">
-            Loading hospital intelligence...
+          <Text color="#6B6B75" fontSize="13px" fontWeight="500">
+            Loading dashboard...
           </Text>
         </VStack>
       </Flex>
@@ -421,18 +420,9 @@ const ComprehensiveDashboard = () => {
         <PageHeader
           greetingPrefix={getGreetingPrefix()}
           greetingName={user?.name || user?.role || "Administrator"}
-          subtitle={`${user?.hospital_name || "HealthXP Clinical Workspace"} · Have a great and productive day`}
+          subtitle={`${user?.hospital_name || "HealthXP Clinical Workspace"} · ${new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })}`}
           actions={
             <>
-              <FilterPills
-                value={timeframe}
-                onChange={setTimeframe}
-                options={[
-                  { value: "weekly", label: "Weekly" },
-                  { value: "monthly", label: "Monthly" },
-                  { value: "all", label: "All time" },
-                ]}
-              />
               <button
                 type="button"
                 className="hxp-circle-btn is-white"
@@ -484,7 +474,7 @@ const ComprehensiveDashboard = () => {
                 </strong>
                 <span
                   style={{
-                    fontSize: "11.5px",
+                    fontSize: "12px",
                     fontWeight: 600,
                     padding: "4px 10px",
                     borderRadius: "999px",
@@ -528,25 +518,22 @@ const ComprehensiveDashboard = () => {
           {/* Pastel Green Feature Card */}
           <FeatureCard
             tone="green"
-            icon={PenLine}
-            title="Write Prescription"
-            subtitle="Open outpatient consultation & clinical orders"
-            tag="CLINICAL"
-            to="/opd-consultation"
+            icon={isDoctor ? PenLine : CalendarDays}
+            title={isDoctor ? "Write Prescription" : "Book appointment"}
+            subtitle={isDoctor ? "Open outpatient consultation & clinical orders" : "Schedule a patient with a doctor"}
+            to={isDoctor ? "/opd-consultation" : "/appointments"}
           />
 
           {/* Lavender Feature Card */}
           <FeatureCard
             tone="lavender"
-            avatarName={latestVisitName || "Patient"}
-            icon={!latestVisitName ? Users : undefined}
+            icon={Users}
             title={latestVisitName || "Patient Directory"}
             subtitle={
               latestVisitName
                 ? "Continue active visit or review patient profile"
-                : `${patientData?.summary?.total_patients ?? 0} total patients in directory`
+                : "Find and open patient records"
             }
-            tag="DIRECTORY"
             to="/patients"
           />
         </section>
@@ -575,13 +562,6 @@ const ComprehensiveDashboard = () => {
               onClick={() => navigate("/employees")}
             />
             <MetricCard
-              icon={Activity}
-              label="Visits today"
-              value={patientData?.summary?.total_visits_today ?? "—"}
-              detail={`${patientData?.summary?.new_visits_today ?? 0} new visits`}
-              onClick={() => navigate("/active-visits")}
-            />
-            <MetricCard
               icon={DollarSign}
               label="Outstanding balance"
               value={billingData ? formatCurrency(billingData.summary?.total_unpaid_amount) : "—"}
@@ -596,6 +576,17 @@ const ComprehensiveDashboard = () => {
           <SurfacePanel
             title="Patient statistics"
             right={
+              <Flex gap="8px" wrap="wrap">
+              <FilterPills
+                subtle
+                value={timeframe}
+                onChange={setTimeframe}
+                options={[
+                  { value: "weekly", label: "Weekly" },
+                  { value: "monthly", label: "Monthly" },
+                  { value: "all", label: "All time" },
+                ]}
+              />
               <FilterPills
                 subtle
                 value={statTab}
@@ -606,6 +597,7 @@ const ComprehensiveDashboard = () => {
                   { value: "billing", label: "Billing" },
                 ]}
               />
+              </Flex>
             }
           >
             <div
@@ -624,7 +616,7 @@ const ComprehensiveDashboard = () => {
                     </strong>
                     <span
                       style={{
-                        fontSize: "11px",
+                        fontSize: "12px",
                         fontWeight: 600,
                         padding: "3px 9px",
                         borderRadius: "999px",
@@ -635,7 +627,7 @@ const ComprehensiveDashboard = () => {
                       {patientData?.summary?.new_visits_today ?? 0} new visits
                     </span>
                   </div>
-                  <div style={{ fontSize: "12.5px", color: "#969696", marginTop: "3px" }}>
+                  <div style={{ fontSize: "12.5px", color: "#6B6B75", marginTop: "3px" }}>
                     New patients today
                   </div>
                 </div>
@@ -663,7 +655,7 @@ const ComprehensiveDashboard = () => {
                       ))}
                     </div>
                   </div>
-                  <div style={{ fontSize: "12.5px", color: "#969696", marginTop: "3px" }}>
+                  <div style={{ fontSize: "12.5px", color: "#6B6B75", marginTop: "3px" }}>
                     {billingData ? "Invoices processed" : "Active staff"}
                   </div>
                 </div>
@@ -679,13 +671,13 @@ const ComprehensiveDashboard = () => {
                       <CartesianGrid strokeDasharray="3 3" stroke="#F0F0F3" vertical={false} />
                       <XAxis
                         dataKey="date"
-                        tick={{ fontSize: 11, fill: "#969696" }}
+                        tick={{ fontSize: 11, fill: "#6B6B75" }}
                         tickFormatter={formatDate}
                         axisLine={false}
                         tickLine={false}
                       />
                       <YAxis
-                        tick={{ fontSize: 11, fill: "#969696" }}
+                        tick={{ fontSize: 11, fill: "#6B6B75" }}
                         allowDecimals={false}
                         axisLine={false}
                         tickLine={false}
@@ -723,7 +715,7 @@ const ComprehensiveDashboard = () => {
                       height: "100%",
                       display: "grid",
                       placeItems: "center",
-                      color: "#969696",
+                      color: "#6B6B75",
                       fontSize: "13px",
                       background: "#F7F7F9",
                       borderRadius: "16px",
@@ -784,8 +776,8 @@ const ComprehensiveDashboard = () => {
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={myClinicChartData} margin={{ top: 5, right: 10, left: -15, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#F0F0F3" vertical={false} />
-                  <XAxis dataKey="name" tick={{ fontSize: 11, fill: "#969696" }} axisLine={false} tickLine={false} />
-                  <YAxis tick={{ fontSize: 11, fill: "#969696" }} allowDecimals={false} axisLine={false} tickLine={false} />
+                  <XAxis dataKey="name" tick={{ fontSize: 11, fill: "#6B6B75" }} axisLine={false} tickLine={false} />
+                  <YAxis tick={{ fontSize: 11, fill: "#6B6B75" }} allowDecimals={false} axisLine={false} tickLine={false} />
                   <RechartsTooltip content={<DarkChartTooltip />} cursor={{ fill: "#F7F7F9" }} />
                   <Bar dataKey="count" name="Patients" radius={[10, 10, 0, 0]} barSize={36} />
                 </BarChart>
@@ -830,7 +822,7 @@ const ComprehensiveDashboard = () => {
                     </PieChart>
                   </ResponsiveContainer>
                 ) : (
-                  <Text fontSize="12.5px" color="#969696">
+                  <Text fontSize="12.5px" color="#6B6B75">
                     No demographic data available
                   </Text>
                 )}
@@ -845,10 +837,10 @@ const ComprehensiveDashboard = () => {
                       <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "5px", fontSize: "12.5px" }}>
                         <span style={{ color: "#5C5C66", fontWeight: 500 }}>{age.name}</span>
                         <span style={{ color: "#161616", fontWeight: 700 }}>
-                          {age.count} <span style={{ color: "#969696", fontWeight: 500 }}>({age.percentage}%)</span>
+                          {age.count} <span style={{ color: "#6B6B75", fontWeight: 500 }}>({age.percentage}%)</span>
                         </span>
                       </div>
-                      <Progress
+                      <Progress aria-label={`Age group share: ${age.percentage}%`}
                         value={age.percentage}
                         size="sm"
                         bg="#F1F1F1"
@@ -858,7 +850,7 @@ const ComprehensiveDashboard = () => {
                     </div>
                   ))
                 ) : (
-                  <Text fontSize="12.5px" color="#969696">
+                  <Text fontSize="12.5px" color="#6B6B75">
                     No age distribution data available
                   </Text>
                 )}
@@ -875,14 +867,14 @@ const ComprehensiveDashboard = () => {
                       margin={{ top: 0, right: 10, left: 0, bottom: 0 }}
                     >
                       <CartesianGrid strokeDasharray="3 3" stroke="#F0F0F3" horizontal={false} />
-                      <XAxis type="number" tick={{ fontSize: 11, fill: "#969696" }} allowDecimals={false} axisLine={false} tickLine={false} />
+                      <XAxis type="number" tick={{ fontSize: 11, fill: "#6B6B75" }} allowDecimals={false} axisLine={false} tickLine={false} />
                       <YAxis dataKey="name" type="category" tick={{ fontSize: 11, fill: "#5C5C66" }} width={80} axisLine={false} tickLine={false} />
                       <RechartsTooltip content={<DarkChartTooltip />} cursor={{ fill: "#F7F7F9" }} />
                       <Bar dataKey="count" name="Patients" fill="#A39AF5" radius={[0, 8, 8, 0]} barSize={16} />
                     </BarChart>
                   </ResponsiveContainer>
                 ) : (
-                  <Text fontSize="12.5px" color="#969696">
+                  <Text fontSize="12.5px" color="#6B6B75">
                     No visit frequency data available
                   </Text>
                 )}
@@ -906,14 +898,14 @@ const ComprehensiveDashboard = () => {
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={empDeptData} margin={{ top: 5, right: 10, left: -15, bottom: 0 }}>
                       <CartesianGrid strokeDasharray="3 3" stroke="#F0F0F3" vertical={false} />
-                      <XAxis dataKey="name" tick={{ fontSize: 11, fill: "#969696" }} axisLine={false} tickLine={false} />
-                      <YAxis tick={{ fontSize: 11, fill: "#969696" }} allowDecimals={false} axisLine={false} tickLine={false} />
+                      <XAxis dataKey="name" tick={{ fontSize: 11, fill: "#6B6B75" }} axisLine={false} tickLine={false} />
+                      <YAxis tick={{ fontSize: 11, fill: "#6B6B75" }} allowDecimals={false} axisLine={false} tickLine={false} />
                       <RechartsTooltip content={<DarkChartTooltip />} cursor={{ fill: "#F7F7F9" }} />
                       <Bar dataKey="count" name="Staff" fill="#111111" radius={[8, 8, 0, 0]} barSize={28} />
                     </BarChart>
                   </ResponsiveContainer>
                 ) : (
-                  <Text fontSize="12.5px" color="#969696">
+                  <Text fontSize="12.5px" color="#6B6B75">
                     No workforce data available
                   </Text>
                 )}
@@ -930,10 +922,10 @@ const ComprehensiveDashboard = () => {
                           {r.role}
                         </span>
                         <span style={{ color: "#161616", fontWeight: 700 }}>
-                          {r.count} <span style={{ color: "#969696", fontWeight: 500 }}>({r.percentage}%)</span>
+                          {r.count} <span style={{ color: "#6B6B75", fontWeight: 500 }}>({r.percentage}%)</span>
                         </span>
                       </div>
-                      <Progress
+                      <Progress aria-label={`${r.role}: ${r.percentage}%`}
                         value={parseFloat(r.percentage)}
                         size="sm"
                         bg="#F1F1F1"
@@ -943,7 +935,7 @@ const ComprehensiveDashboard = () => {
                     </div>
                   ))
                 ) : (
-                  <Text fontSize="12.5px" color="#969696">
+                  <Text fontSize="12.5px" color="#6B6B75">
                     No role distribution data available
                   </Text>
                 )}
@@ -1021,13 +1013,13 @@ const ComprehensiveDashboard = () => {
                     <CartesianGrid strokeDasharray="3 3" stroke="#F0F0F3" vertical={false} />
                     <XAxis
                       dataKey="date"
-                      tick={{ fontSize: 11, fill: "#969696" }}
+                      tick={{ fontSize: 11, fill: "#6B6B75" }}
                       tickFormatter={formatDate}
                       axisLine={false}
                       tickLine={false}
                     />
                     <YAxis
-                      tick={{ fontSize: 11, fill: "#969696" }}
+                      tick={{ fontSize: 11, fill: "#6B6B75" }}
                       tickFormatter={(val) => `₹${val > 999 ? `${(val / 1000).toFixed(0)}k` : val}`}
                       axisLine={false}
                       tickLine={false}
@@ -1081,7 +1073,7 @@ const ComprehensiveDashboard = () => {
                     </PieChart>
                   </ResponsiveContainer>
                 ) : (
-                  <Text fontSize="12.5px" color="#969696">
+                  <Text fontSize="12.5px" color="#6B6B75">
                     No payment mode breakdown available
                   </Text>
                 )}
@@ -1108,7 +1100,7 @@ const ComprehensiveDashboard = () => {
                         <tr key={d.discount_id}>
                           <td>
                             <div style={{ fontWeight: 600 }}>{d.discount_code}</div>
-                            <div style={{ fontSize: "11.5px", color: "#969696" }}>{d.discount_name}</div>
+                            <div style={{ fontSize: "12px", color: "#6B6B75" }}>{d.discount_name}</div>
                           </td>
                           <td>
                             <StatusBadge label={`${d.discount_value}% OFF`} tone="lavender" />
@@ -1130,7 +1122,6 @@ const ComprehensiveDashboard = () => {
         footer={
           <FeatureCard
             tone="cream"
-            tag="CLINICAL TRACKER"
             title="Operations & follow-up queue"
             subtitle={`${billingData?.summary?.unpaid_invoices ?? 0} unpaid invoices · ${
               todayVisitsList.length
@@ -1208,11 +1199,10 @@ const ComprehensiveDashboard = () => {
                 >
                   <span
                     style={{
-                      fontSize: "10.5px",
+                      fontSize: "12px",
                       fontWeight: 600,
-                      color: isSelected ? "#161616" : "#969696",
-                      textTransform: "uppercase",
-                    }}
+                      color: isSelected ? "#161616" : "#6B6B75",
+                      }}
                   >
                     {day.toLocaleDateString(undefined, { weekday: "short" }).slice(0, 2)}
                   </span>
@@ -1312,8 +1302,8 @@ const ComprehensiveDashboard = () => {
                       </div>
                       <div
                         style={{
-                          fontSize: "11.5px",
-                          color: "#969696",
+                          fontSize: "12px",
+                          color: "#6B6B75",
                           overflow: "hidden",
                           textOverflow: "ellipsis",
                           whiteSpace: "nowrap",
@@ -1331,7 +1321,7 @@ const ComprehensiveDashboard = () => {
                         borderRadius: "999px",
                         background: "#FFFFFF",
                         border: "1px solid #EFEFEF",
-                        fontSize: "11px",
+                        fontSize: "12px",
                         fontWeight: 600,
                         color: "#161616",
                       }}
@@ -1363,10 +1353,13 @@ const ComprehensiveDashboard = () => {
                 background: "#F7F7F9",
                 textAlign: "center",
                 fontSize: "12.5px",
-                color: "#969696",
+                color: "#6B6B75",
               }}
             >
-              No appointments scheduled for this date.
+              No appointments on this day.{" "}
+              <Link to="/appointments" style={{ color: "#4A3FD1", fontWeight: 600, textDecoration: "underline" }}>
+                Book an appointment
+              </Link>
             </div>
           )}
         </div>

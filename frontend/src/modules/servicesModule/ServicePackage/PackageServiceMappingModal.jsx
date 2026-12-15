@@ -317,7 +317,7 @@ const PackageServiceMappingModal = ({
                 p={4}
                 borderRadius="lg"
                 mb={6}
-                borderLeft="4px solid"
+                borderLeft="1px solid"
                 borderLeftColor="blue.500"
               >
                 {/* Package Info */}
@@ -417,7 +417,7 @@ const PackageServiceMappingModal = ({
                         <NumberInputField placeholder="Package price" />
                       </NumberInput>
                       {selectedServiceId && (
-                        <Text fontSize="xs" color="gray.500" mt={1}>
+                        <Text fontSize="sm" color="gray.500" mt={1}>
                           Base Price:{" "}
                           {formatCurrency(
                             getSelectedService()?.base_price || 0
@@ -805,11 +805,11 @@ const PackageServiceMappingModal = ({
           <Flex justify="space-between" width="100%" align="center">
             <Box>
               <Text fontSize="sm" color="gray.600">
-                {mappedServices.length} services mapped • Total Value:{" "}
+                {mappedServices.length} services mapped, Total Value:{" "}
                 <strong>{formatCurrency(totals.totalPackageValue)}</strong>
               </Text>
               {mappedServices.length > 0 && (
-                <Text fontSize="xs" color="green.600">
+                <Text fontSize="sm" color="green.600">
                   Savings: {formatCurrency(totals.discountAmount)} (
                   {totals.discountPercentage.toFixed(1)}%)
                 </Text>

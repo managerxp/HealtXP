@@ -344,7 +344,7 @@ const NeurologyForm = () => {
         <Container maxW="container.xl" py={6} px={{ base: 2, md: 4 }}>
             <VStack spacing={6} align="stretch">
                 {/* Header */}
-                <Box textAlign="left" bg="gray.50" p={6} borderRadius="lg" borderLeft="5px solid" borderLeftColor="medical.600">
+                <Box textAlign="left" bg="gray.50" p={6} borderRadius="lg" borderLeft="1px solid" borderLeftColor="medical.600">
                     <Heading color="medical.700" mb={2} fontSize={{ base: "2xl", md: "3xl" }}>
                         Neurology Patient Encounter Form
                     </Heading>

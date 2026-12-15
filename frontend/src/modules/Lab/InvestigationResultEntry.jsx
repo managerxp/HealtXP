@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../utils/apiOrigin';
 import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import {
@@ -508,7 +509,7 @@ const InvestigationResultEntry = () => {
         return (
           <Box mt={3} position="relative">
             <Image
-              src={`http://localhost:6100${resultData.result_file_url}`}
+              src={`${API_ORIGIN}${resultData.result_file_url}`}
               alt="Result preview"
               maxH="200px"
               borderRadius="md"
@@ -524,7 +525,7 @@ const InvestigationResultEntry = () => {
               mt={2}
               colorScheme="blue"
               variant="outline"
-              onClick={() => window.open(`http://localhost:6100${resultData.result_file_url}`, '_blank')}
+              onClick={() => window.open(`${API_ORIGIN}${resultData.result_file_url}`, '_blank')}
             >
               Open Image in New Tab
             </Button>
@@ -542,7 +543,7 @@ const InvestigationResultEntry = () => {
               mt={2}
               colorScheme="blue"
               variant="outline"
-              onClick={() => window.open(`http://localhost:6100${resultData.result_file_url}`, '_blank')}
+              onClick={() => window.open(`${API_ORIGIN}${resultData.result_file_url}`, '_blank')}
             >
               View Document
             </Button>
@@ -844,7 +845,7 @@ const InvestigationResultEntry = () => {
           mb={8} 
           border="1px solid" 
           borderColor="blue.100"
-          bg="linear-gradient(135deg, #f0f9ff 0%, #e6f7ff 100%)"
+          bg="var(--hx-accent-soft)"
         >
           <CardBody p={6}>
             <SimpleGrid columns={{ base: 1, md: 3 }} spacing={6}>
@@ -1087,10 +1088,10 @@ const InvestigationResultEntry = () => {
                                 )}
                                 
                                 <HStack justify="space-between" mt={2}>
-                                  <Text fontSize="xs" color="gray.500">
+                                  <Text fontSize="sm" color="gray.500">
                                     Unit: {param.unit}
                                   </Text>
-                                  <Text fontSize="xs" color="gray.500">
+                                  <Text fontSize="sm" color="gray.500">
                                     Ref: {param.min_range} - {param.max_range}
                                   </Text>
                                 </HStack>
@@ -1197,7 +1198,7 @@ const InvestigationResultEntry = () => {
                           
                           {resultData.file && (
                             <Text fontSize="sm" color="gray.600" mb={3}>
-                              {resultData.file.name} • {(resultData.file.size / 1024 / 1024).toFixed(2)} MB
+                              {resultData.file.name}, {(resultData.file.size / 1024 / 1024).toFixed(2)} MB
                             </Text>
                           )}
 

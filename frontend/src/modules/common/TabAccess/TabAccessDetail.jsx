@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../../utils/apiOrigin';
 import React, { useState, useEffect, useRef } from "react";
 import {
   Box,
@@ -49,7 +50,7 @@ import axios from "axios";
 import { format } from "date-fns";
 import { useAuth } from "../../../context/AuthContext";
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:6100/api";
+const API_BASE_URL = import.meta.env.VITE_API_URL || `${API_ORIGIN}/api`;
 
 const TabAccessDetail = ({ isEdit: isEditProp = false }) => {
   const { id } = useParams();
@@ -299,7 +300,7 @@ const TabAccessDetail = ({ isEdit: isEditProp = false }) => {
           <CardBody>
             <VStack align="stretch" spacing={4}>
               <Box>
-                <Text fontSize="xs" fontWeight="bold" color="gray.500" textTransform="uppercase">
+                <Text fontSize="sm" fontWeight="bold" color="gray.500">
                   Full Name
                 </Text>
                 <Text fontSize="md" fontWeight="semibold" color="gray.800">
@@ -309,7 +310,7 @@ const TabAccessDetail = ({ isEdit: isEditProp = false }) => {
 
               <SimpleGrid columns={2} spacing={4}>
                 <Box>
-                  <Text fontSize="xs" fontWeight="bold" color="gray.500" textTransform="uppercase">
+                  <Text fontSize="sm" fontWeight="bold" color="gray.500">
                     Employee ID
                   </Text>
                   <Tag colorScheme="blue" size="md">
@@ -317,7 +318,7 @@ const TabAccessDetail = ({ isEdit: isEditProp = false }) => {
                   </Tag>
                 </Box>
                 <Box>
-                  <Text fontSize="xs" fontWeight="bold" color="gray.500" textTransform="uppercase">
+                  <Text fontSize="sm" fontWeight="bold" color="gray.500">
                     Role
                   </Text>
                   <Badge colorScheme="purple" fontSize="sm" px={2} py={0.5} borderRadius="md">
@@ -328,7 +329,7 @@ const TabAccessDetail = ({ isEdit: isEditProp = false }) => {
 
               {record.employee_department && (
                 <Box>
-                  <Text fontSize="xs" fontWeight="bold" color="gray.500" textTransform="uppercase">
+                  <Text fontSize="sm" fontWeight="bold" color="gray.500">
                     Department
                   </Text>
                   <Text fontSize="sm" color="gray.700">
@@ -362,7 +363,7 @@ const TabAccessDetail = ({ isEdit: isEditProp = false }) => {
           <CardBody>
             <VStack align="stretch" spacing={4}>
               <Box>
-                <Text fontSize="xs" fontWeight="bold" color="gray.500" textTransform="uppercase">
+                <Text fontSize="sm" fontWeight="bold" color="gray.500">
                   Tab Name
                 </Text>
                 <Text fontSize="md" fontWeight="semibold" color="gray.800">
@@ -372,7 +373,7 @@ const TabAccessDetail = ({ isEdit: isEditProp = false }) => {
 
               <SimpleGrid columns={2} spacing={4}>
                 <Box>
-                  <Text fontSize="xs" fontWeight="bold" color="gray.500" textTransform="uppercase">
+                  <Text fontSize="sm" fontWeight="bold" color="gray.500">
                     Tab Code
                   </Text>
                   <Tag colorScheme="teal" size="md">
@@ -380,7 +381,7 @@ const TabAccessDetail = ({ isEdit: isEditProp = false }) => {
                   </Tag>
                 </Box>
                 <Box>
-                  <Text fontSize="xs" fontWeight="bold" color="gray.500" textTransform="uppercase">
+                  <Text fontSize="sm" fontWeight="bold" color="gray.500">
                     Section
                   </Text>
                   <Badge colorScheme="cyan" fontSize="sm" px={2} py={0.5} borderRadius="md">
@@ -391,7 +392,7 @@ const TabAccessDetail = ({ isEdit: isEditProp = false }) => {
 
               {record.tab_routes && (
                 <Box>
-                  <Text fontSize="xs" fontWeight="bold" color="gray.500" textTransform="uppercase">
+                  <Text fontSize="sm" fontWeight="bold" color="gray.500">
                     Application Route
                   </Text>
                   <Text fontSize="sm" fontFamily="monospace" bg="gray.50" p={2} borderRadius="md" color="teal.700">
@@ -446,7 +447,7 @@ const TabAccessDetail = ({ isEdit: isEditProp = false }) => {
                   )}
                 </FormControl>
                 {isEditMode && (
-                  <Text fontSize="xs" color="gray.500" mt={1}>
+                  <Text fontSize="sm" color="gray.500" mt={1}>
                     {isActive ? "Employee can view this tab" : "Access disabled for this tab"}
                   </Text>
                 )}
@@ -514,7 +515,7 @@ const TabAccessDetail = ({ isEdit: isEditProp = false }) => {
               Are you sure you want to revoke access to{" "}
               <b>{record.tab_name} ({record.tab_code})</b> for employee{" "}
               <b>{record.employee_name || record.emp_id}</b>?
-              <Text fontSize="xs" color="gray.500" mt={2}>
+              <Text fontSize="sm" color="gray.500" mt={2}>
                 This tab will immediately be hidden from the employee's sidebar navigation.
               </Text>
             </AlertDialogBody>

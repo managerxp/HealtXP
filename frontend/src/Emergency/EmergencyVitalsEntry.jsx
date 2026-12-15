@@ -333,7 +333,7 @@ const EmergencyPatientList = () => {
                 <HStack spacing={2}>
                   <FiUser />
                   <Text>Active Patients</Text>
-                  <Badge colorScheme="blue" borderRadius="full" fontSize="xs">
+                  <Badge colorScheme="blue" borderRadius="full" fontSize="sm">
                     {patients.length}
                   </Badge>
                 </HStack>
@@ -342,7 +342,7 @@ const EmergencyPatientList = () => {
                 <HStack spacing={2}>
                   <FiActivity />
                   <Text>Recorded Vital Signs</Text>
-                  <Badge colorScheme="green" borderRadius="full" fontSize="xs">
+                  <Badge colorScheme="green" borderRadius="full" fontSize="sm">
                     {recordedVitals.length}
                   </Badge>
                 </HStack>
@@ -483,7 +483,7 @@ const EmergencyPatientList = () => {
                                           ID: EMG-{patient.emergency_id.toString().padStart(4, '0')}
                                         </Text>
                                         <Text fontSize="sm" color="gray.600">
-                                          {patient.age}y • {patient.gender}
+                                          {patient.age}y, {patient.gender}
                                         </Text>
                                       </Box>
                                     </HStack>
@@ -493,7 +493,7 @@ const EmergencyPatientList = () => {
                                     <VStack align="start" spacing={1}>
                                       <Badge
                                         colorScheme={getEmergencyColor(patient.emergency_type)}
-                                        fontSize="xs"
+                                        fontSize="sm"
                                         px={2}
                                         py={1}
                                       >
@@ -507,7 +507,7 @@ const EmergencyPatientList = () => {
                                       </Text>
                                       <Badge
                                         colorScheme={priority.color}
-                                        fontSize="xs"
+                                        fontSize="sm"
                                         px={2}
                                         py={1}
                                       >
@@ -549,7 +549,7 @@ const EmergencyPatientList = () => {
                                     >
                                       {patient.status || 'Active'}
                                     </Badge>
-                                    <Text fontSize="xs" color="gray.500" mt={1}>
+                                    <Text fontSize="sm" color="gray.500" mt={1}>
                                       Vitals: {patient.vitals_status ? '✓ Recorded' : '⨯ Pending'}
                                     </Text>
                                   </Td>
@@ -638,12 +638,12 @@ const EmergencyPatientList = () => {
                                         ID: EMG-{vital.emergency_id.toString().padStart(4, '0')}
                                       </Text>
                                       <Text fontSize="sm" color="gray.600">
-                                        {vital.age}y • {vital.gender}
+                                        {vital.age}y, {vital.gender}
                                       </Text>
                                       <Badge
                                         colorScheme="gray"
                                         variant="subtle"
-                                        fontSize="xs"
+                                        fontSize="sm"
                                         px={2}
                                         py={1}
                                       >
@@ -716,7 +716,7 @@ const EmergencyPatientList = () => {
                                       <Text color="gray.600">
                                         {new Date(vital.recorded_at).toLocaleDateString()}
                                       </Text>
-                                      <Text color="gray.500" fontSize="xs">
+                                      <Text color="gray.500" fontSize="sm">
                                         Recorded by: Staff #{vital.recorded_by}
                                       </Text>
                                     </VStack>

@@ -1,10 +1,9 @@
+import "./utils/authFetch.js"; // must run before any request
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { ChakraProvider } from "@chakra-ui/react";
 import { ThemeProvider } from "@mui/material/styles";
 import "./index.css";
 import "./theme/tokens.css";
-import theme from "./theme/theme";
 import { myTheme } from "./utils/MuiTheme";
 import App from "./App.jsx";
 
@@ -19,10 +18,8 @@ if (typeof window !== "undefined" && "serviceWorker" in navigator) {
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <ChakraProvider theme={theme}>
-      <ThemeProvider theme={myTheme}>
-        <App />
-      </ThemeProvider>
-    </ChakraProvider>
+    <ThemeProvider theme={myTheme}>
+      <App />
+    </ThemeProvider>
   </React.StrictMode>
 );

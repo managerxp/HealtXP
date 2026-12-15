@@ -342,7 +342,7 @@ const LeaveApplication = () => {
               <Stat>
                 <StatLabel fontWeight="semibold">Loss of Pay (LOP)</StatLabel>
                 <StatNumber color="red.500">—</StatNumber>
-                <StatHelpText>No balance limit · salary deducted</StatHelpText>
+                <StatHelpText>No balance limit, salary deducted</StatHelpText>
               </Stat>
             </Grid>
           </CardBody>
@@ -441,7 +441,7 @@ const LeaveApplication = () => {
                         name="start_date"
                         value={formData.start_date}
                         onChange={handleInputChange}
-                        min={new Date().toISOString().split("T")[0]}
+                        min={new Date().toLocaleDateString("en-CA")}
                       />
                     </FormControl>
                     <FormControl isRequired>
@@ -451,7 +451,7 @@ const LeaveApplication = () => {
                         name="end_date"
                         value={formData.end_date}
                         onChange={handleInputChange}
-                        min={formData.start_date || new Date().toISOString().split("T")[0]}
+                        min={formData.start_date || new Date().toLocaleDateString("en-CA")}
                       />
                     </FormControl>
                   </Grid>

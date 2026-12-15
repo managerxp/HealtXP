@@ -290,7 +290,7 @@ export const getVitalSignById = async (req, res) => {
         er.gender,
         er.arrival_mode,
         er.emergency_type,
-        emp.name as recorded_by_name,
+        CONCAT_WS(' ', emp.first_name, emp.last_name) as recorded_by_name,
         emp.role as recorded_by_role
       FROM emergency_vital_signs vs
       LEFT JOIN emergency_registrations er ON vs.emergency_id = er.emergency_id
@@ -355,7 +355,7 @@ export const getVitalSignsByEmergencyId = async (req, res) => {
         vs.remarks,
         vs.recorded_at,
         vs.recorded_by,
-        emp.name as recorded_by_name,
+        CONCAT_WS(' ', emp.first_name, emp.last_name) as recorded_by_name,
         emp.role as recorded_by_role
       FROM emergency_vital_signs vs
       LEFT JOIN employees emp ON vs.recorded_by = emp.employee_id

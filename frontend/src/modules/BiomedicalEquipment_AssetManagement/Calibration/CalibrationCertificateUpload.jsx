@@ -471,7 +471,7 @@ const CalibrationCertificateUpload = () => {
               <VStack align="start" spacing={0}>
                 <Heading size="md">Calibration Records</Heading>
                 <Text fontSize="sm" color="gray.600">
-                  {stats.total} records • {stats.pending} require attention
+                  {stats.total} records, {stats.pending} require attention
                 </Text>
               </VStack>
             </HStack>
@@ -524,10 +524,10 @@ const CalibrationCertificateUpload = () => {
                             <Box>
                               <Text fontWeight="bold" fontSize="md">{c.asset_name}</Text>
                               <Text fontSize="sm" color="gray.600">
-                                {c.asset_code} • {c.model}
+                                {c.asset_code}, {c.model}
                               </Text>
                               {c.serial_number && (
-                                <Text fontSize="xs" color="gray.500">
+                                <Text fontSize="sm" color="gray.500">
                                   SN: {c.serial_number}
                                 </Text>
                               )}
@@ -640,7 +640,7 @@ const CalibrationCertificateUpload = () => {
         size="md"
         isCentered
       >
-        <ModalOverlay backdropFilter="blur(4px)" bg="blackAlpha.300" />
+        <ModalOverlay bg="blackAlpha.300" />
         <ModalContent borderRadius="2xl" overflow="hidden">
           <ModalHeader bg="red.600" color="white" py={4}>
             <HStack spacing={3}>
@@ -719,7 +719,7 @@ const CalibrationCertificateUpload = () => {
         size="xl"
         isCentered
       >
-        <ModalOverlay backdropFilter="blur(4px)" bg="blackAlpha.300" />
+        <ModalOverlay bg="blackAlpha.300" />
         <ModalContent borderRadius="2xl" overflow="hidden" mx={4}>
           <ModalHeader bg="blue.600" color="white" py={4}>
             <HStack spacing={3}>
@@ -746,23 +746,23 @@ const CalibrationCertificateUpload = () => {
                     </HStack>
                     <SimpleGrid columns={2} spacing={4} width="100%">
                       <Box>
-                        <Text fontSize="xs" color="gray.600" fontWeight="medium">Asset Name</Text>
+                        <Text fontSize="sm" color="gray.600" fontWeight="medium">Asset Name</Text>
                         <Text fontWeight="semibold" fontSize="lg">{selectedCalibration?.asset_name}</Text>
                       </Box>
                       <Box>
-                        <Text fontSize="xs" color="gray.600" fontWeight="medium">Calibration Date</Text>
+                        <Text fontSize="sm" color="gray.600" fontWeight="medium">Calibration Date</Text>
                         <Text fontWeight="semibold" fontSize="lg">
                           {formatDate(selectedCalibration?.calibration_date)}
                         </Text>
                       </Box>
                       {selectedCalibration?.asset_code && (
                         <Box>
-                          <Text fontSize="xs" color="gray.600" fontWeight="medium">Asset Code</Text>
+                          <Text fontSize="sm" color="gray.600" fontWeight="medium">Asset Code</Text>
                           <Text fontWeight="semibold">{selectedCalibration.asset_code}</Text>
                         </Box>
                       )}
                       <Box>
-                        <Text fontSize="xs" color="gray.600" fontWeight="medium">Next Due Date</Text>
+                        <Text fontSize="sm" color="gray.600" fontWeight="medium">Next Due Date</Text>
                         <Text fontWeight="semibold" color="blue.600">
                           {formatDate(selectedCalibration?.next_calibration_date)}
                         </Text>
@@ -900,7 +900,7 @@ const CalibrationCertificateUpload = () => {
         size="6xl"
         isCentered
       >
-        <ModalOverlay backdropFilter="blur(4px)" bg="blackAlpha.300" />
+        <ModalOverlay bg="blackAlpha.300" />
         <ModalContent borderRadius="2xl" maxW="90vw" maxH="90vh">
           <ModalHeader bg="blue.600" color="white" py={4}>
             <HStack spacing={3} justify="space-between" width="100%">
@@ -911,7 +911,7 @@ const CalibrationCertificateUpload = () => {
                 <VStack align="start" spacing={0}>
                   <Text fontSize="lg" fontWeight="bold">Certificate Preview</Text>
                   <Text fontSize="sm" color="blue.100">
-                    {selectedCertificate?.asset_name} • {formatDate(selectedCertificate?.calibration_date)}
+                    {selectedCertificate?.asset_name}, {formatDate(selectedCertificate?.calibration_date)}
                   </Text>
                 </VStack>
               </HStack>
@@ -988,7 +988,7 @@ const CalibrationCertificateUpload = () => {
                     </Avatar>
                     <Box>
                       <Text fontSize="sm" fontWeight="medium">{selectedCertificate.asset_name}</Text>
-                      <Text fontSize="xs" color="gray.600">
+                      <Text fontSize="sm" color="gray.600">
                         Uploaded on {formatDate(selectedCertificate?.uploadedAt)}
                       </Text>
                     </Box>

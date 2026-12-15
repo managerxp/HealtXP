@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../../utils/apiOrigin';
 import React, { useEffect, useState } from "react";
 import { employeeAPI } from "../../../utils/api";
 import {
@@ -128,7 +129,7 @@ function Employees() {
     if (emp.photo_url) {
       const src = emp.photo_url.startsWith("http")
         ? emp.photo_url
-        : `http://localhost:6100${emp.photo_url}`;
+        : `${API_ORIGIN}${emp.photo_url}`;
       return (
         <Avatar
           size="sm"
@@ -139,7 +140,7 @@ function Employees() {
         />
       );
     }
-    const colors = ["#111111", "#166534", "#4A3FD1", "#ea580c", "#dc2626"];
+    const colors = ["#111111", "#166534", "#4A3FD1", "#C2410C", "#B91C1C"];
     const color = colors[(emp.employee_id || 0) % colors.length];
     return (
       <Avatar
@@ -264,7 +265,7 @@ function Employees() {
               "@keyframes spin": { to: { transform: "rotate(360deg)" } },
             }}
           />
-          <Text fontSize="12px" color="#969696">
+          <Text fontSize="13px" color="var(--hx-muted)">
             Loading employee directory…
           </Text>
         </VStack>
@@ -287,7 +288,7 @@ function Employees() {
               "@keyframes spin": { to: { transform: "rotate(360deg)" } },
             }}
           />
-          <Text fontSize="12px" color="#969696">
+          <Text fontSize="13px" color="var(--hx-muted)">
             Loading employee details…
           </Text>
         </VStack>
@@ -360,12 +361,12 @@ function Employees() {
               align="center"
               h="20px"
             >
-              <Text fontSize="11px" fontWeight="600" color="#111111">
+              <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                 {employees.length}
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#969696">
+          <Text fontSize="13px" color="var(--hx-muted)">
             Manage and view all doctors, nurses, administrative, and clinical staff
           </Text>
         </Box>
@@ -379,9 +380,9 @@ function Employees() {
           h="32px"
           px="14px"
           borderRadius="6px"
-          fontSize="12px"
+          fontSize="13px"
           fontWeight="500"
-          leftIcon={<FaPlus fontSize="10px" />}
+          leftIcon={<FaPlus fontSize="13px" />}
           _hover={{ bg: "#262629" }}
           _active={{ bg: "#111111" }}
           transition="background 0.1s"
@@ -401,7 +402,7 @@ function Employees() {
         px="14px"
         py="10px"
       >
-        <Text fontSize="12px" color="#b0b8c4" flexShrink={0}>
+        <Text fontSize="13px" color="var(--hx-placeholder)" flexShrink={0}>
           ⌕
         </Text>
         <Input
@@ -409,7 +410,7 @@ function Employees() {
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           variant="unstyled"
-          fontSize="12.5px"
+          fontSize="14px"
           color="#161616"
           _placeholder={{ color: "#b0b8c4" }}
           flex="1"
@@ -422,8 +423,8 @@ function Employees() {
             h="16px"
             borderRadius="4px"
             bg="#EFEFEF"
-            color="#969696"
-            fontSize="10px"
+            color="#6B6B75"
+            fontSize="13px"
             fontWeight="700"
             display="flex"
             alignItems="center"
@@ -445,11 +446,11 @@ function Employees() {
         {departmentsList.length > 0 && (
           <>
             <Box flexShrink={0}>
-              <Select
+              <Select aria-label="Filter by department"
                 size="sm"
                 value={departmentFilter}
                 onChange={(e) => setDepartmentFilter(e.target.value)}
-                fontSize="12px"
+                fontSize="13px"
                 color="#161616"
                 borderRadius="6px"
                 borderColor="#EFEFEF"
@@ -471,8 +472,8 @@ function Employees() {
         )}
 
         <Text
-          fontSize="11px"
-          color="#969696"
+          fontSize="13px"
+          color="#6B6B75"
           flexShrink={0}
           whiteSpace="nowrap"
         >
@@ -494,61 +495,61 @@ function Employees() {
                 <Th
                   py="10px"
                   pl="16px"
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Employee
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Department & Role
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Contact
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Qualifications
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Registered
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                   w="100px"
                   textAlign="center"
@@ -579,15 +580,15 @@ function Employees() {
                         {getEmployeeAvatar(emp)}
                         <Box>
                           <Text
-                            fontSize="12.5px"
+                            fontSize="14px"
                             fontWeight="500"
                             color="#161616"
                             lineHeight="1.3"
                           >
                             {emp.first_name} {emp.last_name}
                           </Text>
-                          <Text fontSize="11px" color="#969696" lineHeight="1.3">
-                            {emp.designation || emp.role || "Staff"} • ID #{emp.employee_id}
+                          <Text fontSize="13px" color="var(--hx-muted)" lineHeight="1.3">
+                            {emp.designation || emp.role || "Staff"}, ID #{emp.employee_id}
                           </Text>
                         </Box>
                       </HStack>
@@ -612,7 +613,7 @@ function Employees() {
                           bg={isDoctor ? "#111111" : "#4A3FD1"}
                         />
                         <Text
-                          fontSize="11px"
+                          fontSize="13px"
                           fontWeight="500"
                           color={isDoctor ? "#111111" : "#4A3FD1"}
                         >
@@ -620,7 +621,7 @@ function Employees() {
                         </Text>
                       </Flex>
                       {emp.specialization && (
-                        <Text fontSize="10.5px" color="#969696" noOfLines={1}>
+                        <Text fontSize="13px" color="var(--hx-muted)" noOfLines={1}>
                           {emp.specialization}
                         </Text>
                       )}
@@ -632,7 +633,7 @@ function Employees() {
                         {emp.phone_number && (
                           <HStack spacing="5px">
                             <Box w="3px" h="3px" borderRadius="50%" bg="#bdc3c7" flexShrink={0} />
-                            <Text fontSize="11.5px" color="#5f6b7a" noOfLines={1}>
+                            <Text fontSize="13px" color="var(--hx-ink-2)" noOfLines={1}>
                               {emp.phone_number}
                             </Text>
                           </HStack>
@@ -640,26 +641,26 @@ function Employees() {
                         {emp.email_id && (
                           <HStack spacing="5px">
                             <Box w="3px" h="3px" borderRadius="50%" bg="#bdc3c7" flexShrink={0} />
-                            <Text fontSize="11.5px" color="#5f6b7a" noOfLines={1}>
+                            <Text fontSize="13px" color="var(--hx-ink-2)" noOfLines={1}>
                               {emp.email_id}
                             </Text>
                           </HStack>
                         )}
                         {!emp.phone_number && !emp.email_id && (
-                          <Text fontSize="11px" color="#b0b8c4">—</Text>
+                          <Text fontSize="13px" color="var(--hx-placeholder)">—</Text>
                         )}
                       </VStack>
                     </Td>
 
                     {/* Qualifications & Experience */}
                     <Td py="10px">
-                      <Text fontSize="12px" color="#161616" lineHeight="1.3">
+                      <Text fontSize="13px" color="var(--hx-ink)" lineHeight="1.3">
                         {emp.experience_years !== undefined && emp.experience_years !== null
                           ? `${emp.experience_years} yrs exp`
                           : "Fresher"}
                       </Text>
                       {emp.qualification && (
-                        <Text fontSize="11px" color="#969696" lineHeight="1.3" noOfLines={1}>
+                        <Text fontSize="13px" color="var(--hx-muted)" lineHeight="1.3" noOfLines={1}>
                           {emp.qualification}
                         </Text>
                       )}
@@ -667,7 +668,7 @@ function Employees() {
 
                     {/* Registered Date */}
                     <Td py="10px">
-                      <Text fontSize="11.5px" color="#5f6b7a" lineHeight="1.3">
+                      <Text fontSize="13px" color="var(--hx-ink-2)" lineHeight="1.3">
                         {formatDate(emp.CreatedAt || emp.created_at)}
                       </Text>
                       <Flex align="center" gap="4px" mt="3px">
@@ -677,7 +678,7 @@ function Employees() {
                           borderRadius="50%"
                           bg={isActive ? "#27ae60" : "#b0b8c4"}
                         />
-                        <Text fontSize="10px" color="#969696">
+                        <Text fontSize="13px" color="var(--hx-muted)">
                           {isActive ? "Active" : "Inactive"}
                         </Text>
                       </Flex>
@@ -688,13 +689,13 @@ function Employees() {
                       <HStack spacing="2px" justify="center">
                         <Tooltip label="View Profile" hasArrow placement="top">
                           <IconButton
-                            icon={<FaEye fontSize="11px" />}
+                            icon={<FaEye fontSize="13px" />}
                             size="sm"
                             w="28px"
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#969696"
+                            color="#6B6B75"
                             borderRadius="6px"
                             _hover={{ bg: "#F0EEFE", color: "#111111" }}
                             onClick={() => viewEmployee(emp.employee_id)}
@@ -703,30 +704,30 @@ function Employees() {
                         </Tooltip>
                         <Tooltip label="Edit Record" hasArrow placement="top">
                           <IconButton
-                            icon={<FaEdit fontSize="11px" />}
+                            icon={<FaEdit fontSize="13px" />}
                             size="sm"
                             w="28px"
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#969696"
+                            color="#6B6B75"
                             borderRadius="6px"
-                            _hover={{ bg: "#fef3c7", color: "#d97706" }}
+                            _hover={{ bg: "#fef3c7", color: "#92400E" }}
                             onClick={() => handleEditEmployee(emp.employee_id)}
                             aria-label="Edit"
                           />
                         </Tooltip>
                         <Tooltip label="Delete" hasArrow placement="top">
                           <IconButton
-                            icon={<FaTrash fontSize="11px" />}
+                            icon={<FaTrash fontSize="13px" />}
                             size="sm"
                             w="28px"
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#969696"
+                            color="#6B6B75"
                             borderRadius="6px"
-                            _hover={{ bg: "#fef2f2", color: "#dc2626" }}
+                            _hover={{ bg: "#fef2f2", color: "#B91C1C" }}
                             onClick={() => {
                               setDeleteEmployeeId(emp.employee_id);
                               onOpen();
@@ -770,7 +771,7 @@ function Employees() {
                 ? "No employees match your search"
                 : "No employees registered yet"}
             </Text>
-            <Text fontSize="11px" color="#b0b8c4">
+            <Text fontSize="13px" color="var(--hx-placeholder)">
               {searchTerm
                 ? "Try adjusting your search query or department filter"
                 : "Add your first employee to get started"}
@@ -785,9 +786,9 @@ function Employees() {
                 h="30px"
                 px="12px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
-                leftIcon={<FaPlus fontSize="10px" />}
+                leftIcon={<FaPlus fontSize="13px" />}
                 _hover={{ bg: "#262629" }}
                 mt="8px"
               >
@@ -806,7 +807,7 @@ function Employees() {
       >
         <AlertDialogOverlay bg="blackAlpha.200">
           <AlertDialogContent
-            borderRadius="10px"
+            borderRadius="8px"
             boxShadow="0 8px 32px rgba(0,0,0,0.12)"
             border="1px solid #EFEFEF"
           >
@@ -819,7 +820,7 @@ function Employees() {
               Delete Employee Record
             </AlertDialogHeader>
 
-            <AlertDialogBody fontSize="12px" color="#5f6b7a" pb="4px">
+            <AlertDialogBody fontSize="13px" color="var(--hx-ink-2)" pb="4px">
               Are you sure you want to delete this employee record? This action
               cannot be undone and all associated permissions and shifts will be
               affected.
@@ -832,7 +833,7 @@ function Employees() {
                 size="sm"
                 h="30px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
                 variant="outline"
                 borderColor="#d0d5dd"
@@ -843,12 +844,12 @@ function Employees() {
                 Cancel
               </Button>
               <Button
-                bg="#dc2626"
+                bg="#B91C1C"
                 color="white"
                 size="sm"
                 h="30px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
                 _hover={{ bg: "#b91c1c" }}
                 isLoading={loadingDel}

@@ -307,7 +307,7 @@ export default function TriggerPage() {
                       cursor: "pointer",
                     }}
                   >
-                    {ch === "SMS" ? "📱 SMS" : "💬 WhatsApp"}
+                    {ch === "SMS" ? "SMS" : "WhatsApp"}
                   </button>
                 ))}
               </div>
@@ -336,7 +336,7 @@ export default function TriggerPage() {
             style={{
               padding: 24,
               marginTop: 20,
-              borderLeft: "4px solid var(--success)",
+              borderLeft: "1px solid var(--success)",
             }}
           >
             <p
@@ -406,7 +406,7 @@ export default function TriggerPage() {
                   color: "var(--text-muted)",
                 }}
               >
-                💡 Check your terminal / backend console for the mock message
+                Check your terminal / backend console for the mock message
                 output.
               </p>
             </div>

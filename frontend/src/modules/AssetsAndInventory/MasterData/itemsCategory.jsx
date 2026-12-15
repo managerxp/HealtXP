@@ -90,7 +90,7 @@ const CategoryManagement = () => {
   });
 
   // Color palette for category avatar badges (matching Patients.jsx pattern)
-  const categoryColors = ["#111111", "#166534", "#4A3FD1", "#ea580c", "#dc2626", "#0284c7"];
+  const categoryColors = ["#111111", "#166534", "#4A3FD1", "#C2410C", "#B91C1C", "#0284c7"];
 
   const getCategoryColor = (categoryId) => {
     if (!categoryId) return categoryColors[0];
@@ -346,7 +346,7 @@ const CategoryManagement = () => {
               "@keyframes spin": { to: { transform: "rotate(360deg)" } },
             }}
           />
-          <Text fontSize="12px" color="#969696">
+          <Text fontSize="13px" color="var(--hx-muted)">
             Loading category records…
           </Text>
         </VStack>
@@ -382,12 +382,12 @@ const CategoryManagement = () => {
               align="center"
               h="20px"
             >
-              <Text fontSize="11px" fontWeight="600" color="#111111">
+              <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                 {categories.length}
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#969696">
+          <Text fontSize="13px" color="var(--hx-muted)">
             Manage and organize inventory item categories
           </Text>
         </Box>
@@ -399,9 +399,9 @@ const CategoryManagement = () => {
           h="32px"
           px="14px"
           borderRadius="6px"
-          fontSize="12px"
+          fontSize="13px"
           fontWeight="500"
-          leftIcon={<FaPlus fontSize="10px" />}
+          leftIcon={<FaPlus fontSize="13px" />}
           _hover={{ bg: "#262629" }}
           _active={{ bg: "#111111" }}
           transition="background 0.1s"
@@ -422,7 +422,7 @@ const CategoryManagement = () => {
         px="14px"
         py="10px"
       >
-        <Text fontSize="12px" color="#b0b8c4" flexShrink={0}>
+        <Text fontSize="13px" color="var(--hx-placeholder)" flexShrink={0}>
           ⌕
         </Text>
         <Input
@@ -430,7 +430,7 @@ const CategoryManagement = () => {
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           variant="unstyled"
-          fontSize="12.5px"
+          fontSize="14px"
           color="#161616"
           _placeholder={{ color: "#b0b8c4" }}
           flex="1"
@@ -442,8 +442,8 @@ const CategoryManagement = () => {
             h="16px"
             borderRadius="4px"
             bg="#EFEFEF"
-            color="#969696"
-            fontSize="10px"
+            color="#6B6B75"
+            fontSize="13px"
             fontWeight="700"
             display="flex"
             alignItems="center"
@@ -465,7 +465,7 @@ const CategoryManagement = () => {
           size="xs"
           w="115px"
           h="26px"
-          fontSize="11.5px"
+          fontSize="13px"
           color="#5f6b7a"
           borderColor="#EFEFEF"
           borderRadius="6px"
@@ -481,8 +481,8 @@ const CategoryManagement = () => {
 
         <Box w="1px" h="20px" bg="#EFEFEF" flexShrink={0} />
         <Text
-          fontSize="11px"
-          color="#969696"
+          fontSize="13px"
+          color="#6B6B75"
           flexShrink={0}
           whiteSpace="nowrap"
         >
@@ -504,51 +504,51 @@ const CategoryManagement = () => {
                 <Th
                   py="10px"
                   pl="16px"
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Category
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Description
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Status
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Created Date
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                   w="100px"
                   textAlign="center"
@@ -584,18 +584,18 @@ const CategoryManagement = () => {
                           justify="center"
                           flexShrink={0}
                         >
-                          <FaBoxes fontSize="12px" />
+                          <FaBoxes fontSize="13px" />
                         </Flex>
                         <Box>
                           <Text
-                            fontSize="12.5px"
+                            fontSize="14px"
                             fontWeight="500"
                             color="#161616"
                             lineHeight="1.3"
                           >
                             {category.category_name}
                           </Text>
-                          <Text fontSize="11px" color="#969696" lineHeight="1.3">
+                          <Text fontSize="13px" color="var(--hx-muted)" lineHeight="1.3">
                             ID #{category.category_id}
                           </Text>
                         </Box>
@@ -605,7 +605,7 @@ const CategoryManagement = () => {
                     {/* Description Column */}
                     <Td py="10px">
                       <Text
-                        fontSize="12px"
+                        fontSize="13px"
                         color="#5f6b7a"
                         lineHeight="1.4"
                         noOfLines={1}
@@ -633,9 +633,9 @@ const CategoryManagement = () => {
                           align="center"
                         >
                           <Text
-                            fontSize="11px"
+                            fontSize="13px"
                             fontWeight="500"
-                            color={isActive ? "#059669" : "#969696"}
+                            color={isActive ? "#059669" : "#6B6B75"}
                           >
                             {isActive ? "Active" : "Inactive"}
                           </Text>
@@ -645,7 +645,7 @@ const CategoryManagement = () => {
 
                     {/* Created Date Column */}
                     <Td py="10px">
-                      <Text fontSize="11.5px" color="#5f6b7a" lineHeight="1.3">
+                      <Text fontSize="13px" color="var(--hx-ink-2)" lineHeight="1.3">
                         {formatDate(category.created_at || category.CreatedAt)}
                       </Text>
                     </Td>
@@ -655,13 +655,13 @@ const CategoryManagement = () => {
                       <HStack spacing="2px" justify="center">
                         <Tooltip label="View" hasArrow placement="top">
                           <IconButton
-                            icon={<FaEye fontSize="11px" />}
+                            icon={<FaEye fontSize="13px" />}
                             size="sm"
                             w="28px"
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#969696"
+                            color="#6B6B75"
                             borderRadius="6px"
                             _hover={{ bg: "#F0EEFE", color: "#111111" }}
                             onClick={() => handleOpenView(category)}
@@ -670,30 +670,30 @@ const CategoryManagement = () => {
                         </Tooltip>
                         <Tooltip label="Edit" hasArrow placement="top">
                           <IconButton
-                            icon={<FaEdit fontSize="11px" />}
+                            icon={<FaEdit fontSize="13px" />}
                             size="sm"
                             w="28px"
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#969696"
+                            color="#6B6B75"
                             borderRadius="6px"
-                            _hover={{ bg: "#fef3c7", color: "#d97706" }}
+                            _hover={{ bg: "#fef3c7", color: "#92400E" }}
                             onClick={() => handleOpenEdit(category)}
                             aria-label="Edit"
                           />
                         </Tooltip>
                         <Tooltip label="Delete" hasArrow placement="top">
                           <IconButton
-                            icon={<FaTrash fontSize="11px" />}
+                            icon={<FaTrash fontSize="13px" />}
                             size="sm"
                             w="28px"
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#969696"
+                            color="#6B6B75"
                             borderRadius="6px"
-                            _hover={{ bg: "#fef2f2", color: "#dc2626" }}
+                            _hover={{ bg: "#fef2f2", color: "#B91C1C" }}
                             onClick={() => handleOpenDelete(category)}
                             aria-label="Delete"
                           />
@@ -734,7 +734,7 @@ const CategoryManagement = () => {
                 ? "No categories match your search"
                 : "No categories yet"}
             </Text>
-            <Text fontSize="11px" color="#b0b8c4">
+            <Text fontSize="13px" color="var(--hx-placeholder)">
               {searchTerm
                 ? "Try adjusting your search terms or filters"
                 : "Add your first item category to get started"}
@@ -748,9 +748,9 @@ const CategoryManagement = () => {
                 h="30px"
                 px="12px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
-                leftIcon={<FaPlus fontSize="10px" />}
+                leftIcon={<FaPlus fontSize="13px" />}
                 _hover={{ bg: "#262629" }}
                 mt="8px"
               >
@@ -763,7 +763,7 @@ const CategoryManagement = () => {
 
       {/* ── View Category Modal (Styled like DialogModal in Patients.jsx) ── */}
       <Modal isOpen={isViewOpen} onClose={onViewClose} isCentered size="md">
-        <ModalOverlay bg="rgba(0,0,0,0.3)" backdropFilter="blur(4px)" />
+        <ModalOverlay bg="rgba(0,0,0,0.3)" />
         <ModalContent
           bg="white"
           borderRadius="12px"
@@ -803,7 +803,7 @@ const CategoryManagement = () => {
               >
                 {selectedCategory?.category_name || "Category Details"}
               </Text>
-              <Text fontSize="11.5px" color="#969696" lineHeight="1.3" mt="2px">
+              <Text fontSize="13px" color="var(--hx-muted)" lineHeight="1.3" mt="2px">
                 ID #{selectedCategory?.category_id}
               </Text>
             </Box>
@@ -816,7 +816,7 @@ const CategoryManagement = () => {
                   borderRadius="50%"
                   bg={selectedCategory.is_active ? "#27ae60" : "#94a3b8"}
                 />
-                <Text fontSize="11px" color="#969696">
+                <Text fontSize="13px" color="var(--hx-muted)">
                   {selectedCategory.is_active ? "Active" : "Inactive"}
                 </Text>
               </Flex>
@@ -828,7 +828,7 @@ const CategoryManagement = () => {
               w="28px"
               h="28px"
               ml="4px"
-              color="#969696"
+              color="#6B6B75"
               borderRadius="6px"
               _hover={{ bg: "#f5f7fa", color: "#161616" }}
             />
@@ -851,11 +851,11 @@ const CategoryManagement = () => {
                 >
                   <Flex align="center" gap="6px">
                     <Text
-                      fontSize="10px"
+                      fontSize="13px"
                       color="#b0b8c4"
                       fontWeight="600"
-                      textTransform="uppercase"
-                      letterSpacing="0.04em"
+
+
                     >
                       Status
                     </Text>
@@ -867,10 +867,10 @@ const CategoryManagement = () => {
                       align="center"
                     >
                       <Text
-                        fontSize="11px"
+                        fontSize="13px"
                         fontWeight="500"
                         color={
-                          selectedCategory.is_active ? "#059669" : "#969696"
+                          selectedCategory.is_active ? "#059669" : "#6B6B75"
                         }
                       >
                         {selectedCategory.is_active ? "Active" : "Inactive"}
@@ -880,15 +880,15 @@ const CategoryManagement = () => {
 
                   <Flex align="center" gap="6px">
                     <Text
-                      fontSize="10px"
+                      fontSize="13px"
                       color="#b0b8c4"
                       fontWeight="600"
-                      textTransform="uppercase"
-                      letterSpacing="0.04em"
+
+
                     >
                       Created
                     </Text>
-                    <Text fontSize="12px" color="#161616" fontWeight="500">
+                    <Text fontSize="13px" color="var(--hx-ink)" fontWeight="500">
                       {formatDate(
                         selectedCategory.created_at || selectedCategory.CreatedAt
                       )}
@@ -899,11 +899,11 @@ const CategoryManagement = () => {
                 {/* Details Section */}
                 <Box>
                   <Text
-                    fontSize="10px"
+                    fontSize="13px"
                     fontWeight="600"
                     color="#b0b8c4"
-                    textTransform="uppercase"
-                    letterSpacing="0.08em"
+
+
                     mb="6px"
                     pb="6px"
                     borderBottom="1px solid #EFEFEF"
@@ -919,16 +919,16 @@ const CategoryManagement = () => {
                     borderBottom="1px solid #f0f2f5"
                   >
                     <Text
-                      fontSize="12px"
+                      fontSize="13px"
                       fontWeight="500"
-                      color="#969696"
+                      color="#6B6B75"
                       flexShrink={0}
                       mr="16px"
                     >
                       Category Name
                     </Text>
                     <Text
-                      fontSize="12.5px"
+                      fontSize="14px"
                       fontWeight="500"
                       color="#161616"
                       textAlign="right"
@@ -946,16 +946,16 @@ const CategoryManagement = () => {
                     borderBottom="1px solid #f0f2f5"
                   >
                     <Text
-                      fontSize="12px"
+                      fontSize="13px"
                       fontWeight="500"
-                      color="#969696"
+                      color="#6B6B75"
                       flexShrink={0}
                       mr="16px"
                     >
                       Description
                     </Text>
                     <Text
-                      fontSize="12.5px"
+                      fontSize="14px"
                       fontWeight="400"
                       color="#161616"
                       textAlign="right"
@@ -975,16 +975,16 @@ const CategoryManagement = () => {
                       borderBottom="1px solid #f0f2f5"
                     >
                       <Text
-                        fontSize="12px"
+                        fontSize="13px"
                         fontWeight="500"
-                        color="#969696"
+                        color="#6B6B75"
                         flexShrink={0}
                         mr="16px"
                       >
                         Created By
                       </Text>
                       <Text
-                        fontSize="12.5px"
+                        fontSize="14px"
                         fontWeight="400"
                         color="#161616"
                         textAlign="right"
@@ -1013,7 +1013,7 @@ const CategoryManagement = () => {
               h="30px"
               px="14px"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               fontWeight="500"
               borderColor="#d0d5dd"
               color="#5f6b7a"
@@ -1028,9 +1028,9 @@ const CategoryManagement = () => {
               h="30px"
               px="14px"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               fontWeight="500"
-              leftIcon={<FaEdit fontSize="11px" />}
+              leftIcon={<FaEdit fontSize="13px" />}
               _hover={{ bg: "#262629" }}
               _active={{ bg: "#111111" }}
               onClick={() => handleOpenEdit(selectedCategory)}
@@ -1043,7 +1043,7 @@ const CategoryManagement = () => {
 
       {/* ── Create / Edit Category Modal ── */}
       <Modal isOpen={isFormOpen} onClose={onFormClose} isCentered size="md">
-        <ModalOverlay bg="rgba(0,0,0,0.3)" backdropFilter="blur(4px)" />
+        <ModalOverlay bg="rgba(0,0,0,0.3)" />
         <ModalContent
           bg="white"
           borderRadius="12px"
@@ -1069,7 +1069,7 @@ const CategoryManagement = () => {
               size="sm"
               w="26px"
               h="26px"
-              color="#969696"
+              color="#6B6B75"
               borderRadius="6px"
               _hover={{ bg: "#f5f7fa", color: "#161616" }}
             />
@@ -1080,7 +1080,7 @@ const CategoryManagement = () => {
             <VStack spacing="14px" align="stretch">
               <FormControl isRequired>
                 <FormLabel
-                  fontSize="12px"
+                  fontSize="13px"
                   fontWeight="500"
                   color="#5f6b7a"
                   mb="6px"
@@ -1092,7 +1092,7 @@ const CategoryManagement = () => {
                   value={formData.category_name}
                   onChange={handleInputChange}
                   placeholder="e.g. Surgical Equipment, Consumables"
-                  fontSize="12.5px"
+                  fontSize="14px"
                   h="34px"
                   borderRadius="6px"
                   borderColor="#d0d5dd"
@@ -1106,7 +1106,7 @@ const CategoryManagement = () => {
 
               <FormControl>
                 <FormLabel
-                  fontSize="12px"
+                  fontSize="13px"
                   fontWeight="500"
                   color="#5f6b7a"
                   mb="6px"
@@ -1118,7 +1118,7 @@ const CategoryManagement = () => {
                   value={formData.description}
                   onChange={handleInputChange}
                   placeholder="Enter category description..."
-                  fontSize="12.5px"
+                  fontSize="14px"
                   borderRadius="6px"
                   borderColor="#d0d5dd"
                   rows={3}
@@ -1138,14 +1138,14 @@ const CategoryManagement = () => {
               >
                 <Box>
                   <FormLabel
-                    fontSize="12px"
+                    fontSize="13px"
                     fontWeight="500"
                     color="#5f6b7a"
                     mb="0"
                   >
                     Active Status
                   </FormLabel>
-                  <Text fontSize="11px" color="#94a3b8">
+                  <Text fontSize="13px" color="var(--hx-muted)">
                     Enable or disable this category for item assignment
                   </Text>
                 </Box>
@@ -1175,7 +1175,7 @@ const CategoryManagement = () => {
               h="30px"
               px="14px"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               fontWeight="500"
               borderColor="#d0d5dd"
               color="#5f6b7a"
@@ -1190,7 +1190,7 @@ const CategoryManagement = () => {
               h="30px"
               px="16px"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               fontWeight="500"
               _hover={{ bg: "#262629" }}
               _active={{ bg: "#111111" }}
@@ -1211,7 +1211,7 @@ const CategoryManagement = () => {
       >
         <AlertDialogOverlay bg="blackAlpha.200">
           <AlertDialogContent
-            borderRadius="10px"
+            borderRadius="8px"
             boxShadow="0 8px 32px rgba(0,0,0,0.12)"
             border="1px solid #EFEFEF"
           >
@@ -1224,7 +1224,7 @@ const CategoryManagement = () => {
               Delete Category
             </AlertDialogHeader>
 
-            <AlertDialogBody fontSize="12px" color="#5f6b7a" pb="4px">
+            <AlertDialogBody fontSize="13px" color="var(--hx-ink-2)" pb="4px">
               Are you sure you want to delete the category "
               {selectedCategory?.category_name}"? This action cannot be undone and
               all associated item configurations may be affected.
@@ -1237,7 +1237,7 @@ const CategoryManagement = () => {
                 size="sm"
                 h="30px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
                 variant="outline"
                 borderColor="#d0d5dd"
@@ -1247,12 +1247,12 @@ const CategoryManagement = () => {
                 Cancel
               </Button>
               <Button
-                bg="#dc2626"
+                bg="#B91C1C"
                 color="white"
                 size="sm"
                 h="30px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
                 _hover={{ bg: "#b91c1c" }}
                 onClick={handleDeleteCategory}

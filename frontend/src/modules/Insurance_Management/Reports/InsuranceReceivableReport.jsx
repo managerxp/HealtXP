@@ -235,7 +235,7 @@ const InsuranceReceivableReport = () => {
             const url = window.URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `receivable-report-${new Date().toISOString().split('T')[0]}.csv`;
+            a.download = `receivable-report-${new Date().toLocaleDateString("en-CA")}.csv`;
             a.click();
 
             toast({

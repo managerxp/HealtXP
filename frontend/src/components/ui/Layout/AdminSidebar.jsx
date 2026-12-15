@@ -7,7 +7,6 @@ import {
   Icon,
   Image,
   Flex,
-  Heading,
   IconButton,
   useBreakpointValue,
   Drawer,
@@ -24,7 +23,7 @@ import {
 } from "react-icons/fa";
 import { BsCurrencyExchange } from "react-icons/bs";
 import { FaInfoCircle } from "react-icons/fa";
-import Logo from "../../../assets/white_logo.png";
+import Logo from "../../../assets/logo/healthxp-mark-light.svg";
 import { useAuth } from "../../../context/AuthContext";
 
 // Admin Sidebar Tab Component
@@ -106,18 +105,7 @@ const AdminSidebarContent = ({ activeTab, onTabChange, onLogout }) => {
     <>
       {/* Header with Logo */}
       <Box p="24px" bg="blue.600" color="white">
-        <Flex align="center" gap="12px" mb="8px">
-          <Image
-            src={Logo}
-            alt="VGHIMS Logo"
-            boxSize="48px"
-            objectFit="contain"
-            filter="brightness(0) invert(1)"
-          />
-          <Heading size="lg" fontWeight="bold" letterSpacing="tight">
-            VGHIMS
-          </Heading>
-        </Flex>
+        <Image src={Logo} alt="HealthXP" h="64px" w="auto" objectFit="contain" mb="8px" />
         <Text fontSize="13px" opacity={0.9} ml="4px">
           Admin Portal
         </Text>
@@ -126,11 +114,11 @@ const AdminSidebarContent = ({ activeTab, onTabChange, onLogout }) => {
       {/* Navigation Tabs */}
       <VStack spacing="4px" align="stretch" p="16px" flex="1">
         <Text
-          fontSize="11px"
+          fontSize="13px"
           fontWeight="bold"
           color="gray.500"
-          textTransform="uppercase"
-          letterSpacing="wider"
+
+
           mb="8px"
           px="12px"
         >
@@ -203,7 +191,7 @@ const AdminSidebar = ({ isOpen, onToggle, activeTab, onTabChange, onLogout }) =>
   if (isMobile) {
     return (
       <Drawer isOpen={isOpen} placement="left" onClose={onToggle} size="xs">
-        <DrawerOverlay backdropFilter="blur(4px)" />
+        <DrawerOverlay />
         <DrawerContent maxW="280px" height="100vh" overflowY="auto">
           <DrawerCloseButton color="white" zIndex={10} />
           <AdminSidebarContent

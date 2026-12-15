@@ -768,32 +768,32 @@ const AddTestPage = () => {
                                                 <Text fontWeight="semibold" color="gray.800" fontSize="md">
                                                   {test.test_name}
                                                 </Text>
-                                                <Badge colorScheme="green" variant="subtle" fontSize="xs">
+                                                <Badge colorScheme="green" variant="subtle" fontSize="sm">
                                                   {getCategoryName(test.category_id)}
                                                 </Badge>
                                                 {price && (
-                                                  <Badge colorScheme="purple" variant="subtle" fontSize="xs">
+                                                  <Badge colorScheme="purple" variant="subtle" fontSize="sm">
                                                     ₹{price}
                                                   </Badge>
                                                 )}
                                                 {!hasMapping && (
-                                                  <Badge colorScheme="red" variant="subtle" fontSize="xs">
+                                                  <Badge colorScheme="red" variant="subtle" fontSize="sm">
                                                     No Price
                                                   </Badge>
                                                 )}
                                               </HStack>
                                               <HStack spacing={2}>
-                                                <Badge colorScheme="blue" variant="subtle" fontSize="xs">
+                                                <Badge colorScheme="blue" variant="subtle" fontSize="sm">
                                                   ID: {test.test_id}
                                                 </Badge>
                                                 {test.parameters && test.parameters.length > 0 && (
-                                                  <Badge colorScheme="purple" variant="subtle" fontSize="xs">
+                                                  <Badge colorScheme="purple" variant="subtle" fontSize="sm">
                                                     {test.parameters.length} parameters
                                                   </Badge>
                                                 )}
                                               </HStack>
                                               {test.parameters && test.parameters.length > 0 && (
-                                                <Text fontSize="xs" color="gray.500">
+                                                <Text fontSize="sm" color="gray.500">
                                                   Parameters: {test.parameters.map(p => p.name).join(', ').substring(0, 100)}
                                                   {test.parameters.map(p => p.name).join(', ').length > 100 ? '...' : ''}
                                                 </Text>
@@ -882,20 +882,20 @@ const AddTestPage = () => {
                                           <Badge 
                                             colorScheme="blue" 
                                             variant="subtle"
-                                            fontSize="xs"
+                                            fontSize="sm"
                                           >
                                             ID: {test.test_id}
                                           </Badge>
                                           <Badge 
                                             colorScheme="green"
-                                            fontSize="xs"
+                                            fontSize="sm"
                                           >
                                             {getCategoryName(test.category_id)}
                                           </Badge>
                                           {price && (
                                             <Badge 
                                               colorScheme="purple"
-                                              fontSize="xs"
+                                              fontSize="sm"
                                             >
                                               ₹{price}
                                             </Badge>
@@ -903,7 +903,7 @@ const AddTestPage = () => {
                                           {test.parameters && test.parameters.length > 0 && (
                                             <Badge 
                                               colorScheme="purple"
-                                              fontSize="xs"
+                                              fontSize="sm"
                                             >
                                               {test.parameters.length} parameters
                                             </Badge>

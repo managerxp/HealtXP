@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../utils/apiOrigin';
 import React, { useState } from "react";
 import {
   Avatar,
@@ -57,7 +58,7 @@ const PendingCheckInsTab = ({
 
   const getAvatarUrl = (photoUrl) => {
     if (photoUrl && photoUrl.indexOf("null") === -1) {
-      const base = import.meta.env.VITE_API_BASE_URL || "http://localhost:6100";
+      const base = import.meta.env.VITE_API_BASE_URL || API_ORIGIN;
       return `${base}${photoUrl}`;
     }
     return null;
@@ -72,19 +73,19 @@ const PendingCheckInsTab = ({
         align="center"
         bg="white"
         border="1px solid #EFEFEF"
-        borderRadius="16px"
+        borderRadius="12px"
         px="16px"
         py="8px"
       >
-        <Search size={16} color="#969696" />
+        <Search size={16} color="#6B6B75" />
         <Input
           placeholder="Search patient by name, ID, UMR, or phone..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           variant="unstyled"
-          fontSize="13.5px"
+          fontSize="14px"
           color="#161616"
-          _placeholder={{ color: "#969696" }}
+          _placeholder={{ color: "#6B6B75" }}
           flex="1"
         />
         {searchQuery && (
@@ -97,7 +98,7 @@ const PendingCheckInsTab = ({
               color: "#5C5C66",
               padding: "3px 10px",
               borderRadius: "999px",
-              fontSize: "11px",
+              fontSize: "13px",
               fontWeight: 600,
               cursor: "pointer",
             }}
@@ -106,7 +107,7 @@ const PendingCheckInsTab = ({
           </button>
         )}
         <Box w="1px" h="20px" bg="#EFEFEF" flexShrink={0} />
-        <Text fontSize="12px" color="#969696" fontWeight="600" whiteSpace="nowrap">
+        <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" whiteSpace="nowrap">
           {filteredCheckIns.length} of {patientsWithoutActiveVisits.length}
         </Text>
       </Flex>
@@ -116,26 +117,26 @@ const PendingCheckInsTab = ({
         <Box
           bg="white"
           border="1px solid #EFEFEF"
-          borderRadius="24px"
+          borderRadius="12px"
           overflow="hidden"
           boxShadow="0 2px 10px rgba(13, 11, 22, 0.035)"
         >
           <Table variant="simple" size="sm">
             <Thead>
               <Tr bg="#F7F7F9">
-                <Th py="12px" pl="18px" fontSize="11px" fontWeight="600" color="#666670">
+                <Th py="12px" pl="18px" fontSize="13px" fontWeight="600" color="var(--hx-ink-2)">
                   Patient
                 </Th>
-                <Th fontSize="11px" fontWeight="600" color="#666670">
+                <Th fontSize="13px" fontWeight="600" color="var(--hx-ink-2)">
                   Demographics
                 </Th>
-                <Th fontSize="11px" fontWeight="600" color="#666670">
+                <Th fontSize="13px" fontWeight="600" color="var(--hx-ink-2)">
                   Contact
                 </Th>
-                <Th fontSize="11px" fontWeight="600" color="#666670">
+                <Th fontSize="13px" fontWeight="600" color="var(--hx-ink-2)">
                   Status
                 </Th>
-                <Th fontSize="11px" fontWeight="600" color="#666670" textAlign="right" pr="18px">
+                <Th fontSize="13px" fontWeight="600" color="var(--hx-ink-2)" textAlign="right" pr="18px">
                   Action
                 </Th>
               </Tr>
@@ -157,11 +158,11 @@ const PendingCheckInsTab = ({
                         color="#4A3FD1"
                       />
                       <Box>
-                        <Text fontSize="13.5px" fontWeight="700" color="#161616">
+                        <Text fontSize="14px" fontWeight="700" color="var(--hx-ink)">
                           {getPatientFullName(patient)}
                         </Text>
-                        <Text fontSize="11.5px" color="#969696">
-                          UMR: {patient.umr_no || "N/A"} · ID: {patient.patient_id}
+                        <Text fontSize="13px" color="var(--hx-muted)">
+                          UMR: {patient.umr_no || "N/A"}, ID: {patient.patient_id}
                         </Text>
                       </Box>
                     </HStack>
@@ -169,10 +170,10 @@ const PendingCheckInsTab = ({
 
                   <Td py="12px">
                     <Text fontSize="13px" color="#161616">
-                      {patient.age ? `${patient.age} yrs` : "—"} · {patient.gender || "—"}
+                      {patient.age ? `${patient.age} yrs` : "—"}, {patient.gender || "—"}
                     </Text>
                     {patient.blood_group && (
-                      <Text fontSize="11.5px" color="#969696">
+                      <Text fontSize="13px" color="var(--hx-muted)">
                         Blood: {patient.blood_group}
                       </Text>
                     )}
@@ -183,7 +184,7 @@ const PendingCheckInsTab = ({
                       {patient.phone_number || patient.phone || "—"}
                     </Text>
                     {patient.email_id && (
-                      <Text fontSize="11.5px" color="#969696">
+                      <Text fontSize="13px" color="var(--hx-muted)">
                         {patient.email_id}
                       </Text>
                     )}
@@ -212,7 +213,7 @@ const PendingCheckInsTab = ({
         <Box
           bg="white"
           border="1px solid #EFEFEF"
-          borderRadius="24px"
+          borderRadius="12px"
           textAlign="center"
           py="48px"
           px="20px"
@@ -220,7 +221,7 @@ const PendingCheckInsTab = ({
           <Text fontSize="14px" fontWeight="700" color="#161616">
             No pending patients found
           </Text>
-          <Text fontSize="12.5px" color="#969696" mt="4px">
+          <Text fontSize="14px" color="var(--hx-muted)" mt="4px">
             {searchQuery
               ? "No patients match your search criteria."
               : "All registered patients without active visits have been checked in."}

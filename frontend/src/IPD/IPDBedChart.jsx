@@ -453,7 +453,7 @@ const IPDBedChart = () => {
       const available = g.beds.filter((b) => b.status === "Available").length;
       return {
         groupKey: g.groupKey,
-        title: `${g.building} • ${g.floor} • ${g.ward}`,
+        title: `${g.building}, ${g.floor}, ${g.ward}`,
         subtitle: `${g.beds.length} Beds`,
         occupiedCount: occupied,
         availableCount: available,
@@ -473,17 +473,17 @@ const IPDBedChart = () => {
   const renderStatusBadge = (status) => {
     switch (status) {
       case "Available":
-        return <Badge colorScheme="green" variant="subtle" fontSize="10.5px" px="6px">Available</Badge>;
+        return <Badge colorScheme="green" variant="subtle" fontSize="13px" px="6px">Available</Badge>;
       case "Occupied":
-        return <Badge colorScheme="blue" variant="subtle" fontSize="10.5px" px="6px">Occupied</Badge>;
+        return <Badge colorScheme="blue" variant="subtle" fontSize="13px" px="6px">Occupied</Badge>;
       case "Cleaning":
-        return <Badge colorScheme="orange" variant="subtle" fontSize="10.5px" px="6px">Cleaning</Badge>;
+        return <Badge colorScheme="orange" variant="subtle" fontSize="13px" px="6px">Cleaning</Badge>;
       case "Reserved":
-        return <Badge colorScheme="purple" variant="subtle" fontSize="10.5px" px="6px">Reserved</Badge>;
+        return <Badge colorScheme="purple" variant="subtle" fontSize="13px" px="6px">Reserved</Badge>;
       case "Maintenance":
-        return <Badge colorScheme="red" variant="subtle" fontSize="10.5px" px="6px">Maintenance</Badge>;
+        return <Badge colorScheme="red" variant="subtle" fontSize="13px" px="6px">Maintenance</Badge>;
       default:
-        return <Badge colorScheme="gray" variant="subtle" fontSize="10.5px" px="6px">{status}</Badge>;
+        return <Badge colorScheme="gray" variant="subtle" fontSize="13px" px="6px">{status}</Badge>;
     }
   };
 
@@ -512,12 +512,12 @@ const IPDBedChart = () => {
               align="center"
               h="20px"
             >
-              <Text fontSize="11px" fontWeight="600" color="#111111">
+              <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                 {summaryStats.total_beds} Beds
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#969696">
+          <Text fontSize="13px" color="var(--hx-muted)">
             Visual calendar matrix of bed availability, inpatient admissions, and real-time occupancy across hospital hierarchy
           </Text>
         </Box>
@@ -525,14 +525,14 @@ const IPDBedChart = () => {
         {/* Action Buttons */}
         <HStack spacing="10px" flexWrap="wrap">
           <Button
-            leftIcon={<FaPlus fontSize="10px" />}
+            leftIcon={<FaPlus fontSize="13px" />}
             bg="#111111"
             color="white"
             _hover={{ bg: "#262629" }}
             size="sm"
             h="32px"
             px="14px"
-            fontSize="12px"
+            fontSize="13px"
             fontWeight="500"
             borderRadius="6px"
             onClick={() => navigate("/ipd/admission")}
@@ -541,7 +541,7 @@ const IPDBedChart = () => {
           </Button>
 
           <Button
-            leftIcon={<FaLayerGroup fontSize="11px" />}
+            leftIcon={<FaLayerGroup fontSize="13px" />}
             variant="outline"
             borderColor="#EFEFEF"
             bg="white"
@@ -550,7 +550,7 @@ const IPDBedChart = () => {
             size="sm"
             h="32px"
             px="12px"
-            fontSize="12px"
+            fontSize="13px"
             fontWeight="500"
             borderRadius="6px"
             onClick={() => navigate("/ipd/patients")}
@@ -559,7 +559,7 @@ const IPDBedChart = () => {
           </Button>
 
           <IconButton
-            icon={<FaSyncAlt fontSize="11px" />}
+            icon={<FaSyncAlt fontSize="13px" />}
             size="sm"
             h="32px"
             w="32px"
@@ -581,7 +581,7 @@ const IPDBedChart = () => {
       <Flex
         bg="white"
         p="10px 16px"
-        borderRadius="10px"
+        borderRadius="8px"
         border="1px solid #EFEFEF"
         shadow="xs"
         mb="14px"
@@ -597,7 +597,7 @@ const IPDBedChart = () => {
               <Icon as={FaBed} fontSize="13px" />
             </Box>
             <Box>
-              <Text fontSize="10px" color="#969696" fontWeight="600" textTransform="uppercase">
+              <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">
                 Total Beds
               </Text>
               <Text fontSize="15px" fontWeight="700" color="#161616" lineHeight="1.1">
@@ -622,7 +622,7 @@ const IPDBedChart = () => {
           >
             <Box w="8px" h="8px" borderRadius="full" bg="#16a34a" />
             <Box>
-              <Text fontSize="10px" color="#15803d" fontWeight="700" textTransform="uppercase">
+              <Text fontSize="13px" color="var(--hxp-green-ink)" fontWeight="700">
                 Available
               </Text>
               <Text fontSize="14px" fontWeight="700" color="#166534" lineHeight="1.1">
@@ -630,7 +630,7 @@ const IPDBedChart = () => {
               </Text>
             </Box>
             {selectedStatus === "Available" && (
-              <Badge colorScheme="green" variant="solid" fontSize="8.5px" borderRadius="full">Active</Badge>
+              <Badge colorScheme="green" variant="solid" fontSize="13px" borderRadius="full">Active</Badge>
             )}
           </HStack>
 
@@ -650,7 +650,7 @@ const IPDBedChart = () => {
           >
             <Box w="8px" h="8px" borderRadius="full" bg="#111111" />
             <Box>
-              <Text fontSize="10px" color="#1d4ed8" fontWeight="700" textTransform="uppercase">
+              <Text fontSize="13px" color="var(--hx-accent-ink)" fontWeight="700">
                 Occupied
               </Text>
               <Text fontSize="14px" fontWeight="700" color="#1e40af" lineHeight="1.1">
@@ -658,7 +658,7 @@ const IPDBedChart = () => {
               </Text>
             </Box>
             {selectedStatus === "Occupied" && (
-              <Badge colorScheme="blue" variant="solid" fontSize="8.5px" borderRadius="full">Active</Badge>
+              <Badge colorScheme="blue" variant="solid" fontSize="13px" borderRadius="full">Active</Badge>
             )}
           </HStack>
 
@@ -676,9 +676,9 @@ const IPDBedChart = () => {
             _hover={{ bg: "#fef3c7" }}
             transition="all 0.15s ease"
           >
-            <Box w="8px" h="8px" borderRadius="full" bg="#d97706" />
+            <Box w="8px" h="8px" borderRadius="full" bg="#92400E" />
             <Box>
-              <Text fontSize="10px" color="#b45309" fontWeight="700" textTransform="uppercase">
+              <Text fontSize="13px" color="var(--hx-warning-ink)" fontWeight="700">
                 Cleaning
               </Text>
               <Text fontSize="14px" fontWeight="700" color="#92400e" lineHeight="1.1">
@@ -686,7 +686,7 @@ const IPDBedChart = () => {
               </Text>
             </Box>
             {selectedStatus === "Cleaning" && (
-              <Badge colorScheme="orange" variant="solid" fontSize="8.5px" borderRadius="full">Active</Badge>
+              <Badge colorScheme="orange" variant="solid" fontSize="13px" borderRadius="full">Active</Badge>
             )}
           </HStack>
 
@@ -706,7 +706,7 @@ const IPDBedChart = () => {
           >
             <Box w="8px" h="8px" borderRadius="full" bg="#4A3FD1" />
             <Box>
-              <Text fontSize="10px" color="#6d28d9" fontWeight="700" textTransform="uppercase">
+              <Text fontSize="13px" color="var(--hx-accent-ink)" fontWeight="700">
                 Reserved
               </Text>
               <Text fontSize="14px" fontWeight="700" color="#372EB0" lineHeight="1.1">
@@ -714,7 +714,7 @@ const IPDBedChart = () => {
               </Text>
             </Box>
             {selectedStatus === "Reserved" && (
-              <Badge colorScheme="purple" variant="solid" fontSize="8.5px" borderRadius="full">Active</Badge>
+              <Badge colorScheme="purple" variant="solid" fontSize="13px" borderRadius="full">Active</Badge>
             )}
           </HStack>
 
@@ -732,9 +732,9 @@ const IPDBedChart = () => {
             _hover={{ bg: "#fee2e2" }}
             transition="all 0.15s ease"
           >
-            <Box w="8px" h="8px" borderRadius="full" bg="#dc2626" />
+            <Box w="8px" h="8px" borderRadius="full" bg="#B91C1C" />
             <Box>
-              <Text fontSize="10px" color="#b91c1c" fontWeight="700" textTransform="uppercase">
+              <Text fontSize="13px" color="var(--hx-danger)" fontWeight="700">
                 Maintenance
               </Text>
               <Text fontSize="14px" fontWeight="700" color="#991b1b" lineHeight="1.1">
@@ -742,7 +742,7 @@ const IPDBedChart = () => {
               </Text>
             </Box>
             {selectedStatus === "Maintenance" && (
-              <Badge colorScheme="red" variant="solid" fontSize="8.5px" borderRadius="full">Active</Badge>
+              <Badge colorScheme="red" variant="solid" fontSize="13px" borderRadius="full">Active</Badge>
             )}
           </HStack>
         </HStack>
@@ -751,10 +751,10 @@ const IPDBedChart = () => {
         <HStack spacing="12px" pl={{ base: 0, md: "12px" }} borderLeft={{ base: "none", md: "1px solid #EFEFEF" }}>
           <Box minW="130px">
             <Flex justify="space-between" align="center" mb="3px">
-              <Text fontSize="10.5px" color="#969696" fontWeight="600" textTransform="uppercase">
+              <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">
                 Occupancy
               </Text>
-              <Text fontSize="12px" fontWeight="700" color={summaryStats.occupancy_rate > 80 ? "#dc2626" : "#111111"}>
+              <Text fontSize="13px" fontWeight="700" color={summaryStats.occupancy_rate > 80 ? "var(--hx-danger)" : "var(--hx-ink)"}>
                 {summaryStats.occupancy_rate}%
               </Text>
             </Flex>
@@ -769,7 +769,7 @@ const IPDBedChart = () => {
       </Flex>
 
       {/* ── 3. TIMELINE & DATE NAVIGATOR CONTROL BAR (Zoho / Teams Calendar Style) ── */}
-      <Box bg="white" p="14px 18px" borderRadius="10px" border="1px solid #EFEFEF" shadow="xs" mb="14px">
+      <Box bg="white" p="14px 18px" borderRadius="8px" border="1px solid var(--hx-line-soft)" shadow="xs" mb="14px">
         {/* Top Row: Month & Year Navigator, View Mode, Range Toggles */}
         <Flex
           direction={{ base: "column", xl: "row" }}
@@ -787,7 +787,7 @@ const IPDBedChart = () => {
             {/* Nav Group [ < | Today | > ] */}
             <HStack spacing="0" border="1px solid #EFEFEF" borderRadius="6px" overflow="hidden" bg="white">
               <IconButton
-                icon={<FaChevronLeft fontSize="10px" />}
+                icon={<FaChevronLeft fontSize="13px" />}
                 size="sm"
                 h="30px"
                 w="30px"
@@ -807,7 +807,7 @@ const IPDBedChart = () => {
                 borderRadius="0"
                 borderLeft="1px solid #EFEFEF"
                 borderRight="1px solid #EFEFEF"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="600"
                 color="#161616"
                 _hover={{ bg: "#F1F1F1" }}
@@ -816,7 +816,7 @@ const IPDBedChart = () => {
                 Today
               </Button>
               <IconButton
-                icon={<FaChevronRight fontSize="10px" />}
+                icon={<FaChevronRight fontSize="13px" />}
                 size="sm"
                 h="30px"
                 w="30px"
@@ -832,8 +832,8 @@ const IPDBedChart = () => {
 
             {/* Date Range Badge */}
             <Tag size="sm" bg="#f1f5f9" color="#475569" borderRadius="6px" px="8px" py="4px">
-              <TagLeftIcon as={FaCalendarAlt} fontSize="10px" color="#111111" />
-              <TagLabel fontSize="11px" fontWeight="600">
+              <TagLeftIcon as={FaCalendarAlt} fontSize="13px" color="var(--hx-ink)" />
+              <TagLabel fontSize="13px" fontWeight="600">
                 {formattedRangeText}
               </TagLabel>
             </Tag>
@@ -849,7 +849,7 @@ const IPDBedChart = () => {
               value={formatDateKey(startDate)}
               onChange={handleCustomStartDate}
               bg="#F1F1F1"
-              fontSize="11.5px"
+              fontSize="13px"
               color="#161616"
             />
           </HStack>
@@ -874,7 +874,7 @@ const IPDBedChart = () => {
                   shadow={rangeDays === item.days ? "xs" : "none"}
                   borderRadius="5px"
                   fontWeight={rangeDays === item.days ? "700" : "500"}
-                  fontSize="11px"
+                  fontSize="13px"
                   _hover={{ bg: rangeDays === item.days ? "white" : "#EFEFEF" }}
                   onClick={() => setRangeDays(item.days)}
                 >
@@ -891,14 +891,14 @@ const IPDBedChart = () => {
                 size="xs"
                 h="26px"
                 px="9px"
-                leftIcon={<FaBuilding fontSize="10px" />}
+                leftIcon={<FaBuilding fontSize="13px" />}
                 variant="ghost"
                 bg={viewMode === "hierarchy" ? "white" : "transparent"}
                 color={viewMode === "hierarchy" ? "#111111" : "#5f6b7a"}
                 shadow={viewMode === "hierarchy" ? "xs" : "none"}
                 borderRadius="5px"
                 fontWeight={viewMode === "hierarchy" ? "700" : "500"}
-                fontSize="11px"
+                fontSize="13px"
                 _hover={{ bg: viewMode === "hierarchy" ? "white" : "#EFEFEF" }}
                 onClick={() => setViewMode("hierarchy")}
               >
@@ -908,14 +908,14 @@ const IPDBedChart = () => {
                 size="xs"
                 h="26px"
                 px="9px"
-                leftIcon={<FaBed fontSize="10px" />}
+                leftIcon={<FaBed fontSize="13px" />}
                 variant="ghost"
                 bg={viewMode === "type" ? "white" : "transparent"}
                 color={viewMode === "type" ? "#111111" : "#5f6b7a"}
                 shadow={viewMode === "type" ? "xs" : "none"}
                 borderRadius="5px"
                 fontWeight={viewMode === "type" ? "700" : "500"}
-                fontSize="11px"
+                fontSize="13px"
                 _hover={{ bg: viewMode === "type" ? "white" : "#EFEFEF" }}
                 onClick={() => setViewMode("type")}
               >
@@ -925,14 +925,14 @@ const IPDBedChart = () => {
                 size="xs"
                 h="26px"
                 px="9px"
-                leftIcon={<FaLayerGroup fontSize="10px" />}
+                leftIcon={<FaLayerGroup fontSize="13px" />}
                 variant="ghost"
                 bg={viewMode === "flat" ? "white" : "transparent"}
                 color={viewMode === "flat" ? "#111111" : "#5f6b7a"}
                 shadow={viewMode === "flat" ? "xs" : "none"}
                 borderRadius="5px"
                 fontWeight={viewMode === "flat" ? "700" : "500"}
-                fontSize="11px"
+                fontSize="13px"
                 _hover={{ bg: viewMode === "flat" ? "white" : "#EFEFEF" }}
                 onClick={() => setViewMode("flat")}
               >
@@ -955,7 +955,7 @@ const IPDBedChart = () => {
           {/* Search */}
           <InputGroup size="sm" maxW={{ base: "100%", md: "240px" }}>
             <InputLeftElement pointerEvents="none" h="32px">
-              <FaSearch color="#969696" fontSize="11px" />
+              <FaSearch color="var(--hx-muted)" fontSize="13px" />
             </InputLeftElement>
             <Input
               h="32px"
@@ -965,7 +965,7 @@ const IPDBedChart = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               bg="#F1F1F1"
-              fontSize="12px"
+              fontSize="13px"
               _focus={{ borderColor: "#111111", bg: "white" }}
             />
           </InputGroup>
@@ -980,7 +980,7 @@ const IPDBedChart = () => {
             value={selectedBedType}
             onChange={(e) => setSelectedBedType(e.target.value)}
             bg="#F1F1F1"
-            fontSize="12px"
+            fontSize="13px"
             _focus={{ borderColor: "#111111", bg: "white" }}
           >
             <option value="all">All Bed Types</option>
@@ -999,7 +999,7 @@ const IPDBedChart = () => {
             value={selectedBuilding}
             onChange={(e) => setSelectedBuilding(e.target.value)}
             bg="#F1F1F1"
-            fontSize="12px"
+            fontSize="13px"
             _focus={{ borderColor: "#111111", bg: "white" }}
           >
             <option value="all">All Buildings</option>
@@ -1018,7 +1018,7 @@ const IPDBedChart = () => {
             value={selectedWard}
             onChange={(e) => setSelectedWard(e.target.value)}
             bg="#F1F1F1"
-            fontSize="12px"
+            fontSize="13px"
             _focus={{ borderColor: "#111111", bg: "white" }}
           >
             <option value="all">All Wards</option>
@@ -1037,7 +1037,7 @@ const IPDBedChart = () => {
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
             bg="#F1F1F1"
-            fontSize="12px"
+            fontSize="13px"
             _focus={{ borderColor: "#111111", bg: "white" }}
           >
             <option value="all">All Statuses</option>
@@ -1058,9 +1058,9 @@ const IPDBedChart = () => {
               size="sm"
               h="32px"
               variant="ghost"
-              color="#dc2626"
-              fontSize="12px"
-              leftIcon={<FaTimes fontSize="10px" />}
+              color="#B91C1C"
+              fontSize="13px"
+              leftIcon={<FaTimes fontSize="13px" />}
               onClick={() => {
                 setSearchQuery("");
                 setSelectedBedType("all");
@@ -1077,23 +1077,23 @@ const IPDBedChart = () => {
           <HStack spacing="12px" ml="auto" display={{ base: "none", "2xl": "flex" }}>
             <HStack spacing="5px">
               <Box w="8px" h="8px" borderRadius="full" bg="#16a34a" />
-              <Text fontSize="11px" color="#5f6b7a" fontWeight="500">Available</Text>
+              <Text fontSize="13px" color="var(--hx-ink-2)" fontWeight="500">Available</Text>
             </HStack>
             <HStack spacing="5px">
               <Box w="8px" h="8px" borderRadius="full" bg="#111111" />
-              <Text fontSize="11px" color="#5f6b7a" fontWeight="500">Occupied</Text>
+              <Text fontSize="13px" color="var(--hx-ink-2)" fontWeight="500">Occupied</Text>
             </HStack>
             <HStack spacing="5px">
-              <Box w="8px" h="8px" borderRadius="full" bg="#d97706" />
-              <Text fontSize="11px" color="#5f6b7a" fontWeight="500">Cleaning</Text>
+              <Box w="8px" h="8px" borderRadius="full" bg="#92400E" />
+              <Text fontSize="13px" color="var(--hx-ink-2)" fontWeight="500">Cleaning</Text>
             </HStack>
             <HStack spacing="5px">
               <Box w="8px" h="8px" borderRadius="full" bg="#4A3FD1" />
-              <Text fontSize="11px" color="#5f6b7a" fontWeight="500">Reserved</Text>
+              <Text fontSize="13px" color="var(--hx-ink-2)" fontWeight="500">Reserved</Text>
             </HStack>
             <HStack spacing="5px">
-              <Box w="8px" h="8px" borderRadius="full" bg="#dc2626" />
-              <Text fontSize="11px" color="#5f6b7a" fontWeight="500">Maintenance</Text>
+              <Box w="8px" h="8px" borderRadius="full" bg="#B91C1C" />
+              <Text fontSize="13px" color="var(--hx-ink-2)" fontWeight="500">Maintenance</Text>
             </HStack>
           </HStack>
         </Flex>
@@ -1110,12 +1110,12 @@ const IPDBedChart = () => {
           </VStack>
         </Center>
       ) : bedsData.length === 0 ? (
-        <Box bg="white" p="50px" borderRadius="10px" border="1px solid #EFEFEF" textAlign="center">
+        <Box bg="white" p="50px" borderRadius="8px" border="1px solid var(--hx-line-soft)" textAlign="center">
           <Icon as={FaBed} color="#94a3b8" fontSize="40px" mb="12px" />
           <Heading size="md" color="#161616" mb="6px">
             No Beds Match Filters
           </Heading>
-          <Text fontSize="13px" color="#969696" mb="16px">
+          <Text fontSize="13px" color="#6B6B75" mb="16px">
             Try adjusting your search criteria, bed type, or date range to see hospital beds.
           </Text>
           <Button
@@ -1137,7 +1137,7 @@ const IPDBedChart = () => {
       ) : (
         <Box
           bg="white"
-          borderRadius="10px"
+          borderRadius="8px"
           border="1px solid #EFEFEF"
           shadow="sm"
           overflow="hidden"
@@ -1167,11 +1167,11 @@ const IPDBedChart = () => {
                   borderRight="1px solid #EFEFEF"
                   boxShadow="4px 0 10px -2px rgba(0,0,0,0.05)"
                 >
-                  <Text fontSize="10.5px" color="#969696" fontWeight="700" textTransform="uppercase" letterSpacing="0.6px">
+                  <Text fontSize="13px" color="var(--hx-muted)" fontWeight="700">
                     Bed Resource ({bedsData.length})
                   </Text>
-                  <Text fontSize="11px" color="#161616" fontWeight="600" mt="2px">
-                    Bed # • ID • Type • Ward
+                  <Text fontSize="13px" color="var(--hx-ink)" fontWeight="600" mt="2px">
+                    Bed #, ID, Type, Ward
                   </Text>
                 </Box>
 
@@ -1194,11 +1194,11 @@ const IPDBedChart = () => {
                       borderTop={isToday ? "3px solid #111111" : "3px solid transparent"}
                     >
                       <Text
-                        fontSize="10.5px"
+                        fontSize="13px"
                         fontWeight={isToday ? "700" : "600"}
-                        color={isToday ? "#111111" : isWeekend ? "#94a3b8" : "#969696"}
-                        textTransform="uppercase"
-                        letterSpacing="0.5px"
+                        color={isToday ? "#111111" : isWeekend ? "#94a3b8" : "#6B6B75"}
+
+
                       >
                         {dayName}
                       </Text>
@@ -1233,7 +1233,7 @@ const IPDBedChart = () => {
                       )}
 
                       {isToday && (
-                        <Badge colorScheme="blue" variant="solid" fontSize="8.5px" px="5px" py="1px" borderRadius="full">
+                        <Badge colorScheme="blue" variant="solid" fontSize="13px" px="5px" py="1px" borderRadius="full">
                           TODAY
                         </Badge>
                       )}
@@ -1268,8 +1268,8 @@ const IPDBedChart = () => {
                         <HStack spacing="10px">
                           <Icon
                             as={isCollapsed ? FaChevronRight : FaChevronDown}
-                            fontSize="11px"
-                            color="#969696"
+                            fontSize="13px"
+                            color="#6B6B75"
                           />
                           <Icon
                             as={viewMode === "type" ? FaBed : FaBuilding}
@@ -1281,23 +1281,23 @@ const IPDBedChart = () => {
                           </Text>
 
                           <HStack spacing="6px" ml="8px">
-                            <Badge colorScheme="gray" variant="subtle" fontSize="10.5px" px="6px" py="2px" borderRadius="4px">
+                            <Badge colorScheme="gray" variant="subtle" fontSize="13px" px="6px" py="2px" borderRadius="4px">
                               {group.beds.length} Beds
                             </Badge>
                             {group.occupiedCount > 0 && (
-                              <Badge colorScheme="blue" variant="subtle" fontSize="10.5px" px="6px" py="2px" borderRadius="4px">
+                              <Badge colorScheme="blue" variant="subtle" fontSize="13px" px="6px" py="2px" borderRadius="4px">
                                 {group.occupiedCount} Occupied
                               </Badge>
                             )}
                             {group.availableCount > 0 && (
-                              <Badge colorScheme="green" variant="subtle" fontSize="10.5px" px="6px" py="2px" borderRadius="4px">
+                              <Badge colorScheme="green" variant="subtle" fontSize="13px" px="6px" py="2px" borderRadius="4px">
                                 {group.availableCount} Available
                               </Badge>
                             )}
                           </HStack>
                         </HStack>
 
-                        <Text fontSize="11px" color="#969696" fontWeight="500">
+                        <Text fontSize="13px" color="var(--hx-muted)" fontWeight="500">
                           {isCollapsed ? "Click to Expand" : "Click to Collapse"}
                         </Text>
                       </Flex>
@@ -1329,16 +1329,16 @@ const IPDBedChart = () => {
                               <Flex justify="space-between" align="flex-start">
                                 <Box>
                                   <HStack spacing="6px">
-                                    <Text fontSize="13.5px" fontWeight="700" color="#161616">
+                                    <Text fontSize="14px" fontWeight="700" color="var(--hx-ink)">
                                       {bed.bed_number}
                                     </Text>
-                                    <Badge colorScheme="gray" variant="outline" fontSize="9.5px" px="4px" py="0">
+                                    <Badge colorScheme="gray" variant="outline" fontSize="13px" px="4px" py="0">
                                       #{bed.bed_id}
                                     </Badge>
                                     <Badge
                                       colorScheme={getBedTypeBadgeColor(bed.bed_type)}
                                       variant="subtle"
-                                      fontSize="9.5px"
+                                      fontSize="13px"
                                       px="5px"
                                       py="0"
                                       borderRadius="4px"
@@ -1347,21 +1347,21 @@ const IPDBedChart = () => {
                                     </Badge>
                                   </HStack>
 
-                                  <Text fontSize="11px" color="#969696" mt="2px" noOfLines={1}>
+                                  <Text fontSize="13px" color="var(--hx-muted)" mt="2px" noOfLines={1}>
                                     {bed.ward_name || "General Ward"}
                                     {bed.room_name && ` • Rm ${bed.room_name}`}
                                   </Text>
                                 </Box>
 
                                 {/* Quick Bed Status Change Button */}
-                                <Tooltip label="Change Bed Status" fontSize="11px" hasArrow>
+                                <Tooltip label="Change Bed Status" fontSize="13px" hasArrow>
                                   <IconButton
-                                    icon={<FaTools fontSize="11px" />}
+                                    icon={<FaTools fontSize="13px" />}
                                     size="xs"
                                     h="24px"
                                     w="24px"
                                     variant="ghost"
-                                    color="#969696"
+                                    color="#6B6B75"
                                     _hover={{ color: "#111111", bg: "#F0EEFE" }}
                                     onClick={() => openStatusChangeModal(bed)}
                                     aria-label="Change Status"
@@ -1382,19 +1382,19 @@ const IPDBedChart = () => {
                                         : bed.status === "Occupied"
                                         ? "#111111"
                                         : bed.status === "Cleaning"
-                                        ? "#d97706"
+                                        ? "#92400E"
                                         : bed.status === "Reserved"
                                         ? "#4A3FD1"
-                                        : "#dc2626"
+                                        : "#B91C1C"
                                     }
                                   />
-                                  <Text fontSize="11px" fontWeight="600" color="#475569">
+                                  <Text fontSize="13px" fontWeight="600" color="var(--hx-ink-2)">
                                     {bed.status}
                                   </Text>
                                 </HStack>
 
                                 {bed.status === "Occupied" && bed.current_patient_name && (
-                                  <Text fontSize="10.5px" color="#111111" fontWeight="500" noOfLines={1} maxW="120px">
+                                  <Text fontSize="13px" color="var(--hx-ink)" fontWeight="500" noOfLines={1} maxW="120px">
                                     {bed.current_patient_name}
                                   </Text>
                                 )}
@@ -1444,28 +1444,28 @@ const IPDBedChart = () => {
                                       h="100%"
                                       transition="all 0.15s ease"
                                       _hover={{
-                                        transform: "translateY(-1px)",
+                                        
                                         shadow: "sm",
                                         borderColor: "#bfdbfe",
                                         borderLeftColor: "#111111",
                                       }}
                                     >
                                       <HStack justify="space-between" spacing="2px">
-                                        <Text fontSize="11.5px" fontWeight="700" color="#111111" noOfLines={1}>
+                                        <Text fontSize="13px" fontWeight="700" color="var(--hx-ink)" noOfLines={1}>
                                           {alloc.patient_name || "Patient"}
                                         </Text>
-                                        <Icon as={FaUserInjured} color="#111111" fontSize="10px" />
+                                        <Icon as={FaUserInjured} color="var(--hx-ink)" fontSize="13px" />
                                       </HStack>
 
-                                      <Text fontSize="10px" color="#475569" fontWeight="500" mt="1px">
+                                      <Text fontSize="13px" color="var(--hx-ink-2)" fontWeight="500" mt="1px">
                                         UMR: {alloc.umr_no || "N/A"}
                                         {alloc.age && ` • ${alloc.age}y`}
                                       </Text>
 
                                       {alloc.doctor_name && (
                                         <HStack spacing="3px" mt="2px">
-                                          <Icon as={FaUserMd} color="#969696" fontSize="9px" />
-                                          <Text fontSize="9.5px" color="#969696" noOfLines={1}>
+                                          <Icon as={FaUserMd} color="var(--hx-muted)" fontSize="13px" />
+                                          <Text fontSize="13px" color="var(--hx-muted)" noOfLines={1}>
                                             Dr. {alloc.doctor_name}
                                           </Text>
                                         </HStack>
@@ -1474,7 +1474,7 @@ const IPDBedChart = () => {
                                       <Badge
                                         colorScheme="blue"
                                         variant="subtle"
-                                        fontSize="8.5px"
+                                        fontSize="13px"
                                         px="4px"
                                         mt="3px"
                                         borderRadius="2px"
@@ -1501,27 +1501,27 @@ const IPDBedChart = () => {
                                       p="6px 8px"
                                       bg="#fffbeb"
                                       borderRadius="6px"
-                                      borderLeft="3.5px solid #d97706"
+                                      borderLeft="3.5px solid #92400E"
                                       border="1px solid #fde68a"
-                                      borderLeftColor="#d97706"
+                                      borderLeftColor="#92400E"
                                       shadow="xs"
                                     >
                                       <HStack spacing="4px">
-                                        <Icon as={FaBroom} color="#d97706" fontSize="11px" />
-                                        <Text fontSize="10.5px" fontWeight="700" color="#b45309">
+                                        <Icon as={FaBroom} color="var(--hx-warning-ink)" fontSize="13px" />
+                                        <Text fontSize="13px" fontWeight="700" color="var(--hx-warning-ink)">
                                           Cleaning
                                         </Text>
                                       </HStack>
                                       <Button
                                         size="xs"
-                                        bg="#d97706"
+                                        bg="#92400E"
                                         color="white"
                                         _hover={{ bg: "#b45309" }}
                                         w="100%"
                                         h="20px"
-                                        fontSize="9.5px"
+                                        fontSize="13px"
                                         mt="4px"
-                                        leftIcon={<FaCheck fontSize="8px" />}
+                                        leftIcon={<FaCheck fontSize="13px" />}
                                         onClick={(e) => {
                                           e.stopPropagation();
                                           handleMarkCleaned(bed);
@@ -1551,18 +1551,18 @@ const IPDBedChart = () => {
                                       p="6px 8px"
                                       bg="#fef2f2"
                                       borderRadius="6px"
-                                      borderLeft="3.5px solid #dc2626"
+                                      borderLeft="3.5px solid #B91C1C"
                                       border="1px solid #fecaca"
-                                      borderLeftColor="#dc2626"
+                                      borderLeftColor="#B91C1C"
                                       shadow="xs"
                                     >
                                       <HStack spacing="4px">
-                                        <Icon as={FaTools} color="#dc2626" fontSize="11px" />
-                                        <Text fontSize="10.5px" fontWeight="700" color="#b91c1c">
+                                        <Icon as={FaTools} color="var(--hx-danger)" fontSize="13px" />
+                                        <Text fontSize="13px" fontWeight="700" color="var(--hx-danger)">
                                           Maintenance
                                         </Text>
                                       </HStack>
-                                      <Text fontSize="9px" color="#969696" mt="2px">
+                                      <Text fontSize="13px" color="var(--hx-muted)" mt="2px">
                                         Click to restore
                                       </Text>
                                     </Box>
@@ -1592,10 +1592,10 @@ const IPDBedChart = () => {
                                       borderLeftColor="#4A3FD1"
                                       shadow="xs"
                                     >
-                                      <Text fontSize="10.5px" fontWeight="700" color="#6d28d9">
+                                      <Text fontSize="13px" fontWeight="700" color="var(--hx-accent-ink)">
                                         Reserved
                                       </Text>
-                                      <Text fontSize="9px" color="#969696" mt="2px">
+                                      <Text fontSize="13px" color="var(--hx-muted)" mt="2px">
                                         Hold for Inpatient
                                       </Text>
                                     </Box>
@@ -1645,17 +1645,17 @@ const IPDBedChart = () => {
                                     {!isPast ? (
                                       <>
                                         <HStack spacing="4px">
-                                          <Icon as={FaPlus} color="#16a34a" fontSize="9px" />
-                                          <Text fontSize="10.5px" fontWeight="600" color="#15803d">
+                                          <Icon as={FaPlus} color="var(--hxp-green-ink)" fontSize="13px" />
+                                          <Text fontSize="13px" fontWeight="600" color="var(--hxp-green-ink)">
                                             Available
                                           </Text>
                                         </HStack>
-                                        <Text fontSize="9px" color="#969696" _groupHover={{ color: "#16a34a", fontWeight: "600" }}>
+                                        <Text fontSize="13px" color="var(--hx-muted)" _groupHover={{ color: "var(--hxp-green-ink)", fontWeight: "600" }}>
                                           + Admit
                                         </Text>
                                       </>
                                     ) : (
-                                      <Text fontSize="10px" color="#cbd5e1" fontStyle="italic">
+                                      <Text fontSize="13px" color="var(--hx-line)" fontStyle="italic">
                                         Vacant
                                       </Text>
                                     )}
@@ -1687,8 +1687,8 @@ const IPDBedChart = () => {
 
       {/* ── 6. QUICK BED STATUS CHANGE MODAL (Matching Patients.jsx Modal Styling) ── */}
       <Modal isOpen={isStatusOpen} onClose={onStatusClose} size="md" isCentered>
-        <ModalOverlay bg="blackAlpha.600" backdropFilter="blur(2px)" />
-        <ModalContent borderRadius="10px" overflow="hidden">
+        <ModalOverlay bg="blackAlpha.600" />
+        <ModalContent borderRadius="8px" overflow="hidden">
           <ModalHeader bg="#fafbfc" borderBottom="1px solid #EFEFEF" py="14px">
             <HStack spacing="8px">
               <Icon as={FaTools} color="#111111" />
@@ -1703,19 +1703,19 @@ const IPDBedChart = () => {
             {statusBedModal && (
               <VStack spacing="14px" align="stretch">
                 <Box p="10px 12px" bg="#F1F1F1" borderRadius="8px" border="1px solid #EFEFEF">
-                  <Text fontSize="12px" color="#475569">
+                  <Text fontSize="13px" color="var(--hx-ink-2)">
                     Bed ID: <strong>#{statusBedModal.bed_id}</strong> • Type:{" "}
                     <strong>{statusBedModal.bed_type}</strong> • Ward:{" "}
                     <strong>{statusBedModal.ward_name || "General Ward"}</strong>
                   </Text>
                   <HStack spacing="6px" mt="4px">
-                    <Text fontSize="11px" color="#969696">Current Status:</Text>
+                    <Text fontSize="13px" color="var(--hx-muted)">Current Status:</Text>
                     {renderStatusBadge(statusBedModal.status)}
                   </HStack>
                 </Box>
 
                 <FormControl isRequired>
-                  <FormLabel fontSize="12px" fontWeight="600" color="#161616">
+                  <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                     Select New Status
                   </FormLabel>
                   <Select
@@ -1731,13 +1731,13 @@ const IPDBedChart = () => {
                     <option value="Reserved">Reserved (Held for Patient)</option>
                     <option value="Maintenance">Maintenance (Out of Service / Repair)</option>
                   </Select>
-                  <FormHelperText fontSize="11px" color="#969696">
+                  <FormHelperText fontSize="13px" color="var(--hx-muted)">
                     Updating to 'Available' allows immediate patient allocation.
                   </FormHelperText>
                 </FormControl>
 
                 <FormControl>
-                  <FormLabel fontSize="12px" fontWeight="600" color="#161616">
+                  <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                     Status Reason / Maintenance Notes (Optional)
                   </FormLabel>
                   <Input

@@ -143,9 +143,9 @@ const DiscountManagement = () => {
                 <Box bg="#F0EEFE" p="8px" borderRadius="6px"><FaTag size={16} color="#111111" /></Box>
                 <Heading fontSize="18px" fontWeight="600" color="#161616">Discount Master</Heading>
               </Flex>
-              <Text fontSize="12px" color="#969696">Manage discount codes and promotions</Text>
+              <Text fontSize="13px" color="var(--hx-muted)">Manage discount codes and promotions</Text>
             </Box>
-            <Button leftIcon={<AddIcon boxSize={3} />} bg="#111111" color="white" onClick={handleOpenCreateModal} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#262629" }}>
+            <Button leftIcon={<AddIcon boxSize={3} />} bg="var(--hx-accent)" color="white" onClick={handleOpenCreateModal} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="13px" fontWeight="500" _hover={{ bg: "var(--hx-accent-hover)" }}>
               Create Discount
             </Button>
           </Flex>
@@ -153,24 +153,24 @@ const DiscountManagement = () => {
           {/* Statistics Dashboard */}
           <SimpleGrid columns={{ base: 1, md: 4 }} spacing="12px" mb="8px">
             <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #111111" borderRadius="8px" p="14px">
-              <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Total Discounts</Text>
+              <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">Total Discounts</Text>
               <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{discounts.length}</Text>
-              <Text fontSize="11px" color="#b0b8c4" mt="2px">Active: {activeDiscounts}</Text>
+              <Text fontSize="13px" color="var(--hx-placeholder)" mt="2px">Active: {activeDiscounts}</Text>
             </Box>
             <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #166534" borderRadius="8px" p="14px">
-              <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Percentage</Text>
+              <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">Percentage</Text>
               <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{percentageDiscounts}</Text>
-              <Text fontSize="11px" color="#b0b8c4" mt="2px">{discounts.length > 0 ? Math.round((percentageDiscounts / discounts.length) * 100) : 0}% of total</Text>
+              <Text fontSize="13px" color="var(--hx-placeholder)" mt="2px">{discounts.length > 0 ? Math.round((percentageDiscounts / discounts.length) * 100) : 0}% of total</Text>
             </Box>
-            <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #ea580c" borderRadius="8px" p="14px">
-              <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Flat Amount</Text>
+            <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #C2410C" borderRadius="8px" p="14px">
+              <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">Flat Amount</Text>
               <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{flatDiscounts}</Text>
-              <Text fontSize="11px" color="#b0b8c4" mt="2px">{discounts.length > 0 ? Math.round((flatDiscounts / discounts.length) * 100) : 0}% of total</Text>
+              <Text fontSize="13px" color="var(--hx-placeholder)" mt="2px">{discounts.length > 0 ? Math.round((flatDiscounts / discounts.length) * 100) : 0}% of total</Text>
             </Box>
             <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #4A3FD1" borderRadius="8px" p="14px">
-              <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Currently Valid</Text>
+              <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">Currently Valid</Text>
               <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{validDiscounts}</Text>
-              <Text fontSize="11px" color="#b0b8c4" mt="2px">{discounts.length > 0 ? Math.round((validDiscounts / discounts.length) * 100) : 0}% of total</Text>
+              <Text fontSize="13px" color="var(--hx-placeholder)" mt="2px">{discounts.length > 0 ? Math.round((validDiscounts / discounts.length) * 100) : 0}% of total</Text>
             </Box>
           </SimpleGrid>
 
@@ -183,28 +183,28 @@ const DiscountManagement = () => {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 variant="unstyled"
-                fontSize="12.5px"
+                fontSize="14px"
                 color="#161616"
                 _placeholder={{ color: "#b0b8c4" }}
               />
             </InputGroup>
-            <Select size="sm" w="140px" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px">
+            <Select size="sm" w="140px" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px">
               <option value="all">All Status</option>
               <option value="active">Active</option>
               <option value="inactive">Inactive</option>
             </Select>
-            <Select size="sm" w="140px" value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)} bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px">
+            <Select size="sm" w="140px" value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)} bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px">
               <option value="all">All Types</option>
               <option value="PERCENT">Percentage</option>
               <option value="FLAT">Flat Amount</option>
             </Select>
-            <Select size="sm" w="140px" value={validityFilter} onChange={(e) => setValidityFilter(e.target.value)} bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px">
+            <Select size="sm" w="140px" value={validityFilter} onChange={(e) => setValidityFilter(e.target.value)} bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px">
               <option value="all">All Validity</option>
               <option value="valid">Valid Now</option>
               <option value="expired">Expired</option>
               <option value="future">Future</option>
             </Select>
-            <Text fontSize="11px" color="#969696" ml="auto">{filteredDiscounts.length} records</Text>
+            <Text fontSize="13px" color="var(--hx-muted)" ml="auto">{filteredDiscounts.length} records</Text>
           </Flex>
 
           {/* Table */}
@@ -213,15 +213,15 @@ const DiscountManagement = () => {
               <Table variant="simple" size="sm">
                 <Thead bg="#fafbfc">
                   <Tr>
-                    <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">ID</Th>
-                    <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Code</Th>
-                    <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Name</Th>
-                    <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Type</Th>
-                    <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Value</Th>
-                    <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Valid Period</Th>
-                    <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Status</Th>
-                    <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Updated</Th>
-                    <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="right">Action</Th>
+                    <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">ID</Th>
+                    <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Code</Th>
+                    <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Name</Th>
+                    <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Type</Th>
+                    <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Value</Th>
+                    <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Valid Period</Th>
+                    <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Status</Th>
+                    <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Updated</Th>
+                    <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" textAlign="right">Action</Th>
                   </Tr>
                 </Thead>
                 <Tbody>
@@ -232,44 +232,44 @@ const DiscountManagement = () => {
                       
                       return (
                         <Tr key={discount.discount_id} _hover={{ bg: "#F1F1F1" }} borderBottom="1px solid #f0f2f5">
-                          <Td fontSize="12px" fontWeight="600" color="#161616">#{discount.discount_id}</Td>
+                          <Td fontSize="13px" fontWeight="600" color="var(--hx-ink)">#{discount.discount_id}</Td>
                           <Td>
                             <Flex bg="#F0EEFE" borderRadius="4px" px="6px" py="2px" display="inline-flex">
-                              <Text fontSize="11px" fontWeight="600" color="#111111">{discount.discount_code}</Text>
+                              <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">{discount.discount_code}</Text>
                             </Flex>
                           </Td>
-                          <Td fontSize="12px" color="#161616">{discount.discount_name}</Td>
+                          <Td fontSize="13px" color="var(--hx-ink)">{discount.discount_name}</Td>
                           <Td>
                             <Flex bg={isPercent ? "#f0fdf4" : "#fff7ed"} borderRadius="4px" px="6px" py="2px" display="inline-flex">
-                              <Text fontSize="11px" fontWeight="500" color={isPercent ? "#166534" : "#ea580c"}>{isPercent ? "Percentage" : "Flat Amount"}</Text>
+                              <Text fontSize="13px" fontWeight="500" color={isPercent ? "var(--hxp-green-ink)" : "var(--hx-warning-ink)"}>{isPercent ? "Percentage" : "Flat Amount"}</Text>
                             </Flex>
                           </Td>
                           <Td>
-                            <Text fontSize="12px" fontWeight="700" color={isPercent ? "#166534" : "#ea580c"}>
+                            <Text fontSize="13px" fontWeight="700" color={isPercent ? "var(--hxp-green-ink)" : "var(--hx-warning-ink)"}>
                               {isPercent ? `${discount.discount_value}%` : `₹${formatCurrency(discount.discount_value)}`}
                             </Text>
                           </Td>
                           <Td>
-                            <Text fontSize="12px" color="#5f6b7a">{formatDate(discount.valid_from)}</Text>
+                            <Text fontSize="13px" color="var(--hx-ink-2)">{formatDate(discount.valid_from)}</Text>
                             {discount.valid_to ? (
-                              <Text fontSize="11px" color="#b0b8c4">to {formatDate(discount.valid_to)}</Text>
+                              <Text fontSize="13px" color="var(--hx-placeholder)">to {formatDate(discount.valid_to)}</Text>
                             ) : (
-                              <Text fontSize="11px" color="#166534">No End Date</Text>
+                              <Text fontSize="13px" color="var(--hxp-green-ink)">No End Date</Text>
                             )}
                             {!isValid && discount.is_active && (
                               <Flex bg="#fef2f2" borderRadius="4px" px="4px" py="1px" mt="4px" display="inline-flex">
-                                <Text fontSize="10px" color="#dc2626">Expired</Text>
+                                <Text fontSize="13px" color="var(--hx-danger)">Expired</Text>
                               </Flex>
                             )}
                           </Td>
                           <Td>
                             <Flex bg={discount.is_active ? "#f0fdf4" : "#fef2f2"} borderRadius="4px" px="6px" py="2px" display="inline-flex">
-                              <Text fontSize="11px" fontWeight="500" color={discount.is_active ? "#166534" : "#dc2626"}>
+                              <Text fontSize="13px" fontWeight="500" color={discount.is_active ? "var(--hxp-green-ink)" : "var(--hx-danger)"}>
                                 {discount.is_active ? "Active" : "Inactive"}
                               </Text>
                             </Flex>
                           </Td>
-                          <Td fontSize="12px" color="#5f6b7a">{formatDate(discount.updated_at)}</Td>
+                          <Td fontSize="13px" color="var(--hx-ink-2)">{formatDate(discount.updated_at)}</Td>
                           <Td textAlign="right">
                             <HStack spacing="2px" justify="flex-end">
                               <Tooltip label="Edit discount" placement="top">
@@ -280,7 +280,7 @@ const DiscountManagement = () => {
                                   h="28px"
                                   minW="28px"
                                   variant="ghost"
-                                  color="#969696"
+                                  color="#6B6B75"
                                   borderRadius="6px"
                                   _hover={{ bg: "#F0EEFE", color: "#111111" }}
                                   onClick={() => handleOpenEditModal(discount)}
@@ -295,8 +295,8 @@ const DiscountManagement = () => {
                   ) : (
                     <Tr>
                       <Td colSpan={9} textAlign="center" py="40px">
-                        <Text fontSize="13px" color="#969696" fontWeight="500">No discounts found</Text>
-                        <Text fontSize="11px" color="#b0b8c4">Try adjusting your filters</Text>
+                        <Text fontSize="13px" color="#6B6B75" fontWeight="500">No discounts found</Text>
+                        <Text fontSize="13px" color="var(--hx-placeholder)">Try adjusting your filters</Text>
                       </Td>
                     </Tr>
                   )}

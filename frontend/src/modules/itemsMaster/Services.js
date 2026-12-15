@@ -1,5 +1,6 @@
+import { API_ORIGIN } from '../../utils/apiOrigin';
 // services/drugService.js
-const API_BASE_URL = 'http://localhost:6100/api';
+const API_BASE_URL = `${API_ORIGIN}/api`;
 
 export const drugService = {
   // Get all drugs

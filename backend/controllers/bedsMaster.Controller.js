@@ -5,6 +5,9 @@ export const createBed = async (req, res) => {
   const client = await pool.connect();
 
   const {
+    hospital_id,
+    asset_id,
+    asset_code,
     bed_number,
     ward_code,
     room_code,
@@ -14,21 +17,23 @@ export const createBed = async (req, res) => {
     updated_by,
   } = req.body;
 
-  if (!bed_number || !ward_code) {
+  if (!hospital_id || !asset_id || !bed_number || !ward_code) {
+    client.release();
     return res
       .status(400)
-      .json({ error: "Bed number, ward code, and room code are required." });
+      .json({ error: "Hospital ID, asset ID, bed number and ward code are required." });
   }
 
   try {
     await pool.query("BEGIN");
     const query = `
       INSERT INTO beds (
-        bed_number, ward_code, room_code, bed_type, status, description, updated_by
-      ) VALUES ($1, $2, $3, $4, $5, $6, $7)
+        hospital_id, bed_number, ward_code, room_code, bed_type, status, description, updated_by, asset_id, asset_code
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
       RETURNING *;
     `;
     const values = [
+      hospital_id,
       bed_number,
       ward_code,
       room_code || null,
@@ -36,6 +41,8 @@ export const createBed = async (req, res) => {
       status,
       description,
       updated_by,
+      asset_id,
+      asset_code || null,
     ];
     const result = await client.query(query, values);
     await client.query("COMMIT");

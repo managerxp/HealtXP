@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../utils/apiOrigin';
 import {
   Box,
   SimpleGrid,
@@ -93,7 +94,7 @@ function TasksDashboard() {
   const [selectedImage, setSelectedImage] = useState(null);
   const { isOpen, onOpen, onClose } = useDisclosure();
   const [dateFilter, setDateFilter] = useState(
-    new Date().toISOString().split("T")[0],
+    new Date().toLocaleDateString("en-CA"),
   );
   const {
     isOpen: isImageOpen,
@@ -264,7 +265,7 @@ function TasksDashboard() {
                     <Text fontWeight="medium" textTransform="capitalize">
                       {task.task_name}
                     </Text>
-                    <Badge colorScheme="blue" fontSize="xs">
+                    <Badge colorScheme="blue" fontSize="sm">
                       {task.role}
                     </Badge>
                   </VStack>
@@ -347,7 +348,7 @@ function TasksDashboard() {
             Task Management Dashboard
           </Heading>
           <Text color={textColor} mt={1}>
-            Welcome back, Admin • Real-time Task overview of your hospital
+            Welcome back, Admin, Real-time Task overview of your hospital
           </Text>
         </Box>
       </Flex>
@@ -512,7 +513,7 @@ function TasksDashboard() {
                 colorScheme="red"
                 variant="ghost"
                 onClick={() => {
-                  setDateFilter(new Date().toISOString().split("T")[0]);
+                  setDateFilter(new Date().toLocaleDateString("en-CA"));
                   fetchDashboardData();
                 }}
                 alignSelf="flex-end"
@@ -696,7 +697,7 @@ function TasksDashboard() {
                           onClick={() => handleViewImage(image.image_url)}
                         >
                           <Image
-                            src={`http://localhost:6100/${image.image_url}`}
+                            src={`${API_ORIGIN}/${image.image_url}`}
                             alt="Task"
                             objectFit="cover"
                             h="100px"
@@ -733,7 +734,7 @@ function TasksDashboard() {
           <ModalBody pb={6}>
             {selectedImage && (
               <Image
-                src={`http://localhost:6100/${selectedImage}`}
+                src={`${API_ORIGIN}/${selectedImage}`}
                 alt="Task preview"
                 objectFit="contain"
                 w="100%"

@@ -10,429 +10,431 @@ import { AuthProvider } from "./context/AuthContext";
 import theme from "./theme/theme";
 
 import Login from "./pages/Login";
-import LandingPage from "./pages/LandingPage";
+const LandingPage = lazy(() => import("./pages/LandingPage"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 import Layout from "./components/ui/Layout/Layout";
 import AdminLayout from "./components/ui/Layout/AdminLayout";
 import ProtectedRoute from "./components/ui/Auth/ProtectedRoute";
 //import AddEmployee from "./pages/AddEmployees/AddEmployee";
-import AddEmployee from "./modules/HRModule/AddEmployees/AddEmployee";
+const AddEmployee = lazy(() => import("./modules/HRModule/AddEmployees/AddEmployee"));
 const Patients = lazy(() => import("./pages/Patients"));
 //const Employees = lazy(() => import("./pages/Employees"));
 const Employees = lazy(() => import("./modules/HRModule/AddEmployees/Employees"));
 import SpinnerComponent from "./components/ui/Spinner/Spinner";
-import AddDesignation from "./pages/AddDesignation";
-import AddDepartment from "./pages/AddDepartment";
-import AddRole from "./pages/AddRole";
-import AddShiftTemplate from "./modules/HRModule/Shifts/AddShiftTemplate.jsx";
-import AddDoctorAvailability from "./pages/AddDoctorAvailability";
-import AssignShift from "./modules/HRModule/Shifts/AssignShift.jsx";
-import AddSpecialization from "./pages/AddSpecialzation";
-import AddSymptom from "./pages/AddSymptom";
+const AddDesignation = lazy(() => import("./pages/AddDesignation"));
+const AddDepartment = lazy(() => import("./pages/AddDepartment"));
+const AddRole = lazy(() => import("./pages/AddRole"));
+const AddShiftTemplate = lazy(() => import("./modules/HRModule/Shifts/AddShiftTemplate.jsx"));
+const AddDoctorAvailability = lazy(() => import("./pages/AddDoctorAvailability"));
+const AssignShift = lazy(() => import("./modules/HRModule/Shifts/AssignShift.jsx"));
+const AddSpecialization = lazy(() => import("./pages/AddSpecialzation"));
+const AddSymptom = lazy(() => import("./pages/AddSymptom"));
 
-import DiagnosisPage from "./modules/care/DiagnosisPage";
-import TreatmentPlanPage from "./Employee/TreatmentPlan";
-import MedicationAdministrationPage from "./modules/care/MedicationAdministrationPage";
-import MonitoringDashboard from "./modules/InPatient/MonitoringDashboard";
-import DailyRoundsFullPage from "./modules/care/DailyRoundsFullPage";
-import TherapySessionPage from "./modules/care/TherapySessionPage";
-import ConsultationDashboard from "./modules/care/ConsultationDashboard";
-import PatientEducationPage from "./modules/care/PatientEducationPage";
+const DiagnosisPage = lazy(() => import("./modules/care/DiagnosisPage"));
+const TreatmentPlanPage = lazy(() => import("./Employee/TreatmentPlan"));
+const MedicationAdministrationPage = lazy(() => import("./modules/care/MedicationAdministrationPage"));
+const TherapySessionPage = lazy(() => import("./modules/care/TherapySessionPage"));
+const ConsultationDashboard = lazy(() => import("./modules/care/ConsultationDashboard"));
+const PatientEducationPage = lazy(() => import("./modules/care/PatientEducationPage"));
 
-import PatientCheckInPage from "./Employee/InPatientCheckInPage";
-import AdmissionOrderPage from "./modules/Admissions/AdmissionOrderPage";
-import PatientIntakePage from "./modules/Admissions/PatientIntakePage";
-import RoomAssignmentPage from "./modules/Admissions/RoomAssignmentPage";
-import ReferralModule from "./pages/Referral";
-import MedicationReconciliationModule from "./modules/dischargeplanning/MedicationReconciliation";
+const PatientCheckInPage = lazy(() => import("./Employee/InPatientCheckInPage"));
+const AdmissionOrderPage = lazy(() => import("./modules/Admissions/AdmissionOrderPage"));
+const PatientIntakePage = lazy(() => import("./modules/Admissions/PatientIntakePage"));
+const RoomAssignmentPage = lazy(() => import("./modules/Admissions/RoomAssignmentPage"));
+const ReferralModule = lazy(() => import("./pages/Referral"));
+const MedicationReconciliationModule = lazy(() => import("./modules/dischargeplanning/MedicationReconciliation"));
 
-import DischargeOrderPage from "./modules/dischargeplanning/DischargeOrderPage";
-import DischargeSummaryPage from "./modules/dischargeplanning/DischargeSummaryPage";
+const DischargeOrderPage = lazy(() => import("./modules/dischargeplanning/DischargeOrderPage"));
+const DischargeSummaryPage = lazy(() => import("./modules/dischargeplanning/DischargeSummaryPage"));
 
-import TariffMaster from "./modules/Tariff&Billing/TariffMaster";
+const TariffMaster = lazy(() => import("./modules/Tariff&Billing/TariffMaster"));
 
-import HolidaysCalendar from "./components/ui/holidays";
+const HolidaysCalendar = lazy(() => import("./components/ui/holidays"));
 
-import RoomBedAllocation from "./modules/RoomBedAllocation/RoomBedAllocation";
-import PatientTransfer from "./modules/RoomBedAllocation/PatientTransfer";
-import BedRelease from "./modules/RoomBedAllocation/BedRelease";
-import OccupancyDashboard from "./Employee/OccupancyDashboard";
-import HouseKeepingAllocation from "./modules/HouseKeepingAndMaintenance/HousekeepingAllocation";
+const RoomBedAllocation = lazy(() => import("./modules/RoomBedAllocation/RoomBedAllocation"));
+const PatientTransfer = lazy(() => import("./modules/RoomBedAllocation/PatientTransfer"));
+const BedRelease = lazy(() => import("./modules/RoomBedAllocation/BedRelease"));
+const OccupancyDashboard = lazy(() => import("./Employee/OccupancyDashboard"));
+const HouseKeepingAllocation = lazy(() => import("./modules/HouseKeepingAndMaintenance/HousekeepingAllocation"));
 
-import BuildingMaster from "./modules/buildingandfloorsetup/BuildingMaster";
-import FloorMaster from "./modules/buildingandfloorsetup/FloorMaster";
-import DepartmentMaster from "./modules/departmentsetup/DepartmentMaster";
-import DepartmentFloorMapping from "./modules/departmentsetup/DepartmentFloorMapping";
+const BuildingMaster = lazy(() => import("./modules/buildingandfloorsetup/BuildingMaster"));
+const FloorMaster = lazy(() => import("./modules/buildingandfloorsetup/FloorMaster"));
+const DepartmentMaster = lazy(() => import("./modules/departmentsetup/DepartmentMaster"));
+const DepartmentFloorMapping = lazy(() => import("./modules/departmentsetup/DepartmentFloorMapping"));
 
-import InsuranceMapping from "./modules/Tariff&Billing/InsuranceMapping";
-import EquipmentMaster from "./modules/Equipment&Facility/EquipmentMaster";
-import EquipmentMapping from "./modules/Equipment&Facility/EquipmentMapping";
-import EquipmentStatusTracker from "./modules/Equipment&Facility/EquipmentStatusTracker";
-import ViewShiftPage from "./modules/HRModule/Shifts/ViewShiftPage.jsx";
-import MasterSlot from "./pages/SlotsMaster";
-import AppointmentsPage from "./pages/Appointments";
-import PatientCheckIn from "./Employee/MainCkeckIn";
-import WardMaster from "./modules/wardSetup/WardMaster";
+const InsuranceMapping = lazy(() => import("./modules/Tariff&Billing/InsuranceMapping"));
+const EquipmentMaster = lazy(() => import("./modules/Equipment&Facility/EquipmentMaster"));
+const EquipmentMapping = lazy(() => import("./modules/Equipment&Facility/EquipmentMapping"));
+const EquipmentStatusTracker = lazy(() => import("./modules/Equipment&Facility/EquipmentStatusTracker"));
+const ViewShiftPage = lazy(() => import("./modules/HRModule/Shifts/ViewShiftPage.jsx"));
+const MasterSlot = lazy(() => import("./pages/SlotsMaster"));
+const AppointmentsPage = lazy(() => import("./pages/Appointments"));
+const PatientCheckIn = lazy(() => import("./Employee/MainCkeckIn"));
+const WardMaster = lazy(() => import("./modules/wardSetup/WardMaster"));
 
-import CategoryMaster from "./modules/Equipment&Facility/CategoryMaster";
-import ManufacturerMaster from "./modules/Equipment&Facility/ManufacturerMaster";
-import PurchaseEntry from "./modules/Equipment&Facility/PurchaseEntry";
-import AddEquipmentMaster from "./modules/Equipment&Facility/AddEquipmentMaster";
+const CategoryMaster = lazy(() => import("./modules/Equipment&Facility/CategoryMaster"));
+const ManufacturerMaster = lazy(() => import("./modules/Equipment&Facility/ManufacturerMaster"));
+const PurchaseEntry = lazy(() => import("./modules/Equipment&Facility/PurchaseEntry"));
+const AddEquipmentMaster = lazy(() => import("./modules/Equipment&Facility/AddEquipmentMaster"));
 
-import RoomsMaster from "./modules/buildingandfloorsetup/RoomMaster";
-import BedsMaster from "./modules/buildingandfloorsetup/BedsMaster";
-import Myshifts from "./pages/myshifts";
-import UpcomingAppointments from "./Employee/upcomingAppointments";
-import LeaveApplication from "./modules/HRModule/LeaveManagement/LeaveApplication.jsx";
-import LeaveApproval from "./modules/HRModule/LeaveManagement/leaveApproval.jsx";
-import ManageBeds from "./modules/buildingandfloorsetup/ManageBeds";
-import OPDCheckIn from "./modules/opdCheckin/OPDCheckin";
-import InpatientCasesheetsPage from "./Employee/caseSheetInpatent";
-import BedAllocationPage from "./Employee/BedAllocation";
-import BedTransferPage from "./components/BedTransferPage";
-import BedReleasePage from "./components/BedReleasePage";
-import BedAllocationNewPage from "./components/BedAllocationNewPage";
+const RoomsMaster = lazy(() => import("./modules/buildingandfloorsetup/RoomMaster"));
+const BedsMaster = lazy(() => import("./modules/buildingandfloorsetup/BedsMaster"));
+const Myshifts = lazy(() => import("./pages/myshifts"));
+const UpcomingAppointments = lazy(() => import("./Employee/upcomingAppointments"));
+const LeaveApplication = lazy(() => import("./modules/HRModule/LeaveManagement/LeaveApplication.jsx"));
+const LeaveApproval = lazy(() => import("./modules/HRModule/LeaveManagement/leaveApproval.jsx"));
+const ManageBeds = lazy(() => import("./modules/buildingandfloorsetup/ManageBeds"));
+const OPDCheckIn = lazy(() => import("./modules/opdCheckin/OPDCheckin"));
+const InpatientCasesheetsPage = lazy(() => import("./Employee/caseSheetInpatent"));
+const BedAllocationPage = lazy(() => import("./Employee/BedAllocation"));
+const BedTransferPage = lazy(() => import("./components/BedTransferPage"));
+const BedReleasePage = lazy(() => import("./components/BedReleasePage"));
+const BedAllocationNewPage = lazy(() => import("./components/BedAllocationNewPage"));
 
-import AddEquipment from "./modules/Equipment&Facility/AddEquipment";
-import EquipmentNameMaster from "./modules/Equipment&Facility/EquipmentNameMaster";
+const AddEquipment = lazy(() => import("./modules/Equipment&Facility/AddEquipment"));
+const EquipmentNameMaster = lazy(() => import("./modules/Equipment&Facility/EquipmentNameMaster"));
 
-import MasterLabTests from "./pages/MasterLabTests";
-import ExaminationPage from "./Employee/ExaminationPage";
-import StartExaminationPage from "./components/examination/startExamnination";
-import AddTestPage from "./components/examination/AddTest";
-import EditInvestigationPage from "./components/examination/EditInvestigationPage";
-import InvestigationListPage from "./modules/Lab/InvestigationAddResultPage";
-import InvestigationReportsPage from "./components/examination/InvestigationReportsPage";
-import DoctorDashboard from "./components/dashboards/DoctorDashboard";
-import MedicineCategories from "./pages/MedicineCategory";
-import MedicineManagement from "./Employee/AddMedicine";
+const MasterLabTests = lazy(() => import("./pages/MasterLabTests"));
+const ExaminationPage = lazy(() => import("./Employee/ExaminationPage"));
+const StartExaminationPage = lazy(() => import("./components/examination/startExamnination"));
+const AddTestPage = lazy(() => import("./components/examination/AddTest"));
+const EditInvestigationPage = lazy(() => import("./components/examination/EditInvestigationPage"));
+const InvestigationListPage = lazy(() => import("./modules/Lab/InvestigationAddResultPage"));
+const InvestigationReportsPage = lazy(() => import("./components/examination/InvestigationReportsPage"));
+const DoctorDashboard = lazy(() => import("./components/dashboards/DoctorDashboard"));
+const MedicineCategories = lazy(() => import("./pages/MedicineCategory"));
+const MedicineManagement = lazy(() => import("./Employee/AddMedicine"));
 import { PatientFormProvider } from "./context/PatientFormContext";
-import AddPatient from "./pages/AddPatients/AddPatient";
-import BasicInfo from "./pages/AddPatients/BasicInfo";
-import ContactInfo from "./pages/AddPatients/ContactInfo";
-import AddressInfo from "./pages/AddPatients/AddressInfo";
-import IdentificationInfo from "./pages/AddPatients/IdentificationInfo";
-import MedicalInfo from "./pages/AddPatients/MedicalInfo";
+const AddPatient = lazy(() => import("./pages/AddPatients/AddPatient"));
+const BasicInfo = lazy(() => import("./pages/AddPatients/BasicInfo"));
+const ContactInfo = lazy(() => import("./pages/AddPatients/ContactInfo"));
+const AddressInfo = lazy(() => import("./pages/AddPatients/AddressInfo"));
+const IdentificationInfo = lazy(() => import("./pages/AddPatients/IdentificationInfo"));
+const MedicalInfo = lazy(() => import("./pages/AddPatients/MedicalInfo"));
 import { EmployeeFormProvider } from "./context/EmployeeFormContext";
-import { EmpBasicInfo } from "./modules/HRModule/AddEmployees/EmpBasicInfo";
-import { EmpContactInfo } from "./modules/HRModule/AddEmployees/EmpContactInfo";
-import { EmpAddressInfo } from "./modules/HRModule/AddEmployees/EmpAddressInfo";
+const EmpBasicInfo = lazy(() => import("./modules/HRModule/AddEmployees/EmpBasicInfo").then((m) => ({ default: m.EmpBasicInfo })));
+const EmpContactInfo = lazy(() => import("./modules/HRModule/AddEmployees/EmpContactInfo").then((m) => ({ default: m.EmpContactInfo })));
+const EmpAddressInfo = lazy(() => import("./modules/HRModule/AddEmployees/EmpAddressInfo").then((m) => ({ default: m.EmpAddressInfo })));
 
-import DrugMaster from "./modules/itemsMaster/DrugMaster";
-import DietTypeMaster from "./modules/DietaryAndKitchen/DietTypeMaster";
-import FoodItemMaster from "./modules/DietaryAndKitchen/FoodItemMaster";
-import MealTemplateMaster from "./modules/DietaryAndKitchen/MealTemplateMaster";
-import Prescriptions from "./components/examination/Prescriptions";
-import PrescriptionDetails from "./components/examination/PrescriptionDetails";
-import CreatePrescription from "./components/examination/CreatePrescription";
-import DietPrescription from "./modules/DietaryAndKitchen/DietPrescription";
-import DietPrescriptionsList from "./modules/DietaryAndKitchen/DietPrescriptionsList";
+const DrugMaster = lazy(() => import("./modules/itemsMaster/DrugMaster"));
+const DietTypeMaster = lazy(() => import("./modules/DietaryAndKitchen/DietTypeMaster"));
+const FoodItemMaster = lazy(() => import("./modules/DietaryAndKitchen/FoodItemMaster"));
+const MealTemplateMaster = lazy(() => import("./modules/DietaryAndKitchen/MealTemplateMaster"));
+const Prescriptions = lazy(() => import("./components/examination/Prescriptions"));
+const PrescriptionDetails = lazy(() => import("./components/examination/PrescriptionDetails"));
+const CreatePrescription = lazy(() => import("./components/examination/CreatePrescription"));
+const DietPrescription = lazy(() => import("./modules/DietaryAndKitchen/DietPrescription"));
+const DietPrescriptionsList = lazy(() => import("./modules/DietaryAndKitchen/DietPrescriptionsList"));
 
-import StoreMasterPage from "./modules/AssetsAndInventory/StoreManagement/StoreMaster.jsx";
-import StoreInchargePage from "./modules/AssetsAndInventory/StoreManagement/StoreIncharge.jsx";
-import VendorMasterPage from "./modules/AssetsAndInventory/MasterData/VendorMasterPage";
-import CategoryMasterPage from "./modules/Inventory_Purchase_Stores/Master/CategoryMasterPage";
-import UOMMasterPage from "./modules/AssetsAndInventory/MasterData/UOMMasterPage";
-import ItemSpecsParameterPage from "./modules/AssetsAndInventory/MasterData/itemSpecsParameter";
-import ItemSpecsTemplatePage from "./modules/AssetsAndInventory/MasterData/itemSpecsTemplate";
-import ItemSpecsTemplateFieldsPage from "./modules/AssetsAndInventory/MasterData/itemSpecsTemplateFeilds";
-import ItemVariantPage from "./modules/AssetsAndInventory/MasterData/itemVarient";
-import GoodsReceiptNotePage from "./modules/AssetsAndInventory/StoreManagement/GRN.jsx";
-import StockManagementPage from "./modules/AssetsAndInventory/StoreManagement/StockManagement.jsx";
-import AssetManagementPage from "./modules/AssetsAndInventory/StoreManagement/AssetManagement.jsx";
-import AssetMovementManagementPage from "./modules/AssetsAndInventory/StoreManagement/AssetMovement.jsx";
-import NonAssetTransferPage from "./modules/AssetsAndInventory/StoreManagement/NonAssetTransfer.jsx";
-import InventoryAssetsDashboard from "./modules/AssetsAndInventory/InventoryAssetsDashboard.jsx";
-import PurchaseRequisitionCreate from "./modules/Inventory_Purchase_Stores/PurchaseRequisition/PurchaseRequisitionCreate";
-import PurchaseRequisitionList from "./modules/Inventory_Purchase_Stores/PurchaseRequisition/PurchaseRequisitionList";
-import PurchaseRequisitionEdit from "./modules/Inventory_Purchase_Stores/PurchaseRequisition/PurchaseRequisitionEdit";
-import PurchaseRequisitionApproval from "./modules/Inventory_Purchase_Stores/PurchaseRequisition/PurchaseRequisitionApproval";
-import POCreate from "./modules/Inventory_Purchase_Stores/PurchaseOrder/POCreate";
-import PurchaseOrderList from "./modules/Inventory_Purchase_Stores/PurchaseOrder/PurchaseOrderList";
-import POApproval from "./modules/Inventory_Purchase_Stores/PurchaseOrder/POApproval";
-import GRNCreatePage from "./modules/Inventory_Purchase_Stores/GRN/GRNCreatePage";
+const StoreMasterPage = lazy(() => import("./modules/AssetsAndInventory/StoreManagement/StoreMaster.jsx"));
+const StoreInchargePage = lazy(() => import("./modules/AssetsAndInventory/StoreManagement/StoreIncharge.jsx"));
+const VendorMasterPage = lazy(() => import("./modules/AssetsAndInventory/MasterData/VendorMasterPage"));
+const CategoryMasterPage = lazy(() => import("./modules/Inventory_Purchase_Stores/Master/CategoryMasterPage"));
+const UOMMasterPage = lazy(() => import("./modules/AssetsAndInventory/MasterData/UOMMasterPage"));
+const ItemSpecsParameterPage = lazy(() => import("./modules/AssetsAndInventory/MasterData/itemSpecsParameter"));
+const ItemSpecsTemplatePage = lazy(() => import("./modules/AssetsAndInventory/MasterData/itemSpecsTemplate"));
+const ItemSpecsTemplateFieldsPage = lazy(() => import("./modules/AssetsAndInventory/MasterData/itemSpecsTemplateFeilds"));
+const ItemVariantPage = lazy(() => import("./modules/AssetsAndInventory/MasterData/itemVarient"));
+const GoodsReceiptNotePage = lazy(() => import("./modules/AssetsAndInventory/StoreManagement/GRN.jsx"));
+const StockManagementPage = lazy(() => import("./modules/AssetsAndInventory/StoreManagement/StockManagement.jsx"));
+const AssetManagementPage = lazy(() => import("./modules/AssetsAndInventory/StoreManagement/AssetManagement.jsx"));
+const AssetMovementManagementPage = lazy(() => import("./modules/AssetsAndInventory/StoreManagement/AssetMovement.jsx"));
+const NonAssetTransferPage = lazy(() => import("./modules/AssetsAndInventory/StoreManagement/NonAssetTransfer.jsx"));
+const InventoryAssetsDashboard = lazy(() => import("./modules/AssetsAndInventory/InventoryAssetsDashboard.jsx"));
+const PurchaseRequisitionCreate = lazy(() => import("./modules/Inventory_Purchase_Stores/PurchaseRequisition/PurchaseRequisitionCreate"));
+const PurchaseRequisitionList = lazy(() => import("./modules/Inventory_Purchase_Stores/PurchaseRequisition/PurchaseRequisitionList"));
+const PurchaseRequisitionEdit = lazy(() => import("./modules/Inventory_Purchase_Stores/PurchaseRequisition/PurchaseRequisitionEdit"));
+const PurchaseRequisitionApproval = lazy(() => import("./modules/Inventory_Purchase_Stores/PurchaseRequisition/PurchaseRequisitionApproval"));
+const POCreate = lazy(() => import("./modules/Inventory_Purchase_Stores/PurchaseOrder/POCreate"));
+const PurchaseOrderList = lazy(() => import("./modules/Inventory_Purchase_Stores/PurchaseOrder/PurchaseOrderList"));
+const POApproval = lazy(() => import("./modules/Inventory_Purchase_Stores/PurchaseOrder/POApproval"));
+const GRNCreatePage = lazy(() => import("./modules/Inventory_Purchase_Stores/GRN/GRNCreatePage"));
 
-import KitchenDashboard from "./modules/DietaryAndKitchen/KitchenDashboard";
-import OPDpatientCasesheetsPage from "./modules/OPD/Opdvitals";
-import ItemsSubcategoryMaster from "./modules/AssetsAndInventory/MasterData/ItemsSubcategoryMaster";
-import CategoryManagement from "./modules/AssetsAndInventory/MasterData/itemsCategory.jsx";
-import ItemsMaster from "./modules/AssetsAndInventory/MasterData/itemsMaster.jsx";
-import CreateFollowUpPage from "./components/examination/FollowUpPage";
-import DocumentMaster from "./modules/itemsMaster/DocumentsMaster";
-import RateMaster from "./modules/itemsMaster/RateMaster";
-import OPDVisitsDashboard from "./modules/OPD/OPDvisist";
-import DonorRegistration from "./modules/BloodBankManagement/DonorRegistration";
-import DonorScreening from "./modules/BloodBankManagement/DonorScreening";
-import DonorsAndScreening from "./modules/BloodBankManagement/DonorsAndScreening";
-import PatientListPage from "./modules/InPatient/ActiveInPatients";
-import AddProgressNotesPage from "./modules/InPatient/DailyNotes";
-import GRNListPage from "./modules/Inventory_Purchase_Stores/GRN/GRNListPage";
+const KitchenDashboard = lazy(() => import("./modules/DietaryAndKitchen/KitchenDashboard"));
+const OPDpatientCasesheetsPage = lazy(() => import("./modules/OPD/Opdvitals"));
+const ItemsSubcategoryMaster = lazy(() => import("./modules/AssetsAndInventory/MasterData/ItemsSubcategoryMaster"));
+const CategoryManagement = lazy(() => import("./modules/AssetsAndInventory/MasterData/itemsCategory.jsx"));
+const ItemsMaster = lazy(() => import("./modules/AssetsAndInventory/MasterData/itemsMaster.jsx"));
+const CreateFollowUpPage = lazy(() => import("./components/examination/FollowUpPage"));
+const DocumentMaster = lazy(() => import("./modules/itemsMaster/DocumentsMaster"));
+const RateMaster = lazy(() => import("./modules/itemsMaster/RateMaster"));
+const OPDVisitsDashboard = lazy(() => import("./modules/OPD/OPDvisist"));
+const DonorRegistration = lazy(() => import("./modules/BloodBankManagement/DonorRegistration"));
+const DonorScreening = lazy(() => import("./modules/BloodBankManagement/DonorScreening"));
+const DonorsAndScreening = lazy(() => import("./modules/BloodBankManagement/DonorsAndScreening"));
+const PatientListPage = lazy(() => import("./modules/InPatient/ActiveInPatients"));
+const AddProgressNotesPage = lazy(() => import("./modules/InPatient/DailyNotes"));
+const GRNListPage = lazy(() => import("./modules/Inventory_Purchase_Stores/GRN/GRNListPage"));
 
-import StockLedgerReport from "./modules/Inventory_Purchase_Stores/Stock/StockLedgerReport";
-import ItemStockReport from "./modules/Inventory_Purchase_Stores/Stock/ItemStockReport";
+const StockLedgerReport = lazy(() => import("./modules/Inventory_Purchase_Stores/Stock/StockLedgerReport"));
+const ItemStockReport = lazy(() => import("./modules/Inventory_Purchase_Stores/Stock/ItemStockReport"));
 
-import CreateIndent from "./modules/Inventory_Purchase_Stores/Indent/CreateIndent";
-import BloodCollectionForm from "./modules/BloodBankManagement/BloodCollectionForm";
-import NursePatientListPage from "./modules/InPatient/Inpatent";
-import NursingCareNotes from "./modules/InPatient/NursingCareNotes";
-import ComponentSeparationForm from "./modules/BloodBankManagement/ComponentSeparationForm";
-import ActiveAdmissionsList from "./modules/InPatient/DischargePatients";
-import DischargeSummaryForm from "./modules/InPatient/DischargeSummaryForm";
-import DischargeClearanceList from "./modules/InPatient/DischargeClearanceList";
-import IPDDischargeClearanceForm from "./modules/InPatient/IPDDischargeClearanceForm";
-import IPDDashboard from "./IPD/IPDDashboard";
-import IPDAdmissionRegistration from "./IPD/IPDAdmissionRegistration";
-import IPDAdmittedPatients from "./IPD/IPDAdmittedPatients";
-import IPDPatientProfile from "./IPD/IPDPatientProfile";
-import IPDBedManagement from "./IPD/IPDBedManagement";
-import IPDNursingRounds from "./IPD/IPDNursingRounds";
-import IPDDoctorRounds from "./IPD/IPDDoctorRounds";
-import IPDDischargeSummary from "./IPD/IPDDischargeSummary";
-import IPDDischargeClearance from "./IPD/IPDDischargeClearance";
-import IPDBedChart from "./IPD/IPDBedChart";
-import BloodRequestForm from "./modules/BloodBankManagement/BloodRequestForm";
-import BloodRequestsManagement from "./modules/BloodBankManagement/ViewBloodRequests";
-import ActiveMonitorPage from "./modules/InPatient/MonitorPatients";
-import PatientMonitoringPage from "./modules/InPatient/MonitoringDashboard";
+const CreateIndent = lazy(() => import("./modules/Inventory_Purchase_Stores/Indent/CreateIndent"));
+const BloodCollectionForm = lazy(() => import("./modules/BloodBankManagement/BloodCollectionForm"));
+const NursePatientListPage = lazy(() => import("./modules/InPatient/Inpatent"));
+const NursingCareNotes = lazy(() => import("./modules/InPatient/NursingCareNotes"));
+const ComponentSeparationForm = lazy(() => import("./modules/BloodBankManagement/ComponentSeparationForm"));
+const ActiveAdmissionsList = lazy(() => import("./modules/InPatient/DischargePatients"));
+const DischargeSummaryForm = lazy(() => import("./modules/InPatient/DischargeSummaryForm"));
+const DischargeClearanceList = lazy(() => import("./modules/InPatient/DischargeClearanceList"));
+const IPDDischargeClearanceForm = lazy(() => import("./modules/InPatient/IPDDischargeClearanceForm"));
+const IPDDashboard = lazy(() => import("./IPD/IPDDashboard"));
+const IPDAdmissionRegistration = lazy(() => import("./IPD/IPDAdmissionRegistration"));
+const IPDAdmittedPatients = lazy(() => import("./IPD/IPDAdmittedPatients"));
+const IPDPatientProfile = lazy(() => import("./IPD/IPDPatientProfile"));
+const IPDNursingRounds = lazy(() => import("./IPD/IPDNursingRounds"));
+const IPDDoctorRounds = lazy(() => import("./IPD/IPDDoctorRounds"));
+const IPDDischargeSummary = lazy(() => import("./IPD/IPDDischargeSummary"));
+const IPDDischargeClearance = lazy(() => import("./IPD/IPDDischargeClearance"));
+const IPDBedChart = lazy(() => import("./IPD/IPDBedChart"));
+const BloodRequestForm = lazy(() => import("./modules/BloodBankManagement/BloodRequestForm"));
+const BloodRequestsManagement = lazy(() => import("./modules/BloodBankManagement/ViewBloodRequests"));
+const ActiveMonitorPage = lazy(() => import("./modules/InPatient/MonitorPatients"));
+const PatientMonitoringPage = lazy(() => import("./modules/InPatient/MonitoringDashboard"));
 
-import IndentList from "./modules/Inventory_Purchase_Stores/Indent/IndentList";
-import IndentApproval from "./modules/Inventory_Purchase_Stores/Indent/IndentApproval";
-import StockIssue from "./modules/Inventory_Purchase_Stores/Indent/StockIssue";
-import StockVerificationCreate from "./modules/Inventory_Purchase_Stores/StockVerification/StockVerificationCreate";
+const IndentList = lazy(() => import("./modules/Inventory_Purchase_Stores/Indent/IndentList"));
+const IndentApproval = lazy(() => import("./modules/Inventory_Purchase_Stores/Indent/IndentApproval"));
+const StockIssue = lazy(() => import("./modules/Inventory_Purchase_Stores/Indent/StockIssue"));
+const StockVerificationCreate = lazy(() => import("./modules/Inventory_Purchase_Stores/StockVerification/StockVerificationCreate"));
 
-import StockVerificationList from "./modules/Inventory_Purchase_Stores/StockVerification/StockVerificationList";
-import StockVerificationVarianceReport from "./modules/Inventory_Purchase_Stores/StockVerification/StockVerificationVarianceReport";
-import StockVerificationComparisonReport from "./modules/Inventory_Purchase_Stores/StockVerification/StockVerificationComparisonReport";
-import ReorderLevelReport from "./modules/Inventory_Purchase_Stores/Stock/ReorderLevelReport";
-import DepartmentWiseIssueReport from "./modules/Inventory_Purchase_Stores/Stock/DepartmentWiseIssueReport";
-import StockValuationReport from "./modules/Inventory_Purchase_Stores/Stock/StockValuationReport";
-import ExpiryReport from "./modules/Inventory_Purchase_Stores/Stock/ExpiryReport";
-import NonMovingItemsReport from "./modules/Inventory_Purchase_Stores/Stock/NonMovingItemsReport";
-import AnalyticsDashboard from "./modules/Inventory_Purchase_Stores/Stock/AnalyticsDashboard";
-import PrescriptionFulfillment from "./Pharmacy/PrescriptrionFulfillment";
-import BloodDashboard from "./modules/BloodBankManagement/BloodDashboard";
-import PrescriptionFulfillmentPage from "./Pharmacy/PrescriptionFulfillmentPage";
+const StockVerificationList = lazy(() => import("./modules/Inventory_Purchase_Stores/StockVerification/StockVerificationList"));
+const StockVerificationVarianceReport = lazy(() => import("./modules/Inventory_Purchase_Stores/StockVerification/StockVerificationVarianceReport"));
+const StockVerificationComparisonReport = lazy(() => import("./modules/Inventory_Purchase_Stores/StockVerification/StockVerificationComparisonReport"));
+const ReorderLevelReport = lazy(() => import("./modules/Inventory_Purchase_Stores/Stock/ReorderLevelReport"));
+const DepartmentWiseIssueReport = lazy(() => import("./modules/Inventory_Purchase_Stores/Stock/DepartmentWiseIssueReport"));
+const StockValuationReport = lazy(() => import("./modules/Inventory_Purchase_Stores/Stock/StockValuationReport"));
+const ExpiryReport = lazy(() => import("./modules/Inventory_Purchase_Stores/Stock/ExpiryReport"));
+const NonMovingItemsReport = lazy(() => import("./modules/Inventory_Purchase_Stores/Stock/NonMovingItemsReport"));
+const AnalyticsDashboard = lazy(() => import("./modules/Inventory_Purchase_Stores/Stock/AnalyticsDashboard"));
+const PrescriptionFulfillment = lazy(() => import("./Pharmacy/PrescriptrionFulfillment"));
+const BloodDashboard = lazy(() => import("./modules/BloodBankManagement/BloodDashboard"));
+const PrescriptionFulfillmentPage = lazy(() => import("./Pharmacy/PrescriptionFulfillmentPage"));
 
-import AssetCategoryMaster from "./modules/BiomedicalEquipment_AssetManagement/AssetMaster/AssetCategoryMaster";
-import DrugIssuePage from "./Pharmacy/DrugIssue";
-import DrugIssueForm from "./Pharmacy/DrugIssueForm";
-import MedicineDashboard from "./Pharmacy/DrugDashbaord";
+const AssetCategoryMaster = lazy(() => import("./modules/BiomedicalEquipment_AssetManagement/AssetMaster/AssetCategoryMaster"));
+const DrugIssuePage = lazy(() => import("./Pharmacy/DrugIssue"));
+const DrugIssueForm = lazy(() => import("./Pharmacy/DrugIssueForm"));
 
 // Enterprise Pharmacy Module Components
-import PharmacyDashboard from "./Pharmacy/PharmacyDashboard";
-import PrescriptionManagement from "./Pharmacy/PrescriptionManagement";
-import MedicineDispensing from "./Pharmacy/MedicineDispensing";
-import PharmacyRequestManagement from "./Pharmacy/PharmacyRequestManagement";
-import PatientMedicineReturns from "./Pharmacy/PatientMedicineReturns";
-import PharmacyStockVisibility from "./Pharmacy/PharmacyStockVisibility";
-import PharmacyReports from "./Pharmacy/PharmacyReports";
+const PharmacyDashboard = lazy(() => import("./Pharmacy/PharmacyDashboard"));
+const PrescriptionManagement = lazy(() => import("./Pharmacy/PrescriptionManagement"));
+const MedicineDispensing = lazy(() => import("./Pharmacy/MedicineDispensing"));
+const PharmacyRequestManagement = lazy(() => import("./Pharmacy/PharmacyRequestManagement"));
+const PatientMedicineReturns = lazy(() => import("./Pharmacy/PatientMedicineReturns"));
+const PharmacyStockVisibility = lazy(() => import("./Pharmacy/PharmacyStockVisibility"));
+const PharmacyReports = lazy(() => import("./Pharmacy/PharmacyReports"));
 
-import AssetMasterPage from "./modules/BiomedicalEquipment_AssetManagement/AssetMaster/AssetMasterPage";
-import SampleCollection from "./modules/Lab/SampleCollection";
-import SampleCollectionFormPage from "./modules/Lab/SampleCollectionForm";
+const AssetMasterPage = lazy(() => import("./modules/BiomedicalEquipment_AssetManagement/AssetMaster/AssetMasterPage"));
+const SampleCollection = lazy(() => import("./modules/Lab/SampleCollection"));
+const SampleCollectionFormPage = lazy(() => import("./modules/Lab/SampleCollectionForm"));
 
-import AssetsListPage from "./modules/BiomedicalEquipment_AssetManagement/AssetMaster/AssetsListPage";
-import PendingSamples from "./modules/Lab/SampleVerify";
-import LabTestResultEntry from "./modules/Lab/LabTestResultEntry";
-import LabResultEntryPage from "./modules/Lab/LabResultEntryPage";
+const AssetsListPage = lazy(() => import("./modules/BiomedicalEquipment_AssetManagement/AssetMaster/AssetsListPage"));
+const PendingSamples = lazy(() => import("./modules/Lab/SampleVerify"));
+const LabTestResultEntry = lazy(() => import("./modules/Lab/LabTestResultEntry"));
+const LabResultEntryPage = lazy(() => import("./modules/Lab/LabResultEntryPage"));
 
-import PMFrequencySetup from "./modules/BiomedicalEquipment_AssetManagement/PreventiveMaintenance/PMFrequencySetup";
-import InvestigationResultsPage from "./modules/Lab/InvestigationResultEntry";
-import ServiceCategories from "./modules/servicesModule/ServiceCategory/ServiceCategories";
-import ServiceManagement from "./modules/servicesModule/ServiceCategory/ServiceManagement";
-import ServiceChargeManagement from "./modules/servicesModule/ServiceCategory/ServiceChargeManagement";
-import LabReportGeneration from "./modules/Lab/LabReportGeneration";
-import EmergencyRegistration from "./Emergency/EmergencyRegistration";
-import EmergencyPatientPage from "./Emergency/EmergencyVitalsEntry";
+const PMFrequencySetup = lazy(() => import("./modules/BiomedicalEquipment_AssetManagement/PreventiveMaintenance/PMFrequencySetup"));
+const InvestigationResultsPage = lazy(() => import("./modules/Lab/InvestigationResultEntry"));
+const ServiceCategories = lazy(() => import("./modules/servicesModule/ServiceCategory/ServiceCategories"));
+const ServiceManagement = lazy(() => import("./modules/servicesModule/ServiceCategory/ServiceManagement"));
+const ServiceChargeManagement = lazy(() => import("./modules/servicesModule/ServiceCategory/ServiceChargeManagement"));
+const LabReportGeneration = lazy(() => import("./modules/Lab/LabReportGeneration"));
+const EmergencyRegistration = lazy(() => import("./Emergency/EmergencyRegistration"));
+const EmergencyPatientPage = lazy(() => import("./Emergency/EmergencyVitalsEntry"));
 
-import PMScheduleSetup from "./modules/BiomedicalEquipment_AssetManagement/PreventiveMaintenance/PMScheduleSetup";
+const PMScheduleSetup = lazy(() => import("./modules/BiomedicalEquipment_AssetManagement/PreventiveMaintenance/PMScheduleSetup"));
 
-import PMEngineerAssignment from "./modules/BiomedicalEquipment_AssetManagement/PreventiveMaintenance/PMEngineerAssignment";
+const PMEngineerAssignment = lazy(() => import("./modules/BiomedicalEquipment_AssetManagement/PreventiveMaintenance/PMEngineerAssignment"));
 
-import AssignedPMTasks from "./modules/BiomedicalEquipment_AssetManagement/PreventiveMaintenanceExecution/AssignedPMTasks";
+const AssignedPMTasks = lazy(() => import("./modules/BiomedicalEquipment_AssetManagement/PreventiveMaintenanceExecution/AssignedPMTasks"));
 
-import PMExecution from "./modules/BiomedicalEquipment_AssetManagement/PreventiveMaintenanceExecution/PMExecution";
-import EmergencyPatientVitalsForm from "./Emergency/EmergencyPatientVitalsForm";
-import ClinicalDecisionsDashboard from "./Emergency/ClinicalDecisionsDashboard";
+const PMExecution = lazy(() => import("./modules/BiomedicalEquipment_AssetManagement/PreventiveMaintenanceExecution/PMExecution"));
+const EmergencyPatientVitalsForm = lazy(() => import("./Emergency/EmergencyPatientVitalsForm"));
+const ClinicalDecisionsDashboard = lazy(() => import("./Emergency/ClinicalDecisionsDashboard"));
 
-import BreakdownComplaintRegister from "./modules/BiomedicalEquipment_AssetManagement/BreakdownMaintenance/BreakdownComplaintRegister";
+const BreakdownComplaintRegister = lazy(() => import("./modules/BiomedicalEquipment_AssetManagement/BreakdownMaintenance/BreakdownComplaintRegister"));
 
-import BreakdownAssign from "./modules/BiomedicalEquipment_AssetManagement/BreakdownMaintenance/BreakdownAssign";
-import ServicePackageManagement from "./modules/servicesModule/ServicePackage/ServicePackageManagement";
-import IpdConversionList from "./Emergency/ipdcoversionList";
-import EmergencyTriageForm from "./Emergency/EmergencyTriageForm";
-import EmergencyAdmissionView from "./Emergency/EmergencyAdmissionView";
+const BreakdownAssign = lazy(() => import("./modules/BiomedicalEquipment_AssetManagement/BreakdownMaintenance/BreakdownAssign"));
+const ServicePackageManagement = lazy(() => import("./modules/servicesModule/ServicePackage/ServicePackageManagement"));
+const IpdConversionList = lazy(() => import("./Emergency/ipdcoversionList"));
+const EmergencyTriageForm = lazy(() => import("./Emergency/EmergencyTriageForm"));
+const EmergencyAdmissionView = lazy(() => import("./Emergency/EmergencyAdmissionView"));
 
-import BreakdownAssignedComplaints from "./modules/BiomedicalEquipment_AssetManagement/BreakdownMaintenance/BreakdownAssignedComplaints";
+const BreakdownAssignedComplaints = lazy(() => import("./modules/BiomedicalEquipment_AssetManagement/BreakdownMaintenance/BreakdownAssignedComplaints"));
 
-import BreakdownRepairClosure from "./modules/BiomedicalEquipment_AssetManagement/BreakdownMaintenance/BreakdownRepairClosure";
+const BreakdownRepairClosure = lazy(() => import("./modules/BiomedicalEquipment_AssetManagement/BreakdownMaintenance/BreakdownRepairClosure"));
 
-import CalibrationEntry from "./modules/BiomedicalEquipment_AssetManagement/Calibration/CalibrationEntry";
+const CalibrationEntry = lazy(() => import("./modules/BiomedicalEquipment_AssetManagement/Calibration/CalibrationEntry"));
 
-import CalibrationCertificateUpload from "./modules/BiomedicalEquipment_AssetManagement/Calibration/CalibrationCertificateUpload";
+const CalibrationCertificateUpload = lazy(() => import("./modules/BiomedicalEquipment_AssetManagement/Calibration/CalibrationCertificateUpload"));
 
-import CalibrationDueReport from "./modules/BiomedicalEquipment_AssetManagement/Calibration/CalibrationDueReport";
+const CalibrationDueReport = lazy(() => import("./modules/BiomedicalEquipment_AssetManagement/Calibration/CalibrationDueReport"));
 
-import AMCContractEntry from "./modules/BiomedicalEquipment_AssetManagement/AMC_CMC_Management/AMCContractEntry";
-import ActiveAMCContracts from "./modules/BiomedicalEquipment_AssetManagement/AMC_CMC_Management/ActiveAMCContracts";
-import EditAMCContract from "./modules/BiomedicalEquipment_AssetManagement/AMC_CMC_Management/EditAMCContract";
-import AMCExpiryReminder from "./modules/BiomedicalEquipment_AssetManagement/AMC_CMC_Management/AMCExpiryReminder";
-import AMCRenewal from "./modules/BiomedicalEquipment_AssetManagement/AMC_CMC_Management/AMCRenewal";
-import AssetMovementPage from "./modules/BiomedicalEquipment_AssetManagement/AssetMovementandTracking/AssetMovementPage";
+const AMCContractEntry = lazy(() => import("./modules/BiomedicalEquipment_AssetManagement/AMC_CMC_Management/AMCContractEntry"));
+const ActiveAMCContracts = lazy(() => import("./modules/BiomedicalEquipment_AssetManagement/AMC_CMC_Management/ActiveAMCContracts"));
+const EditAMCContract = lazy(() => import("./modules/BiomedicalEquipment_AssetManagement/AMC_CMC_Management/EditAMCContract"));
+const AMCExpiryReminder = lazy(() => import("./modules/BiomedicalEquipment_AssetManagement/AMC_CMC_Management/AMCExpiryReminder"));
+const AMCRenewal = lazy(() => import("./modules/BiomedicalEquipment_AssetManagement/AMC_CMC_Management/AMCRenewal"));
+const AssetMovementPage = lazy(() => import("./modules/BiomedicalEquipment_AssetManagement/AssetMovementandTracking/AssetMovementPage"));
 
-import TaxManagement from "./modules/taxModule/TaxManagement";
-import AssetVerificationPage from "./modules/BiomedicalEquipment_AssetManagement/AssetMovementandTracking/AssetVerificationPage";
-import AssetMovementHistoryPage from "./modules/BiomedicalEquipment_AssetManagement/AssetMovementandTracking/AssetMovementHistoryPage";
-import DiscountManagement from "./modules/discount/DiscountManagement";
-import AssetDisposalRequest from "./modules/BiomedicalEquipment_AssetManagement/AssetDisposal/AssetDisposalRequest";
-import DisposalRequests from "./modules/BiomedicalEquipment_AssetManagement/AssetDisposal/DisposalRequests";
-import DisposalApproval from "./modules/BiomedicalEquipment_AssetManagement/AssetDisposal/DisposalApproval";
-import DisposalHistory from "./modules/BiomedicalEquipment_AssetManagement/AssetDisposal/DisposalHistory";
-import PatientEncounterList from "./modules/EMR/PatientEncounterList";
-import PatientEncounterDetails from "./modules/EMR/PatientEncounterDetails";
-import CountryCurrencyTable from "./modules/common/CountryCurrency";
-import HospitalInfo from "./modules/common/Hospitalinfo";
-import ServiceItemMapping from "./modules/RevisedServiceModule/ServiceItemMapping";
-import TherapyMaster from "./modules/eventBased/TherapyMaster";
-import ProcedureMaster from "./modules/eventBased/ProcedureMaster";
-import ConsultationMaster from "./modules/eventBased/consultation/ConsultationMaster";
-import ConsultationChargeMaster from "./modules/eventBased/consultation/ConsultationChargeMaster";
-import RevisedServiceItemMapping from "./modules/Revised/ServiceItemMaping";
-import ConsultancyMaster from "./modules/common/ConsultancyMaster";
-import ServiceConsumed from "./modules/BillingModule/ServiceConsumed";
+const TaxManagement = lazy(() => import("./modules/taxModule/TaxManagement"));
+const AssetVerificationPage = lazy(() => import("./modules/BiomedicalEquipment_AssetManagement/AssetMovementandTracking/AssetVerificationPage"));
+const AssetMovementHistoryPage = lazy(() => import("./modules/BiomedicalEquipment_AssetManagement/AssetMovementandTracking/AssetMovementHistoryPage"));
+const DiscountManagement = lazy(() => import("./modules/discount/DiscountManagement"));
+const AssetDisposalRequest = lazy(() => import("./modules/BiomedicalEquipment_AssetManagement/AssetDisposal/AssetDisposalRequest"));
+const DisposalRequests = lazy(() => import("./modules/BiomedicalEquipment_AssetManagement/AssetDisposal/DisposalRequests"));
+const DisposalApproval = lazy(() => import("./modules/BiomedicalEquipment_AssetManagement/AssetDisposal/DisposalApproval"));
+const DisposalHistory = lazy(() => import("./modules/BiomedicalEquipment_AssetManagement/AssetDisposal/DisposalHistory"));
+const PatientEncounterList = lazy(() => import("./modules/EMR/PatientEncounterList"));
+const PatientEncounterDetails = lazy(() => import("./modules/EMR/PatientEncounterDetails"));
+const CountryCurrencyTable = lazy(() => import("./modules/common/CountryCurrency"));
+const HospitalInfo = lazy(() => import("./modules/common/Hospitalinfo"));
+const ServiceItemMapping = lazy(() => import("./modules/RevisedServiceModule/ServiceItemMapping"));
+const TherapyMaster = lazy(() => import("./modules/eventBased/TherapyMaster"));
+const ConsultationMaster = lazy(() => import("./modules/eventBased/consultation/ConsultationMaster"));
+const ConsultationChargeMaster = lazy(() => import("./modules/eventBased/consultation/ConsultationChargeMaster"));
+const RevisedServiceItemMapping = lazy(() => import("./modules/Revised/ServiceItemMaping"));
+const ConsultancyMaster = lazy(() => import("./modules/common/ConsultancyMaster"));
+const ServiceConsumed = lazy(() => import("./modules/BillingModule/ServiceConsumed"));
 
-import SchemeMaster from "./modules/Scheme_Management/SchemeMaster";
-import PatientSchemeMapping from "./modules/Scheme_Management/PatientSchemeMapping";
-import SchemeServiceMapping from "./modules/Scheme_Management/SchemeServiceMapping";
-import AdvancePayment from "./modules/BillingModule/AdvancePayment";
-import PaymentsDashboard from "./modules/BillingModule/Payments";
-import BillingDashboard from "./modules/BillingModule/Billing";
-import CardiologyForm from "./pages/specialtyDepartments/CardiologyForm";
-import OncologyForm from "./pages/specialtyDepartments/OncologyForm";
-import PediatricForm from "./pages/specialtyDepartments/PediatricForm";
-import OrthopedicsForm from "./pages/specialtyDepartments/OrthopedicsForm";
-import NeurologyForm from "./pages/specialtyDepartments/NeurologyForm";
-import ICDMaster from "./modules/common/ICDMaster";
-import OPDConsultationPage from "./modules/OPD/OPDCosultaion";
-import OPDPrescriptionsPage from "./modules/OPD/OPDPrescriptions";
-import IPDConsultation from "./modules/InPatient/IPDConsultation";
-import TabMaster from "./modules/common/TabMaster";
-import ShiftAssignmentPage from "./modules/HRModule/DoctorShifts/ShiftAssignmentPage.jsx";
-import TabAccess from "./modules/common/TabAccess";
-import TabAccessList from "./modules/common/TabAccess/TabAccessList";
-import CreateTabAccess from "./modules/common/TabAccess/CreateTabAccess";
-import TabAccessDetail from "./modules/common/TabAccess/TabAccessDetail";
-import OPDStartExaminationPage from "./modules/OPD/OPDConsult";
-import DoctorShiftsPage from "./modules/HRModule/DoctorShifts/DoctorShiftsPage.jsx";
-import OPDIPDConversionPage from "./modules/InPatient/OPTIPDConversion";
-import BloodComponentPriceMaster from "./modules/BloodBankManagement/BloodComponentPriceMaster";
-import LabCategoryMaster from "./modules/Lab/LabCategoryMaster";
-import LonicCodesMaster from "./modules/Lab/LonicCodesMaster";
-import BloodBillingPage from "./modules/BloodBankManagement/BloodBillingPage";
-import LabTestManager from "./modules/Lab/labMAster";
-import QRScanner from "./modules/qrModule/QRScanner";
-import InsuranceCompanyMaster from "./modules/Insurance_Management/InsuranceMasters/InsuranceCompanyMaster";
-import InsurancePlanMaster from "./modules/Insurance_Management/InsuranceMasters/InsurancePlanMaster ";
-import InsurancePlanPolicyRules from "./modules/Insurance_Management/InsuranceMasters/InsurancePlanPolicyRules";
-import InsuranceProcedureLimits from "./modules/Insurance_Management/InsuranceMasters/InsuranceProcedureLimits";
-import PatientInsuranceMapping from "./modules/Insurance_Management/PatientInsuranceMapping/PatientInsuranceMapping";
-import AddQualification from "./pages/AddQualification";
-import CreatePreAuthorization from "./modules/Insurance_Management/Pre-Authorization/CreatePreAuthorization";
-import LocationsPage from "./pages/LocationsPage";
-import TasksMaster from "./pages/TasksMaster";
-import EditPreAuthorization from "./modules/Insurance_Management/Pre-Authorization/EditPreAuthorization";
-import PreAuthorizationDashboard from "./modules/Insurance_Management/Pre-Authorization/PreAuthorizationDashboard";
-import PreAuthQueryManagement from "./modules/Insurance_Management/Pre-Authorization/PreAuthQueryManagement";
-import PreAuthApproval from "./modules/Insurance_Management/Pre-Authorization/PreAuthApproval";
-import PreAuthEnhancement from "./modules/Insurance_Management/Pre-Authorization/PreAuthEnhancement";
-import ClaimList from "./modules/Insurance_Management/ClaimManagement/ClaimList";
-import BilingDashboard from "./modules/BillingModule/BilingDashbaord";
-import TasksDashboard from "./pages/TasksDashboard";
-import InsuranceReceivableReport from "./modules/Insurance_Management/Reports/InsuranceReceivableReport";
-import PendingClaimsReport from "./modules/Insurance_Management/Reports/PendingClaimsReport";
-import DeductionAnalysisReport from "./modules/Insurance_Management/Reports/DeductionAnalysisReport";
-import MarList from "./Pharmacy/MarFilfillment";
-import MARFulfillmentPage from "./Pharmacy/MARFulfillmentPage";
-import TasksPage from "./modules/tasks/tasks";
-import MARAdministration from "./modules/InPatient/Mar";
-import Phase1Collection from "./modules/cssd/Phase1Collection";
-import Phase2Inspection from "./modules/cssd/Phase2Inspection";
-import Phase3Sterilization from "./modules/cssd/Phase3Sterilization";
-import Phase4Validation from "./modules/cssd/Phase4Validation";
-import Phase5Inventory from "./modules/cssd/Phase5Inventory";
-import Phase6Issue from "./modules/cssd/Phase6Issue";
-import Phase7Recall from "./modules/cssd/Phase7Recall";
-import CSSDDashboard from "./modules/cssd/Dashboard";
-import MasterData from "./modules/cssd/MasterData";
-import OCRApp from "./modules/EMR/FileUpload";
-import EMRDocuments from "./modules/EMR/EmrDocument";
-import DocumentSearch from "./modules/EMR/DocumentSerach";
-import ProcedureMasters from "./modules/procedures/ProcedureMasters";
-import ScheduleProcedure from "./modules/procedures/ScheduleProcedure";
-import Execute from "./modules/procedures/Execute";
-import OrderProcedure from "./pages/OrderProcedure";
-import BloodBillingDetails from "./modules/BloodBankManagement/BloodBillingDetails.jsx";
-import { EmpBankDetailsInfo } from "./modules/HRModule/AddEmployees/EmpBankDetailsInfo.jsx";
-import FeedbackDashboard from "./modules/feedback/FeedbackDashboard.jsx";
-import FeedbackPage from "./modules/feedback/FeedbackPage.jsx";
-import ComplianceTracker from "./modules/wasteManagement/ComplianceTracker.jsx";
-import DentalConsultationForm from "./modules/dentalManagement/DentalConsultation.jsx";
+const SchemeMaster = lazy(() => import("./modules/Scheme_Management/SchemeMaster"));
+const PatientSchemeMapping = lazy(() => import("./modules/Scheme_Management/PatientSchemeMapping"));
+const SchemeServiceMapping = lazy(() => import("./modules/Scheme_Management/SchemeServiceMapping"));
+const AdvancePayment = lazy(() => import("./modules/BillingModule/AdvancePayment"));
+const PaymentsDashboard = lazy(() => import("./modules/BillingModule/Payments"));
+const BillingDashboard = lazy(() => import("./modules/BillingModule/Billing"));
+const CardiologyForm = lazy(() => import("./pages/specialtyDepartments/CardiologyForm"));
+const OncologyForm = lazy(() => import("./pages/specialtyDepartments/OncologyForm"));
+const PediatricForm = lazy(() => import("./pages/specialtyDepartments/PediatricForm"));
+const OrthopedicsForm = lazy(() => import("./pages/specialtyDepartments/OrthopedicsForm"));
+const NeurologyForm = lazy(() => import("./pages/specialtyDepartments/NeurologyForm"));
+const ICDMaster = lazy(() => import("./modules/common/ICDMaster"));
+const OPDConsultationPage = lazy(() => import("./modules/OPD/OPDCosultaion"));
+const OPDPrescriptionsPage = lazy(() => import("./modules/OPD/OPDPrescriptions"));
+const IPDConsultation = lazy(() => import("./modules/InPatient/IPDConsultation"));
+const TabMaster = lazy(() => import("./modules/common/TabMaster"));
+const ShiftAssignmentPage = lazy(() => import("./modules/HRModule/DoctorShifts/ShiftAssignmentPage.jsx"));
+const TabAccessList = lazy(() => import("./modules/common/TabAccess/TabAccessList"));
+const CreateTabAccess = lazy(() => import("./modules/common/TabAccess/CreateTabAccess"));
+const TabAccessDetail = lazy(() => import("./modules/common/TabAccess/TabAccessDetail"));
+const OPDStartExaminationPage = lazy(() => import("./modules/OPD/OPDConsult"));
+const DoctorShiftsPage = lazy(() => import("./modules/HRModule/DoctorShifts/DoctorShiftsPage.jsx"));
+const OPDIPDConversionPage = lazy(() => import("./modules/InPatient/OPTIPDConversion"));
+const BloodComponentPriceMaster = lazy(() => import("./modules/BloodBankManagement/BloodComponentPriceMaster"));
+const LabCategoryMaster = lazy(() => import("./modules/Lab/LabCategoryMaster"));
+const LonicCodesMaster = lazy(() => import("./modules/Lab/LonicCodesMaster"));
+const BloodBillingPage = lazy(() => import("./modules/BloodBankManagement/BloodBillingPage"));
+const LabTestManager = lazy(() => import("./modules/Lab/labMAster"));
+const QRScanner = lazy(() => import("./modules/qrModule/QRScanner"));
+const InsuranceCompanyMaster = lazy(() => import("./modules/Insurance_Management/InsuranceMasters/InsuranceCompanyMaster"));
+const InsurancePlanMaster = lazy(() => import("./modules/Insurance_Management/InsuranceMasters/InsurancePlanMaster "));
+const InsurancePlanPolicyRules = lazy(() => import("./modules/Insurance_Management/InsuranceMasters/InsurancePlanPolicyRules"));
+const InsuranceProcedureLimits = lazy(() => import("./modules/Insurance_Management/InsuranceMasters/InsuranceProcedureLimits"));
+const PatientInsuranceMapping = lazy(() => import("./modules/Insurance_Management/PatientInsuranceMapping/PatientInsuranceMapping"));
+const AddQualification = lazy(() => import("./pages/AddQualification"));
+const CreatePreAuthorization = lazy(() => import("./modules/Insurance_Management/Pre-Authorization/CreatePreAuthorization"));
+const LocationsPage = lazy(() => import("./pages/LocationsPage"));
+const TasksMaster = lazy(() => import("./pages/TasksMaster"));
+const EditPreAuthorization = lazy(() => import("./modules/Insurance_Management/Pre-Authorization/EditPreAuthorization"));
+const PreAuthorizationDashboard = lazy(() => import("./modules/Insurance_Management/Pre-Authorization/PreAuthorizationDashboard"));
+const PreAuthQueryManagement = lazy(() => import("./modules/Insurance_Management/Pre-Authorization/PreAuthQueryManagement"));
+const PreAuthApproval = lazy(() => import("./modules/Insurance_Management/Pre-Authorization/PreAuthApproval"));
+const PreAuthEnhancement = lazy(() => import("./modules/Insurance_Management/Pre-Authorization/PreAuthEnhancement"));
+const ClaimList = lazy(() => import("./modules/Insurance_Management/ClaimManagement/ClaimList"));
+const BilingDashboard = lazy(() => import("./modules/BillingModule/BilingDashbaord"));
+const TasksDashboard = lazy(() => import("./pages/TasksDashboard"));
+const InsuranceReceivableReport = lazy(() => import("./modules/Insurance_Management/Reports/InsuranceReceivableReport"));
+const PendingClaimsReport = lazy(() => import("./modules/Insurance_Management/Reports/PendingClaimsReport"));
+const DeductionAnalysisReport = lazy(() => import("./modules/Insurance_Management/Reports/DeductionAnalysisReport"));
+const MarList = lazy(() => import("./Pharmacy/MarFilfillment"));
+const MARFulfillmentPage = lazy(() => import("./Pharmacy/MARFulfillmentPage"));
+const TasksPage = lazy(() => import("./modules/tasks/tasks"));
+const MARAdministration = lazy(() => import("./modules/InPatient/Mar"));
+const Phase1Collection = lazy(() => import("./modules/cssd/Phase1Collection"));
+const Phase2Inspection = lazy(() => import("./modules/cssd/Phase2Inspection"));
+const Phase3Sterilization = lazy(() => import("./modules/cssd/Phase3Sterilization"));
+const Phase4Validation = lazy(() => import("./modules/cssd/Phase4Validation"));
+const Phase5Inventory = lazy(() => import("./modules/cssd/Phase5Inventory"));
+const Phase6Issue = lazy(() => import("./modules/cssd/Phase6Issue"));
+const Phase7Recall = lazy(() => import("./modules/cssd/Phase7Recall"));
+const CSSDDashboard = lazy(() => import("./modules/cssd/Dashboard"));
+const MasterData = lazy(() => import("./modules/cssd/MasterData"));
+const EMRDocuments = lazy(() => import("./modules/EMR/EmrDocument"));
+const DocumentSearch = lazy(() => import("./modules/EMR/DocumentSerach"));
+const ProcedureMasters = lazy(() => import("./modules/procedures/ProcedureMasters"));
+const ScheduleProcedure = lazy(() => import("./modules/procedures/ScheduleProcedure"));
+const Execute = lazy(() => import("./modules/procedures/Execute"));
+const OrderProcedure = lazy(() => import("./pages/OrderProcedure"));
+const BloodBillingDetails = lazy(() => import("./modules/BloodBankManagement/BloodBillingDetails.jsx"));
+const EmpBankDetailsInfo = lazy(() => import("./modules/HRModule/AddEmployees/EmpBankDetailsInfo.jsx").then((m) => ({ default: m.EmpBankDetailsInfo })));
+const FeedbackDashboard = lazy(() => import("./modules/feedback/FeedbackDashboard.jsx"));
+const FeedbackPage = lazy(() => import("./modules/feedback/FeedbackPage.jsx"));
+const ComplianceTracker = lazy(() => import("./modules/wasteManagement/ComplianceTracker.jsx"));
+const DentalConsultationForm = lazy(() => import("./modules/dentalManagement/DentalConsultation.jsx"));
 
 // CMS – Complaint Management System
-import CreateComplaint     from "./modules/complaints/CreateComplaint.jsx";
-import MyComplaints        from "./modules/complaints/MyComplaints.jsx";
-import AssignedComplaints  from "./modules/complaints/AssignedComplaints.jsx";
-import ComplaintDetail     from "./modules/complaints/ComplaintDetail.jsx";
+const CreateComplaint = lazy(() => import("./modules/complaints/CreateComplaint.jsx"));
+const MyComplaints = lazy(() => import("./modules/complaints/MyComplaints.jsx"));
+const AssignedComplaints = lazy(() => import("./modules/complaints/AssignedComplaints.jsx"));
+const ComplaintDetail = lazy(() => import("./modules/complaints/ComplaintDetail.jsx"));
 
 // Print Layout Customization
-import DocumentTemplateStudio from "./modules/Customization/DocumentTemplateStudio.jsx";
-import LabReportCustomization from "./modules/Customization/LabReportCustomization.jsx";
-import PrescriptionCustomization from "./modules/Customization/PrescriptionCustomization.jsx";
-import BillReceiptCustomization from "./modules/Customization/BillReceiptCustomization.jsx";
-import DischargeSummaryCustomization from "./modules/Customization/DischargeSummaryCustomization.jsx";
-import AdminComplaints     from "./modules/complaints/AdminComplaints.jsx";
-import ComplaintsDashboard from "./modules/complaints/ComplaintsDashboard.jsx";
+const LabReportCustomization = lazy(() => import("./modules/Customization/LabReportCustomization.jsx"));
+const PrescriptionCustomization = lazy(() => import("./modules/Customization/PrescriptionCustomization.jsx"));
+const BillReceiptCustomization = lazy(() => import("./modules/Customization/BillReceiptCustomization.jsx"));
+const DischargeSummaryCustomization = lazy(() => import("./modules/Customization/DischargeSummaryCustomization.jsx"));
+const AdminComplaints = lazy(() => import("./modules/complaints/AdminComplaints.jsx"));
+const ComplaintsDashboard = lazy(() => import("./modules/complaints/ComplaintsDashboard.jsx"));
 
 // HR Module additions
-import LeaveCreditPage    from "./modules/HRModule/LeaveManagement/LeaveCreditPage.jsx";
-import AttendancePage     from "./modules/HRModule/Attendance/AttendancePage.jsx";
-import MyAttendancePage   from "./modules/HRModule/Attendance/MyAttendancePage.jsx";
-import PayrollPage        from "./modules/HRModule/Payroll/PayrollPage.jsx";
-import SalaryStructurePage from "./modules/HRModule/Payroll/SalaryStructurePage.jsx";
-import MyPayslipPage      from "./modules/HRModule/Payroll/MyPayslipPage.jsx";
-import HRReportsPage      from "./modules/HRModule/Reports/HRReportsPage.jsx";
-import LeaveReportPage    from "./modules/HRModule/Reports/LeaveReportPage.jsx";
-import AdminPage from "./pages/AdminDashboard.jsx";
-import AdminPlans from "./pages/AdminPlans.jsx";
-import SelectPlan from "./pages/SelectPlan.jsx";
-import MyPlan from "./pages/MyPlan.jsx";
-import LeaveTypeManagement from "./modules/HRModule/Leave/LeaveTypeManagement.jsx";
-import LeaveCreditManagement from "./modules/HRModule/Leave/LeaveCreditManagement.jsx";
-import LeaveApplicationManagement from "./modules/HRModule/Leave/LeaveApplicationManagement.jsx";
-import VitalsManagementWithPatients from "./modules/OPD/vitals.jsx";
-import VitalsDetailPage from "./modules/OPD/OpdMonitoring.jsx";
-import IssuableItemsPriceManagement from "./modules/Revised/IssuableItemsPriceManagement.jsx";
-import LabLabelManagement from "./modules/Lab/labLabelGeneration.jsx";
-import LabInterpretationPage from "./modules/Lab/labInterpretation.jsx";
-import LabInterpretationVerificationPage from "./modules/Lab/VerifyInterpretation.jsx";
-import LabVerifiedInterpretationsPage from "./modules/Lab/LabReport.jsx";
-import QuotationsPage from "./modules/BillingModule/Quotations.jsx";
-import ActiveVisitsPage from "./modules/OPD/ActiveVisits.jsx";
-import DashboardAccessManager from "./modules/common/DashboardAccessManager.jsx";
-import AccountingDashboard from "./modules/FinanceAccounting/AccountingDashboard.jsx";
-import ChartOfAccountsAndLedgers from "./modules/FinanceAccounting/ChartOfAccountsAndLedgers.jsx";
-import VoucherAndDayBook from "./modules/FinanceAccounting/VoucherAndDayBook.jsx";
-import BooksAndLedgers from "./modules/FinanceAccounting/BooksAndLedgers.jsx";
-import PayablesAndReceivables from "./modules/FinanceAccounting/PayablesAndReceivables.jsx";
-import FinancialReports from "./modules/FinanceAccounting/FinancialReports.jsx";
+const LeaveCreditPage = lazy(() => import("./modules/HRModule/LeaveManagement/LeaveCreditPage.jsx"));
+const AttendancePage = lazy(() => import("./modules/HRModule/Attendance/AttendancePage.jsx"));
+const MyAttendancePage = lazy(() => import("./modules/HRModule/Attendance/MyAttendancePage.jsx"));
+const PayrollPage = lazy(() => import("./modules/HRModule/Payroll/PayrollPage.jsx"));
+const SalaryStructurePage = lazy(() => import("./modules/HRModule/Payroll/SalaryStructurePage.jsx"));
+const MyPayslipPage = lazy(() => import("./modules/HRModule/Payroll/MyPayslipPage.jsx"));
+const HRReportsPage = lazy(() => import("./modules/HRModule/Reports/HRReportsPage.jsx"));
+const LeaveReportPage = lazy(() => import("./modules/HRModule/Reports/LeaveReportPage.jsx"));
+const AdminPage = lazy(() => import("./pages/AdminDashboard.jsx"));
+const AdminPlans = lazy(() => import("./pages/AdminPlans.jsx"));
+const SelectPlan = lazy(() => import("./pages/SelectPlan.jsx"));
+const MyPlan = lazy(() => import("./pages/MyPlan.jsx"));
+const LeaveTypeManagement = lazy(() => import("./modules/HRModule/Leave/LeaveTypeManagement.jsx"));
+const LeaveCreditManagement = lazy(() => import("./modules/HRModule/Leave/LeaveCreditManagement.jsx"));
+const LeaveApplicationManagement = lazy(() => import("./modules/HRModule/Leave/LeaveApplicationManagement.jsx"));
+const VitalsManagementWithPatients = lazy(() => import("./modules/OPD/vitals.jsx"));
+const VitalsDetailPage = lazy(() => import("./modules/OPD/OpdMonitoring.jsx"));
+const IssuableItemsPriceManagement = lazy(() => import("./modules/Revised/IssuableItemsPriceManagement.jsx"));
+const LabLabelManagement = lazy(() => import("./modules/Lab/labLabelGeneration.jsx"));
+const LabInterpretationPage = lazy(() => import("./modules/Lab/labInterpretation.jsx"));
+const LabInterpretationVerificationPage = lazy(() => import("./modules/Lab/VerifyInterpretation.jsx"));
+const LabVerifiedInterpretationsPage = lazy(() => import("./modules/Lab/LabReport.jsx"));
+const QuotationsPage = lazy(() => import("./modules/BillingModule/Quotations.jsx"));
+const ActiveVisitsPage = lazy(() => import("./modules/OPD/ActiveVisits.jsx"));
+const DashboardAccessManager = lazy(() => import("./modules/common/DashboardAccessManager.jsx"));
+const AccountingDashboard = lazy(() => import("./modules/FinanceAccounting/AccountingDashboard.jsx"));
+const ChartOfAccountsAndLedgers = lazy(() => import("./modules/FinanceAccounting/ChartOfAccountsAndLedgers.jsx"));
+const VoucherAndDayBook = lazy(() => import("./modules/FinanceAccounting/VoucherAndDayBook.jsx"));
+const BooksAndLedgers = lazy(() => import("./modules/FinanceAccounting/BooksAndLedgers.jsx"));
+const PayablesAndReceivables = lazy(() => import("./modules/FinanceAccounting/PayablesAndReceivables.jsx"));
+const FinancialReports = lazy(() => import("./modules/FinanceAccounting/FinancialReports.jsx"));
+
+const PatientLogin = lazy(() => import("./pages/PatientLogin.jsx"));
+const PatientPortal = lazy(() => import("./pages/PatientPortal.jsx"));
+const PrivacyNotice = lazy(() => import("./pages/PrivacyNotice.jsx"));
+const PrivacyAdmin = lazy(() => import("./pages/PrivacyAdmin.jsx"));
 
 function App() {
   return (
     <ChakraProvider theme={theme}>
       <AuthProvider>
         <Router>
+          <Suspense fallback={<div role="status" style={{ padding: 24 }}>Loading...</div>}>
           <Routes>
             <Route path="/login" element={<Login />} />
+            <Route path="/patient-login" element={<PatientLogin />} />
+            <Route path="/patient-portal" element={<PatientPortal />} />
+            <Route path="/privacy" element={<PrivacyNotice />} />
+            <Route path="/privacy-requests" element={<ProtectedRoute><Layout><PrivacyAdmin /></Layout></ProtectedRoute>} />
             <Route path="/" element={<LandingPage />} />
             <Route
               path="/dashboard"
@@ -3328,7 +3330,7 @@ function App() {
             <Route
               path="/hospital-info"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute superAdminOnly>
                   <AdminLayout>
                     <HospitalInfo />
                   </AdminLayout>
@@ -4249,7 +4251,7 @@ function App() {
              <Route
               path="/admin-dashboard"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute superAdminOnly>
                     <AdminPage/>
                 </ProtectedRoute>
               }
@@ -4258,7 +4260,7 @@ function App() {
             <Route
               path="/admin-plans"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute superAdminOnly>
                     <AdminPlans />
                 </ProtectedRoute>
               }
@@ -4520,6 +4522,7 @@ function App() {
             <Route path="*" element={<Navigate to="/" replace />} />
 
           </Routes>
+          </Suspense>
         </Router>
       </AuthProvider>
     </ChakraProvider>

@@ -92,7 +92,7 @@ const CheckInPage = () => {
             borderRadius="xl"
             boxShadow="lg"
             _hover={{
-              transform: 'translateY(-4px)',
+              
               borderColor: hoverBorderColor,
               boxShadow: 'xl'
             }}
@@ -164,7 +164,7 @@ const CheckInPage = () => {
             borderRadius="xl"
             boxShadow="lg"
             _hover={{
-              transform: 'translateY(-4px)',
+              
               borderColor: hoverBorderColor,
               boxShadow: 'xl'
             }}

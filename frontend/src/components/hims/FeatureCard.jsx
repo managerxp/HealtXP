@@ -103,20 +103,6 @@ export default function FeatureCard({
           </div>
         )}
 
-        {tone === "cream" && tag && (
-          <div
-            style={{
-              fontSize: "10.5px",
-              fontWeight: 700,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              color: "#6A6B56",
-              marginBottom: "14px",
-            }}
-          >
-            {tag}
-          </div>
-        )}
 
         <h3
           style={{
@@ -134,7 +120,7 @@ export default function FeatureCard({
           <p
             style={{
               margin: "6px 0 0",
-              fontSize: "12.5px",
+              fontSize: "14px",
               lineHeight: 1.45,
               color: "rgba(22, 22, 22, 0.72)",
             }}
@@ -157,14 +143,14 @@ export default function FeatureCard({
       >
         <span
           style={{
-            fontSize: "10.5px",
+            fontSize: "13px",
             fontWeight: 700,
-            letterSpacing: "0.08em",
-            textTransform: "uppercase",
+            
+            
             color: "rgba(22, 22, 22, 0.65)",
           }}
         >
-          {tone !== "cream" ? tag || "" : ""}
+          {/* tag no longer shown */}
         </span>
         {(to || onClick) && (
           <button

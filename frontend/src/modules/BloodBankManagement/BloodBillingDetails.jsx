@@ -279,7 +279,7 @@ const BloodBillingDetails = () => {
                     <Td>
                       <VStack align="start" spacing={0}>
                         <Text fontWeight="medium">{bill.bill_number}</Text>
-                        <Text fontSize="xs" color="gray.500">
+                        <Text fontSize="sm" color="gray.500">
                           ID: #{bill.bill_id}
                         </Text>
                       </VStack>
@@ -287,7 +287,7 @@ const BloodBillingDetails = () => {
                     <Td>
                       <VStack align="start" spacing={0}>
                         <Text fontWeight="medium">{bill.customer_name}</Text>
-                        <Text fontSize="xs" color="gray.500">
+                        <Text fontSize="sm" color="gray.500">
                           {bill.mobile_number}
                         </Text>
                       </VStack>
@@ -487,7 +487,7 @@ const BloodBillingDetails = () => {
                         </Text>
                         <HStack>
                           <Icon as={FaMoneyBillWave} />
-                          <Text textTransform="uppercase">
+                          <Text>
                             {selectedBill.payment_method}
                           </Text>
                         </HStack>

@@ -119,7 +119,7 @@ const BedAllocationSystem = () => {
 
     return (
         <ChakraProvider theme={theme}>
-            <Box minH="100vh" bg="gradient-to-br" bgGradient="linear(to-br, blue.50, purple.100)" p={6}>
+            <Box minH="100vh" bg="gradient-to-br" bg="blue.50" p={6}>
                 <Container maxW="7xl">
                     {/* Header */}
                     <Box mb={8}>
@@ -135,7 +135,7 @@ const BedAllocationSystem = () => {
                         {/* Patient Selection & Assignment Form */}
                         <GridItem>
                             <Card bg={cardBg} shadow="xl" borderRadius="2xl" overflow="hidden">
-                                <CardHeader bg="gradient-to-r" bgGradient="linear(to-r, medical.600, medical.700)" color="white" p={6}>
+                                <CardHeader bg="gradient-to-r" bg="medical.600" color="white" p={6}>
                                     <Heading size="md" display="flex" alignItems="center" gap={2}>
                                         <Icon viewBox="0 0 24 24" boxSize={5}>
                                             <path fill="currentColor" d="M12 2C13.1 2 14 2.9 14 4C14 5.1 13.1 6 12 6C10.9 6 10 5.1 10 4C10 2.9 10.9 2 12 2ZM21 9V7L15 5.5V2H9V5.5L3 7V9H21ZM21 10H3V15H21V10Z" />
@@ -165,13 +165,13 @@ const BedAllocationSystem = () => {
                                                         <Flex justify="space-between" align="flex-start">
                                                             <Box>
                                                                 <Heading size="sm" color="gray.800">{patient.name}</Heading>
-                                                                <Text fontSize="sm" color="gray.600">{patient.mrn} • Age: {patient.age}</Text>
+                                                                <Text fontSize="sm" color="gray.600">{patient.mrn}, Age: {patient.age}</Text>
                                                                 <Text fontSize="sm" color="gray.700" mt={1}>{patient.condition}</Text>
                                                             </Box>
                                                             <Badge
                                                                 colorScheme={getPriorityColorScheme(patient.priority)}
                                                                 variant="subtle"
-                                                                fontSize="xs"
+                                                                fontSize="sm"
                                                                 px={3}
                                                                 py={1}
                                                                 borderRadius="full"
@@ -276,9 +276,9 @@ const BedAllocationSystem = () => {
                                                                         <Icon viewBox="0 0 24 24" boxSize={3}>
                                                                             <path fill="currentColor" d="M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22S19,14.25 19,9A7,7 0 0,0 12,2Z" />
                                                                         </Icon>
-                                                                        {room.ward} • {room.floor}
+                                                                        {room.ward}, {room.floor}
                                                                     </Text>
-                                                                    <Text fontSize="xs" color="gray.500" display="flex" alignItems="center" gap={1} mt={1}>
+                                                                    <Text fontSize="sm" color="gray.500" display="flex" alignItems="center" gap={1} mt={1}>
                                                                         <TimeIcon boxSize={3} />
                                                                         Cleaned: {room.lastCleaned}
                                                                     </Text>
@@ -287,13 +287,13 @@ const BedAllocationSystem = () => {
                                                                     <Badge
                                                                         colorScheme={getStatusColorScheme(room.status)}
                                                                         variant="subtle"
-                                                                        fontSize="xs"
+                                                                        fontSize="sm"
                                                                         mb={1}
                                                                     >
                                                                         {room.status}
                                                                     </Badge>
-                                                                    <Text fontSize="xs" color="gray.500">
-                                                                        {room.type} • {room.bedType}
+                                                                    <Text fontSize="sm" color="gray.500">
+                                                                        {room.type}, {room.bedType}
                                                                     </Text>
                                                                 </Box>
                                                             </Flex>
@@ -311,7 +311,7 @@ const BedAllocationSystem = () => {
                                         size="lg"
                                         width="full"
                                         bg="gradient-to-r"
-                                        bgGradient="linear(to-r, medical.600, medical.700)"
+                                        bg="medical.600"
                                         color="white"
                                         _hover={{
                                             bgGradient: "linear(to-r, medical.700, medical.800)"

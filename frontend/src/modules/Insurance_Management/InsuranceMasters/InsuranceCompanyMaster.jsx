@@ -374,7 +374,7 @@ const InsuranceCompanyMaster = () => {
                   borderRadius="lg"
                   px={4}
                   boxShadow="sm"
-                  _hover={{ transform: "translateY(-1px)", boxShadow: "md" }}
+                  _hover={{ boxShadow: "md" }}
                   transition="all 0.2s"
                 >
                   Delete
@@ -458,7 +458,7 @@ const InsuranceCompanyMaster = () => {
     const url = window.URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `insurance_companies_${new Date().toISOString().split("T")[0]}.csv`;
+    a.download = `insurance_companies_${new Date().toLocaleDateString("en-CA")}.csv`;
     a.click();
     
     toast({
@@ -565,7 +565,7 @@ const InsuranceCompanyMaster = () => {
                 onClick={handleCreateNew}
                 size={{ base: "sm", md: "md" }}
                 boxShadow="sm"
-                _hover={{ transform: "translateY(-2px)", boxShadow: "md" }}
+                _hover={{ boxShadow: "md" }}
                 transition="all 0.2s"
               >
                 Add Company
@@ -599,7 +599,7 @@ const InsuranceCompanyMaster = () => {
             <Card
               borderRadius="xl"
               boxShadow="sm"
-              _hover={{ boxShadow: "md", transform: "translateY(-2px)" }}
+              _hover={{ boxShadow: "md" }}
               transition="all 0.2s"
               border="1px solid"
               borderColor="gray.200"
@@ -614,7 +614,7 @@ const InsuranceCompanyMaster = () => {
                     <Heading size="xl" color="blue.600">
                       {totalCompanies}
                     </Heading>
-                    <Text fontSize="xs" color="gray.500" mt={1}>
+                    <Text fontSize="sm" color="gray.500" mt={1}>
                       Registered providers
                     </Text>
                   </Box>
@@ -634,7 +634,7 @@ const InsuranceCompanyMaster = () => {
             <Card
               borderRadius="xl"
               boxShadow="sm"
-              _hover={{ boxShadow: "md", transform: "translateY(-2px)" }}
+              _hover={{ boxShadow: "md" }}
               transition="all 0.2s"
               border="1px solid"
               borderColor="gray.200"
@@ -651,7 +651,7 @@ const InsuranceCompanyMaster = () => {
                     </Heading>
                     <HStack spacing={1} mt={1}>
                       <CheckCircleIcon boxSize={3} color="green.500" />
-                      <Text fontSize="xs" color="gray.500">
+                      <Text fontSize="sm" color="gray.500">
                         {totalCompanies > 0 ? Math.round((activeCompanies / totalCompanies) * 100) : 0}% of total
                       </Text>
                     </HStack>
@@ -672,7 +672,7 @@ const InsuranceCompanyMaster = () => {
             <Card
               borderRadius="xl"
               boxShadow="sm"
-              _hover={{ boxShadow: "md", transform: "translateY(-2px)" }}
+              _hover={{ boxShadow: "md" }}
               transition="all 0.2s"
               border="1px solid"
               borderColor="gray.200"
@@ -712,7 +712,7 @@ const InsuranceCompanyMaster = () => {
             <Card
               borderRadius="xl"
               boxShadow="sm"
-              _hover={{ boxShadow: "md", transform: "translateY(-2px)" }}
+              _hover={{ boxShadow: "md" }}
               transition="all 0.2s"
               border="1px solid"
               borderColor="gray.200"
@@ -727,7 +727,7 @@ const InsuranceCompanyMaster = () => {
                     <Heading size="xl" color="orange.600">
                       {companiesWithPhone}
                     </Heading>
-                    <Text fontSize="xs" color="gray.500" mt={1}>
+                    <Text fontSize="sm" color="gray.500" mt={1}>
                       Contact available
                     </Text>
                   </Box>
@@ -1064,7 +1064,7 @@ const InsuranceCompanyMaster = () => {
                       boxShadow="sm"
                       border="1px solid"
                       borderColor="gray.200"
-                      _hover={{ transform: "translateY(-4px)", boxShadow: "md", borderColor: "blue.200" }}
+                      _hover={{ boxShadow: "md", borderColor: "blue.200" }}
                       transition="all 0.3s"
                     >
                       <CardBody p={5}>
@@ -1127,7 +1127,7 @@ const InsuranceCompanyMaster = () => {
 
                           {c?.address && (
                             <Text fontSize="sm" color="gray.500" noOfLines={2}>
-                              📍 {c.address}
+                              {c.address}
                             </Text>
                           )}
 
@@ -1223,7 +1223,7 @@ const InsuranceCompanyMaster = () => {
           size={modalSize}
           motionPreset="slideInBottom"
         >
-          <ModalOverlay bg="blackAlpha.300" backdropFilter="blur(10px)" />
+          <ModalOverlay bg="blackAlpha.300" />
           <ModalContent borderRadius="xl">
             <ModalHeader bg="blue.50" borderTopRadius="xl">
               <HStack>
@@ -1252,7 +1252,7 @@ const InsuranceCompanyMaster = () => {
                     borderRadius="lg"
                   />
                   {errors.company_name && (
-                    <Text fontSize="xs" color="red.500" mt={1}>
+                    <Text fontSize="sm" color="red.500" mt={1}>
                       {errors.company_name}
                     </Text>
                   )}

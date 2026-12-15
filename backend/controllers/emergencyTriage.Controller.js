@@ -363,7 +363,7 @@ export const getEmergencyTriageById = async (req, res) => {
         p.gender,
         p.age,
         p.blood_group,
-        p.phone_number,
+        c.phone_number,
         e.first_name as created_by_first_name,
         e.last_name as created_by_last_name,
         e.designation as created_by_designation

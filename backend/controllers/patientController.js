@@ -11,6 +11,7 @@ import { generateUMR } from "../utils/generateUMR.js";
 import { getNextTokenNumber } from "../utils/generateTokenNo.js";
 import { getNextPatientNumber } from "../utils/generatePatNo.js";
 import { numberToWords } from "../utils/numberToWords.js";
+import { NOTICE_VERSION } from "../services/privacy.js";
 
 export const getAllPatients = async (req, res) => {
   const { hospital_id } = req.query;
@@ -115,6 +116,8 @@ export const getOPDReceipt = async (req, res) => {
     res.json({ success: true, data: { ...result.rows[0], items: items.rows } });
   } catch (error) {
     console.error("Get receipt error:", error);
+    // OPD bill tables are not part of this system yet
+    if (error.code === '42P01') return res.status(404).json({ success: false, message: "Bill not found" });
     res.status(500).json({ success: false, message: "Internal server error" });
   }
 };
@@ -199,6 +202,13 @@ export const createPatient = async (req, res) => {
       ? (isMainProfile === true || isMainProfile === "true")
       : (resolvedParentId ? false : true);
     const resolvedRelationship = relationship || Relationship || (resolvedIsMain ? "self" : "family");
+
+    // DPDP: under 18, a parent or guardian must stand behind the registration
+    const dob = DateOfBirth ? new Date(DateOfBirth) : null;
+    const years = dob && !isNaN(dob) ? (Date.now() - dob.getTime()) / 31557600000 : Number(Age);
+    if (years < 18 && !resolvedParentId && !String(GuardianName || "").trim()) {
+      return res.status(400).json({ success: false, message: "Guardian name is required for a patient under 18" });
+    }
 
     let addressId = null;
     let contactId = null;
@@ -285,8 +295,8 @@ export const createPatient = async (req, res) => {
           INSERT INTO communication (
             hospital_id, phone_number, email_id, emergency_contact_name, 
             emergency_contact_no, guardian_name, guardian_contact_no, 
-            contact_type, is_active, created_at, updated_at
-          ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+            contact_type, is_active, whatsapp_opt_in, created_at, updated_at
+          ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
           RETURNING contact_id
         `;
         const communicationValues = [
@@ -299,6 +309,7 @@ export const createPatient = async (req, res) => {
           GuardianContactNo || null,
           ContactType || "Primary",
           true,
+          String(req.body.WhatsAppOptIn) === "true", // multipart bodies arrive as text
         ];
         const communicationResult = await client.query(
           communicationQuery,
@@ -408,6 +419,18 @@ export const createPatient = async (req, res) => {
     ];
 
     await client.query(encounterQuery, encounterValues);
+
+    // DPDP: keep a record of the notice the patient (or guardian) accepted, and the WhatsApp choice
+    if (req.body.PrivacyConsent !== undefined && !resolvedParentId) { // family members are covered by the head of family's consent
+      const by = years < 18 ? "guardian" : "patient";
+      const byName = years < 18 ? GuardianName : null;
+      const record = (purpose, granted) => client.query(
+        "INSERT INTO consent_records (hospital_id, patient_id, purpose, granted, notice_version, given_by, given_by_name, channel) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)",
+        [hospital_id, patientId, purpose, granted, NOTICE_VERSION, by, byName, "front_desk"],
+      );
+      await record("care_and_records", String(req.body.PrivacyConsent) === "true");
+      await record("whatsapp_updates", String(req.body.WhatsAppOptIn) === "true");
+    }
 
     await client.query("COMMIT");
 

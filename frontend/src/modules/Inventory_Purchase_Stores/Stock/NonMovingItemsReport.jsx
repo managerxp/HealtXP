@@ -267,7 +267,7 @@ const NonMovingItemsReport = () => {
     <Box p={6} bg="gray.50" minH="100vh">
       {/* Header */}
       <Box
-        bg="linear-gradient(135deg, #4A3FD1 0%, #A78BFA 100%)"
+        bg="var(--hx-accent-ink)"
         borderRadius="xl" p={8} mb={8} color="white"
         boxShadow="xl" position="relative" overflow="hidden"
       >
@@ -366,15 +366,15 @@ const NonMovingItemsReport = () => {
                       <Text fontWeight="bold" fontSize="sm" color="purple.800" noOfLines={1}>
                         {item.item_name}
                       </Text>
-                      <Text fontSize="xs" color="purple.600" noOfLines={1}>{item.store_name}</Text>
+                      <Text fontSize="sm" color="purple.600" noOfLines={1}>{item.store_name}</Text>
                       <HStack spacing={2}>
-                        <Text fontSize="xs" color="gray.600">Stock:</Text>
-                        <Text fontSize="xs" fontWeight="bold" color="purple.700">
+                        <Text fontSize="sm" color="gray.600">Stock:</Text>
+                        <Text fontSize="sm" fontWeight="bold" color="purple.700">
                           {fmtNum(item.current_qty, 2)}
                         </Text>
                       </HStack>
                       <HStack spacing={2}>
-                        <Text fontSize="xs" color="gray.600">Days stagnant:</Text>
+                        <Text fontSize="sm" color="gray.600">Days stagnant:</Text>
                         <Text fontSize="sm" fontWeight="bold" color="red.600">
                           {fmtNum(item.days_since_issue)}
                         </Text>
@@ -390,8 +390,8 @@ const NonMovingItemsReport = () => {
 
       {/* Stats Cards */}
       <SimpleGrid columns={[1, 2, 3, 6]} spacing={6} mb={8}>
-        <Card bg="white" shadow="lg" borderRadius="xl" borderLeft="4px solid" borderColor="blue.500"
-          _hover={{ transform: "translateY(-4px)", shadow: "xl" }} transition="all 0.3s ease">
+        <Card bg="white" shadow="lg" borderRadius="xl" borderLeft="1px solid" borderColor="blue.500"
+          _hover={{ shadow: "xl" }} transition="all 0.3s ease">
           <CardBody>
             <Flex align="center" justify="space-between">
               <Stat>
@@ -404,8 +404,8 @@ const NonMovingItemsReport = () => {
           </CardBody>
         </Card>
 
-        <Card bg="white" shadow="lg" borderRadius="xl" borderLeft="4px solid" borderColor="orange.500"
-          _hover={{ transform: "translateY(-4px)", shadow: "xl" }} transition="all 0.3s ease">
+        <Card bg="white" shadow="lg" borderRadius="xl" borderLeft="1px solid" borderColor="orange.500"
+          _hover={{ shadow: "xl" }} transition="all 0.3s ease">
           <CardBody>
             <Flex align="center" justify="space-between">
               <Stat>
@@ -418,8 +418,8 @@ const NonMovingItemsReport = () => {
           </CardBody>
         </Card>
 
-        <Card bg="white" shadow="lg" borderRadius="xl" borderLeft="4px solid" borderColor="green.500"
-          _hover={{ transform: "translateY(-4px)", shadow: "xl" }} transition="all 0.3s ease">
+        <Card bg="white" shadow="lg" borderRadius="xl" borderLeft="1px solid" borderColor="green.500"
+          _hover={{ shadow: "xl" }} transition="all 0.3s ease">
           <CardBody>
             <Flex align="center" justify="space-between">
               <Stat>
@@ -432,8 +432,8 @@ const NonMovingItemsReport = () => {
           </CardBody>
         </Card>
 
-        <Card bg="white" shadow="lg" borderRadius="xl" borderLeft="4px solid" borderColor="purple.500"
-          _hover={{ transform: "translateY(-4px)", shadow: "xl" }} transition="all 0.3s ease">
+        <Card bg="white" shadow="lg" borderRadius="xl" borderLeft="1px solid" borderColor="purple.500"
+          _hover={{ shadow: "xl" }} transition="all 0.3s ease">
           <CardBody>
             <Flex align="center" justify="space-between">
               <Stat>
@@ -448,8 +448,8 @@ const NonMovingItemsReport = () => {
           </CardBody>
         </Card>
 
-        <Card bg="white" shadow="lg" borderRadius="xl" borderLeft="4px solid" borderColor="red.500"
-          _hover={{ transform: "translateY(-4px)", shadow: "xl" }} transition="all 0.3s ease">
+        <Card bg="white" shadow="lg" borderRadius="xl" borderLeft="1px solid" borderColor="red.500"
+          _hover={{ shadow: "xl" }} transition="all 0.3s ease">
           <CardBody>
             <Flex align="center" justify="space-between">
               <Stat>
@@ -462,8 +462,8 @@ const NonMovingItemsReport = () => {
           </CardBody>
         </Card>
 
-        <Card bg="white" shadow="lg" borderRadius="xl" borderLeft="4px solid" borderColor="yellow.500"
-          _hover={{ transform: "translateY(-4px)", shadow: "xl" }} transition="all 0.3s ease">
+        <Card bg="white" shadow="lg" borderRadius="xl" borderLeft="1px solid" borderColor="yellow.500"
+          _hover={{ shadow: "xl" }} transition="all 0.3s ease">
           <CardBody>
             <Flex align="center" justify="space-between">
               <Stat>
@@ -542,7 +542,7 @@ const NonMovingItemsReport = () => {
             <Box>
               <Text fontSize="sm" fontWeight="medium" mb={2} color="gray.700">Non-Moving Days</Text>
               <InputGroup>
-                <InputLeftElement><FiCalendar color="#718096" /></InputLeftElement>
+                <InputLeftElement><FiCalendar color="#556072" /></InputLeftElement>
                 <Input
                   type="number"
                   placeholder="Days threshold"
@@ -560,7 +560,7 @@ const NonMovingItemsReport = () => {
             <Box>
               <Text fontSize="sm" fontWeight="medium" mb={2} color="gray.700">Search Items</Text>
               <InputGroup>
-                <InputLeftElement><FiSearch color="#718096" /></InputLeftElement>
+                <InputLeftElement><FiSearch color="#556072" /></InputLeftElement>
                 <Input
                   placeholder="Search item name or specifications..."
                   bg="white" borderRadius="8px" borderColor="#E5E5E5"
@@ -703,12 +703,12 @@ const NonMovingItemsReport = () => {
                               <VStack align="flex-start" spacing={1}>
                                 <Text fontWeight="600" color="gray.800">{r.item_name}</Text>
                                 {r.specifications && typeof r.specifications === "object" && (
-                                  <Text fontSize="xs" color="gray.600" noOfLines={1}>
+                                  <Text fontSize="sm" color="gray.600" noOfLines={1}>
                                     {Object.values(r.specifications).filter(Boolean).join(" • ")}
                                   </Text>
                                 )}
                                 {r.stock_value != null && (
-                                  <Text fontSize="xs" color="gray.500">
+                                  <Text fontSize="sm" color="gray.500">
                                     Value: {fmtCurrency(r.stock_value)}
                                   </Text>
                                 )}

@@ -88,6 +88,8 @@ export const UpdateInstrument = async (req, res) => {
       active,
     } = req.body;
 
+    if (!name?.trim()) return res.status(400).json({ error: "name is required" });
+
     const result = await pool.query(
       `UPDATE instruments
        SET name=$1,

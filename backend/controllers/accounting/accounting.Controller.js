@@ -1515,6 +1515,9 @@ export const togglePeriodLock = async (req, res) => {
     const empId = resolveEmployeeId(req);
     const { id } = req.params;
     const { is_locked, is_closed } = req.body;
+    if (is_locked === undefined && is_closed === undefined) {
+      return res.status(400).json({ success: false, message: "is_locked or is_closed is required" });
+    }
     const resP = await pool.query(
       `UPDATE accounting_periods
        SET is_locked = COALESCE($1, is_locked),
@@ -1524,6 +1527,7 @@ export const togglePeriodLock = async (req, res) => {
        WHERE period_id = $4 AND hospital_id = $5 RETURNING *`,
       [is_locked, is_closed, empId, id, hospitalId]
     );
+    if (!resP.rowCount) return res.status(404).json({ success: false, message: "Accounting period not found" });
     return res.status(200).json({ success: true, data: resP.rows[0] });
   } catch (error) {
     return res.status(500).json({ success: false, message: error.message });

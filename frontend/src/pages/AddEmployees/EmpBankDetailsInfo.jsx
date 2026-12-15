@@ -115,7 +115,7 @@ export function EmpBankDetailsInfo() {
 
   const inputStyle = {
     h: "34px",
-    fontSize: "12.5px",
+    fontSize: "14px",
     color: "#161616",
     borderColor: "#EFEFEF",
     borderRadius: "6px",
@@ -125,7 +125,7 @@ export function EmpBankDetailsInfo() {
   };
 
   const labelStyle = {
-    fontSize: "11.5px",
+    fontSize: "13px",
     fontWeight: "500",
     color: "#5f6b7a",
     mb: "4px",
@@ -149,7 +149,7 @@ export function EmpBankDetailsInfo() {
               placeholder="Full name as in bank records"
               {...inputStyle}
             />
-            <FormErrorMessage fontSize="11px">
+            <FormErrorMessage fontSize="13px">
               {errors.accountHolderName}
             </FormErrorMessage>
           </FormControl>
@@ -164,7 +164,7 @@ export function EmpBankDetailsInfo() {
               placeholder="e.g. State Bank of India, HDFC Bank"
               {...inputStyle}
             />
-            <FormErrorMessage fontSize="11px">
+            <FormErrorMessage fontSize="13px">
               {errors.bankName}
             </FormErrorMessage>
           </FormControl>
@@ -179,7 +179,7 @@ export function EmpBankDetailsInfo() {
               placeholder="Enter bank account number"
               {...inputStyle}
             />
-            <FormErrorMessage fontSize="11px">
+            <FormErrorMessage fontSize="13px">
               {errors.accountNumber}
             </FormErrorMessage>
           </FormControl>
@@ -194,7 +194,7 @@ export function EmpBankDetailsInfo() {
               placeholder="e.g. SBIN0001234"
               {...inputStyle}
             />
-            <FormErrorMessage fontSize="11px">
+            <FormErrorMessage fontSize="13px">
               {errors.ifscCode}
             </FormErrorMessage>
           </FormControl>
@@ -209,7 +209,7 @@ export function EmpBankDetailsInfo() {
               placeholder="e.g. Main Branch, Jubilee Hills"
               {...inputStyle}
             />
-            <FormErrorMessage fontSize="11px">
+            <FormErrorMessage fontSize="13px">
               {errors.branchName}
             </FormErrorMessage>
           </FormControl>
@@ -234,9 +234,9 @@ export function EmpBankDetailsInfo() {
             h="32px"
             px="14px"
             borderRadius="6px"
-            fontSize="12px"
+            fontSize="13px"
             fontWeight="500"
-            leftIcon={<FaArrowLeft fontSize="10px" />}
+            leftIcon={<FaArrowLeft fontSize="13px" />}
             _hover={{ bg: "#f5f7fa" }}
             transition="background 0.1s"
           >
@@ -252,9 +252,9 @@ export function EmpBankDetailsInfo() {
             h="32px"
             px="12px"
             borderRadius="6px"
-            fontSize="12px"
+            fontSize="13px"
             fontWeight="500"
-            leftIcon={<FaUndo fontSize="10px" />}
+            leftIcon={<FaUndo fontSize="13px" />}
             onClick={resetForm}
             isDisabled={loading}
             _hover={{ bg: "#f5f7fa" }}
@@ -270,9 +270,9 @@ export function EmpBankDetailsInfo() {
           h="32px"
           px="18px"
           borderRadius="6px"
-          fontSize="12px"
+          fontSize="13px"
           fontWeight="500"
-          rightIcon={<FaCheck fontSize="10px" />}
+          rightIcon={<FaCheck fontSize="13px" />}
           isLoading={loading}
           loadingText="Registering Employee…"
           _hover={{ bg: "#262629" }}

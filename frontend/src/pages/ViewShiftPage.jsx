@@ -214,7 +214,7 @@ const ShiftDetailsTable = ({ details, onEdit }) => {
       >
         <Table variant="simple" size="md">
           <Thead
-            bg="linear-gradient(135deg, teal.500 0%, teal.600 100%)"
+            bg="teal.500"
             position="sticky"
             top={0}
             zIndex={1}
@@ -309,7 +309,7 @@ const ShiftDetailsTable = ({ details, onEdit }) => {
                         <Badge
                           colorScheme="gray"
                           variant="subtle"
-                          fontSize="xs"
+                          fontSize="sm"
                         >
                           {calculateDuration(d.start_time, d.end_time)}
                         </Badge>
@@ -779,7 +779,7 @@ const ViewShiftPage = () => {
                   borderColor="gray.100"
                   _hover={{
                     shadow: "2xl",
-                    transform: "translateY(-2px)",
+                    
                     transition: "all 0.3s ease",
                     borderColor: "teal.200",
                   }}
@@ -787,7 +787,7 @@ const ViewShiftPage = () => {
                 >
                   {/* Header */}
                   <CardHeader
-                    bg="linear-gradient(135deg, teal.50 0%, blue.50 100%)"
+                    bg="teal.50"
                     py={4}
                     px={6}
                     cursor="pointer"
@@ -845,7 +845,7 @@ const ViewShiftPage = () => {
                             <Badge
                               colorScheme="orange"
                               variant="solid"
-                              fontSize="xs"
+                              fontSize="sm"
                             >
                               Rotational
                             </Badge>
@@ -859,7 +859,7 @@ const ViewShiftPage = () => {
                         >
                           <Box>
                             <Text
-                              fontSize="xs"
+                              fontSize="sm"
                               color="gray.600"
                               fontWeight="medium"
                               mb={1}
@@ -878,7 +878,7 @@ const ViewShiftPage = () => {
 
                           <Box>
                             <Text
-                              fontSize="xs"
+                              fontSize="sm"
                               color="gray.600"
                               fontWeight="medium"
                               mb={1}
@@ -899,7 +899,7 @@ const ViewShiftPage = () => {
                         {s.default_work_location_id && (
                           <Box>
                             <Text
-                              fontSize="xs"
+                              fontSize="sm"
                               color="gray.600"
                               fontWeight="medium"
                               mb={1}
@@ -931,7 +931,7 @@ const ViewShiftPage = () => {
                             <Badge
                               colorScheme="teal"
                               variant="solid"
-                              fontSize="xs"
+                              fontSize="sm"
                             >
                               <HStack spacing={1}>
                                 <Icon as={FaClock} boxSize={3} />
@@ -946,7 +946,7 @@ const ViewShiftPage = () => {
                             <Badge
                               colorScheme="purple"
                               variant="solid"
-                              fontSize="xs"
+                              fontSize="sm"
                             >
                               <HStack spacing={1}>
                                 <Icon as={FaSync} boxSize={3} />
@@ -959,7 +959,7 @@ const ViewShiftPage = () => {
                             <Badge
                               colorScheme="orange"
                               variant="solid"
-                              fontSize="xs"
+                              fontSize="sm"
                             >
                               <HStack spacing={1}>
                                 <Icon as={FaCalendarDay} boxSize={3} />
@@ -972,7 +972,7 @@ const ViewShiftPage = () => {
                             <Badge
                               colorScheme="green"
                               variant="solid"
-                              fontSize="xs"
+                              fontSize="sm"
                             >
                               <HStack spacing={1}>
                                 <Icon as={FaClipboardList} boxSize={3} />
@@ -985,7 +985,7 @@ const ViewShiftPage = () => {
                             <Badge
                               colorScheme="yellow"
                               variant="solid"
-                              fontSize="xs"
+                              fontSize="sm"
                             >
                               Alternate: {s.alternate_interval}
                             </Badge>
@@ -1100,7 +1100,7 @@ const ViewShiftPage = () => {
                               border="1px solid"
                               borderColor="gray.200"
                             >
-                              <Text fontSize="xs" color="gray.600" mb={1}>
+                              <Text fontSize="sm" color="gray.600" mb={1}>
                                 Created By
                               </Text>
                               <Text fontWeight="medium" color="gray.800">
@@ -1117,7 +1117,7 @@ const ViewShiftPage = () => {
                               border="1px solid"
                               borderColor="gray.200"
                             >
-                              <Text fontSize="xs" color="gray.600" mb={1}>
+                              <Text fontSize="sm" color="gray.600" mb={1}>
                                 Created At
                               </Text>
                               <Text fontWeight="medium" color="gray.800">
@@ -1134,7 +1134,7 @@ const ViewShiftPage = () => {
                               border="1px solid"
                               borderColor="gray.200"
                             >
-                              <Text fontSize="xs" color="gray.600" mb={1}>
+                              <Text fontSize="sm" color="gray.600" mb={1}>
                                 Rotation Cycle
                               </Text>
                               <Text fontWeight="medium" color="gray.800">

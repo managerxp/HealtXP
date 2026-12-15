@@ -51,7 +51,7 @@ const LeaveCreditPage = () => {
     setLoadingBal(true);
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch(`${BaseUrl}/payroll/leave-balances`, {
+      const res = await fetch(`${BaseUrl}/payroll/leave-balance`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();
@@ -260,15 +260,15 @@ const LeaveCreditPage = () => {
                         <CardBody py={3}>
                           <HStack spacing={6}>
                             <Box>
-                              <Text fontSize="xs" color="gray.500">Employee</Text>
+                              <Text fontSize="sm" color="gray.500">Employee</Text>
                               <Text fontWeight="medium">{selectedEmp.first_name} {selectedEmp.last_name}</Text>
                             </Box>
                             <Box>
-                              <Text fontSize="xs" color="gray.500">Department</Text>
+                              <Text fontSize="sm" color="gray.500">Department</Text>
                               <Text fontWeight="medium">{selectedEmp.department}</Text>
                             </Box>
                             <Box>
-                              <Text fontSize="xs" color="gray.500">Designation</Text>
+                              <Text fontSize="sm" color="gray.500">Designation</Text>
                               <Text fontWeight="medium">{selectedEmp.designation}</Text>
                             </Box>
                           </HStack>

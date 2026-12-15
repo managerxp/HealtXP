@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../utils/apiOrigin';
 import React, { useState, useEffect, useRef } from 'react';
 import {
   Box,
@@ -53,7 +54,7 @@ import axios from 'axios';
 import { useAuth } from '../../context/AuthContext';
 import DocumentPrintRenderer from './DocumentPrintRenderer';
 
-const BaseUrl = import.meta.env.VITE_API_URL || 'http://localhost:6100/api';
+const BaseUrl = import.meta.env.VITE_API_URL || `${API_ORIGIN}/api`;
 
 const PRESET_BADGES = [
   { type: 'badge', badgeType: 'nabh', title: 'NABH Accredited Hospital', badge_text: 'NABH', color: '#166534', width: 140, height: 42 },
@@ -278,7 +279,7 @@ const DocumentTemplateStudio = ({ initialDocType = 'lab_report' }) => {
       type: 'signature',
       x: 580,
       y: 780,
-      content: 'Dr. Rajesh K. Varma',
+      content: 'Signatory name',
       subtext: 'Consultant Pathologist',
       url: '',
       width: 160,
@@ -545,7 +546,7 @@ const DocumentTemplateStudio = ({ initialDocType = 'lab_report' }) => {
           {/* Zoom controls */}
           <HStack ml="auto" spacing={2}>
             <IconButton size="xs" icon={<FiZoomOut />} aria-label="Zoom out" onClick={() => setZoomLevel((z) => Math.max(50, z - 10))} />
-            <Text fontSize="11px" fontWeight="700" color="gray.600" minW="36px" textAlign="center">
+            <Text fontSize="12px" fontWeight="700" color="gray.600" minW="36px" textAlign="center">
               {zoomLevel}%
             </Text>
             <IconButton size="xs" icon={<FiZoomIn />} aria-label="Zoom in" onClick={() => setZoomLevel((z) => Math.min(120, z + 10))} />
@@ -576,7 +577,7 @@ const DocumentTemplateStudio = ({ initialDocType = 'lab_report' }) => {
                     <Flex justify="space-between" align="center" pb={2} borderBottom="1px solid" borderColor="gray.100">
                       <Flex align="center" gap={1.5}>
                         <FiMove color="#2563eb" />
-                        <Heading size="xs" textTransform="uppercase" color="blue.700">
+                        <Heading size="xs" color="blue.700">
                           Edit {selectedElement.type.toUpperCase()}
                         </Heading>
                       </Flex>
@@ -601,7 +602,7 @@ const DocumentTemplateStudio = ({ initialDocType = 'lab_report' }) => {
                     {/* Content / Text field */}
                     {(selectedElement.type === 'text' || selectedElement.type === 'stamp' || selectedElement.type === 'signature') && (
                       <FormControl>
-                        <FormLabel fontSize="11px" color="gray.600" mb={1}>Text Content</FormLabel>
+                        <FormLabel fontSize="12px" color="gray.600" mb={1}>Text Content</FormLabel>
                         <Input
                           size="sm"
                           value={selectedElement.content || ''}
@@ -614,7 +615,7 @@ const DocumentTemplateStudio = ({ initialDocType = 'lab_report' }) => {
                     {selectedElement.type === 'badge' && (
                       <>
                         <FormControl>
-                          <FormLabel fontSize="11px" color="gray.600" mb={1}>Badge Text</FormLabel>
+                          <FormLabel fontSize="12px" color="gray.600" mb={1}>Badge Text</FormLabel>
                           <Input
                             size="sm"
                             value={selectedElement.badge_text || ''}
@@ -622,7 +623,7 @@ const DocumentTemplateStudio = ({ initialDocType = 'lab_report' }) => {
                           />
                         </FormControl>
                         <FormControl>
-                          <FormLabel fontSize="11px" color="gray.600" mb={1}>Full Title</FormLabel>
+                          <FormLabel fontSize="12px" color="gray.600" mb={1}>Full Title</FormLabel>
                           <Input
                             size="sm"
                             value={selectedElement.title || ''}
@@ -635,7 +636,7 @@ const DocumentTemplateStudio = ({ initialDocType = 'lab_report' }) => {
                     {/* Image URL / Upload for Logo & Signature */}
                     {(selectedElement.type === 'logo' || selectedElement.type === 'badge' || selectedElement.type === 'signature') && (
                       <FormControl>
-                        <FormLabel fontSize="11px" color="gray.600" mb={1}>Image File</FormLabel>
+                        <FormLabel fontSize="12px" color="gray.600" mb={1}>Image File</FormLabel>
                         <Flex gap={2}>
                           <Input
                             size="xs"
@@ -666,7 +667,7 @@ const DocumentTemplateStudio = ({ initialDocType = 'lab_report' }) => {
 
                     {/* Width / Size Slider */}
                     <FormControl>
-                      <FormLabel fontSize="11px" color="gray.600" mb={0.5}>
+                      <FormLabel fontSize="12px" color="gray.600" mb={0.5}>
                         Size / Width: {selectedElement.width || 80}px
                       </FormLabel>
                       <Slider
@@ -685,7 +686,7 @@ const DocumentTemplateStudio = ({ initialDocType = 'lab_report' }) => {
                     {/* Color Accent */}
                     {(selectedElement.type === 'text' || selectedElement.type === 'badge' || selectedElement.type === 'stamp') && (
                       <FormControl>
-                        <FormLabel fontSize="11px" color="gray.600" mb={1}>Color Accent</FormLabel>
+                        <FormLabel fontSize="12px" color="gray.600" mb={1}>Color Accent</FormLabel>
                         <Flex gap={2} align="center">
                           <Input
                             type="color"
@@ -705,8 +706,8 @@ const DocumentTemplateStudio = ({ initialDocType = 'lab_report' }) => {
                       </FormControl>
                     )}
 
-                    <Box p={2} bg="blue.50" borderRadius="md" fontSize="10.5px" color="blue.700">
-                      💡 Click & drag this item anywhere on the preview canvas to place it freely.
+                    <Box p={2} bg="blue.50" borderRadius="md" fontSize="12px" color="blue.700">
+                      Click & drag this item anywhere on the preview canvas to place it freely.
                     </Box>
                   </VStack>
                 ) : (
@@ -747,7 +748,7 @@ const DocumentTemplateStudio = ({ initialDocType = 'lab_report' }) => {
                     {activeTab === 'settings' && (
                       <VStack spacing={3} align="stretch">
                         <FormControl>
-                          <FormLabel fontSize="11px" color="gray.600" mb={1}>Page Size</FormLabel>
+                          <FormLabel fontSize="12px" color="gray.600" mb={1}>Page Size</FormLabel>
                           <Select
                             size="sm"
                             value={template.page_size || 'A4'}
@@ -760,7 +761,7 @@ const DocumentTemplateStudio = ({ initialDocType = 'lab_report' }) => {
                         </FormControl>
 
                         <FormControl>
-                          <FormLabel fontSize="11px" color="gray.600" mb={1}>Orientation</FormLabel>
+                          <FormLabel fontSize="12px" color="gray.600" mb={1}>Orientation</FormLabel>
                           <Select
                             size="sm"
                             value={template.page_orientation || 'portrait'}
@@ -772,7 +773,7 @@ const DocumentTemplateStudio = ({ initialDocType = 'lab_report' }) => {
                         </FormControl>
 
                         <FormControl>
-                          <FormLabel fontSize="11px" color="gray.600" mb={1}>Font Family</FormLabel>
+                          <FormLabel fontSize="12px" color="gray.600" mb={1}>Font Family</FormLabel>
                           <Select
                             size="sm"
                             value={template.font_family || "'Times New Roman', serif"}
@@ -787,7 +788,7 @@ const DocumentTemplateStudio = ({ initialDocType = 'lab_report' }) => {
 
                         <SimpleGrid columns={2} spacing={2}>
                           <FormControl>
-                            <FormLabel fontSize="10px" color="gray.600" mb={0.5}>Margin Top (mm)</FormLabel>
+                            <FormLabel fontSize="12px" color="gray.600" mb={0.5}>Margin Top (mm)</FormLabel>
                             <Input
                               type="number"
                               size="xs"
@@ -796,7 +797,7 @@ const DocumentTemplateStudio = ({ initialDocType = 'lab_report' }) => {
                             />
                           </FormControl>
                           <FormControl>
-                            <FormLabel fontSize="10px" color="gray.600" mb={0.5}>Margin Bottom (mm)</FormLabel>
+                            <FormLabel fontSize="12px" color="gray.600" mb={0.5}>Margin Bottom (mm)</FormLabel>
                             <Input
                               type="number"
                               size="xs"
@@ -823,7 +824,7 @@ const DocumentTemplateStudio = ({ initialDocType = 'lab_report' }) => {
                         {template.watermark_enabled && (
                           <>
                             <FormControl>
-                              <FormLabel fontSize="11px" color="gray.600" mb={1}>Watermark Type</FormLabel>
+                              <FormLabel fontSize="12px" color="gray.600" mb={1}>Watermark Type</FormLabel>
                               <RadioGroup
                                 value={template.watermark_type || 'text'}
                                 onChange={(val) => updateField('watermark_type', val)}
@@ -837,7 +838,7 @@ const DocumentTemplateStudio = ({ initialDocType = 'lab_report' }) => {
 
                             {template.watermark_type === 'image' ? (
                               <FormControl>
-                                <FormLabel fontSize="11px" color="gray.600" mb={1}>Watermark Image</FormLabel>
+                                <FormLabel fontSize="12px" color="gray.600" mb={1}>Watermark Image</FormLabel>
                                 <Flex gap={2}>
                                   <Input
                                     size="xs"
@@ -866,7 +867,7 @@ const DocumentTemplateStudio = ({ initialDocType = 'lab_report' }) => {
                               </FormControl>
                             ) : (
                               <FormControl>
-                                <FormLabel fontSize="11px" color="gray.600" mb={1}>Watermark Text</FormLabel>
+                                <FormLabel fontSize="12px" color="gray.600" mb={1}>Watermark Text</FormLabel>
                                 <Input
                                   size="sm"
                                   value={template.watermark_text || ''}
@@ -877,7 +878,7 @@ const DocumentTemplateStudio = ({ initialDocType = 'lab_report' }) => {
                             )}
 
                             <FormControl>
-                              <FormLabel fontSize="11px" color="gray.600" mb={0.5}>
+                              <FormLabel fontSize="12px" color="gray.600" mb={0.5}>
                                 Opacity: {Math.round((template.watermark_opacity !== undefined ? template.watermark_opacity : 0.08) * 100)}%
                               </FormLabel>
                               <Slider
@@ -902,7 +903,7 @@ const DocumentTemplateStudio = ({ initialDocType = 'lab_report' }) => {
                     {activeTab === 'header_footer' && (
                       <VStack spacing={2.5} align="stretch" maxH="380px" overflowY="auto" pr={1}>
                         <FormControl display="flex" justifyContent="space-between" alignItems="center">
-                          <FormLabel fontSize="11.5px" mb={0} fontWeight="600">Show Header Letterhead</FormLabel>
+                          <FormLabel fontSize="12px" mb={0} fontWeight="600">Show Header Letterhead</FormLabel>
                           <Switch
                             size="sm"
                             isChecked={template.header_enabled !== false}
@@ -911,7 +912,7 @@ const DocumentTemplateStudio = ({ initialDocType = 'lab_report' }) => {
                         </FormControl>
 
                         <FormControl>
-                          <FormLabel fontSize="10.5px" color="gray.600" mb={0.5}>Hospital Name</FormLabel>
+                          <FormLabel fontSize="12px" color="gray.600" mb={0.5}>Hospital Name</FormLabel>
                           <Input
                             size="xs"
                             value={template.hospital_name || ''}
@@ -920,7 +921,7 @@ const DocumentTemplateStudio = ({ initialDocType = 'lab_report' }) => {
                         </FormControl>
 
                         <FormControl>
-                          <FormLabel fontSize="10.5px" color="gray.600" mb={0.5}>Tagline</FormLabel>
+                          <FormLabel fontSize="12px" color="gray.600" mb={0.5}>Tagline</FormLabel>
                           <Input
                             size="xs"
                             value={template.hospital_tagline || ''}
@@ -929,7 +930,7 @@ const DocumentTemplateStudio = ({ initialDocType = 'lab_report' }) => {
                         </FormControl>
 
                         <FormControl>
-                          <FormLabel fontSize="10.5px" color="gray.600" mb={0.5}>Address</FormLabel>
+                          <FormLabel fontSize="12px" color="gray.600" mb={0.5}>Address</FormLabel>
                           <Textarea
                             size="xs"
                             rows={2}
@@ -939,7 +940,7 @@ const DocumentTemplateStudio = ({ initialDocType = 'lab_report' }) => {
                         </FormControl>
 
                         <FormControl>
-                          <FormLabel fontSize="10.5px" color="gray.600" mb={0.5}>Contact / Email</FormLabel>
+                          <FormLabel fontSize="12px" color="gray.600" mb={0.5}>Contact / Email</FormLabel>
                           <Input
                             size="xs"
                             value={template.hospital_contact || ''}
@@ -950,7 +951,7 @@ const DocumentTemplateStudio = ({ initialDocType = 'lab_report' }) => {
                         <Divider />
 
                         <FormControl>
-                          <FormLabel fontSize="10.5px" color="gray.600" mb={0.5}>Footer Note</FormLabel>
+                          <FormLabel fontSize="12px" color="gray.600" mb={0.5}>Footer Note</FormLabel>
                           <Input
                             size="xs"
                             value={template.footer_text || ''}
@@ -959,7 +960,7 @@ const DocumentTemplateStudio = ({ initialDocType = 'lab_report' }) => {
                         </FormControl>
 
                         <FormControl>
-                          <FormLabel fontSize="10.5px" color="gray.600" mb={0.5}>Terms & Conditions</FormLabel>
+                          <FormLabel fontSize="12px" color="gray.600" mb={0.5}>Terms & Conditions</FormLabel>
                           <Textarea
                             size="xs"
                             rows={2}
@@ -970,7 +971,7 @@ const DocumentTemplateStudio = ({ initialDocType = 'lab_report' }) => {
                       </VStack>
                     )}
 
-                    <Box p={2.5} bg="blue.50" borderRadius="md" fontSize="11px" color="blue.800">
+                    <Box p={2.5} bg="blue.50" borderRadius="md" fontSize="12px" color="blue.800">
                       ℹ️ <strong>Note:</strong> Inside clinical data (test results, medicines, vitals, invoice lines) is 100% dynamic from patient records. Use this studio to customize your Letterhead Header, Multiple Logos, Watermarks, Page Sizes, and Footer.
                     </Box>
                   </VStack>
@@ -985,15 +986,15 @@ const DocumentTemplateStudio = ({ initialDocType = 'lab_report' }) => {
               {/* Canvas Header bar */}
               <Flex justify="space-between" align="center" px={4} py={2.5} bg="gray.50" borderBottom="1px solid" borderColor="gray.200">
                 <Flex align="center" gap={2}>
-                  <Badge colorScheme="blue" fontSize="10px">
+                  <Badge colorScheme="blue" fontSize="12px">
                     CANVA PRINT STUDIO
                   </Badge>
-                  <Text fontSize="11px" color="gray.500">
+                  <Text fontSize="12px" color="gray.500">
                     Drag and place logos, accreditation badges, watermark, and stamps freely
                   </Text>
                 </Flex>
                 {selectedElementId && (
-                  <Badge colorScheme="purple" fontSize="10px">
+                  <Badge colorScheme="purple" fontSize="12px">
                     Selected: {selectedElement?.type} (Drag with mouse to reposition)
                   </Badge>
                 )}

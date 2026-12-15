@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../utils/apiOrigin';
 import React, { useState, useEffect } from 'react';
 import {
   Box,
@@ -49,7 +50,7 @@ import { AddIcon, EditIcon, DeleteIcon, ChevronLeftIcon, ChevronRightIcon } from
 import axios from 'axios';
 import { useAuth } from '../../context/AuthContext';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:6100/api';
+const API_URL = import.meta.env.VITE_API_URL || `${API_ORIGIN}/api`;
 
 const ConsultancyMaster = () => {
   // State Management

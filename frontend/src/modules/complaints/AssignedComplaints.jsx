@@ -153,7 +153,7 @@ const AssignedComplaints = () => {
     <Box minH="100vh" bg="gray.50" py={8}>
       <Container maxW="1400px">
         <MotionBox
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
@@ -187,7 +187,7 @@ const AssignedComplaints = () => {
             ].map(({ label, value, color, icon }, idx) => (
               <MotionCard
                 key={label}
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.1 }}
                 whileHover={{ scale: 1.02 }}
@@ -195,7 +195,7 @@ const AssignedComplaints = () => {
                 p={4}
                 borderRadius="lg"
                 boxShadow="sm"
-                borderLeft="4px solid"
+                borderLeft="1px solid"
                 borderLeftColor={`${color}.400`}
               >
                 <Stat>
@@ -206,7 +206,7 @@ const AssignedComplaints = () => {
                   <StatNumber fontSize="2xl" color={`${color}.600`}>
                     {value}
                   </StatNumber>
-                  <StatHelpText fontSize="xs" mb={0}>
+                  <StatHelpText fontSize="sm" mb={0}>
                     complaints
                   </StatHelpText>
                 </Stat>
@@ -275,7 +275,7 @@ const AssignedComplaints = () => {
             </Flex>
           ) : filteredComplaints.length === 0 ? (
             <MotionBox
-              initial={{ opacity: 0 }}
+              initial={false}
               animate={{ opacity: 1 }}
               textAlign="center"
               py={12}
@@ -324,7 +324,7 @@ const AssignedComplaints = () => {
                         return (
                           <MotionTr
                             key={c.complaint_id}
-                            initial={{ opacity: 0, x: -20 }}
+                            initial={false}
                             animate={{ opacity: 1, x: 0 }}
                             exit={{ opacity: 0, x: 20 }}
                             transition={{ delay: index * 0.05 }}
@@ -333,7 +333,7 @@ const AssignedComplaints = () => {
                             bg={isOverdue ? "red.50" : "transparent"}
                           >
                             <Td>
-                              <Text fontFamily="mono" fontSize="xs" color="blue.700" fontWeight="semibold">
+                              <Text fontFamily="mono" fontSize="sm" color="blue.700" fontWeight="semibold">
                                 {c.complaint_number || `#${c.complaint_id}`}
                               </Text>
                               {isOverdue && (
@@ -394,7 +394,7 @@ const AssignedComplaints = () => {
                                 <Tooltip label={`${c.attachment_count} image(s)`}>
                                   <HStack spacing={1} color="blue.500" justify="center">
                                     <Icon as={FaPaperclip} boxSize={3} />
-                                    <Text fontSize="xs">{c.attachment_count}</Text>
+                                    <Text fontSize="sm">{c.attachment_count}</Text>
                                   </HStack>
                                 </Tooltip>
                               )}
@@ -511,9 +511,9 @@ const AssignedComplaints = () => {
 
       {/* Status Update Modal */}
       <Modal isOpen={statusModal.isOpen} onClose={statusModal.onClose} isCentered size="md">
-        <ModalOverlay backdropFilter="blur(10px)" />
+        <ModalOverlay />
         <ModalContent borderRadius="2xl">
-          <ModalHeader bgGradient="linear(to-r, green.600, blue.600)" color="white" borderTopRadius="2xl">
+          <ModalHeader bg="green.600" color="white" borderTopRadius="2xl">
             <HStack>
               <Icon as={FaCheckCircle} />
               <Text>Update Complaint Status</Text>
@@ -532,14 +532,14 @@ const AssignedComplaints = () => {
                   <Text fontSize="sm" fontWeight="semibold" mb={2}>Status Update</Text>
                   <Flex align="center" justify="space-between" p={3} bg="blue.50" borderRadius="lg">
                     <Box textAlign="center">
-                      <Text fontSize="xs" color="gray.600">Current</Text>
+                      <Text fontSize="sm" color="gray.600">Current</Text>
                       <Badge colorScheme={STATUS_COLOR[selected.status]} fontSize="sm" mt={1}>
                         {selected.status?.replace(/_/g, " ")}
                       </Badge>
                     </Box>
                     <Icon as={FaArrowRight} color="blue.500" />
                     <Box textAlign="center">
-                      <Text fontSize="xs" color="gray.600">Next</Text>
+                      <Text fontSize="sm" color="gray.600">Next</Text>
                       <Badge colorScheme={STATUS_COLOR[getNextStatus(selected.status)]} fontSize="sm" mt={1}>
                         {getNextStatus(selected.status)?.replace(/_/g, " ")}
                       </Badge>

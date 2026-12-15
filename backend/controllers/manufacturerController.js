@@ -74,7 +74,8 @@ export const updateManufacturer = async (req, res) => {
 export const deleteManufacturer = async (req, res) => {
     const { id } = req.params;
     try {
-        await pool.query('DELETE FROM manufacturer_master WHERE manufacturer_id=$1', [id]);
+        const r = await pool.query('DELETE FROM manufacturer_master WHERE manufacturer_id=$1', [id]);
+        if (!r.rowCount) return res.status(404).json({ msg: 'Manufacturer not found' });
         res.json({ msg: "Manufacturer deleted" });
     } catch (err) {
         console.error(err.message);

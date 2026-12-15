@@ -28,6 +28,7 @@ import CheckedInPatientsTab from "./CheckedInPatientsTab";
 import CheckInModal from "./CheckInModal";
 import OPDReceipt from "./Receipt";
 import { useAuth } from "../../context/AuthContext";
+import { autoPrintReceipt } from "../../utils/printing";
 
 const BaseURL = import.meta.env.VITE_API_URL;
 
@@ -267,7 +268,7 @@ const PatientCheckInPage = () => {
       qr_code_value: visit.qr_code_value || visit.visit_id,
       hospital_name: (user && user.hospital_name) || 'VGi Hospital',
       hospital_address: (user && user.hospital_address) || '123, Main Road, City - 600001',
-      hospital_phone: (user && user.hospital_phone) || '+91 1234567890',
+      hospital_phone: (user && user.hospital_phone) || '',
       hospital_email: (user && user.hospital_email) || 'info@vghospital.com',
       seq_number: visit.seq_number || null,
       flow_mode: visit.flow_mode || null,
@@ -436,6 +437,7 @@ const PatientCheckInPage = () => {
         total_amount: checkInData.consultation_price || 0,
         is_paid: !!checkInData.payment_mode,
         payment_mode: checkInData.payment_mode || null,
+        payments: checkInData.payments,
         payment_reference: checkInData.payment_reference || null,
         currency: checkInData.currency || "INR",
         invoice_items: invoice_items,
@@ -506,6 +508,9 @@ const PatientCheckInPage = () => {
       }
 
       var resData = result.data || {};
+      if (checkInData.payment_mode && resData.invoice && resData.invoice.id) {
+        autoPrintReceipt(resData.invoice.id, checkInData.payments || [{ mode: checkInData.payment_mode }]).catch(function (e) { toast({ title: "Receipt not printed: " + e.message, status: "warning", duration: 6000, isClosable: true }); });
+      }
       var seqNumber = resData.seq_number || (resData.visit && resData.visit.seq_number) || null;
       var formattedSeqNumber = seqNumber ? String(seqNumber).padStart(5, "0") : null;
       var visitId = resData.visit_id || (resData.visit && resData.visit.visit_id) || "N/A";
@@ -529,14 +534,14 @@ const PatientCheckInPage = () => {
         department: checkInData.department_name || (selectedDoctor && selectedDoctor.department) || "General",
         chief_complaint: checkInData.chief_complaint,
         total_amount: checkInData.consultation_price || 0,
-        payment_mode: checkInData.payment_mode || "cash",
+        payment_mode: checkInData.payments ? checkInData.payments.map(function (p) { return p.mode; }).join(" + ") : (checkInData.payment_mode || "cash"),
         invoice_number: resData.invoice?.number || resData.invoice_number || "N/A",
         qr_code_value: qrCodeVal,
         hospital_name: (user && user.hospital_name) || "VGi Hospital",
         hospital_address:
           (user && user.hospital_address) || "123, Main Road, City - 600001",
         hospital_phone:
-          (user && user.hospital_phone) || "+91 1234567890",
+          (user && user.hospital_phone) || "",
         hospital_email:
           (user && user.hospital_email) || "info@vghospital.com",
         seq_number: formattedSeqNumber,
@@ -615,7 +620,7 @@ const PatientCheckInPage = () => {
               OPD Check-in
             </Text>
           </Flex>
-          <Text fontSize="12px" color="#969696">
+          <Text fontSize="13px" color="var(--hx-muted)">
             Manage patient arrivals and check-ins
           </Text>
         </Box>
@@ -630,7 +635,7 @@ const PatientCheckInPage = () => {
             bg="#FFFFFF"
             border="1px solid #E5E5E5"
             color="#161616"
-            fontSize="12px"
+            fontSize="13px"
             fontWeight="600"
             leftIcon={<Settings2 size={14} />}
             _hover={{ bg: "#F5F5F7", borderColor: "#111111" }}
@@ -651,7 +656,7 @@ const PatientCheckInPage = () => {
             py="6px"
           >
             <Box w="6px" h="6px" borderRadius="50%" bg="#f59e0b" />
-            <Text fontSize="11px" color="#969696">
+            <Text fontSize="13px" color="var(--hx-muted)">
               Pending
             </Text>
             <Text fontSize="13px" fontWeight="600" color="#161616">
@@ -668,7 +673,7 @@ const PatientCheckInPage = () => {
             py="6px"
           >
             <Box w="6px" h="6px" borderRadius="50%" bg="#27ae60" />
-            <Text fontSize="11px" color="#969696">
+            <Text fontSize="13px" color="var(--hx-muted)">
               Active
             </Text>
             <Text fontSize="13px" fontWeight="600" color="#161616">
@@ -699,7 +704,7 @@ const PatientCheckInPage = () => {
               py="8px"
               fontSize="13px"
               fontWeight="600"
-              color="#969696"
+              color="#6B6B75"
               _selected={{
                 bg: "#111111",
                 color: "white",
@@ -725,7 +730,7 @@ const PatientCheckInPage = () => {
                     minH="16px"
                     align="center"
                   >
-                    <Text fontSize="10px" fontWeight="600" lineHeight="16px">
+                    <Text fontSize="13px" fontWeight="600" lineHeight="16px">
                       {pendingCheckIns.length}
                     </Text>
                   </Flex>
@@ -736,7 +741,7 @@ const PatientCheckInPage = () => {
               borderRadius="6px"
               px="14px"
               py="7px"
-              fontSize="12px"
+              fontSize="13px"
               fontWeight="500"
               color="#5f6b7a"
               _selected={{
@@ -764,7 +769,7 @@ const PatientCheckInPage = () => {
                     minH="16px"
                     align="center"
                   >
-                    <Text fontSize="10px" fontWeight="600" lineHeight="16px">
+                    <Text fontSize="13px" fontWeight="600" lineHeight="16px">
                       {activeVisits.length}
                     </Text>
                   </Flex>
@@ -813,13 +818,13 @@ const PatientCheckInPage = () => {
 
       {/* Hospital & Per-Doctor OP Flow Configuration Modal */}
       <Modal isOpen={isFlowOpen} onClose={onFlowClose} size="3xl" isCentered scrollBehavior="inside">
-        <ModalOverlay bg="blackAlpha.400" backdropFilter="blur(4px)" />
-        <ModalContent borderRadius="20px" border="1px solid #EFEFEF" boxShadow="xl">
+        <ModalOverlay bg="blackAlpha.400" />
+        <ModalContent borderRadius="12px" border="1px solid var(--hx-line-soft)" boxShadow="xl">
           <ModalHeader borderBottom="1px solid #EFEFEF" pb="14px">
             <Text fontSize="16px" fontWeight="700" color="#161616">
               OP Queue Flow Settings
             </Text>
-            <Text fontSize="12px" fontWeight="400" color="#969696" mt="2px">
+            <Text fontSize="13px" fontWeight="400" color="var(--hx-muted)" mt="2px">
               Configure whether patients pass through the Nurse vitals queue first or route directly to the Doctor queue.
             </Text>
           </ModalHeader>
@@ -828,18 +833,18 @@ const PatientCheckInPage = () => {
             {opFlowLoading && !opFlowConfig ? (
               <Flex py="40px" justify="center" align="center" gap="10px">
                 <Spinner size="sm" color="#111111" />
-                <Text fontSize="13px" color="#969696">Loading OP flow settings...</Text>
+                <Text fontSize="13px" color="#6B6B75">Loading OP flow settings...</Text>
               </Flex>
             ) : (
               <Box>
-                <Text fontSize="12px" fontWeight="700" color="#161616" mb="10px" textTransform="uppercase" letterSpacing="0.04em">
+                <Text fontSize="13px" fontWeight="700" color="var(--hx-ink)" mb="10px">
                   Hospital Default Routing
                 </Text>
                 <Flex gap="12px" mb="22px" direction={{ base: "column", md: "row" }}>
                   <Box
                     flex="1"
                     p="14px"
-                    borderRadius="16px"
+                    borderRadius="12px"
                     cursor="pointer"
                     border={
                       (opFlowConfig?.default_op_flow_mode || "nurse_then_doctor") === "nurse_then_doctor"
@@ -861,7 +866,7 @@ const PatientCheckInPage = () => {
                         Nurse First -&gt; Then Doctor
                       </Text>
                     </Flex>
-                    <Text fontSize="11.5px" color="#5F6B7A">
+                    <Text fontSize="13px" color="var(--hx-ink-2)">
                       Check-in generates a daily Nurse Queue number per doctor. Doctor Queue number is generated once the nurse finishes vitals &amp; examination.
                     </Text>
                   </Box>
@@ -869,7 +874,7 @@ const PatientCheckInPage = () => {
                   <Box
                     flex="1"
                     p="14px"
-                    borderRadius="16px"
+                    borderRadius="12px"
                     cursor="pointer"
                     border={
                       opFlowConfig?.default_op_flow_mode === "direct_to_doctor"
@@ -891,19 +896,19 @@ const PatientCheckInPage = () => {
                         Direct to Doctor
                       </Text>
                     </Flex>
-                    <Text fontSize="11.5px" color="#5F6B7A">
+                    <Text fontSize="13px" color="var(--hx-ink-2)">
                       Check-in skips the nurse gate and immediately generates a daily Doctor Queue number for consultation.
                     </Text>
                   </Box>
                 </Flex>
 
-                <Text fontSize="12px" fontWeight="700" color="#161616" mb="10px" textTransform="uppercase" letterSpacing="0.04em">
+                <Text fontSize="13px" fontWeight="700" color="var(--hx-ink)" mb="10px">
                   Per-Doctor Override
                 </Text>
-                <Box border="1px solid #EFEFEF" borderRadius="14px" overflow="hidden">
+                <Box border="1px solid var(--hx-line-soft)" borderRadius="12px" overflow="hidden">
                   {(opFlowConfig?.doctors || []).length === 0 ? (
                     <Box p="20px" textAlign="center">
-                      <Text fontSize="12px" color="#969696">No active doctors found for this hospital.</Text>
+                      <Text fontSize="13px" color="var(--hx-muted)">No active doctors found for this hospital.</Text>
                     </Box>
                   ) : (
                     (opFlowConfig?.doctors || []).map(function (doc, idx) {
@@ -923,8 +928,8 @@ const PatientCheckInPage = () => {
                             <Text fontSize="13px" fontWeight="600" color="#161616" noOfLines={1}>
                               Dr. {doc.first_name} {doc.last_name}
                             </Text>
-                            <Text fontSize="11px" color="#969696" noOfLines={1}>
-                              {doc.department || doc.specialization || "General"} • Active:{" "}
+                            <Text fontSize="13px" color="var(--hx-muted)" noOfLines={1}>
+                              {doc.department || doc.specialization || "General"}, Active:{" "}
                               <Text as="span" fontWeight="600" color="#161616">
                                 {doc.effective_mode === "direct_to_doctor" ? "Direct to Doctor" : "Nurse -> Doctor"}
                               </Text>
@@ -936,7 +941,7 @@ const PatientCheckInPage = () => {
                             borderRadius="999px"
                             bg="#FFFFFF"
                             borderColor="#E5E5E5"
-                            fontSize="12px"
+                            fontSize="13px"
                             fontWeight="600"
                             value={selectedMode}
                             isDisabled={savingFlowTarget === "doc-" + doc.employee_id}

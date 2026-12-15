@@ -331,7 +331,7 @@ const AddDepartment = () => {
         </Center>
       ) : (
         <Table variant="striped" colorScheme="gray">
-          <Thead bgGradient="linear(to-r, teal.500, blue.500)">
+          <Thead bg="teal.500">
             <Tr>
               <Th color="white">#</Th>
               <Th color="white">Department</Th>

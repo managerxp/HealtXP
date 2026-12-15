@@ -20,7 +20,7 @@ const STATUS_COLOR = {
 
 export default function AttendancePage() {
   const toast   = useToast();
-  const today   = new Date().toISOString().split("T")[0];
+  const today   = new Date().toLocaleDateString("en-CA");
   const [date,  setDate]       = useState(today);
   const [rows,  setRows]       = useState([]);
   const [loading, setLoading]  = useState(false);

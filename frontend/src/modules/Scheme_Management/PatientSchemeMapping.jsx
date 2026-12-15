@@ -535,7 +535,7 @@ const PatientSchemeMapping = () => {
                 borderColor="gray.200"
               >
                 <Text fontSize="sm" color="gray.600">
-                  Page {currentPage} of {totalPages} • Showing{" "}
+                  Page {currentPage} of {totalPages}, Showing{" "}
                   {paginatedMappings.length} mappings
                 </Text>
                 <HStack spacing={2}>

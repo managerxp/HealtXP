@@ -41,7 +41,7 @@ export const getEquipmentNameById = async (req, res) => {
         en.updated_by,
         en.updated_at,
         ec.category_id, 
-        ec.category_name
+        ec.name AS category_name
       FROM equipment_name_master en
       LEFT JOIN category_master ec ON en.category_id = ec.category_id
       WHERE en.equipment_name_id = $1
@@ -92,6 +92,7 @@ export const updateEquipmentName = async (req, res) => {
       RETURNING *
     `;
     const result = await pool.query(query, [equipment_name, prefix, category_id, updated_by, id]);
+    if (!result.rowCount) return res.status(404).json({ message: "Equipment name not found" });
     res.status(200).json({
       message: "✅ Equipment Name updated successfully",
       equipmentName: result.rows[0],
@@ -112,6 +113,7 @@ export const deleteEquipmentName = async (req, res) => {
       RETURNING *
     `;
     const result = await pool.query(query, [id]);
+    if (!result.rowCount) return res.status(404).json({ message: "Equipment name not found" });
     res.status(200).json({
       message: "🗑️ Equipment Name deleted successfully",
       equipmentName: result.rows[0],

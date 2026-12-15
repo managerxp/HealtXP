@@ -1,3 +1,4 @@
+import { API_ORIGIN } from "../utils/apiOrigin";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import {
@@ -26,11 +27,11 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
-import healthxpLogo from "../assets/healthxp.png";
+import healthxpLogo from "../assets/logo/healthxp-mark-light.svg";
 
 const API_BASE =
   import.meta.env.VITE_API_URL ||
-  (import.meta.env.VITE_API_BASE_URL || "http://localhost:6100") + "/api";
+  (import.meta.env.VITE_API_BASE_URL || API_ORIGIN) + "/api";
 
 export default function SelectPlan() {
   const { user, logout, refreshUser } = useAuth();
@@ -242,7 +243,7 @@ export default function SelectPlan() {
               <Text fontSize="16px" fontWeight="700" color="#161616">
                 HealthXP Subscription
               </Text>
-              <Text fontSize="12px" color="#969696">
+              <Text fontSize="12px" color="#6B6B75">
                 {hospitalName ? `Hospital: ${hospitalName}` : "Select your workspace plan"}
               </Text>
             </Box>
@@ -295,11 +296,11 @@ export default function SelectPlan() {
           <Flex justify="space-between" align="center" wrap="wrap" gap="16px">
             <Box maxW="660px">
               <HStack spacing="8px" mb="10px">
-                <Badge bg="#A6E89B" color="#161616" borderRadius="full" px="10px" py="2px" fontSize="11px" fontWeight="700">
+                <Badge bg="#A6E89B" color="#161616" borderRadius="full" px="10px" py="2px" fontSize="12px" fontWeight="700">
                   {isOnboarding ? "New Hospital Onboarding" : "Plan Selection Required"}
                 </Badge>
                 {eligibility?.has_used_free_trial && (
-                  <Badge bg="rgba(255,255,255,0.14)" color="#FFFFFF" borderRadius="full" px="10px" py="2px" fontSize="11px">
+                  <Badge bg="rgba(255,255,255,0.14)" color="#FFFFFF" borderRadius="full" px="10px" py="2px" fontSize="12px">
                     Free Trial Already Claimed
                   </Badge>
                 )}
@@ -316,13 +317,13 @@ export default function SelectPlan() {
 
             {activeSub && (
               <Box bg="rgba(255,255,255,0.08)" borderRadius="18px" p="14px 18px" border="1px solid rgba(255,255,255,0.14)">
-                <Text fontSize="11px" color="rgba(255,255,255,0.65)" textTransform="uppercase">
+                <Text fontSize="12px" color="rgba(255,255,255,0.65)">
                   Current Active Plan
                 </Text>
                 <Text fontSize="15px" fontWeight="700" mt="2px">
                   {activeSub.plan_name}
                 </Text>
-                <Text fontSize="11.5px" color="#A6E89B" mt="2px">
+                <Text fontSize="12px" color="#A6E89B" mt="2px">
                   Valid until {new Date(activeSub.ends_at).toLocaleDateString()}
                 </Text>
               </Box>
@@ -334,7 +335,7 @@ export default function SelectPlan() {
         {loading ? (
           <Flex py="80px" justify="center" align="center" gap="12px" bg="white" borderRadius="24px">
             <Spinner size="md" color="#111111" />
-            <Text fontSize="14px" color="#969696">Loading available plans...</Text>
+            <Text fontSize="14px" color="#6B6B75">Loading available plans...</Text>
           </Flex>
         ) : plans.length === 0 ? (
           <Alert status="warning" borderRadius="18px">
@@ -383,18 +384,18 @@ export default function SelectPlan() {
                         </Flex>
 
                         {trialBlocked ? (
-                          <Badge bg="#FEF2F2" color="#DC2626" borderRadius="full" px="10px" py="3px" fontSize="11px">
+                          <Badge bg="#FEF2F2" color="#B91C1C" borderRadius="full" px="10px" py="3px" fontSize="12px">
                             <HStack spacing="4px">
                               <Ban size={11} />
                               <span>Already Claimed</span>
                             </HStack>
                           </Badge>
                         ) : isSelected ? (
-                          <Badge bg="#111111" color="#FFFFFF" borderRadius="full" px="10px" py="3px" fontSize="11px">
+                          <Badge bg="#111111" color="#FFFFFF" borderRadius="full" px="10px" py="3px" fontSize="12px">
                             Selected Plan
                           </Badge>
                         ) : isTrial ? (
-                          <Badge bg="#A6E89B" color="#161616" borderRadius="full" px="10px" py="3px" fontSize="11px">
+                          <Badge bg="#A6E89B" color="#161616" borderRadius="full" px="10px" py="3px" fontSize="12px">
                             14 Days Free
                           </Badge>
                         ) : null}
@@ -415,7 +416,7 @@ export default function SelectPlan() {
                             ? "Free"
                             : `${plan.currency || "INR"} ${Number(plan.price).toLocaleString()}`}
                         </Text>
-                        <Text fontSize="13px" color="#969696" fontWeight="600">
+                        <Text fontSize="13px" color="#6B6B75" fontWeight="600">
                           / {plan.duration_days} days
                         </Text>
                       </Flex>
@@ -492,7 +493,7 @@ export default function SelectPlan() {
                       ? `Selected: ${selectedPlan.plan_name} (${selectedPlan.duration_days} days)`
                       : "Select a plan above to continue"}
                   </Text>
-                  <Text fontSize="12px" color="#969696">
+                  <Text fontSize="12px" color="#6B6B75">
                     {canUseFreeTrial
                       ? "Only one active subscription at a time. Free trial can be claimed once per hospital."
                       : "One-time free trial rule is active for this hospital."}

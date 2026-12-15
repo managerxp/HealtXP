@@ -108,8 +108,8 @@ export default function DoctorDashboard() {
       render: (row) => (
         <div>
           <div style={{ fontWeight: 700, color: "#161616" }}>{row.patient_name || "Unnamed"}</div>
-          <div style={{ fontSize: "11.5px", color: "#969696" }}>
-            UMR: {row.umr_no || "—"} · Visit #{row.visit_id}
+          <div style={{ fontSize: "13px", color: "var(--hx-muted)" }}>
+            UMR: {row.umr_no || "—"}, Visit #{row.visit_id}
           </div>
         </div>
       ),
@@ -173,7 +173,7 @@ export default function DoctorDashboard() {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(210px, 100%), 1fr))",
             gap: "16px",
           }}
         >
@@ -209,7 +209,7 @@ export default function DoctorDashboard() {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))",
             gap: "16px",
           }}
         >
@@ -290,13 +290,13 @@ export default function DoctorDashboard() {
                     justifyContent: "space-between",
                     gap: "10px",
                     padding: "10px 12px",
-                    borderRadius: "16px",
+                    borderRadius: "12px",
                     background: "#F7F7F9",
                   }}
                 >
                   <div style={{ minWidth: 0 }}>
                     <div style={{ fontSize: "13px", fontWeight: 700, color: "#161616" }}>{name}</div>
-                    <div style={{ fontSize: "11.5px", color: "#969696" }}>
+                    <div style={{ fontSize: "13px", color: "var(--hx-muted)" }}>
                       {a.doctor?.specialization || "Consultation"}
                     </div>
                   </div>
@@ -322,10 +322,10 @@ export default function DoctorDashboard() {
           <div
             style={{
               padding: "16px",
-              borderRadius: "16px",
+              borderRadius: "12px",
               background: "#F7F7F9",
-              fontSize: "12.5px",
-              color: "#969696",
+              fontSize: "14px",
+              color: "#6B6B75",
               textAlign: "center",
             }}
           >

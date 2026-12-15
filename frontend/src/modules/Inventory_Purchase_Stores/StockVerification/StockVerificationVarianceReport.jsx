@@ -153,7 +153,7 @@ const StockVerificationVarianceReport = () => {
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `variance-report-${new Date().toISOString().slice(0, 10)}.csv`;
+        a.download = `variance-report-${new Date().toLocaleDateString("en-CA")}.csv`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -257,7 +257,7 @@ const StockVerificationVarianceReport = () => {
                                 px={8}
                                 py={6}
                                 _hover={{
-                                    transform: "translateY(-1px)",
+                                    
                                     boxShadow: "lg",
                                 }}
                                 transition="all 0.2s"

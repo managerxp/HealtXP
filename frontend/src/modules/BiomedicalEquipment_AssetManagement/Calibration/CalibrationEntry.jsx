@@ -224,7 +224,7 @@ const {user} = useAuth();
   };
 
   /* ================= RENDER ================= */
-  const today = new Date().toISOString().split('T')[0];
+  const today = new Date().toLocaleDateString("en-CA");
 
   // Get current selected value for react-select
   const getSelectedOption = () => {
@@ -331,15 +331,15 @@ const {user} = useAuth();
                     <CardBody py={3}>
                       <Grid templateColumns={{ base: "1fr", md: "repeat(3, 1fr)" }} gap={3}>
                         <VStack align="start" spacing={1}>
-                          <Text fontSize="xs" color="gray.600">Asset Name</Text>
+                          <Text fontSize="sm" color="gray.600">Asset Name</Text>
                           <Text fontWeight="500">{selectedAsset.asset_name}</Text>
                         </VStack>
                         <VStack align="start" spacing={1}>
-                          <Text fontSize="xs" color="gray.600">Asset Code</Text>
+                          <Text fontSize="sm" color="gray.600">Asset Code</Text>
                           <Text fontWeight="500">{selectedAsset.asset_code}</Text>
                         </VStack>
                         <VStack align="start" spacing={1}>
-                          <Text fontSize="xs" color="gray.600">Category</Text>
+                          <Text fontSize="sm" color="gray.600">Category</Text>
                           <Text fontWeight="500">{selectedAsset.category_name}</Text>
                         </VStack>
                       </Grid>

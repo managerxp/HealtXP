@@ -501,7 +501,7 @@ const DrugIssueForm = () => {
 
         {/* Summary Cards */}
         <SimpleGrid columns={{ base: 1, md: 4 }} spacing={4} mb={6}>
-          <Card bg="blue.50" borderLeft="4px solid" borderColor="blue.400">
+          <Card bg="blue.50" borderLeft="1px solid" borderColor="blue.400">
             <CardBody>
               <Stat>
                 <StatLabel>Patient</StatLabel>
@@ -511,7 +511,7 @@ const DrugIssueForm = () => {
             </CardBody>
           </Card>
           
-          <Card bg="green.50" borderLeft="4px solid" borderColor="green.400">
+          <Card bg="green.50" borderLeft="1px solid" borderColor="green.400">
             <CardBody>
               <Stat>
                 <StatLabel>Total Amount</StatLabel>
@@ -525,7 +525,7 @@ const DrugIssueForm = () => {
             </CardBody>
           </Card>
           
-          <Card bg="yellow.50" borderLeft="4px solid" borderColor="yellow.400">
+          <Card bg="yellow.50" borderLeft="1px solid" borderColor="yellow.400">
             <CardBody>
               <Stat>
                 <StatLabel>Medications</StatLabel>
@@ -539,7 +539,7 @@ const DrugIssueForm = () => {
             </CardBody>
           </Card>
 
-          <Card bg="purple.50" borderLeft="4px solid" borderColor="purple.400">
+          <Card bg="purple.50" borderLeft="1px solid" borderColor="purple.400">
             <CardBody>
               <Stat>
                 <StatLabel>Payment Status</StatLabel>

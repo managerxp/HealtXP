@@ -234,7 +234,7 @@ const EditInvestigationPage = () => {
                 Edit Investigation Order
               </Heading>
               <Text color="gray.600">
-                Order #{order.order_id} • {order.patient_name}
+                Order #{order.order_id}, {order.patient_name}
               </Text>
             </VStack>
           </HStack>

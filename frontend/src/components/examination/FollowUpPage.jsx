@@ -168,7 +168,7 @@ const CreateFollowUpPage = () => {
       return;
     }
 
-    const currentDate = new Date().toISOString().split('T')[0];
+    const currentDate = new Date().toLocaleDateString("en-CA");
     if (new Date(formData.follow_up_date) < new Date(currentDate)) {
       toast({
         title: 'Error',
@@ -256,7 +256,7 @@ const CreateFollowUpPage = () => {
       return;
     }
 
-    const currentDate = new Date().toISOString().split('T')[0];
+    const currentDate = new Date().toLocaleDateString("en-CA");
     if (new Date(formData.follow_up_date) < new Date(currentDate)) {
       toast({
         title: 'Error',
@@ -429,9 +429,9 @@ const CreateFollowUpPage = () => {
                     <VStack spacing={1} textAlign="center">
                       <Heading size="md">{patientData.patient_name}</Heading>
                       <Text color="gray.600" fontSize="sm">
-                        {patientData.patient_age} years • {patientData.patient_gender}
+                        {patientData.patient_age} years, {patientData.patient_gender}
                       </Text>
-                      <Badge colorScheme="purple" variant="subtle" fontSize="xs">
+                      <Badge colorScheme="purple" variant="subtle" fontSize="sm">
                         Case #{patientData.casesheet_id}
                       </Badge>
                     </VStack>
@@ -488,13 +488,13 @@ const CreateFollowUpPage = () => {
                   <VStack spacing={4}>
                     <SimpleGrid columns={2} spacing={4} width="full">
                       <Stat>
-                        <StatLabel fontSize="xs">Total Follow-ups</StatLabel>
+                        <StatLabel fontSize="sm">Total Follow-ups</StatLabel>
                         <StatNumber fontSize="lg" color="purple.500">
                           {followUpHistory.length}
                         </StatNumber>
                       </Stat>
                       <Stat>
-                        <StatLabel fontSize="xs">Pending</StatLabel>
+                        <StatLabel fontSize="sm">Pending</StatLabel>
                         <StatNumber fontSize="lg" color="orange.500">
                           {pendingFollowUps.length}
                         </StatNumber>
@@ -557,7 +557,7 @@ const CreateFollowUpPage = () => {
                             type="date"
                             value={formData.follow_up_date}
                             onChange={(e) => handleInputChange('follow_up_date', e.target.value)}
-                            min={new Date().toISOString().split('T')[0]}
+                            min={new Date().toLocaleDateString("en-CA")}
                             size="lg"
                             bg="white"
                             borderColor="gray.300"
@@ -725,7 +725,7 @@ const CreateFollowUpPage = () => {
                   type="date"
                   value={formData.follow_up_date}
                   onChange={(e) => handleInputChange('follow_up_date', e.target.value)}
-                  min={new Date().toISOString().split('T')[0]}
+                  min={new Date().toLocaleDateString("en-CA")}
                   size="lg"
                 />
               </FormControl>

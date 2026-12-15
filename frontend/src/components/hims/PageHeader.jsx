@@ -21,33 +21,20 @@ export default function PageHeader({
       }}
     >
       <div style={{ minWidth: 0 }}>
-        {eyebrow && (
-          <div
-            style={{
-              fontSize: "11.5px",
-              fontWeight: 600,
-              color: "#969696",
-              marginBottom: "4px",
-              letterSpacing: "0.02em",
-            }}
-          >
-            {eyebrow}
-          </div>
-        )}
+        {/* eyebrow is accepted but not shown: the top bar already carries the breadcrumb */}
         <h1
           style={{
             margin: 0,
             fontSize: "clamp(22px, 2.1vw, 28px)",
             fontWeight: 700,
-            letterSpacing: "-0.035em",
             lineHeight: 1.2,
             color: "#161616",
           }}
         >
           {greetingPrefix ? (
             <>
-              <span style={{ fontWeight: 500 }}>{greetingPrefix} </span>
-              <span>{greetingName}</span>
+              {greetingPrefix}{" "}
+              {greetingName}
             </>
           ) : (
             title
@@ -57,8 +44,8 @@ export default function PageHeader({
           <p
             style={{
               margin: "5px 0 0",
-              fontSize: "13px",
-              color: "#969696",
+              fontSize: "var(--hx-text-sm)",
+              color: "#6B6B75",
             }}
           >
             {subtitle}

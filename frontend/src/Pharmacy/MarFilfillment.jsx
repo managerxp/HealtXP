@@ -248,14 +248,14 @@ const MarList = () => {
                         <Text fontSize="sm">
                           {record.administered_by_name}
                         </Text>
-                        <Text fontSize="xs" color="gray.500">
+                        <Text fontSize="sm" color="gray.500">
                           {record.administered_by_designation}
                         </Text>
                       </Td>
                       <Td>
                         <VStack align="start" spacing={0}>
                           <Text fontSize="sm">{formatDate(record.start_date)}</Text>
-                          <Text fontSize="xs" color="gray.500">
+                          <Text fontSize="sm" color="gray.500">
                             {new Date(record.start_date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                           </Text>
                         </VStack>
@@ -270,7 +270,7 @@ const MarList = () => {
                           </HStack>
                           {record.medication_details && record.medication_details.length > 0 && (
                             <Box>
-                              <Text fontSize="xs" color="gray.600" noOfLines={1}>
+                              <Text fontSize="sm" color="gray.600" noOfLines={1}>
                                 {record.medication_details.map(m => m.name).join(', ')}
                               </Text>
                             </Box>

@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../utils/apiOrigin';
 import "../OPD/outpatient.css";
 import React, { useState, useEffect, useRef } from 'react';
 import {
@@ -22,12 +23,12 @@ import QRCodeScanner from '../../components/QRCodeScanner'
 import DocumentPrintModal from '../Customization/DocumentPrintModal';
 
 const BaseUrl = import.meta.env.VITE_API_URL;
-const UploadBaseUrl = (BaseUrl || 'http://localhost:6100/api').replace(/\/api\/?$/, '');
+const UploadBaseUrl = (BaseUrl || `${API_ORIGIN}/api`).replace(/\/api\/?$/, '');
 
 // Helper functions for flat badge colors
 const getStatusColors = (resultStatus) => {
   if (resultStatus === 'normal') return { bg: '#f0fdf4', color: '#166534' };
-  if (resultStatus === 'abnormal') return { bg: '#fef2f2', color: '#dc2626' };
+  if (resultStatus === 'abnormal') return { bg: '#fef2f2', color: '#B91C1C' };
   return { bg: '#f5f7fa', color: '#5f6b7a' };
 };
 
@@ -187,7 +188,7 @@ const LabVerifiedInterpretationsPage = () => {
       <Flex justify="center" align="center" minH="100vh" bg="#F1F1F1">
         <VStack spacing={4}>
           <Spinner size="xl" color="#111111" thickness="4px" />
-          <Text color="#969696" fontSize="12px">Loading verified interpretations...</Text>
+          <Text color="#6B6B75" fontSize="12px">Loading verified interpretations...</Text>
         </VStack>
       </Flex>
     );
@@ -212,7 +213,7 @@ const LabVerifiedInterpretationsPage = () => {
                 <Box bg="#F0EEFE" p="8px" borderRadius="6px"><FaFlask size={16} color="#111111" /></Box>
                 <Heading as="h1" fontSize="18px" fontWeight="600" color="#161616">Verified Lab Reports</Heading>
               </Flex>
-              <Text fontSize="12px" color="#969696">View and print verified laboratory test reports</Text>
+              <Text fontSize="12px" color="#6B6B75">View and print verified laboratory test reports</Text>
             </Box>
             <Flex bg="#f0fdf4" borderRadius="6px" px="10px" py="6px" align="center">
               <Text fontSize="12px" fontWeight="600" color="#166534">{filteredInterpretations.length} Reports</Text>
@@ -222,23 +223,23 @@ const LabVerifiedInterpretationsPage = () => {
           {/* Stats */}
           <SimpleGrid columns={{ base: 1, md: 4 }} spacing="12px" mb="8px">
             <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #111111" borderRadius="8px" p="14px">
-              <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Total Reports</Text>
+              <Text fontSize="12px" color="#6B6B75" fontWeight="600">Total Reports</Text>
               <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{interpretations.length}</Text>
             </Box>
             <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #166534" borderRadius="8px" p="14px">
-              <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Normal Results</Text>
+              <Text fontSize="12px" color="#6B6B75" fontWeight="600">Normal Results</Text>
               <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">
                 {interpretations.filter(r => r.interpretation_data && Object.values(r.interpretation_data).every(p => p.result === 'normal')).length}
               </Text>
             </Box>
-            <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #dc2626" borderRadius="8px" p="14px">
-              <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">With Abnormal</Text>
+            <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #B91C1C" borderRadius="8px" p="14px">
+              <Text fontSize="12px" color="#6B6B75" fontWeight="600">With Abnormal</Text>
               <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">
                 {interpretations.filter(r => r.interpretation_data && Object.values(r.interpretation_data).some(p => p.result === 'abnormal')).length}
               </Text>
             </Box>
             <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #4A3FD1" borderRadius="8px" p="14px">
-              <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Patients</Text>
+              <Text fontSize="12px" color="#6B6B75" fontWeight="600">Patients</Text>
               <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{new Set(interpretations.map(r => r.patient_id)).size}</Text>
             </Box>
           </SimpleGrid>
@@ -267,7 +268,7 @@ const LabVerifiedInterpretationsPage = () => {
                   onClick={() => setSearchTerm('')}
                   _hover={{ bg: "#d0d5dd" }}
                 >
-                  <Text fontSize="10px" color="#5f6b7a" fontWeight="500">Clear</Text>
+                  <Text fontSize="12px" color="#5f6b7a" fontWeight="500">Clear</Text>
                 </Flex>
               )}
               <Tooltip label="Scan QR Code to search" placement="top">
@@ -293,8 +294,8 @@ const LabVerifiedInterpretationsPage = () => {
             {filteredInterpretations.length === 0 ? (
               <Flex justify="center" align="center" h="250px" flexDirection="column">
                 <FiFileText size={24} color="#b0b8c4" />
-                <Text fontSize="13px" color="#969696" fontWeight="500" mt="8px">No verified reports found</Text>
-                <Text fontSize="11px" color="#b0b8c4">All verified interpretations will appear here</Text>
+                <Text fontSize="13px" color="#6B6B75" fontWeight="500" mt="8px">No verified reports found</Text>
+                <Text fontSize="12px" color="#b0b8c4">All verified interpretations will appear here</Text>
               </Flex>
             ) : (
               <>
@@ -302,13 +303,13 @@ const LabVerifiedInterpretationsPage = () => {
                   <Table variant="simple" size="sm">
                     <Thead bg="#fafbfc">
                       <Tr>
-                        <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Report ID</Th>
-                        <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Patient</Th>
-                        <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">UMR/Visit</Th>
-                        <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Test</Th>
-                        <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Status</Th>
-                        <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Verified Date</Th>
-                        <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="right">Action</Th>
+                        <Th fontSize="12px" fontWeight="600" color="#6B6B75" borderBottom="1px solid #EFEFEF">Report ID</Th>
+                        <Th fontSize="12px" fontWeight="600" color="#6B6B75" borderBottom="1px solid #EFEFEF">Patient</Th>
+                        <Th fontSize="12px" fontWeight="600" color="#6B6B75" borderBottom="1px solid #EFEFEF">UMR/Visit</Th>
+                        <Th fontSize="12px" fontWeight="600" color="#6B6B75" borderBottom="1px solid #EFEFEF">Test</Th>
+                        <Th fontSize="12px" fontWeight="600" color="#6B6B75" borderBottom="1px solid #EFEFEF">Status</Th>
+                        <Th fontSize="12px" fontWeight="600" color="#6B6B75" borderBottom="1px solid #EFEFEF">Verified Date</Th>
+                        <Th fontSize="12px" fontWeight="600" color="#6B6B75" borderBottom="1px solid #EFEFEF" textAlign="right">Action</Th>
                       </Tr>
                     </Thead>
                     <Tbody>
@@ -319,26 +320,26 @@ const LabVerifiedInterpretationsPage = () => {
                             <Td fontSize="12px" fontWeight="600" color="#161616">#{item.interpretation_id}</Td>
                             <Td>
                               <Text fontSize="12px" color="#161616">{item.patient_first_name} {item.patient_last_name}</Text>
-                              <Text fontSize="11px" color="#b0b8c4">ID: {item.patient_id} • {calculateAge(item.date_of_birth)}y</Text>
+                              <Text fontSize="12px" color="#b0b8c4">ID: {item.patient_id} • {calculateAge(item.date_of_birth)}y</Text>
                             </Td>
                             <Td>
                               <VStack align="start" spacing="4px">
-                                <Flex bg="#f5f3ff" borderRadius="4px" px="6px" py="1px"><Text fontSize="10px" fontWeight="500" color="#4A3FD1">UMR: {item.umr_no || 'N/A'}</Text></Flex>
-                                <Flex bg="#f0fdf4" borderRadius="4px" px="6px" py="1px"><Text fontSize="10px" fontWeight="500" color="#166534">Visit: {item.visit_id || 'N/A'}</Text></Flex>
+                                <Flex bg="#f5f3ff" borderRadius="4px" px="6px" py="1px"><Text fontSize="12px" fontWeight="500" color="#4A3FD1">UMR: {item.umr_no || 'N/A'}</Text></Flex>
+                                <Flex bg="#f0fdf4" borderRadius="4px" px="6px" py="1px"><Text fontSize="12px" fontWeight="500" color="#166534">Visit: {item.visit_id || 'N/A'}</Text></Flex>
                               </VStack>
                             </Td>
                             <Td>
                               <Text fontSize="12px" color="#161616">{item.test_name}</Text>
-                              <Text fontSize="11px" color="#b0b8c4">Result #{item.result_id}</Text>
+                              <Text fontSize="12px" color="#b0b8c4">Result #{item.result_id}</Text>
                             </Td>
                             <Td>
                               <Flex bg={hasAbnormal ? "#fef2f2" : "#f0fdf4"} borderRadius="4px" px="6px" py="2px" display="inline-flex">
-                                <Text fontSize="11px" fontWeight="500" color={hasAbnormal ? "#dc2626" : "#166534"}>{hasAbnormal ? 'Abnormal' : 'Normal'}</Text>
+                                <Text fontSize="12px" fontWeight="500" color={hasAbnormal ? "#B91C1C" : "#166534"}>{hasAbnormal ? 'Abnormal' : 'Normal'}</Text>
                               </Flex>
                             </Td>
                             <Td fontSize="12px" color="#5f6b7a">{formatDate(item.verification_date)}</Td>
                             <Td textAlign="right">
-                              <Button leftIcon={<FiEye size={10} />} size="sm" h="28px" px="10px" bg="#111111" color="white" borderRadius="6px" fontSize="11px" fontWeight="500" _hover={{ bg: "#262629" }} onClick={() => handleViewReport(item)}>View Report</Button>
+                              <Button leftIcon={<FiEye size={10} />} size="sm" h="28px" px="10px" bg="#111111" color="white" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#262629" }} onClick={() => handleViewReport(item)}>View Report</Button>
                             </Td>
                           </Tr>
                         );
@@ -350,7 +351,7 @@ const LabVerifiedInterpretationsPage = () => {
                 {totalPages > 1 && (
                   <Flex justify="center" align="center" p="12px" borderTop="1px solid #EFEFEF">
                     <HStack spacing="4px">
-                      <Button size="sm" h="30px" px="10px" variant="outline" borderColor="#EFEFEF" color="#5f6b7a" borderRadius="6px" fontSize="11px" _hover={{ bg: "#F1F1F1" }} isDisabled={currentPage === 1} onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}>Previous</Button>
+                      <Button size="sm" h="30px" px="10px" variant="outline" borderColor="#EFEFEF" color="#5f6b7a" borderRadius="6px" fontSize="12px" _hover={{ bg: "#F1F1F1" }} isDisabled={currentPage === 1} onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}>Previous</Button>
                       {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
                         let pageNum = i + 1;
                         if (totalPages > 5 && currentPage > 3) {
@@ -358,10 +359,10 @@ const LabVerifiedInterpretationsPage = () => {
                           if (pageNum > totalPages) pageNum = totalPages - 4 + i;
                         }
                         return (
-                          <Button key={pageNum} size="sm" h="30px" minW="30px" px="10px" variant={currentPage === pageNum ? "solid" : "outline"} bg={currentPage === pageNum ? "#111111" : "white"} color={currentPage === pageNum ? "white" : "#5f6b7a"} borderColor={currentPage === pageNum ? "#111111" : "#EFEFEF"} borderRadius="6px" fontSize="11px" _hover={currentPage === pageNum ? { bg: "#262629" } : { bg: "#F1F1F1" }} onClick={() => setCurrentPage(pageNum)}>{pageNum}</Button>
+                          <Button key={pageNum} size="sm" h="30px" minW="30px" px="10px" variant={currentPage === pageNum ? "solid" : "outline"} bg={currentPage === pageNum ? "#111111" : "white"} color={currentPage === pageNum ? "white" : "#5f6b7a"} borderColor={currentPage === pageNum ? "#111111" : "#EFEFEF"} borderRadius="6px" fontSize="12px" _hover={currentPage === pageNum ? { bg: "#262629" } : { bg: "#F1F1F1" }} onClick={() => setCurrentPage(pageNum)}>{pageNum}</Button>
                         );
                       })}
-                      <Button size="sm" h="30px" px="10px" variant="outline" borderColor="#EFEFEF" color="#5f6b7a" borderRadius="6px" fontSize="11px" _hover={{ bg: "#F1F1F1" }} isDisabled={currentPage === totalPages} onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}>Next</Button>
+                      <Button size="sm" h="30px" px="10px" variant="outline" borderColor="#EFEFEF" color="#5f6b7a" borderRadius="6px" fontSize="12px" _hover={{ bg: "#F1F1F1" }} isDisabled={currentPage === totalPages} onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}>Next</Button>
                     </HStack>
                   </Flex>
                 )}
@@ -389,7 +390,7 @@ const LabVerifiedInterpretationsPage = () => {
               visit_id: selectedInterpretation.visit_id || 'N/A',
               age: calculateAge(selectedInterpretation.date_of_birth),
               gender: selectedInterpretation.patient_gender || 'N/A',
-              ref_by: selectedInterpretation.doctor_name || 'Attending Physician',
+              ref_by: selectedInterpretation.doctor_name || '',
             },
             parameters: Object.entries(selectedInterpretation.interpretation_data || {}).map(([paramName, d]) => {
               const rangeData = selectedInterpretation.ranges_data?.[paramName];
@@ -398,7 +399,7 @@ const LabVerifiedInterpretationsPage = () => {
                 result: d.value || '-',
                 unit: rangeData?.unit || '-',
                 ref_range: rangeData ? `${rangeData.min} - ${rangeData.max}` : '-',
-                status: d.result || 'normal',
+                status: d.result || '',
                 interpretation: d.interpretation || '',
                 recommendation: d.recommendation || '',
               };
@@ -408,11 +409,11 @@ const LabVerifiedInterpretationsPage = () => {
                 .filter(([_, d]) => d.interpretation)
                 .map(([k, d]) => `${k}: ${d.interpretation}`)
                 .join('; ')
-            ) || 'Laboratory test findings verified. Clinical correlation recommended.',
+            ) || '',
             verified_by: selectedInterpretation.verified_by_first_name 
               ? `${selectedInterpretation.verified_by_first_name.startsWith('Dr.') ? '' : 'Dr. '}${selectedInterpretation.verified_by_first_name} ${selectedInterpretation.verified_by_last_name || ''}`.trim()
-              : (selectedInterpretation.verified_by_name || 'Dr. Rajesh K. Varma'),
-            verified_by_designation: selectedInterpretation.verified_by_designation || selectedInterpretation.designation || 'Consultant Pathologist & Lab Director',
+              : (selectedInterpretation.verified_by_name || ''),
+            verified_by_designation: selectedInterpretation.verified_by_designation || selectedInterpretation.designation || '',
             signature_url: selectedInterpretation.verfication_authority_signature || selectedInterpretation.verified_by_signature || selectedInterpretation.signature_url || '',
           }}
         />

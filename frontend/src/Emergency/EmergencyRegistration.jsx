@@ -103,9 +103,9 @@ const EmergencyRegistration = () => {
         setRegistrations(data.data);
         
         // Calculate stats
-        const today = new Date().toISOString().split('T')[0];
+        const today = new Date().toLocaleDateString("en-CA");
         const todayRegistrations = data.data.filter(reg => 
-          new Date(reg.created_at).toISOString().split('T')[0] === today
+          new Date(reg.created_at).toLocaleDateString("en-CA") === today
         );
         
         setStats({
@@ -676,7 +676,7 @@ const EmergencyRegistration = () => {
                   <Box>
                     <Text color="gray.600" fontSize="sm" mb={1}>Age & Gender</Text>
                     <Text fontWeight="medium" color="gray.800">
-                      {selectedRegistration.age ? `${selectedRegistration.age} years` : 'Unknown'} • {selectedRegistration.gender || 'Unknown'}
+                      {selectedRegistration.age ? `${selectedRegistration.age} years` : 'Unknown'}, {selectedRegistration.gender || 'Unknown'}
                     </Text>
                   </Box>
                   <Box>

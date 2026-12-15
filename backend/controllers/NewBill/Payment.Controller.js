@@ -3,6 +3,7 @@ import {
   postPatientInvoiceVoucher,
   postPatientPaymentVoucher,
 } from '../../services/accounting/accountingEngine.service.js';
+import { normalizeTenders } from '../../utils/tenders.js';
 
 // Create payment and update invoice
 export const createPayment = async (req, res) => {
@@ -22,7 +23,7 @@ export const createPayment = async (req, res) => {
       received_by
     } = req.body;
 
-    if (!invoice_id || !payment_mode) {
+    if (!invoice_id || (!payment_mode && !(Array.isArray(req.body.payments) && req.body.payments.length))) {
       return res.status(400).json({
         success: false,
         message: 'invoice_id and payment_mode are required'
@@ -40,7 +41,7 @@ export const createPayment = async (req, res) => {
     }
 
     const invoiceCheck = await client.query(
-      `SELECT id, invoice_number, total_amount, is_paid, patient_id, hospital_id
+      `SELECT id, invoice_number, total_amount, final_amount, is_paid, patient_id, hospital_id
        FROM billing_invoice
        ${invoiceWhereClause}`,
       invoiceQueryParams
@@ -57,7 +58,8 @@ export const createPayment = async (req, res) => {
     const invoice = invoiceCheck.rows[0];
     const resolvedPatientId = invoice.patient_id;
     const resolvedHospitalId = invoice.hospital_id;
-    const resolvedAmount = invoice.total_amount;
+    // Collect what the patient owes after any discount
+    const resolvedAmount = invoice.final_amount != null ? invoice.final_amount : invoice.total_amount;
 
     if (invoice.is_paid === true) {
       await client.query('ROLLBACK');
@@ -119,23 +121,26 @@ export const createPayment = async (req, res) => {
       RETURNING *
     `;
 
-    const paymentValues = [
-      invoice_id,
-      resolvedPatientId,
-      visits_id || null,
-      umr_no || null,
-      resolvedHospitalId,
-      resolvedAmount,
-      currency,
-      payment_mode,
-      req.body.bank_account_id || null,
-      payment_reference || null,
-      true,
-      received_by || null
-    ];
-
-    const paymentResult = await client.query(paymentQuery, paymentValues);
-    const payment = paymentResult.rows[0];
+    const tenders = normalizeTenders(req.body, resolvedAmount);
+    const payments = [];
+    for (const tender of tenders) {
+      const paymentResult = await client.query(paymentQuery, [
+        invoice_id,
+        resolvedPatientId,
+        visits_id || null,
+        umr_no || null,
+        resolvedHospitalId,
+        tender.amount,
+        currency,
+        tender.mode,
+        req.body.bank_account_id || null,
+        tender.reference || payment_reference || null,
+        true,
+        received_by || null
+      ]);
+      payments.push(paymentResult.rows[0]);
+    }
+    const payment = payments[0];
 
     const updateInvoiceQuery = `
       UPDATE billing_invoice
@@ -225,7 +230,7 @@ export const createPayment = async (req, res) => {
       invoice_number: invoice.invoice_number,
       payment_id: payment.id,
       amount: resolvedAmount,
-      payment_mode: payment_mode,
+      payment_mode: tenders.map((t) => t.mode).join(" + "),
       payment_reference: payment_reference || null,
       previous_status: 'unpaid',
       new_status: 'paid',
@@ -252,18 +257,20 @@ export const createPayment = async (req, res) => {
     ]);
 
     // Accounting Integration: Ensure Sales Voucher exists & Post Receipt Voucher
-    await postPatientPaymentVoucher(client, {
-      hospitalId: resolvedHospitalId,
-      paymentId: payment.id,
-      invoiceNumber: invoice.invoice_number,
-      patientId: resolvedPatientId,
-      amount: resolvedAmount,
-      paymentMode: payment_mode,
-      bankAccountId: req.body.bank_account_id || null,
-      paymentReference: payment_reference || null,
-      paymentDate: payment.received_at,
-      createdBy: received_by || null,
-    });
+    for (const rec of payments) {
+      await postPatientPaymentVoucher(client, {
+        hospitalId: resolvedHospitalId,
+        paymentId: rec.id,
+        invoiceNumber: invoice.invoice_number,
+        patientId: resolvedPatientId,
+        amount: Number(rec.amount),
+        paymentMode: rec.payment_mode,
+        bankAccountId: req.body.bank_account_id || null,
+        paymentReference: rec.payment_reference || null,
+        paymentDate: rec.received_at,
+        createdBy: received_by || null,
+      });
+    }
 
     await client.query('COMMIT');
 
@@ -290,6 +297,7 @@ export const createPayment = async (req, res) => {
     // Prepare response
     const responseData = {
       payment: completeResult.rows[0],
+      payments,
       invoice_updated: updateResult.rows[0],
       invoice_items: invoiceItems,
       has_lab_tests: hasLabTest
@@ -327,9 +335,9 @@ export const createPayment = async (req, res) => {
       });
     }
 
-    res.status(500).json({
+    res.status(error.statusCode || 500).json({
       success: false,
-      message: 'Error creating payment',
+      message: error.statusCode ? error.message : 'Error creating payment',
       error: process.env.NODE_ENV === 'development' ? error.message : undefined
     });
   } finally {

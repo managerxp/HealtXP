@@ -245,7 +245,7 @@ const ComplianceTracker = () => {
                                                 {entry.status && (
                                                     <Flex mt={1} align="center" gap={1}>
                                                         <Icon as={statusIcons[entry.status]} boxSize={3} color={`${statusColors[entry.status]}.500`} />
-                                                        <Text fontSize="xs" color={`${statusColors[entry.status]}.600`}>{entry.status}</Text>
+                                                        <Text fontSize="sm" color={`${statusColors[entry.status]}.600`}>{entry.status}</Text>
                                                     </Flex>
                                                 )}
                                             </Td>
@@ -314,7 +314,7 @@ const ComplianceTracker = () => {
                                 <Text fontSize="sm" color="green.600">✓ No pending critical actions</Text>
                             )}
                             {entries.filter(e => e.status === "No").length > 3 && (
-                                <Text fontSize="xs" color="gray.500">+{entries.filter(e => e.status === "No").length - 3} more</Text>
+                                <Text fontSize="sm" color="gray.500">+{entries.filter(e => e.status === "No").length - 3} more</Text>
                             )}
                         </CardBody>
                     </Card>
@@ -343,8 +343,8 @@ const ComplianceTracker = () => {
                         <CardBody pt={0}>
                             {entries.filter(e => e.responsiblePerson).slice(0, 4).map((item, idx) => (
                                 <HStack key={idx} mb={1} spacing={2}>
-                                    <Badge colorScheme="medical" fontSize="xs">{item.responsiblePerson.split(' ')[0]}</Badge>
-                                    <Text fontSize="xs" noOfLines={1}>{item.requirement.substring(0, 40)}...</Text>
+                                    <Badge colorScheme="medical" fontSize="sm">{item.responsiblePerson.split(' ')[0]}</Badge>
+                                    <Text fontSize="sm" noOfLines={1}>{item.requirement.substring(0, 40)}...</Text>
                                 </HStack>
                             ))}
                             {entries.filter(e => e.responsiblePerson).length === 0 && (

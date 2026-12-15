@@ -334,7 +334,7 @@ const PMFrequencySetup = () => {
                 onClick={openAddModal}
                 size="lg"
                 px={6}
-                _hover={{ transform: "translateY(-2px)", boxShadow: "lg" }}
+                _hover={{ boxShadow: "lg" }}
                 transition="all 0.2s"
               >
                 Add Frequency
@@ -640,7 +640,7 @@ const PMFrequencySetup = () => {
 
       {/* Add/Edit Modal */}
       <Modal isOpen={isOpen} onClose={onClose} size="lg" isCentered>
-        <ModalOverlay backdropFilter="blur(2px)" />
+        <ModalOverlay />
         <ModalContent borderRadius="xl">
           <ModalHeader bg="gray.50" borderTopRadius="xl">
             <Flex align="center" gap={3}>
@@ -760,7 +760,7 @@ const PMFrequencySetup = () => {
         onClose={onDeleteAlertClose}
         isCentered
       >
-        <AlertDialogOverlay backdropFilter="blur(2px)">
+        <AlertDialogOverlay>
           <AlertDialogContent borderRadius="xl" mx={4}>
             <AlertDialogHeader borderBottom="1px" borderColor="gray.200" pb={3}>
               <Flex align="center" gap={3}>

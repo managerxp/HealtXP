@@ -63,7 +63,7 @@ const GRNCreatePage = () => {
   const [errors, setErrors] = useState({});
 
   const [header, setHeader] = useState({
-    grn_date: new Date().toISOString().split("T")[0],
+    grn_date: new Date().toLocaleDateString("en-CA"),
     invoice_no: "",
     invoice_date: "",
     remarks: "",
@@ -327,7 +327,7 @@ const GRNCreatePage = () => {
         setSelectedPO(null);
         setPoItems([]);
         setHeader({
-          grn_date: new Date().toISOString().split("T")[0],
+          grn_date: new Date().toLocaleDateString("en-CA"),
           invoice_no: "",
           invoice_date: "",
           remarks: "",
@@ -522,7 +522,7 @@ const GRNCreatePage = () => {
 
                           <Td>
                             <Text fontWeight="600">{displayName}</Text>
-                            <Text fontSize="xs" color="gray.500">
+                            <Text fontSize="sm" color="gray.500">
                               Supplier: {row.vendor_name || "N/A"}
                             </Text>
                           </Td>
@@ -553,7 +553,7 @@ const GRNCreatePage = () => {
                           <Td textAlign="center" minW="120px">
                             <Box>
                               <Text fontWeight="600">{row.qty ?? row.qty_ordered ?? 0}</Text>
-                              <Text fontSize="xs" color="gray.500">
+                              <Text fontSize="sm" color="gray.500">
                                 ₹{Number(row.rate || 0).toFixed(2)} / UOM
                               </Text>
                             </Box>

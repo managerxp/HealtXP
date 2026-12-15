@@ -313,7 +313,7 @@ const StockValuationReport = () => {
         <Box p={6} bg="gray.50" minH="100vh">
             {/* Header */}
             <Box
-                bg="linear-gradient(135deg, #059669 0%, #10B981 100%)"
+                bg="var(--hxp-green-ink)"
                 borderRadius="xl"
                 p={8}
                 mb={8}
@@ -417,9 +417,9 @@ const StockValuationReport = () => {
                     bg="white"
                     shadow="lg"
                     borderRadius="xl"
-                    borderLeft="4px solid"
+                    borderLeft="1px solid"
                     borderColor="green.500"
-                    _hover={{ transform: "translateY(-4px)", shadow: "xl" }}
+                    _hover={{ shadow: "xl" }}
                     transition="all 0.3s ease"
                 >
                     <CardBody>
@@ -449,9 +449,9 @@ const StockValuationReport = () => {
                     bg="white"
                     shadow="lg"
                     borderRadius="xl"
-                    borderLeft="4px solid"
+                    borderLeft="1px solid"
                     borderColor="blue.500"
-                    _hover={{ transform: "translateY(-4px)", shadow: "xl" }}
+                    _hover={{ shadow: "xl" }}
                     transition="all 0.3s ease"
                 >
                     <CardBody>
@@ -481,9 +481,9 @@ const StockValuationReport = () => {
                     bg="white"
                     shadow="lg"
                     borderRadius="xl"
-                    borderLeft="4px solid"
+                    borderLeft="1px solid"
                     borderColor="purple.500"
-                    _hover={{ transform: "translateY(-4px)", shadow: "xl" }}
+                    _hover={{ shadow: "xl" }}
                     transition="all 0.3s ease"
                 >
                     <CardBody>
@@ -513,9 +513,9 @@ const StockValuationReport = () => {
                     bg="white"
                     shadow="lg"
                     borderRadius="xl"
-                    borderLeft="4px solid"
+                    borderLeft="1px solid"
                     borderColor="orange.500"
-                    _hover={{ transform: "translateY(-4px)", shadow: "xl" }}
+                    _hover={{ shadow: "xl" }}
                     transition="all 0.3s ease"
                 >
                     <CardBody>
@@ -545,9 +545,9 @@ const StockValuationReport = () => {
                     bg="white"
                     shadow="lg"
                     borderRadius="xl"
-                    borderLeft="4px solid"
+                    borderLeft="1px solid"
                     borderColor="red.500"
-                    _hover={{ transform: "translateY(-4px)", shadow: "xl" }}
+                    _hover={{ shadow: "xl" }}
                     transition="all 0.3s ease"
                 >
                     <CardBody>
@@ -577,9 +577,9 @@ const StockValuationReport = () => {
                     bg="white"
                     shadow="lg"
                     borderRadius="xl"
-                    borderLeft="4px solid"
+                    borderLeft="1px solid"
                     borderColor="yellow.500"
-                    _hover={{ transform: "translateY(-4px)", shadow: "xl" }}
+                    _hover={{ shadow: "xl" }}
                     transition="all 0.3s ease"
                 >
                     <CardBody>
@@ -642,7 +642,7 @@ const StockValuationReport = () => {
                                             mt={3}
                                             borderRadius="full"
                                         />
-                                        <Text fontSize="xs" color="gray.500" mt={2} textAlign="right">
+                                        <Text fontSize="sm" color="gray.500" mt={2} textAlign="right">
                                             {percentage.toFixed(1)}% of page total
                                         </Text>
                                     </Card>
@@ -809,7 +809,7 @@ const StockValuationReport = () => {
                             </Text>
                             <InputGroup>
                                 <InputLeftElement>
-                                    <FiSearch color="#718096" />
+                                    <FiSearch color="#556072" />
                                 </InputLeftElement>
                                 <Input
                                     placeholder="Search item name / code..."
@@ -872,7 +872,7 @@ const StockValuationReport = () => {
                             </Badge>
                             <Alert status="info" size="sm" borderRadius="md" p={2} width="auto">
                                 <AlertIcon boxSize="12px" />
-                                <AlertDescription fontSize="xs">
+                                <AlertDescription fontSize="sm">
                                     Using rates_master (primary) — fallback to last GRN rate
                                 </AlertDescription>
                             </Alert>
@@ -960,7 +960,7 @@ const StockValuationReport = () => {
                                                     <Center py={16}>
                                                         <VStack spacing={4}>
                                                             <Box p={4} bg="gray.100" borderRadius="full">
-                                                                <FiPackage size={32} color="#718096" />
+                                                                <FiPackage size={32} color="#556072" />
                                                             </Box>
                                                             <Text color="gray.600" fontSize="lg">
                                                                 No valuation records found
@@ -995,12 +995,12 @@ const StockValuationReport = () => {
                                                                     {r.item_name}
                                                                 </Text>
                                                                 {r.item_code && (
-                                                                    <Text fontSize="xs" color="gray.500" fontFamily="mono">
+                                                                    <Text fontSize="sm" color="gray.500" fontFamily="mono">
                                                                         Code: {r.item_code}
                                                                     </Text>
                                                                 )}
                                                                 {r.specifications && typeof r.specifications === "object" && (
-                                                                    <Text fontSize="xs" color="gray.600" noOfLines={1}>
+                                                                    <Text fontSize="sm" color="gray.600" noOfLines={1}>
                                                                         {Object.values(r.specifications).filter(Boolean).join(" • ")}
                                                                     </Text>
                                                                 )}
@@ -1025,7 +1025,7 @@ const StockValuationReport = () => {
                                                                     {fmtNum(r.current_qty, 2)}
                                                                 </Text>
                                                                 {Number(r.current_qty) < 10 && (
-                                                                    <Text fontSize="xs" color="red.500" fontWeight="medium">
+                                                                    <Text fontSize="sm" color="red.500" fontWeight="medium">
                                                                         Low Stock
                                                                     </Text>
                                                                 )}
@@ -1038,7 +1038,7 @@ const StockValuationReport = () => {
                                                                     {fmtCurrency(r.unit_rate || 0)}
                                                                 </Text>
                                                                 <Tooltip label={`Source: ${rateSource}`}>
-                                                                    <Text fontSize="xs" color="gray.500">
+                                                                    <Text fontSize="sm" color="gray.500">
                                                                         {rateSource === "rates_master" ? "✓ Master Rate" : "GRN Rate"}
                                                                     </Text>
                                                                 </Tooltip>
@@ -1225,7 +1225,7 @@ const StockValuationReport = () => {
                                     <Text fontSize="3xl" fontWeight="bold" color="green.600">
                                         {fmtCurrency(selectedRecord.stock_value)}
                                     </Text>
-                                    <Text fontSize="xs" color="gray.500" mt={1}>
+                                    <Text fontSize="sm" color="gray.500" mt={1}>
                                         Calculated: {fmtNum(selectedRecord.current_qty, 2)} × {fmtCurrency(selectedRecord.unit_rate || 0)}
                                     </Text>
                                 </Box>

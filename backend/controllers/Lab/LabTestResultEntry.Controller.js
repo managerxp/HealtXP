@@ -568,16 +568,16 @@ export const getLabTestResultById = async (req, res) => {
         ltr.*,
         p.first_name as patient_first_name,
         p.last_name as patient_last_name,
-        p.mrn as patient_mrn,
+        p.umr_no as patient_mrn,
         p.date_of_birth,
         p.gender,
         ml.test_name,
-        ml.test_code,
-        ml.test_description,
-        ml.normal_range,
+        NULL::text AS test_code,
+        NULL::text AS test_description,
+        NULL::text AS normal_range,
         e.first_name as entered_by_first_name,
         e.last_name as entered_by_last_name,
-        e.email as entered_by_email
+        (SELECT email_id FROM communication WHERE contact_id = e.contact_id) as entered_by_email
       FROM lab_test_result_entry ltr
       INNER JOIN patients p ON ltr.patient_id = p.patient_id
       INNER JOIN master_lab_tests ml ON ltr.test_id = ml.test_id

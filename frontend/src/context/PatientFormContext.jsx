@@ -45,6 +45,8 @@ export const PatientFormProvider = ({ children }) => {
     GuardianName: "",
     GuardianContactNo: "",
     ContactType: "Primary",
+    WhatsAppOptIn: true,
+    PrivacyConsent: false,
 
     // Multi-profile fields
     is_main_profile: true,
@@ -113,6 +115,8 @@ export const PatientFormProvider = ({ children }) => {
       GuardianName: "",
       GuardianContactNo: "",
       ContactType: "Primary",
+      WhatsAppOptIn: true,
+    PrivacyConsent: false,
       photo: null,
       scheme_id: null,
       valid_from: "",

@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../utils/apiOrigin';
 import React, { useState, useEffect, useRef } from 'react';
 import {
   Box,
@@ -57,7 +58,7 @@ import axios from 'axios';
 import { useAuth } from '../../context/AuthContext';
 import DocumentPrintRenderer from './DocumentPrintRenderer';
 
-const BaseUrl = import.meta.env.VITE_API_URL || 'http://localhost:6100/api';
+const BaseUrl = import.meta.env.VITE_API_URL || `${API_ORIGIN}/api`;
 
 const PRESET_BADGES = [
   { id: 'badge-nabh', type: 'nabh', title: 'NABH Accredited Hospital', badge_text: 'NABH', color: '#166534', width: 140, height: 42 },
@@ -314,7 +315,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
       type: 'signature',
       x: 580,
       y: 650,
-      content: 'Dr. Rajesh K. Varma',
+      content: 'Signatory name',
       subtext: 'Consultant Pathologist',
       url: '',
       width: 160,
@@ -561,7 +562,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
           {/* Zoom controls */}
           <HStack ml="auto" spacing={2}>
             <IconButton size="xs" icon={<FiZoomOut />} aria-label="Zoom out" onClick={() => setZoomLevel((z) => Math.max(50, z - 10))} />
-            <Text fontSize="11px" fontWeight="700" color="gray.600" minW="36px" textAlign="center">
+            <Text fontSize="12px" fontWeight="700" color="gray.600" minW="36px" textAlign="center">
               {zoomLevel}%
             </Text>
             <IconButton size="xs" icon={<FiZoomIn />} aria-label="Zoom in" onClick={() => setZoomLevel((z) => Math.min(120, z + 10))} />
@@ -592,7 +593,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                     <Flex justify="space-between" align="center" pb={2} borderBottom="1px solid" borderColor="gray.100">
                       <Flex align="center" gap={1.5}>
                         <FiMove color="#2563eb" />
-                        <Heading size="xs" textTransform="uppercase" color="blue.700">
+                        <Heading size="xs" color="blue.700">
                           Edit {selectedElement.type.toUpperCase()}
                         </Heading>
                       </Flex>
@@ -617,7 +618,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                     {/* Content / Text field */}
                     {(selectedElement.type === 'text' || selectedElement.type === 'stamp' || selectedElement.type === 'signature') && (
                       <FormControl>
-                        <FormLabel fontSize="11px" color="gray.600" mb={1}>Text Content</FormLabel>
+                        <FormLabel fontSize="12px" color="gray.600" mb={1}>Text Content</FormLabel>
                         <Input
                           size="sm"
                           value={selectedElement.content || ''}
@@ -630,7 +631,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                     {selectedElement.type === 'badge' && (
                       <>
                         <FormControl>
-                          <FormLabel fontSize="11px" color="gray.600" mb={1}>Badge Text</FormLabel>
+                          <FormLabel fontSize="12px" color="gray.600" mb={1}>Badge Text</FormLabel>
                           <Input
                             size="sm"
                             value={selectedElement.badge_text || ''}
@@ -638,7 +639,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                           />
                         </FormControl>
                         <FormControl>
-                          <FormLabel fontSize="11px" color="gray.600" mb={1}>Full Title</FormLabel>
+                          <FormLabel fontSize="12px" color="gray.600" mb={1}>Full Title</FormLabel>
                           <Input
                             size="sm"
                             value={selectedElement.title || ''}
@@ -651,7 +652,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                     {/* Image URL / Upload */}
                     {(selectedElement.type === 'logo' || selectedElement.type === 'badge' || selectedElement.type === 'signature') && (
                       <FormControl>
-                        <FormLabel fontSize="11px" color="gray.600" mb={1}>Image File</FormLabel>
+                        <FormLabel fontSize="12px" color="gray.600" mb={1}>Image File</FormLabel>
                         <Flex gap={2}>
                           <Input
                             size="xs"
@@ -683,7 +684,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                     {/* Logo & Element Dimensions: Width & Height Controls */}
                     <Box p={2.5} bg="gray.50" borderRadius="md" border="1px solid" borderColor="gray.200">
                       <Flex justify="space-between" align="center" mb={2}>
-                        <Text fontSize="11px" fontWeight="bold" color="gray.700">
+                        <Text fontSize="12px" fontWeight="bold" color="gray.700">
                           Dimensions (Width × Height)
                         </Text>
                         <Button
@@ -700,7 +701,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                       {/* Width Slider & Input */}
                       <FormControl mb={2}>
                         <Flex justify="space-between" align="center" mb={0.5}>
-                          <FormLabel fontSize="10px" color="gray.600" mb={0}>Width</FormLabel>
+                          <FormLabel fontSize="12px" color="gray.600" mb={0}>Width</FormLabel>
                           <HStack spacing={1}>
                             <Input
                               type="number"
@@ -709,7 +710,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                               value={selectedElement.width || 80}
                               onChange={(e) => updateSelectedElement('width', Number(e.target.value))}
                             />
-                            <Text fontSize="10px" color="gray.500">px</Text>
+                            <Text fontSize="12px" color="gray.500">px</Text>
                           </HStack>
                         </Flex>
                         <Slider
@@ -728,7 +729,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                       {/* Height Slider & Input */}
                       <FormControl mb={2}>
                         <Flex justify="space-between" align="center" mb={0.5}>
-                          <FormLabel fontSize="10px" color="gray.600" mb={0}>Height</FormLabel>
+                          <FormLabel fontSize="12px" color="gray.600" mb={0}>Height</FormLabel>
                           <HStack spacing={1}>
                             <Input
                               type="number"
@@ -737,7 +738,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                               value={selectedElement.height || 80}
                               onChange={(e) => updateSelectedElement('height', Number(e.target.value))}
                             />
-                            <Text fontSize="10px" color="gray.500">px</Text>
+                            <Text fontSize="12px" color="gray.500">px</Text>
                           </HStack>
                         </Flex>
                         <Slider
@@ -754,7 +755,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                       </FormControl>
 
                       {/* Quick Preset Dimensions */}
-                      <Text fontSize="10px" color="gray.500" mb={1}>Quick Presets:</Text>
+                      <Text fontSize="12px" color="gray.500" mb={1}>Quick Presets:</Text>
                       <SimpleGrid columns={4} spacing={1}>
                         <Button size="2xs" variant="outline" onClick={() => setLogoPresetSize(50, 50)}>50×50</Button>
                         <Button size="2xs" variant="outline" onClick={() => setLogoPresetSize(80, 80)}>80×80</Button>
@@ -764,7 +765,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
 
                       {selectedElement.type === 'logo' && (
                         <FormControl mt={2}>
-                          <FormLabel fontSize="10px" color="gray.600" mb={0.5}>Image Fit</FormLabel>
+                          <FormLabel fontSize="12px" color="gray.600" mb={0.5}>Image Fit</FormLabel>
                           <Select
                             size="2xs"
                             value={selectedElement.objectFit || 'contain'}
@@ -781,7 +782,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                     {/* Color Accent */}
                     {(selectedElement.type === 'text' || selectedElement.type === 'badge' || selectedElement.type === 'stamp') && (
                       <FormControl>
-                        <FormLabel fontSize="11px" color="gray.600" mb={1}>Color Accent</FormLabel>
+                        <FormLabel fontSize="12px" color="gray.600" mb={1}>Color Accent</FormLabel>
                         <Flex gap={2} align="center">
                           <Input
                             type="color"
@@ -801,8 +802,8 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                       </FormControl>
                     )}
 
-                    <Box p={2} bg="blue.50" borderRadius="md" fontSize="10.5px" color="blue.700">
-                      💡 Click & drag this item anywhere on the preview canvas to position it freely.
+                    <Box p={2} bg="blue.50" borderRadius="md" fontSize="12px" color="blue.700">
+                      Click & drag this item anywhere on the preview canvas to position it freely.
                     </Box>
                   </VStack>
                 ) : (
@@ -864,7 +865,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                     {activeTab === 'patient_card' && (
                       <VStack spacing={3} align="stretch" maxH="440px" overflowY="auto" pr={1}>
                         <FormControl>
-                          <FormLabel fontSize="11px" color="gray.700" fontWeight="bold" mb={1}>
+                          <FormLabel fontSize="12px" color="gray.700" fontWeight="bold" mb={1}>
                             Patient Card Layout Style
                           </FormLabel>
                           <Select
@@ -879,7 +880,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                         </FormControl>
 
                         <FormControl>
-                          <FormLabel fontSize="11px" color="gray.700" fontWeight="bold" mb={1}>
+                          <FormLabel fontSize="12px" color="gray.700" fontWeight="bold" mb={1}>
                             Card Background Color
                           </FormLabel>
                           <Flex gap={2} align="center">
@@ -901,7 +902,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                         </FormControl>
 
                         <FormControl>
-                          <FormLabel fontSize="11px" color="gray.700" fontWeight="bold" mb={1}>
+                          <FormLabel fontSize="12px" color="gray.700" fontWeight="bold" mb={1}>
                             Card Border Color
                           </FormLabel>
                           <Flex gap={2} align="center">
@@ -924,10 +925,10 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
 
                         <Divider />
 
-                        <Text fontSize="11px" fontWeight="bold" color="gray.700">Show / Hide Fields</Text>
+                        <Text fontSize="12px" fontWeight="bold" color="gray.700">Show / Hide Fields</Text>
 
                         <FormControl display="flex" justifyContent="space-between" alignItems="center">
-                          <FormLabel fontSize="11px" mb={0}>Show Patient Name</FormLabel>
+                          <FormLabel fontSize="12px" mb={0}>Show Patient Name</FormLabel>
                           <Switch
                             size="sm"
                             isChecked={patientCardConfig.show_patient_name !== false}
@@ -936,7 +937,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                         </FormControl>
 
                         <FormControl display="flex" justifyContent="space-between" alignItems="center">
-                          <FormLabel fontSize="11px" mb={0}>Show UMR / Visit ID</FormLabel>
+                          <FormLabel fontSize="12px" mb={0}>Show UMR / Visit ID</FormLabel>
                           <Switch
                             size="sm"
                             isChecked={patientCardConfig.show_umr !== false}
@@ -945,7 +946,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                         </FormControl>
 
                         <FormControl display="flex" justifyContent="space-between" alignItems="center">
-                          <FormLabel fontSize="11px" mb={0}>Show Age & Gender</FormLabel>
+                          <FormLabel fontSize="12px" mb={0}>Show Age & Gender</FormLabel>
                           <Switch
                             size="sm"
                             isChecked={patientCardConfig.show_age_gender !== false}
@@ -954,7 +955,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                         </FormControl>
 
                         <FormControl display="flex" justifyContent="space-between" alignItems="center">
-                          <FormLabel fontSize="11px" mb={0}>Show Reported Date</FormLabel>
+                          <FormLabel fontSize="12px" mb={0}>Show Reported Date</FormLabel>
                           <Switch
                             size="sm"
                             isChecked={patientCardConfig.show_sample_date !== false}
@@ -968,7 +969,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                     {activeTab === 'table_format' && (
                       <VStack spacing={3} align="stretch" maxH="440px" overflowY="auto" pr={1}>
                         <FormControl>
-                          <FormLabel fontSize="11px" color="gray.700" fontWeight="bold" mb={1}>
+                          <FormLabel fontSize="12px" color="gray.700" fontWeight="bold" mb={1}>
                             Table Border Style
                           </FormLabel>
                           <Select
@@ -985,7 +986,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                         </FormControl>
 
                         <FormControl>
-                          <FormLabel fontSize="11px" color="gray.700" fontWeight="bold" mb={1}>
+                          <FormLabel fontSize="12px" color="gray.700" fontWeight="bold" mb={1}>
                             Table Border Color
                           </FormLabel>
                           <Flex gap={2} align="center">
@@ -1007,7 +1008,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                         </FormControl>
 
                         <FormControl>
-                          <FormLabel fontSize="11px" color="gray.700" fontWeight="bold" mb={1}>
+                          <FormLabel fontSize="12px" color="gray.700" fontWeight="bold" mb={1}>
                             Table Header Background
                           </FormLabel>
                           <Flex gap={2} align="center">
@@ -1029,7 +1030,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                         </FormControl>
 
                         <FormControl>
-                          <FormLabel fontSize="11px" color="gray.700" fontWeight="bold" mb={1}>
+                          <FormLabel fontSize="12px" color="gray.700" fontWeight="bold" mb={1}>
                             Row Padding / Density
                           </FormLabel>
                           <Select
@@ -1044,7 +1045,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                         </FormControl>
 
                         <FormControl>
-                          <FormLabel fontSize="11px" color="gray.700" fontWeight="bold" mb={1}>
+                          <FormLabel fontSize="12px" color="gray.700" fontWeight="bold" mb={1}>
                             Abnormal Result Highlight Style
                           </FormLabel>
                           <Select
@@ -1060,10 +1061,10 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
 
                         <Divider />
 
-                        <Text fontSize="11px" fontWeight="bold" color="gray.700">Column & Block Switches</Text>
+                        <Text fontSize="12px" fontWeight="bold" color="gray.700">Column & Block Switches</Text>
 
                         <FormControl display="flex" justifyContent="space-between" alignItems="center">
-                          <FormLabel fontSize="11px" mb={0}>Show Biological Reference Range</FormLabel>
+                          <FormLabel fontSize="12px" mb={0}>Show Biological Reference Range</FormLabel>
                           <Switch
                             size="sm"
                             isChecked={tableConfig.show_ref_range !== false}
@@ -1072,7 +1073,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                         </FormControl>
 
                         <FormControl display="flex" justifyContent="space-between" alignItems="center">
-                          <FormLabel fontSize="11px" mb={0}>Show Unit Column</FormLabel>
+                          <FormLabel fontSize="12px" mb={0}>Show Unit Column</FormLabel>
                           <Switch
                             size="sm"
                             isChecked={tableConfig.show_unit !== false}
@@ -1081,7 +1082,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                         </FormControl>
 
                         <FormControl display="flex" justifyContent="space-between" alignItems="center">
-                          <FormLabel fontSize="11px" mb={0}>Show Status Column</FormLabel>
+                          <FormLabel fontSize="12px" mb={0}>Show Status Column</FormLabel>
                           <Switch
                             size="sm"
                             isChecked={tableConfig.show_status !== false}
@@ -1090,7 +1091,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                         </FormControl>
 
                         <FormControl display="flex" justifyContent="space-between" alignItems="center">
-                          <FormLabel fontSize="11px" mb={0}>Show Clinical Interpretation Box</FormLabel>
+                          <FormLabel fontSize="12px" mb={0}>Show Clinical Interpretation Box</FormLabel>
                           <Switch
                             size="sm"
                             isChecked={tableConfig.show_interpretation !== false}
@@ -1115,7 +1116,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                         {template.watermark_enabled && (
                           <>
                             <FormControl>
-                              <FormLabel fontSize="11px" color="gray.600" mb={1}>Watermark Type</FormLabel>
+                              <FormLabel fontSize="12px" color="gray.600" mb={1}>Watermark Type</FormLabel>
                               <RadioGroup
                                 value={template.watermark_type || 'text'}
                                 onChange={(val) => updateField('watermark_type', val)}
@@ -1129,7 +1130,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
 
                             {template.watermark_type === 'image' ? (
                               <FormControl>
-                                <FormLabel fontSize="11px" color="gray.600" mb={1}>Watermark Image</FormLabel>
+                                <FormLabel fontSize="12px" color="gray.600" mb={1}>Watermark Image</FormLabel>
                                 <Flex gap={2}>
                                   <Input
                                     size="xs"
@@ -1159,7 +1160,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                             ) : (
                               <>
                                 <FormControl>
-                                  <FormLabel fontSize="11px" color="gray.600" mb={1}>Watermark Text</FormLabel>
+                                  <FormLabel fontSize="12px" color="gray.600" mb={1}>Watermark Text</FormLabel>
                                   <Input
                                     size="sm"
                                     value={template.watermark_text || ''}
@@ -1168,7 +1169,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                                   />
                                 </FormControl>
                                 <FormControl>
-                                  <FormLabel fontSize="11px" color="gray.600" mb={1}>Watermark Color</FormLabel>
+                                  <FormLabel fontSize="12px" color="gray.600" mb={1}>Watermark Color</FormLabel>
                                   <Flex gap={2} align="center">
                                     <Input
                                       type="color"
@@ -1191,7 +1192,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
 
                             {/* Watermark Size Slider */}
                             <FormControl>
-                              <FormLabel fontSize="11px" color="gray.600" mb={0.5}>
+                              <FormLabel fontSize="12px" color="gray.600" mb={0.5}>
                                 Watermark Size: {template.watermark_size || 56}px
                               </FormLabel>
                               <Slider
@@ -1209,7 +1210,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
 
                             {/* Watermark Alignment */}
                             <FormControl>
-                              <FormLabel fontSize="11px" color="gray.600" mb={1}>Position / Alignment</FormLabel>
+                              <FormLabel fontSize="12px" color="gray.600" mb={1}>Position / Alignment</FormLabel>
                               <Select
                                 size="xs"
                                 value={template.watermark_alignment || 'center'}
@@ -1223,7 +1224,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
 
                             {/* Watermark Rotation Angle Slider */}
                             <FormControl>
-                              <FormLabel fontSize="11px" color="gray.600" mb={0.5}>
+                              <FormLabel fontSize="12px" color="gray.600" mb={0.5}>
                                 Rotation Angle: {template.watermark_rotation !== undefined ? template.watermark_rotation : -35}°
                               </FormLabel>
                               <Slider
@@ -1247,7 +1248,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
 
                             {/* Opacity Slider */}
                             <FormControl>
-                              <FormLabel fontSize="11px" color="gray.600" mb={0.5}>
+                              <FormLabel fontSize="12px" color="gray.600" mb={0.5}>
                                 Opacity: {Math.round((template.watermark_opacity !== undefined ? template.watermark_opacity : 0.08) * 100)}%
                               </FormLabel>
                               <Slider
@@ -1281,7 +1282,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                         </FormControl>
 
                         <FormControl>
-                          <FormLabel fontSize="11px" color="gray.600" mb={0.5}>Hospital Name</FormLabel>
+                          <FormLabel fontSize="12px" color="gray.600" mb={0.5}>Hospital Name</FormLabel>
                           <Input
                             size="xs"
                             value={template.hospital_name || ''}
@@ -1290,7 +1291,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                         </FormControl>
 
                         <FormControl>
-                          <FormLabel fontSize="11px" color="gray.600" mb={0.5}>Tagline / Subheading</FormLabel>
+                          <FormLabel fontSize="12px" color="gray.600" mb={0.5}>Tagline / Subheading</FormLabel>
                           <Input
                             size="xs"
                             value={template.hospital_tagline || ''}
@@ -1299,7 +1300,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                         </FormControl>
 
                         <FormControl>
-                          <FormLabel fontSize="11px" color="gray.600" mb={0.5}>Address</FormLabel>
+                          <FormLabel fontSize="12px" color="gray.600" mb={0.5}>Address</FormLabel>
                           <Textarea
                             size="xs"
                             rows={2}
@@ -1310,7 +1311,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
 
                         <SimpleGrid columns={2} spacing={2}>
                           <FormControl>
-                            <FormLabel fontSize="10.5px" color="gray.600" mb={0.5}>Contact Phone</FormLabel>
+                            <FormLabel fontSize="12px" color="gray.600" mb={0.5}>Contact Phone</FormLabel>
                             <Input
                               size="xs"
                               value={template.hospital_contact || ''}
@@ -1318,7 +1319,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                             />
                           </FormControl>
                           <FormControl>
-                            <FormLabel fontSize="10.5px" color="gray.600" mb={0.5}>Email</FormLabel>
+                            <FormLabel fontSize="12px" color="gray.600" mb={0.5}>Email</FormLabel>
                             <Input
                               size="xs"
                               value={template.hospital_email || ''}
@@ -1329,7 +1330,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
 
                         <SimpleGrid columns={2} spacing={2}>
                           <FormControl>
-                            <FormLabel fontSize="10.5px" color="gray.600" mb={0.5}>Website</FormLabel>
+                            <FormLabel fontSize="12px" color="gray.600" mb={0.5}>Website</FormLabel>
                             <Input
                               size="xs"
                               value={template.hospital_website || ''}
@@ -1337,7 +1338,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                             />
                           </FormControl>
                           <FormControl>
-                            <FormLabel fontSize="10.5px" color="gray.600" mb={0.5}>Reg / GSTIN No</FormLabel>
+                            <FormLabel fontSize="12px" color="gray.600" mb={0.5}>Reg / GSTIN No</FormLabel>
                             <Input
                               size="xs"
                               value={template.hospital_gstin || template.hospital_reg_no || ''}
@@ -1361,7 +1362,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                         </FormControl>
 
                         <FormControl>
-                          <FormLabel fontSize="11px" color="gray.600" mb={1}>Footer Layout</FormLabel>
+                          <FormLabel fontSize="12px" color="gray.600" mb={1}>Footer Layout</FormLabel>
                           <Select
                             size="xs"
                             value={footerConfig.layout || 'standard_split'}
@@ -1373,7 +1374,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                         </FormControl>
 
                         <FormControl>
-                          <FormLabel fontSize="11px" color="gray.600" mb={0.5}>
+                          <FormLabel fontSize="12px" color="gray.600" mb={0.5}>
                             Signature Image Height: {footerConfig.signature_height || 34}px
                           </FormLabel>
                           <Slider
@@ -1390,7 +1391,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                         </FormControl>
 
                         <FormControl>
-                          <FormLabel fontSize="11px" color="gray.600" mb={0.5}>Footer Note / Disclaimer</FormLabel>
+                          <FormLabel fontSize="12px" color="gray.600" mb={0.5}>Footer Note / Disclaimer</FormLabel>
                           <Input
                             size="xs"
                             value={template.footer_text || ''}
@@ -1399,7 +1400,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                         </FormControl>
 
                         <FormControl>
-                          <FormLabel fontSize="11px" color="gray.600" mb={1}>Disclaimer Alignment</FormLabel>
+                          <FormLabel fontSize="12px" color="gray.600" mb={1}>Disclaimer Alignment</FormLabel>
                           <Select
                             size="xs"
                             value={footerConfig.disclaimer_align || 'center'}
@@ -1412,7 +1413,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                         </FormControl>
 
                         <FormControl>
-                          <FormLabel fontSize="11px" color="gray.600" mb={0.5}>Terms & Conditions</FormLabel>
+                          <FormLabel fontSize="12px" color="gray.600" mb={0.5}>Terms & Conditions</FormLabel>
                           <Textarea
                             size="xs"
                             rows={2}
@@ -1427,7 +1428,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                     {activeTab === 'page_setup' && (
                       <VStack spacing={3} align="stretch">
                         <FormControl>
-                          <FormLabel fontSize="11px" color="gray.600" mb={1}>Page Size</FormLabel>
+                          <FormLabel fontSize="12px" color="gray.600" mb={1}>Page Size</FormLabel>
                           <Select
                             size="sm"
                             value={template.page_size || 'A4'}
@@ -1440,7 +1441,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                         </FormControl>
 
                         <FormControl>
-                          <FormLabel fontSize="11px" color="gray.600" mb={1}>Orientation</FormLabel>
+                          <FormLabel fontSize="12px" color="gray.600" mb={1}>Orientation</FormLabel>
                           <Select
                             size="sm"
                             value={template.page_orientation || 'portrait'}
@@ -1452,7 +1453,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                         </FormControl>
 
                         <FormControl>
-                          <FormLabel fontSize="11px" color="gray.600" mb={1}>Font Family</FormLabel>
+                          <FormLabel fontSize="12px" color="gray.600" mb={1}>Font Family</FormLabel>
                           <Select
                             size="sm"
                             value={template.font_family || "'Times New Roman', serif"}
@@ -1466,7 +1467,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
 
                         <SimpleGrid columns={2} spacing={2}>
                           <FormControl>
-                            <FormLabel fontSize="10.5px" color="gray.600" mb={0.5}>Margin Top (mm)</FormLabel>
+                            <FormLabel fontSize="12px" color="gray.600" mb={0.5}>Margin Top (mm)</FormLabel>
                             <Input
                               type="number"
                               size="xs"
@@ -1475,7 +1476,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                             />
                           </FormControl>
                           <FormControl>
-                            <FormLabel fontSize="10.5px" color="gray.600" mb={0.5}>Margin Bottom (mm)</FormLabel>
+                            <FormLabel fontSize="12px" color="gray.600" mb={0.5}>Margin Bottom (mm)</FormLabel>
                             <Input
                               type="number"
                               size="xs"
@@ -1487,7 +1488,7 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
                       </VStack>
                     )}
 
-                    <Box p={2.5} bg="blue.50" borderRadius="md" fontSize="11px" color="blue.800">
+                    <Box p={2.5} bg="blue.50" borderRadius="md" fontSize="12px" color="blue.800">
                       ℹ️ <strong>Customization Tabs:</strong> Customize your Patient Demographics Card, Results Table Borders, Watermark (Size, Rotation, Color), Header Info, and Footer.
                     </Box>
                   </VStack>
@@ -1502,16 +1503,16 @@ const TemplateCustomizerPage = ({ docType = 'lab_report', pageTitle = 'Lab Repor
               {/* Preview Bar */}
               <Flex justify="space-between" align="center" px={4} py={2.5} bg="gray.50" borderBottom="1px solid" borderColor="gray.200">
                 <Flex align="center" gap={2}>
-                  <Badge colorScheme="teal" fontSize="10px">
+                  <Badge colorScheme="teal" fontSize="12px">
                     SINGLE PAGE PRINT PREVIEW
                   </Badge>
-                  <Text fontSize="11px" color="gray.500">
+                  <Text fontSize="12px" color="gray.500">
                     Live layout with customizable Patient Card, Table Borders & Watermark
                   </Text>
                 </Flex>
 
                 {selectedElementId && (
-                  <Badge colorScheme="purple" fontSize="10px">
+                  <Badge colorScheme="purple" fontSize="12px">
                     Selected: {selectedElement?.type} (Drag with mouse to reposition)
                   </Badge>
                 )}

@@ -466,7 +466,7 @@ const AssetCategoryMaster = () => {
                     borderColor={borderColor} 
                     borderRadius="lg"
                     boxShadow="sm"
-                    _hover={{ boxShadow: "md", transform: "translateY(-2px)", transition: "all 0.2s" }}
+                    _hover={{ boxShadow: "md", transition: "all 0.2s" }}
                 >
                     <CardBody py={3}>
                         <Text fontSize="sm" color={mutedTextColor} fontWeight="medium" mb={1}>
@@ -783,7 +783,7 @@ const AssetCategoryMaster = () => {
 
             {/* Add/Edit Modal */}
             <Modal isOpen={isModalOpen} onClose={closeModal} size="lg" isCentered>
-                <ModalOverlay backdropFilter="blur(2px)" />
+                <ModalOverlay />
                 <ModalContent borderRadius="xl" maxW="500px">
                     <ModalHeader borderBottom="1px" borderColor={borderColor} py={4}>
                         <Flex align="center" gap={3}>
@@ -879,8 +879,8 @@ const AssetCategoryMaster = () => {
                                                 {codeValidation.message}
                                             </Text>
                                             <HStack>
-                                                <Kbd fontSize="xs">A-Z</Kbd>
-                                                <Kbd fontSize="xs">0-9</Kbd>
+                                                <Kbd fontSize="sm">A-Z</Kbd>
+                                                <Kbd fontSize="sm">0-9</Kbd>
                                             </HStack>
                                         </HStack>
                                         

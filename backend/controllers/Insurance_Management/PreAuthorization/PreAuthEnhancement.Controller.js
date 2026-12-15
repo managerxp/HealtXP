@@ -23,8 +23,12 @@ export const approveRejectEnhancement = async (req, res) => {
     const { enhancementId } = req.params;
     const { approved_amount, approval_reference_no, status } = req.body;
 
+    if (!status) {
+        return res.status(400).json({ success: false, message: "status is required" });
+    }
+
     try {
-        await pool.query(
+        const updated = await pool.query(
             `UPDATE preauth_enhancement
        SET approved_amount = $1,
            approval_reference_no = $2,
@@ -32,6 +36,9 @@ export const approveRejectEnhancement = async (req, res) => {
        WHERE enhancement_id = $4`,
             [approved_amount, approval_reference_no, status, enhancementId]
         );
+        if (!updated.rowCount) {
+            return res.status(404).json({ success: false, message: "Enhancement not found" });
+        }
 
         res.json({ success: true, message: "Enhancement updated" });
     } catch (err) {

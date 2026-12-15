@@ -141,7 +141,7 @@ const AddPatient = () => {
         <div
           style={{
             padding: "16px",
-            borderRadius: "18px",
+            borderRadius: "12px",
             background: "#F7F7F9",
             display: "flex",
             alignItems: "center",
@@ -155,7 +155,7 @@ const AddPatient = () => {
               style={{
                 width: "46px",
                 height: "46px",
-                borderRadius: "14px",
+                borderRadius: "12px",
                 objectFit: "cover",
               }}
             />
@@ -164,7 +164,7 @@ const AddPatient = () => {
               style={{
                 width: "46px",
                 height: "46px",
-                borderRadius: "14px",
+                borderRadius: "12px",
                 background: "#A39AF5",
                 color: "#161616",
                 display: "grid",
@@ -186,8 +186,8 @@ const AddPatient = () => {
             <div style={{ fontSize: "14px", fontWeight: 700, color: "#161616" }}>
               {fullName}
             </div>
-            <div style={{ fontSize: "12px", color: "#969696" }}>
-              {formData?.Age ? `${formData.Age} yrs · ` : ""}
+            <div style={{ fontSize: "13px", color: "var(--hx-muted)" }}>
+              {formData?.Age ? `${formData.Age} yrs, ` : ""}
               {formData?.Gender || "Gender pending"}
             </div>
             <div style={{ marginTop: "6px" }}>
@@ -214,10 +214,10 @@ const AddPatient = () => {
                   justifyContent: "space-between",
                   gap: "10px",
                   padding: "10px 12px",
-                  borderRadius: "14px",
+                  borderRadius: "12px",
                   border: active ? "1px solid #111111" : "1px solid #EFEFEF",
                   background: active ? "#FFFFFF" : "#FAFAFC",
-                  color: step.disabled ? "#969696" : "#161616",
+                  color: step.disabled ? "#6B6B75" : "#161616",
                   fontSize: "13px",
                   fontWeight: active ? 700 : 500,
                   cursor: step.disabled ? "not-allowed" : "pointer",
@@ -232,7 +232,7 @@ const AddPatient = () => {
                   )}
                   <span>{step.label}</span>
                 </span>
-                <span style={{ fontSize: "11px", color: "#969696" }}>
+                <span style={{ fontSize: "13px", color: "var(--hx-muted)" }}>
                   {step.badge || (active ? "Current" : `Step ${index + 1}`)}
                 </span>
               </button>

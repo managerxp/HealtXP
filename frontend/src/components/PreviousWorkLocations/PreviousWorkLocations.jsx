@@ -259,7 +259,7 @@ const LocationCard = ({ location, isSelected, onSelect }) => {
       transition="all 0.2s"
       _hover={{
         borderColor: `${locationColor}.200`,
-        transform: "translateY(-2px)",
+        
         shadow: "md",
       }}
       onClick={onSelect}
@@ -294,13 +294,13 @@ const LocationCard = ({ location, isSelected, onSelect }) => {
               {formatLocationText(location)}
             </Text>
 
-            <HStack spacing={4} fontSize="xs" color="gray.500">
+            <HStack spacing={4} fontSize="sm" color="gray.500">
               {location.ward_code && <Text>Ward: {location.ward_code}</Text>}
               {location.room_code && <Text>Room: {location.room_code}</Text>}
             </HStack>
 
             {location.created_at && (
-              <Text fontSize="xs" color="gray.400" mt={2}>
+              <Text fontSize="sm" color="gray.400" mt={2}>
                 Used on: {new Date(location.created_at).toLocaleDateString()}
               </Text>
             )}

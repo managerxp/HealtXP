@@ -89,7 +89,7 @@ const BedDetailsModal = ({
   return (
     <>
       <Modal isOpen={isOpen} onClose={onClose} size="lg" isCentered>
-        <ModalOverlay bg="blackAlpha.600" backdropFilter="blur(4px)" />
+        <ModalOverlay bg="blackAlpha.600" />
         <ModalContent borderRadius="xl" boxShadow="2xl">
           <ModalHeader pb={3}>
             <Flex align="center" justify="space-between">
@@ -213,7 +213,7 @@ const BedDetailsModal = ({
                   p={4}
                   bg={`${statusColor}.50`}
                   borderRadius="lg"
-                  borderLeft="4px solid"
+                  borderLeft="1px solid"
                   borderLeftColor={`${statusColor}.400`}
                 >
                   <Flex justify="space-between" align="center" mb={2}>
@@ -347,7 +347,7 @@ const BedDetailsModal = ({
                   </Text>
                   <Flex gap={6}>
                     <Box>
-                      <Text fontSize="xs" color="gray.500">
+                      <Text fontSize="sm" color="gray.500">
                         Bed ID
                       </Text>
                       <Text fontSize="sm" fontWeight="medium">
@@ -355,7 +355,7 @@ const BedDetailsModal = ({
                       </Text>
                     </Box>
                     <Box>
-                      <Text fontSize="xs" color="gray.500">
+                      <Text fontSize="sm" color="gray.500">
                         Last Updated
                       </Text>
                       <Text fontSize="sm" fontWeight="medium">

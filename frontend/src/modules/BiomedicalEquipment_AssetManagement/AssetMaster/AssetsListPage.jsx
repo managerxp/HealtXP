@@ -65,7 +65,7 @@ const InputField = React.memo(({ label, children, isRequired = false, icon, tool
                 {tooltip && (
                     <Tooltip label={tooltip} placement="top-start" hasArrow>
                         <Box ml={1} cursor="help">
-                            <FiInfo size={14} color="#718096" />
+                            <FiInfo size={14} color="#556072" />
                         </Box>
                     </Tooltip>
                 )}
@@ -82,7 +82,7 @@ const InputField = React.memo(({ label, children, isRequired = false, icon, tool
                 {children}
             </Box>
             {helperText && (
-                <Text fontSize="xs" color="gray.500" mt={1}>
+                <Text fontSize="sm" color="gray.500" mt={1}>
                     {helperText}
                 </Text>
             )}
@@ -102,7 +102,7 @@ const SectionCard = React.memo(({ title, subtitle, icon, children, badge, gridCo
             boxShadow="sm"
             overflow="hidden"
             transition="all 0.2s"
-            _hover={{ transform: "translateY(-2px)", boxShadow: "lg" }}
+            _hover={{ boxShadow: "lg" }}
         >
             <CardHeader bg={headerBg} py={4}>
                 <Flex align="center" justify="space-between">
@@ -151,7 +151,7 @@ const StatusBadge = ({ status }) => {
             px={3}
             py={1}
             borderRadius="full"
-            fontSize="xs"
+            fontSize="sm"
             fontWeight="600"
         >
             <HStack spacing={1}>
@@ -181,7 +181,7 @@ const CurrentStatusBadge = ({ currentStatus }) => {
             px={3}
             py={1}
             borderRadius="full"
-            fontSize="xs"
+            fontSize="sm"
             fontWeight="600"
         >
             <HStack spacing={1}>
@@ -211,7 +211,7 @@ const AssetStatusBadge = ({ assetStatus }) => {
             px={3}
             py={1}
             borderRadius="full"
-            fontSize="xs"
+            fontSize="sm"
             fontWeight="600"
         >
             <HStack spacing={1}>
@@ -290,7 +290,7 @@ const AssetsListPage = () => {
         ward_id: "",
         room_id: "",
         location_level: "BUILDING",
-        assigned_date: new Date().toISOString().split('T')[0],
+        assigned_date: new Date().toLocaleDateString("en-CA"),
         room_in_floor: "floor", // Add this field
     });
 
@@ -651,7 +651,7 @@ const AssetsListPage = () => {
             ward_code: "",
             room_id: "",
             location_level: "BUILDING",
-            assigned_date: new Date().toISOString().split("T")[0],
+            assigned_date: new Date().toLocaleDateString("en-CA"),
             room_in_floor: "floor",
         });
 
@@ -687,7 +687,7 @@ const AssetsListPage = () => {
                     location_level: existingLocation.location_level || "BUILDING",
                     assigned_date: existingLocation.assigned_date
                         ? existingLocation.assigned_date.split("T")[0]
-                        : new Date().toISOString().split("T")[0],
+                        : new Date().toLocaleDateString("en-CA"),
                     room_in_floor
                 }));
 
@@ -814,7 +814,7 @@ const AssetsListPage = () => {
             ward_code: "",
             room_id: "",
             location_level: "BUILDING",
-            assigned_date: new Date().toISOString().split('T')[0],
+            assigned_date: new Date().toLocaleDateString("en-CA"),
             room_in_floor: "floor",
         });
         setFloors([]);
@@ -1031,7 +1031,7 @@ const AssetsListPage = () => {
                                         {totalAssets}
                                     </StatNumber>
                                     <StatHelpText>
-                                        <Text fontSize="xs" color="blue.600">
+                                        <Text fontSize="sm" color="blue.600">
                                             Registered in system
                                         </Text>
                                     </StatHelpText>
@@ -1050,7 +1050,7 @@ const AssetsListPage = () => {
                                     <StatHelpText>
                                         <Flex align="center">
                                             <Box h={2} w={2} bg="green.400" borderRadius="full" mr={2} />
-                                            <Text fontSize="xs" color="green.600">
+                                            <Text fontSize="sm" color="green.600">
                                                 Ready for assignment
                                             </Text>
                                         </Flex>
@@ -1070,7 +1070,7 @@ const AssetsListPage = () => {
                                     <StatHelpText>
                                         <Flex align="center">
                                             <Box h={2} w={2} bg="blue.400" borderRadius="full" mr={2} />
-                                            <Text fontSize="xs" color="blue.600">
+                                            <Text fontSize="sm" color="blue.600">
                                                 In use
                                             </Text>
                                         </Flex>
@@ -1090,7 +1090,7 @@ const AssetsListPage = () => {
                                     <StatHelpText>
                                         <Flex align="center">
                                             <Box h={2} w={2} bg="orange.400" borderRadius="full" mr={2} />
-                                            <Text fontSize="xs" color="orange.600">
+                                            <Text fontSize="sm" color="orange.600">
                                                 Require attention
                                             </Text>
                                         </Flex>
@@ -1273,7 +1273,7 @@ const AssetsListPage = () => {
                                                         <Text fontWeight="600" color="blue.600">
                                                             {asset.asset_code}
                                                         </Text>
-                                                        <Text fontSize="xs" color="gray.600">
+                                                        <Text fontSize="sm" color="gray.600">
                                                             SN: {asset.serial_number || "N/A"}
                                                         </Text>
                                                     </VStack>
@@ -1283,7 +1283,7 @@ const AssetsListPage = () => {
                                                         <Text fontWeight="500">{asset.asset_name}</Text>
                                                         <HStack spacing={2}>
                                                             <Text fontSize="sm" color="gray.600">
-                                                                {asset.brand && `${asset.brand} • `}{asset.model}
+                                                                {asset.brand && `${asset.brand}, `}{asset.model}
                                                             </Text>
                                                         </HStack>
                                                     </VStack>
@@ -1322,7 +1322,7 @@ const AssetsListPage = () => {
                                                                     onChange={() => handleToggleStatus(asset)}
                                                                     isDisabled={isSubmitting && selectedAsset?.asset_id === asset.asset_id}
                                                                 />
-                                                                <Text fontSize="xs" fontWeight="600">
+                                                                <Text fontSize="sm" fontWeight="600">
                                                                     {asset.asset_status === "Active" ? "Active" : "Inactive"}
                                                                 </Text>
                                                             </HStack>
@@ -1411,7 +1411,7 @@ const AssetsListPage = () => {
                                             <Badge
                                                 colorScheme="blue"
                                                 variant="subtle"
-                                                fontSize="xs"
+                                                fontSize="sm"
                                                 px={3}
                                                 py={1}
                                                 borderRadius="full"
@@ -1450,14 +1450,14 @@ const AssetsListPage = () => {
                                                 <CardBody>
                                                     <VStack spacing={4} align="stretch">
                                                         <Box>
-                                                            <Text fontSize="xs" fontWeight="600" color="gray.500" mb={1}>ASSET CODE</Text>
+                                                            <Text fontSize="sm" fontWeight="600" color="gray.500" mb={1}>ASSET CODE</Text>
                                                             <Text fontSize="lg" fontWeight="600" color="blue.600">
                                                                 {selectedAsset.asset_code}
                                                             </Text>
                                                         </Box>
 
                                                         <Box>
-                                                            <Text fontSize="xs" fontWeight="600" color="gray.500" mb={1}>ASSET NAME</Text>
+                                                            <Text fontSize="sm" fontWeight="600" color="gray.500" mb={1}>ASSET NAME</Text>
                                                             <Text fontSize="md" fontWeight="500">
                                                                 {selectedAsset.asset_name}
                                                             </Text>
@@ -1465,13 +1465,13 @@ const AssetsListPage = () => {
 
                                                         <HStack spacing={6}>
                                                             <Box flex={1}>
-                                                                <Text fontSize="xs" fontWeight="600" color="gray.500" mb={1}>CATEGORY</Text>
+                                                                <Text fontSize="sm" fontWeight="600" color="gray.500" mb={1}>CATEGORY</Text>
                                                                 <Badge colorScheme="blue" variant="subtle" px={3} py={1}>
                                                                     {selectedAsset.category_name}
                                                                 </Badge>
                                                             </Box>
                                                             <Box flex={1}>
-                                                                <Text fontSize="xs" fontWeight="600" color="gray.500" mb={1}>VENDOR</Text>
+                                                                <Text fontSize="sm" fontWeight="600" color="gray.500" mb={1}>VENDOR</Text>
                                                                 <Text fontSize="sm">{selectedAsset.vendor_name || "N/A"}</Text>
                                                             </Box>
                                                         </HStack>
@@ -1490,17 +1490,17 @@ const AssetsListPage = () => {
                                                 <CardBody>
                                                     <VStack spacing={4} align="stretch">
                                                         <Box>
-                                                            <Text fontSize="xs" fontWeight="600" color="gray.500" mb={2}>SYSTEM STATUS</Text>
+                                                            <Text fontSize="sm" fontWeight="600" color="gray.500" mb={2}>SYSTEM STATUS</Text>
                                                             <AssetStatusBadge assetStatus={selectedAsset.asset_status} />
                                                         </Box>
 
                                                         <Box>
-                                                            <Text fontSize="xs" fontWeight="600" color="gray.500" mb={2}>CURRENT STATUS</Text>
+                                                            <Text fontSize="sm" fontWeight="600" color="gray.500" mb={2}>CURRENT STATUS</Text>
                                                             <CurrentStatusBadge currentStatus={selectedAsset.current_status} />
                                                         </Box>
 
                                                         <Box>
-                                                            <Text fontSize="xs" fontWeight="600" color="gray.500" mb={1}>LAST UPDATED</Text>
+                                                            <Text fontSize="sm" fontWeight="600" color="gray.500" mb={1}>LAST UPDATED</Text>
                                                             <Text fontSize="sm">{formatDate(selectedAsset.updated_at) || "N/A"}</Text>
                                                         </Box>
                                                     </VStack>
@@ -1519,22 +1519,22 @@ const AssetsListPage = () => {
                                                     <VStack spacing={4} align="stretch">
                                                         <HStack spacing={6}>
                                                             <Box flex={1}>
-                                                                <Text fontSize="xs" fontWeight="600" color="gray.500" mb={1}>BRAND</Text>
+                                                                <Text fontSize="sm" fontWeight="600" color="gray.500" mb={1}>BRAND</Text>
                                                                 <Text fontSize="sm">{selectedAsset.brand || "N/A"}</Text>
                                                             </Box>
                                                             <Box flex={1}>
-                                                                <Text fontSize="xs" fontWeight="600" color="gray.500" mb={1}>MODEL</Text>
+                                                                <Text fontSize="sm" fontWeight="600" color="gray.500" mb={1}>MODEL</Text>
                                                                 <Text fontSize="sm">{selectedAsset.model || "N/A"}</Text>
                                                             </Box>
                                                         </HStack>
 
                                                         <Box>
-                                                            <Text fontSize="xs" fontWeight="600" color="gray.500" mb={1}>SERIAL NUMBER</Text>
+                                                            <Text fontSize="sm" fontWeight="600" color="gray.500" mb={1}>SERIAL NUMBER</Text>
                                                             <Text fontSize="sm" fontFamily="mono">{selectedAsset.serial_number || "N/A"}</Text>
                                                         </Box>
 
                                                         <Box>
-                                                            <Text fontSize="xs" fontWeight="600" color="gray.500" mb={1}>DESCRIPTION</Text>
+                                                            <Text fontSize="sm" fontWeight="600" color="gray.500" mb={1}>DESCRIPTION</Text>
                                                             <Text fontSize="sm" color="gray.700">
                                                                 {selectedAsset.asset_description || "No description available"}
                                                             </Text>
@@ -1555,7 +1555,7 @@ const AssetsListPage = () => {
                                                     <CardBody>
                                                         <VStack spacing={4} align="stretch">
                                                             <Box>
-                                                                <Text fontSize="xs" fontWeight="600" color="gray.500" mb={1}>LOCATION LEVEL</Text>
+                                                                <Text fontSize="sm" fontWeight="600" color="gray.500" mb={1}>LOCATION LEVEL</Text>
                                                                 <Badge
                                                                     colorScheme="blue"
                                                                     variant="subtle"
@@ -1568,7 +1568,7 @@ const AssetsListPage = () => {
                                                             </Box>
 
                                                             <Box>
-                                                                <Text fontSize="xs" fontWeight="600" color="gray.500" mb={1}>CURRENT LOCATION</Text>
+                                                                <Text fontSize="sm" fontWeight="600" color="gray.500" mb={1}>CURRENT LOCATION</Text>
                                                                 <VStack align="start" spacing={2}>
                                                                     {selectedAsset.building_name && (
                                                                         <HStack spacing={2}>
@@ -1602,7 +1602,7 @@ const AssetsListPage = () => {
 
                                                             {selectedAsset.assigned_date && (
                                                                 <Box>
-                                                                    <Text fontSize="xs" fontWeight="600" color="gray.500" mb={1}>ASSIGNED DATE</Text>
+                                                                    <Text fontSize="sm" fontWeight="600" color="gray.500" mb={1}>ASSIGNED DATE</Text>
                                                                     <HStack>
                                                                         <Icon as={FiCalendar} size="14px" color="gray.400" />
                                                                         <Text fontSize="sm">{formatDate(selectedAsset.assigned_date)}</Text>
@@ -1684,7 +1684,7 @@ const AssetsListPage = () => {
                                                     <SimpleGrid columns={{ base: 1, md: 2 }} spacing={6}>
                                                         <VStack spacing={4} align="stretch">
                                                             <Box>
-                                                                <Text fontSize="xs" fontWeight="600" color="gray.500" mb={1}>PURCHASE DATE</Text>
+                                                                <Text fontSize="sm" fontWeight="600" color="gray.500" mb={1}>PURCHASE DATE</Text>
                                                                 <HStack>
                                                                     <Icon as={FiCalendar} size="14px" color="gray.400" />
                                                                     <Text fontSize="sm">{formatDate(selectedAsset.purchase_date)}</Text>
@@ -1692,7 +1692,7 @@ const AssetsListPage = () => {
                                                             </Box>
 
                                                             <Box>
-                                                                <Text fontSize="xs" fontWeight="600" color="gray.500" mb={1}>INSTALLATION DATE</Text>
+                                                                <Text fontSize="sm" fontWeight="600" color="gray.500" mb={1}>INSTALLATION DATE</Text>
                                                                 <HStack>
                                                                     <Icon as={FiCalendar} size="14px" color="gray.400" />
                                                                     <Text fontSize="sm">{formatDate(selectedAsset.installation_date)}</Text>
@@ -1702,7 +1702,7 @@ const AssetsListPage = () => {
 
                                                         <VStack spacing={4} align="stretch">
                                                             <Box>
-                                                                <Text fontSize="xs" fontWeight="600" color="gray.500" mb={1}>PURCHASE COST</Text>
+                                                                <Text fontSize="sm" fontWeight="600" color="gray.500" mb={1}>PURCHASE COST</Text>
                                                                 <HStack>
                                                                     <Icon as={FiDollarSign} size="14px" color="gray.400" />
                                                                     <Text fontSize="sm" fontWeight="600">
@@ -1712,7 +1712,7 @@ const AssetsListPage = () => {
                                                             </Box>
 
                                                             <Box>
-                                                                <Text fontSize="xs" fontWeight="600" color="gray.500" mb={1}>INVOICE NUMBER</Text>
+                                                                <Text fontSize="sm" fontWeight="600" color="gray.500" mb={1}>INVOICE NUMBER</Text>
                                                                 <HStack>
                                                                     <Icon as={FiFileText} size="14px" color="gray.400" />
                                                                     <Text fontSize="sm">{selectedAsset.invoice_number || "N/A"}</Text>
@@ -1723,7 +1723,7 @@ const AssetsListPage = () => {
 
                                                     {selectedAsset.purchase_order_number && (
                                                         <Box mt={4}>
-                                                            <Text fontSize="xs" fontWeight="600" color="gray.500" mb={1}>PURCHASE ORDER</Text>
+                                                            <Text fontSize="sm" fontWeight="600" color="gray.500" mb={1}>PURCHASE ORDER</Text>
                                                             <Text fontSize="sm">{selectedAsset.purchase_order_number}</Text>
                                                         </Box>
                                                     )}
@@ -1746,11 +1746,11 @@ const AssetsListPage = () => {
                                                                 <VStack spacing={4} align="stretch">
                                                                     <Heading size="xs" color="gray.600">WARRANTY PERIOD</Heading>
                                                                     <Box>
-                                                                        <Text fontSize="xs" fontWeight="600" color="gray.500" mb={1}>START DATE</Text>
+                                                                        <Text fontSize="sm" fontWeight="600" color="gray.500" mb={1}>START DATE</Text>
                                                                         <Text fontSize="sm">{formatDate(selectedAsset.warranty_start)}</Text>
                                                                     </Box>
                                                                     <Box>
-                                                                        <Text fontSize="xs" fontWeight="600" color="gray.500" mb={1}>END DATE</Text>
+                                                                        <Text fontSize="sm" fontWeight="600" color="gray.500" mb={1}>END DATE</Text>
                                                                         <Text fontSize="sm">{formatDate(selectedAsset.warranty_end)}</Text>
                                                                     </Box>
                                                                 </VStack>
@@ -1761,11 +1761,11 @@ const AssetsListPage = () => {
                                                                 <VStack spacing={4} align="stretch">
                                                                     <Heading size="xs" color="gray.600">AMC PERIOD</Heading>
                                                                     <Box>
-                                                                        <Text fontSize="xs" fontWeight="600" color="gray.500" mb={1}>START DATE</Text>
+                                                                        <Text fontSize="sm" fontWeight="600" color="gray.500" mb={1}>START DATE</Text>
                                                                         <Text fontSize="sm">{formatDate(selectedAsset.amc_start)}</Text>
                                                                     </Box>
                                                                     <Box>
-                                                                        <Text fontSize="xs" fontWeight="600" color="gray.500" mb={1}>END DATE</Text>
+                                                                        <Text fontSize="sm" fontWeight="600" color="gray.500" mb={1}>END DATE</Text>
                                                                         <Text fontSize="sm">{formatDate(selectedAsset.amc_end)}</Text>
                                                                     </Box>
                                                                 </VStack>
@@ -1776,11 +1776,11 @@ const AssetsListPage = () => {
                                                                 <VStack spacing={4} align="stretch">
                                                                     <Heading size="xs" color="gray.600">CMC PERIOD</Heading>
                                                                     <Box>
-                                                                        <Text fontSize="xs" fontWeight="600" color="gray.500" mb={1}>START DATE</Text>
+                                                                        <Text fontSize="sm" fontWeight="600" color="gray.500" mb={1}>START DATE</Text>
                                                                         <Text fontSize="sm">{formatDate(selectedAsset.cmc_start)}</Text>
                                                                     </Box>
                                                                     <Box>
-                                                                        <Text fontSize="xs" fontWeight="600" color="gray.500" mb={1}>END DATE</Text>
+                                                                        <Text fontSize="sm" fontWeight="600" color="gray.500" mb={1}>END DATE</Text>
                                                                         <Text fontSize="sm">{formatDate(selectedAsset.cmc_end)}</Text>
                                                                     </Box>
                                                                 </VStack>
@@ -1802,7 +1802,7 @@ const AssetsListPage = () => {
                                                     <SimpleGrid columns={{ base: 1, md: 2 }} spacing={6}>
                                                         <VStack spacing={4} align="stretch">
                                                             <Box>
-                                                                <Text fontSize="xs" fontWeight="600" color="gray.500" mb={1}>CREATED AT</Text>
+                                                                <Text fontSize="sm" fontWeight="600" color="gray.500" mb={1}>CREATED AT</Text>
                                                                 <HStack>
                                                                     <Icon as={FiCalendar} size="14px" color="gray.400" />
                                                                     <Text fontSize="sm">{formatDate(selectedAsset.created_at)}</Text>
@@ -1810,14 +1810,14 @@ const AssetsListPage = () => {
                                                             </Box>
 
                                                             <Box>
-                                                                <Text fontSize="xs" fontWeight="600" color="gray.500" mb={1}>CREATED BY</Text>
+                                                                <Text fontSize="sm" fontWeight="600" color="gray.500" mb={1}>CREATED BY</Text>
                                                                 <Text fontSize="sm">{selectedAsset.created_by_name || "System"}</Text>
                                                             </Box>
                                                         </VStack>
 
                                                         <VStack spacing={4} align="stretch">
                                                             <Box>
-                                                                <Text fontSize="xs" fontWeight="600" color="gray.500" mb={1}>LAST UPDATED</Text>
+                                                                <Text fontSize="sm" fontWeight="600" color="gray.500" mb={1}>LAST UPDATED</Text>
                                                                 <HStack>
                                                                     <Icon as={FiCalendar} size="14px" color="gray.400" />
                                                                     <Text fontSize="sm">{formatDate(selectedAsset.updated_at) || "N/A"}</Text>
@@ -1825,7 +1825,7 @@ const AssetsListPage = () => {
                                                             </Box>
 
                                                             <Box>
-                                                                <Text fontSize="xs" fontWeight="600" color="gray.500" mb={1}>UPDATED BY</Text>
+                                                                <Text fontSize="sm" fontWeight="600" color="gray.500" mb={1}>UPDATED BY</Text>
                                                                 <Text fontSize="sm">{selectedAsset.updated_by_name || "N/A"}</Text>
                                                             </Box>
                                                         </VStack>
@@ -1923,7 +1923,7 @@ const AssetsListPage = () => {
                                             <Badge
                                                 colorScheme="blue"
                                                 variant="solid"
-                                                fontSize="xs"
+                                                fontSize="sm"
                                                 px={3}
                                                 py={1}
                                                 borderRadius="full"
@@ -1958,7 +1958,7 @@ const AssetsListPage = () => {
                                             </StepIndicator>
                                             <Box flexShrink="0">
                                                 <StepTitle fontSize="sm">{step.title}</StepTitle>
-                                                <StepDescription fontSize="xs">{step.description}</StepDescription>
+                                                <StepDescription fontSize="sm">{step.description}</StepDescription>
                                             </Box>
                                             <StepSeparator />
                                         </Step>
@@ -2451,26 +2451,26 @@ const AssetsListPage = () => {
                                         <Box>
                                             <Text fontWeight="600" color="red.800">{selectedAsset.asset_name}</Text>
                                             <Text fontSize="sm" color="red.600">
-                                                {selectedAsset.asset_code} • {selectedAsset.model}
+                                                {selectedAsset.asset_code}, {selectedAsset.model}
                                             </Text>
                                         </Box>
                                     </HStack>
                                     <Divider borderColor="red.200" my={3} />
                                     <SimpleGrid columns={2} spacing={3}>
                                         <Box>
-                                            <Text fontSize="xs" color="gray.600">Category</Text>
+                                            <Text fontSize="sm" color="gray.600">Category</Text>
                                             <Text fontSize="sm" fontWeight="500">{selectedAsset.category_name}</Text>
                                         </Box>
                                         <Box>
-                                            <Text fontSize="xs" color="gray.600">System Status</Text>
+                                            <Text fontSize="sm" color="gray.600">System Status</Text>
                                             <StatusBadge status={selectedAsset.asset_status} />
                                         </Box>
                                         <Box>
-                                            <Text fontSize="xs" color="gray.600">Current Status</Text>
+                                            <Text fontSize="sm" color="gray.600">Current Status</Text>
                                             <CurrentStatusBadge currentStatus={selectedAsset.current_status} />
                                         </Box>
                                         <Box>
-                                            <Text fontSize="xs" color="gray.600">Cost</Text>
+                                            <Text fontSize="sm" color="gray.600">Cost</Text>
                                             <Text fontSize="sm">{formatCurrency(selectedAsset.purchase_cost)}</Text>
                                         </Box>
                                     </SimpleGrid>
@@ -2664,7 +2664,7 @@ const AssetsListPage = () => {
                                                                     ward_code: "",
                                                                     room_id: "",
                                                                     location_level: level,
-                                                                    assigned_date: new Date().toISOString().split('T')[0],
+                                                                    assigned_date: new Date().toLocaleDateString("en-CA"),
                                                                     room_in_floor: "floor",
                                                                 });
 
@@ -2882,7 +2882,7 @@ const AssetsListPage = () => {
                                                                             <Icon as={FiLayers} size={16} />
                                                                             <VStack align="start" spacing={0}>
                                                                                 <Text fontSize="md" fontWeight="500">Room in Floor</Text>
-                                                                                <Text fontSize="xs" color="gray.500">Room belongs directly to floor</Text>
+                                                                                <Text fontSize="sm" color="gray.500">Room belongs directly to floor</Text>
                                                                             </VStack>
                                                                         </HStack>
                                                                     </Radio>
@@ -2891,7 +2891,7 @@ const AssetsListPage = () => {
                                                                             <Icon as={FiUsers} size={16} />
                                                                             <VStack align="start" spacing={0}>
                                                                                 <Text fontSize="md" fontWeight="500">Room in Ward</Text>
-                                                                                <Text fontSize="xs" color="gray.500">Room belongs to a ward in the floor</Text>
+                                                                                <Text fontSize="sm" color="gray.500">Room belongs to a ward in the floor</Text>
                                                                             </VStack>
                                                                         </HStack>
                                                                     </Radio>
@@ -2992,7 +2992,7 @@ const AssetsListPage = () => {
                                                                         </Text>
                                                                     )}
                                                                 </Badge>
-                                                                <Text fontSize="xs" color="gray.500" mt={2}>
+                                                                <Text fontSize="sm" color="gray.500" mt={2}>
                                                                     Asset will be assigned at {locationFormData.location_level.toLowerCase()} level
                                                                 </Text>
                                                             </Box>

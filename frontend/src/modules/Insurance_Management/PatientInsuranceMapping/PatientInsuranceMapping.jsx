@@ -1011,7 +1011,7 @@ const PatientInsuranceMapping = ({ patientId: initialPatientId, patientName: ini
                         onClick={handleAddPolicyClick}
                         size="lg"
                         boxShadow="md"
-                        _hover={{ transform: 'translateY(-2px)', boxShadow: 'lg' }}
+                        _hover={{ boxShadow: 'lg' }}
                         transition="all 0.2s"
                         minW="200px"
                     >
@@ -1200,9 +1200,9 @@ const PatientInsuranceMapping = ({ patientId: initialPatientId, patientName: ini
                                         w="full"
                                         borderRadius="lg"
                                         boxShadow="sm"
-                                        _hover={{ boxShadow: 'md', transform: 'translateY(-2px)' }}
+                                        _hover={{ boxShadow: 'md' }}
                                         transition="all 0.2s"
-                                        borderLeft="8px solid"
+                                        borderLeft="1px solid"
                                         borderLeftColor={
                                             policy.verification_status === "VERIFIED" ? "green.400" :
                                                 policy.verification_status === "REJECTED" ? "red.400" : "yellow.400"
@@ -1222,7 +1222,7 @@ const PatientInsuranceMapping = ({ patientId: initialPatientId, patientName: ini
                                                             px={3}
                                                             py={1}
                                                             borderRadius="full"
-                                                            textTransform="uppercase"
+
                                                         >
                                                             {policy.verification_status}
                                                         </Badge>
@@ -1315,7 +1315,7 @@ const PatientInsuranceMapping = ({ patientId: initialPatientId, patientName: ini
                     scrollBehavior="inside"
                     motionPreset="scale"
                 >
-                    <ModalOverlay bg="blackAlpha.300" backdropFilter="blur(10px)" />
+                    <ModalOverlay bg="blackAlpha.300" />
                     <ModalContent borderRadius="xl" maxH="90vh" boxShadow="2xl">
                         <ModalHeader bg="blue.50" borderTopRadius="xl" py={4}>
                             <HStack spacing={3}>
@@ -1368,7 +1368,7 @@ const PatientInsuranceMapping = ({ patientId: initialPatientId, patientName: ini
                                         <FormErrorMessage>{errors.patient_id}</FormErrorMessage>
                                         {!selectedPatient && !editingPolicy && (
                                             <Text fontSize="sm" color="blue.500" mt={1}>
-                                                👆 Start by selecting a patient
+                                                Start by selecting a patient
                                             </Text>
                                         )}
                                     </FormControl>
@@ -1616,7 +1616,7 @@ const PatientInsuranceMapping = ({ patientId: initialPatientId, patientName: ini
                                     borderRadius="lg"
                                     px={8}
                                     boxShadow="md"
-                                    _hover={{ transform: 'translateY(-2px)', boxShadow: 'lg' }}
+                                    _hover={{ boxShadow: 'lg' }}
                                     transition="all 0.2s"
                                 >
                                     {editingPolicy ? "Update Policy" : "Save Policy"}
@@ -1628,7 +1628,7 @@ const PatientInsuranceMapping = ({ patientId: initialPatientId, patientName: ini
 
                 {/* Documents Modal */}
                 <Modal isOpen={isDocModalOpen} onClose={onDocModalClose} size="3xl" isCentered motionPreset="scale">
-                    <ModalOverlay bg="blackAlpha.300" backdropFilter="blur(10px)" />
+                    <ModalOverlay bg="blackAlpha.300" />
                     <ModalContent borderRadius="xl" boxShadow="2xl">
                         <ModalHeader bg="blue.50" borderTopRadius="xl" py={4}>
                             <HStack spacing={3}>
@@ -1696,7 +1696,7 @@ const PatientInsuranceMapping = ({ patientId: initialPatientId, patientName: ini
                                                                             <Text fontSize="sm" fontWeight="medium">
                                                                                 {file.name}
                                                                             </Text>
-                                                                            <Text fontSize="xs" color="gray.500">
+                                                                            <Text fontSize="sm" color="gray.500">
                                                                                 {formatFileSize(file.size)}
                                                                             </Text>
                                                                         </Box>
@@ -1709,7 +1709,7 @@ const PatientInsuranceMapping = ({ patientId: initialPatientId, patientName: ini
                                                                                 colorScheme="blue"
                                                                                 borderRadius="full"
                                                                             />
-                                                                            <Text fontSize="xs" textAlign="center">
+                                                                            <Text fontSize="sm" textAlign="center">
                                                                                 {uploadProgress[file.name]}%
                                                                             </Text>
                                                                         </Box>
@@ -1901,7 +1901,7 @@ const PatientInsuranceMapping = ({ patientId: initialPatientId, patientName: ini
                                                             _hover={{
                                                                 shadow: 'md',
                                                                 borderColor: 'blue.400',
-                                                                transform: 'translateY(-2px)',
+                                                                
                                                                 transition: 'all 0.2s'
                                                             }}
                                                         >
@@ -1988,13 +1988,13 @@ const PatientInsuranceMapping = ({ patientId: initialPatientId, patientName: ini
                                                                                 <Badge colorScheme="green" variant="subtle" px={2} py={1} borderRadius="full">
                                                                                     <HStack spacing={1}>
                                                                                         <CheckCircleIcon boxSize={3} />
-                                                                                        <Text fontSize="xs">Verified</Text>
+                                                                                        <Text fontSize="sm">Verified</Text>
                                                                                     </HStack>
                                                                                 </Badge>
                                                                             )}
                                                                         </HStack>
 
-                                                                        <HStack spacing={3} w="full" fontSize="xs" color="gray.500">
+                                                                        <HStack spacing={3} w="full" fontSize="sm" color="gray.500">
                                                                             <HStack>
                                                                                 <TimeIcon />
                                                                                 <Text>

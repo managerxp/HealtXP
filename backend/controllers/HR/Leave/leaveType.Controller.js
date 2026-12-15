@@ -136,6 +136,7 @@ export const getAllLeaveTypes = async (req, res) => {
 };
 
 export const updateLeaveType = async (req, res) => {
+  if (!req.body?.leave_code) return res.status(400).json({ success: false, message: 'leave_code is required' });
 
     const client = await pool.connect();
 

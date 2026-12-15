@@ -3,6 +3,7 @@ import { MultiSelectTheme } from "chakra-multiselect";
 
 const theme = extendTheme({
   colors: {
+    gray: { 500: "#5F6B7A" }, // default grey text failed AA contrast
     brand: {
       50: "#F0EEFE",
       100: "#E1DDFD",
@@ -36,7 +37,7 @@ const theme = extendTheme({
       lavender: "#A39AF5",
       cream: "#F3F4E3",
       ink: "#161616",
-      muted: "#969696",
+      muted: "#6B6B75",
       border: "#E5E5E5",
     },
   },

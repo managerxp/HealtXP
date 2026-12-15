@@ -371,6 +371,7 @@ export const markItemAsPrepared = async (req, res) => {
 };
 
 export const markMealAsDelivered = async (req, res) => {
+  if (!Array.isArray(req.body?.meal_items)) return res.status(400).json({ success: false, message: 'meal_items is required' });
   try {
     const {
       mealScheduleId,

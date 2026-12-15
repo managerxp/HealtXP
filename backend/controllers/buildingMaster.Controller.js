@@ -67,10 +67,6 @@ export const getAllBuildings = async (req, res) => {
 
     const result = await client.query(query, [hospital_id]);
 
-    if (result.rows.length === 0) {
-      return res.status(400).json({ message: "No Buildings Avialble" });
-    }
-
     res.status(200).json({ message: "Success", buildings: result.rows });
   } catch (error) {
     console.error(error);

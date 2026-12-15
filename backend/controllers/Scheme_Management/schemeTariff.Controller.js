@@ -65,7 +65,7 @@ export const getAllSchemeTariffs = async (req, res) => {
         st.*,
         sm.scheme_name,
         sim.service_name,
-        e.employee_name as created_by_name
+        CONCAT_WS(' ', e.first_name, e.last_name) as created_by_name
       FROM scheme_tariff st
       LEFT JOIN scheme_master sm ON st.scheme_id = sm.scheme_id
       LEFT JOIN service_item_mapping sim ON st.service_id = sim.service_id
@@ -103,7 +103,7 @@ export const getSchemeTariffById = async (req, res) => {
         st.*,
         sm.scheme_name,
         sim.service_name,
-        e.employee_name as created_by_name
+        CONCAT_WS(' ', e.first_name, e.last_name) as created_by_name
       FROM scheme_tariff st
       LEFT JOIN scheme_master sm ON st.scheme_id = sm.scheme_id
       LEFT JOIN service_item_mapping sim ON st.service_id = sim.service_id
@@ -266,7 +266,7 @@ export const getTariffsBySchemeId = async (req, res) => {
         st.*,
         sm.scheme_name,
         sim.service_name,
-        e.employee_name as created_by_name
+        CONCAT_WS(' ', e.first_name, e.last_name) as created_by_name
       FROM scheme_tariff st
       LEFT JOIN scheme_master sm ON st.scheme_id = sm.scheme_id
       LEFT JOIN service_item_mapping sim ON st.service_id = sim.service_id

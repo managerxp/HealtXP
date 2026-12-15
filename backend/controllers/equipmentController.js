@@ -348,6 +348,10 @@ export const addEquipment = async (req, res) => {
       equipmentNameId
     } = req.body;
 
+    if (!String(name || req.body.equipment_name || equipmentNameId || "").trim()) {
+      return res.status(400).json({ success: false, message: "equipment name is required" });
+    }
+
     const result = await pool.query(
       `INSERT INTO equipments
       (equipment_id, name, category_id, manufacturer, model, serial_number, purchase_date, warranty_expiry, current_status, cost, description, is_active, manufactured_date,

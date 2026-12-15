@@ -601,7 +601,7 @@ const DocumentsMaster = () => {
                                     accept="application/pdf"
                                     onChange={(e) => setFile(e.target.files[0])}
                                 />
-                                {file ? `📄 ${file.name}` : "Click to Upload PDF (≤10MB)"}
+                                {file ? `${file.name}` : "Click to Upload PDF (≤10MB)"}
                             </Box>
 
                             {previewUrl && (
@@ -672,7 +672,7 @@ const DocumentsMaster = () => {
                                     accept="application/pdf"
                                     onChange={(e) => setEditFile(e.target.files[0])}
                                 />
-                                {editFile ? `📄 ${editFile.name}` : "Click to replace PDF (optional, ≤10MB)"}
+                                {editFile ? `${editFile.name}` : "Click to replace PDF (optional, ≤10MB)"}
                             </Box>
 
                             {/* Preview Updated or Existing PDF */}

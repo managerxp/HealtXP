@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../utils/apiOrigin';
 import React, { useState, useEffect } from 'react';
 import {
     Box,
@@ -441,7 +442,7 @@ const InpatientCasesheetsPage = () => {
 
     const getAvatarUrl = (photoUrl, name) => {
         if (photoUrl && !photoUrl.includes('null')) {
-            return `http://localhost:6100${photoUrl}`;
+            return `${API_ORIGIN}${photoUrl}`;
         }
         return null;
     };
@@ -535,8 +536,8 @@ const InpatientCasesheetsPage = () => {
                                                         <Text fontSize="sm" color="gray.600">
                                                             ID: {casesheet.patient_id}
                                                         </Text>
-                                                        <Text fontSize="xs" color="gray.500">
-                                                            {casesheet.gender} • {casesheet.blood_group || 'N/A'}
+                                                        <Text fontSize="sm" color="gray.500">
+                                                            {casesheet.gender}, {casesheet.blood_group || 'N/A'}
                                                         </Text>
                                                     </Box>
                                                 </HStack>
@@ -565,7 +566,7 @@ const InpatientCasesheetsPage = () => {
                                                         >
                                                             {casesheet.nursing_notes.severity_level}
                                                         </Badge>
-                                                        <Text fontSize="xs" color="gray.600" maxW="150px" noOfLines={1}>
+                                                        <Text fontSize="sm" color="gray.600" maxW="150px" noOfLines={1}>
                                                             {getSeverityDescription(casesheet.nursing_notes.severity_level)}
                                                         </Text>
                                                         <Text fontSize="sm">
@@ -582,7 +583,7 @@ const InpatientCasesheetsPage = () => {
                                                 <Text fontSize="sm">
                                                     {new Date(casesheet.created_at).toLocaleDateString()}
                                                 </Text>
-                                                <Text fontSize="xs" color="gray.500">
+                                                <Text fontSize="sm" color="gray.500">
                                                     {new Date(casesheet.created_at).toLocaleTimeString()}
                                                 </Text>
                                             </Td>
@@ -811,7 +812,7 @@ const InpatientCasesheetsPage = () => {
                                                             <Text fontSize="sm" color="gray.700">
                                                                 {getSeverityDescription(selectedCasesheet.nursing_notes?.severity_level)}
                                                             </Text>
-                                                            <Text fontSize="xs" color="gray.500" mt={1}>
+                                                            <Text fontSize="sm" color="gray.500" mt={1}>
                                                                 Response Time: {esiLevels.find(l => l.level === selectedCasesheet.nursing_notes?.severity_level)?.time}
                                                             </Text>
                                                         </Box>
@@ -865,8 +866,8 @@ const InpatientCasesheetsPage = () => {
                                                                     <Badge colorScheme={level.color} mb={1}>
                                                                         {level.level}
                                                                     </Badge>
-                                                                    <Text fontSize="xs" fontWeight="500">{level.name}</Text>
-                                                                    <Text fontSize="xs" color="gray.600">{level.time}</Text>
+                                                                    <Text fontSize="sm" fontWeight="500">{level.name}</Text>
+                                                                    <Text fontSize="sm" color="gray.600">{level.time}</Text>
                                                                 </Box>
                                                             ))}
                                                         </SimpleGrid>
@@ -885,7 +886,7 @@ const InpatientCasesheetsPage = () => {
                                                                             <Box>
                                                                                 <Text fontWeight="500">{doctor.doctor_name}</Text>
                                                                                 <Text fontSize="sm" color="gray.600">
-                                                                                    {doctor.department} • {doctor.specialization}
+                                                                                    {doctor.department}, {doctor.specialization}
                                                                                 </Text>
                                                                             </Box>
                                                                             <Button

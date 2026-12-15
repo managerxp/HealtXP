@@ -340,14 +340,14 @@ const ProfessionalShiftCalendar = () => {
                                 size="sm"
                                 colorScheme={getStatusColor(shift.status)}
                                 variant="subtle"
-                                fontSize="2xs"
+                                fontSize="sm"
                                 px={1}
                               >
                                 {formatTime(shift.shift_start)}
                               </Badge>
                             ))}
                             {dayShifts.length > 2 && (
-                              <Text fontSize="2xs" color="gray.500">
+                              <Text fontSize="sm" color="gray.500">
                                 +{dayShifts.length - 2} more
                               </Text>
                             )}
@@ -402,7 +402,7 @@ const ProfessionalShiftCalendar = () => {
                           <HStack spacing={4} align="center">
                             <VStack align="start" spacing={0}>
                               <Text
-                                fontSize="xs"
+                                fontSize="sm"
                                 color="gray.500"
                                 fontWeight="medium"
                               >
@@ -417,7 +417,7 @@ const ProfessionalShiftCalendar = () => {
                             </Text>
                             <VStack align="start" spacing={0}>
                               <Text
-                                fontSize="xs"
+                                fontSize="sm"
                                 color="gray.500"
                                 fontWeight="medium"
                               >
@@ -442,7 +442,7 @@ const ProfessionalShiftCalendar = () => {
                           {shift.override_notes && (
                             <Box>
                               <Text
-                                fontSize="xs"
+                                fontSize="sm"
                                 color="gray.500"
                                 fontWeight="medium"
                               >

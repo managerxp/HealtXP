@@ -170,32 +170,11 @@ export default function FeedbackDashboard() {
   };
 
   const StatCard = ({ label, value, icon, accent, sub }) => (
-    <Box
-      bg="white"
-      p={6}
-      borderRadius="lg"
-      borderWidth="1px"
-      borderColor="gray.200"
-      shadow="sm"
-      transition="all 0.2s"
-      _hover={{ shadow: "md", transform: "translateY(-2px)" }}
-    >
-      <Flex align="center" justify="space-between" mb={3}>
-        <Text fontSize="2xl">{icon}</Text>
-        <Badge colorScheme={accent} variant="subtle" fontSize="xs">
-          {sub}
-        </Badge>
-      </Flex>
-      <Stat>
-        <StatLabel fontSize="sm" color="gray.600" fontWeight="medium">
-          {label}
-        </StatLabel>
-        <StatNumber fontSize="2xl" fontWeight="bold" color={`${accent}.600`}>
-          {value}
-        </StatNumber>
-        {sub && <StatHelpText fontSize="xs">{sub}</StatHelpText>}
-      </Stat>
-    </Box>
+    <div style={{ borderTop: "2px solid #E5E7EB", padding: "10px 0 4px" }}>
+      <div style={{ fontSize: "13px", fontWeight: 600, color: "#6B7280" }}>{label}</div>
+      <div style={{ fontSize: "26px", fontWeight: 700, lineHeight: 1.2, color: "#161616", marginTop: "4px" }}>{value ?? "—"}</div>
+      {sub && <div style={{ fontSize: "13px", color: "#6B7280", marginTop: "2px" }}>{sub}</div>}
+    </div>
   );
 
   const RatingBar = ({ label, value }) => (
@@ -254,7 +233,7 @@ export default function FeedbackDashboard() {
                 <Heading size="md" color="gray.800" fontWeight="semibold">
                   Feedback Management
                 </Heading>
-                <Text fontSize="xs" color="gray.500" mt={0.5}>
+                <Text fontSize="sm" color="gray.500" mt={0.5}>
                   Monitor patient satisfaction and service quality
                 </Text>
               </Box>
@@ -276,10 +255,10 @@ export default function FeedbackDashboard() {
         >
           <form onSubmit={handleFilter}>
             <Text
-              fontSize="xs"
+              fontSize="sm"
               fontWeight="bold"
-              textTransform="uppercase"
-              letterSpacing="wider"
+
+
               color="gray.500"
               mb={4}
             >
@@ -294,7 +273,7 @@ export default function FeedbackDashboard() {
               gap={4}
             >
               <FormControl>
-                <FormLabel fontSize="xs" fontWeight="medium" color="gray.600">
+                <FormLabel fontSize="sm" fontWeight="medium" color="gray.600">
                   From Date
                 </FormLabel>
                 <Input
@@ -308,7 +287,7 @@ export default function FeedbackDashboard() {
               </FormControl>
 
               <FormControl>
-                <FormLabel fontSize="xs" fontWeight="medium" color="gray.600">
+                <FormLabel fontSize="sm" fontWeight="medium" color="gray.600">
                   To Date
                 </FormLabel>
                 <Input
@@ -322,7 +301,7 @@ export default function FeedbackDashboard() {
               </FormControl>
 
               <FormControl>
-                <FormLabel fontSize="xs" fontWeight="medium" color="gray.600">
+                <FormLabel fontSize="sm" fontWeight="medium" color="gray.600">
                   Doctor Name
                 </FormLabel>
                 <Select
@@ -343,7 +322,7 @@ export default function FeedbackDashboard() {
               </FormControl>
 
               <FormControl>
-                <FormLabel fontSize="xs" fontWeight="medium" color="gray.600">
+                <FormLabel fontSize="sm" fontWeight="medium" color="gray.600">
                   Department
                 </FormLabel>
                 <Select
@@ -364,7 +343,7 @@ export default function FeedbackDashboard() {
               </FormControl>
 
               <FormControl>
-                <FormLabel fontSize="xs" fontWeight="medium" color="gray.600">
+                <FormLabel fontSize="sm" fontWeight="medium" color="gray.600">
                   Visit Type
                 </FormLabel>
                 <Select
@@ -654,7 +633,7 @@ export default function FeedbackDashboard() {
               >
                 <Box>
                   <Heading size="sm">Feedback Responses</Heading>
-                  <Text fontSize="xs" color="gray.500" mt={1}>
+                  <Text fontSize="sm" color="gray.500" mt={1}>
                     {report.feedbackList.length} records
                   </Text>
                 </Box>
@@ -687,11 +666,11 @@ export default function FeedbackDashboard() {
                         ].map((header) => (
                           <Th
                             key={header}
-                            fontSize="xs"
+                            fontSize="sm"
                             fontWeight="bold"
                             color="gray.600"
-                            textTransform="uppercase"
-                            letterSpacing="wider"
+
+
                             whiteSpace="nowrap"
                           >
                             {header}
@@ -750,7 +729,7 @@ export default function FeedbackDashboard() {
                                 px={2}
                                 py={1}
                                 borderRadius="md"
-                                fontSize="xs"
+                                fontSize="sm"
                                 fontWeight="bold"
                               >
                                 {rating}

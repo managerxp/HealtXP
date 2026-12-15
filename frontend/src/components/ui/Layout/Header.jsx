@@ -73,16 +73,16 @@ const Header = () => {
             </Text>
             {!isMobile && (
               <>
-                <Text fontSize="11px" color="#b0b8c4" fontWeight="400">
+                <Text fontSize="12px" color="#b0b8c4" fontWeight="400">
                   —
                 </Text>
-                <Text fontSize="11px" color="#7f8c9b" fontWeight="400">
+                <Text fontSize="12px" color="#7f8c9b" fontWeight="400">
                   {dateStr}
                 </Text>
-                <Text fontSize="11px" color="#b0b8c4" fontWeight="400">
+                <Text fontSize="12px" color="#b0b8c4" fontWeight="400">
                   ·
                 </Text>
-                <Text fontSize="11px" color="#7f8c9b" fontWeight="400">
+                <Text fontSize="12px" color="#7f8c9b" fontWeight="400">
                   {timeStr}
                 </Text>
               </>
@@ -151,7 +151,7 @@ const Header = () => {
                       {user?.name || "Admin"}
                     </Text>
                     <Text
-                      fontSize="10px"
+                      fontSize="12px"
                       color="#7f8c9b"
                       lineHeight="1.3"
                     >
@@ -164,7 +164,7 @@ const Header = () => {
                   name={user?.name || "Admin"}
                   bg="#1a73e8"
                   color="white"
-                  fontSize="11px"
+                  fontSize="12px"
                   fontWeight="600"
                 />
               </HStack>
@@ -186,7 +186,7 @@ const Header = () => {
                   <Text fontSize="12px" fontWeight="500" color="#2c3e50">
                     Profile
                   </Text>
-                  <Text fontSize="10px" color="#b0b8c4">
+                  <Text fontSize="12px" color="#b0b8c4">
                     Coming soon
                   </Text>
                 </Box>
@@ -201,7 +201,7 @@ const Header = () => {
                   <Text fontSize="12px" fontWeight="500" color="#2c3e50">
                     Settings
                   </Text>
-                  <Text fontSize="10px" color="#b0b8c4">
+                  <Text fontSize="12px" color="#b0b8c4">
                     Coming soon
                   </Text>
                 </Box>

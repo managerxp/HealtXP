@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../utils/apiOrigin';
 import React from 'react';
 import {
   Box,
@@ -40,7 +41,7 @@ const FollowUpCheckInTab = ({
 
   const getAvatarUrl = (photoUrl, name) => {
     if (photoUrl && !photoUrl.includes('null')) {
-      return `http://localhost:6100${photoUrl}`;
+      return `${API_ORIGIN}${photoUrl}`;
     }
     return null;
   };
@@ -143,10 +144,10 @@ const FollowUpCheckInTab = ({
                           <Text fontSize="sm" color="gray.600">
                             ID: {patient.patient_id}
                           </Text>
-                          <Text fontSize="xs" color="gray.500">
-                            Age: {calculateAge(patient.date_of_birth)} • {getGenderDisplay(patient.gender)}
+                          <Text fontSize="sm" color="gray.500">
+                            Age: {calculateAge(patient.date_of_birth)}, {getGenderDisplay(patient.gender)}
                           </Text>
-                          <Badge colorScheme="purple" variant="subtle" fontSize="xs">
+                          <Badge colorScheme="purple" variant="subtle" fontSize="sm">
                             Follow-up
                           </Badge>
                         </Box>
@@ -157,7 +158,7 @@ const FollowUpCheckInTab = ({
                         <Text fontSize="sm" fontWeight="500">
                           {getFollowUpDate(patient)}
                         </Text>
-                        <Text fontSize="xs" color="gray.500">
+                        <Text fontSize="sm" color="gray.500">
                           Scheduled
                         </Text>
                       </VStack>
@@ -176,7 +177,7 @@ const FollowUpCheckInTab = ({
                           <strong>Type:</strong> {patient.check_in_type || 'OPD'}
                         </Text>
                         {patient.medications && (
-                          <Text fontSize="xs" color="gray.600" fontStyle="italic">
+                          <Text fontSize="sm" color="gray.600" fontStyle="italic">
                             Meds: {patient.medications}
                           </Text>
                         )}

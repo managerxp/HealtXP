@@ -592,6 +592,10 @@ export const releaseSlot = async (req, res) => {
   const { slotId } = req.params;
   const { patient_id } = req.body;
 
+  if (!patient_id) {
+    return res.status(400).json({ success: false, message: "patient_id is required" });
+  }
+
   try {
     await pool.query(
       `UPDATE doctor_slots

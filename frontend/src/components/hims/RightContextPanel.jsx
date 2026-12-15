@@ -15,7 +15,7 @@ export default function RightContextPanel({ children, quickActions, title, subti
             </h2>
           )}
           {subtitle && (
-            <p style={{ margin: "3px 0 0", fontSize: "12px", color: "#969696" }}>{subtitle}</p>
+            <p style={{ margin: "3px 0 0", fontSize: "13px", color: "var(--hx-muted)" }}>{subtitle}</p>
           )}
         </div>
       )}
@@ -49,7 +49,7 @@ export default function RightContextPanel({ children, quickActions, title, subti
                     gap: "10px",
                     width: "100%",
                     padding: "11px 14px",
-                    borderRadius: "16px",
+                    borderRadius: "12px",
                     border: act.primary ? "1px solid #111111" : "1px solid #EFEFEF",
                     background: act.primary ? "#111111" : "#F7F7F9",
                     color: act.primary ? "#FFFFFF" : "#161616",

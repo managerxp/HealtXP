@@ -251,11 +251,11 @@ export const getPatientLocationById = async (req, res) => {
 
 //get admission by patient id and case sheet id
 export const getAdmissionByPatientAndCaseSheet = async (req, res) => {
-  const { patient_id, casesheet_id } = req.params;
+  const { patient_id, casesheet_id } = { ...req.query, ...req.params };
   try {
     const result = await pool.query(`
       SELECT * FROM admissions
-      WHERE patient_id = $1 AND case_sheet_id = $2 AND 
+      WHERE patient_id = $1 AND case_sheet_id = $2
     `, [patient_id, casesheet_id]);
     if (result.rows.length === 0) {
       return res.status(404).json({

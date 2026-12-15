@@ -311,7 +311,7 @@ const CreatePreAuthorization = () => {
               </Text>
             </Box>
           </HStack>
-          <Badge colorScheme="blue" px={3} py={1} borderRadius="full" fontSize="xs">
+          <Badge colorScheme="blue" px={3} py={1} borderRadius="full" fontSize="sm">
             New Request
           </Badge>
         </Flex>
@@ -363,7 +363,7 @@ const CreatePreAuthorization = () => {
                     noOptionsMessage={() => "No patients found"}
                   />
                   {errors.patient_id && (
-                    <Text fontSize="xs" color="red.500" mt={1}>{errors.patient_id}</Text>
+                    <Text fontSize="sm" color="red.500" mt={1}>{errors.patient_id}</Text>
                   )}
                 </FormControl>
               </GridItem>
@@ -386,7 +386,7 @@ const CreatePreAuthorization = () => {
                     width="100%"
                   />
                   {errors.admission_id && (
-                    <Text fontSize="xs" color="red.500" mt={1}>{errors.admission_id}</Text>
+                    <Text fontSize="sm" color="red.500" mt={1}>{errors.admission_id}</Text>
                   )}
                 </FormControl>
               </GridItem>
@@ -429,7 +429,7 @@ const CreatePreAuthorization = () => {
                     styles={selectStyles}
                   />
                   {errors.insurance_id && (
-                    <Text fontSize="xs" color="red.500" mt={1}>{errors.insurance_id}</Text>
+                    <Text fontSize="sm" color="red.500" mt={1}>{errors.insurance_id}</Text>
                   )}
                 </FormControl>
               </GridItem>
@@ -462,7 +462,7 @@ const CreatePreAuthorization = () => {
                     }}
                   />
                   {errors.plan_id && (
-                    <Text fontSize="xs" color="red.500" mt={1}>{errors.plan_id}</Text>
+                    <Text fontSize="sm" color="red.500" mt={1}>{errors.plan_id}</Text>
                   )}
                 </FormControl>
               </GridItem>
@@ -531,7 +531,7 @@ const CreatePreAuthorization = () => {
                   width="100%"
                 />
                 {errors.diagnosis && (
-                  <Text fontSize="xs" color="red.500" mt={1}>{errors.diagnosis}</Text>
+                  <Text fontSize="sm" color="red.500" mt={1}>{errors.diagnosis}</Text>
                 )}
               </FormControl>
 
@@ -553,7 +553,7 @@ const CreatePreAuthorization = () => {
                   width="100%"
                 />
                 {errors.proposed_treatment && (
-                  <Text fontSize="xs" color="red.500" mt={1}>{errors.proposed_treatment}</Text>
+                  <Text fontSize="sm" color="red.500" mt={1}>{errors.proposed_treatment}</Text>
                 )}
               </FormControl>
 
@@ -585,7 +585,7 @@ const CreatePreAuthorization = () => {
                       </NumberInputStepper>
                     </NumberInput>
                     {errors.estimated_amount && (
-                      <Text fontSize="xs" color="red.500" mt={1}>{errors.estimated_amount}</Text>
+                      <Text fontSize="sm" color="red.500" mt={1}>{errors.estimated_amount}</Text>
                     )}
                   </FormControl>
                 </GridItem>
@@ -634,7 +634,7 @@ const CreatePreAuthorization = () => {
                 <Text fontSize="sm" fontWeight="medium" color={textColor}>
                   Click to upload documents
                 </Text>
-                <Text fontSize="xs" color={mutedColor} mt={1}>
+                <Text fontSize="sm" color={mutedColor} mt={1}>
                   PDF, Images, DOC (Max 10MB each)
                 </Text>
               </Box>
@@ -672,7 +672,7 @@ const CreatePreAuthorization = () => {
                           <Text fontSize="sm" isTruncated maxW={{ base: "150px", md: "250px" }} color={textColor}>
                             {file.name}
                           </Text>
-                          <Text fontSize="xs" color={mutedColor} flexShrink={0}>
+                          <Text fontSize="sm" color={mutedColor} flexShrink={0}>
                             ({(file.size / 1024 / 1024).toFixed(2)} MB)
                           </Text>
                         </HStack>

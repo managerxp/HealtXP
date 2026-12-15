@@ -90,7 +90,7 @@ const AMCContractEntry = () => {
             try {
                 const res = await vendormasterAPI.getAmcProviderVendors();
                 if (!isMounted.current) return;
-                setVendors(res.data);
+                setVendors(res.data?.data ?? res.data);
             } catch {
                 if (!isMounted.current) return;
                 toast({
@@ -415,7 +415,7 @@ const AMCContractEntry = () => {
                                                 >
                                                     <VStack align="start" spacing={0}>
                                                         <Text fontWeight="medium">Preventive Maintenance</Text>
-                                                        <Text fontSize="xs" color="gray.500">PM Covered</Text>
+                                                        <Text fontSize="sm" color="gray.500">PM Covered</Text>
                                                     </VStack>
                                                 </Checkbox>
 
@@ -427,7 +427,7 @@ const AMCContractEntry = () => {
                                                 >
                                                     <VStack align="start" spacing={0}>
                                                         <Text fontWeight="medium">Breakdown Service</Text>
-                                                        <Text fontSize="xs" color="gray.500">Breakdown Covered</Text>
+                                                        <Text fontSize="sm" color="gray.500">Breakdown Covered</Text>
                                                     </VStack>
                                                 </Checkbox>
 
@@ -439,7 +439,7 @@ const AMCContractEntry = () => {
                                                 >
                                                     <VStack align="start" spacing={0}>
                                                         <Text fontWeight="medium">Spare Parts</Text>
-                                                        <Text fontSize="xs" color="gray.500">Spares Included</Text>
+                                                        <Text fontSize="sm" color="gray.500">Spares Included</Text>
                                                     </VStack>
                                                 </Checkbox>
                                             </SimpleGrid>
@@ -619,7 +619,7 @@ const AMCContractEntry = () => {
                                                             <Td>
                                                                 <VStack align="start" spacing={0}>
                                                                     <Text fontWeight="medium">{a.asset_name}</Text>
-                                                                    <Text fontSize="xs" color="gray.500">
+                                                                    <Text fontSize="sm" color="gray.500">
                                                                         Serial: {a.serial_number || "N/A"}
                                                                     </Text>
                                                                 </VStack>

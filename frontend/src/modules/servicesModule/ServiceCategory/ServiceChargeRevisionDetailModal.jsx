@@ -108,7 +108,7 @@ const ServiceChargeRevisionDetailModal = ({
             p={4}
             borderRadius="lg"
             mb={6}
-            borderLeft="4px solid"
+            borderLeft="1px solid"
             borderLeftColor="blue.500"
           >
             <VStack align="stretch" spacing={2}>
@@ -271,7 +271,7 @@ const ServiceChargeRevisionDetailModal = ({
                 <StatHelpText>
                   <HStack spacing={1}>
                     <Icon as={FaUserEdit} color="blue.500" boxSize={3} />
-                    <Text fontSize="xs">Modified the rate</Text>
+                    <Text fontSize="sm">Modified the rate</Text>
                   </HStack>
                 </StatHelpText>
               </Stat>
@@ -288,7 +288,7 @@ const ServiceChargeRevisionDetailModal = ({
                 <StatHelpText>
                   <HStack spacing={1}>
                     <TimeIcon color="blue.500" boxSize={3} />
-                    <Text fontSize="xs">{formatTime(revision.changed_at)}</Text>
+                    <Text fontSize="sm">{formatTime(revision.changed_at)}</Text>
                   </HStack>
                 </StatHelpText>
               </Stat>
@@ -301,7 +301,7 @@ const ServiceChargeRevisionDetailModal = ({
               bg="blue.50"
               p={4}
               borderRadius="lg"
-              borderLeft="4px solid"
+              borderLeft="1px solid"
               borderLeftColor="blue.400"
             >
               <Text fontWeight="bold" mb={2} color="blue.700">
@@ -343,7 +343,7 @@ const ServiceChargeRevisionDetailModal = ({
               <Text fontSize="sm" fontWeight="medium">
                 Rate Change Impact
               </Text>
-              <Text fontSize="xs">
+              <Text fontSize="sm">
                 This {isIncrease ? "increase" : "decrease"} of ₹
                 {Math.abs(absoluteChange)} will affect all future billing for
                 this service.

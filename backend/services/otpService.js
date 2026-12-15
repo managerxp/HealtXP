@@ -1,9 +1,10 @@
+import { randomInt } from "node:crypto";
 import pool from "../config/database.js";
 import bcrypt from "bcryptjs";
 
-// Generate 6-digit OTP
+// Generate 6-digit OTP (crypto, not Math.random)
 export const generateOtp = () => {
-  return Math.floor(100000 + Math.random() * 900000).toString();
+  return String(randomInt(100000, 1000000));
 };
 
 export const storeOtp = async (hospitalId, phoneNumber, otp) => {
@@ -44,7 +45,6 @@ export const verifyStoredOtp = async (
   enteredOtp
 ) => {
   const client = await pool.connect();
-console.log(hospitalId,phoneNumber,enteredOtp);
   try {
     await client.query("BEGIN");
 
@@ -158,3 +158,15 @@ console.log(hospitalId,phoneNumber,enteredOtp);
     client.release();
   }
 };
+
+// One code per number per minute, five per hour. Kept in memory: fine for one server,
+// ponytail: move to the otps table if the app ever runs on several servers.
+const sends = new Map();
+export const sendAllowed = (key) => {
+  const now = Date.now();
+  const recent = (sends.get(key) || []).filter((t) => now - t < 3600000);
+  if (recent.length >= 5 || (recent.length && now - recent.at(-1) < 60000)) return false;
+  sends.set(key, [...recent, now]);
+  return true;
+};
+setInterval(() => sends.forEach((v, k) => v.every((t) => Date.now() - t > 3600000) && sends.delete(k)), 600000).unref();

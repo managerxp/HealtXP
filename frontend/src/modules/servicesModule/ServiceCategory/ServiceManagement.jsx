@@ -336,19 +336,19 @@ const ServiceManagement = () => {
                                 px={2}
                                 py={0.5}
                                 borderRadius="4px"
-                                fontSize="11px"
+                                fontSize="13px"
                               >
                                 Bed {service.bed_number || service.bed_type || "Rate"}
                               </Badge>
                             </HStack>
                           ) : (
-                            <Badge colorScheme="gray" variant="subtle" fontSize="11px">
+                            <Badge colorScheme="gray" variant="subtle" fontSize="13px">
                               General
                             </Badge>
                           )}
                         </Td>
                         <Td>
-                          <Badge colorScheme="purple" variant="subtle" fontSize="11px">
+                          <Badge colorScheme="purple" variant="subtle" fontSize="13px">
                             {service.category_name}
                           </Badge>
                         </Td>
@@ -357,7 +357,7 @@ const ServiceManagement = () => {
                             <Badge
                               colorScheme="green"
                               variant="outline"
-                              fontSize="11.5px"
+                              fontSize="13px"
                               px={2}
                               py={0.5}
                               borderRadius="4px"
@@ -366,7 +366,7 @@ const ServiceManagement = () => {
                               ₹{parseFloat(service.hourly_rate || 0).toFixed(2)} / hr
                             </Badge>
                           ) : (
-                            <Text fontSize="xs" color="gray.600">
+                            <Text fontSize="sm" color="gray.600">
                               {getUnitLabel(service.unit_of_measure)}
                             </Text>
                           )}
@@ -377,7 +377,7 @@ const ServiceManagement = () => {
                             borderRadius="full"
                             px={2.5}
                             py={0.5}
-                            fontSize="10.5px"
+                            fontSize="13px"
                           >
                             {service.is_active ? "Active" : "Inactive"}
                           </Badge>

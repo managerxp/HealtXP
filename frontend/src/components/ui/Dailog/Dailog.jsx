@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../../utils/apiOrigin';
 import {
   Modal,
   ModalOverlay,
@@ -62,7 +63,7 @@ function DialogModal({
       borderBottom="1px solid #f0f2f5"
     >
       <Text
-        fontSize="12px"
+        fontSize="13px"
         fontWeight="500"
         color="#7f8c9b"
         flexShrink={0}
@@ -86,11 +87,11 @@ function DialogModal({
   const SectionBlock = ({ label, children }) => (
     <Box>
       <Text
-        fontSize="10px"
+        fontSize="13px"
         fontWeight="600"
         color="#b0b8c4"
-        textTransform="uppercase"
-        letterSpacing="0.08em"
+
+
         mb="8px"
         pb="8px"
         borderBottom="1px solid #e8ecf1"
@@ -103,7 +104,7 @@ function DialogModal({
 
   return (
     <Modal onClose={onClose} isOpen={open} isCentered size="xl">
-      <ModalOverlay bg="rgba(0,0,0,0.3)" backdropFilter="blur(4px)" />
+      <ModalOverlay bg="rgba(0,0,0,0.3)" />
 
       <ModalContent
         bg="white"
@@ -128,7 +129,7 @@ function DialogModal({
           {data && (
             <Avatar
               size="md"
-              src={"http://localhost:6100" + (data.photo_url || "")}
+              src={API_ORIGIN + (data.photo_url || "")}
               name={data.first_name + " " + data.last_name}
               bg="#1a73e8"
               color="white"
@@ -151,7 +152,7 @@ function DialogModal({
                 : title}
             </Text>
             {data && data.umr_no && (
-              <Text fontSize="12px" color="#7f8c9b" lineHeight="1.3" mt="2px">
+              <Text fontSize="13px" color="var(--hx-muted)" lineHeight="1.3" mt="2px">
                 UMR {data.umr_no}
               </Text>
             )}
@@ -160,7 +161,7 @@ function DialogModal({
           {data && (
             <Flex align="center" gap="5px" flexShrink={0}>
               <Box w="6px" h="6px" borderRadius="50%" bg="#27ae60" />
-              <Text fontSize="11px" color="#7f8c9b">
+              <Text fontSize="13px" color="var(--hx-muted)">
                 Active
               </Text>
             </Flex>
@@ -210,11 +211,11 @@ function DialogModal({
                 {data.gender && (
                   <Flex align="center" gap="6px">
                     <Text
-                      fontSize="10px"
+                      fontSize="13px"
                       color="#b0b8c4"
                       fontWeight="600"
-                      textTransform="uppercase"
-                      letterSpacing="0.04em"
+
+
                     >
                       Gender
                     </Text>
@@ -227,11 +228,11 @@ function DialogModal({
                 {data.date_of_birth && (
                   <Flex align="center" gap="6px">
                     <Text
-                      fontSize="10px"
+                      fontSize="13px"
                       color="#b0b8c4"
                       fontWeight="600"
-                      textTransform="uppercase"
-                      letterSpacing="0.04em"
+
+
                     >
                       Age
                     </Text>
@@ -244,11 +245,11 @@ function DialogModal({
                 {data.blood_group && (
                   <Flex align="center" gap="6px">
                     <Text
-                      fontSize="10px"
+                      fontSize="13px"
                       color="#b0b8c4"
                       fontWeight="600"
-                      textTransform="uppercase"
-                      letterSpacing="0.04em"
+
+
                     >
                       Blood
                     </Text>
@@ -266,7 +267,7 @@ function DialogModal({
                         borderRadius="50%"
                         bg="#ef4444"
                       />
-                      <Text fontSize="12px" fontWeight="500" color="#dc2626">
+                      <Text fontSize="13px" fontWeight="500" color="var(--hx-danger)">
                         {data.blood_group}
                       </Text>
                     </Flex>
@@ -276,11 +277,11 @@ function DialogModal({
                 {data.date_of_birth && (
                   <Flex align="center" gap="6px">
                     <Text
-                      fontSize="10px"
+                      fontSize="13px"
                       color="#b0b8c4"
                       fontWeight="600"
-                      textTransform="uppercase"
-                      letterSpacing="0.04em"
+
+
                     >
                       DOB
                     </Text>
@@ -293,11 +294,11 @@ function DialogModal({
                 {data.phone_number && (
                   <Flex align="center" gap="6px">
                     <Text
-                      fontSize="10px"
+                      fontSize="13px"
                       color="#b0b8c4"
                       fontWeight="600"
-                      textTransform="uppercase"
-                      letterSpacing="0.04em"
+
+
                     >
                       Phone
                     </Text>
@@ -309,7 +310,7 @@ function DialogModal({
               </Flex>
 
               {/* Two-column layout */}
-              <Grid templateColumns="1fr 1fr" gap="24px">
+              <Grid templateColumns={{ base: "1fr", md: "1fr 1fr" }} gap="24px">
                 {/* Left column */}
                 <VStack spacing="16px" align="stretch">
                   {identityFields.length > 0 && (
@@ -398,7 +399,7 @@ function DialogModal({
             h="32px"
             px="16px"
             borderRadius="6px"
-            fontSize="12px"
+            fontSize="13px"
             fontWeight="500"
             borderColor="#d0d5dd"
             color="#5f6b7a"
@@ -413,7 +414,7 @@ function DialogModal({
             h="32px"
             px="16px"
             borderRadius="6px"
-            fontSize="12px"
+            fontSize="13px"
             fontWeight="500"
             _hover={{ bg: "#1557b0" }}
             _active={{ bg: "#0d47a1" }}

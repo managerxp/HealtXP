@@ -14,9 +14,9 @@ const BaseUrl = import.meta.env.VITE_API_URL;
 const getTypeColors = (type) => {
   switch (type?.toLowerCase()) {
     case 'advance': return { bg: '#F0EEFE', color: '#111111' };
-    case 'partial': return { bg: '#fff7ed', color: '#ea580c' };
+    case 'partial': return { bg: '#fff7ed', color: '#C2410C' };
     case 'full': return { bg: '#f0fdf4', color: '#166534' };
-    case 'refund': return { bg: '#fef2f2', color: '#dc2626' };
+    case 'refund': return { bg: '#fef2f2', color: '#B91C1C' };
     default: return { bg: '#f5f7fa', color: '#5f6b7a' };
   }
 };
@@ -28,7 +28,7 @@ const getModeColors = (mode) => {
     case 'upi': return { bg: '#f5f3ff', color: '#4A3FD1' };
     case 'netbanking':
     case 'bank_transfer': return { bg: '#ecfeff', color: '#0891b2' };
-    case 'cheque': return { bg: '#fff7ed', color: '#ea580c' };
+    case 'cheque': return { bg: '#fff7ed', color: '#C2410C' };
     case 'insurance': return { bg: '#fdf2f8', color: '#db2777' };
     default: return { bg: '#f5f7fa', color: '#5f6b7a' };
   }
@@ -151,7 +151,7 @@ const PaymentsDashboard = () => {
       <Flex justify="center" align="center" minH="100vh" bg="#F1F1F1">
         <VStack spacing={4}>
           <Spinner size="xl" color="#111111" thickness="4px" />
-          <Text color="#969696" fontSize="12px">Loading ledger...</Text>
+          <Text color="var(--hx-muted)" fontSize="13px">Loading ledger...</Text>
         </VStack>
       </Flex>
     );
@@ -161,8 +161,8 @@ const PaymentsDashboard = () => {
     return (
       <Flex justify="center" align="center" minH="100vh" bg="#F1F1F1">
         <Box bg="white" border="1px solid #fed7d7" bg="#fef2f2" borderRadius="8px" p="20px" maxW="400px" textAlign="center">
-          <Text fontSize="14px" fontWeight="600" color="#dc2626" mb="4px">Error Loading Payments</Text>
-          <Text fontSize="12px" color="#5f6b7a">{error}. Please try refreshing the page.</Text>
+          <Text fontSize="14px" fontWeight="600" color="#B91C1C" mb="4px">Error Loading Payments</Text>
+          <Text fontSize="13px" color="var(--hx-ink-2)">{error}. Please try refreshing the page.</Text>
         </Box>
       </Flex>
     );
@@ -179,31 +179,31 @@ const PaymentsDashboard = () => {
                 <Box bg="#F0EEFE" p="8px" borderRadius="6px"><FiDownload size={16} color="#111111" /></Box>
                 <Heading fontSize="18px" fontWeight="600" color="#161616">Payments Ledger</Heading>
               </Flex>
-              <Text fontSize="12px" color="#969696">Manage and monitor all financial transactions</Text>
+              <Text fontSize="13px" color="var(--hx-muted)">Manage and monitor all financial transactions</Text>
             </Box>
             <Flex bg="#f0fdf4" borderRadius="6px" px="10px" py="6px" align="center">
-              <Text fontSize="12px" fontWeight="600" color="#166534">{filteredPayments.length} Entries</Text>
+              <Text fontSize="13px" fontWeight="600" color="var(--hxp-green-ink)">{filteredPayments.length} Entries</Text>
             </Flex>
           </Flex>
 
           {/* Stats Cards */}
           <SimpleGrid columns={{ base: 1, md: 3 }} spacing="12px" mb="8px">
             <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #111111" borderRadius="8px" p="14px">
-              <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Total Payments</Text>
+              <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">Total Payments</Text>
               <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{filteredPayments.length}</Text>
-              <Text fontSize="11px" color="#b0b8c4" mt="2px">{payments.length} total records</Text>
+              <Text fontSize="13px" color="var(--hx-placeholder)" mt="2px">{payments.length} total records</Text>
             </Box>
             <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #166534" borderRadius="8px" p="14px">
-              <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Total Amount</Text>
+              <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">Total Amount</Text>
               <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{formatCurrency(totalAmount, 'INR')}</Text>
-              <Text fontSize="11px" color="#b0b8c4" mt="2px">All filtered payments</Text>
+              <Text fontSize="13px" color="var(--hx-placeholder)" mt="2px">All filtered payments</Text>
             </Box>
             <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #4A3FD1" borderRadius="8px" p="14px">
-              <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Average Payment</Text>
+              <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">Average Payment</Text>
               <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">
                 {filteredPayments.length > 0 ? formatCurrency(totalAmount / filteredPayments.length, 'INR') : formatCurrency(0, 'INR')}
               </Text>
-              <Text fontSize="11px" color="#b0b8c4" mt="2px">Per transaction</Text>
+              <Text fontSize="13px" color="var(--hx-placeholder)" mt="2px">Per transaction</Text>
             </Box>
           </SimpleGrid>
 
@@ -216,7 +216,7 @@ const PaymentsDashboard = () => {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 variant="unstyled"
-                fontSize="12.5px"
+                fontSize="14px"
                 color="#161616"
                 _placeholder={{ color: "#b0b8c4" }}
               />
@@ -229,7 +229,7 @@ const PaymentsDashboard = () => {
               bg="white"
               borderColor="#EFEFEF"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               width="140px"
               _hover={{ borderColor: "#d0d5dd" }}
               _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}
@@ -248,7 +248,7 @@ const PaymentsDashboard = () => {
               bg="white"
               borderColor="#EFEFEF"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               width="140px"
               _hover={{ borderColor: "#d0d5dd" }}
               _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}
@@ -286,15 +286,15 @@ const PaymentsDashboard = () => {
               <Table variant="simple" size="sm">
                 <Thead bg="#fafbfc">
                   <Tr>
-                    <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Txn ID</Th>
-                    <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Patient</Th>
-                    <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="right">Amount</Th>
-                    <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Type</Th>
-                    <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Mode</Th>
-                    <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Reference</Th>
-                    <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Received By</Th>
-                    <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Date & Time</Th>
-                    <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="right">Actions</Th>
+                    <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Txn ID</Th>
+                    <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Patient</Th>
+                    <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" textAlign="right">Amount</Th>
+                    <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Type</Th>
+                    <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Mode</Th>
+                    <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Reference</Th>
+                    <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Received By</Th>
+                    <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Date & Time</Th>
+                    <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" textAlign="right">Actions</Th>
                   </Tr>
                 </Thead>
                 <Tbody>
@@ -304,27 +304,27 @@ const PaymentsDashboard = () => {
                       const mColors = getModeColors(payment.payment_mode);
                       return (
                         <Tr key={payment.id || payment.payment_id} _hover={{ bg: "#F1F1F1" }} borderBottom="1px solid #f0f2f5">
-                          <Td fontSize="12px" fontWeight="600" color="#161616">#{payment.id || payment.payment_id || 'N/A'}</Td>
+                          <Td fontSize="13px" fontWeight="600" color="var(--hx-ink)">#{payment.id || payment.payment_id || 'N/A'}</Td>
                           <Td>
-                            <Text fontSize="12px" color="#161616">{payment.patient_name || 'Unknown Patient'}</Text>
-                            <Text fontSize="11px" color="#b0b8c4">PID: {payment.patient_id || 'N/A'}</Text>
+                            <Text fontSize="13px" color="var(--hx-ink)">{payment.patient_name || 'Unknown Patient'}</Text>
+                            <Text fontSize="13px" color="var(--hx-placeholder)">PID: {payment.patient_id || 'N/A'}</Text>
                           </Td>
                           <Td fontSize="13px" fontWeight="700" color="#166534" textAlign="right">
                             {formatCurrency(payment.amount, payment.currency)}
                           </Td>
                           <Td>
                             <Flex bg={tColors.bg} borderRadius="4px" px="6px" py="2px" display="inline-flex">
-                              <Text fontSize="11px" fontWeight="500" color={tColors.color} textTransform="capitalize">{payment.payment_type || 'full'}</Text>
+                              <Text fontSize="13px" fontWeight="500" color={tColors.color} textTransform="capitalize">{payment.payment_type || 'full'}</Text>
                             </Flex>
                           </Td>
                           <Td>
                             <Flex bg={mColors.bg} borderRadius="4px" px="6px" py="2px" display="inline-flex">
-                              <Text fontSize="11px" fontWeight="500" color={mColors.color}>{payment.payment_mode || 'Cash'}</Text>
+                              <Text fontSize="13px" fontWeight="500" color={mColors.color}>{payment.payment_mode || 'Cash'}</Text>
                             </Flex>
                           </Td>
                           <Td>
                             <HStack spacing="4px">
-                              <Text fontSize="12px" color="#5f6b7a" fontFamily="monospace">
+                              <Text fontSize="13px" color="var(--hx-ink-2)" fontFamily="monospace">
                                 {payment.payment_reference || 'N/A'}
                               </Text>
                               {payment.payment_reference && payment.payment_reference !== 'N/A' && (
@@ -344,9 +344,9 @@ const PaymentsDashboard = () => {
                               )}
                             </HStack>
                           </Td>
-                          <Td fontSize="12px" color="#161616">{payment.received_by_name || 'Unknown'}</Td>
+                          <Td fontSize="13px" color="var(--hx-ink)">{payment.received_by_name || 'Unknown'}</Td>
                           <Td>
-                            <Text fontSize="12px" color="#5f6b7a">{formatDate(payment.received_at)}</Text>
+                            <Text fontSize="13px" color="var(--hx-ink-2)">{formatDate(payment.received_at)}</Text>
                           </Td>
                           <Td>
                             <HStack spacing="2px" justify="flex-end">
@@ -358,7 +358,7 @@ const PaymentsDashboard = () => {
                                   h="28px"
                                   minW="28px"
                                   variant="ghost"
-                                  color="#969696"
+                                  color="#6B6B75"
                                   borderRadius="6px"
                                   _hover={{ bg: "#F0EEFE", color: "#111111" }}
                                   aria-label="View details"
@@ -372,7 +372,7 @@ const PaymentsDashboard = () => {
                                   h="28px"
                                   minW="28px"
                                   variant="ghost"
-                                  color="#969696"
+                                  color="#6B6B75"
                                   borderRadius="6px"
                                   _hover={{ bg: "#EAF9E7", color: "#166534" }}
                                   aria-label="Download receipt"
@@ -388,9 +388,9 @@ const PaymentsDashboard = () => {
                       <Td colSpan={9} textAlign="center" py="40px">
                         <VStack spacing="8px">
                           <FiDownload size={24} color="#b0b8c4" />
-                          <Text fontSize="13px" color="#969696" fontWeight="500">No payments found</Text>
+                          <Text fontSize="13px" color="#6B6B75" fontWeight="500">No payments found</Text>
                           {searchTerm || filterType !== 'all' || filterMode !== 'all' ? (
-                            <Text fontSize="11px" color="#b0b8c4">Try adjusting your filters</Text>
+                            <Text fontSize="13px" color="var(--hx-placeholder)">Try adjusting your filters</Text>
                           ) : null}
                         </VStack>
                       </Td>
@@ -402,16 +402,16 @@ const PaymentsDashboard = () => {
             
             <Flex justify="flex-end" p="12px 16px" bg="#fafbfc" borderTop="1px solid #EFEFEF">
               <HStack spacing="24px">
-                <Text fontSize="11px" color="#969696">Total Records: <strong style={{color: "#161616"}}>{payments.length}</strong></Text>
-                <Text fontSize="11px" color="#969696">Filtered: <strong style={{color: "#161616"}}>{filteredPayments.length}</strong></Text>
-                <Text fontSize="11px" color="#969696">Sum: <strong style={{color: "#166534"}}>{formatCurrency(totalAmount, 'INR')}</strong></Text>
+                <Text fontSize="13px" color="var(--hx-muted)">Total Records: <strong style={{color: "var(--hx-ink)"}}>{payments.length}</strong></Text>
+                <Text fontSize="13px" color="var(--hx-muted)">Filtered: <strong style={{color: "var(--hx-ink)"}}>{filteredPayments.length}</strong></Text>
+                <Text fontSize="13px" color="var(--hx-muted)">Sum: <strong style={{color: "var(--hxp-green-ink)"}}>{formatCurrency(totalAmount, 'INR')}</strong></Text>
               </HStack>
             </Flex>
           </Box>
 
           <Box textAlign="center" pt="8px">
-            <Text fontSize="11px" color="#b0b8c4">
-              Last updated: {new Date().toLocaleTimeString()} • Displaying {filteredPayments.length} of {payments.length} records
+            <Text fontSize="13px" color="var(--hx-placeholder)">
+              Last updated: {new Date().toLocaleTimeString()}, Displaying {filteredPayments.length} of {payments.length} records
             </Text>
           </Box>
         </VStack>

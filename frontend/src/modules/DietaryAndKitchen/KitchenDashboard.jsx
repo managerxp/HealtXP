@@ -50,7 +50,7 @@ const KitchenDashboard = () => {
   const [dashboardData, setDashboardData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [selectedDate, setSelectedDate] = useState(
-    new Date().toISOString().split("T")[0],
+    new Date().toLocaleDateString("en-CA"),
   );
   const [updating, setUpdating] = useState(false);
   const [activeTab, setActiveTab] = useState("ingredients");
@@ -412,7 +412,7 @@ const KitchenDashboard = () => {
                           <Card
                             key={meal.meal_schedule_id}
                             variant="outline"
-                            borderLeft="4px"
+                            borderLeft="1px"
                             borderLeftColor={
                               meal.status === "Prepared"
                                 ? "green.500"
@@ -565,7 +565,7 @@ const KitchenDashboard = () => {
                                         : "orange"
                                     }
                                     variant="subtle"
-                                    fontSize="xs"
+                                    fontSize="sm"
                                   >
                                     {meal.status === "Prepared"
                                       ? "Prepared"
@@ -629,7 +629,7 @@ const KitchenDashboard = () => {
                                                   {item.item_name}
                                                 </Text>
                                                 <Text
-                                                  fontSize="xs"
+                                                  fontSize="sm"
                                                   color="gray.600"
                                                 >
                                                   {item.quantity} {item.unit}
@@ -642,7 +642,7 @@ const KitchenDashboard = () => {
                                                     : "orange"
                                                 }
                                                 variant="subtle"
-                                                fontSize="xs"
+                                                fontSize="sm"
                                               >
                                                 {item.status}
                                               </Badge>

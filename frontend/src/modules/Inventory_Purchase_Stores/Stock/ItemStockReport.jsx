@@ -199,7 +199,7 @@ const ItemStockReport = () => {
 
             {/* Stats Cards */}
             <Grid templateColumns={["1fr", "1fr 1fr", "repeat(4, 1fr)"]} gap={6} mb={6}>
-                <Card bg="white" shadow="sm" borderLeft="4px" borderColor="blue.500">
+                <Card bg="white" shadow="sm" borderLeft="1px" borderColor="blue.500">
                     <CardBody>
                         <Flex align="center">
                             <Box mr={4} p={3} bg="blue.50" borderRadius="md">
@@ -213,7 +213,7 @@ const ItemStockReport = () => {
                     </CardBody>
                 </Card>
 
-                <Card bg="white" shadow="sm" borderLeft="4px" borderColor="orange.500">
+                <Card bg="white" shadow="sm" borderLeft="1px" borderColor="orange.500">
                     <CardBody>
                         <Flex align="center">
                             <Box mr={4} p={3} bg="orange.50" borderRadius="md">
@@ -227,7 +227,7 @@ const ItemStockReport = () => {
                     </CardBody>
                 </Card>
 
-                <Card bg="white" shadow="sm" borderLeft="4px" borderColor="red.500">
+                <Card bg="white" shadow="sm" borderLeft="1px" borderColor="red.500">
                     <CardBody>
                         <Flex align="center">
                             <Box mr={4} p={3} bg="red.50" borderRadius="md">
@@ -241,7 +241,7 @@ const ItemStockReport = () => {
                     </CardBody>
                 </Card>
 
-                <Card bg="white" shadow="sm" borderLeft="4px" borderColor="green.500">
+                <Card bg="white" shadow="sm" borderLeft="1px" borderColor="green.500">
                     <CardBody>
                         <Flex align="center">
                             <Box mr={4} p={3} bg="green.50" borderRadius="md">
@@ -451,7 +451,7 @@ const ItemStockReport = () => {
                                                             {Object.values(r.specifications).filter(Boolean).join(" • ")}
                                                         </Text>
                                                     )}
-                                                    <Text fontSize="xs" color="gray.500" mt={1}>
+                                                    <Text fontSize="sm" color="gray.500" mt={1}>
                                                         Code: {r.item_code || "N/A"}
                                                     </Text>
                                                 </Box>

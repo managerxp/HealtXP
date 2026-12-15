@@ -200,7 +200,7 @@ const VendorMasterPage = () => {
   };
 
   const getVendorAvatar = (vendor) => {
-    const colors = ["#111111", "#166534", "#4A3FD1", "#ea580c", "#dc2626", "#0284c7"];
+    const colors = ["#111111", "#166534", "#4A3FD1", "#C2410C", "#B91C1C", "#0284c7"];
     const idVal = vendor?.vendor_id || vendor?.vendor_name?.length || 0;
     const color = colors[idVal % colors.length];
     const name = vendor?.company_name || vendor?.vendor_name || "Vendor";
@@ -212,7 +212,7 @@ const VendorMasterPage = () => {
         bg={color}
         color="white"
         fontWeight="600"
-        fontSize="11px"
+        fontSize="13px"
       />
     );
   };
@@ -428,7 +428,7 @@ const VendorMasterPage = () => {
     bg: "#fafbfc",
     border: "1px solid #EFEFEF",
     borderRadius: "6px",
-    fontSize: "12.5px",
+    fontSize: "14px",
     color: "#161616",
     h: "34px",
     _hover: { borderColor: "#d0d5dd" },
@@ -462,12 +462,12 @@ const VendorMasterPage = () => {
               align="center"
               h="20px"
             >
-              <Text fontSize="11px" fontWeight="600" color="#111111">
+              <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                 {pagination.total}
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#969696">
+          <Text fontSize="13px" color="var(--hx-muted)">
             Manage and view all registered vendor and supplier records
           </Text>
         </Box>
@@ -479,9 +479,9 @@ const VendorMasterPage = () => {
           h="32px"
           px="14px"
           borderRadius="6px"
-          fontSize="12px"
+          fontSize="13px"
           fontWeight="500"
-          leftIcon={<FaPlus fontSize="10px" />}
+          leftIcon={<FaPlus fontSize="13px" />}
           _hover={{ bg: "#262629" }}
           _active={{ bg: "#111111" }}
           transition="background 0.1s"
@@ -503,7 +503,7 @@ const VendorMasterPage = () => {
         py="10px"
         wrap="wrap"
       >
-        <Text fontSize="12px" color="#b0b8c4" flexShrink={0}>
+        <Text fontSize="13px" color="var(--hx-placeholder)" flexShrink={0}>
           ⌕
         </Text>
         <Input
@@ -511,7 +511,7 @@ const VendorMasterPage = () => {
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           variant="unstyled"
-          fontSize="12.5px"
+          fontSize="14px"
           color="#161616"
           _placeholder={{ color: "#b0b8c4" }}
           flex="1"
@@ -525,8 +525,8 @@ const VendorMasterPage = () => {
             h="16px"
             borderRadius="4px"
             bg="#EFEFEF"
-            color="#969696"
-            fontSize="10px"
+            color="#6B6B75"
+            fontSize="13px"
             fontWeight="700"
             display="flex"
             alignItems="center"
@@ -556,7 +556,7 @@ const VendorMasterPage = () => {
           }}
           borderRadius="6px"
           borderColor="#EFEFEF"
-          fontSize="11.5px"
+          fontSize="13px"
           color="#161616"
           _focus={{ borderColor: "#111111" }}
         >
@@ -567,7 +567,7 @@ const VendorMasterPage = () => {
 
         <Box w="1px" h="20px" bg="#EFEFEF" flexShrink={0} display={{ base: "none", md: "block" }} />
 
-        <Text fontSize="11px" color="#969696" flexShrink={0} whiteSpace="nowrap">
+        <Text fontSize="13px" color="var(--hx-muted)" flexShrink={0} whiteSpace="nowrap">
           {vendors.length} of {pagination.total} vendors
         </Text>
       </Flex>
@@ -587,7 +587,7 @@ const VendorMasterPage = () => {
                 "@keyframes spin": { to: { transform: "rotate(360deg)" } },
               }}
             />
-            <Text fontSize="12px" color="#969696">
+            <Text fontSize="13px" color="var(--hx-muted)">
               Loading vendor records…
             </Text>
           </VStack>
@@ -605,61 +605,61 @@ const VendorMasterPage = () => {
                 <Th
                   py="10px"
                   pl="16px"
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Vendor / Company
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Code & Tax No
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Contact Info
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Location / Address
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Status
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                   w="110px"
                   textAlign="center"
@@ -694,7 +694,7 @@ const VendorMasterPage = () => {
                         {getVendorAvatar(vendor)}
                         <Box minW="0">
                           <Text
-                            fontSize="12.5px"
+                            fontSize="14px"
                             fontWeight="500"
                             color="#161616"
                             lineHeight="1.3"
@@ -703,8 +703,8 @@ const VendorMasterPage = () => {
                             {vendor.company_name}
                           </Text>
                           <Text
-                            fontSize="11px"
-                            color="#969696"
+                            fontSize="13px"
+                            color="#6B6B75"
                             lineHeight="1.3"
                             noOfLines={1}
                           >
@@ -726,21 +726,21 @@ const VendorMasterPage = () => {
                             align="center"
                             gap="4px"
                           >
-                            <Text fontSize="11px" fontWeight="600" color="#334155" fontFamily="mono">
+                            <Text fontSize="13px" fontWeight="600" color="var(--hx-ink-2)" fontFamily="mono">
                               {vendor.vendor_code}
                             </Text>
                           </Flex>
                         ) : (
-                          <Text fontSize="11px" color="#b0b8c4">
+                          <Text fontSize="13px" color="var(--hx-placeholder)">
                             No Code
                           </Text>
                         )}
                         {vendor.tax_no ? (
-                          <Text fontSize="11px" color="#5f6b7a" lineHeight="1.2">
+                          <Text fontSize="13px" color="var(--hx-ink-2)" lineHeight="1.2">
                             Tax: <Text as="span" fontWeight="500" color="#161616">{vendor.tax_no}</Text>
                           </Text>
                         ) : (
-                          <Text fontSize="11px" color="#b0b8c4">
+                          <Text fontSize="13px" color="var(--hx-placeholder)">
                             Tax: —
                           </Text>
                         )}
@@ -753,7 +753,7 @@ const VendorMasterPage = () => {
                         {vendor.contact_number && (
                           <HStack spacing="5px">
                             <Box w="3px" h="3px" borderRadius="50%" bg="#bdc3c7" flexShrink={0} />
-                            <Text fontSize="11.5px" color="#5f6b7a" noOfLines={1}>
+                            <Text fontSize="13px" color="var(--hx-ink-2)" noOfLines={1}>
                               {vendor.contact_number}
                             </Text>
                           </HStack>
@@ -761,13 +761,13 @@ const VendorMasterPage = () => {
                         {vendor.email && (
                           <HStack spacing="5px">
                             <Box w="3px" h="3px" borderRadius="50%" bg="#bdc3c7" flexShrink={0} />
-                            <Text fontSize="11.5px" color="#5f6b7a" noOfLines={1}>
+                            <Text fontSize="13px" color="var(--hx-ink-2)" noOfLines={1}>
                               {vendor.email}
                             </Text>
                           </HStack>
                         )}
                         {!vendor.contact_number && !vendor.email && (
-                          <Text fontSize="11px" color="#b0b8c4">
+                          <Text fontSize="13px" color="var(--hx-placeholder)">
                             —
                           </Text>
                         )}
@@ -776,11 +776,11 @@ const VendorMasterPage = () => {
 
                     {/* Location */}
                     <Td py="10px">
-                      <Text fontSize="12px" color="#161616" lineHeight="1.3" noOfLines={1}>
+                      <Text fontSize="13px" color="var(--hx-ink)" lineHeight="1.3" noOfLines={1}>
                         {locationSummary}
                       </Text>
                       {vendor.pin_no && (
-                        <Text fontSize="11px" color="#969696" lineHeight="1.3">
+                        <Text fontSize="13px" color="var(--hx-muted)" lineHeight="1.3">
                           PIN: {vendor.pin_no}
                         </Text>
                       )}
@@ -796,14 +796,14 @@ const VendorMasterPage = () => {
                           bg={isActive ? "#27ae60" : "#b0b8c4"}
                         />
                         <Text
-                          fontSize="11.5px"
+                          fontSize="13px"
                           fontWeight="500"
-                          color={isActive ? "#27ae60" : "#969696"}
+                          color={isActive ? "#27ae60" : "#6B6B75"}
                         >
                           {isActive ? "Active" : "Inactive"}
                         </Text>
                       </Flex>
-                      <Text fontSize="10.5px" color="#94a3b8" mt="2px">
+                      <Text fontSize="13px" color="var(--hx-muted)" mt="2px">
                         {formatDate(vendor.created_at)}
                       </Text>
                     </Td>
@@ -813,13 +813,13 @@ const VendorMasterPage = () => {
                       <HStack spacing="2px" justify="center">
                         <Tooltip label="View Details" hasArrow placement="top">
                           <IconButton
-                            icon={<FaEye fontSize="11px" />}
+                            icon={<FaEye fontSize="13px" />}
                             size="sm"
                             w="28px"
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#969696"
+                            color="#6B6B75"
                             borderRadius="6px"
                             _hover={{ bg: "#F0EEFE", color: "#111111" }}
                             onClick={() => handleViewVendor(vendor)}
@@ -829,15 +829,15 @@ const VendorMasterPage = () => {
 
                         <Tooltip label="Edit Vendor" hasArrow placement="top">
                           <IconButton
-                            icon={<FaEdit fontSize="11px" />}
+                            icon={<FaEdit fontSize="13px" />}
                             size="sm"
                             w="28px"
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#969696"
+                            color="#6B6B75"
                             borderRadius="6px"
-                            _hover={{ bg: "#fef3c7", color: "#d97706" }}
+                            _hover={{ bg: "#fef3c7", color: "#92400E" }}
                             onClick={() => handleOpenEdit(vendor)}
                             aria-label="Edit Vendor"
                           />
@@ -845,15 +845,15 @@ const VendorMasterPage = () => {
 
                         <Tooltip label="Delete" hasArrow placement="top">
                           <IconButton
-                            icon={<FaTrash fontSize="11px" />}
+                            icon={<FaTrash fontSize="13px" />}
                             size="sm"
                             w="28px"
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#969696"
+                            color="#6B6B75"
                             borderRadius="6px"
-                            _hover={{ bg: "#fef2f2", color: "#dc2626" }}
+                            _hover={{ bg: "#fef2f2", color: "#B91C1C" }}
                             onClick={() => handleConfirmDelete(vendor)}
                             aria-label="Delete Vendor"
                           />
@@ -878,13 +878,13 @@ const VendorMasterPage = () => {
             gap="8px"
           >
             <HStack spacing="8px">
-              <Text fontSize="11.5px" color="#969696">
+              <Text fontSize="13px" color="var(--hx-muted)">
                 Page {pagination.page} of {pagination.pages || 1}
               </Text>
-              <Text fontSize="11px" color="#cbd5e1">
+              <Text fontSize="13px" color="var(--hx-line)">
                 •
               </Text>
-              <Text fontSize="11.5px" color="#969696">
+              <Text fontSize="13px" color="var(--hx-muted)">
                 Showing {vendors.length} records
               </Text>
             </HStack>
@@ -898,7 +898,7 @@ const VendorMasterPage = () => {
                 borderColor="#d0d5dd"
                 color="#5f6b7a"
                 borderRadius="5px"
-                fontSize="11.5px"
+                fontSize="13px"
                 isDisabled={page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 _hover={{ bg: "#f1f5f9" }}
@@ -923,7 +923,7 @@ const VendorMasterPage = () => {
                       h="26px"
                       p={0}
                       borderRadius="5px"
-                      fontSize="11.5px"
+                      fontSize="13px"
                       variant={page === pNum ? "solid" : "ghost"}
                       bg={page === pNum ? "#111111" : "transparent"}
                       color={page === pNum ? "white" : "#5f6b7a"}
@@ -944,7 +944,7 @@ const VendorMasterPage = () => {
                 borderColor="#d0d5dd"
                 color="#5f6b7a"
                 borderRadius="5px"
-                fontSize="11.5px"
+                fontSize="13px"
                 isDisabled={page >= (pagination.pages || 1)}
                 onClick={() => setPage((p) => Math.min(pagination.pages || 1, p + 1))}
                 _hover={{ bg: "#f1f5f9" }}
@@ -980,7 +980,7 @@ const VendorMasterPage = () => {
             <Text fontSize="13px" fontWeight="500" color="#5f6b7a">
               {searchTerm ? "No vendors match your search" : "No vendors registered yet"}
             </Text>
-            <Text fontSize="11px" color="#b0b8c4">
+            <Text fontSize="13px" color="var(--hx-placeholder)">
               {searchTerm
                 ? "Try adjusting your search terms or filters"
                 : "Add your first vendor record to get started"}
@@ -993,9 +993,9 @@ const VendorMasterPage = () => {
                 h="30px"
                 px="12px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
-                leftIcon={<FaPlus fontSize="10px" />}
+                leftIcon={<FaPlus fontSize="13px" />}
                 _hover={{ bg: "#262629" }}
                 mt="8px"
                 onClick={handleOpenAdd}
@@ -1014,7 +1014,7 @@ const VendorMasterPage = () => {
         isCentered
         size="xl"
       >
-        <ModalOverlay bg="rgba(0,0,0,0.3)" backdropFilter="blur(4px)" />
+        <ModalOverlay bg="rgba(0,0,0,0.3)" />
         <ModalContent
           bg="white"
           borderRadius="12px"
@@ -1047,7 +1047,7 @@ const VendorMasterPage = () => {
               >
                 {selectedVendor?.company_name || "Vendor Details"}
               </Text>
-              <Text fontSize="12px" color="#969696" lineHeight="1.3" mt="2px">
+              <Text fontSize="13px" color="var(--hx-muted)" lineHeight="1.3" mt="2px">
                 Contact Person: {selectedVendor?.vendor_name || "—"}
                 {selectedVendor?.vendor_code ? ` • Code: ${selectedVendor.vendor_code}` : ""}
               </Text>
@@ -1062,9 +1062,9 @@ const VendorMasterPage = () => {
                   bg={selectedVendor.is_active ? "#27ae60" : "#b0b8c4"}
                 />
                 <Text
-                  fontSize="11px"
+                  fontSize="13px"
                   fontWeight="500"
-                  color={selectedVendor.is_active ? "#27ae60" : "#969696"}
+                  color={selectedVendor.is_active ? "#27ae60" : "#6B6B75"}
                 >
                   {selectedVendor.is_active ? "Active" : "Inactive"}
                 </Text>
@@ -1077,7 +1077,7 @@ const VendorMasterPage = () => {
               w="28px"
               h="28px"
               ml="8px"
-              color="#969696"
+              color="#6B6B75"
               borderRadius="6px"
               _hover={{ bg: "#f5f7fa", color: "#161616" }}
             />
@@ -1115,11 +1115,11 @@ const VendorMasterPage = () => {
                   {selectedVendor.vendor_code && (
                     <Flex align="center" gap="6px">
                       <Text
-                        fontSize="10px"
+                        fontSize="13px"
                         color="#b0b8c4"
                         fontWeight="600"
-                        textTransform="uppercase"
-                        letterSpacing="0.04em"
+
+
                       >
                         Code
                       </Text>
@@ -1132,11 +1132,11 @@ const VendorMasterPage = () => {
                   {selectedVendor.tax_no && (
                     <Flex align="center" gap="6px">
                       <Text
-                        fontSize="10px"
+                        fontSize="13px"
                         color="#b0b8c4"
                         fontWeight="600"
-                        textTransform="uppercase"
-                        letterSpacing="0.04em"
+
+
                       >
                         Tax / GST
                       </Text>
@@ -1149,11 +1149,11 @@ const VendorMasterPage = () => {
                   {selectedVendor.contact_number && (
                     <Flex align="center" gap="6px">
                       <Text
-                        fontSize="10px"
+                        fontSize="13px"
                         color="#b0b8c4"
                         fontWeight="600"
-                        textTransform="uppercase"
-                        letterSpacing="0.04em"
+
+
                       >
                         Phone
                       </Text>
@@ -1166,11 +1166,11 @@ const VendorMasterPage = () => {
                   {selectedVendor.email && (
                     <Flex align="center" gap="6px">
                       <Text
-                        fontSize="10px"
+                        fontSize="13px"
                         color="#b0b8c4"
                         fontWeight="600"
-                        textTransform="uppercase"
-                        letterSpacing="0.04em"
+
+
                       >
                         Email
                       </Text>
@@ -1182,11 +1182,11 @@ const VendorMasterPage = () => {
 
                   <Flex align="center" gap="6px">
                     <Text
-                      fontSize="10px"
+                      fontSize="13px"
                       color="#b0b8c4"
                       fontWeight="600"
-                      textTransform="uppercase"
-                      letterSpacing="0.04em"
+
+
                     >
                       Registered
                     </Text>
@@ -1202,11 +1202,11 @@ const VendorMasterPage = () => {
                   <VStack spacing="18px" align="stretch">
                     <Box>
                       <Text
-                        fontSize="10px"
+                        fontSize="13px"
                         fontWeight="600"
                         color="#b0b8c4"
-                        textTransform="uppercase"
-                        letterSpacing="0.08em"
+
+
                         mb="8px"
                         pb="8px"
                         borderBottom="1px solid #EFEFEF"
@@ -1215,7 +1215,7 @@ const VendorMasterPage = () => {
                       </Text>
                       <VStack align="stretch" spacing="0">
                         <Flex justify="space-between" py="8px" borderBottom="1px solid #f0f2f5">
-                          <Text fontSize="12px" fontWeight="500" color="#969696">
+                          <Text fontSize="13px" fontWeight="500" color="var(--hx-muted)">
                             Company Name
                           </Text>
                           <Text fontSize="13px" color="#161616" fontWeight="500">
@@ -1223,7 +1223,7 @@ const VendorMasterPage = () => {
                           </Text>
                         </Flex>
                         <Flex justify="space-between" py="8px" borderBottom="1px solid #f0f2f5">
-                          <Text fontSize="12px" fontWeight="500" color="#969696">
+                          <Text fontSize="13px" fontWeight="500" color="var(--hx-muted)">
                             Contact Person
                           </Text>
                           <Text fontSize="13px" color="#161616">
@@ -1231,7 +1231,7 @@ const VendorMasterPage = () => {
                           </Text>
                         </Flex>
                         <Flex justify="space-between" py="8px" borderBottom="1px solid #f0f2f5">
-                          <Text fontSize="12px" fontWeight="500" color="#969696">
+                          <Text fontSize="13px" fontWeight="500" color="var(--hx-muted)">
                             Vendor Code
                           </Text>
                           <Text fontSize="13px" color="#161616" fontFamily="mono">
@@ -1239,7 +1239,7 @@ const VendorMasterPage = () => {
                           </Text>
                         </Flex>
                         <Flex justify="space-between" py="8px" borderBottom="1px solid #f0f2f5">
-                          <Text fontSize="12px" fontWeight="500" color="#969696">
+                          <Text fontSize="13px" fontWeight="500" color="var(--hx-muted)">
                             Tax / GST No
                           </Text>
                           <Text fontSize="13px" color="#161616">
@@ -1251,11 +1251,11 @@ const VendorMasterPage = () => {
 
                     <Box>
                       <Text
-                        fontSize="10px"
+                        fontSize="13px"
                         fontWeight="600"
                         color="#b0b8c4"
-                        textTransform="uppercase"
-                        letterSpacing="0.08em"
+
+
                         mb="8px"
                         pb="8px"
                         borderBottom="1px solid #EFEFEF"
@@ -1264,7 +1264,7 @@ const VendorMasterPage = () => {
                       </Text>
                       <VStack align="stretch" spacing="0">
                         <Flex justify="space-between" py="8px" borderBottom="1px solid #f0f2f5">
-                          <Text fontSize="12px" fontWeight="500" color="#969696">
+                          <Text fontSize="13px" fontWeight="500" color="var(--hx-muted)">
                             Phone Number
                           </Text>
                           <Text fontSize="13px" color="#161616">
@@ -1272,7 +1272,7 @@ const VendorMasterPage = () => {
                           </Text>
                         </Flex>
                         <Flex justify="space-between" py="8px" borderBottom="1px solid #f0f2f5">
-                          <Text fontSize="12px" fontWeight="500" color="#969696">
+                          <Text fontSize="13px" fontWeight="500" color="var(--hx-muted)">
                             Email Address
                           </Text>
                           <Text fontSize="13px" color="#161616">
@@ -1287,11 +1287,11 @@ const VendorMasterPage = () => {
                   <VStack spacing="18px" align="stretch">
                     <Box>
                       <Text
-                        fontSize="10px"
+                        fontSize="13px"
                         fontWeight="600"
                         color="#b0b8c4"
-                        textTransform="uppercase"
-                        letterSpacing="0.08em"
+
+
                         mb="8px"
                         pb="8px"
                         borderBottom="1px solid #EFEFEF"
@@ -1300,7 +1300,7 @@ const VendorMasterPage = () => {
                       </Text>
                       <VStack align="stretch" spacing="0">
                         <Flex justify="space-between" py="8px" borderBottom="1px solid #f0f2f5">
-                          <Text fontSize="12px" fontWeight="500" color="#969696">
+                          <Text fontSize="13px" fontWeight="500" color="var(--hx-muted)">
                             Building / Street
                           </Text>
                           <Text fontSize="13px" color="#161616" textAlign="right">
@@ -1308,7 +1308,7 @@ const VendorMasterPage = () => {
                           </Text>
                         </Flex>
                         <Flex justify="space-between" py="8px" borderBottom="1px solid #f0f2f5">
-                          <Text fontSize="12px" fontWeight="500" color="#969696">
+                          <Text fontSize="13px" fontWeight="500" color="var(--hx-muted)">
                             City
                           </Text>
                           <Text fontSize="13px" color="#161616">
@@ -1316,7 +1316,7 @@ const VendorMasterPage = () => {
                           </Text>
                         </Flex>
                         <Flex justify="space-between" py="8px" borderBottom="1px solid #f0f2f5">
-                          <Text fontSize="12px" fontWeight="500" color="#969696">
+                          <Text fontSize="13px" fontWeight="500" color="var(--hx-muted)">
                             District
                           </Text>
                           <Text fontSize="13px" color="#161616">
@@ -1324,7 +1324,7 @@ const VendorMasterPage = () => {
                           </Text>
                         </Flex>
                         <Flex justify="space-between" py="8px" borderBottom="1px solid #f0f2f5">
-                          <Text fontSize="12px" fontWeight="500" color="#969696">
+                          <Text fontSize="13px" fontWeight="500" color="var(--hx-muted)">
                             State
                           </Text>
                           <Text fontSize="13px" color="#161616">
@@ -1332,7 +1332,7 @@ const VendorMasterPage = () => {
                           </Text>
                         </Flex>
                         <Flex justify="space-between" py="8px" borderBottom="1px solid #f0f2f5">
-                          <Text fontSize="12px" fontWeight="500" color="#969696">
+                          <Text fontSize="13px" fontWeight="500" color="var(--hx-muted)">
                             Country
                           </Text>
                           <Text fontSize="13px" color="#161616">
@@ -1340,7 +1340,7 @@ const VendorMasterPage = () => {
                           </Text>
                         </Flex>
                         <Flex justify="space-between" py="8px" borderBottom="1px solid #f0f2f5">
-                          <Text fontSize="12px" fontWeight="500" color="#969696">
+                          <Text fontSize="13px" fontWeight="500" color="var(--hx-muted)">
                             Postal PIN Code
                           </Text>
                           <Text fontSize="13px" color="#161616">
@@ -1352,11 +1352,11 @@ const VendorMasterPage = () => {
 
                     <Box>
                       <Text
-                        fontSize="10px"
+                        fontSize="13px"
                         fontWeight="600"
                         color="#b0b8c4"
-                        textTransform="uppercase"
-                        letterSpacing="0.08em"
+
+
                         mb="8px"
                         pb="8px"
                         borderBottom="1px solid #EFEFEF"
@@ -1365,7 +1365,7 @@ const VendorMasterPage = () => {
                       </Text>
                       <VStack align="stretch" spacing="0">
                         <Flex justify="space-between" py="8px" borderBottom="1px solid #f0f2f5">
-                          <Text fontSize="12px" fontWeight="500" color="#969696">
+                          <Text fontSize="13px" fontWeight="500" color="var(--hx-muted)">
                             Hospital
                           </Text>
                           <Text fontSize="13px" color="#161616">
@@ -1373,7 +1373,7 @@ const VendorMasterPage = () => {
                           </Text>
                         </Flex>
                         <Flex justify="space-between" py="8px" borderBottom="1px solid #f0f2f5">
-                          <Text fontSize="12px" fontWeight="500" color="#969696">
+                          <Text fontSize="13px" fontWeight="500" color="var(--hx-muted)">
                             Last Updated
                           </Text>
                           <Text fontSize="13px" color="#161616">
@@ -1404,7 +1404,7 @@ const VendorMasterPage = () => {
               h="32px"
               px="16px"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               fontWeight="500"
               borderColor="#d0d5dd"
               color="#5f6b7a"
@@ -1419,7 +1419,7 @@ const VendorMasterPage = () => {
               h="32px"
               px="16px"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               fontWeight="500"
               _hover={{ bg: "#262629" }}
               _active={{ bg: "#111111" }}
@@ -1440,7 +1440,7 @@ const VendorMasterPage = () => {
         isCentered
         size="xl"
       >
-        <ModalOverlay bg="rgba(0,0,0,0.3)" backdropFilter="blur(4px)" />
+        <ModalOverlay bg="rgba(0,0,0,0.3)" />
         <ModalContent
           bg="white"
           borderRadius="12px"
@@ -1476,7 +1476,7 @@ const VendorMasterPage = () => {
               >
                 {isEditing ? "Edit Vendor Details" : "Register New Vendor"}
               </Text>
-              <Text fontSize="11.5px" color="#969696" lineHeight="1.3" mt="2px">
+              <Text fontSize="13px" color="var(--hx-muted)" lineHeight="1.3" mt="2px">
                 {isEditing
                   ? `Updating record for ${selectedVendor?.company_name}`
                   : "Enter vendor company and contact information according to system records"}
@@ -1485,13 +1485,13 @@ const VendorMasterPage = () => {
 
             <Badge
               bg={isEditing ? "#fef3c7" : "#F0EEFE"}
-              color={isEditing ? "#d97706" : "#111111"}
+              color={isEditing ? "#92400E" : "#111111"}
               borderRadius="4px"
               px="8px"
               py="3px"
-              fontSize="10px"
+              fontSize="13px"
               fontWeight="600"
-              textTransform="uppercase"
+
             >
               {isEditing ? "Editing" : "New"}
             </Badge>
@@ -1502,7 +1502,7 @@ const VendorMasterPage = () => {
               w="28px"
               h="28px"
               ml="8px"
-              color="#969696"
+              color="#6B6B75"
               borderRadius="6px"
               _hover={{ bg: "#f5f7fa", color: "#161616" }}
             />
@@ -1528,11 +1528,11 @@ const VendorMasterPage = () => {
               {/* SECTION 1: IDENTITY */}
               <Box>
                 <Text
-                  fontSize="11px"
+                  fontSize="13px"
                   fontWeight="600"
                   color="#5f6b7a"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+
+
                   mb="12px"
                   pb="6px"
                   borderBottom="1px solid #EFEFEF"
@@ -1542,7 +1542,7 @@ const VendorMasterPage = () => {
                 <Grid templateColumns={{ base: "1fr", md: "1fr 1fr" }} gap="14px">
                   <GridItem>
                     <FormControl isRequired isInvalid={!!formErrors.company_name}>
-                      <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="4px">
+                      <FormLabel fontSize="13px" fontWeight="500" color="var(--hx-muted)" mb="4px">
                         Company Name
                       </FormLabel>
                       <Input
@@ -1553,14 +1553,14 @@ const VendorMasterPage = () => {
                         sx={inputStyles}
                       />
                       {formErrors.company_name && (
-                        <FormErrorMessage fontSize="11px">{formErrors.company_name}</FormErrorMessage>
+                        <FormErrorMessage fontSize="13px">{formErrors.company_name}</FormErrorMessage>
                       )}
                     </FormControl>
                   </GridItem>
 
                   <GridItem>
                     <FormControl isRequired isInvalid={!!formErrors.vendor_name}>
-                      <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="4px">
+                      <FormLabel fontSize="13px" fontWeight="500" color="var(--hx-muted)" mb="4px">
                         Vendor / Contact Person
                       </FormLabel>
                       <Input
@@ -1571,14 +1571,14 @@ const VendorMasterPage = () => {
                         sx={inputStyles}
                       />
                       {formErrors.vendor_name && (
-                        <FormErrorMessage fontSize="11px">{formErrors.vendor_name}</FormErrorMessage>
+                        <FormErrorMessage fontSize="13px">{formErrors.vendor_name}</FormErrorMessage>
                       )}
                     </FormControl>
                   </GridItem>
 
                   <GridItem>
                     <FormControl>
-                      <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="4px">
+                      <FormLabel fontSize="13px" fontWeight="500" color="var(--hx-muted)" mb="4px">
                         Vendor Code (Unique ID)
                       </FormLabel>
                       <Input
@@ -1593,7 +1593,7 @@ const VendorMasterPage = () => {
 
                   <GridItem>
                     <FormControl>
-                      <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="4px">
+                      <FormLabel fontSize="13px" fontWeight="500" color="var(--hx-muted)" mb="4px">
                         Tax / GST Number
                       </FormLabel>
                       <Input
@@ -1611,11 +1611,11 @@ const VendorMasterPage = () => {
               {/* SECTION 2: CONTACT DETAILS */}
               <Box>
                 <Text
-                  fontSize="11px"
+                  fontSize="13px"
                   fontWeight="600"
                   color="#5f6b7a"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+
+
                   mb="12px"
                   pb="6px"
                   borderBottom="1px solid #EFEFEF"
@@ -1625,7 +1625,7 @@ const VendorMasterPage = () => {
                 <Grid templateColumns={{ base: "1fr", md: "1fr 1fr" }} gap="14px">
                   <GridItem>
                     <FormControl isInvalid={!!formErrors.contact_number}>
-                      <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="4px">
+                      <FormLabel fontSize="13px" fontWeight="500" color="var(--hx-muted)" mb="4px">
                         Contact Phone Number
                       </FormLabel>
                       <Input
@@ -1636,14 +1636,14 @@ const VendorMasterPage = () => {
                         sx={inputStyles}
                       />
                       {formErrors.contact_number && (
-                        <FormErrorMessage fontSize="11px">{formErrors.contact_number}</FormErrorMessage>
+                        <FormErrorMessage fontSize="13px">{formErrors.contact_number}</FormErrorMessage>
                       )}
                     </FormControl>
                   </GridItem>
 
                   <GridItem>
                     <FormControl isInvalid={!!formErrors.email}>
-                      <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="4px">
+                      <FormLabel fontSize="13px" fontWeight="500" color="var(--hx-muted)" mb="4px">
                         Email Address
                       </FormLabel>
                       <Input
@@ -1655,7 +1655,7 @@ const VendorMasterPage = () => {
                         sx={inputStyles}
                       />
                       {formErrors.email && (
-                        <FormErrorMessage fontSize="11px">{formErrors.email}</FormErrorMessage>
+                        <FormErrorMessage fontSize="13px">{formErrors.email}</FormErrorMessage>
                       )}
                     </FormControl>
                   </GridItem>
@@ -1665,11 +1665,11 @@ const VendorMasterPage = () => {
               {/* SECTION 3: ADDRESS DETAILS */}
               <Box>
                 <Text
-                  fontSize="11px"
+                  fontSize="13px"
                   fontWeight="600"
                   color="#5f6b7a"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+
+
                   mb="12px"
                   pb="6px"
                   borderBottom="1px solid #EFEFEF"
@@ -1679,7 +1679,7 @@ const VendorMasterPage = () => {
                 <Grid templateColumns={{ base: "1fr", md: "repeat(3, 1fr)" }} gap="14px">
                   <GridItem colSpan={{ base: 1, md: 3 }}>
                     <FormControl>
-                      <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="4px">
+                      <FormLabel fontSize="13px" fontWeight="500" color="var(--hx-muted)" mb="4px">
                         Building / Street Address
                       </FormLabel>
                       <Input
@@ -1693,7 +1693,7 @@ const VendorMasterPage = () => {
 
                   <GridItem>
                     <FormControl>
-                      <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="4px">
+                      <FormLabel fontSize="13px" fontWeight="500" color="var(--hx-muted)" mb="4px">
                         City
                       </FormLabel>
                       <Input
@@ -1707,7 +1707,7 @@ const VendorMasterPage = () => {
 
                   <GridItem>
                     <FormControl>
-                      <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="4px">
+                      <FormLabel fontSize="13px" fontWeight="500" color="var(--hx-muted)" mb="4px">
                         District
                       </FormLabel>
                       <Input
@@ -1721,7 +1721,7 @@ const VendorMasterPage = () => {
 
                   <GridItem>
                     <FormControl>
-                      <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="4px">
+                      <FormLabel fontSize="13px" fontWeight="500" color="var(--hx-muted)" mb="4px">
                         State
                       </FormLabel>
                       <Input
@@ -1735,7 +1735,7 @@ const VendorMasterPage = () => {
 
                   <GridItem>
                     <FormControl>
-                      <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="4px">
+                      <FormLabel fontSize="13px" fontWeight="500" color="var(--hx-muted)" mb="4px">
                         Country
                       </FormLabel>
                       <Input
@@ -1749,7 +1749,7 @@ const VendorMasterPage = () => {
 
                   <GridItem>
                     <FormControl>
-                      <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="4px">
+                      <FormLabel fontSize="13px" fontWeight="500" color="var(--hx-muted)" mb="4px">
                         PIN / Postal Code
                       </FormLabel>
                       <Input
@@ -1764,7 +1764,7 @@ const VendorMasterPage = () => {
 
                   <GridItem>
                     <FormControl display="flex" flexDirection="column" justifyContent="center">
-                      <FormLabel fontSize="11.5px" fontWeight="500" color="#969696" mb="6px">
+                      <FormLabel fontSize="13px" fontWeight="500" color="var(--hx-muted)" mb="6px">
                         Vendor Status
                       </FormLabel>
                       <Flex align="center" gap="10px">
@@ -1775,7 +1775,7 @@ const VendorMasterPage = () => {
                           colorScheme="green"
                           size="md"
                         />
-                        <Text fontSize="12px" fontWeight="500" color={formData.is_active ? "#27ae60" : "#969696"}>
+                        <Text fontSize="13px" fontWeight="500" color={formData.is_active ? "var(--hxp-green-ink)" : "var(--hx-muted)"}>
                           {formData.is_active ? "Active" : "Inactive"}
                         </Text>
                       </Flex>
@@ -1802,7 +1802,7 @@ const VendorMasterPage = () => {
               h="32px"
               px="16px"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               fontWeight="500"
               borderColor="#d0d5dd"
               color="#5f6b7a"
@@ -1817,7 +1817,7 @@ const VendorMasterPage = () => {
               h="32px"
               px="18px"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               fontWeight="500"
               _hover={{ bg: "#262629" }}
               _active={{ bg: "#111111" }}
@@ -1841,7 +1841,7 @@ const VendorMasterPage = () => {
       >
         <AlertDialogOverlay bg="blackAlpha.200">
           <AlertDialogContent
-            borderRadius="10px"
+            borderRadius="8px"
             boxShadow="0 8px 32px rgba(0,0,0,0.12)"
             border="1px solid #EFEFEF"
           >
@@ -1854,7 +1854,7 @@ const VendorMasterPage = () => {
               Delete Vendor
             </AlertDialogHeader>
 
-            <AlertDialogBody fontSize="12px" color="#5f6b7a" pb="4px">
+            <AlertDialogBody fontSize="13px" color="var(--hx-ink-2)" pb="4px">
               Are you sure you want to delete vendor{" "}
               <Text as="span" fontWeight="600" color="#161616">
                 "{deleteTarget?.company_name}"
@@ -1870,7 +1870,7 @@ const VendorMasterPage = () => {
                 size="sm"
                 h="30px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
                 variant="outline"
                 borderColor="#d0d5dd"
@@ -1880,12 +1880,12 @@ const VendorMasterPage = () => {
                 Cancel
               </Button>
               <Button
-                bg="#dc2626"
+                bg="#B91C1C"
                 color="white"
                 size="sm"
                 h="30px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
                 _hover={{ bg: "#b91c1c" }}
                 onClick={handleDeleteVendor}

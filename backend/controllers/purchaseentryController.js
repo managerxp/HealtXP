@@ -54,6 +54,10 @@ export const addPurchaseEntry = async (req, res) => {
         created_by
     } = req.body;
 
+    if (!invoice_no) {
+        return res.status(400).json({ message: "invoice_no is required" });
+    }
+
     try {
         const query = `
             INSERT INTO purchase_master 
@@ -162,6 +166,7 @@ export const updatePurchaseEntry = async (req, res) => {
         ];
 
         const result = await pool.query(query, values);
+        if (!result.rowCount) return res.status(404).json({ message: "Purchase entry not found" });
 
         res.status(200).json({
             message: "Purchase Entry updated successfully",
@@ -181,6 +186,7 @@ export const deletePurchaseEntry = async (req, res) => {
             delete from purchase_master  WHERE purchase_id = $1 RETURNING *
         `;
         const result = await pool.query(query, [id]);
+        if (!result.rowCount) return res.status(404).json({ message: "Purchase entry not found" });
         res.status(200).json({
             message: "Purchase Entry deleted successfully",
             purchase_entry: result.rows[0],

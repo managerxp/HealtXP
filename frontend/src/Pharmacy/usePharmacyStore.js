@@ -1,8 +1,9 @@
+import { API_ORIGIN } from '../utils/apiOrigin';
 import { useState, useEffect, useCallback } from "react";
 import axios from "axios";
 import { useAuth } from "../context/AuthContext";
 
-const BaseUrl = import.meta.env.VITE_API_URL || "http://localhost:6100/api";
+const BaseUrl = import.meta.env.VITE_API_URL || `${API_ORIGIN}/api`;
 
 /**
  * Custom hook to resolve and auto-select the logged-in user's assigned store from store_master,

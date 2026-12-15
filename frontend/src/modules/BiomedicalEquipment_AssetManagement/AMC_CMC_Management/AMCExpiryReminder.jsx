@@ -197,7 +197,7 @@ const AMCExpiryReminder = () => {
   const getStatusBadge = (days) => {
     if (days < 0) {
       return (
-        <Badge colorScheme="red" px={3} py={1} borderRadius="full" fontSize="xs" fontWeight="medium" display="flex" alignItems="center" gap={1}>
+        <Badge colorScheme="red" px={3} py={1} borderRadius="full" fontSize="sm" fontWeight="medium" display="flex" alignItems="center" gap={1}>
           <CloseIcon boxSize={2} />
           <Text>Expired</Text>
         </Badge>
@@ -205,14 +205,14 @@ const AMCExpiryReminder = () => {
     }
     if (days <= 30) {
       return (
-        <Badge colorScheme="orange" px={3} py={1} borderRadius="full" fontSize="xs" fontWeight="medium" display="flex" alignItems="center" gap={1}>
+        <Badge colorScheme="orange" px={3} py={1} borderRadius="full" fontSize="sm" fontWeight="medium" display="flex" alignItems="center" gap={1}>
           <WarningIcon boxSize={2} />
           <Text>Expiring Soon</Text>
         </Badge>
       );
     }
     return (
-      <Badge colorScheme="green" px={3} py={1} borderRadius="full" fontSize="xs" fontWeight="medium" display="flex" alignItems="center" gap={1}>
+      <Badge colorScheme="green" px={3} py={1} borderRadius="full" fontSize="sm" fontWeight="medium" display="flex" alignItems="center" gap={1}>
         <CheckCircleIcon boxSize={2} />
         <Text>Active</Text>
       </Badge>
@@ -323,7 +323,7 @@ const AMCExpiryReminder = () => {
     const url = window.URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `amc-expiry-report-${new Date().toISOString().split('T')[0]}.csv`;
+    a.download = `amc-expiry-report-${new Date().toLocaleDateString("en-CA")}.csv`;
     a.click();
     toast({ title: "Report exported", description: "Expiry report downloaded as CSV", status: "success", duration: 2000, isClosable: true, position: "top-right" });
   };
@@ -352,42 +352,42 @@ const AMCExpiryReminder = () => {
 
           {/* STATISTICS CARDS */}
           <SimpleGrid columns={{ base: 2, sm: 2, md: 4 }} spacing={4} mb={6}>
-            <Card bg={cardBg} border="1px" borderColor={borderColor} shadow="sm" _hover={{ shadow: 'md', transform: 'translateY(-2px)', transition: 'all 0.2s' }}>
+            <Card bg={cardBg} border="1px" borderColor={borderColor} shadow="sm" _hover={{ shadow: 'md', transition: 'all 0.2s' }}>
               <CardBody>
                 <Stat>
                   <StatLabel color="gray.600" fontSize="sm" mb={2}>Total Contracts</StatLabel>
                   <StatNumber fontSize="3xl" color={primaryColor}>{stats.total}</StatNumber>
-                  <StatHelpText fontSize="xs">All tracked contracts</StatHelpText>
+                  <StatHelpText fontSize="sm">All tracked contracts</StatHelpText>
                 </Stat>
               </CardBody>
             </Card>
 
-            <Card bg={cardBg} border="1px" borderColor={borderColor} shadow="sm" _hover={{ shadow: 'md', transform: 'translateY(-2px)', transition: 'all 0.2s' }}>
+            <Card bg={cardBg} border="1px" borderColor={borderColor} shadow="sm" _hover={{ shadow: 'md', transition: 'all 0.2s' }}>
               <CardBody>
                 <Stat>
                   <StatLabel color="gray.600" fontSize="sm" mb={2}>Expiring Soon</StatLabel>
                   <StatNumber fontSize="3xl" color={warningColor}>{stats.expiring}</StatNumber>
-                  <StatHelpText fontSize="xs">≤ 30 days remaining</StatHelpText>
+                  <StatHelpText fontSize="sm">≤ 30 days remaining</StatHelpText>
                 </Stat>
               </CardBody>
             </Card>
 
-            <Card bg={cardBg} border="1px" borderColor={borderColor} shadow="sm" _hover={{ shadow: 'md', transform: 'translateY(-2px)', transition: 'all 0.2s' }}>
+            <Card bg={cardBg} border="1px" borderColor={borderColor} shadow="sm" _hover={{ shadow: 'md', transition: 'all 0.2s' }}>
               <CardBody>
                 <Stat>
                   <StatLabel color="gray.600" fontSize="sm" mb={2}>Expired</StatLabel>
                   <StatNumber fontSize="3xl" color={dangerColor}>{stats.expired}</StatNumber>
-                  <StatHelpText fontSize="xs">Requires immediate action</StatHelpText>
+                  <StatHelpText fontSize="sm">Requires immediate action</StatHelpText>
                 </Stat>
               </CardBody>
             </Card>
 
-            <Card bg={cardBg} border="1px" borderColor={borderColor} shadow="sm" _hover={{ shadow: 'md', transform: 'translateY(-2px)', transition: 'all 0.2s' }}>
+            <Card bg={cardBg} border="1px" borderColor={borderColor} shadow="sm" _hover={{ shadow: 'md', transition: 'all 0.2s' }}>
               <CardBody>
                 <Stat>
                   <StatLabel color="gray.600" fontSize="sm" mb={2}>Active</StatLabel>
                   <StatNumber fontSize="3xl" color={successColor}>{stats.active}</StatNumber>
-                  <StatHelpText fontSize="xs">{'> 30 days remaining'}</StatHelpText>
+                  <StatHelpText fontSize="sm">{'> 30 days remaining'}</StatHelpText>
                 </Stat>
               </CardBody>
             </Card>
@@ -562,7 +562,7 @@ const AMCExpiryReminder = () => {
                             <Flex align="center" gap={2}>
                               <Badge colorScheme="gray" px={3} py={1.5} borderRadius="full" display="flex" alignItems="center" gap={1}>
                                 <Text>{c.asset_count}</Text>
-                                <Text fontSize="xs">assets</Text>
+                                <Text fontSize="sm">assets</Text>
                               </Badge>
                             </Flex>
                           </Td>
@@ -594,7 +594,7 @@ const AMCExpiryReminder = () => {
 
         {/* VIEW MODAL */}
         <Modal isOpen={viewOpen} onClose={() => setViewOpen(false)} size="4xl" scrollBehavior="inside" isCentered>
-          <ModalOverlay backdropFilter="blur(4px)" />
+          <ModalOverlay />
           <ModalContent maxH="90vh" overflow="hidden">
             <ModalHeader borderBottom="1px" borderColor={borderColor} pb={4} bg={viewData ? "blue.50" : undefined}>
               {viewData ? (
@@ -617,7 +617,7 @@ const AMCExpiryReminder = () => {
                     </Flex>
                   </Flex>
                   <Text color="gray.600" fontSize="sm">
-                    {viewData.contract.contract_number} • {viewData.contract.vendor_name}
+                    {viewData.contract.contract_number}, {viewData.contract.vendor_name}
                   </Text>
                 </VStack>
               ) : (
@@ -755,7 +755,7 @@ const AMCExpiryReminder = () => {
                                     <Td>{a.model || "N/A"}</Td>
                                     <Td>{a.serial_number || "N/A"}</Td>
                                     <Td>
-                                      <Badge colorScheme="blue" fontSize="xs">{a.asset_status || "Active"}</Badge>
+                                      <Badge colorScheme="blue" fontSize="sm">{a.asset_status || "Active"}</Badge>
                                     </Td>
                                   </Tr>
                                 ))}

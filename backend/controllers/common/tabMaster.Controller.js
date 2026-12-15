@@ -1,5 +1,6 @@
 import pool from '../../config/database.js';
 import { seedTabsIfEmpty, ensureSidebarSectionsSeeded } from '../../utils/sidebarTabsSeed.js';
+import { tenant } from '../../config/tenant.js';
 
 const parseHospitalId = (value) => {
   if (value === undefined || value === null || value === '' || value === 'undefined' || value === 'null') {
@@ -171,7 +172,7 @@ export const editTabStatus = async (req, res) => {
 export const getAllTabs = async (req, res) => {
   try {
     const hospId = parseHospitalId(req.query.hospital_id) || 1;
-    await seedTabsIfEmpty(pool, hospId);
+    await tenant.exit(() => seedTabsIfEmpty(pool, hospId));
 
     const result = await pool.query(
       `
@@ -222,7 +223,7 @@ export const getAllTabs = async (req, res) => {
 export const getActiveTabs = async (req, res) => {
   try {
     const hospId = parseHospitalId(req.query.hospital_id) || 1;
-    await seedTabsIfEmpty(pool, hospId);
+    await tenant.exit(() => seedTabsIfEmpty(pool, hospId));
 
     const result = await pool.query(
       `SELECT
@@ -312,7 +313,7 @@ export const deleteTab = async (req, res) => {
 // Get all tab categories / sidebar sections with tab counts
 export const getSidebarSections = async (req, res) => {
   try {
-    await ensureSidebarSectionsSeeded(pool);
+    await tenant.exit(() => ensureSidebarSectionsSeeded(pool));
 
     const result = await pool.query(`
       SELECT

@@ -280,44 +280,44 @@ export default function Phase4Validation() {
 
               {/* ── Locked fields ── */}
               <Box p={3} bg="gray.50" borderRadius="lg" border="1px solid" borderColor="gray.200">
-                <Text fontSize="xs" fontWeight="bold" color="gray.500" mb={2} textTransform="uppercase">
+                <Text fontSize="sm" fontWeight="bold" color="gray.500" mb={2}>
                   Locked — Cannot be changed
                 </Text>
                 <Grid templateColumns={{ base: "1fr", md: "1fr 1fr" }} gap={3}>
                   <Box>
-                    <Text fontSize="xs" color="gray.400">Test No.</Text>
+                    <Text fontSize="sm" color="gray.400">Test No.</Text>
                     <Text fontSize="sm" fontWeight="bold" fontFamily="mono">
                       {editingTest?.test_no}
                     </Text>
                   </Box>
                   <Box>
-                    <Text fontSize="xs" color="gray.400">Batch No.</Text>
+                    <Text fontSize="sm" color="gray.400">Batch No.</Text>
                     <Text fontSize="sm" fontWeight="bold" fontFamily="mono">
                       {editingTest?.batch_no}
                     </Text>
                   </Box>
                   <Box>
-                    <Text fontSize="xs" color="gray.400">Indicator Type</Text>
+                    <Text fontSize="sm" color="gray.400">Indicator Type</Text>
                     <Badge
                       colorScheme={
                         editingTest?.indicator_type === 'Biological' ? 'purple' :
                         editingTest?.indicator_type === 'Chemical'   ? 'blue'   : 'orange'
                       }
-                      fontSize="xs"
+                      fontSize="sm"
                     >
                       {editingTest?.indicator_type}
                     </Badge>
                   </Box>
                   <Box>
-                    <Text fontSize="xs" color="gray.400">Tested By</Text>
+                    <Text fontSize="sm" color="gray.400">Tested By</Text>
                     <Text fontSize="sm">{editingTest?.tested_by}</Text>
                   </Box>
                   <Box>
-                    <Text fontSize="xs" color="gray.400">Tested At</Text>
+                    <Text fontSize="sm" color="gray.400">Tested At</Text>
                     <Text fontSize="sm">{fmtDate(editingTest?.tested_at)}</Text>
                   </Box>
                   <Box>
-                    <Text fontSize="xs" color="gray.400">Current Result</Text>
+                    <Text fontSize="sm" color="gray.400">Current Result</Text>
                     <StatusBadge status={editingTest?.result} />
                   </Box>
                 </Grid>

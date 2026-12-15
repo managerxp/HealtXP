@@ -77,14 +77,14 @@ const TabAssignmentAccordion = ({
                       <Text fontWeight="bold" fontSize="md">
                         {section.section_name}
                       </Text>
-                      <Badge colorScheme="blue" fontSize="xs">
+                      <Badge colorScheme="blue" fontSize="sm">
                         {section.section_code}
                       </Badge>
-                      <Badge colorScheme="gray" fontSize="xs" variant="subtle">
+                      <Badge colorScheme="gray" fontSize="sm" variant="subtle">
                         {sectionTabs.length} tabs
                       </Badge>
                       {sectionSelectedCount > 0 && (
-                        <Badge colorScheme="green" fontSize="xs">
+                        <Badge colorScheme="green" fontSize="sm">
                           {sectionSelectedCount} selected
                         </Badge>
                       )}
@@ -233,7 +233,7 @@ const TabAssignmentAccordion = ({
                                         )}
                                       </HStack>
                                       <Badge
-                                        fontSize="xs"
+                                        fontSize="sm"
                                         colorScheme={badgeColor}
                                         variant="subtle"
                                       >
@@ -243,7 +243,7 @@ const TabAssignmentAccordion = ({
 
                                     <HStack justify="space-between" width="100%">
                                       <Text
-                                        fontSize="xs"
+                                        fontSize="sm"
                                         color={
                                           isBeingRemoved
                                             ? "red.500"
@@ -254,14 +254,14 @@ const TabAssignmentAccordion = ({
                                       >
                                         Route: {tab.tab_routes}
                                       </Text>
-                                      <Badge fontSize="10px" colorScheme="gray">
+                                      <Badge fontSize="13px" colorScheme="gray">
                                         {tab.tab_code}
                                       </Badge>
                                     </HStack>
 
                                     {tab.description && (
                                       <Text
-                                        fontSize="xs"
+                                        fontSize="sm"
                                         color="gray.500"
                                         noOfLines={2}
                                       >
@@ -271,7 +271,7 @@ const TabAssignmentAccordion = ({
 
                                     {isAssigned && assignmentMode === "role-based" && (
                                       <Text
-                                        fontSize="xs"
+                                        fontSize="sm"
                                         color="orange.600"
                                         fontWeight="medium"
                                       >

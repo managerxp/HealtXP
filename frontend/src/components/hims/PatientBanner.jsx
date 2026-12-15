@@ -34,7 +34,7 @@ export default function PatientBanner({
             style={{
               width: "48px",
               height: "48px",
-              borderRadius: "16px",
+              borderRadius: "12px",
               objectFit: "cover",
               border: "1px solid #E5E5E5",
             }}
@@ -44,7 +44,7 @@ export default function PatientBanner({
             style={{
               width: "48px",
               height: "48px",
-              borderRadius: "16px",
+              borderRadius: "12px",
               background: "#F0EEFE",
               color: "#4A3FD1",
               display: "grid",
@@ -66,7 +66,7 @@ export default function PatientBanner({
             {umr && (
               <span
                 style={{
-                  fontSize: "11.5px",
+                  fontSize: "13px",
                   fontWeight: 600,
                   padding: "2px 9px",
                   borderRadius: "999px",
@@ -80,7 +80,7 @@ export default function PatientBanner({
             {visitId && (
               <span
                 style={{
-                  fontSize: "11.5px",
+                  fontSize: "13px",
                   fontWeight: 600,
                   padding: "2px 9px",
                   borderRadius: "999px",
@@ -101,7 +101,7 @@ export default function PatientBanner({
               gap: "14px",
               flexWrap: "wrap",
               marginTop: "5px",
-              fontSize: "12.5px",
+              fontSize: "14px",
               color: "#666670",
             }}
           >
@@ -109,13 +109,13 @@ export default function PatientBanner({
             {gender && <span>{gender}</span>}
             {bloodGroup && (
               <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
-                <Droplets size={13} color="#DC2626" />
+                <Droplets size={13} color="#B91C1C" />
                 {bloodGroup}
               </span>
             )}
             {phone && (
               <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
-                <Phone size={13} color="#969696" />
+                <Phone size={13} color="#6B6B75" />
                 {phone}
               </span>
             )}
@@ -140,8 +140,8 @@ export default function PatientBanner({
                 padding: "3px 10px",
                 borderRadius: "999px",
                 background: "#FEF2F2",
-                color: "#DC2626",
-                fontSize: "11.5px",
+                color: "#B91C1C",
+                fontSize: "13px",
                 fontWeight: 600,
               }}
             >

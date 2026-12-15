@@ -410,7 +410,7 @@ function BloodBillingPage() {
 
           {/* Step 2: Select Inventory */}
           {activeStep === 1 && (
-            <Grid templateColumns="2fr 1fr" gap={6}>
+            <Grid templateColumns={{ base: "1fr", md: "2fr 1fr" }} gap={6}>
               {/* Left side - Inventory Selection */}
               <Card>
                 <CardHeader>
@@ -554,7 +554,7 @@ function BloodBillingPage() {
 
           {/* Step 3: Payment + Bill Creation */}
           {activeStep === 2 && (
-            <Grid templateColumns="1fr 1fr" gap={6}>
+            <Grid templateColumns={{ base: "1fr", md: "1fr 1fr" }} gap={6}>
               <Card>
                 <CardHeader>
                   <Heading size="md">Payment Details</Heading>

@@ -26,7 +26,7 @@ export default function FilterPills({ options = [], value, onChange, darkActive 
               <span
                 style={{
                   marginLeft: "6px",
-                  fontSize: "11px",
+                  fontSize: "13px",
                   opacity: active ? 0.85 : 0.65,
                 }}
               >

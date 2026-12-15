@@ -545,7 +545,7 @@ const TabMaster = () => {
       ) : (
         <Box
           overflowX="auto"
-          borderRadius="16px"
+          borderRadius="12px"
           border="1px solid #EFEFEF"
         >
           <Table variant="simple" size="md">
@@ -613,7 +613,7 @@ const TabMaster = () => {
                         {tab.section_name || `Section #${tab.section_id || "-"}`}
                       </Text>
                       {tab.section_code && (
-                        <Text fontSize="11px" color="#969696">
+                        <Text fontSize="13px" color="var(--hx-muted)">
                           {tab.section_code}
                         </Text>
                       )}
@@ -648,7 +648,7 @@ const TabMaster = () => {
                         px={3}
                         py={1}
                         borderRadius="full"
-                        fontSize="xs"
+                        fontSize="sm"
                         fontWeight="semibold"
                       >
                         {tab.is_active ? "ACTIVE" : "INACTIVE"}
@@ -727,7 +727,7 @@ const TabMaster = () => {
             <Heading as="h1" size="lg" color="#161616" fontWeight="bold">
               Tab Master &amp; Category Master
             </Heading>
-            <Text color="#969696" fontSize="sm" mt={1}>
+            <Text color="#6B6B75" fontSize="sm" mt={1}>
               Manage navigation tabs, sidebar categories, and routes across RBAC
             </Text>
           </Box>
@@ -767,12 +767,12 @@ const TabMaster = () => {
           w="100%"
         >
           <GridItem>
-            <Card bg="white" border="1px solid #EFEFEF" borderRadius="20px" boxShadow="none">
+            <Card bg="white" border="1px solid var(--hx-line-soft)" borderRadius="12px" boxShadow="none">
               <CardBody>
                 <Stat>
-                  <StatLabel color="#969696">Total Tabs</StatLabel>
+                  <StatLabel color="#6B6B75">Total Tabs</StatLabel>
                   <StatNumber color="#161616">{tabs.length}</StatNumber>
-                  <StatHelpText color="#969696" mb={0}>
+                  <StatHelpText color="#6B6B75" mb={0}>
                     {activeTabs.length} active •{" "}
                     {tabs.length - activeTabs.length} inactive
                   </StatHelpText>
@@ -781,7 +781,7 @@ const TabMaster = () => {
             </Card>
           </GridItem>
           <GridItem>
-            <Card bg="#EAF9E7" border="1px solid #D3F2CD" borderRadius="20px" boxShadow="none">
+            <Card bg="var(--hx-success-soft)" border="1px solid #D3F2CD" borderRadius="12px" boxShadow="none">
               <CardBody>
                 <Stat>
                   <StatLabel color="#166534">Active Tabs</StatLabel>
@@ -794,7 +794,7 @@ const TabMaster = () => {
             </Card>
           </GridItem>
           <GridItem>
-            <Card bg="#F0EEFE" border="1px solid #E1DDFA" borderRadius="20px" boxShadow="none">
+            <Card bg="var(--hx-accent-soft)" border="1px solid #E1DDFA" borderRadius="12px" boxShadow="none">
               <CardBody>
                 <Stat>
                   <StatLabel color="#4A3FD1">Tab Categories</StatLabel>
@@ -811,8 +811,8 @@ const TabMaster = () => {
 
       {/* Create/Edit Tab Modal */}
       <Modal isOpen={isOpen} onClose={onClose} size="lg" isCentered>
-        <ModalOverlay backdropFilter="blur(4px)" bg="blackAlpha.400" />
-        <ModalContent bg="white" borderRadius="20px" boxShadow="2xl">
+        <ModalOverlay bg="blackAlpha.400" />
+        <ModalContent bg="white" borderRadius="12px" boxShadow="2xl">
           <ModalHeader borderBottom="1px solid #EFEFEF" py={5}>
             <Heading size="md" color="#161616">
               {editingTab ? "Edit Tab" : "Create New Tab"}
@@ -913,8 +913,8 @@ const TabMaster = () => {
 
       {/* Create/Edit Category Modal */}
       <Modal isOpen={isCatOpen} onClose={onCatClose} size="md" isCentered>
-        <ModalOverlay backdropFilter="blur(4px)" bg="blackAlpha.400" />
-        <ModalContent bg="white" borderRadius="20px" boxShadow="2xl">
+        <ModalOverlay bg="blackAlpha.400" />
+        <ModalContent bg="white" borderRadius="12px" boxShadow="2xl">
           <ModalHeader borderBottom="1px solid #EFEFEF" py={5}>
             <Heading size="md" color="#161616">
               {editingCategory ? "Edit Tab Category" : "Add Tab Category"}
@@ -1001,8 +1001,8 @@ const TabMaster = () => {
         leastDestructiveRef={cancelRef}
         onClose={onDeleteClose}
       >
-        <AlertDialogOverlay bg="blackAlpha.400" backdropFilter="blur(4px)">
-          <AlertDialogContent bg="white" borderRadius="20px" boxShadow="2xl">
+        <AlertDialogOverlay bg="blackAlpha.400">
+          <AlertDialogContent bg="white" borderRadius="12px" boxShadow="2xl">
             <AlertDialogHeader fontSize="lg" fontWeight="bold" color="gray.800" py={5}>
               <HStack>
                 <Box color="red.500">
@@ -1032,8 +1032,8 @@ const TabMaster = () => {
         leastDestructiveRef={cancelCatRef}
         onClose={onCatDeleteClose}
       >
-        <AlertDialogOverlay bg="blackAlpha.400" backdropFilter="blur(4px)">
-          <AlertDialogContent bg="white" borderRadius="20px" boxShadow="2xl">
+        <AlertDialogOverlay bg="blackAlpha.400">
+          <AlertDialogContent bg="white" borderRadius="12px" boxShadow="2xl">
             <AlertDialogHeader fontSize="lg" fontWeight="bold" color="gray.800" py={5}>
               Delete Tab Category
             </AlertDialogHeader>
@@ -1056,7 +1056,7 @@ const TabMaster = () => {
       <Card
         bg="white"
         border="1px solid #EFEFEF"
-        borderRadius="24px"
+        borderRadius="12px"
         boxShadow="none"
         mb={6}
       >
@@ -1316,7 +1316,7 @@ const TabMaster = () => {
               {/* Category Master Panel */}
               <TabPanel px={6}>
                 <Flex justify="space-between" align="center" mb={4}>
-                  <Text fontSize="sm" color="#969696">
+                  <Text fontSize="sm" color="#6B6B75">
                     Categories organize tabs inside the sidebar and RBAC permission accordions.
                   </Text>
                   <Button
@@ -1332,7 +1332,7 @@ const TabMaster = () => {
                   </Button>
                 </Flex>
 
-                <Box overflowX="auto" borderRadius="16px" border="1px solid #EFEFEF">
+                <Box overflowX="auto" borderRadius="12px" border="1px solid var(--hx-line-soft)">
                   <Table variant="simple" size="md">
                     <Thead bg="#FAFAFC">
                       <Tr>
@@ -1346,7 +1346,7 @@ const TabMaster = () => {
                     <Tbody>
                       {sideBarSections.map((sec) => (
                         <Tr key={sec.section_id} _hover={{ bg: "#FAFAFC" }}>
-                          <Td fontWeight="600" color="#969696">
+                          <Td fontWeight="600" color="#6B6B75">
                             #{sec.display_order}
                           </Td>
                           <Td fontWeight="600" color="#161616">

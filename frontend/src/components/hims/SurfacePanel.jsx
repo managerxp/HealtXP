@@ -43,8 +43,8 @@ export default function SurfacePanel({
               <p
                 style={{
                   margin: "3px 0 0",
-                  fontSize: "12.5px",
-                  color: "#969696",
+                  fontSize: "14px",
+                  color: "#6B6B75",
                 }}
               >
                 {subtitle}

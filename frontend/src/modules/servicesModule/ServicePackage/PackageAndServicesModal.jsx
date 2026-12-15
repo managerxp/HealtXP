@@ -198,7 +198,7 @@ const PackageAndServicesModal = ({ isOpen, onClose, packageData = null }) => {
             p={6}
             borderRadius="lg"
             mb={6}
-            borderLeft="4px solid"
+            borderLeft="1px solid"
             borderLeftColor="blue.500"
           >
             <Flex justify="space-between" align="center" wrap="wrap" gap={4}>
@@ -481,7 +481,7 @@ const PackageAndServicesModal = ({ isOpen, onClose, packageData = null }) => {
                                 </Text>
                                 {service.price_override &&
                                   service.base_price && (
-                                    <Text fontSize="xs" color="green.600">
+                                    <Text fontSize="sm" color="green.600">
                                       Base: {formatCurrency(service.base_price)}
                                     </Text>
                                   )}
@@ -581,7 +581,7 @@ const PackageAndServicesModal = ({ isOpen, onClose, packageData = null }) => {
                           >
                             {formatCurrency(stats.savings)}
                           </Text>
-                          <Text fontSize="xs" color="green.600">
+                          <Text fontSize="sm" color="green.600">
                             ({stats.savingsPercentage.toFixed(1)}%)
                           </Text>
                         </VStack>
@@ -600,7 +600,7 @@ const PackageAndServicesModal = ({ isOpen, onClose, packageData = null }) => {
                         borderRadius="full"
                         mb={2}
                       />
-                      <Text fontSize="xs" color="gray.500" textAlign="center">
+                      <Text fontSize="sm" color="gray.500" textAlign="center">
                         {stats.savingsPercentage.toFixed(1)}% savings achieved
                       </Text>
                     </Box>
@@ -647,7 +647,7 @@ const PackageAndServicesModal = ({ isOpen, onClose, packageData = null }) => {
         <ModalFooter borderTopWidth="1px" bg="gray.50">
           <Flex justify="space-between" width="100%" align="center">
             <Text fontSize="sm" color="gray.600">
-              Package ID: {packageInfo.package_id} • Last Updated:{" "}
+              Package ID: {packageInfo.package_id}, Last Updated:{" "}
               {packageInfo.updated_at
                 ? formatDate(packageInfo.updated_at)
                 : "Never"}

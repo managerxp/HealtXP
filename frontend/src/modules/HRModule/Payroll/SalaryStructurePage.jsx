@@ -39,7 +39,7 @@ export default function SalaryStructurePage() {
 
   useEffect(() => { fetchData(); }, []);
 
-  const openAdd = () => { setForm({ ...empty, effective_from: new Date().toISOString().split("T")[0] }); onOpen(); };
+  const openAdd = () => { setForm({ ...empty, effective_from: new Date().toLocaleDateString("en-CA") }); onOpen(); };
   const openEdit = (s) => {
     setForm({
       employee_id:   s.employee_id,
@@ -142,7 +142,7 @@ export default function SalaryStructurePage() {
                   <Td isNumeric fontWeight="bold" color="green.600">
                     ₹{(Number(s.basic)+Number(s.hra)+Number(s.allowances)-Number(s.deductions)).toLocaleString("en-IN")}
                   </Td>
-                  <Td fontSize="xs" fontFamily="mono">{s.effective_from?.split("T")[0] || "—"}</Td>
+                  <Td fontSize="sm" fontFamily="mono">{s.effective_from?.split("T")[0] || "—"}</Td>
                   <Td>
                     <Button size="xs" leftIcon={<FiEdit2 />} variant="ghost" onClick={() => openEdit(s)}>
                       Edit

@@ -558,7 +558,7 @@ const BloodRequestsManagement = () => {
     return (
       <Badge
         colorScheme={colorSchemes[priority] || "gray"}
-        fontSize="xs"
+        fontSize="sm"
         px={2}
         py={0.5}
       >
@@ -1069,7 +1069,7 @@ const BloodRequestsManagement = () => {
                                                 ? "green"
                                                 : "red"
                                             }
-                                            fontSize="xs"
+                                            fontSize="sm"
                                             px={2}
                                             py={0.5}
                                           >
@@ -1753,7 +1753,7 @@ const BloodRequestsManagement = () => {
                 <Text fontSize="sm" fontWeight="bold" mb={2}>
                   Status Transition Rules:
                 </Text>
-                <Text fontSize="xs">
+                <Text fontSize="sm">
                   • Pending → Can move to Crossmatch, Approved, Rejected, or
                   Cancelled
                   <br />

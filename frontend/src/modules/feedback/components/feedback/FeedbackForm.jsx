@@ -91,7 +91,7 @@ export default function FeedbackForm({ formData, token, onSuccess }) {
       px={3}
       py={1}
       borderRadius="full"
-      fontSize="xs"
+      fontSize="sm"
       fontWeight="normal"
     >
       <HStack spacing={1}>
@@ -106,16 +106,16 @@ export default function FeedbackForm({ formData, token, onSuccess }) {
       <VStack spacing={6} align="stretch">
         {/* Patient Info Banner */}
         <Box
-          bgGradient="linear(135deg, blue.600, blue.500)"
+          bg="blue.600"
           borderRadius="xl"
           p={6}
           color="white"
           boxShadow="md"
         >
           <Text
-            fontSize="xs"
-            textTransform="uppercase"
-            letterSpacing="wider"
+            fontSize="sm"
+
+
             opacity={0.8}
             mb={2}
           >
@@ -179,7 +179,7 @@ export default function FeedbackForm({ formData, token, onSuccess }) {
                   required
                 />
                 {errors[key] && (
-                  <FormErrorMessage fontSize="xs" mt={1}>
+                  <FormErrorMessage fontSize="sm" mt={1}>
                     {errors[key]}
                   </FormErrorMessage>
                 )}
@@ -208,7 +208,7 @@ export default function FeedbackForm({ formData, token, onSuccess }) {
             required
           />
           {errors.overallRating && (
-            <FormError fontSize="xs" mt={2}>
+            <FormError fontSize="sm" mt={2}>
               {errors.overallRating}
             </FormError>
           )}
@@ -262,7 +262,7 @@ export default function FeedbackForm({ formData, token, onSuccess }) {
             </GridItem>
           </Grid>
           {errors.recommend && (
-            <FormError fontSize="xs" mt={2}>
+            <FormError fontSize="sm" mt={2}>
               {errors.recommend}
             </FormError>
           )}
@@ -278,7 +278,7 @@ export default function FeedbackForm({ formData, token, onSuccess }) {
           boxShadow="sm"
         >
           <FormLabel fontWeight="medium" mb={2} fontSize="sm">
-            💬 Additional Comments
+            Additional Comments
             <Text as="span" color="gray.500" fontWeight="normal" ml={1}>
               (optional)
             </Text>
@@ -293,7 +293,7 @@ export default function FeedbackForm({ formData, token, onSuccess }) {
             focusBorderColor="blue.400"
             _hover={{ borderColor: "gray.300" }}
           />
-          <Text fontSize="xs" color="gray.400" textAlign="right" mt={1}>
+          <Text fontSize="sm" color="gray.400" textAlign="right" mt={1}>
             {ratings.comments.length}/1000
           </Text>
         </Box>
@@ -314,7 +314,7 @@ export default function FeedbackForm({ formData, token, onSuccess }) {
           w="100%"
           borderRadius="xl"
           boxShadow="md"
-          _hover={{ transform: "translateY(-1px)", boxShadow: "lg" }}
+          _hover={{ boxShadow: "lg" }}
           transition="all 0.2s"
         >
           Submit Feedback

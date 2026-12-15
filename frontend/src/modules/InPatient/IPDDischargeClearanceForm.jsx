@@ -57,7 +57,7 @@ const IPDDischargeClearanceForm = () => {
         admission_id: '',
         casesheet_id: '',
         disharge_id: '',
-        discharge_date: new Date().toISOString().split('T')[0],
+        discharge_date: new Date().toLocaleDateString("en-CA"),
         discharge_time: new Date().toTimeString().slice(0, 5),
         nursing_notes: [],
         remarks: '',

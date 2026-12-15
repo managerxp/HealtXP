@@ -956,9 +956,9 @@ const PrescriptionFulfillmentPage = () => {
                         </Td>
                         <Td px={6} py={4}>
                           <VStack align="start" spacing={1}>
-                            <Badge colorScheme="blue" fontSize="xs">{med.dosage}</Badge>
-                            <Badge colorScheme="purple" fontSize="xs">{med.frequency}</Badge>
-                            <Badge colorScheme="orange" fontSize="xs">{med.food_timing}</Badge>
+                            <Badge colorScheme="blue" fontSize="sm">{med.dosage}</Badge>
+                            <Badge colorScheme="purple" fontSize="sm">{med.frequency}</Badge>
+                            <Badge colorScheme="orange" fontSize="sm">{med.food_timing}</Badge>
                           </VStack>
                         </Td>
                         <Td px={6} py={4}>
@@ -975,7 +975,7 @@ const PrescriptionFulfillmentPage = () => {
                               <Badge colorScheme="green">Batch #{med.batch_number}</Badge>
                             </HStack>
                             {med.expiry_date && (
-                              <Text fontSize="xs" color="gray.600">
+                              <Text fontSize="sm" color="gray.600">
                                 Expiry: {formatDate(med.expiry_date)}
                               </Text>
                             )}
@@ -985,17 +985,17 @@ const PrescriptionFulfillmentPage = () => {
                           <VStack align="start" spacing={1}>
                             <HStack>
                               <Box>
-                                <Text fontSize="xs" color="gray.600">Prescribed</Text>
+                                <Text fontSize="sm" color="gray.600">Prescribed</Text>
                                 <Badge colorScheme="blue">{med.quantity_prescribed}</Badge>
                               </Box>
                               <Icon as={FaChevronRight} color="gray.400" />
                               <Box>
-                                <Text fontSize="xs" color="gray.600">Dispensed</Text>
+                                <Text fontSize="sm" color="gray.600">Dispensed</Text>
                                 <Badge colorScheme="green">{med.quantity_dispensed}</Badge>
                               </Box>
                             </HStack>
                             {med.quantity_prescribed !== med.quantity_dispensed && (
-                              <Badge colorScheme="yellow" fontSize="xs">
+                              <Badge colorScheme="yellow" fontSize="sm">
                                 Partial Dispense
                               </Badge>
                             )}
@@ -1083,16 +1083,16 @@ const PrescriptionFulfillmentPage = () => {
                   </Flex>
                   <Flex align="center" gap={6}>
                     <VStack align="start" spacing={0}>
-                      <Text fontSize="xs" color="teal.600">Incharge</Text>
+                      <Text fontSize="sm" color="teal.600">Incharge</Text>
                       <Text fontWeight="semibold" color="teal.800">
                         {selectedStore.incharge_name}
                       </Text>
-                      <Text fontSize="xs" color="teal.600">
+                      <Text fontSize="sm" color="teal.600">
                         {selectedStore.incharge_designation}
                       </Text>
                     </VStack>
                     <VStack align="start" spacing={0}>
-                      <Text fontSize="xs" color="teal.600">Contact</Text>
+                      <Text fontSize="sm" color="teal.600">Contact</Text>
                       <Text fontWeight="semibold" color="teal.800">
                         {selectedStore.incharge_mobile}
                       </Text>
@@ -1176,9 +1176,9 @@ const PrescriptionFulfillmentPage = () => {
                           </Td>
                           <Td px={6} py={4}>
                             <VStack align="start" spacing={1}>
-                              <Badge colorScheme="blue" fontSize="xs">{medicine.dosage}</Badge>
-                              <Badge colorScheme="purple" fontSize="xs">{medicine.frequency}</Badge>
-                              <Badge colorScheme="orange" fontSize="xs">{medicine.food_timing}</Badge>
+                              <Badge colorScheme="blue" fontSize="sm">{medicine.dosage}</Badge>
+                              <Badge colorScheme="purple" fontSize="sm">{medicine.frequency}</Badge>
+                              <Badge colorScheme="orange" fontSize="sm">{medicine.food_timing}</Badge>
                             </VStack>
                           </Td>
                           <Td px={6} py={4}>
@@ -1199,10 +1199,10 @@ const PrescriptionFulfillmentPage = () => {
                               <VStack align="start" spacing={2}>
                                 <Text fontWeight="medium" color="gray.800">{medicine.item_name}</Text>
                                 <HStack>
-                                  <Badge colorScheme="blue" fontSize="xs" variant="subtle">
+                                  <Badge colorScheme="blue" fontSize="sm" variant="subtle">
                                     {medicine.item_code}
                                   </Badge>
-                                  <Badge colorScheme="gray" fontSize="xs" variant="outline">
+                                  <Badge colorScheme="gray" fontSize="sm" variant="outline">
                                     {medicine.uom_name}
                                   </Badge>
                                 </HStack>
@@ -1222,11 +1222,11 @@ const PrescriptionFulfillmentPage = () => {
                                     {medicine.quantity_assigned} assigned
                                   </Badge>
                                 </HStack>
-                                <Text fontSize="xs" color="gray.600">
+                                <Text fontSize="sm" color="gray.600">
                                   Available: {medicine.available_quantity} units
                                 </Text>
                                 {medicine.expiry_date && (
-                                  <Text fontSize="xs" color="gray.600">
+                                  <Text fontSize="sm" color="gray.600">
                                     Expiry: {formatDate(medicine.expiry_date)}
                                   </Text>
                                 )}
@@ -1420,18 +1420,18 @@ const PrescriptionFulfillmentPage = () => {
                       </Text>
                       <SimpleGrid columns={2} spacing={4}>
                         <Box>
-                          <Text fontSize="xs" color="gray.600">Prescribed</Text>
+                          <Text fontSize="sm" color="gray.600">Prescribed</Text>
                           <Text fontWeight="bold" fontSize="2xl" color="blue.800">
                             {assignedMedicines.length}
                           </Text>
-                          <Text fontSize="xs" color="gray.600">medicines</Text>
+                          <Text fontSize="sm" color="gray.600">medicines</Text>
                         </Box>
                         <Box>
-                          <Text fontSize="xs" color="gray.600">Assigned</Text>
+                          <Text fontSize="sm" color="gray.600">Assigned</Text>
                           <Text fontWeight="bold" fontSize="2xl" color="green.800">
                             {calculateTotalAssigned()}
                           </Text>
-                          <Text fontSize="xs" color="gray.600">completed</Text>
+                          <Text fontSize="sm" color="gray.600">completed</Text>
                         </Box>
                       </SimpleGrid>
                     </Box>
@@ -1517,7 +1517,7 @@ const PrescriptionFulfillmentPage = () => {
                     isDisabled={!selectedStore || !allMedicinesAssigned()}
                     px={8}
                     shadow="md"
-                    _hover={{ shadow: "lg", transform: "translateY(-2px)" }}
+                    _hover={{ shadow: "lg" }}
                     transition="all 0.2s"
                   >
                     Generate Invoice & Complete
@@ -1538,7 +1538,7 @@ const PrescriptionFulfillmentPage = () => {
           scrollBehavior="inside"
           isCentered
         >
-          <ModalOverlay bg="blackAlpha.600" backdropFilter="blur(2px)" />
+          <ModalOverlay bg="blackAlpha.600" />
           <ModalContent maxH="90vh" borderRadius="xl" overflow="hidden">
             <ModalHeader borderBottom="1px" borderColor="gray.200" py={4}>
               <Flex align="center" justify="space-between">
@@ -1619,10 +1619,10 @@ const PrescriptionFulfillmentPage = () => {
                                     <VStack align="start" spacing={1}>
                                       <Text fontWeight="semibold">{item.item_name}</Text>
                                       <HStack>
-                                        <Badge colorScheme="blue" fontSize="xs">
+                                        <Badge colorScheme="blue" fontSize="sm">
                                           {item.item_code}
                                         </Badge>
-                                        <Badge colorScheme="gray" fontSize="xs" variant="outline">
+                                        <Badge colorScheme="gray" fontSize="sm" variant="outline">
                                           {item.uom_name}
                                         </Badge>
                                       </HStack>
@@ -1665,10 +1665,10 @@ const PrescriptionFulfillmentPage = () => {
                                         <Text fontWeight="bold" color="green.600" fontSize="sm">
                                           {formatCurrency(item.pricing.price)}
                                         </Text>
-                                        <Text fontSize="xs" color="gray.500">
+                                        <Text fontSize="sm" color="gray.500">
                                           Unit: {formatCurrency(item.pricing.unit_price)}
                                         </Text>
-                                        <Text fontSize="xs" color="gray.400">
+                                        <Text fontSize="sm" color="gray.400">
                                           Pack: {item.pricing.pack_size}
                                         </Text>
                                       </VStack>
@@ -1726,21 +1726,21 @@ const PrescriptionFulfillmentPage = () => {
                                 <Text fontWeight="medium" color="blue.700" mb={2}>Pricing</Text>
                                 <SimpleGrid columns={2} spacing={2}>
                                   <Box>
-                                    <Text fontSize="xs" color="gray.600">Pack Size</Text>
+                                    <Text fontSize="sm" color="gray.600">Pack Size</Text>
                                     <Text fontWeight="semibold">{selectedItem.pricing.pack_size}</Text>
                                   </Box>
                                   <Box>
-                                    <Text fontSize="xs" color="gray.600">Price</Text>
+                                    <Text fontSize="sm" color="gray.600">Price</Text>
                                     <Text fontWeight="bold" color="green.600">
                                       {formatCurrency(selectedItem.pricing.price)}
                                     </Text>
                                   </Box>
                                   <Box>
-                                    <Text fontSize="xs" color="gray.600">Unit Price</Text>
+                                    <Text fontSize="sm" color="gray.600">Unit Price</Text>
                                     <Text fontWeight="semibold">{formatCurrency(selectedItem.pricing.unit_price)}</Text>
                                   </Box>
                                   <Box>
-                                    <Text fontSize="xs" color="gray.600">Unit Applicable</Text>
+                                    <Text fontSize="sm" color="gray.600">Unit Applicable</Text>
                                     <Badge colorScheme={selectedItem.pricing.is_unit_applicable ? "green" : "gray"}>
                                       {selectedItem.pricing.is_unit_applicable ? "Yes" : "No"}
                                     </Badge>
@@ -1890,7 +1890,7 @@ const PrescriptionFulfillmentPage = () => {
                                       ))}
                                     </Badge>
                                   </Flex>
-                                  <Text fontSize="xs" color="gray.500" mt={1}>
+                                  <Text fontSize="sm" color="gray.500" mt={1}>
                                     {selectedItem?.pricing?.is_unit_applicable ? 'Unit price applicable' : 'Unit price not applicable'}
                                     {selectedItem?.pricing?.pack_size && ` | Pack size: ${selectedItem.pricing.pack_size}`}
                                     {quantity === parseInt(selectedItem?.pricing?.pack_size) && ' | Full pack'}

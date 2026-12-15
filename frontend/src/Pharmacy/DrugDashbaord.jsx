@@ -492,7 +492,7 @@ const MedicineDashboard = () => {
             <Stat>
               <StatLabel color="gray.600" fontSize="sm" fontWeight="500">Total Issues</StatLabel>
               <StatNumber fontSize="2xl" color="gray.800">{summaryStats.totalIssues}</StatNumber>
-              <StatHelpText fontSize="xs" color="gray.500">
+              <StatHelpText fontSize="sm" color="gray.500">
                 <Flex align="center" gap={1}>
                   <Icon as={FaClipboardCheck} /> Prescriptions processed
                 </Flex>
@@ -506,7 +506,7 @@ const MedicineDashboard = () => {
             <Stat>
               <StatLabel color="gray.600" fontSize="sm" fontWeight="500">Patients Served</StatLabel>
               <StatNumber fontSize="2xl" color="gray.800">{summaryStats.totalPatients}</StatNumber>
-              <StatHelpText fontSize="xs" color="gray.500">
+              <StatHelpText fontSize="sm" color="gray.500">
                 <Flex align="center" gap={1}>
                   <Icon as={FaUserInjured} /> Unique patients
                 </Flex>
@@ -520,7 +520,7 @@ const MedicineDashboard = () => {
             <Stat>
               <StatLabel color="gray.600" fontSize="sm" fontWeight="500">Items Issued</StatLabel>
               <StatNumber fontSize="2xl" color="gray.800">{summaryStats.totalItems}</StatNumber>
-              <StatHelpText fontSize="xs" color="gray.500">
+              <StatHelpText fontSize="sm" color="gray.500">
                 <Flex align="center" gap={1}>
                   <Icon as={FaBoxOpen} /> Total units dispensed
                 </Flex>
@@ -534,7 +534,7 @@ const MedicineDashboard = () => {
             <Stat>
               <StatLabel color="gray.600" fontSize="sm" fontWeight="500">Unique Items</StatLabel>
               <StatNumber fontSize="2xl" color="gray.800">{summaryStats.uniqueItems}</StatNumber>
-              <StatHelpText fontSize="xs" color="gray.500">
+              <StatHelpText fontSize="sm" color="gray.500">
                 <Flex align="center" gap={1}>
                   <Icon as={FaPills} /> Different medications
                 </Flex>
@@ -550,7 +550,7 @@ const MedicineDashboard = () => {
               <StatNumber fontSize="lg" color="gray.800" noOfLines={1}>
                 {summaryStats.topItem.name}
               </StatNumber>
-              <StatHelpText fontSize="xs" color="gray.500">
+              <StatHelpText fontSize="sm" color="gray.500">
                 {summaryStats.topItem.count} units issued
               </StatHelpText>
             </Stat>
@@ -748,7 +748,7 @@ const MedicineDashboard = () => {
                             border: '1px solid #E5E5E5',
                             borderRadius: '6px',
                             padding: '12px',
-                            fontSize: '12px',
+                            fontSize: '13px',
                             boxShadow: '0 2px 8px rgba(0,0,0,0.1)'
                           }}
                         />
@@ -812,7 +812,7 @@ const MedicineDashboard = () => {
                             border: '1px solid #E5E5E5',
                             borderRadius: '6px',
                             padding: '12px',
-                            fontSize: '12px',
+                            fontSize: '13px',
                             boxShadow: '0 2px 8px rgba(0,0,0,0.1)'
                           }}
                         />
@@ -883,7 +883,7 @@ const MedicineDashboard = () => {
                               <Text fontSize="sm">
                                 {formatDate(issue.issue_date)}
                               </Text>
-                              <Text fontSize="xs" color="gray.500">
+                              <Text fontSize="sm" color="gray.500">
                                 {new Date(issue.issue_date).toLocaleTimeString('en-IN', {
                                   hour: '2-digit',
                                   minute: '2-digit'
@@ -896,7 +896,7 @@ const MedicineDashboard = () => {
                               <Text fontSize="sm" fontWeight="500">
                                 {issue.patient_first_name} {issue.patient_last_name}
                               </Text>
-                              <Text fontSize="xs" color="gray.500">
+                              <Text fontSize="sm" color="gray.500">
                                 ID: {issue.patient_id}
                               </Text>
                             </VStack>
@@ -917,7 +917,7 @@ const MedicineDashboard = () => {
                                 ))}
                               </AvatarGroup>
                               {issue.medicines_issued?.length > 3 && (
-                                <Text fontSize="xs" color="gray.500">
+                                <Text fontSize="sm" color="gray.500">
                                   +{issue.medicines_issued.length - 3}
                                 </Text>
                               )}
@@ -993,7 +993,7 @@ const MedicineDashboard = () => {
                               </Box>
                               <Box>
                                 <Text fontWeight="500">{item.name}</Text>
-                                <Text fontSize="xs" color="gray.500" noOfLines={1}>
+                                <Text fontSize="sm" color="gray.500" noOfLines={1}>
                                   {item.drug_name || 'Generic medication'}
                                 </Text>
                               </Box>
@@ -1056,7 +1056,7 @@ const MedicineDashboard = () => {
                 <Box>
                   <Heading size="md" fontWeight="600">Issue Details</Heading>
                   <Text fontSize="sm" color="gray.600">
-                    Issue #{selectedIssue.issue_id} • {formatDate(selectedIssue.issue_date)}
+                    Issue #{selectedIssue.issue_id}, {formatDate(selectedIssue.issue_date)}
                   </Text>
                 </Box>
                 <Badge colorScheme="green" px={3} py={1} borderRadius="full">

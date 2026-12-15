@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../utils/apiOrigin';
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -73,7 +74,7 @@ function ageOf(p) {
 }
 
 function PatientAvatar({ patient, size = "sm" }) {
-  const base = import.meta.env.VITE_API_URL || "http://localhost:6100/api";
+  const base = import.meta.env.VITE_API_URL || `${API_ORIGIN}/api`;
   const src =
     patient.photo_url &&
     new URL(patient.photo_url, new URL(base, window.location.origin)).href;
@@ -122,7 +123,7 @@ function Details({ patient, onClose, onEdit }) {
   ];
   return (
     <Drawer placement="right" size="md" isOpen onClose={onClose}>
-      <DrawerOverlay bg="rgba(13, 11, 22, 0.42)" backdropFilter="blur(4px)" />
+      <DrawerOverlay bg="rgba(13, 11, 22, 0.42)" />
       <DrawerContent maxW="min(100vw, 510px)" borderLeftRadius="24px">
         <DrawerHeader borderBottomWidth="1px" borderColor="#EFEFEF" pr={12}>
           <div className="pt-identity">
@@ -292,35 +293,14 @@ export default function Patients() {
           }
         />
 
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))",
-            gap: "14px",
-          }}
-        >
-          <MetricCard
-            tone="green"
-            icon={Users}
-            label="Total registered"
-            value={patients.length}
-            detail="Active patient records"
-          />
-          <MetricCard
-            tone="lavender"
-            icon={Search}
-            label="Matching results"
-            value={filtered.length}
-            detail={blood ? `Blood group ${blood}` : "All blood groups"}
-          />
-          <MetricCard
-            tone="cream"
-            icon={Droplets}
-            label="Blood groups"
-            value={bloodGroupsCount}
-            detail="Represented in registry"
-          />
-        </div>
+        <p style={{ margin: "0 0 14px", fontSize: "14px", color: "var(--hx-ink-2)" }}>
+          <strong style={{ color: "var(--hx-ink)" }}>{patients.length}</strong> registered
+          {filtered.length !== patients.length && (
+            <> · <strong style={{ color: "var(--hx-ink)" }}>{filtered.length}</strong> match{blood ? ` blood group ${blood}` : " your search"}</>
+          )}
+          {bloodGroupsCount > 0 && <> · {bloodGroupsCount} blood groups on file</>}
+          {user?.role?.toLowerCase() === "admin" && <> · <Link to="/privacy-requests" style={{ textDecoration: "underline" }}>Data requests and access log</Link></>}
+        </p>
 
         <div className="pt-panel">
           <div className="pt-tools">
@@ -435,7 +415,7 @@ export default function Patients() {
                       </td>
                       <td data-label="Demographics">
                         {ageOf(p)}
-                        {ageOf(p) !== "—" ? " yrs" : ""} · {p.gender || "—"}
+                        {ageOf(p) !== "—" ? " yrs" : ""}, {p.gender || "—"}
                         {p.occupation && <small>{p.occupation}</small>}
                       </td>
                       <td data-label="Contact">
@@ -461,7 +441,7 @@ export default function Patients() {
                             <MoreHorizontal size={18} />
                           </MenuButton>
                           <Portal>
-                            <MenuList borderRadius="16px" borderColor="#E5E5E5">
+                            <MenuList borderRadius="12px" borderColor="var(--hx-line-soft)">
                               <MenuItem onClick={() => openRecord(p, "view")}>
                                 View details
                               </MenuItem>
@@ -547,7 +527,7 @@ export default function Patients() {
           <div
             style={{
               padding: "16px",
-              borderRadius: "18px",
+              borderRadius: "12px",
               background: "#F7F7F9",
               display: "grid",
               gap: "12px",
@@ -559,19 +539,19 @@ export default function Patients() {
                 <div style={{ fontSize: "15px", fontWeight: 700, color: "#161616" }}>
                   {nameOf(previewPatient)}
                 </div>
-                <div style={{ fontSize: "12px", color: "#969696" }}>
-                  {ageOf(previewPatient)} yrs · {previewPatient.gender || "—"}
+                <div style={{ fontSize: "13px", color: "var(--hx-muted)" }}>
+                  {ageOf(previewPatient)} yrs, {previewPatient.gender || "—"}
                 </div>
               </div>
             </div>
 
-            <div style={{ display: "grid", gap: "6px", fontSize: "12.5px", color: "#5C5C66" }}>
+            <div style={{ display: "grid", gap: "6px", fontSize: "14px", color: "var(--hx-ink-2)" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                <Phone size={14} color="#969696" />
+                <Phone size={14} color="#6B6B75" />
                 <span>{previewPatient.phone_number || "No phone"}</span>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                <Droplets size={14} color="#DC2626" />
+                <Droplets size={14} color="#B91C1C" />
                 <span>Blood group: {previewPatient.blood_group || "—"}</span>
               </div>
             </div>
@@ -597,11 +577,11 @@ export default function Patients() {
           <div
             style={{
               padding: "18px",
-              borderRadius: "16px",
+              borderRadius: "12px",
               background: "#F7F7F9",
               textAlign: "center",
-              fontSize: "12.5px",
-              color: "#969696",
+              fontSize: "14px",
+              color: "#6B6B75",
             }}
           >
             Select a patient from the directory to inspect their summary.

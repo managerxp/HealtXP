@@ -252,7 +252,7 @@ const StockVerificationComparisonReport = () => {
     const url = window.URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `comparison-report-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `comparison-report-${new Date().toLocaleDateString("en-CA")}.csv`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -300,7 +300,7 @@ const StockVerificationComparisonReport = () => {
       <VStack align="start" spacing={1}>
         <Text fontWeight="600">{it.item_name}</Text>
         {specs && (
-          <Text fontSize="xs" color="gray.500">
+          <Text fontSize="sm" color="gray.500">
             {specs}
           </Text>
         )}
@@ -405,7 +405,7 @@ const StockVerificationComparisonReport = () => {
                 >
                   {verifications.map((v) => (
                     <option key={v.sv_id} value={v.sv_id}>
-                      SV#{v.sv_id} • {v.verification_date?.slice(0, 10)}
+                      SV#{v.sv_id}, {v.verification_date?.slice(0, 10)}
                     </option>
                   ))}
                 </Select>
@@ -438,7 +438,7 @@ const StockVerificationComparisonReport = () => {
                     .filter((v) => String(v.sv_id) !== String(currentSV))
                     .map((v) => (
                       <option key={v.sv_id} value={v.sv_id}>
-                        SV#{v.sv_id} • {v.verification_date?.slice(0, 10)}
+                        SV#{v.sv_id}, {v.verification_date?.slice(0, 10)}
                       </option>
                     ))}
                 </Select>
@@ -564,11 +564,11 @@ const StockVerificationComparisonReport = () => {
                           <Td pl={6} py={4}>{renderItemName(it)}</Td>
                           
                           <Td isNumeric fontWeight="500">
-                            {it.prev_physical} <Text as="span" fontSize="xs" color="gray.500">{it.uom}</Text>
+                            {it.prev_physical} <Text as="span" fontSize="sm" color="gray.500">{it.uom}</Text>
                           </Td>
                           
                           <Td isNumeric fontWeight="600">
-                            {it.cur_physical} <Text as="span" fontSize="xs" color="gray.500">{it.uom}</Text>
+                            {it.cur_physical} <Text as="span" fontSize="sm" color="gray.500">{it.uom}</Text>
                           </Td>
                           
                           <Td isNumeric>

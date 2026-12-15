@@ -43,49 +43,20 @@ const PRIORITY_PALETTE = {
 
 const CATEGORY_COLORS = ["#4299E1","#48BB78","#ED8936","#9F7AEA","#F56565","#38B2AC"];
 
-const SummaryCard = ({ label, value, icon: IconComp, color, sub, trend }) => {
-  const cardBgColor = useColorModeValue(`${color}.50`, "gray.700");
-  
-  return (
-    <MotionCard
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      whileHover={{ scale: 1.02, transition: { duration: 0.2 } }}
-      borderLeft="4px solid"
-      borderLeftColor={`${color}.400`}
-      bg={cardBgColor}
-      transition="all 0.2s"
-    >
-      <CardBody py={4}>
-        <HStack justify="space-between">
-          <Stat>
-            <StatLabel fontSize="xs" color="gray.600">{label}</StatLabel>
-            <StatNumber fontSize="2xl" fontWeight="bold" color={`${color}.700`}>
-              {value !== undefined && value !== null ? value : "—"}
-            </StatNumber>
-            {sub && <StatHelpText mb={0} fontSize="xs">{sub}</StatHelpText>}
-            {trend && (
-              <HStack spacing={1} mt={1}>
-                <Icon as={FaArrowUp} color={`${color}.500`} boxSize={3} />
-                <Text fontSize="xs" color={`${color}.600`}>{trend}</Text>
-              </HStack>
-            )}
-          </Stat>
-          <Box color={`${color}.400`} fontSize="3xl">
-            <IconComp />
-          </Box>
-        </HStack>
-      </CardBody>
-    </MotionCard>
-  );
-};
+const SummaryCard = ({ label, value, icon: IconComp, color, sub, trend }) => (
+  <div style={{ borderTop: "2px solid #E5E7EB", padding: "10px 0 4px" }}>
+    <div style={{ fontSize: "13px", fontWeight: 600, color: "#6B7280" }}>{label}</div>
+    <div style={{ fontSize: "26px", fontWeight: 700, lineHeight: 1.2, color: "#161616", marginTop: "4px" }}>{value ?? "—"}</div>
+    {sub && <div style={{ fontSize: "13px", color: "#6B7280", marginTop: "2px" }}>{sub}</div>}
+  </div>
+);
 
 const ChartCard = ({ title, children, minH = "300px", action }) => {
   const cardBg = useColorModeValue("white", "gray.800");
   
   return (
     <MotionCard
-      initial={{ opacity: 0, y: 20 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
       bg={cardBg}
       boxShadow="lg"
@@ -208,7 +179,7 @@ const ComplaintsDashboard = () => {
         <Box bg={cardBg} p={2} borderRadius="md" boxShadow="md" border="1px solid" borderColor="gray.200">
           <Text fontSize="sm" fontWeight="bold">{label}</Text>
           {payload.map((p, idx) => (
-            <Text key={idx} fontSize="xs" color={p.color}>
+            <Text key={idx} fontSize="sm" color={p.color}>
               {p.name}: {p.value}
             </Text>
           ))}
@@ -223,7 +194,7 @@ const ComplaintsDashboard = () => {
       <Container maxW="1400px">
         {/* Header */}
         <MotionBox
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           mb={6}
@@ -302,7 +273,7 @@ const ComplaintsDashboard = () => {
         {/* Key Metrics Row */}
         <SimpleGrid columns={{ base: 2, md: 4 }} spacing={4} mb={8}>
           <MotionCard
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
             bg="purple.50"
@@ -319,7 +290,7 @@ const ComplaintsDashboard = () => {
           </MotionCard>
 
           <MotionCard
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
             bg="green.50"
@@ -333,7 +304,7 @@ const ComplaintsDashboard = () => {
           </MotionCard>
 
           <MotionCard
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
             bg="orange.50"
@@ -346,13 +317,13 @@ const ComplaintsDashboard = () => {
               {topAssignees.length > 0 ? topAssignees[0]?.count || 0 : 0}
             </Text>
             <Text fontSize="sm" fontWeight="semibold">Top Performer Count</Text>
-            <Text fontSize="xs" color="gray.600">
+            <Text fontSize="sm" color="gray.600">
               {topAssignees.length > 0 ? topAssignees[0]?.name || "N/A" : "N/A"}
             </Text>
           </MotionCard>
 
           <MotionCard
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
             bg="blue.50"
@@ -596,7 +567,7 @@ const ComplaintsDashboard = () => {
 
         {/* Footer */}
         <MotionBox
-          initial={{ opacity: 0 }}
+          initial={false}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5 }}
           textAlign="center"
@@ -606,7 +577,7 @@ const ComplaintsDashboard = () => {
           borderColor="gray.200"
         >
           <Text fontSize="sm" color="gray.500">
-            Last updated: {new Date().toLocaleString()} • Data refreshes every hour
+            Last updated: {new Date().toLocaleString()}, Data refreshes every hour
           </Text>
         </MotionBox>
       </Container>

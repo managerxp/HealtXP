@@ -175,7 +175,7 @@ function ProcedureOrder({ patientData, setActiveTab, loadOrders }) {
         {/* ── New Order Form ── */}
         <FormCard title="New Procedure Order">
           <VStack spacing={4} align="stretch">
-            <Grid templateColumns="1fr 1fr" gap={3}>
+            <Grid templateColumns={{ base: "1fr", md: "1fr 1fr" }} gap={3}>
               <FormControl isRequired>
                 <FormLabel fontSize="sm" color="gray.600">
                   Procedure Type
@@ -227,7 +227,7 @@ function ProcedureOrder({ patientData, setActiveTab, loadOrders }) {
               >
                 <Grid templateColumns="repeat(3,1fr)" gap={3}>
                   <Box>
-                    <Text fontSize="xs" color="gray.500">
+                    <Text fontSize="sm" color="gray.500">
                       Department
                     </Text>
                     <Text fontSize="sm" fontWeight="bold">
@@ -235,7 +235,7 @@ function ProcedureOrder({ patientData, setActiveTab, loadOrders }) {
                     </Text>
                   </Box>
                   <Box>
-                    <Text fontSize="xs" color="gray.500">
+                    <Text fontSize="sm" color="gray.500">
                       Duration
                     </Text>
                     <Text fontSize="sm" fontWeight="bold">
@@ -243,7 +243,7 @@ function ProcedureOrder({ patientData, setActiveTab, loadOrders }) {
                     </Text>
                   </Box>
                   <Box>
-                    <Text fontSize="xs" color="gray.500">
+                    <Text fontSize="sm" color="gray.500">
                       Cost/Session
                     </Text>
                     <Text fontSize="sm" fontWeight="bold" color="medical.700">
@@ -252,14 +252,14 @@ function ProcedureOrder({ patientData, setActiveTab, loadOrders }) {
                   </Box>
                 </Grid>
                 {selectedProc.description && (
-                  <Text fontSize="xs" color="gray.500" mt={2}>
+                  <Text fontSize="sm" color="gray.500" mt={2}>
                     {selectedProc.description}
                   </Text>
                 )}
               </Box>
             )}
 
-            <Grid templateColumns="1fr 1fr" gap={3}>
+            <Grid templateColumns={{ base: "1fr", md: "1fr 1fr" }} gap={3}>
               <FormControl isRequired>
                 <FormLabel fontSize="sm" color="gray.600">
                   Number of Sessions
@@ -397,7 +397,7 @@ function OrderProcedure() {
       key: "order_no",
       label: "Order No.",
       render: (r) => (
-        <Text fontFamily="mono" fontSize="xs">
+        <Text fontFamily="mono" fontSize="sm">
           {r.order_no}
         </Text>
       ),

@@ -452,7 +452,7 @@ const PreAuthEnhancement = () => {
         _hover={{
           shadow: 'md',
           borderColor: isPending ? 'purple.400' : enhancement.status === "APPROVED" ? 'green.400' : 'red.400',
-          transform: 'translateY(-2px)',
+          
           transition: 'all 0.2s'
         }}
       >
@@ -470,15 +470,15 @@ const PreAuthEnhancement = () => {
                 px={3}
                 py={1}
                 borderRadius="full"
-                fontSize="xs"
+                fontSize="sm"
               >
                 {isPending ? "PENDING" : enhancement.status}
               </Badge>
-              <Badge colorScheme="blue" variant="outline" px={3} py={1} borderRadius="full" fontSize="xs">
+              <Badge colorScheme="blue" variant="outline" px={3} py={1} borderRadius="full" fontSize="sm">
                 PreAuth #{enhancement.preauth_id}
               </Badge>
             </HStack>
-            <Text fontSize="xs" color={mutedColor}>
+            <Text fontSize="sm" color={mutedColor}>
               {format(new Date(enhancement.created_at), "dd MMM yyyy")}
             </Text>
           </Flex>
@@ -488,18 +488,18 @@ const PreAuthEnhancement = () => {
           <VStack align="stretch" spacing={4}>
             <SimpleGrid columns={2} spacing={4}>
               <Box>
-                <Text fontSize="xs" color={mutedColor} mb={1}>Patient</Text>
+                <Text fontSize="sm" color={mutedColor} mb={1}>Patient</Text>
                 <Text fontWeight="medium" fontSize="sm">{patientName}</Text>
-                <Text fontSize="xs" color={mutedColor}>Admission: {enhancement.admission_id}</Text>
+                <Text fontSize="sm" color={mutedColor}>Admission: {enhancement.admission_id}</Text>
               </Box>
               <Box>
-                <Text fontSize="xs" color={mutedColor} mb={1}>Insurance</Text>
+                <Text fontSize="sm" color={mutedColor} mb={1}>Insurance</Text>
                 <Text fontWeight="medium" fontSize="sm">{insuranceName}({enhancement.plan_name})</Text>
               </Box>
             </SimpleGrid>
 
             <Box bg={enhancementBg} p={3} borderRadius="md">
-              <Text fontSize="xs" color={mutedColor} mb={1}>Requested Enhancement</Text>
+              <Text fontSize="sm" color={mutedColor} mb={1}>Requested Enhancement</Text>
               <Text fontSize="md" fontWeight="bold" color="purple.600">
                 ₹{Number(requestedAmount).toLocaleString()}
               </Text>
@@ -510,18 +510,18 @@ const PreAuthEnhancement = () => {
               <Box bg={enhancement.status === "APPROVED" ? "green.50" : "red.50"} p={4} borderRadius="md">
                 <SimpleGrid columns={2} spacing={4}>
                   <Box>
-                    <Text fontSize="xs" color="gray.600">Approved Amount</Text>
+                    <Text fontSize="sm" color="gray.600">Approved Amount</Text>
                     <Text fontSize="md" fontWeight="bold" color="green.600">
                       ₹{Number(approvedAmount).toLocaleString()}
                     </Text>
                   </Box>
                   <Box>
-                    <Text fontSize="xs" color="gray.600">Reference No.</Text>
+                    <Text fontSize="sm" color="gray.600">Reference No.</Text>
                     <Text fontSize="sm" fontWeight="medium">{enhancement.approval_reference_no}</Text>
                   </Box>
                 </SimpleGrid>
                 {enhancement.processed_at && (
-                  <HStack mt={2} spacing={2} color={mutedColor} fontSize="xs">
+                  <HStack mt={2} spacing={2} color={mutedColor} fontSize="sm">
                     <CalendarIcon boxSize={3} />
                     <Text>Processed: {format(new Date(enhancement.processed_at), "dd MMM yyyy")}</Text>
                   </HStack>
@@ -580,7 +580,7 @@ const PreAuthEnhancement = () => {
             onClick={onSubmitOpen}
             size="md"
             boxShadow="sm"
-            _hover={{ transform: 'translateY(-2px)', boxShadow: 'md' }}
+            _hover={{ boxShadow: 'md' }}
             transition="all 0.2s"
           >
             Request Enhancement
@@ -620,15 +620,15 @@ const PreAuthEnhancement = () => {
               {selectedPatient && (
                 <HStack spacing={4} justify="flex-end">
                   <Stat size="sm">
-                    <StatLabel fontSize="xs">Pending</StatLabel>
+                    <StatLabel fontSize="sm">Pending</StatLabel>
                     <StatNumber fontSize="lg" color="purple.500">{stats.pending}</StatNumber>
                   </Stat>
                   <Stat size="sm">
-                    <StatLabel fontSize="xs">Processed</StatLabel>
+                    <StatLabel fontSize="sm">Processed</StatLabel>
                     <StatNumber fontSize="lg" color="green.500">{stats.processed}</StatNumber>
                   </Stat>
                   <Stat size="sm">
-                    <StatLabel fontSize="xs">Approved Amount</StatLabel>
+                    <StatLabel fontSize="sm">Approved Amount</StatLabel>
                     <StatNumber fontSize="sm" color="blue.500">
                       ₹{stats.totalApprovedAmount.toLocaleString()}
                     </StatNumber>
@@ -763,7 +763,7 @@ const PreAuthEnhancement = () => {
 
         {/* Submit Enhancement Modal */}
         <Modal isOpen={isSubmitOpen} onClose={onSubmitClose} size="xl" isCentered>
-          <ModalOverlay bg="blackAlpha.300" backdropFilter="blur(10px)" />
+          <ModalOverlay bg="blackAlpha.300" />
           <ModalContent borderRadius="xl">
             <ModalHeader bg="purple.50" borderTopRadius="xl" py={4}>
               <HStack spacing={3}>
@@ -791,7 +791,7 @@ const PreAuthEnhancement = () => {
                     formatOptionLabel={(data) => (
                       <Flex direction="column">
                         <Text fontWeight="medium">{data.label}</Text>
-                        <Text fontSize="xs" color={mutedColor}>{data.subtitle}</Text>
+                        <Text fontSize="sm" color={mutedColor}>{data.subtitle}</Text>
                       </Flex>
                     )}
                   />
@@ -850,7 +850,7 @@ const PreAuthEnhancement = () => {
 
         {/* Process Enhancement Modal */}
         <Modal isOpen={isProcessOpen} onClose={onProcessClose} size="xl" isCentered>
-          <ModalOverlay bg="blackAlpha.300" backdropFilter="blur(10px)" />
+          <ModalOverlay bg="blackAlpha.300" />
           <ModalContent borderRadius="xl">
             <ModalHeader bg="purple.50" borderTopRadius="xl" py={4}>
               <HStack spacing={3}>

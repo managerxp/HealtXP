@@ -1,3 +1,5 @@
+import { API_ORIGIN } from '../../utils/apiOrigin';
+import { recordedVitals } from "./vitalsFields";
 import React, { useRef, useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -13,7 +15,7 @@ import axios from 'axios';
 import { useAuth } from '../../context/AuthContext';
 import DocumentPrintRenderer from '../Customization/DocumentPrintRenderer';
 
-const BaseUrl = import.meta.env.VITE_API_URL || 'http://localhost:6100/api';
+const BaseUrl = import.meta.env.VITE_API_URL || `${API_ORIGIN}/api`;
 
 const ConsultationSlip = ({ visitData, prescriptionData, onClose }) => {
   const { user } = useAuth();
@@ -24,6 +26,20 @@ const ConsultationSlip = ({ visitData, prescriptionData, onClose }) => {
   const [loading, setLoading] = useState(true);
   const [template, setTemplate] = useState({});
   const [customElements, setCustomElements] = useState([]);
+
+  // Name and signature of whoever wrote the prescription, never of whoever is printing it.
+  const [prescriber, setPrescriber] = useState(null); // null while loading
+  const rxId = prescriptionData?.prescription_id;
+
+  useEffect(() => {
+    if (!rxId || String(rxId).startsWith('RX-')) { setPrescriber({}); return; } // not saved yet
+    setPrescriber(null);
+    const token = localStorage.getItem('token');
+    axios
+      .get(`${BaseUrl}/prescriptions/${rxId}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} })
+      .then((res) => setPrescriber(res.data.data || {}))
+      .catch((error) => { console.error('Error fetching prescriber:', error); setPrescriber({}); });
+  }, [rxId]);
 
   const handleClose = () => {
     if (onClose) {
@@ -82,8 +98,9 @@ const ConsultationSlip = ({ visitData, prescriptionData, onClose }) => {
   });
 
   // Extract patient & clinical data
-  const doctorName = user?.name || visitData?.doctor_name || prescriptionData?.prescribed_by_name || 'Attending Physician';
-  const doctorSpecialization = user?.department || prescriptionData?.doctor_specialization || visitData?.department || 'General Medicine';
+  const doctorName = prescriber?.prescriber_name || '';
+  const doctorSpecialization = prescriber?.prescriber_specialization || '';
+  const doctorSignature = prescriber?.prescriber_signature || '';
 
   const patientName = visitData?.patient_name || `${visitData?.first_name || ''} ${visitData?.last_name || ''}`.trim() || 'N/A';
   const age = visitData?.age || 'N/A';
@@ -111,6 +128,7 @@ const ConsultationSlip = ({ visitData, prescriptionData, onClose }) => {
   const rawDiagnosis = visitData?.diagnosis || visitData?.pre_diagnosis || prescriptionData?.diagnosis || '';
   const diagnosis = [icdText ? `ICD-11: ${icdText}` : '', rawDiagnosis].filter(Boolean).join(' | ') || 'N/A';
   const latestVitals = visitData?.latest_vitals;
+  const shown = Object.fromEntries(recordedVitals(latestVitals).map((r) => [r.id, r]));
 
   const rawMeds = Array.isArray(prescriptionData?.medicine)
     ? prescriptionData.medicine
@@ -119,9 +137,10 @@ const ConsultationSlip = ({ visitData, prescriptionData, onClose }) => {
   const medicines = rawMeds.map((med) => ({
     name: med.name || med.drug_name || med.medicine_name || 'Medicine',
     dosage: med.dosage || med.dose || '-',
-    schedule: med.schedule || med.frequency || med.timing || '1-0-1',
-    duration: med.duration || '5 Days',
-    instructions: med.instructions || med.instruction || med.advice || '-',
+    // shown exactly as the doctor entered it; never filled in with a guess
+    schedule: med.schedule || med.frequency || med.timing || '-',
+    duration: /^\d+$/.test(String(med.duration || '')) ? med.duration + ' Days' : (med.duration || '-'),
+    instructions: [med.food_timing, med.instructions || med.instruction || med.advice].filter(Boolean).join('. ') || '-',
   }));
 
   const diet = Array.isArray(prescriptionData?.preferred_diet)
@@ -180,15 +199,14 @@ const ConsultationSlip = ({ visitData, prescriptionData, onClose }) => {
     doctor: {
       name: doctorName,
       department: doctorSpecialization,
-      reg_no: prescriptionData?.doctor_reg_no || '',
-      signature_url: prescriptionData?.doctor_signature || prescriptionData?.signature_url || user?.signature_url || '',
+      signature_url: doctorSignature,
     },
     chief_complaints: chiefComplaint !== 'N/A' ? chiefComplaint : '',
     diagnosis: diagnosis !== 'N/A' ? diagnosis : '',
     vitals: {
-      blood_pressure: latestVitals?.blood_pressure || visitData?.blood_pressure || '',
-      pulse_rate: latestVitals?.pulse_rate ? `${latestVitals.pulse_rate} bpm` : (visitData?.pulse_rate || ''),
-      sp_o2: latestVitals?.sp_o2 ? `${latestVitals.sp_o2}%` : (visitData?.sp_o2 || ''),
+      blood_pressure: shown.bp ? `${shown.bp.value} mmHg` : (visitData?.blood_pressure || ''),
+      pulse_rate: shown.heart_rate ? `${shown.heart_rate.value} bpm` : (visitData?.pulse_rate || ''),
+      sp_o2: shown.spo2 ? `${shown.spo2.value}%` : (visitData?.sp_o2 || ''),
       temperature: latestVitals?.temperature ? `${latestVitals.temperature}°F` : (visitData?.temperature || ''),
       weight: latestVitals?.weight ? `${latestVitals.weight} kg` : (visitData?.weight || ''),
     },
@@ -197,7 +215,7 @@ const ConsultationSlip = ({ visitData, prescriptionData, onClose }) => {
     diet_advice: diet,
     general_advice: instructions || exercise,
     next_visit: prescriptionData?.next_visit || prescriptionData?.follow_up_date || '',
-    signature_url: prescriptionData?.doctor_signature || prescriptionData?.signature_url || user?.signature_url || '',
+    signature_url: doctorSignature,
   };
 
   return (
@@ -210,7 +228,7 @@ const ConsultationSlip = ({ visitData, prescriptionData, onClose }) => {
             colorScheme="teal"
             size="sm"
             onClick={handlePrint}
-            isDisabled={loading}
+            isDisabled={loading || !prescriber}
           >
             Print Prescription
           </Button>

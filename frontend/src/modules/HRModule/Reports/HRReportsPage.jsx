@@ -63,9 +63,9 @@ export default function HRReportsPage() {
           <Card key={kpi.label} shadow="sm" borderRadius="md">
             <CardBody>
               <Stat>
-                <StatLabel fontSize="xs" color="gray.500">{kpi.label}</StatLabel>
+                <StatLabel fontSize="sm" color="gray.500">{kpi.label}</StatLabel>
                 <StatNumber fontSize="2xl" color={kpi.color}>{kpi.value}</StatNumber>
-                <StatHelpText fontSize="xs">{kpi.help}</StatHelpText>
+                <StatHelpText fontSize="sm">{kpi.help}</StatHelpText>
               </Stat>
             </CardBody>
           </Card>
@@ -159,7 +159,7 @@ export default function HRReportsPage() {
                     <Tr key={row.employee_id}>
                       <Td>{i + 1}</Td>
                       <Td fontWeight="medium">{row.first_name} {row.last_name}</Td>
-                      <Td color="gray.500" fontSize="xs">{row.department || "—"}</Td>
+                      <Td color="gray.500" fontSize="sm">{row.department || "—"}</Td>
                       <Td isNumeric>{row.total_days || 0}</Td>
                       <Td isNumeric color="green.600">{row.present || 0}</Td>
                       <Td isNumeric color="red.500">{row.absent || 0}</Td>

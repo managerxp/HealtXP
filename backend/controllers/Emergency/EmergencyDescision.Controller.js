@@ -282,12 +282,10 @@ export const getClinicalDecisionById = async (req, res) => {
     const query = `
       SELECT 
         d.*,
-        e.patient_name,
+        e.temp_patent_name AS patient_name,
         e.age,
         e.gender,
-        e.triage_level,
         e.arrival_mode,
-        e.chief_complaint,
         emp.first_name AS decided_by_first_name,
         emp.last_name AS decided_by_last_name,
         emp.department AS decided_by_department

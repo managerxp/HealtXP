@@ -264,7 +264,7 @@ export default function Phase1Collection() {
                 bg="gray.50"
               >
                 <Flex justify="space-between" mb={2}>
-                  <Text fontSize="xs" fontWeight="bold" color="medical.600">
+                  <Text fontSize="sm" fontWeight="bold" color="medical.600">
                     Item {idx + 1}
                   </Text>
                   {form.items.length > 1 && (
@@ -286,7 +286,7 @@ export default function Phase1Collection() {
                   gap={3}
                 >
                   <FormControl isRequired>
-                    <FormLabel fontSize="xs" color="gray.500">
+                    <FormLabel fontSize="sm" color="gray.500">
                       Instrument / Set
                     </FormLabel>
                     <Select
@@ -306,7 +306,7 @@ export default function Phase1Collection() {
                     </Select>
                   </FormControl>
                   <FormControl>
-                    <FormLabel fontSize="xs" color="gray.500">
+                    <FormLabel fontSize="sm" color="gray.500">
                       Barcode / RFID
                     </FormLabel>
                     <Input
@@ -320,7 +320,7 @@ export default function Phase1Collection() {
                     />
                   </FormControl>
                   <FormControl>
-                    <FormLabel fontSize="xs" color="gray.500">
+                    <FormLabel fontSize="sm" color="gray.500">
                       Quantity
                     </FormLabel>
                     <Input
@@ -335,7 +335,7 @@ export default function Phase1Collection() {
                     />
                   </FormControl>
                   <FormControl>
-                    <FormLabel fontSize="xs" color="gray.500">
+                    <FormLabel fontSize="sm" color="gray.500">
                       Condition
                     </FormLabel>
                     <Select
@@ -352,7 +352,7 @@ export default function Phase1Collection() {
                     </Select>
                   </FormControl>
                   <FormControl>
-                    <FormLabel fontSize="xs" color="gray.500">
+                    <FormLabel fontSize="sm" color="gray.500">
                       Item Notes
                     </FormLabel>
                     <Input

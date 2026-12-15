@@ -423,11 +423,11 @@ const ServiceConsumed = () => {
 										</HStack>
 										<HStack spacing={6}>
 											<VStack align="end" spacing={0}>
-												<Text fontSize="xs" color="gray.500">Services</Text>
+												<Text fontSize="sm" color="gray.500">Services</Text>
 												<Text fontWeight="bold" fontSize="lg">{group.total_services}</Text>
 											</VStack>
 											<VStack align="end" spacing={0}>
-												<Text fontSize="xs" color="gray.500">Total Amount</Text>
+												<Text fontSize="sm" color="gray.500">Total Amount</Text>
 												<Text fontWeight="bold" fontSize="lg" color="green.600">
 													{Number(group.total_amount || 0).toFixed(2)} {group.currency || "INR"}
 												</Text>
@@ -465,13 +465,13 @@ const ServiceConsumed = () => {
 																	<Badge colorScheme="blue" variant="subtle" size="sm">
 																		{service.service_type || "-"}
 																	</Badge>
-																	<Text fontSize="xs" color="gray.500">
+																	<Text fontSize="sm" color="gray.500">
 																		ID: {service.service_consumed_id}
 																	</Text>
 																</VStack>
 															</Td>
 															<Td minW="80px">
-																<Text fontSize="xs" color="gray.500">
+																<Text fontSize="sm" color="gray.500">
 																	Ref: {service.service_ref_id ?? "-"}
 																</Text>
 															</Td>
@@ -493,7 +493,7 @@ const ServiceConsumed = () => {
 																		₹{Number(service.scheme_price || 0).toFixed(2)}
 																	</Text>
 																	{service.discount_percentage && (
-																		<Text fontSize="xs" color="red.500">
+																		<Text fontSize="sm" color="red.500">
 																			-{service.discount_percentage}%
 																		</Text>
 																	)}
@@ -533,7 +533,7 @@ const ServiceConsumed = () => {
 																		>
 																			{service.scheme_name}
 																		</Badge>
-																		<Text fontSize="xs" color="gray.500" noOfLines={1}>
+																		<Text fontSize="sm" color="gray.500" noOfLines={1}>
 																			{service.scheme_type}
 																			{service.discount_percentage && ` (${service.discount_percentage}% off)`}
 																		</Text>
@@ -543,7 +543,7 @@ const ServiceConsumed = () => {
 																)}
 															</Td>
 															<Td fontSize="sm" color="gray.600" minW="120px">
-																<Text fontSize="xs" noOfLines={2}>
+																<Text fontSize="sm" noOfLines={2}>
 																	{formatDateTime(service.date_consumed)}
 																</Text>
 															</Td>
@@ -565,7 +565,7 @@ const ServiceConsumed = () => {
 																					variant="outline"
 																					onClick={() => openUpdateModal(service)}
 																					width="full"
-																					fontSize="xs"
+																					fontSize="sm"
 																				>
 																					Update Amount
 																				</Button>
@@ -580,12 +580,12 @@ const ServiceConsumed = () => {
 																			isLoading={billingLoading[`${service.service_consumed_id}`]}
 																			loadingText="Adding..."
 																			width="full"
-																			fontSize="xs"
+																			fontSize="sm"
 																		>
 																			Add to Bill
 																		</Button>
 																	)}
-																	<Text fontSize="xs" color="gray.500" textAlign="center">
+																	<Text fontSize="sm" color="gray.500" textAlign="center">
 																		#{service.service_consumed_id}
 																	</Text>
 																</VStack>
@@ -642,7 +642,7 @@ const ServiceConsumed = () => {
 																)}
 																loadingText="Adding..."
 																width="full"
-																fontSize="xs"
+																fontSize="sm"
 															>
 																Add All
 															</Button> */}

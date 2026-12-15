@@ -1,3 +1,4 @@
+import { code128Svg } from '../../utils/code128';
 import React, { useState, useEffect, useRef } from 'react';
 import {
   Box, Container, Heading, Text, Card, CardBody, CardFooter, Button, Flex,
@@ -214,7 +215,8 @@ const LabLabelManagement = () => {
             <style>
               body { font-family: Arial, sans-serif; padding: 20px; background: white; margin: 0; }
               .labels-grid { display: flex; flex-wrap: wrap; gap: 20px; max-width: 1200px; margin: 0 auto; justify-content: flex-start; }
-              .label-container { width: ${printWidth}px; height: ${printHeight}px; padding: ${padding}px; border: 2px solid #2d3748; border-radius: 12px; background: white; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 15px; page-break-inside: avoid; box-sizing: border-box; }
+              .label-container { width: ${printWidth}px; height: ${printHeight}px; padding: ${padding}px; border: 2px solid #2d3748; border-radius: 12px; background: white; display: flex; flex-direction: row; flex-wrap: wrap; align-content: center; align-items: center; justify-content: center; gap: 4px 15px; overflow: hidden; page-break-inside: avoid; box-sizing: border-box; }
+              .barcode { flex: 0 0 100%; } .barcode svg { width: 100%; height: ${Math.max(22, printHeight * 0.22)}px; display: block; }
               .qr-code { flex: 0 0 auto; text-align: center; }
               .qr-code img { width: ${qrSize}px; height: ${qrSize}px; display: block; }
               .content { flex: 1; text-align: left; min-width: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
@@ -224,7 +226,7 @@ const LabLabelManagement = () => {
               .date-time { font-size: ${fontSize * 0.6}px; color: #a0aec0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
               .print-header { text-align: center; margin-bottom: 20px; }
               .print-header h2 { color: #2b6cb0; margin-bottom: 5px; }
-              .print-header p { color: #718096; }
+              .print-header p { color: #556072; }
               @media print { body { padding: 10px; } .no-print { display: none; } }
             </style>
           </head>
@@ -237,7 +239,7 @@ const LabLabelManagement = () => {
       `;
 
       printLabels.forEach(label => {
-        const displayId = printShowFullId ? label.label_id : label.label_id.substring(0, 8);
+        const displayId = label.label_id; // staff match this against the tube, so never shorten it
         htmlContent += `
           <div class="label-container">
             <div class="qr-code"><img src="${label.qr_code_url}" alt="QR Code"/></div>
@@ -247,6 +249,7 @@ const LabLabelManagement = () => {
               <div class="label-id">ID: ${displayId}</div>
               ${printShowDateTime ? `<div class="date-time">${new Date(label.created_at).toLocaleString()}</div>` : ''}
             </div>
+            <div class="barcode">${code128Svg(label.label_id)}</div>
           </div>
         `;
       });
@@ -343,10 +346,10 @@ const LabLabelManagement = () => {
     return (
       <Container maxW="container.xl" py="24px">
         <Alert status="warning" borderRadius="8px" bg="#fffbeb" border="1px solid #fef3c7">
-          <AlertIcon color="#d97706" />
+          <AlertIcon color="#92400E" />
           <Box>
             <AlertTitle fontSize="13px" color="#5f6b7a">No Hospital Selected</AlertTitle>
-            <AlertDescription fontSize="12px" color="#969696">Please select a hospital to manage lab labels.</AlertDescription>
+            <AlertDescription fontSize="12px" color="#6B6B75">Please select a hospital to manage lab labels.</AlertDescription>
           </Box>
         </Alert>
       </Container>
@@ -363,7 +366,7 @@ const LabLabelManagement = () => {
               <Box bg="#F0EEFE" p="8px" borderRadius="6px"><FaQrcode size={16} color="#111111" /></Box>
               <Heading fontSize="18px" fontWeight="600" color="#161616">Lab Label Management</Heading>
             </Flex>
-            <Text fontSize="12px" color="#969696">Generate and manage laboratory specimen labels</Text>
+            <Text fontSize="12px" color="#6B6B75">Generate and manage laboratory specimen labels</Text>
           </Box>
           <HStack spacing="8px">
             {labels.length > 0 && (
@@ -391,22 +394,22 @@ const LabLabelManagement = () => {
         {/* Statistics Cards */}
         <SimpleGrid columns={{ base: 1, md: 4 }} spacing="12px" mb="16px">
           <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #111111" borderRadius="8px" p="14px">
-            <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Total Labels</Text>
+            <Text fontSize="10px" color="#6B6B75" textTransform="uppercase" fontWeight="600">Total Labels</Text>
             <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{stats.total}</Text>
             <Text fontSize="11px" color="#b0b8c4" mt="2px">All generated labels</Text>
           </Box>
           <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #166534" borderRadius="8px" p="14px">
-            <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Available</Text>
+            <Text fontSize="10px" color="#6B6B75" textTransform="uppercase" fontWeight="600">Available</Text>
             <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{stats.unused}</Text>
             <Text fontSize="11px" color="#b0b8c4" mt="2px">Unused labels</Text>
           </Box>
-          <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #ea580c" borderRadius="8px" p="14px">
-            <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Used</Text>
+          <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #C2410C" borderRadius="8px" p="14px">
+            <Text fontSize="10px" color="#6B6B75" textTransform="uppercase" fontWeight="600">Used</Text>
             <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{stats.used}</Text>
             <Text fontSize="11px" color="#b0b8c4" mt="2px">Labels in use</Text>
           </Box>
           <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #4A3FD1" borderRadius="8px" p="14px">
-            <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Container Types</Text>
+            <Text fontSize="10px" color="#6B6B75" textTransform="uppercase" fontWeight="600">Container Types</Text>
             <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{stats.types}</Text>
             <Text fontSize="11px" color="#b0b8c4" mt="2px">Unique types</Text>
           </Box>
@@ -482,7 +485,7 @@ const LabLabelManagement = () => {
           <Flex justify="center" align="center" py="80px">
             <VStack spacing={3}>
               <Box w="24px" h="24px" border="2.5px solid #EFEFEF" borderTopColor="#111111" borderRadius="50%" animation="spin 0.6s linear infinite" sx={{ "@keyframes spin": { to: { transform: "rotate(360deg)" } } }} />
-              <Text fontSize="12px" color="#969696">Loading labels…</Text>
+              <Text fontSize="12px" color="#6B6B75">Loading labels…</Text>
             </VStack>
           </Flex>
         ) : (
@@ -491,13 +494,13 @@ const LabLabelManagement = () => {
               <Table variant="simple" size="sm">
                 <Thead bg="#fafbfc">
                   <Tr>
-                    <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">#</Th>
-                    <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Label ID</Th>
-                    <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Container Type</Th>
-                    <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Status</Th>
-                    <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Created By</Th>
-                    <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Created At</Th>
-                    <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="center">Actions</Th>
+                    <Th fontSize="10px" fontWeight="600" color="#6B6B75" textTransform="uppercase" borderBottom="1px solid #EFEFEF">#</Th>
+                    <Th fontSize="10px" fontWeight="600" color="#6B6B75" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Label ID</Th>
+                    <Th fontSize="10px" fontWeight="600" color="#6B6B75" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Container Type</Th>
+                    <Th fontSize="10px" fontWeight="600" color="#6B6B75" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Status</Th>
+                    <Th fontSize="10px" fontWeight="600" color="#6B6B75" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Created By</Th>
+                    <Th fontSize="10px" fontWeight="600" color="#6B6B75" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Created At</Th>
+                    <Th fontSize="10px" fontWeight="600" color="#6B6B75" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="center">Actions</Th>
                   </Tr>
                 </Thead>
                 <Tbody>
@@ -514,7 +517,7 @@ const LabLabelManagement = () => {
                   ) : (
                     labels.map((label, index) => (
                       <Tr key={label.label_id} _hover={{ bg: "#F1F1F1" }} borderBottom="1px solid #f0f2f5">
-                        <Td fontSize="12px" color="#969696">{index + 1}</Td>
+                        <Td fontSize="12px" color="#6B6B75">{index + 1}</Td>
                         <Td fontSize="12px" color="#161616" fontFamily="monospace" wordBreak="break-all">
                           {showFullId ? label.label_id : label.label_id.substring(0, 8) + '...'}
                         </Td>
@@ -536,18 +539,18 @@ const LabLabelManagement = () => {
                         <Td>
                           <HStack spacing="2px" justify="center">
                             <Tooltip label="View Details" placement="top">
-                              <IconButton icon={<FaEye size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#969696" borderRadius="6px" _hover={{ bg: "#F0EEFE", color: "#111111" }} onClick={() => handleViewLabel(label)} aria-label="View" />
+                              <IconButton icon={<FaEye size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#6B6B75" borderRadius="6px" _hover={{ bg: "#F0EEFE", color: "#111111" }} onClick={() => handleViewLabel(label)} aria-label="View" />
                             </Tooltip>
                             <Tooltip label="Print Label" placement="top">
-                              <IconButton icon={<FaPrint size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#969696" borderRadius="6px" _hover={{ bg: "#EAF9E7", color: "#166534" }} onClick={() => handlePrintLabel(label)} aria-label="Print" />
+                              <IconButton icon={<FaPrint size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#6B6B75" borderRadius="6px" _hover={{ bg: "#EAF9E7", color: "#166534" }} onClick={() => handlePrintLabel(label)} aria-label="Print" />
                             </Tooltip>
                             {!label.is_used && (
                               <Tooltip label="Mark as Used" placement="top">
-                                <IconButton icon={<FaCheck size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#969696" borderRadius="6px" _hover={{ bg: "#fff7ed", color: "#ea580c" }} onClick={() => handleMarkUsed(label.label_id)} aria-label="Mark Used" />
+                                <IconButton icon={<FaCheck size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#6B6B75" borderRadius="6px" _hover={{ bg: "#fff7ed", color: "#C2410C" }} onClick={() => handleMarkUsed(label.label_id)} aria-label="Mark Used" />
                               </Tooltip>
                             )}
                             <Tooltip label="Delete Label" placement="top">
-                              <IconButton icon={<FaTrash size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#969696" borderRadius="6px" _hover={{ bg: "#fef2f2", color: "#dc2626" }} onClick={() => { setDeleteLabelId(label.label_id); setDeleteDialogOpen(true); }} aria-label="Delete" />
+                              <IconButton icon={<FaTrash size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#6B6B75" borderRadius="6px" _hover={{ bg: "#fef2f2", color: "#B91C1C" }} onClick={() => { setDeleteLabelId(label.label_id); setDeleteDialogOpen(true); }} aria-label="Delete" />
                             </Tooltip>
                           </HStack>
                         </Td>
@@ -558,14 +561,14 @@ const LabLabelManagement = () => {
               </Table>
             </Box>
             <Box bg="#fafbfc" borderTop="1px solid #EFEFEF" px="16px" py="10px">
-              <Text fontSize="11px" color="#969696" fontWeight="500">Total {labels.length} label(s)</Text>
+              <Text fontSize="11px" color="#6B6B75" fontWeight="500">Total {labels.length} label(s)</Text>
             </Box>
           </Box>
         )}
 
         {/* Generate Labels Modal */}
         <Modal isOpen={isGenerateOpen} onClose={onGenerateClose} size="lg">
-          <ModalOverlay backdropFilter="blur(4px)" bg="rgba(0,0,0,0.1)" />
+          <ModalOverlay bg="rgba(0,0,0,0.1)" />
           <ModalContent borderRadius="8px" border="1px solid #EFEFEF" overflow="hidden">
             <ModalHeader bg="white" borderBottom="1px solid #EFEFEF" py="16px" px="20px">
               <Flex align="center" gap="8px">
@@ -587,7 +590,7 @@ const LabLabelManagement = () => {
                 </Alert>
 
                 <FormControl isRequired>
-                  <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="8px">Container Type</FormLabel>
+                  <FormLabel fontSize="11px" fontWeight="600" color="#6B6B75" textTransform="uppercase" mb="8px">Container Type</FormLabel>
                   <Select
                     placeholder="Select container type"
                     value={generateForm.container_type}
@@ -606,7 +609,7 @@ const LabLabelManagement = () => {
                 </FormControl>
 
                 <FormControl isRequired>
-                  <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="8px">Number of Labels</FormLabel>
+                  <FormLabel fontSize="11px" fontWeight="600" color="#6B6B75" textTransform="uppercase" mb="8px">Number of Labels</FormLabel>
                   <NumberInput
                     min={1} max={100}
                     value={generateForm.quantity}
@@ -620,7 +623,7 @@ const LabLabelManagement = () => {
                 </FormControl>
 
                 <Box w="full" p="14px" bg="white" borderRadius="6px" border="1px solid #EFEFEF">
-                  <Text fontSize="11px" color="#969696" textTransform="uppercase" fontWeight="600" mb="8px">Summary</Text>
+                  <Text fontSize="11px" color="#6B6B75" textTransform="uppercase" fontWeight="600" mb="8px">Summary</Text>
                   <SimpleGrid columns={2} spacing="12px">
                     <Box><Text fontSize="11px" color="#b0b8c4">Container Type</Text><Text fontSize="12px" color="#161616" fontWeight="500">{generateForm.container_type || 'Not selected'}</Text></Box>
                     <Box><Text fontSize="11px" color="#b0b8c4">Quantity</Text><Text fontSize="12px" color="#161616" fontWeight="500">{generateForm.quantity || 0}</Text></Box>
@@ -637,7 +640,7 @@ const LabLabelManagement = () => {
 
         {/* View Label Details Modal */}
         <Modal isOpen={isDetailsOpen} onClose={onDetailsClose} size="lg">
-          <ModalOverlay backdropFilter="blur(4px)" bg="rgba(0,0,0,0.1)" />
+          <ModalOverlay bg="rgba(0,0,0,0.1)" />
           <ModalContent borderRadius="8px" border="1px solid #EFEFEF" overflow="hidden">
             <ModalHeader bg="white" borderBottom="1px solid #EFEFEF" py="16px" px="20px">
               <Flex align="center" gap="8px">
@@ -652,11 +655,11 @@ const LabLabelManagement = () => {
                   {renderLabelContent(selectedLabel)}
 
                   <SimpleGrid columns={2} spacing="16px" w="full">
-                    <Box><Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600" mb="4px">Label ID</Text><Text fontSize="12px" color="#161616" fontFamily="monospace" wordBreak="break-all">{selectedLabel.label_id}</Text></Box>
-                    <Box><Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600" mb="4px">Container Type</Text><Text fontSize="12px" color="#161616">{selectedLabel.container_type}</Text></Box>
-                    <Box><Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600" mb="4px">Status</Text><Flex bg={selectedLabel.is_used ? "#f0fdf4" : "#F0EEFE"} borderRadius="4px" px="6px" py="2px" display="inline-flex"><Text fontSize="11px" fontWeight="500" color={selectedLabel.is_used ? "#166534" : "#111111"}>{selectedLabel.is_used ? 'Used' : 'Available'}</Text></Flex></Box>
-                    <Box><Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600" mb="4px">Created By</Text><Text fontSize="12px" color="#161616">{selectedLabel.created_by_name || 'N/A'}</Text></Box>
-                    <Box gridColumn="span 2"><Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600" mb="4px">Created At</Text><Text fontSize="12px" color="#161616">{new Date(selectedLabel.created_at).toLocaleString()}</Text></Box>
+                    <Box><Text fontSize="10px" color="#6B6B75" textTransform="uppercase" fontWeight="600" mb="4px">Label ID</Text><Text fontSize="12px" color="#161616" fontFamily="monospace" wordBreak="break-all">{selectedLabel.label_id}</Text></Box>
+                    <Box><Text fontSize="10px" color="#6B6B75" textTransform="uppercase" fontWeight="600" mb="4px">Container Type</Text><Text fontSize="12px" color="#161616">{selectedLabel.container_type}</Text></Box>
+                    <Box><Text fontSize="10px" color="#6B6B75" textTransform="uppercase" fontWeight="600" mb="4px">Status</Text><Flex bg={selectedLabel.is_used ? "#f0fdf4" : "#F0EEFE"} borderRadius="4px" px="6px" py="2px" display="inline-flex"><Text fontSize="11px" fontWeight="500" color={selectedLabel.is_used ? "#166534" : "#111111"}>{selectedLabel.is_used ? 'Used' : 'Available'}</Text></Flex></Box>
+                    <Box><Text fontSize="10px" color="#6B6B75" textTransform="uppercase" fontWeight="600" mb="4px">Created By</Text><Text fontSize="12px" color="#161616">{selectedLabel.created_by_name || 'N/A'}</Text></Box>
+                    <Box gridColumn="span 2"><Text fontSize="10px" color="#6B6B75" textTransform="uppercase" fontWeight="600" mb="4px">Created At</Text><Text fontSize="12px" color="#161616">{new Date(selectedLabel.created_at).toLocaleString()}</Text></Box>
                   </SimpleGrid>
 
                   <HStack spacing="8px" w="full">
@@ -666,8 +669,8 @@ const LabLabelManagement = () => {
 
                   {!selectedLabel.is_used && (
                     <HStack spacing="8px" w="full">
-                      <Button leftIcon={<FaCheck size={12} />} variant="outline" borderColor="#ea580c" color="#ea580c" _hover={{ bg: "#fff7ed" }} onClick={() => { handleMarkUsed(selectedLabel.label_id); onDetailsClose(); }} flex={1} size="sm" h="32px" borderRadius="6px" fontSize="12px" fontWeight="500">Mark as Used</Button>
-                      <Button leftIcon={<FaTrash size={12} />} variant="outline" borderColor="#dc2626" color="#dc2626" _hover={{ bg: "#fef2f2" }} onClick={() => { setDeleteLabelId(selectedLabel.label_id); setDeleteDialogOpen(true); onDetailsClose(); }} flex={1} size="sm" h="32px" borderRadius="6px" fontSize="12px" fontWeight="500">Delete Label</Button>
+                      <Button leftIcon={<FaCheck size={12} />} variant="outline" borderColor="#C2410C" color="#C2410C" _hover={{ bg: "#fff7ed" }} onClick={() => { handleMarkUsed(selectedLabel.label_id); onDetailsClose(); }} flex={1} size="sm" h="32px" borderRadius="6px" fontSize="12px" fontWeight="500">Mark as Used</Button>
+                      <Button leftIcon={<FaTrash size={12} />} variant="outline" borderColor="#B91C1C" color="#B91C1C" _hover={{ bg: "#fef2f2" }} onClick={() => { setDeleteLabelId(selectedLabel.label_id); setDeleteDialogOpen(true); onDetailsClose(); }} flex={1} size="sm" h="32px" borderRadius="6px" fontSize="12px" fontWeight="500">Delete Label</Button>
                     </HStack>
                   )}
                 </VStack>
@@ -681,7 +684,7 @@ const LabLabelManagement = () => {
 
         {/* Bulk Generated Labels View */}
         <Modal isOpen={isBulkViewOpen} onClose={onBulkViewClose} size="6xl">
-          <ModalOverlay backdropFilter="blur(4px)" bg="rgba(0,0,0,0.1)" />
+          <ModalOverlay bg="rgba(0,0,0,0.1)" />
           <ModalContent borderRadius="8px" border="1px solid #EFEFEF" overflow="hidden">
             <ModalHeader bg="white" borderBottom="1px solid #EFEFEF" py="16px" px="20px">
               <Flex align="center" justify="space-between">
@@ -689,7 +692,7 @@ const LabLabelManagement = () => {
                   <FaCheck size={16} color="#166534" />
                   <Box>
                     <Text fontSize="14px" fontWeight="600" color="#161616">Labels Generated Successfully</Text>
-                    <Text fontSize="12px" color="#969696">{generatedLabels.length} labels created</Text>
+                    <Text fontSize="12px" color="#6B6B75">{generatedLabels.length} labels created</Text>
                   </Box>
                 </Flex>
                 <Button leftIcon={<FaPrint size={12} />} variant="outline" borderColor="#166534" color="#166534" _hover={{ bg: "#EAF9E7" }} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" fontWeight="500" onClick={() => { onBulkViewClose(); setTimeout(handlePrintAllLabels, 500); }}>Print All</Button>
@@ -709,24 +712,24 @@ const LabLabelManagement = () => {
 
         {/* Delete Confirmation Dialog */}
         <AlertDialog isOpen={deleteDialogOpen} leastDestructiveRef={cancelRef} onClose={() => setDeleteDialogOpen(false)}>
-          <AlertDialogOverlay backdropFilter="blur(4px)" bg="rgba(0,0,0,0.1)" />
+          <AlertDialogOverlay bg="rgba(0,0,0,0.1)" />
           <AlertDialogContent borderRadius="8px" border="1px solid #EFEFEF">
             <AlertDialogHeader fontSize="14px" fontWeight="600" color="#161616" bg="white" borderBottom="1px solid #EFEFEF" py="16px" px="20px">
-              <Flex align="center" gap="8px"><FaTrash size={14} color="#dc2626" /><Text>Delete Label</Text></Flex>
+              <Flex align="center" gap="8px"><FaTrash size={14} color="#B91C1C" /><Text>Delete Label</Text></Flex>
             </AlertDialogHeader>
             <AlertDialogBody fontSize="12px" color="#5f6b7a" py="20px" bg="#F1F1F1">
               Are you sure you want to delete this label? This action cannot be undone.
             </AlertDialogBody>
             <AlertDialogFooter bg="white" borderTop="1px solid #EFEFEF">
               <Button ref={cancelRef} onClick={() => setDeleteDialogOpen(false)} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" fontWeight="500" variant="outline" borderColor="#EFEFEF" color="#5f6b7a" _hover={{ bg: "#f5f7fa" }}>Cancel</Button>
-              <Button bg="#dc2626" color="white" onClick={handleDeleteLabel} ml="8px" size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#b91c1c" }}>Delete</Button>
+              <Button bg="#B91C1C" color="white" onClick={handleDeleteLabel} ml="8px" size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#b91c1c" }}>Delete</Button>
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
 
         {/* Print Customization Dialog */}
         <AlertDialog isOpen={printDialogOpen} leastDestructiveRef={cancelRef} onClose={() => setPrintDialogOpen(false)}>
-          <AlertDialogOverlay backdropFilter="blur(4px)" bg="rgba(0,0,0,0.1)" />
+          <AlertDialogOverlay bg="rgba(0,0,0,0.1)" />
           <AlertDialogContent borderRadius="8px" border="1px solid #EFEFEF" maxWidth="600px">
             <AlertDialogHeader fontSize="14px" fontWeight="600" color="#161616" bg="white" borderBottom="1px solid #EFEFEF" py="16px" px="20px">
               <Flex align="center" gap="8px"><FaPrint size={14} color="#111111" /><Text>Print Labels</Text></Flex>
@@ -738,11 +741,11 @@ const LabLabelManagement = () => {
                 </Text>
 
                 <Box w="full">
-                  <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="8px">Label Size (px)</FormLabel>
-                  <Grid templateColumns="1fr 1fr" gap="12px">
+                  <FormLabel fontSize="11px" fontWeight="600" color="#6B6B75" textTransform="uppercase" mb="8px">Label Size (px)</FormLabel>
+                  <Grid templateColumns={{ base: "1fr", md: "1fr 1fr" }} gap="12px">
                     <GridItem>
                       <FormControl>
-                        <FormLabel fontSize="11px" color="#969696">Width</FormLabel>
+                        <FormLabel fontSize="11px" color="#6B6B75">Width</FormLabel>
                         <NumberInput value={printWidth} onChange={handlePrintWidthChange} size="sm">
                           <NumberInputField bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
                           <NumberInputStepper><NumberIncrementStepper /><NumberDecrementStepper /></NumberInputStepper>
@@ -751,7 +754,7 @@ const LabLabelManagement = () => {
                     </GridItem>
                     <GridItem>
                       <FormControl>
-                        <FormLabel fontSize="11px" color="#969696">Height</FormLabel>
+                        <FormLabel fontSize="11px" color="#6B6B75">Height</FormLabel>
                         <NumberInput value={printHeight} onChange={handlePrintHeightChange} size="sm">
                           <NumberInputField bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
                           <NumberInputStepper><NumberIncrementStepper /><NumberDecrementStepper /></NumberInputStepper>
@@ -763,7 +766,7 @@ const LabLabelManagement = () => {
                 </Box>
 
                 <Box w="full">
-                  <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="8px">Display Options</FormLabel>
+                  <FormLabel fontSize="11px" fontWeight="600" color="#6B6B75" textTransform="uppercase" mb="8px">Display Options</FormLabel>
                   <Stack spacing="8px">
                     <Checkbox isChecked={printShowFullId} onChange={(e) => setPrintShowFullId(e.target.checked)} fontSize="12px" color="#161616">Show Full Label ID</Checkbox>
                     <Checkbox isChecked={printShowHospitalName} onChange={(e) => setPrintShowHospitalName(e.target.checked)} fontSize="12px" color="#161616">Show Hospital Name</Checkbox>
@@ -772,7 +775,7 @@ const LabLabelManagement = () => {
                 </Box>
 
                 <Box w="full">
-                  <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="8px">Preview</FormLabel>
+                  <FormLabel fontSize="11px" fontWeight="600" color="#6B6B75" textTransform="uppercase" mb="8px">Preview</FormLabel>
                   <Flex justify="center" align="center" p="16px" bg="white" borderRadius="6px" border="1px solid #EFEFEF" minH="180px" overflow="auto">
                     {printLabels.length > 0 ? (
                       (() => {
@@ -795,7 +798,7 @@ const LabLabelManagement = () => {
                           </Box>
                         );
                       })()
-                    ) : <Text fontSize="12px" color="#969696">No label to preview</Text>}
+                    ) : <Text fontSize="12px" color="#6B6B75">No label to preview</Text>}
                   </Flex>
                 </Box>
               </VStack>

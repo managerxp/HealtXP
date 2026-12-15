@@ -184,7 +184,7 @@ const ConsultationChargeMaster = () => {
         `${import.meta.env.VITE_API_URL}/consultations/charges`,
       );
 
-      setConsultationCharges(response.data);
+      setConsultationCharges(response.data?.data ?? response.data);
     } catch (error) {
       showToast("Error fetching consultation charges", "error");
     } finally {
@@ -197,7 +197,7 @@ const ConsultationChargeMaster = () => {
       const response = await axios.get(
         `${import.meta.env.VITE_API_URL}/consultations`,
       );
-      setConsultations(response.data);
+      setConsultations(response.data?.data ?? response.data);
     } catch (error) {
       showToast("Error fetching consultations", "error");
     }
@@ -209,7 +209,7 @@ const ConsultationChargeMaster = () => {
         `${import.meta.env.VITE_API_URL}/departments`,
       );
 
-      setDepartments(response.data.departments);
+      setDepartments(response.data.departments ?? response.data.data ?? []);
     } catch (error) {
       showToast("Error fetching departments", "error");
     }
@@ -678,7 +678,7 @@ const ConsultationChargeMaster = () => {
                     >
                       <Td>
                         <VStack align="start" spacing={1}>
-                          <Badge colorScheme="blue" fontSize="xs">
+                          <Badge colorScheme="blue" fontSize="sm">
                             {charge.consultation_code}
                           </Badge>
                           <Text fontSize="sm" fontWeight="medium">
@@ -719,7 +719,7 @@ const ConsultationChargeMaster = () => {
                         </HStack>
                       </Td>
                       <Td>
-                        <Text fontSize="xs" color="gray.600">
+                        <Text fontSize="sm" color="gray.600">
                           {charge.updated_at
                             ? formatDate(charge.updated_at)
                             : "-"}

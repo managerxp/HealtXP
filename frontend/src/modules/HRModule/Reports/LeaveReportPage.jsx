@@ -78,14 +78,14 @@ function buildPrintHTML(rows, month, year, lopTotal, lopEmployees, totalNet) {
 
   return `<html><head><title>Leave Report — ${monthName} ${year}</title>
     <style>
-      body { font-family: Arial, sans-serif; font-size: 10px; padding: 20px; }
+      body { font-family: Arial, sans-serif; font-size: 12px; padding: 20px; }
       h2   { color: #2D3748; margin-bottom: 4px; font-size: 16px; }
-      p    { color: #718096; margin: 0 0 12px; font-size: 11px; }
+      p    { color: #556072; margin: 0 0 12px; font-size: 12px; }
       table{ width: 100%; border-collapse: collapse; }
-      th   { background: #EDF2F7; padding: 5px 6px; text-align: left; border: 1px solid #CBD5E0; font-size: 9px; }
+      th   { background: #EDF2F7; padding: 5px 6px; text-align: left; border: 1px solid #CBD5E0; font-size: 12px; }
       td   { padding: 4px 6px; border: 1px solid #E5E5E5; }
       tr:nth-child(even) { background: #F7FAFC; }
-      .summary { margin-top: 16px; font-size: 10px; color: #4A5568; border-top: 1px solid #E5E5E5; padding-top: 10px; }
+      .summary { margin-top: 16px; font-size: 12px; color: #4A5568; border-top: 1px solid #E5E5E5; padding-top: 10px; }
       .lop-note { color: red; font-weight: bold; }
     </style></head>
     <body>
@@ -198,7 +198,7 @@ export default function LeaveReportPage() {
             {/* Filters row */}
             <Flex flexWrap="wrap" gap={4} align="flex-end">
               <Box>
-                <Text fontSize="xs" color="gray.500" mb={1}>Month</Text>
+                <Text fontSize="sm" color="gray.500" mb={1}>Month</Text>
                 <Select value={month} onChange={e => { setMonth(e.target.value); setGenerated(false); }} size="sm" w="160px">
                   {MONTH_NAMES.map((m, i) => (
                     <option key={i + 1} value={String(i + 1)}>{m}</option>
@@ -207,7 +207,7 @@ export default function LeaveReportPage() {
               </Box>
 
               <Box>
-                <Text fontSize="xs" color="gray.500" mb={1}>Year</Text>
+                <Text fontSize="sm" color="gray.500" mb={1}>Year</Text>
                 <Select value={year} onChange={e => { setYear(e.target.value); setGenerated(false); }} size="sm" w="110px">
                   {years.map(y => <option key={y} value={y}>{y}</option>)}
                 </Select>
@@ -215,7 +215,7 @@ export default function LeaveReportPage() {
 
               {mode === "single" && (
                 <Box>
-                  <Text fontSize="xs" color="gray.500" mb={1}>Employee</Text>
+                  <Text fontSize="sm" color="gray.500" mb={1}>Employee</Text>
                   <Select
                     value={selectedEmp}
                     onChange={e => { setSelectedEmp(e.target.value); setGenerated(false); }}
@@ -268,9 +268,9 @@ export default function LeaveReportPage() {
               <Card shadow="sm">
                 <CardBody>
                   <Stat>
-                    <StatLabel fontSize="xs" color="gray.500">Total Employees</StatLabel>
+                    <StatLabel fontSize="sm" color="gray.500">Total Employees</StatLabel>
                     <StatNumber fontSize="xl">{report.length}</StatNumber>
-                    <StatHelpText fontSize="xs">In this period</StatHelpText>
+                    <StatHelpText fontSize="sm">In this period</StatHelpText>
                   </Stat>
                 </CardBody>
               </Card>
@@ -278,18 +278,18 @@ export default function LeaveReportPage() {
             <Card shadow="sm">
               <CardBody>
                 <Stat>
-                  <StatLabel fontSize="xs" color="gray.500">Total Leave Days</StatLabel>
+                  <StatLabel fontSize="sm" color="gray.500">Total Leave Days</StatLabel>
                   <StatNumber fontSize="xl" color="blue.500">{totalLeave}</StatNumber>
-                  <StatHelpText fontSize="xs">All types</StatHelpText>
+                  <StatHelpText fontSize="sm">All types</StatHelpText>
                 </Stat>
               </CardBody>
             </Card>
             <Card shadow="sm">
               <CardBody>
                 <Stat>
-                  <StatLabel fontSize="xs" color="gray.500">LOP Days</StatLabel>
+                  <StatLabel fontSize="sm" color="gray.500">LOP Days</StatLabel>
                   <StatNumber fontSize="xl" color="red.500">{lopTotal}</StatNumber>
-                  <StatHelpText fontSize="xs">
+                  <StatHelpText fontSize="sm">
                     {mode === "all" ? `${lopEmployees} employee(s)` : "Salary deducted"}
                   </StatHelpText>
                 </Stat>
@@ -298,18 +298,18 @@ export default function LeaveReportPage() {
             <Card shadow="sm">
               <CardBody>
                 <Stat>
-                  <StatLabel fontSize="xs" color="gray.500">Gross Salary</StatLabel>
+                  <StatLabel fontSize="sm" color="gray.500">Gross Salary</StatLabel>
                   <StatNumber fontSize="xl" color="purple.500">₹{fmt(totalGross)}</StatNumber>
-                  <StatHelpText fontSize="xs">Before deductions</StatHelpText>
+                  <StatHelpText fontSize="sm">Before deductions</StatHelpText>
                 </Stat>
               </CardBody>
             </Card>
             <Card shadow="sm">
               <CardBody>
                 <Stat>
-                  <StatLabel fontSize="xs" color="gray.500">Net Payable</StatLabel>
+                  <StatLabel fontSize="sm" color="gray.500">Net Payable</StatLabel>
                   <StatNumber fontSize="xl" color="green.500">₹{fmt(totalNet)}</StatNumber>
-                  <StatHelpText fontSize="xs">Processed payroll</StatHelpText>
+                  <StatHelpText fontSize="sm">Processed payroll</StatHelpText>
                 </Stat>
               </CardBody>
             </Card>
@@ -378,11 +378,11 @@ export default function LeaveReportPage() {
                           <Td fontWeight="medium" whiteSpace="nowrap">
                             {row.first_name} {row.last_name}
                             {hasLOP && (
-                              <Badge ml={2} colorScheme="red" fontSize="9px">LOP</Badge>
+                              <Badge ml={2} colorScheme="red" fontSize="13px">LOP</Badge>
                             )}
                           </Td>
-                          <Td fontSize="xs" color="gray.500">{row.department || "—"}</Td>
-                          <Td fontSize="xs" color="gray.500">{row.designation || "—"}</Td>
+                          <Td fontSize="sm" color="gray.500">{row.department || "—"}</Td>
+                          <Td fontSize="sm" color="gray.500">{row.designation || "—"}</Td>
                           <Td isNumeric>{row.working_days}</Td>
                           <Td isNumeric color="green.600">{row.present_days}</Td>
                           <Td isNumeric color={absentDays > 0 ? "red.500" : "gray.400"}>{absentDays}</Td>
@@ -393,11 +393,11 @@ export default function LeaveReportPage() {
                             {row.lop_days}
                           </Td>
                           <Td isNumeric>{row.total_leave_days}</Td>
-                          <Td isNumeric fontSize="xs">₹{fmt(row.basic)}</Td>
-                          <Td isNumeric fontSize="xs">₹{fmt(row.hra)}</Td>
-                          <Td isNumeric fontSize="xs">₹{fmt(row.allowances)}</Td>
-                          <Td isNumeric fontSize="xs">₹{fmt(row.deductions)}</Td>
-                          <Td isNumeric fontSize="xs">₹{fmt(row.gross_salary)}</Td>
+                          <Td isNumeric fontSize="sm">₹{fmt(row.basic)}</Td>
+                          <Td isNumeric fontSize="sm">₹{fmt(row.hra)}</Td>
+                          <Td isNumeric fontSize="sm">₹{fmt(row.allowances)}</Td>
+                          <Td isNumeric fontSize="sm">₹{fmt(row.deductions)}</Td>
+                          <Td isNumeric fontSize="sm">₹{fmt(row.gross_salary)}</Td>
                           <Td isNumeric fontWeight="semibold">
                             {Number(row.net_salary) > 0
                               ? `₹${fmt(row.net_salary)}`
@@ -409,7 +409,7 @@ export default function LeaveReportPage() {
                                 row.payroll_status === "paid"      ? "green" :
                                 row.payroll_status === "processed" ? "blue"  : "gray"
                               }
-                              fontSize="xs"
+                              fontSize="sm"
                             >
                               {row.payroll_status}
                             </Badge>

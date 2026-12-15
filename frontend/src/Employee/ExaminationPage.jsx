@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../utils/apiOrigin';
 import React, { useState, useEffect } from 'react';
 import {
   Box,
@@ -305,7 +306,7 @@ const ExaminationPage = () => {
                       {currentDoctor.name}
                     </Heading>
                     <Text color="gray.600" fontSize="md">
-                      {currentDoctor.specialization} • {currentDoctor.department}
+                      {currentDoctor.specialization}, {currentDoctor.department}
                     </Text>
                     <Text fontSize="sm" color="gray.500">
                       Employee ID: {employeeId}
@@ -322,21 +323,21 @@ const ExaminationPage = () => {
                 <Stat bg="white" p={3} borderRadius="lg" border="1px" borderColor={borderColor}>
                   <StatLabel color="gray.600">Total Cases</StatLabel>
                   <StatNumber color="blue.600">{getTotalCases()}</StatNumber>
-                  <StatHelpText fontSize="xs">
+                  <StatHelpText fontSize="sm">
                     {activeTab === 0 ? 'Inpatients' : 'OPD'}
                   </StatHelpText>
                 </Stat>
                 <Stat bg="white" p={3} borderRadius="lg" border="1px" borderColor={borderColor}>
                   <StatLabel color="gray.600">High Priority</StatLabel>
                   <StatNumber color="red.600">{getHighPriorityCount()}</StatNumber>
-                  <StatHelpText fontSize="xs">
+                  <StatHelpText fontSize="sm">
                     {activeTab === 0 ? 'ESI 1 & 2' : 'Emergency & Urgent'}
                   </StatHelpText>
                 </Stat>
                 <Stat bg="white" p={3} borderRadius="lg" border="1px" borderColor={borderColor}>
                   <StatLabel color="gray.600">Waiting</StatLabel>
                   <StatNumber color="orange.600">{getWaitingCases()}</StatNumber>
-                  <StatHelpText fontSize="xs">
+                  <StatHelpText fontSize="sm">
                     {searchTerm ? 'Filtered' : 'All'}
                   </StatHelpText>
                 </Stat>
@@ -362,7 +363,7 @@ const ExaminationPage = () => {
                   <HStack spacing={2}>
                     <Icon as={FaBed} />
                     <Text>Inpatient Cases</Text>
-                    <Badge colorScheme="blue" variant="subtle" fontSize="xs">
+                    <Badge colorScheme="blue" variant="subtle" fontSize="sm">
                       {inpatientCasesheets.length}
                     </Badge>
                   </HStack>
@@ -374,7 +375,7 @@ const ExaminationPage = () => {
                   <HStack spacing={2}>
                     <Icon as={FaUserInjured} />
                     <Text>OPD Cases</Text>
-                    <Badge colorScheme="green" variant="subtle" fontSize="xs">
+                    <Badge colorScheme="green" variant="subtle" fontSize="sm">
                       {opdCasesheets.length}
                     </Badge>
                   </HStack>
@@ -541,21 +542,21 @@ const ExaminationPage = () => {
                         <Stat bg="green.50" p={3} borderRadius="lg" border="1px" borderColor="green.200">
                           <StatLabel color="green.700">Routine</StatLabel>
                           <StatNumber color="green.700">{opdPriorityCounts.routine}</StatNumber>
-                          <StatHelpText fontSize="xs">
+                          <StatHelpText fontSize="sm">
                             {Math.round((opdPriorityCounts.routine / opdCasesheets.length) * 100)}%
                           </StatHelpText>
                         </Stat>
                         <Stat bg="orange.50" p={3} borderRadius="lg" border="1px" borderColor="orange.200">
                           <StatLabel color="orange.700">Urgent</StatLabel>
                           <StatNumber color="orange.700">{opdPriorityCounts.urgent}</StatNumber>
-                          <StatHelpText fontSize="xs">
+                          <StatHelpText fontSize="sm">
                             {Math.round((opdPriorityCounts.urgent / opdCasesheets.length) * 100)}%
                           </StatHelpText>
                         </Stat>
                         <Stat bg="red.50" p={3} borderRadius="lg" border="1px" borderColor="red.200">
                           <StatLabel color="red.700">Emergency</StatLabel>
                           <StatNumber color="red.700">{opdPriorityCounts.emergency}</StatNumber>
-                          <StatHelpText fontSize="xs">
+                          <StatHelpText fontSize="sm">
                             {Math.round((opdPriorityCounts.emergency / opdCasesheets.length) * 100)}%
                           </StatHelpText>
                         </Stat>
@@ -700,7 +701,7 @@ const CasesheetCard = ({ casesheet, bg, borderColor, currentDoctorId, type }) =>
 
   const getAvatarUrl = (photoUrl) => {
     if (photoUrl && !photoUrl.includes('null')) {
-      return `http://localhost:6100${photoUrl}`;
+      return `${API_ORIGIN}${photoUrl}`;
     }
     return null;
   };
@@ -711,7 +712,7 @@ const CasesheetCard = ({ casesheet, bg, borderColor, currentDoctorId, type }) =>
       border="1px"
       borderColor={borderColor}
       boxShadow="sm"
-      _hover={{ boxShadow: 'lg', transform: 'translateY(-4px)' }}
+      _hover={{ boxShadow: 'lg' }}
       transition="all 0.3s ease"
       borderRadius="xl"
       overflow="hidden"
@@ -759,7 +760,7 @@ const CasesheetCard = ({ casesheet, bg, borderColor, currentDoctorId, type }) =>
                 ? getSeverityColor(casesheet.nursing_notes?.severity_level)
                 : getPriorityColor(casesheet.priority)
               }
-              fontSize="xs"
+              fontSize="sm"
               px={2}
               py={1}
               borderRadius="full"
@@ -787,7 +788,7 @@ const CasesheetCard = ({ casesheet, bg, borderColor, currentDoctorId, type }) =>
                 Assigned to You - {casesheet.assigned_department}
               </Badge>
               {casesheet.notes && (
-                <Text fontSize="xs" color="gray.600" noOfLines={1}>
+                <Text fontSize="sm" color="gray.600" noOfLines={1}>
                   {casesheet.notes}
                 </Text>
               )}

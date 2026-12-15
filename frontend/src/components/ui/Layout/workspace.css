@@ -71,12 +71,17 @@
   width: 100%;
   overflow-x: hidden;
   overflow-y: auto;
-  scrollbar-width: none;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
   padding: 4px 0;
 }
 
 .ws-rail-items::-webkit-scrollbar {
-  display: none;
+  width: 4px;
+}
+.ws-rail-items::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
 }
 
 .ws-rail-footer {
@@ -188,11 +193,11 @@
 
 .ws-module-popover-header span {
   display: block;
-  color: #969696;
-  font-size: 11px;
+  color: #6B6B75;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
+  
 }
 
 .ws-module-popover-header h2 {
@@ -317,13 +322,13 @@
 }
 
 .ws-global-search input::placeholder {
-  color: #969696;
+  color: #6B6B75;
 }
 
 .ws-search-kbd {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  color: #969696;
+  color: #6B6B75;
   background: #F7F7F9;
   padding: 3px 7px;
   border-radius: 7px;
@@ -369,16 +374,16 @@
 }
 
 .ws-search-result span {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
-  color: #969696;
+  color: #6B6B75;
 }
 
 .ws-search-empty {
   padding: 14px;
   text-align: center;
   font-size: 12.5px;
-  color: #969696;
+  color: #6B6B75;
 }
 
 .ws-topbar-crumb {
@@ -394,7 +399,7 @@
 }
 
 .ws-topbar-crumb span {
-  color: #969696;
+  color: #6B6B75;
   font-weight: 500;
 }
 
@@ -449,9 +454,9 @@
   height: 18px;
   padding: 0 5px;
   border-radius: 999px;
-  background: #DC2626;
+  background: #B91C1C;
   color: #FFFFFF;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -487,8 +492,8 @@
   padding: 2px 8px;
   border-radius: 999px;
   background: #FEF2F2;
-  color: #DC2626;
-  font-size: 11px;
+  color: #B91C1C;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -539,7 +544,7 @@
 
 .ws-notif-body p {
   margin: 0;
-  font-size: 11.5px;
+  font-size: 12px;
   color: #5F6B7A;
   line-height: 1.45;
 }
@@ -549,7 +554,7 @@
   border: 0;
   background: #111111;
   color: #FFFFFF;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   padding: 5px 11px;
   border-radius: 999px;
@@ -559,7 +564,7 @@
 .ws-notif-empty {
   padding: 24px 12px;
   text-align: center;
-  color: #969696;
+  color: #6B6B75;
   font-size: 12px;
   display: grid;
   place-items: center;
@@ -624,15 +629,15 @@
 }
 
 .ws-account-copy small {
-  color: #969696;
-  font-size: 10.5px;
+  color: #6B6B75;
+  font-size: 12px;
   font-weight: 500;
   text-transform: capitalize;
 }
 
 .ws-account-chevron,
 .ws-account svg {
-  color: #969696;
+  color: #6B6B75;
   flex-shrink: 0;
 }
 
@@ -772,3 +777,33 @@
     transition: none;
   }
 }
+
+/* Expanded sidebar: names beside the icons. The tooltip text becomes the label. */
+.ws-rail-name { display: none; }
+.ws-rail.is-expanded { width: 248px; align-items: stretch; }
+.ws-rail.is-expanded .ws-rail-brand { width: auto; display: flex; align-items: center; justify-content: flex-start; gap: 10px; padding: 6px 10px; }
+.ws-rail.is-expanded .ws-rail-brand img { width: 34px; height: 34px; }
+.ws-rail.is-expanded .ws-rail-name { display: block; color: #161616; font-weight: 800; font-size: 16px; }
+.ws-rail.is-expanded .ws-rail-items,
+.ws-rail.is-expanded .ws-rail-footer { align-items: stretch; }
+.ws-rail.is-expanded .ws-rail-item { display: flex; align-items: center; justify-content: flex-start; gap: 12px; width: 100%; height: 40px; padding: 0 12px; text-align: left; font: inherit; }
+.ws-rail.is-expanded .ws-rail-item svg { flex: none; }
+.ws-rail.is-expanded .ws-rail-tooltip { position: static; padding: 0; background: none; box-shadow: none; opacity: 1; transform: none; color: inherit; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; }
+.ws-rail.is-expanded .ws-rail-item { color: #B9B6C8; }
+.ws-rail.is-expanded .ws-rail-item.is-active,
+.ws-rail.is-expanded .ws-rail-item:hover { color: #FFFFFF; }
+.ws:has(.ws-rail.is-expanded) .ws-body { margin-left: 280px; }
+.ws-rail.is-expanded ~ .ws-module-popover { left: 276px; }
+.ws-rail.is-expanded { overflow: hidden; }
+
+.ws:has(.ws-rail.is-expanded) .ws-topbar { margin-left: 280px; }
+
+/* shorter rows so every module fits a 900px-high screen with the two new buttons */
+.ws-rail:not(.is-expanded) .ws-rail-item { height: 36px; }
+.ws-rail.is-expanded .ws-rail-item { height: 36px; }
+@media (max-width: 420px) { .ws-mobile-header .hx-theme-toggle { width: 34px; height: 34px; } }
+
+/* Hospital name beside its logo; "HealthXP" sits small underneath. */
+.ws-rail.is-expanded .ws-rail-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.15; }
+.ws-rail-name small { display: block; font-size: 11px; font-weight: 600; color: #6F6F7B; }
+.ws-brand { max-width: 60vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

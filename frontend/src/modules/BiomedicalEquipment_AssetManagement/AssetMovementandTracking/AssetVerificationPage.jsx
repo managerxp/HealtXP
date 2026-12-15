@@ -140,7 +140,7 @@ const AssetVerificationPage = () => {
         indicatorSeparator: () => ({ display: "none" }),
         dropdownIndicator: (provided) => ({
             ...provided,
-            color: "#718096",
+            color: "#556072",
             "&:hover": {
                 color: "#4A5568",
             },
@@ -179,7 +179,7 @@ const AssetVerificationPage = () => {
         () =>
             assets.map((a) => ({
                 value: a.asset_id,
-                label: `${a.asset_name || 'Unnamed Asset'} • ${a.asset_code}`,
+                label: `${a.asset_name || 'Unnamed Asset'}, ${a.asset_code}`,
                 subLabel: a.asset_type || 'General Asset',
                 rawData: a,
             })),
@@ -592,7 +592,7 @@ const AssetVerificationPage = () => {
                                         <Heading size="md">Select Asset to Verify</Heading>
                                     </HStack>
                                     {selectedAsset && (
-                                        <Badge colorScheme="green" fontSize="xs">
+                                        <Badge colorScheme="green" fontSize="sm">
                                             SELECTED
                                         </Badge>
                                     )}
@@ -657,19 +657,19 @@ const AssetVerificationPage = () => {
 
                                             <SimpleGrid columns={2} spacing={3} mt={3}>
                                                 <Box>
-                                                    <Text fontSize="xs" color="gray.500">Type</Text>
+                                                    <Text fontSize="sm" color="gray.500">Type</Text>
                                                     <Text fontWeight="medium">{assetDetails.asset_type || 'N/A'}</Text>
                                                 </Box>
                                                 <Box>
-                                                    <Text fontSize="xs" color="gray.500">Category</Text>
+                                                    <Text fontSize="sm" color="gray.500">Category</Text>
                                                     <Text fontWeight="medium">{assetDetails.category || 'N/A'}</Text>
                                                 </Box>
                                                 <Box>
-                                                    <Text fontSize="xs" color="gray.500">Serial No.</Text>
+                                                    <Text fontSize="sm" color="gray.500">Serial No.</Text>
                                                     <Text fontWeight="medium" fontFamily="mono">{assetDetails.serial_number || 'N/A'}</Text>
                                                 </Box>
                                                 <Box>
-                                                    <Text fontSize="xs" color="gray.500">Value</Text>
+                                                    <Text fontSize="sm" color="gray.500">Value</Text>
                                                     <Text fontWeight="medium">{assetDetails.value || 'N/A'}</Text>
                                                 </Box>
                                             </SimpleGrid>
@@ -704,7 +704,7 @@ const AssetVerificationPage = () => {
                                                 </Badge>
                                             </Text>
                                             {!assignedLocation.location_level && (
-                                                <Text fontSize="xs" color="orange.600" mt={1} fontStyle="italic">
+                                                <Text fontSize="sm" color="orange.600" mt={1} fontStyle="italic">
                                                     Note: Location level inferred from available fields.
                                                     API should provide location_level.
                                                 </Text>
@@ -713,7 +713,7 @@ const AssetVerificationPage = () => {
 
                                         <Grid templateColumns="repeat(2, 1fr)" gap={4}>
                                             <Box>
-                                                <Text fontSize="xs" color="gray.500" textTransform="uppercase">Building</Text>
+                                                <Text fontSize="sm" color="gray.500">Building</Text>
                                                 <Flex align="center" mt={1}>
                                                     <Icon as={FiHome} mr={2} color="blue.500" />
                                                     <Text fontWeight="semibold">{assignedLocation.building_name}</Text>
@@ -721,7 +721,7 @@ const AssetVerificationPage = () => {
                                             </Box>
                                             {assignedLocation.floor_name && (
                                                 <Box>
-                                                    <Text fontSize="xs" color="gray.500" textTransform="uppercase">Floor</Text>
+                                                    <Text fontSize="sm" color="gray.500">Floor</Text>
                                                     <Flex align="center" mt={1}>
                                                         <Icon as={FiLayers} mr={2} color="blue.500" />
                                                         <Text fontWeight="semibold">{assignedLocation.floor_name}</Text>
@@ -730,7 +730,7 @@ const AssetVerificationPage = () => {
                                             )}
                                             {assignedLocation.ward_name && (
                                                 <Box>
-                                                    <Text fontSize="xs" color="gray.500" textTransform="uppercase">Ward</Text>
+                                                    <Text fontSize="sm" color="gray.500">Ward</Text>
                                                     <Flex align="center" mt={1}>
                                                         <Icon as={FiGrid} mr={2} color="blue.500" />
                                                         <Text fontWeight="semibold">{assignedLocation.ward_name}</Text>
@@ -739,7 +739,7 @@ const AssetVerificationPage = () => {
                                             )}
                                             {assignedLocation.room_name && (
                                                 <Box>
-                                                    <Text fontSize="xs" color="gray.500" textTransform="uppercase">Room</Text>
+                                                    <Text fontSize="sm" color="gray.500">Room</Text>
                                                     <Flex align="center" mt={1}>
                                                         <Icon as={FiBox} mr={2} color="blue.500" />
                                                         <Text fontWeight="semibold">{assignedLocation.room_name}</Text>
@@ -775,7 +775,7 @@ const AssetVerificationPage = () => {
                                         <Heading size="md">Scanned Location</Heading>
                                     </HStack>
                                     {scannedLocation.building_id && (
-                                        <Badge colorScheme="orange" fontSize="xs">
+                                        <Badge colorScheme="orange" fontSize="sm">
                                             {getScannedLocationPath()}
                                         </Badge>
                                     )}
@@ -1072,7 +1072,7 @@ const AssetVerificationPage = () => {
                                                     </Text>
                                                 )}
                                                 {isStatusAutoSet && (
-                                                    <Text fontSize="xs" mt={2} fontStyle="italic">
+                                                    <Text fontSize="sm" mt={2} fontStyle="italic">
                                                         <Icon as={FiLock} mr={1} /> Status automatically set to MISMATCH
                                                     </Text>
                                                 )}
@@ -1130,7 +1130,7 @@ const AssetVerificationPage = () => {
                                                     </Stack>
                                                 </RadioGroup>
                                                 {isStatusAutoSet && (
-                                                    <Text fontSize="xs" color="orange.600" mt={2} fontStyle="italic">
+                                                    <Text fontSize="sm" color="orange.600" mt={2} fontStyle="italic">
                                                         Status locked to MISMATCH due to location difference
                                                     </Text>
                                                 )}
@@ -1231,7 +1231,7 @@ const AssetVerificationPage = () => {
                                             py={6}
                                             fontSize="md"
                                             boxShadow="0 4px 12px rgba(72, 187, 120, 0.3)"
-                                            _hover={{ transform: 'translateY(-2px)', boxShadow: '0 6px 16px rgba(72, 187, 120, 0.4)' }}
+                                            _hover={{ boxShadow: '0 6px 16px rgba(72, 187, 120, 0.4)' }}
                                             transition="all 0.2s"
                                         >
                                             {isFormValid() ? 'Confirm & Log Verification' : 'Complete all steps'}

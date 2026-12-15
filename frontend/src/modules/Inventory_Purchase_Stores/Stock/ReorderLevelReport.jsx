@@ -189,7 +189,7 @@ const ReorderLevelReport = () => {
         <Box p={6} bg="gray.50" minH="100vh">
             {/* Header */}
             <Box
-                bg="linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+                bg="var(--hx-accent-ink)"
                 borderRadius="xl"
                 p={8}
                 mb={8}
@@ -222,7 +222,7 @@ const ReorderLevelReport = () => {
             {/* Stats Cards */}
             <Grid templateColumns={["1fr", "1fr 1fr", "repeat(4, 1fr)"]} gap={6} mb={8}>
                 <Card bg="white" shadow="lg" borderRadius="xl" borderTop="4px" borderColor="blue.500"
-                    _hover={{ transform: "translateY(-2px)", shadow: "xl" }} transition="all 0.3s">
+                    _hover={{ shadow: "xl" }} transition="all 0.3s">
                     <CardBody>
                         <Flex align="center" justify="space-between">
                             <Box>
@@ -244,7 +244,7 @@ const ReorderLevelReport = () => {
                 </Card>
 
                 <Card bg="white" shadow="lg" borderRadius="xl" borderTop="4px" borderColor="orange.500"
-                    _hover={{ transform: "translateY(-2px)", shadow: "xl" }} transition="all 0.3s">
+                    _hover={{ shadow: "xl" }} transition="all 0.3s">
                     <CardBody>
                         <Flex align="center" justify="space-between">
                             <Box>
@@ -266,7 +266,7 @@ const ReorderLevelReport = () => {
                 </Card>
 
                 <Card bg="white" shadow="lg" borderRadius="xl" borderTop="4px" borderColor="red.500"
-                    _hover={{ transform: "translateY(-2px)", shadow: "xl" }} transition="all 0.3s">
+                    _hover={{ shadow: "xl" }} transition="all 0.3s">
                     <CardBody>
                         <Flex align="center" justify="space-between">
                             <Box>
@@ -288,7 +288,7 @@ const ReorderLevelReport = () => {
                 </Card>
 
                 <Card bg="white" shadow="lg" borderRadius="xl" borderTop="4px" borderColor="purple.500"
-                    _hover={{ transform: "translateY(-2px)", shadow: "xl" }} transition="all 0.3s">
+                    _hover={{ shadow: "xl" }} transition="all 0.3s">
                     <CardBody>
                         <Flex align="center" justify="space-between">
                             <Box>
@@ -392,7 +392,7 @@ const ReorderLevelReport = () => {
                             <Text fontSize="sm" fontWeight="medium" mb={2} color="gray.700">Search</Text>
                             <InputGroup>
                                 <InputLeftElement>
-                                    <FiSearch color="#718096" />
+                                    <FiSearch color="#556072" />
                                 </InputLeftElement>
                                 <Input
                                     placeholder="Search by item name or code..."
@@ -499,7 +499,7 @@ const ReorderLevelReport = () => {
                                                     <Center py={16}>
                                                         <VStack spacing={4}>
                                                             <Box p={4} bg="gray.100" borderRadius="full">
-                                                                <FiPackage size={32} color="#718096" />
+                                                                <FiPackage size={32} color="#556072" />
                                                             </Box>
                                                             <Text color="gray.600" fontSize="lg">
                                                                 No items found matching your criteria
@@ -538,11 +538,11 @@ const ReorderLevelReport = () => {
                                                                     {r.item_name}
                                                                 </Text>
                                                                 {r.specifications && typeof r.specifications === "object" && (
-                                                                    <Text fontSize="xs" color="gray.500">
+                                                                    <Text fontSize="sm" color="gray.500">
                                                                         {Object.values(r.specifications).filter(Boolean).join(" • ")}
                                                                     </Text>
                                                                 )}
-                                                                <Text fontSize="xs" color="gray.400">
+                                                                <Text fontSize="sm" color="gray.400">
                                                                     {r.item_code}
                                                                 </Text>
                                                             </VStack>

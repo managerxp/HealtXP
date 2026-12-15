@@ -481,7 +481,7 @@ const BedTransferPage = () => {
                                         bg={isSelected ? 'green.50' : 'blue.50'}
                                         transition="all 0.2s ease"
                                         _hover={{
-                                            transform: 'translateY(-2px)',
+                                            
                                             shadow: 'md',
                                             borderColor: isSelected ? 'green.600' : 'blue.400'
                                         }}
@@ -505,7 +505,7 @@ const BedTransferPage = () => {
                                         <Badge
                                             colorScheme={getBedTypeColor(bed.bed_type)}
                                             variant="subtle"
-                                            fontSize="2xs"
+                                            fontSize="sm"
                                             px={1}
                                         >
                                             {bed.bed_type}
@@ -578,7 +578,7 @@ const BedTransferPage = () => {
                                     {patientInfo?.patientName}
                                 </Text>
                                 <Text fontSize="sm" color="gray.600">
-                                    Patient ID: {patientInfo?.patientId} • Casesheet ID: {patientInfo?.casesheetId}
+                                    Patient ID: {patientInfo?.patientId}, Casesheet ID: {patientInfo?.casesheetId}
                                 </Text>
                             </Box>
                         </HStack>
@@ -708,7 +708,7 @@ const BedTransferPage = () => {
                                                     colorScheme={roomBedsCount > 0 ? "blue" : "gray"} 
                                                     variant="solid" 
                                                     borderRadius="full" 
-                                                    fontSize="xs"
+                                                    fontSize="sm"
                                                 >
                                                     {roomBedsCount}
                                                 </Badge>
@@ -724,7 +724,7 @@ const BedTransferPage = () => {
                                                     colorScheme={wardBedsCount > 0 ? "green" : "gray"} 
                                                     variant="solid" 
                                                     borderRadius="full" 
-                                                    fontSize="xs"
+                                                    fontSize="sm"
                                                 >
                                                     {wardBedsCount}
                                                 </Badge>

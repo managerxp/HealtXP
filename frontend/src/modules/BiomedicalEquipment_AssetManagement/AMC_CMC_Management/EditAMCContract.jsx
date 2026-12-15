@@ -441,7 +441,7 @@ const EditAMCContract = () => {
                                                         <Text fontSize="sm">{asset.model || "N/A"}</Text>
                                                     </Td>
                                                     <Td>
-                                                        <Badge colorScheme="gray" fontSize="xs">
+                                                        <Badge colorScheme="gray" fontSize="sm">
                                                             {asset.brand || "N/A"}
                                                         </Badge>
                                                     </Td>
@@ -497,7 +497,7 @@ const EditAMCContract = () => {
                             <AlertIcon />
                             <Box>
                                 <Text fontWeight="medium">Important Note</Text>
-                                <Text fontSize="xs">
+                                <Text fontSize="sm">
                                     Updating assets will replace all previously mapped assets with the current selection.
                                     This action cannot be undone.
                                 </Text>

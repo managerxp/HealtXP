@@ -311,7 +311,7 @@ const ActiveAdmissionsList = () => {
                             return (
                                 <Card 
                                     key={`${patient.patient_id}-${patient.admission_id}`}
-                                    _hover={{ shadow: 'lg', transform: 'translateY(-2px)' }}
+                                    _hover={{ shadow: 'lg' }}
                                     transition="all 0.2s"
                                     cursor="pointer"
                                     onClick={() => handleSelectPatient(patient)}
@@ -369,7 +369,7 @@ const ActiveAdmissionsList = () => {
                                                                     >
                                                                         Level {esiLevel}
                                                                     </Badge>
-                                                                    <Text fontSize="xs" color="gray.500">
+                                                                    <Text fontSize="sm" color="gray.500">
                                                                         {getESIDescription(esiLevel)}
                                                                     </Text>
                                                                 </VStack>

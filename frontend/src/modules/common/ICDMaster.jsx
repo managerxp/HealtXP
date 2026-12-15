@@ -261,22 +261,11 @@ const ICDMaster = () => {
   };
 
   const StatCard = ({ label, value, helpText, icon, colorScheme }) => (
-    <Card bg={cardBg} borderColor={borderColor}>
-      <CardBody>
-        <Stat>
-          <HStack justify="space-between" align="start">
-            <VStack align="start" spacing={1}>
-              <StatLabel fontSize="sm" color="gray.600">{label}</StatLabel>
-              <StatNumber fontSize="2xl" color={`${colorScheme}.500`}>{value}</StatNumber>
-              {helpText && <StatHelpText fontSize="xs">{helpText}</StatHelpText>}
-            </VStack>
-            <Box color={`${colorScheme}.500`} fontSize="2xl">
-              {icon}
-            </Box>
-          </HStack>
-        </Stat>
-      </CardBody>
-    </Card>
+    <div style={{ borderTop: "2px solid var(--hx-line)", padding: "10px 0 4px" }}>
+      <div style={{ fontSize: "13px", fontWeight: 600, color: "var(--hx-muted)" }}>{label}</div>
+      <div style={{ fontSize: "26px", fontWeight: 700, lineHeight: 1.2, color: "var(--hx-ink)", marginTop: "4px" }}>{value ?? "—"}</div>
+      {helpText && <div style={{ fontSize: "13px", color: "var(--hx-muted)", marginTop: "2px" }}>{helpText}</div>}
+    </div>
   );
 
   if (loading) {

@@ -398,7 +398,7 @@ const ProcedureMaster = () => {
                         <Td>
                           <VStack align="start" spacing={0}>
                             <Text>{procedure.procedure_name}</Text>
-                            <Text fontSize="xs" color="gray.500">
+                            <Text fontSize="sm" color="gray.500">
                               Created: {formatDate(procedure.created_at)}
                             </Text>
                           </VStack>

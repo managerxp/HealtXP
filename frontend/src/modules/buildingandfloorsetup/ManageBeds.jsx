@@ -268,7 +268,7 @@ function ManageBeds() {
     <Box>
       <Card variant="outlined" boxShadow="lg" borderRadius="xl">
         <CardHeader
-          bg="linear-gradient(135deg, #3182CE 0%, #2C5AA0 100%)"
+          bg="var(--hx-accent)"
           borderBottom="1px"
           borderColor="blue.200"
           py={6}
@@ -321,7 +321,7 @@ function ManageBeds() {
                       _hover={{
                         bg: "blue.50",
                         borderColor: "blue.200",
-                        transform: "translateY(-2px)",
+                        
                         boxShadow: "lg",
                       }}
                       transition="all 0.2s"
@@ -340,7 +340,7 @@ function ManageBeds() {
                           </Heading>
                         </Flex>
                         <Text color="gray.600" fontSize="sm">
-                          {building.building_code} • {building.floors.length}{" "}
+                          {building.building_code}, {building.floors.length}{" "}
                           floor{building.floors.length !== 1 ? "s" : ""}
                         </Text>
                       </Box>
@@ -375,7 +375,7 @@ function ManageBeds() {
                                   {floor.floor_name}
                                 </Heading>
                               </Flex>
-                              <Text color="gray.600" fontSize="xs" mt={1}>
+                              <Text color="gray.600" fontSize="sm" mt={1}>
                                 {floor.floor_code}
                               </Text>
                             </CardHeader>
@@ -416,7 +416,7 @@ function ManageBeds() {
                                             beds
                                           </Badge>
                                         </Flex>
-                                        <Text fontSize="xs" color="gray.500">
+                                        <Text fontSize="sm" color="gray.500">
                                           {ward.ward_code}
                                         </Text>
                                       </Box>
@@ -521,7 +521,7 @@ function ManageBeds() {
                                                     {room.room_name}
                                                   </Text>
                                                   <Text
-                                                    fontSize="xs"
+                                                    fontSize="sm"
                                                     color="green.600"
                                                     ml={2}
                                                   >

@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../utils/apiOrigin';
 import React, { useState, useEffect } from 'react';
 import {
   Box,
@@ -218,7 +219,7 @@ const IPDConsultation = () => {
                       {currentDoctor.name}
                     </Heading>
                     <Text color="gray.600" fontSize="md">
-                      {currentDoctor.specialization} • {currentDoctor.department}
+                      {currentDoctor.specialization}, {currentDoctor.department}
                     </Text>
                     <Text fontSize="sm" color="gray.500">
                       Employee ID: {employeeId}
@@ -235,21 +236,21 @@ const IPDConsultation = () => {
                 <Stat bg="white" p={3} borderRadius="lg" border="1px" borderColor={borderColor}>
                   <StatLabel color="gray.600">Total Inpatients</StatLabel>
                   <StatNumber color="blue.600">{inpatientCasesheets.length}</StatNumber>
-                  <StatHelpText fontSize="xs">
+                  <StatHelpText fontSize="sm">
                     Assigned to you
                   </StatHelpText>
                 </Stat>
                 <Stat bg="white" p={3} borderRadius="lg" border="1px" borderColor={borderColor}>
                   <StatLabel color="gray.600">High Priority</StatLabel>
                   <StatNumber color="red.600">{priorityCounts.high}</StatNumber>
-                  <StatHelpText fontSize="xs">
+                  <StatHelpText fontSize="sm">
                     ESI 1 & 2
                   </StatHelpText>
                 </Stat>
                 <Stat bg="white" p={3} borderRadius="lg" border="1px" borderColor={borderColor}>
                   <StatLabel color="gray.600">Showing</StatLabel>
                   <StatNumber color="orange.600">{filteredInpatientCasesheets.length}</StatNumber>
-                  <StatHelpText fontSize="xs">
+                  <StatHelpText fontSize="sm">
                     {searchTerm ? 'Filtered' : 'All cases'}
                   </StatHelpText>
                 </Stat>
@@ -270,21 +271,21 @@ const IPDConsultation = () => {
               <Stat bg="green.50" p={4} borderRadius="lg" border="1px" borderColor="green.200">
                 <StatLabel color="green.700">Low Priority</StatLabel>
                 <StatNumber color="green.700">{priorityCounts.low}</StatNumber>
-                <StatHelpText fontSize="xs">
+                <StatHelpText fontSize="sm">
                   {inpatientCasesheets.length > 0 ? Math.round((priorityCounts.low / inpatientCasesheets.length) * 100) : 0}%
                 </StatHelpText>
               </Stat>
               <Stat bg="yellow.50" p={4} borderRadius="lg" border="1px" borderColor="yellow.200">
                 <StatLabel color="yellow.700">Medium Priority</StatLabel>
                 <StatNumber color="yellow.700">{priorityCounts.medium}</StatNumber>
-                <StatHelpText fontSize="xs">
+                <StatHelpText fontSize="sm">
                   {inpatientCasesheets.length > 0 ? Math.round((priorityCounts.medium / inpatientCasesheets.length) * 100) : 0}%
                 </StatHelpText>
               </Stat>
               <Stat bg="red.50" p={4} borderRadius="lg" border="1px" borderColor="red.200">
                 <StatLabel color="red.700">High Priority</StatLabel>
                 <StatNumber color="red.700">{priorityCounts.high}</StatNumber>
-                <StatHelpText fontSize="xs">
+                <StatHelpText fontSize="sm">
                   {inpatientCasesheets.length > 0 ? Math.round((priorityCounts.high / inpatientCasesheets.length) * 100) : 0}%
                 </StatHelpText>
               </Stat>
@@ -469,7 +470,7 @@ const CasesheetCard = ({ casesheet, bg, borderColor, currentDoctorId }) => {
 
   const getAvatarUrl = (photoUrl) => {
     if (photoUrl && !photoUrl.includes('null') && photoUrl !== 'null') {
-      return `http://localhost:6100${photoUrl}`;
+      return `${API_ORIGIN}${photoUrl}`;
     }
     return null;
   };
@@ -480,7 +481,7 @@ const CasesheetCard = ({ casesheet, bg, borderColor, currentDoctorId }) => {
       border="1px"
       borderColor={borderColor}
       boxShadow="sm"
-      _hover={{ boxShadow: 'lg', transform: 'translateY(-4px)' }}
+      _hover={{ boxShadow: 'lg' }}
       transition="all 0.3s ease"
       borderRadius="xl"
       overflow="hidden"
@@ -522,7 +523,7 @@ const CasesheetCard = ({ casesheet, bg, borderColor, currentDoctorId }) => {
             </HStack>
             <Badge
               colorScheme={getSeverityColor(casesheet.nursing_notes?.severity_level)}
-              fontSize="xs"
+              fontSize="sm"
               px={2}
               py={1}
               borderRadius="full"

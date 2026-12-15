@@ -1,12 +1,22 @@
 import { WorkspacePages } from "../../../context/WorkspacePages";
-import React, { useRef, useState } from "react";
+import React, { Component, Suspense, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useMediaQuery, Drawer, DrawerOverlay, DrawerContent, DrawerHeader, DrawerBody, DrawerCloseButton } from "@chakra-ui/react";
 import { ChevronDown, Menu as Hamburger } from "lucide-react";
-import logo from "../../../assets/healthxp.png";
+import logo from "../../../assets/logo/healthxp-mark-light.svg";
 import "./workspace.css";
+import ThemeToggle from "../ThemeToggle";
+import { unbuiltPages } from "./unbuiltPages";
 import WorkspaceAccountMenu from "./WorkspaceAccountMenu";
 import WorkspaceNavigation from "./WorkspaceNavigation";
+import { useAuth } from "../../../context/AuthContext";
+
+// The hospital's own logo and name; HealthXP when it has none.
+function Brand() {
+  const { user } = useAuth();
+  const name = user?.hospital_name || "HealthXP";
+  return <><img src={user?.hospital_logo || logo} alt={name} onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = logo; }}/>{name}</>;
+}
 
 function MobileNavigation({ modules, active, current, home }) {
   const [open, setOpen] = useState(false);
@@ -27,13 +37,13 @@ function MobileNavigation({ modules, active, current, home }) {
     <header className="ws-mobile-header">
       <button className="ws-menu-trigger" ref={trigger} aria-label="Open navigation" aria-haspopup="dialog" aria-expanded={open}
         onClick={() => {setExpanded(active?.label); setOpen(true);}}><Hamburger size={23}/></button>
-      <Link className="ws-brand" to={home} aria-label="HealthXP home"><img src={logo} alt="HealthXP"/>HealthXP</Link>
-      <WorkspaceAccountMenu compact />
+      <Link className="ws-brand" to={home} aria-label="Home"><Brand/></Link>
+      <span style={{ display: "flex", gap: 8, alignItems: "center" }}><ThemeToggle /><WorkspaceAccountMenu compact /></span>
     </header>
     <Drawer isOpen={open} placement="left" onClose={() => setOpen(false)} finalFocusRef={trigger}>
       <DrawerOverlay/>
       <DrawerContent maxW="min(86vw, 320px)">
-        <DrawerHeader borderBottomWidth="1px"><span className="ws-brand"><img src={logo} alt="HealthXP"/>HealthXP</span></DrawerHeader>
+        <DrawerHeader borderBottomWidth="1px"><span className="ws-brand"><Brand/></span></DrawerHeader>
         <DrawerCloseButton aria-label="Close navigation"/>
         <DrawerBody px={3} py={4}>
           <nav className="ws-mobile-tree" aria-label="Workspace modules">
@@ -54,6 +64,20 @@ function MobileNavigation({ modules, active, current, home }) {
   </>;
 }
 
+// One broken screen must not blank the whole app; keyed by path so navigating away recovers.
+class PageErrorBoundary extends Component {
+  state = { error: null };
+  static getDerivedStateFromError(error) { return { error }; }
+  render() {
+    if (!this.state.error) return this.props.children;
+    return <div role="alert" style={{ padding: 24 }}>
+      <h1>This page could not be shown</h1>
+      <p>Something went wrong while loading it. Other pages still work.</p>
+      <button type="button" onClick={() => window.location.reload()}>Try again</button>
+    </div>;
+  }
+}
+
 export default function WorkspaceShell({ modules, home, children }) {
   const { pathname, search, state } = useLocation();
   const [mobile] = useMediaQuery("(max-width: 760px)", { ssr: false });
@@ -68,7 +92,7 @@ export default function WorkspaceShell({ modules, home, children }) {
       <WorkspaceNavigation modules={modules} home={home} />
     )}
     <div className="ws-body">
-      <main className="ws-main"><WorkspacePages.Provider value={modules}>{children}</WorkspacePages.Provider></main>
+      <main className="ws-main">{unbuiltPages.test(pathname) && <p role="note" style={{ margin: "0 0 16px", padding: "12px 16px", borderRadius: 12, background: "#FFFBEB", color: "#7A4A00", border: "1px solid #F5D88A" }}>This screen is not connected yet: its data cannot be loaded or saved.</p>}<PageErrorBoundary key={pathname}><WorkspacePages.Provider value={modules}><Suspense fallback={<div role="status">Loading...</div>}>{children}</Suspense></WorkspacePages.Provider></PageErrorBoundary></main>
     </div>
   </div>;
 }

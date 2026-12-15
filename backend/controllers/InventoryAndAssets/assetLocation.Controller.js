@@ -719,6 +719,14 @@ export const unassignAssetLocation = async (req, res) => {
       if (item.type === 'location_id') {
         const resLoc = await client.query('SELECT * FROM asset_location WHERE id = $1', [item.val]);
         locRows = resLoc.rows;
+        if (locRows.length === 0) {
+          await client.query("ROLLBACK");
+          return res.status(404).json({ success: false, message: "Asset location not found" });
+        }
+        if (locRows.length === 0) {
+          await client.query("ROLLBACK");
+          return res.status(404).json({ success: false, message: "Asset location not found" });
+        }
       } else {
         const resLoc = await client.query('SELECT * FROM asset_location WHERE asset_id = $1 AND is_active = TRUE', [item.val]);
         locRows = resLoc.rows;

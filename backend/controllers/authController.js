@@ -4,9 +4,11 @@ import pool from "../config/database.js";
 import { getHospitalSubscriptionState } from "./common/plan.Controller.js";
 import {
   generateOtp,
+  sendAllowed,
   storeOtp,
   verifyStoredOtp,
 } from "../services/otpService.js";
+import { sendTemplateText, whatsappReady } from "../services/whatsappService.js";
 import { sendSmsOtp } from "../services/smsService.js";
 import { sendPasswordResetOtpEmail } from "../services/mailerService.js";
 
@@ -56,21 +58,32 @@ export const login = async (req, res) => {
       return res.status(401).json({ message: "Invalid credentials" });
     }
 
-    const isPasswordValid = await bcryptjs.compare(
-      password,
-      emailResult.rows[0].password,
-    );
+    // The same email can belong to staff of more than one hospital. Only accounts whose password
+    // matches are candidates, so hospital names are shown only after a correct password.
+    let passwordOk = false;
+    const staff = [];
+    for (const row of emailResult.rows) {
+      if (!(await bcryptjs.compare(password, row.password))) continue;
+      passwordOk = true;
+      const { rows } = await pool.query("SELECT * FROM employees WHERE contact_id = $1", [row.contact_id]);
+      if (rows[0]) staff.push(rows[0]);
+    }
 
-    if (!isPasswordValid) {
+    if (!passwordOk) {
       return res.status(401).json({ message: "Invalid credentials" });
     }
 
-    // Getting employee if credentials matches
-    const userQuery = "SELECT * FROM employees WHERE contact_id = $1";
-    const userResult = await pool.query(userQuery, [
-      emailResult.rows[0].contact_id,
-    ]);
-    const user = userResult.rows[0];
+    let user = staff[0];
+    if (staff.length > 1) {
+      user = staff.find((e) => String(e.hospital_id) === String(req.body.hospital_id));
+      if (!user) {
+        const { rows: hospitals } = await pool.query(
+          "SELECT hospital_id, hospital_name FROM hospital_info WHERE hospital_id = ANY($1::int[]) ORDER BY hospital_name",
+          [staff.map((e) => e.hospital_id)],
+        );
+        return res.status(409).json({ message: "Choose your hospital", needs_hospital: true, hospitals });
+      }
+    }
 
     // Check if employee exists
     if (!user) {
@@ -282,95 +295,69 @@ export const verifyToken = async (req, res) => {
   }
 };
 
-export const sendOtp = async (req, res) => {
-  const { PhoneNumber, mode, hospital_id } = req.body;
-
-  //console.log(
-  //   `Received request to send OTP for ${PhoneNumber} in mode: ${mode}, hospital_id: ${hospital_id}`
-  // );
-
-  try {
-    if (!PhoneNumber) {
-      return res.status(400).json({
-        success: false,
-        message: "Phone number is required",
-      });
-    }
-
-    if (!hospital_id) {
-      return res.status(400).json({
-        success: false,
-        message: "Hospital ID is required",
-      });
-    }
-
-    let patientName = "User";
-
-    const result = await pool.query(
-      `
-      SELECT
-          p.patient_id,
-          CONCAT(p.first_name, ' ', p.last_name) AS patient_name,
-          c.contact_id
-      FROM communication c
-      INNER JOIN patients p
-          ON p.contact_id = c.contact_id
+// Stored numbers may be written "+91 98765 43210" or "9876543210": match on the last 10 digits.
+const findPatientPhone = async (hospital_id, phone) => {
+  const { rows } = await pool.query(
+    `SELECT p.patient_id, c.phone_number, CONCAT(p.first_name, ' ', p.last_name) AS patient_name
+       FROM communication c JOIN patients p ON p.contact_id = c.contact_id
       WHERE c.hospital_id = $1
-        AND c.phone_number = $2
-      `,
-      [hospital_id, PhoneNumber]
-    );
+        AND RIGHT(regexp_replace(c.phone_number, '\\D', '', 'g'), 10) = RIGHT(regexp_replace($2, '\\D', '', 'g'), 10)
+      ORDER BY p.is_main_profile DESC LIMIT 1`,
+    [hospital_id, phone],
+  );
+  return rows[0];
+};
 
-    if (mode === "login") {
-      // Patient must exist
-      if (result.rows.length === 0) {
-        return res.status(404).json({
-          success: false,
-          message: "Phone number not registered. Please register first.",
-        });
-      }
+export const hospitalName = async (req, res) => {
+  const { rows } = await pool.query("SELECT hospital_name FROM hospital_info WHERE hospital_id = $1", [parseInt(req.params.id) || 0]);
+  return rows[0] ? res.json({ success: true, name: rows[0].hospital_name }) : res.status(404).json({ success: false });
+};
 
-      patientName = result.rows[0].patient_name;
-    } else if (mode === "register") {
-      // Patient should NOT exist
-      if (result.rows.length > 0) {
-        return res.status(409).json({
-          success: false,
-          message: "Phone number is already registered. Please login.",
-        });
-      }
-
-      patientName = "User";
-    } else {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid mode. Use 'login' or 'register'.",
-      });
+export const sendOtp = async (req, res) => {
+  const { PhoneNumber, mode, hospital_id, channel } = req.body;
+  try {
+    const digits = String(PhoneNumber ?? "").replace(/\D/g, "");
+    if (digits.length < 10) return res.status(400).json({ success: false, message: "Enter a valid mobile number" });
+    if (!hospital_id) return res.status(400).json({ success: false, message: "Hospital ID is required" });
+    if (!["login", "register"].includes(mode)) {
+      return res.status(400).json({ success: false, message: "Invalid mode. Use 'login' or 'register'." });
     }
 
+    const found = await findPatientPhone(hospital_id, PhoneNumber);
+    if (mode === "register" && found) {
+      return res.status(409).json({ success: false, message: "Phone number is already registered. Please login." });
+    }
+    const reply = { success: true, message: "If this number is registered, a code has been sent." };
+    // same answer for unknown numbers, so the form cannot be used to find out who is a patient
+    if (mode === "login" && !found) return res.status(200).json(reply);
+
+    if (!sendAllowed(`${hospital_id}|${digits.slice(-10)}`)) {
+      return res.status(429).json({ success: false, message: "Please wait a minute before asking for another code." });
+    }
+
+    const phone = found?.phone_number ?? PhoneNumber;
     const otp = generateOtp();
+    await storeOtp(hospital_id, phone, otp);
 
-    await storeOtp(hospital_id, PhoneNumber, otp);
-
-    await sendSmsOtp(PhoneNumber, patientName, otp);
-
-    return res.status(200).json({
-      success: true,
-      message: "OTP sent successfully",
-    });
-
+    let sent = "sms";
+    if (channel === "whatsapp" && whatsappReady() && process.env.WHATSAPP_OTP_TEMPLATE) {
+      try {
+        await sendTemplateText({ to: phone, template: process.env.WHATSAPP_OTP_TEMPLATE, params: [otp] });
+        sent = "whatsapp";
+      } catch (e) {
+        console.error("WhatsApp code failed, using SMS:", e.response?.data || e.message);
+      }
+    }
+    if (sent === "sms") await sendSmsOtp(phone, found?.patient_name ?? "User", otp);
+    return res.status(200).json({ ...reply, channel: sent });
   } catch (err) {
-    console.error("Error in sendOtp:", err);
-
-    return res.status(500).json({
-      success: false,
-      message: "Could not send OTP",
-    });
+    console.error("Error in sendOtp:", err.message);
+    return res.status(500).json({ success: false, message: "We could not send the code. Please try again, or ask the front desk." });
   }
 };
 
 export const verifyOtp = async (req, res) => {
-  const { PhoneNumber, otp, mode, hospital_id } = req.body;
+  let { PhoneNumber, otp, mode, hospital_id } = req.body;
 
   try {
     if (!PhoneNumber || !otp || !hospital_id || !mode) {
@@ -380,11 +367,13 @@ export const verifyOtp = async (req, res) => {
       });
     }
 
-    // Verify OTP
+    // the code was stored under the number as saved for the patient
+    const known = mode === "login" ? await findPatientPhone(hospital_id, PhoneNumber) : null;
+    PhoneNumber = known?.phone_number ?? PhoneNumber;
     const otpResult = await verifyStoredOtp(
       hospital_id,
       PhoneNumber,
-      otp
+      String(otp)
     );
 
     if (!otpResult.success) {

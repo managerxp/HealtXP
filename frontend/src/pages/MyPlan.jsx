@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../utils/apiOrigin';
 import React, { useCallback, useEffect, useState } from "react";
 import { Navigate } from "react-router-dom";
 import {
@@ -29,7 +30,7 @@ import { DataTable, PageHeader, StatusBadge, SurfacePanel } from "../components/
 
 const API_BASE =
   import.meta.env.VITE_API_URL ||
-  (import.meta.env.VITE_API_BASE_URL || "http://localhost:6100") + "/api";
+  (import.meta.env.VITE_API_BASE_URL || API_ORIGIN) + "/api";
 
 export default function MyPlan() {
   const { user, refreshUser } = useAuth();
@@ -170,7 +171,7 @@ export default function MyPlan() {
             {h.plan_name}
           </Text>
           {h.is_free_trial && (
-            <Badge colorScheme="green" borderRadius="full" fontSize="10px" px={2}>
+            <Badge colorScheme="green" borderRadius="full" fontSize="13px" px={2}>
               Free Trial
             </Badge>
           )}
@@ -229,9 +230,9 @@ export default function MyPlan() {
       />
 
       {loading ? (
-        <Flex py={16} justify="center" align="center" gap={3} bg="white" borderRadius="24px">
+        <Flex py={16} justify="center" align="center" gap={3} bg="white" borderRadius="12px">
           <Spinner size="md" color="#111111" />
-          <Text fontSize="14px" color="#969696">
+          <Text fontSize="14px" color="#6B6B75">
             Loading subscription details...
           </Text>
         </Flex>
@@ -243,7 +244,7 @@ export default function MyPlan() {
               status="warning"
               bg="#FFFBEB"
               border="1px solid #FDE68A"
-              borderRadius="18px"
+              borderRadius="12px"
               p="16px 20px"
             >
               <Box mr="12px" color="#B45309">
@@ -253,7 +254,7 @@ export default function MyPlan() {
                 <Text fontSize="14px" fontWeight="700" color="#92400E">
                   Subscription Expiring Soon: {daysRemaining} day{daysRemaining === 1 ? "" : "s"} remaining
                 </Text>
-                <Text fontSize="12.5px" color="#B45309" mt="2px">
+                <Text fontSize="14px" color="var(--hx-warning-ink)" mt="2px">
                   {activeSub.expiry_alert_message ||
                     `Your ${activeSub.plan_name} plan expires on ${new Date(activeSub.ends_at).toLocaleDateString()}. Renew or upgrade below to prevent workspace interruption.`}
                 </Text>
@@ -265,7 +266,7 @@ export default function MyPlan() {
           <Box
             bg="#0D0B16"
             color="#FFFFFF"
-            borderRadius="26px"
+            borderRadius="12px"
             p={{ base: "22px", md: "28px" }}
           >
             {activeSub ? (
@@ -278,13 +279,13 @@ export default function MyPlan() {
                       borderRadius="full"
                       px="10px"
                       py="2px"
-                      fontSize="11px"
+                      fontSize="13px"
                       fontWeight="700"
                     >
                       {activeSub.is_free_trial ? "Free Trial Plan" : "Active Subscription"}
                     </Badge>
                     {isExpiringSoon && (
-                      <Badge bg="#FEF2F2" color="#DC2626" borderRadius="full" px="10px" py="2px" fontSize="11px" fontWeight="700">
+                      <Badge bg="var(--hx-danger-soft)" color="var(--hx-danger)" borderRadius="full" px="10px" py="2px" fontSize="13px" fontWeight="700">
                         Expiring Soon
                       </Badge>
                     )}
@@ -294,14 +295,14 @@ export default function MyPlan() {
                     {activeSub.plan_name}
                   </Text>
                   <Text fontSize="13px" color="rgba(255,255,255,0.72)" mt="4px">
-                    Started {new Date(activeSub.starts_at).toLocaleDateString()} • Valid until{" "}
+                    Started {new Date(activeSub.starts_at).toLocaleDateString()}, Valid until{" "}
                     <strong>{new Date(activeSub.ends_at).toLocaleDateString()}</strong>
                   </Text>
 
                   <HStack spacing="10px" mt="16px" flexWrap="wrap">
                     <Flex bg="rgba(255,255,255,0.09)" px="12px" py="7px" borderRadius="12px" align="center" gap="7px">
                       <ShieldCheck size={14} color="#A6E89B" />
-                      <Text fontSize="12px" fontWeight="600">
+                      <Text fontSize="13px" fontWeight="600">
                         {canUseFreeTrial
                           ? "Trial Eligible"
                           : "One-Time Free Trial Used"}
@@ -309,7 +310,7 @@ export default function MyPlan() {
                     </Flex>
                     <Flex bg="rgba(255,255,255,0.09)" px="12px" py="7px" borderRadius="12px" align="center" gap="7px">
                       <CalendarClock size={14} color="#A39AF5" />
-                      <Text fontSize="12px" fontWeight="600">
+                      <Text fontSize="13px" fontWeight="600">
                         Duration: {totalDays} Days
                       </Text>
                     </Flex>
@@ -320,14 +321,14 @@ export default function MyPlan() {
                 <Box
                   bg="rgba(255,255,255,0.08)"
                   border="1px solid rgba(255,255,255,0.14)"
-                  borderRadius="20px"
+                  borderRadius="12px"
                   p="20px"
                 >
                   <Flex justify="space-between" align="baseline" mb="8px">
-                    <Text fontSize="12px" textTransform="uppercase" letterSpacing="0.05em" color="rgba(255,255,255,0.68)" fontWeight="700">
+                    <Text fontSize="13px" color="rgba(255,255,255,0.68)" fontWeight="700">
                       Subscription Countdown
                     </Text>
-                    <Text fontSize="12px" color={isExpiringSoon ? "#FCD34D" : "#A6E89B"} fontWeight="700">
+                    <Text fontSize="13px" color={isExpiringSoon ? "#FCD34D" : "var(--hx-success-soft)"} fontWeight="700">
                       {percentRemaining}% time left
                     </Text>
                   </Flex>
@@ -376,7 +377,7 @@ export default function MyPlan() {
                   <Box
                     key={plan.plan_id}
                     p="20px"
-                    borderRadius="20px"
+                    borderRadius="12px"
                     border={isCurrent ? "2px solid #111111" : "1px solid #EFEFEF"}
                     bg={isCurrent ? "#FFFFFF" : "#FAFAFC"}
                     opacity={trialBlocked && !isCurrent ? 0.6 : 1}
@@ -390,7 +391,7 @@ export default function MyPlan() {
                         <Flex
                           w="36px"
                           h="36px"
-                          borderRadius="10px"
+                          borderRadius="8px"
                           bg={plan.is_free_trial ? "#EAF9E7" : "#F0EEFE"}
                           color={plan.is_free_trial ? "#166534" : "#4A3FD1"}
                           align="center"
@@ -400,11 +401,11 @@ export default function MyPlan() {
                         </Flex>
 
                         {isCurrent ? (
-                          <Badge bg="#111111" color="white" borderRadius="full" px="10px" py="2px" fontSize="10.5px">
+                          <Badge bg="var(--hx-accent)" color="white" borderRadius="full" px="10px" py="2px" fontSize="13px">
                             Current Plan
                           </Badge>
                         ) : trialBlocked ? (
-                          <Badge bg="#FEF2F2" color="#DC2626" borderRadius="full" px="10px" py="2px" fontSize="10.5px">
+                          <Badge bg="var(--hx-danger-soft)" color="var(--hx-danger)" borderRadius="full" px="10px" py="2px" fontSize="13px">
                             Already Used
                           </Badge>
                         ) : null}
@@ -414,7 +415,7 @@ export default function MyPlan() {
                         {plan.plan_name}
                       </Text>
                       {plan.description && (
-                        <Text fontSize="12px" color="#6F6F7B" mt="4px">
+                        <Text fontSize="13px" color="#6F6F7B" mt="4px">
                           {plan.description}
                         </Text>
                       )}
@@ -425,7 +426,7 @@ export default function MyPlan() {
                             ? "Free"
                             : `${plan.currency || "INR"} ${Number(plan.price).toLocaleString()}`}
                         </Text>
-                        <Text fontSize="12.5px" color="#969696">
+                        <Text fontSize="14px" color="var(--hx-muted)">
                           / {plan.duration_days} days
                         </Text>
                       </Flex>
@@ -436,7 +437,7 @@ export default function MyPlan() {
                             <Box mt="3px" color="#166534">
                               <Check size={12} />
                             </Box>
-                            <Text fontSize="12px" color="#2C2C35">
+                            <Text fontSize="13px" color="#2C2C35">
                               {f}
                             </Text>
                           </HStack>

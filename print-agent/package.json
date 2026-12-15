@@ -1,0 +1,10 @@
+{
+  "name": "healthxp-print-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Silent receipt printing and cash-drawer pulse for HealthXP. Runs on the counter computer.",
+  "bin": { "healthxp-print-agent": "agent.js" },
+  "scripts": { "start": "node agent.js" },
+  "engines": { "node": ">=18" }
+}

@@ -129,7 +129,7 @@ export function EmpBasicInfo() {
 
   const inputStyle = {
     h: "34px",
-    fontSize: "12.5px",
+    fontSize: "14px",
     color: "#161616",
     borderColor: "#EFEFEF",
     borderRadius: "6px",
@@ -139,7 +139,7 @@ export function EmpBasicInfo() {
   };
 
   const labelStyle = {
-    fontSize: "11.5px",
+    fontSize: "13px",
     fontWeight: "500",
     color: "#5f6b7a",
     mb: "4px",
@@ -163,7 +163,7 @@ export function EmpBasicInfo() {
               placeholder="e.g. Robert"
               {...inputStyle}
             />
-            <FormErrorMessage fontSize="11px">
+            <FormErrorMessage fontSize="13px">
               {errors.firstName}
             </FormErrorMessage>
           </FormControl>
@@ -175,10 +175,10 @@ export function EmpBasicInfo() {
               name="lastName"
               value={formData.lastName}
               onChange={handleInputChange}
-              placeholder="e.g. Smith"
+              placeholder="e.g. Varghese"
               {...inputStyle}
             />
-            <FormErrorMessage fontSize="11px">
+            <FormErrorMessage fontSize="13px">
               {errors.lastName}
             </FormErrorMessage>
           </FormControl>
@@ -209,12 +209,12 @@ export function EmpBasicInfo() {
                     border: "none !important",
                     borderWidth: "0 !important",
                     minHeight: "34px",
-                    fontSize: "12.5px",
+                    fontSize: "14px",
                   },
                 }}
               />
             </Box>
-            <FormErrorMessage fontSize="11px">{errors.role}</FormErrorMessage>
+            <FormErrorMessage fontSize="13px">{errors.role}</FormErrorMessage>
           </FormControl>
 
           {/* Gender */}
@@ -232,7 +232,7 @@ export function EmpBasicInfo() {
               <option value="other">Other</option>
               <option value="prefer_not_to_say">Prefer not to say</option>
             </Select>
-            <FormErrorMessage fontSize="11px">{errors.gender}</FormErrorMessage>
+            <FormErrorMessage fontSize="13px">{errors.gender}</FormErrorMessage>
           </FormControl>
 
           {/* Date of Birth */}
@@ -245,7 +245,7 @@ export function EmpBasicInfo() {
               onChange={handleDateChange}
               {...inputStyle}
             />
-            <FormErrorMessage fontSize="11px">{errors.dob}</FormErrorMessage>
+            <FormErrorMessage fontSize="13px">{errors.dob}</FormErrorMessage>
           </FormControl>
 
           {/* Joining Date */}
@@ -328,7 +328,7 @@ export function EmpBasicInfo() {
                 </option>
               ))}
             </Select>
-            <FormErrorMessage fontSize="11px">
+            <FormErrorMessage fontSize="13px">
               {errors.experienceYears}
             </FormErrorMessage>
           </FormControl>
@@ -389,7 +389,7 @@ export function EmpBasicInfo() {
                   bg="#111111"
                   color="white"
                   aria-label="Upload Photo"
-                  icon={<FaCamera fontSize="8px" />}
+                  icon={<FaCamera fontSize="13px" />}
                   onClick={triggerFileInput}
                 />
               </Avatar>
@@ -406,7 +406,7 @@ export function EmpBasicInfo() {
                   <Button
                     as="label"
                     htmlFor="photo-upload"
-                    leftIcon={<FaUpload fontSize="10px" />}
+                    leftIcon={<FaUpload fontSize="13px" />}
                     variant="outline"
                     borderColor="#d0d5dd"
                     color="#5f6b7a"
@@ -414,7 +414,7 @@ export function EmpBasicInfo() {
                     size="sm"
                     h="30px"
                     px="12px"
-                    fontSize="12px"
+                    fontSize="13px"
                     borderRadius="6px"
                     _hover={{ bg: "#f5f7fa" }}
                   >
@@ -422,13 +422,13 @@ export function EmpBasicInfo() {
                   </Button>
 
                   <Button
-                    leftIcon={<FaCamera fontSize="10px" />}
+                    leftIcon={<FaCamera fontSize="13px" />}
                     bg="#F0EEFE"
                     color="#111111"
                     size="sm"
                     h="30px"
                     px="12px"
-                    fontSize="12px"
+                    fontSize="13px"
                     borderRadius="6px"
                     fontWeight="500"
                     _hover={{ bg: "#d2e3fc" }}
@@ -437,8 +437,8 @@ export function EmpBasicInfo() {
                     Capture (Auto-Blink)
                   </Button>
                 </HStack>
-                <Text fontSize="10px" color="#969696">
-                  JPG, PNG • Upload or take photo with blink detection
+                <Text fontSize="13px" color="var(--hx-muted)">
+                  JPG, PNG, Upload or take photo with blink detection
                 </Text>
               </Box>
             </Flex>
@@ -454,7 +454,7 @@ export function EmpBasicInfo() {
                 cursor="pointer"
                 onClick={triggerSignatureInput}
                 bg="#f0f2f5"
-                color="#969696"
+                color="#6B6B75"
                 border="1px solid #EFEFEF"
               >
                 <AvatarBadge
@@ -464,7 +464,7 @@ export function EmpBasicInfo() {
                   bg="#4A3FD1"
                   color="white"
                   aria-label="Upload Signature"
-                  icon={<FaPenFancy fontSize="8px" />}
+                  icon={<FaPenFancy fontSize="13px" />}
                   onClick={triggerSignatureInput}
                 />
               </Avatar>
@@ -480,7 +480,7 @@ export function EmpBasicInfo() {
                 <Button
                   as="label"
                   htmlFor="signature-upload"
-                  leftIcon={<FaUpload fontSize="10px" />}
+                  leftIcon={<FaUpload fontSize="13px" />}
                   variant="outline"
                   borderColor="#d0d5dd"
                   color="#5f6b7a"
@@ -488,14 +488,14 @@ export function EmpBasicInfo() {
                   size="sm"
                   h="30px"
                   px="12px"
-                  fontSize="12px"
+                  fontSize="13px"
                   borderRadius="6px"
                   _hover={{ bg: "#f5f7fa" }}
                 >
                   Upload Signature
                 </Button>
-                <Text fontSize="10px" color="#969696" mt="3px">
-                  JPG, PNG • Max 2MB
+                <Text fontSize="13px" color="var(--hx-muted)" mt="3px">
+                  JPG, PNG, Max 2MB
                 </Text>
               </Box>
             </Flex>
@@ -513,7 +513,7 @@ export function EmpBasicInfo() {
         <Box />
 
         {showGeneralError && (
-          <Text fontSize="11px" color="#dc2626" fontWeight="500">
+          <Text fontSize="13px" color="var(--hx-danger)" fontWeight="500">
             ⚠️ Please fill in all required fields marked with *
           </Text>
         )}
@@ -525,9 +525,9 @@ export function EmpBasicInfo() {
           h="32px"
           px="16px"
           borderRadius="6px"
-          fontSize="12px"
+          fontSize="13px"
           fontWeight="500"
-          rightIcon={<FaArrowRight fontSize="10px" />}
+          rightIcon={<FaArrowRight fontSize="13px" />}
           _hover={{ bg: "#262629" }}
           _active={{ bg: "#111111" }}
           transition="background 0.1s"

@@ -52,7 +52,7 @@ const InputField = React.memo(({ label, children, isRequired = false, icon, tool
         {tooltip && (
           <Tooltip label={tooltip} placement="top-start" hasArrow>
             <Box ml={1} cursor="help">
-              <FiInfo size={14} color="#718096" />
+              <FiInfo size={14} color="#556072" />
             </Box>
           </Tooltip>
         )}
@@ -69,7 +69,7 @@ const InputField = React.memo(({ label, children, isRequired = false, icon, tool
         {children}
       </Box>
       {helperText && (
-        <Text fontSize="xs" color="gray.500" mt={1}>
+        <Text fontSize="sm" color="gray.500" mt={1}>
           {helperText}
         </Text>
       )}
@@ -89,7 +89,7 @@ const SectionCard = React.memo(({ title, subtitle, icon, children, badge }) => {
       boxShadow="sm"
       overflow="hidden"
       transition="all 0.2s"
-      _hover={{ transform: "translateY(-2px)", boxShadow: "lg" }}
+      _hover={{ boxShadow: "lg" }}
     >
       <CardHeader bg={headerBg} py={4}>
         <Flex align="center" justify="space-between">
@@ -139,7 +139,7 @@ const StatusBadge = ({ status, label }) => {
       px={3}
       py={1}
       borderRadius="full"
-      fontSize="xs"
+      fontSize="sm"
       fontWeight="600"
     >
       {label}
@@ -161,7 +161,7 @@ const StepperProgress = ({ steps, activeStep }) => {
           </StepIndicator>
           <Box flexShrink="0">
             <StepTitle fontSize="sm">{step.title}</StepTitle>
-            <StepDescription fontSize="xs">{step.description}</StepDescription>
+            <StepDescription fontSize="sm">{step.description}</StepDescription>
           </Box>
           <StepSeparator />
         </Step>
@@ -1039,7 +1039,7 @@ const AssetMasterPage = () => {
                       size="sm"
                       borderRadius="full"
                     />
-                    <Text fontSize="xs" color="gray.500" mt={2}>
+                    <Text fontSize="sm" color="gray.500" mt={2}>
                       Step {activeTab + 1} of {steps.length}
                     </Text>
                   </Box>
@@ -1125,7 +1125,7 @@ const AssetMasterPage = () => {
                   <Icon as={FiInfo} color="blue.500" mr={3} mt={1} />
                   <Box>
                     <Text fontSize="sm" fontWeight="600" color="blue.700">Need Help?</Text>
-                    <Text fontSize="xs" color="blue.600" mt={1}>
+                    <Text fontSize="sm" color="blue.600" mt={1}>
                       Ensure all required fields (marked with *) are filled before saving.
                       Contact IT support for asset classification assistance.
                     </Text>

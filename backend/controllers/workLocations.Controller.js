@@ -39,6 +39,7 @@ export const checkWorkLocationExists = async (req, res) => {
 };
 
 export const createWorkLocation = async (req, res) => {
+  if (!req.body?.location_details) return res.status(400).json({ success: false, message: 'location_details is required' });
   try {
     await pool.query("BEGIN"); // Start transaction
     const { location_details } = req.body;

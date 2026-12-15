@@ -47,7 +47,7 @@ function ContactInfo() {
   };
 
   const labelStyle = {
-    fontSize: "12px",
+    fontSize: "13px",
     fontWeight: "500",
     color: "#5f6b7a",
     mb: "4px",
@@ -61,32 +61,63 @@ function ContactInfo() {
         </Text>
 
         <SimpleGrid columns={{ base: 1, md: 2, xl: 3 }} spacing="14px">
-          <FormControl isInvalid={!!errors.EmailID} isRequired>
-            <FormLabel sx={labelStyle}>Email Address</FormLabel>
+          <FormControl isInvalid={!!errors.EmailID}>
+            <FormLabel sx={labelStyle}>Email Address (optional)</FormLabel>
             <Input
               type="email"
               name="EmailID"
               value={formData.EmailID}
               onChange={handleInputChange}
-              placeholder="e.g. patient@example.com"
+              placeholder="name@domain.com"
               {...inputStyle}
             />
-            <FormErrorMessage fontSize="11px">{errors.EmailID}</FormErrorMessage>
+            <FormErrorMessage fontSize="13px">{errors.EmailID}</FormErrorMessage>
           </FormControl>
 
           <FormControl isInvalid={!!errors.PhoneNumber} isRequired>
-            <FormLabel sx={labelStyle}>Primary Phone Number</FormLabel>
+            <FormLabel sx={labelStyle}>Mobile Number (WhatsApp)</FormLabel>
             <Input
               type="tel"
               name="PhoneNumber"
               value={formData.PhoneNumber}
               onChange={handleInputChange}
-              placeholder="e.g. +91 98765 43210"
+              placeholder="98765 43210"
               {...inputStyle}
             />
-            <FormErrorMessage fontSize="11px">
+            <FormErrorMessage fontSize="13px">
               {errors.PhoneNumber}
             </FormErrorMessage>
+          </FormControl>
+
+          <FormControl isInvalid={!!errors.PrivacyConsent} gridColumn="1 / -1">
+            <Flex align="center" gap="10px">
+              <input
+                id="privacy-consent"
+                type="checkbox"
+                checked={!!formData.PrivacyConsent}
+                onChange={(e) => handleInputChange({ target: { name: "PrivacyConsent", value: e.target.checked } })}
+                style={{ width: 16, height: 16 }}
+              />
+              <FormLabel htmlFor="privacy-consent" m="0" fontSize="13px" color="var(--hx-ink)">
+                The patient (or their guardian, if under 18) has read the{" "}
+                <a href="/privacy" target="_blank" rel="noreferrer" style={{ textDecoration: "underline" }}>privacy notice</a>{" "}
+                and agrees to their details being used for their care and records. *
+              </FormLabel>
+            </Flex>
+            <FormErrorMessage fontSize="13px">{errors.PrivacyConsent}</FormErrorMessage>
+          </FormControl>
+
+          <FormControl display="flex" alignItems="center" gap="10px" gridColumn={{ base: "1", md: "span 2" }}>
+            <input
+              id="whatsapp-opt-in"
+              type="checkbox"
+              checked={formData.WhatsAppOptIn !== false}
+              onChange={(e) => handleInputChange({ target: { name: "WhatsAppOptIn", value: e.target.checked } })}
+              style={{ width: 16, height: 16 }}
+            />
+            <FormLabel htmlFor="whatsapp-opt-in" m="0" fontSize="13px" color="var(--hx-ink)">
+              Send lab reports and appointment updates to this number on WhatsApp
+            </FormLabel>
           </FormControl>
 
           <FormControl>
@@ -95,12 +126,12 @@ function ContactInfo() {
               name="EmergencyContactName"
               value={formData.EmergencyContactName}
               onChange={handleInputChange}
-              placeholder="e.g. Jane Doe"
+              placeholder="e.g. Sunita Pillai"
               {...inputStyle}
             />
           </FormControl>
 
-          <FormControl isInvalid={!!errors.EmergencyContactNo} isRequired>
+          <FormControl isInvalid={!!errors.EmergencyContactNo}>
             <FormLabel sx={labelStyle}>Emergency Contact Phone</FormLabel>
             <Input
               type="tel"
@@ -110,12 +141,12 @@ function ContactInfo() {
               placeholder="e.g. +91 98765 43211"
               {...inputStyle}
             />
-            <FormErrorMessage fontSize="11px">
+            <FormErrorMessage fontSize="13px">
               {errors.EmergencyContactNo}
             </FormErrorMessage>
           </FormControl>
 
-          <FormControl>
+          <FormControl isInvalid={!!errors.GuardianName}>
             <FormLabel sx={labelStyle}>Guardian / Caregiver Name</FormLabel>
             <Input
               name="GuardianName"
@@ -124,9 +155,10 @@ function ContactInfo() {
               placeholder="Enter guardian name"
               {...inputStyle}
             />
+            <FormErrorMessage fontSize="13px">{errors.GuardianName}</FormErrorMessage>
           </FormControl>
 
-          <FormControl>
+          <FormControl isInvalid={!!errors.GuardianContactNo}>
             <FormLabel sx={labelStyle}>Guardian Contact Number</FormLabel>
             <Input
               type="tel"
@@ -136,6 +168,7 @@ function ContactInfo() {
               placeholder="Enter guardian phone number"
               {...inputStyle}
             />
+            <FormErrorMessage fontSize="13px">{errors.GuardianContactNo}</FormErrorMessage>
           </FormControl>
 
           <FormControl>
@@ -149,7 +182,7 @@ function ContactInfo() {
             />
           </FormControl>
 
-          <FormControl isInvalid={!!errors.AttenderPhNo} isRequired>
+          <FormControl isInvalid={!!errors.AttenderPhNo}>
             <FormLabel sx={labelStyle}>Attender Phone Number</FormLabel>
             <Input
               type="tel"
@@ -159,7 +192,7 @@ function ContactInfo() {
               placeholder="Enter attender phone number"
               {...inputStyle}
             />
-            <FormErrorMessage fontSize="11px">
+            <FormErrorMessage fontSize="13px">
               {errors.AttenderPhNo}
             </FormErrorMessage>
           </FormControl>
@@ -199,9 +232,9 @@ function ContactInfo() {
           h="32px"
           px="14px"
           borderRadius="6px"
-          fontSize="12px"
+          fontSize="13px"
           fontWeight="500"
-          leftIcon={<FaArrowLeft fontSize="10px" />}
+          leftIcon={<FaArrowLeft fontSize="13px" />}
           _hover={{ bg: "#f5f7fa" }}
           transition="background 0.1s"
         >
@@ -209,7 +242,7 @@ function ContactInfo() {
         </Button>
 
         {showGeneralError && (
-          <Text fontSize="11px" color="#dc2626" fontWeight="500">
+          <Text fontSize="13px" color="var(--hx-danger)" fontWeight="500">
             ⚠️ Please fill in all required contact fields
           </Text>
         )}
@@ -221,9 +254,9 @@ function ContactInfo() {
           h="32px"
           px="16px"
           borderRadius="6px"
-          fontSize="12px"
+          fontSize="13px"
           fontWeight="500"
-          rightIcon={<FaArrowRight fontSize="10px" />}
+          rightIcon={<FaArrowRight fontSize="13px" />}
           _hover={{ bg: "#262629" }}
           _active={{ bg: "#111111" }}
           transition="background 0.1s"

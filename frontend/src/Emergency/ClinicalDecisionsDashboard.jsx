@@ -240,7 +240,7 @@ const ClinicalDecisionsDashboard = () => {
       'deteriorating': 'purple'
     };
     return (
-      <Badge colorScheme={colors[status] || 'gray'} fontSize="xs">
+      <Badge colorScheme={colors[status] || 'gray'} fontSize="sm">
         {status?.charAt(0).toUpperCase() + status?.slice(1)}
       </Badge>
     );
@@ -553,7 +553,7 @@ const ClinicalDecisionsDashboard = () => {
                                 {decision.temp_patent_name}
                               </Heading>
                               <Text color="gray.600" fontSize="sm" mt={1}>
-                                Emergency #{decision.emergency_id} • Decision #{decision.decision_id}
+                                Emergency #{decision.emergency_id}, Decision #{decision.decision_id}
                               </Text>
                             </Box>
                             {getDecisionTypeBadge(decision.decision_type)}

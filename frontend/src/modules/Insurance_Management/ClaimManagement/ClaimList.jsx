@@ -515,7 +515,7 @@ const ClaimList = () => {
 
         {/* Summary Cards */}
         <SimpleGrid columns={{ base: 1, md: 5 }} spacing={4} mb={6}>
-          <Card bg="blue.50" borderLeft="4px" borderLeftColor="blue.500">
+          <Card bg="blue.50" borderLeft="1px" borderLeftColor="blue.500">
             <CardBody>
               <Text fontSize="sm" color="blue.700">Total Claimed</Text>
               <Text fontSize="xl" fontWeight="bold" color="blue.700">
@@ -523,7 +523,7 @@ const ClaimList = () => {
               </Text>
             </CardBody>
           </Card>
-          <Card bg="green.50" borderLeft="4px" borderLeftColor="green.500">
+          <Card bg="green.50" borderLeft="1px" borderLeftColor="green.500">
             <CardBody>
               <Text fontSize="sm" color="green.700">Total Approved</Text>
               <Text fontSize="xl" fontWeight="bold" color="green.700">
@@ -531,7 +531,7 @@ const ClaimList = () => {
               </Text>
             </CardBody>
           </Card>
-          <Card bg="red.50" borderLeft="4px" borderLeftColor="red.500">
+          <Card bg="red.50" borderLeft="1px" borderLeftColor="red.500">
             <CardBody>
               <Text fontSize="sm" color="red.700">Total Deduction</Text>
               <Text fontSize="xl" fontWeight="bold" color="red.700">
@@ -539,7 +539,7 @@ const ClaimList = () => {
               </Text>
             </CardBody>
           </Card>
-          <Card bg="purple.50" borderLeft="4px" borderLeftColor="purple.500">
+          <Card bg="purple.50" borderLeft="1px" borderLeftColor="purple.500">
             <CardBody>
               <Text fontSize="sm" color="purple.700">Payment Received</Text>
               <Text fontSize="xl" fontWeight="bold" color="purple.700">
@@ -547,7 +547,7 @@ const ClaimList = () => {
               </Text>
             </CardBody>
           </Card>
-          <Card bg="orange.50" borderLeft="4px" borderLeftColor="orange.500">
+          <Card bg="orange.50" borderLeft="1px" borderLeftColor="orange.500">
             <CardBody>
               <Text fontSize="sm" color="orange.700">TDS</Text>
               <Text fontSize="xl" fontWeight="bold" color="orange.700">
@@ -678,7 +678,7 @@ const ClaimList = () => {
 
         {/* Create/Edit Modal */}
         <Modal isOpen={isOpen} onClose={onClose} size="4xl" isCentered>
-          <ModalOverlay bg="blackAlpha.300" backdropFilter="blur(5px)" />
+          <ModalOverlay bg="blackAlpha.300" />
           <ModalContent borderRadius="xl" maxH="90vh" overflowY="auto">
             <ModalHeader bg="blue.500" color="white" borderTopRadius="xl" py={5}>
               <HStack spacing={3}>
@@ -715,7 +715,7 @@ const ClaimList = () => {
                             ))}
                           </Select>
                           {errors.patient_id && (
-                            <Text fontSize="xs" color="red.500" mt={1}>{errors.patient_id}</Text>
+                            <Text fontSize="sm" color="red.500" mt={1}>{errors.patient_id}</Text>
                           )}
                         </FormControl>
 
@@ -728,7 +728,7 @@ const ClaimList = () => {
                             size="md"
                           />
                           {errors.admission_id && (
-                            <Text fontSize="xs" color="red.500" mt={1}>{errors.admission_id}</Text>
+                            <Text fontSize="sm" color="red.500" mt={1}>{errors.admission_id}</Text>
                           )}
                         </FormControl>
 
@@ -762,7 +762,7 @@ const ClaimList = () => {
                             ))}
                           </Select>
                           {errors.insurance_id && (
-                            <Text fontSize="xs" color="red.500" mt={1}>{errors.insurance_id}</Text>
+                            <Text fontSize="sm" color="red.500" mt={1}>{errors.insurance_id}</Text>
                           )}
                         </FormControl>
 
@@ -783,7 +783,7 @@ const ClaimList = () => {
                             placeholder="Enter reference number"
                           />
                           {errors.claim_reference_no && (
-                            <Text fontSize="xs" color="red.500" mt={1}>{errors.claim_reference_no}</Text>
+                            <Text fontSize="sm" color="red.500" mt={1}>{errors.claim_reference_no}</Text>
                           )}
                         </FormControl>
                       </SimpleGrid>
@@ -808,7 +808,7 @@ const ClaimList = () => {
                               </NumberInputStepper>
                             </NumberInput>
                             {errors.total_bill_amount && (
-                              <Text fontSize="xs" color="red.500" mt={1}>{errors.total_bill_amount}</Text>
+                              <Text fontSize="sm" color="red.500" mt={1}>{errors.total_bill_amount}</Text>
                             )}
                           </FormControl>
 
@@ -827,7 +827,7 @@ const ClaimList = () => {
                               </NumberInputStepper>
                             </NumberInput>
                             {errors.claimed_amount && (
-                              <Text fontSize="xs" color="red.500" mt={1}>{errors.claimed_amount}</Text>
+                              <Text fontSize="sm" color="red.500" mt={1}>{errors.claimed_amount}</Text>
                             )}
                           </FormControl>
                         </SimpleGrid>
@@ -856,7 +856,7 @@ const ClaimList = () => {
                               </NumberInputStepper>
                             </NumberInput>
                             {errors.approved_amount && (
-                              <Text fontSize="xs" color="red.500" mt={1}>{errors.approved_amount}</Text>
+                              <Text fontSize="sm" color="red.500" mt={1}>{errors.approved_amount}</Text>
                             )}
                           </FormControl>
 

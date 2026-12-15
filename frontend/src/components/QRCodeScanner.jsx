@@ -1,131 +1,65 @@
-// components/QRCodeScanner.jsx
-import React, { useState } from 'react';
-import {
-  Modal,
-  ModalOverlay,
-  ModalContent,
-  ModalHeader,
-  ModalBody,
-  ModalCloseButton,
-  Box,
-  Center,
-  VStack,
-  Text,
-  Button,
-  HStack,
-  useToast
-} from '@chakra-ui/react';
-import { QrCode } from 'lucide-react';
-import QrScanner from 'react-qr-scanner';
+// Scans QR codes and barcodes: live camera (needs https or localhost) or a photo (works anywhere,
+// including a phone on the hospital Wi-Fi over plain http). USB scanners need none of this.
+import React, { useEffect, useRef, useState } from "react";
+import { Box, Button, Modal, ModalBody, ModalCloseButton, ModalContent, ModalHeader, ModalOverlay, Text } from "@chakra-ui/react";
+import { Html5Qrcode } from "html5-qrcode";
 
-const QRCodeScanner = ({ isOpen, onClose, onScanSuccess, onScanError }) => {
-  const [scanning, setScanning] = useState(false);
-  const toast = useToast();
+const QRCodeScanner = ({ isOpen, onClose, onScanSuccess }) => {
+  const [message, setMessage] = useState("");
+  const scanner = useRef(null);
+  const found = useRef(false);
 
-  const handleScan = (data) => {
-    if (data && data.text) {
-      onScanSuccess(data.text);
-      onClose();
-      setScanning(false);
-    }
+  const stop = async () => {
+    const s = scanner.current;
+    scanner.current = null;
+    if (s?.isScanning) await s.stop().catch(() => {});
   };
-
-  const handleError = (err) => {
-    console.error('QR Scan error:', err);
-    if (onScanError) {
-      onScanError(err);
-    } else {
-      toast({
-        title: 'Scan Error',
-        description: 'Failed to access camera. Please check permissions.',
-        status: 'error',
-        duration: 3000,
-        isClosable: true,
-      });
-    }
-  };
-
-  const handleOpen = () => {
-    setScanning(true);
-  };
-
-  const handleClose = () => {
-    setScanning(false);
+  const done = async (text) => {
+    if (found.current) return; // the camera reports the same code many times a second
+    found.current = true;
+    await stop();
+    onScanSuccess(text.trim());
     onClose();
   };
+  // the modal body mounts after isOpen, so start from the element's ref
+  const start = (element) => {
+    if (!element || scanner.current) return;
+    found.current = false;
+    scanner.current = new Html5Qrcode(element.id);
+    if (!window.isSecureContext) {
+      setMessage("The live camera needs a secure (https) address. Take a photo of the code instead.");
+      return;
+    }
+    scanner.current
+      .start({ facingMode: "environment" }, { fps: 10 }, done, () => {})
+      .catch(() => setMessage("The camera could not be opened. Take a photo of the code instead."));
+  };
+  useEffect(() => { if (!isOpen) { stop(); setMessage(""); } }, [isOpen]);
+  useEffect(() => () => { stop(); }, []);
 
-  const previewStyle = {
-    height: 240,
-    width: '100%',
-    objectFit: 'cover'
+  const fromPhoto = async (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    if (scanner.current?.isScanning) await scanner.current.stop().catch(() => {});
+    // the library shrinks a photo to its element before reading; a large off-screen one keeps barcode lines sharp
+    new Html5Qrcode("hx-scanner-photo").scanFile(file, false).then(done).catch(() => setMessage("No code found in that photo. Move closer, hold steady and try again."));
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={handleClose} size="md" closeOnOverlayClick={false}>
-      <ModalOverlay backdropFilter="blur(4px)" bg="rgba(0,0,0,0.5)" />
-      <ModalContent borderRadius="12px" overflow="hidden">
-        <ModalHeader bg="white" borderBottom="1px solid #e8ecf1" py="14px" px="20px">
-          <HStack spacing="8px">
-            <QrCode size={18} color="#1a73e8" />
-            <Text fontSize="15px" fontWeight="600" color="#2c3e50">Scan QR Code</Text>
-          </HStack>
-        </ModalHeader>
+    <Modal isOpen={isOpen} onClose={onClose} size="md">
+      <ModalOverlay />
+      <ModalContent borderRadius="16px">
+        <ModalHeader fontSize="16px">Scan a QR code or barcode</ModalHeader>
         <ModalCloseButton />
-        <ModalBody p="20px" bg="#F8FAFC">
-          <VStack spacing="16px">
-            <Box 
-              bg="white" 
-              borderRadius="8px" 
-              overflow="hidden" 
-              border="2px solid #e8ecf1"
-              w="full"
-              position="relative"
-            >
-              {scanning ? (
-                <QrScanner
-                  delay={300}
-                  style={previewStyle}
-                  onError={handleError}
-                  onScan={handleScan}
-                  facingMode="environment"
-                />
-              ) : (
-                <Center h="240px" bg="#fafbfc" flexDirection="column">
-                  <QrCode size={48} color="#b0b8c4" />
-                  <Text fontSize="13px" color="#7f8c9b" mt="12px">Camera is off</Text>
-                  <Text fontSize="11px" color="#b0b8c4" mt="4px">Click "Start Camera" to begin scanning</Text>
-                </Center>
-              )}
-            </Box>
-            
-            <Text fontSize="11px" color="#7f8c9b" textAlign="center">
-              Position the QR code within the frame to scan
-            </Text>
-            
-            <HStack w="full" spacing="8px">
-              <Button
-                size="sm"
-                flex={1}
-                bg={scanning ? "#38a169" : "#1a73e8"}
-                color="white"
-                _hover={{ bg: scanning ? "#2f855a" : "#1557b0" }}
-                onClick={() => setScanning(!scanning)}
-              >
-                {scanning ? 'Scanning...' : 'Start Camera'}
-              </Button>
-              <Button
-                size="sm"
-                flex={1}
-                variant="outline"
-                borderColor="#e8ecf1"
-                color="#5f6b7a"
-                _hover={{ bg: "#f5f7fa" }}
-                onClick={handleClose}
-              >
-                Cancel
-              </Button>
-            </HStack>
-          </VStack>
+        <ModalBody pb="20px">
+          <Box id="hx-scanner" ref={start} borderRadius="12px" overflow="hidden" bg="#F1F1F1" />
+          <Box id="hx-scanner-photo" position="fixed" left="-10000px" top="0" w="1400px" h="1400px" aria-hidden="true" />
+          {message && <Text mt="10px" fontSize="14px">{message}</Text>}
+          <Button as="label" mt="12px" w="100%" variant="outline" cursor="pointer">
+            Take or choose a photo
+            <input type="file" accept="image/*" capture="environment" aria-label="Photo of the code" onChange={fromPhoto} hidden />
+          </Button>
         </ModalBody>
       </ModalContent>
     </Modal>

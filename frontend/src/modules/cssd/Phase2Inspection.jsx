@@ -128,7 +128,7 @@ export default function Phase2Inspection() {
       key: 'is_set_complete', label: 'Set Complete?',
       render: r => r.is_set
         ? <StatusBadge status={r.is_set_complete ? 'Pass' : 'Fail'} />
-        : <Text fontSize="xs" color="gray.400">N/A</Text>
+        : <Text fontSize="sm" color="gray.400">N/A</Text>
     },
     {
       key: 'is_damaged', label: 'Damaged?',
@@ -224,34 +224,34 @@ export default function Phase2Inspection() {
             {/* STEP 2 — Selected item detail card */}
             {selectedItem && (
               <Box p={4} bg="medical.50" borderRadius="lg" border="1px solid" borderColor="medical.200">
-                <Text fontSize="xs" fontWeight="bold" color="medical.700" mb={2}>Selected Item Details</Text>
+                <Text fontSize="sm" fontWeight="bold" color="medical.700" mb={2}>Selected Item Details</Text>
                 <Grid templateColumns={{ base: "1fr", md: "1fr 1fr" }} gap={2}>
                   <Box>
-                    <Text fontSize="xs" color="gray.500">Instrument</Text>
+                    <Text fontSize="sm" color="gray.500">Instrument</Text>
                     <Text fontSize="sm" fontWeight="bold">{selectedItem.instrument_name}</Text>
                   </Box>
                   <Box>
-                    <Text fontSize="xs" color="gray.500">Type</Text>
-                    <Badge colorScheme={selectedItem.is_set ? 'purple' : 'blue'} fontSize="xs">
+                    <Text fontSize="sm" color="gray.500">Type</Text>
+                    <Badge colorScheme={selectedItem.is_set ? 'purple' : 'blue'} fontSize="sm">
                       {selectedItem.is_set
                         ? `Set — ${selectedItem.set_composition_count} pcs`
                         : 'Single Instrument'}
                     </Badge>
                   </Box>
                   <Box>
-                    <Text fontSize="xs" color="gray.500">From Department</Text>
+                    <Text fontSize="sm" color="gray.500">From Department</Text>
                     <Text fontSize="sm">{selectedItem.department_name}</Text>
                   </Box>
                   <Box>
-                    <Text fontSize="xs" color="gray.500">Received Condition</Text>
+                    <Text fontSize="sm" color="gray.500">Received Condition</Text>
                     <StatusBadge status={selectedItem.condition} />
                   </Box>
                   <Box>
-                    <Text fontSize="xs" color="gray.500">Receipt No.</Text>
+                    <Text fontSize="sm" color="gray.500">Receipt No.</Text>
                     <Text fontSize="sm" fontFamily="mono">{selectedItem.receipt_no}</Text>
                   </Box>
                   <Box>
-                    <Text fontSize="xs" color="gray.500">Qty Received</Text>
+                    <Text fontSize="sm" color="gray.500">Qty Received</Text>
                     <Text fontSize="sm">{selectedItem.quantity}</Text>
                   </Box>
                 </Grid>
@@ -266,7 +266,7 @@ export default function Phase2Inspection() {
                   <Flex justify="space-between" align="center">
                     <Box>
                       <Text fontSize="sm" fontWeight="medium">Set Complete?</Text>
-                      <Text fontSize="xs" color="gray.500">
+                      <Text fontSize="sm" color="gray.500">
                         All {selectedItem.set_composition_count} pieces present
                       </Text>
                     </Box>
@@ -277,7 +277,7 @@ export default function Phase2Inspection() {
                 <Flex justify="space-between" align="center">
                   <Box>
                     <Text fontSize="sm" fontWeight="medium">Instrument Damaged?</Text>
-                    <Text fontSize="xs" color="gray.500">Any damage or defect observed</Text>
+                    <Text fontSize="sm" color="gray.500">Any damage or defect observed</Text>
                   </Box>
                   <Switch colorScheme="red" isChecked={form.is_damaged}
                     onChange={e => set('is_damaged', e.target.checked)} />
@@ -285,7 +285,7 @@ export default function Phase2Inspection() {
                 <Flex justify="space-between" align="center">
                   <Box>
                     <Text fontSize="sm" fontWeight="medium">Chemical Indicator Placed?</Text>
-                    <Text fontSize="xs" color="gray.500">Strip placed inside package before sealing</Text>
+                    <Text fontSize="sm" color="gray.500">Strip placed inside package before sealing</Text>
                   </Box>
                   <Switch colorScheme="blue" isChecked={form.chemical_indicator_placed}
                     onChange={e => set('chemical_indicator_placed', e.target.checked)} />
@@ -355,28 +355,28 @@ export default function Phase2Inspection() {
 
               {/* Read-only info — cannot change */}
               <Box p={3} bg="gray.50" borderRadius="lg" border="1px solid" borderColor="gray.200">
-                <Text fontSize="xs" fontWeight="bold" color="gray.500" mb={2} textTransform="uppercase">
+                <Text fontSize="sm" fontWeight="bold" color="gray.500" mb={2}>
                   Read-only — Cannot be changed
                 </Text>
                 <Grid templateColumns={{ base: "1fr", md: "1fr 1fr" }} gap={3}>
                   <Box>
-                    <Text fontSize="xs" color="gray.400">Inspection No.</Text>
+                    <Text fontSize="sm" color="gray.400">Inspection No.</Text>
                     <Text fontSize="sm" fontWeight="bold" fontFamily="mono">
                       {editingRecord?.inspection_no}
                     </Text>
                   </Box>
                   <Box>
-                    <Text fontSize="xs" color="gray.400">Package Label</Text>
+                    <Text fontSize="sm" color="gray.400">Package Label</Text>
                     <Text fontSize="sm" fontWeight="bold" fontFamily="mono">
                       {editingRecord?.package_label}
                     </Text>
                   </Box>
                   <Box>
-                    <Text fontSize="xs" color="gray.400">Instrument</Text>
+                    <Text fontSize="sm" color="gray.400">Instrument</Text>
                     <Text fontSize="sm">{editingRecord?.instrument_name}</Text>
                   </Box>
                   <Box>
-                    <Text fontSize="xs" color="gray.400">Receipt No.</Text>
+                    <Text fontSize="sm" color="gray.400">Receipt No.</Text>
                     <Text fontSize="sm" fontFamily="mono">{editingRecord?.receipt_no}</Text>
                   </Box>
                 </Grid>
@@ -397,7 +397,7 @@ export default function Phase2Inspection() {
                     <Flex justify="space-between" align="center">
                       <Box>
                         <Text fontSize="sm" fontWeight="medium">Set Complete?</Text>
-                        <Text fontSize="xs" color="gray.500">All pieces present in tray</Text>
+                        <Text fontSize="sm" color="gray.500">All pieces present in tray</Text>
                       </Box>
                       <Switch colorScheme="green"
                         isChecked={editForm.is_set_complete}
@@ -408,7 +408,7 @@ export default function Phase2Inspection() {
                   <Flex justify="space-between" align="center">
                     <Box>
                       <Text fontSize="sm" fontWeight="medium">Instrument Damaged?</Text>
-                      <Text fontSize="xs" color="gray.500">Any damage or defect observed</Text>
+                      <Text fontSize="sm" color="gray.500">Any damage or defect observed</Text>
                     </Box>
                     <Switch colorScheme="red"
                       isChecked={editForm.is_damaged}
@@ -418,7 +418,7 @@ export default function Phase2Inspection() {
                   <Flex justify="space-between" align="center">
                     <Box>
                       <Text fontSize="sm" fontWeight="medium">Chemical Indicator Placed?</Text>
-                      <Text fontSize="xs" color="gray.500">Strip placed inside package</Text>
+                      <Text fontSize="sm" color="gray.500">Strip placed inside package</Text>
                     </Box>
                     <Switch colorScheme="blue"
                       isChecked={editForm.chemical_indicator_placed}

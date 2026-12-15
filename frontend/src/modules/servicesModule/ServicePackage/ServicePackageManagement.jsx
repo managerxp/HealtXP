@@ -435,7 +435,7 @@ const ServicePackageManagement = () => {
                             </HStack>
                             {pkg.valid_to ? (
                               <>
-                                <Text fontSize="xs" color="gray.500" mb={1}>
+                                <Text fontSize="sm" color="gray.500" mb={1}>
                                   to
                                 </Text>
                                 <Text fontSize="sm">

@@ -89,7 +89,7 @@ export default function DischargeSummaryPage() {
                     </HStack>
                 </Box>
 
-                <Grid templateColumns="1fr 350px" gap={6} maxW="1600px" mx="auto">
+                <Grid templateColumns={{ base: "1fr", md: "1fr 350px" }} gap={6} maxW="1600px" mx="auto">
                     {/* Main Discharge Form */}
                     <GridItem>
                         <VStack spacing={6} align="stretch">
@@ -211,8 +211,8 @@ export default function DischargeSummaryPage() {
                                                 <Text fontSize="sm" fontWeight="600">P-12345</Text>
                                                 <Badge size="sm" colorScheme="green">Completed</Badge>
                                             </HStack>
-                                            <Text fontSize="xs" color="gray.600">Cardiac Surgery Recovery</Text>
-                                            <Text fontSize="xs" color="gray.500">2 hours ago</Text>
+                                            <Text fontSize="sm" color="gray.600">Cardiac Surgery Recovery</Text>
+                                            <Text fontSize="sm" color="gray.500">2 hours ago</Text>
                                         </Box>
 
                                         <Box p={3} bg="gray.50" borderRadius="md">
@@ -220,8 +220,8 @@ export default function DischargeSummaryPage() {
                                                 <Text fontSize="sm" fontWeight="600">P-12344</Text>
                                                 <Badge size="sm" colorScheme="blue">Draft</Badge>
                                             </HStack>
-                                            <Text fontSize="xs" color="gray.600">Pneumonia Treatment</Text>
-                                            <Text fontSize="xs" color="gray.500">4 hours ago</Text>
+                                            <Text fontSize="sm" color="gray.600">Pneumonia Treatment</Text>
+                                            <Text fontSize="sm" color="gray.500">4 hours ago</Text>
                                         </Box>
 
                                         <Box p={3} bg="gray.50" borderRadius="md">
@@ -229,8 +229,8 @@ export default function DischargeSummaryPage() {
                                                 <Text fontSize="sm" fontWeight="600">P-12343</Text>
                                                 <Badge size="sm" colorScheme="green">Completed</Badge>
                                             </HStack>
-                                            <Text fontSize="xs" color="gray.600">Diabetes Management</Text>
-                                            <Text fontSize="xs" color="gray.500">Yesterday</Text>
+                                            <Text fontSize="sm" color="gray.600">Diabetes Management</Text>
+                                            <Text fontSize="sm" color="gray.500">Yesterday</Text>
                                         </Box>
                                     </VStack>
                                 </CardBody>
@@ -253,16 +253,16 @@ export default function DischargeSummaryPage() {
                                             </Text>
                                         </HStack>
                                         <VStack spacing={2} align="start">
-                                            <Text fontSize="xs" color="gray.600">
+                                            <Text fontSize="sm" color="gray.600">
                                                 • Ensure all medications are reconciled
                                             </Text>
-                                            <Text fontSize="xs" color="gray.600">
+                                            <Text fontSize="sm" color="gray.600">
                                                 • Schedule follow-up appointments
                                             </Text>
-                                            <Text fontSize="xs" color="gray.600">
+                                            <Text fontSize="sm" color="gray.600">
                                                 • Complete patient education
                                             </Text>
-                                            <Text fontSize="xs" color="gray.600">
+                                            <Text fontSize="sm" color="gray.600">
                                                 • Obtain physician signature
                                             </Text>
                                         </VStack>
@@ -288,7 +288,7 @@ export default function DischargeSummaryPage() {
                                                 <Text fontSize="2xl" fontWeight="bold" color="medical.600">
                                                     18
                                                 </Text>
-                                                <Text fontSize="xs" color="gray.600">
+                                                <Text fontSize="sm" color="gray.600">
                                                     Discharges
                                                 </Text>
                                             </Box>
@@ -296,7 +296,7 @@ export default function DischargeSummaryPage() {
                                                 <Text fontSize="2xl" fontWeight="bold" color="medical.600">
                                                     12
                                                 </Text>
-                                                <Text fontSize="xs" color="gray.600">
+                                                <Text fontSize="sm" color="gray.600">
                                                     Summaries
                                                 </Text>
                                             </Box>
@@ -884,7 +884,7 @@ export default function DischargeSummaryPage() {
                     <CardBody>
                         <HStack justify="space-between">
                             <HStack>
-                                <Text fontSize="xs" color="gray.500">
+                                <Text fontSize="sm" color="gray.500">
                                     * Required fields
                                 </Text>
                                 <Tooltip label="Save as draft">
@@ -921,7 +921,7 @@ export default function DischargeSummaryPage() {
                                     leftIcon={<MdAssignmentTurnedIn />}
                                     _hover={{
                                         bg: "medical.600",
-                                        transform: "translateY(-2px)",
+                                        
                                         boxShadow: "lg"
                                     }}
                                     _active={{

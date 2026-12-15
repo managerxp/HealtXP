@@ -550,7 +550,7 @@ const EmergencyTriageList = () => {
                                     </Badge>
                                     <Badge
                                       colorScheme={getConditionColor(decision.investigations?.patient_condition?.stability)}
-                                      fontSize="xs"
+                                      fontSize="sm"
                                       px={2}
                                       py={0.5}
                                     >
@@ -563,14 +563,14 @@ const EmergencyTriageList = () => {
                                     {decision.presenting_complaint}
                                   </Text>
                                   {decision.clinical_findings && (
-                                    <Text fontSize="xs" color="gray.500" noOfLines={1} mt={1}>
+                                    <Text fontSize="sm" color="gray.500" noOfLines={1} mt={1}>
                                       Findings: {decision.clinical_findings}
                                     </Text>
                                   )}
                                 </Td>
                                 <Td>
                                   <VStack align="start" spacing={1}>
-                                    <Badge colorScheme="blue" fontSize="xs">
+                                    <Badge colorScheme="blue" fontSize="sm">
                                       {decision.arrival_mode}
                                     </Badge>
                                     <Text fontSize="sm" color="gray.600">

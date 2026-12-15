@@ -313,7 +313,7 @@ const ExpiryReport = () => {
         <Box p={6} bg="gray.50" minH="100vh">
             {/* Header */}
             <Box
-                bg="linear-gradient(135deg, #DC2626 0%, #F87171 100%)"
+                bg="var(--hx-danger)"
                 borderRadius="xl"
                 p={8}
                 mb={8}
@@ -361,14 +361,14 @@ const ExpiryReport = () => {
 
                     <HStack spacing={3}>
                         <Tooltip label="Print Report">
-                            <IconButton icon={<FiPrinter />} bg="white" color="#DC2626"
+                            <IconButton icon={<FiPrinter />} bg="white" color="#B91C1C"
                                 _hover={{ bg: "gray.100" }} size="lg" aria-label="Print" borderRadius="lg" />
                         </Tooltip>
                         <Tooltip label="Share Alerts">
-                            <IconButton icon={<FiShare2 />} bg="white" color="#DC2626"
+                            <IconButton icon={<FiShare2 />} bg="white" color="#B91C1C"
                                 _hover={{ bg: "gray.100" }} size="lg" aria-label="Share" borderRadius="lg" />
                         </Tooltip>
-                        <Button leftIcon={<FiDownload />} bg="white" color="#DC2626"
+                        <Button leftIcon={<FiDownload />} bg="white" color="#B91C1C"
                             _hover={{ bg: "gray.100" }} size="lg" onClick={exportReport}
                             borderRadius="lg" boxShadow="md">
                             Export Report
@@ -395,68 +395,68 @@ const ExpiryReport = () => {
 
             {/* Stats Cards */}
             <SimpleGrid columns={[1, 2, 3, 5]} spacing={6} mb={8}>
-                <Card bg="white" shadow="lg" borderRadius="xl" borderLeft="4px solid"
-                    borderColor="red.500" _hover={{ transform: "translateY(-4px)", shadow: "xl" }}
+                <Card bg="white" shadow="lg" borderRadius="xl" borderLeft="1px solid"
+                    borderColor="red.500" _hover={{ shadow: "xl" }}
                     transition="all 0.3s ease">
                     <CardBody>
                         <Flex align="center" justify="space-between">
                             <Stat>
                                 <StatLabel color="gray.600" fontSize="sm" fontWeight="medium">Expired Batches</StatLabel>
                                 <StatNumber fontSize="2xl" color="gray.800" fontWeight="bold">{summary.expired}</StatNumber>
-                                <StatHelpText color="red.500" fontSize="xs">Immediate action required</StatHelpText>
+                                <StatHelpText color="red.500" fontSize="sm">Immediate action required</StatHelpText>
                             </Stat>
                             <Box p={3} bg="red.50" borderRadius="lg" color="red.500"><FiXCircle size={22} /></Box>
                         </Flex>
                     </CardBody>
                 </Card>
 
-                <Card bg="white" shadow="lg" borderRadius="xl" borderLeft="4px solid"
-                    borderColor="orange.500" _hover={{ transform: "translateY(-4px)", shadow: "xl" }}
+                <Card bg="white" shadow="lg" borderRadius="xl" borderLeft="1px solid"
+                    borderColor="orange.500" _hover={{ shadow: "xl" }}
                     transition="all 0.3s ease">
                     <CardBody>
                         <Flex align="center" justify="space-between">
                             <Stat>
                                 <StatLabel color="gray.600" fontSize="sm" fontWeight="medium">Near Expiry</StatLabel>
                                 <StatNumber fontSize="2xl" color="gray.800" fontWeight="bold">{summary.near}</StatNumber>
-                                <StatHelpText color="orange.500" fontSize="xs">Within {filters.days} days</StatHelpText>
+                                <StatHelpText color="orange.500" fontSize="sm">Within {filters.days} days</StatHelpText>
                             </Stat>
                             <Box p={3} bg="orange.50" borderRadius="lg" color="orange.500"><FiAlertTriangle size={22} /></Box>
                         </Flex>
                     </CardBody>
                 </Card>
 
-                <Card bg="white" shadow="lg" borderRadius="xl" borderLeft="4px solid"
-                    borderColor="blue.500" _hover={{ transform: "translateY(-4px)", shadow: "xl" }}
+                <Card bg="white" shadow="lg" borderRadius="xl" borderLeft="1px solid"
+                    borderColor="blue.500" _hover={{ shadow: "xl" }}
                     transition="all 0.3s ease">
                     <CardBody>
                         <Flex align="center" justify="space-between">
                             <Stat>
                                 <StatLabel color="gray.600" fontSize="sm" fontWeight="medium">Total Batches</StatLabel>
                                 <StatNumber fontSize="2xl" color="gray.800" fontWeight="bold">{summary.total_batches}</StatNumber>
-                                <StatHelpText fontSize="xs">Monitored batches</StatHelpText>
+                                <StatHelpText fontSize="sm">Monitored batches</StatHelpText>
                             </Stat>
                             <Box p={3} bg="blue.50" borderRadius="lg" color="blue.500"><FiClock size={22} /></Box>
                         </Flex>
                     </CardBody>
                 </Card>
 
-                <Card bg="white" shadow="lg" borderRadius="xl" borderLeft="4px solid"
-                    borderColor="red.400" _hover={{ transform: "translateY(-4px)", shadow: "xl" }}
+                <Card bg="white" shadow="lg" borderRadius="xl" borderLeft="1px solid"
+                    borderColor="red.400" _hover={{ shadow: "xl" }}
                     transition="all 0.3s ease">
                     <CardBody>
                         <Flex align="center" justify="space-between">
                             <Stat>
                                 <StatLabel color="gray.600" fontSize="sm" fontWeight="medium">Urgent Expiry</StatLabel>
                                 <StatNumber fontSize="2xl" color="gray.800" fontWeight="bold">{summary.urgent_expiry}</StatNumber>
-                                <StatHelpText color="red.400" fontSize="xs">≤ 7 days remaining</StatHelpText>
+                                <StatHelpText color="red.400" fontSize="sm">≤ 7 days remaining</StatHelpText>
                             </Stat>
                             <Box p={3} bg="red.100" borderRadius="lg" color="red.400"><FiBell size={22} /></Box>
                         </Flex>
                     </CardBody>
                 </Card>
 
-                <Card bg="white" shadow="lg" borderRadius="xl" borderLeft="4px solid"
-                    borderColor="purple.500" _hover={{ transform: "translateY(-4px)", shadow: "xl" }}
+                <Card bg="white" shadow="lg" borderRadius="xl" borderLeft="1px solid"
+                    borderColor="purple.500" _hover={{ shadow: "xl" }}
                     transition="all 0.3s ease">
                     <CardBody>
                         <Flex align="center" justify="space-between">
@@ -465,7 +465,7 @@ const ExpiryReport = () => {
                                 <StatNumber fontSize="xl" color="gray.800" fontWeight="bold" noOfLines={1}>
                                     ₹{fmtNum(summary.total_value_at_risk)}
                                 </StatNumber>
-                                <StatHelpText color="purple.500" fontSize="xs">Total expiring value</StatHelpText>
+                                <StatHelpText color="purple.500" fontSize="sm">Total expiring value</StatHelpText>
                             </Stat>
                             <Box p={3} bg="purple.50" borderRadius="lg" color="purple.500"><FiTrendingDown size={22} /></Box>
                         </Flex>
@@ -491,18 +491,18 @@ const ExpiryReport = () => {
                                         <Text fontWeight="bold" fontSize="sm" color="red.800" noOfLines={1}>
                                             {batch.item_name}
                                         </Text>
-                                        <Text fontSize="xs" color="red.600" noOfLines={1}>
+                                        <Text fontSize="sm" color="red.600" noOfLines={1}>
                                             Batch: {batch.batch_no || "—"}
                                         </Text>
                                         <HStack spacing={2}>
-                                            <Badge colorScheme="red" fontSize="xs">
+                                            <Badge colorScheme="red" fontSize="sm">
                                                 {batch.days_left} days
                                             </Badge>
-                                            <Text fontSize="xs" color="gray.600">
+                                            <Text fontSize="sm" color="gray.600">
                                                 {formatDate(batch.expiry_date)}
                                             </Text>
                                         </HStack>
-                                        <Text fontSize="xs" color="red.700" fontWeight="medium">
+                                        <Text fontSize="sm" color="red.700" fontWeight="medium">
                                             Qty: {fmtNum(batch.current_qty)}
                                         </Text>
                                     </VStack>
@@ -589,7 +589,7 @@ const ExpiryReport = () => {
                                 Near Expiry (days)
                             </Text>
                             <InputGroup>
-                                <InputLeftElement><FiClock color="#718096" /></InputLeftElement>
+                                <InputLeftElement><FiClock color="#556072" /></InputLeftElement>
                                 <Input
                                     type="number"
                                     placeholder="Days threshold"
@@ -612,7 +612,7 @@ const ExpiryReport = () => {
                                 Search Batches
                             </Text>
                             <InputGroup>
-                                <InputLeftElement><FiSearch color="#718096" /></InputLeftElement>
+                                <InputLeftElement><FiSearch color="#556072" /></InputLeftElement>
                                 <Input
                                     placeholder="Search item / batch..."
                                     bg="white"
@@ -728,7 +728,7 @@ const ExpiryReport = () => {
                                                     <Center py={16}>
                                                         <VStack spacing={4}>
                                                             <Box p={4} bg="gray.100" borderRadius="full">
-                                                                <FiCheckCircle size={32} color="#718096" />
+                                                                <FiCheckCircle size={32} color="#556072" />
                                                             </Box>
                                                             <Text color="gray.600" fontSize="lg">
                                                                 No expiry batches found
@@ -764,7 +764,7 @@ const ExpiryReport = () => {
                                                                     {r.item_name}
                                                                 </Text>
                                                                 {r.specifications && typeof r.specifications === "object" && (
-                                                                    <Text fontSize="xs" color="gray.600" noOfLines={1}>
+                                                                    <Text fontSize="sm" color="gray.600" noOfLines={1}>
                                                                         {Object.values(r.specifications).filter(Boolean).join(" • ")}
                                                                     </Text>
                                                                 )}
@@ -783,7 +783,7 @@ const ExpiryReport = () => {
                                                                 <Text fontFamily="mono" fontWeight="500" fontSize="sm">
                                                                     {r.batch_no || "No Batch"}
                                                                 </Text>
-                                                                <Text fontSize="xs" color="gray.500">
+                                                                <Text fontSize="sm" color="gray.500">
                                                                     ID: {r.grn_item_id}
                                                                 </Text>
                                                             </VStack>
@@ -814,7 +814,7 @@ const ExpiryReport = () => {
                                                                 {fmtNum(r.current_qty, 2)}
                                                             </Text>
                                                             {r.stock_value != null && (
-                                                                <Text fontSize="xs" color="gray.500">
+                                                                <Text fontSize="sm" color="gray.500">
                                                                     ₹{fmtNum(r.stock_value)}
                                                                 </Text>
                                                             )}

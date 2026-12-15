@@ -354,14 +354,14 @@ const PreAuthorizationDashboard = () => {
               <Td>
                 <VStack align="start" spacing={0}>
                   <Text fontWeight="medium">{row.patient_name}</Text>
-                  <Text fontSize="xs" color={mutedColor}>
+                  <Text fontSize="sm" color={mutedColor}>
                     ID: {row.patient_id}
                   </Text>
                 </VStack>
               </Td>
               <Td>
                 <Text>{row.insurance_name}</Text>
-                <Text fontSize="xs" color={mutedColor}>
+                <Text fontSize="sm" color={mutedColor}>
                   {row.plan_name || 'Standard Plan'}
                 </Text>
               </Td>
@@ -373,7 +373,7 @@ const PreAuthorizationDashboard = () => {
                   <Text fontSize="sm">
                     {format(new Date(row.created_at), "dd MMM yyyy")}
                   </Text>
-                  <Text fontSize="xs" color={mutedColor}>
+                  <Text fontSize="sm" color={mutedColor}>
                     {format(new Date(row.created_at), "hh:mm a")}
                   </Text>
                 </VStack>
@@ -712,7 +712,7 @@ const PreAuthorizationDashboard = () => {
 
         {/* Confirmation Modal */}
         <Modal isOpen={isConfirmOpen} onClose={onConfirmClose} isCentered>
-          <ModalOverlay bg="blackAlpha.300" backdropFilter="blur(10px)" />
+          <ModalOverlay bg="blackAlpha.300" />
           <ModalContent borderRadius="xl">
             <ModalHeader borderBottomWidth="1px" borderColor={borderColor}>
               <HStack spacing={2}>

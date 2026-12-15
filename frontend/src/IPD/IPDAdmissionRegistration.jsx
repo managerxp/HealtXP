@@ -40,6 +40,8 @@ import {
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import axios from "axios";
 import { useAuth } from "../context/AuthContext";
+import SplitPayment, { splitIsValid, splitPayload } from "../components/hims/SplitPayment";
+import { autoPrintDeposit } from "../utils/printing";
 
 const BaseUrl = import.meta.env.VITE_API_URL;
 
@@ -71,6 +73,7 @@ const IPDAdmissionRegistration = () => {
   const [selectedBedId, setSelectedBedId] = useState("");
 
   // ── Step 4: Admission Form State ──
+  const [depositSplit, setDepositSplit] = useState(null);
   const [formData, setFormData] = useState({
     admission_type: "Planned Admission",
     doctor_id: "",
@@ -224,6 +227,11 @@ const IPDAdmissionRegistration = () => {
       return;
     }
 
+    if (Number(formData.initial_deposit) > 0 && !splitIsValid(depositSplit, Number(formData.initial_deposit))) {
+      toast({ title: "Split deposit does not match", description: `The methods must add up to ₹${Number(formData.initial_deposit).toFixed(2)}.`, status: "warning" });
+      return;
+    }
+
     try {
       setSubmitting(true);
       const payload = {
@@ -239,12 +247,14 @@ const IPDAdmissionRegistration = () => {
         notes: formData.notes,
         initial_deposit: formData.initial_deposit ? parseFloat(formData.initial_deposit) : 0,
         payment_mode: formData.payment_mode,
+        ...(depositSplit && Number(formData.initial_deposit) > 0 ? { payments: splitPayload(depositSplit) } : {}),
         payment_reference: formData.payment_reference,
       };
 
       const res = await axios.post(`${BaseUrl}/ipd/admission`, payload);
 
       if (res.data?.success) {
+        if (payload.initial_deposit > 0) autoPrintDeposit(res.data.data?.admission?.admission_id, payload.payments || [{ mode: payload.payment_mode }]).catch((e) => toast({ title: `Deposit receipt not printed: ${e.message}`, status: "warning", duration: 6000, isClosable: true }));
         toast({
           title: "Patient Admitted Successfully!",
           description: `Admission #${res.data.data?.admission?.admission_number} created with Bed allocated.`,
@@ -287,7 +297,7 @@ const IPDAdmissionRegistration = () => {
               to="/ipd/patients"
               size="xs"
               variant="ghost"
-              leftIcon={<FaArrowLeft fontSize="10px" />}
+              leftIcon={<FaArrowLeft fontSize="13px" />}
               color="#5f6b7a"
             >
               Back
@@ -296,7 +306,7 @@ const IPDAdmissionRegistration = () => {
               Inpatient Admission & Bed Allocation
             </Heading>
           </HStack>
-          <Text fontSize="12.5px" color="#969696">
+          <Text fontSize="14px" color="var(--hx-muted)">
             Search an existing patient, specify clinical admission reason, and assign an available bed
           </Text>
         </Box>
@@ -307,7 +317,7 @@ const IPDAdmissionRegistration = () => {
           {/* ── LEFT COLUMN: PATIENT SELECTION & ADMISSION DETAILS (7 COLS) ── */}
           <Box gridColumn={{ base: "span 1", lg: "span 7" }}>
             {/* CARD 1: PATIENT SEARCH */}
-            <Box bg="white" p="16px" borderRadius="10px" border="1px solid #EFEFEF" shadow="xs" mb="16px">
+            <Box bg="white" p="16px" borderRadius="8px" border="1px solid var(--hx-line-soft)" shadow="xs" mb="16px">
               <HStack spacing="8px" mb="12px">
                 <Icon as={FaUserInjured} color="#111111" boxSize="15px" />
                 <Text fontSize="13px" fontWeight="700" color="#161616">
@@ -318,7 +328,7 @@ const IPDAdmissionRegistration = () => {
               <Box position="relative">
                 <InputGroup size="sm">
                   <InputLeftElement pointerEvents="none">
-                    <FaSearch color="#969696" fontSize="11px" />
+                    <FaSearch color="var(--hx-muted)" fontSize="13px" />
                   </InputLeftElement>
                   <Input
                     placeholder="Search by Patient Name, UMR #, Phone, or Patient ID..."
@@ -327,7 +337,7 @@ const IPDAdmissionRegistration = () => {
                     borderRadius="6px"
                     borderColor="#EFEFEF"
                     bg="#fcfdfe"
-                    fontSize="12px"
+                    fontSize="13px"
                     _focus={{ borderColor: "#111111" }}
                   />
                 </InputGroup>
@@ -365,15 +375,15 @@ const IPDAdmissionRegistration = () => {
                         <HStack spacing="10px">
                           <Avatar size="xs" name={`${p.first_name} ${p.last_name}`} />
                           <Box>
-                            <Text fontSize="12.5px" fontWeight="600" color="#161616">
+                            <Text fontSize="14px" fontWeight="600" color="var(--hx-ink)">
                               {p.first_name} {p.last_name}
                             </Text>
-                            <Text fontSize="10.5px" color="#969696">
-                              UMR: {p.umr_no || "N/A"} · {p.gender || "Gender"} · Age: {p.age || "N/A"}
+                            <Text fontSize="13px" color="var(--hx-muted)">
+                              UMR: {p.umr_no || "N/A"}, {p.gender || "Gender"}, Age: {p.age || "N/A"}
                             </Text>
                           </Box>
                         </HStack>
-                        <Badge colorScheme="blue" fontSize="10px">Select</Badge>
+                        <Badge colorScheme="blue" fontSize="13px">Select</Badge>
                       </Flex>
                     ))}
                   </Box>
@@ -390,8 +400,8 @@ const IPDAdmissionRegistration = () => {
                         <Text fontSize="14px" fontWeight="700" color="#1e40af">
                           {selectedPatient.first_name} {selectedPatient.last_name}
                         </Text>
-                        <Text fontSize="11px" color="#475569">
-                          UMR: {selectedPatient.umr_no || "N/A"} · ID: #{selectedPatient.patient_id}
+                        <Text fontSize="13px" color="var(--hx-ink-2)">
+                          UMR: {selectedPatient.umr_no || "N/A"}, ID: #{selectedPatient.patient_id}
                         </Text>
                       </Box>
                     </HStack>
@@ -407,40 +417,40 @@ const IPDAdmissionRegistration = () => {
 
                   <SimpleGrid columns={{ base: 2, sm: 4 }} spacing="8px" pt="6px" borderTop="1px dashed #bfdbfe">
                     <Box>
-                      <Text fontSize="9.5px" color="#969696" textTransform="uppercase">Gender / Age</Text>
-                      <Text fontSize="11.5px" fontWeight="600" color="#161616">
+                      <Text fontSize="13px" color="var(--hx-muted)">Gender / Age</Text>
+                      <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                         {selectedPatient.gender || "—"} / {selectedPatient.age ? `${selectedPatient.age} yrs` : "—"}
                       </Text>
                     </Box>
                     <Box>
-                      <Text fontSize="9.5px" color="#969696" textTransform="uppercase">Blood Group</Text>
-                      <Text fontSize="11.5px" fontWeight="600" color="#161616">
+                      <Text fontSize="13px" color="var(--hx-muted)">Blood Group</Text>
+                      <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                         {selectedPatient.blood_group || "—"}
                       </Text>
                     </Box>
                     <Box>
-                      <Text fontSize="9.5px" color="#969696" textTransform="uppercase">Phone</Text>
-                      <Text fontSize="11.5px" fontWeight="600" color="#161616">
+                      <Text fontSize="13px" color="var(--hx-muted)">Phone</Text>
+                      <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                         {selectedPatient.phone_number || selectedPatient.attender_ph_no || "—"}
                       </Text>
                     </Box>
                     <Box>
-                      <Text fontSize="9.5px" color="#969696" textTransform="uppercase">Allergies</Text>
-                      <Text fontSize="11.5px" fontWeight="600" color={selectedPatient.allergies ? "#dc2626" : "#969696"}>
+                      <Text fontSize="13px" color="var(--hx-muted)">Allergies</Text>
+                      <Text fontSize="13px" fontWeight="600" color={selectedPatient.allergies ? "var(--hx-danger)" : "var(--hx-muted)"}>
                         {selectedPatient.allergies || "None reported"}
                       </Text>
                     </Box>
                   </SimpleGrid>
                 </Box>
               ) : (
-                <Text fontSize="11.5px" color="#94a3b8" mt="10px" fontStyle="italic">
+                <Text fontSize="13px" color="var(--hx-muted)" mt="10px" fontStyle="italic">
                   * Search an existing patient to proceed with admission. No patient will be duplicated.
                 </Text>
               )}
             </Box>
 
             {/* CARD 2: ADMISSION DETAILS */}
-            <Box bg="white" p="16px" borderRadius="10px" border="1px solid #EFEFEF" shadow="xs">
+            <Box bg="white" p="16px" borderRadius="8px" border="1px solid var(--hx-line-soft)" shadow="xs">
               <HStack spacing="8px" mb="12px">
                 <Icon as={FaStethoscope} color="#111111" boxSize="15px" />
                 <Text fontSize="13px" fontWeight="700" color="#161616">
@@ -450,11 +460,11 @@ const IPDAdmissionRegistration = () => {
 
               <SimpleGrid columns={{ base: 1, sm: 2 }} spacing="12px" mb="12px">
                 <FormControl isRequired>
-                  <FormLabel fontSize="11.5px" color="#475569" mb="4px">Admission Type</FormLabel>
+                  <FormLabel fontSize="13px" color="var(--hx-ink-2)" mb="4px">Admission Type</FormLabel>
                   <Select
                     size="sm"
                     borderRadius="6px"
-                    fontSize="12px"
+                    fontSize="13px"
                     value={formData.admission_type}
                     onChange={(e) => setFormData({ ...formData, admission_type: e.target.value })}
                   >
@@ -467,23 +477,23 @@ const IPDAdmissionRegistration = () => {
                 </FormControl>
 
                 <FormControl>
-                  <FormLabel fontSize="11.5px" color="#475569" mb="4px">Admission Date & Time</FormLabel>
+                  <FormLabel fontSize="13px" color="var(--hx-ink-2)" mb="4px">Admission Date & Time</FormLabel>
                   <Input
                     type="datetime-local"
                     size="sm"
                     borderRadius="6px"
-                    fontSize="12px"
+                    fontSize="13px"
                     value={formData.admission_time}
                     onChange={(e) => setFormData({ ...formData, admission_time: e.target.value })}
                   />
                 </FormControl>
 
                 <FormControl>
-                  <FormLabel fontSize="11.5px" color="#475569" mb="4px">Admitting Consultant Doctor</FormLabel>
+                  <FormLabel fontSize="13px" color="var(--hx-ink-2)" mb="4px">Admitting Consultant Doctor</FormLabel>
                   <Select
                     size="sm"
                     borderRadius="6px"
-                    fontSize="12px"
+                    fontSize="13px"
                     placeholder="Select Doctor"
                     value={formData.doctor_id}
                     onChange={(e) => setFormData({ ...formData, doctor_id: e.target.value })}
@@ -497,11 +507,11 @@ const IPDAdmissionRegistration = () => {
                 </FormControl>
 
                 <FormControl>
-                  <FormLabel fontSize="11.5px" color="#475569" mb="4px">Hospital Department</FormLabel>
+                  <FormLabel fontSize="13px" color="var(--hx-ink-2)" mb="4px">Hospital Department</FormLabel>
                   <Select
                     size="sm"
                     borderRadius="6px"
-                    fontSize="12px"
+                    fontSize="13px"
                     placeholder="Select Department"
                     value={formData.department_id}
                     onChange={(e) => setFormData({ ...formData, department_id: e.target.value })}
@@ -516,11 +526,11 @@ const IPDAdmissionRegistration = () => {
               </SimpleGrid>
 
               <FormControl mb="12px">
-                <FormLabel fontSize="11.5px" color="#475569" mb="4px">Provisional Diagnosis</FormLabel>
+                <FormLabel fontSize="13px" color="var(--hx-ink-2)" mb="4px">Provisional Diagnosis</FormLabel>
                 <Input
                   size="sm"
                   borderRadius="6px"
-                  fontSize="12px"
+                  fontSize="13px"
                   placeholder="e.g. Acute appendicitis, Pneumonia, Febrile illness..."
                   value={formData.diagnosis}
                   onChange={(e) => setFormData({ ...formData, diagnosis: e.target.value })}
@@ -528,12 +538,12 @@ const IPDAdmissionRegistration = () => {
               </FormControl>
 
               <FormControl mb="12px">
-                <FormLabel fontSize="11.5px" color="#475569" mb="4px">Admission Reason / Chief Complaints</FormLabel>
+                <FormLabel fontSize="13px" color="var(--hx-ink-2)" mb="4px">Admission Reason / Chief Complaints</FormLabel>
                 <Textarea
                   size="sm"
                   rows={2}
                   borderRadius="6px"
-                  fontSize="12px"
+                  fontSize="13px"
                   placeholder="Clinical history, reason for admission, presenting symptoms..."
                   value={formData.admission_reason}
                   onChange={(e) => setFormData({ ...formData, admission_reason: e.target.value })}
@@ -541,11 +551,11 @@ const IPDAdmissionRegistration = () => {
               </FormControl>
 
               <FormControl>
-                <FormLabel fontSize="11.5px" color="#475569" mb="4px">Administrative Notes</FormLabel>
+                <FormLabel fontSize="13px" color="var(--hx-ink-2)" mb="4px">Administrative Notes</FormLabel>
                 <Input
                   size="sm"
                   borderRadius="6px"
-                  fontSize="12px"
+                  fontSize="13px"
                   placeholder="Special instructions, attender notes, insurance notes..."
                   value={formData.notes}
                   onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
@@ -557,7 +567,7 @@ const IPDAdmissionRegistration = () => {
           {/* ── RIGHT COLUMN: LOCATION & BED HIERARCHY + DEPOSIT (5 COLS) ── */}
           <Box gridColumn={{ base: "span 1", lg: "span 5" }}>
             {/* CARD 3: DEPENDENT BED SELECTION */}
-            <Box bg="white" p="16px" borderRadius="10px" border="1px solid #EFEFEF" shadow="xs" mb="16px">
+            <Box bg="white" p="16px" borderRadius="8px" border="1px solid var(--hx-line-soft)" shadow="xs" mb="16px">
               <HStack spacing="8px" mb="12px">
                 <Icon as={FaBed} color="#111111" boxSize="15px" />
                 <Text fontSize="13px" fontWeight="700" color="#161616">
@@ -568,11 +578,11 @@ const IPDAdmissionRegistration = () => {
               <VStack spacing="10px" align="stretch">
                 {/* 1. Building */}
                 <FormControl isRequired>
-                  <FormLabel fontSize="11px" color="#475569" mb="2px">1. Building</FormLabel>
+                  <FormLabel fontSize="13px" color="var(--hx-ink-2)" mb="2px">1. Building</FormLabel>
                   <Select
                     size="sm"
                     borderRadius="6px"
-                    fontSize="12px"
+                    fontSize="13px"
                     placeholder="Select Building"
                     value={selectedBuildingId}
                     onChange={(e) => {
@@ -593,11 +603,11 @@ const IPDAdmissionRegistration = () => {
 
                 {/* 2. Floor */}
                 <FormControl isRequired isDisabled={!selectedBuildingId}>
-                  <FormLabel fontSize="11px" color="#475569" mb="2px">2. Floor</FormLabel>
+                  <FormLabel fontSize="13px" color="var(--hx-ink-2)" mb="2px">2. Floor</FormLabel>
                   <Select
                     size="sm"
                     borderRadius="6px"
-                    fontSize="12px"
+                    fontSize="13px"
                     placeholder="Select Floor"
                     value={selectedFloorId}
                     onChange={(e) => {
@@ -617,11 +627,11 @@ const IPDAdmissionRegistration = () => {
 
                 {/* 3. Ward */}
                 <FormControl isRequired isDisabled={!selectedFloorId}>
-                  <FormLabel fontSize="11px" color="#475569" mb="2px">3. Ward</FormLabel>
+                  <FormLabel fontSize="13px" color="var(--hx-ink-2)" mb="2px">3. Ward</FormLabel>
                   <Select
                     size="sm"
                     borderRadius="6px"
-                    fontSize="12px"
+                    fontSize="13px"
                     placeholder="Select Ward"
                     value={selectedWardCode}
                     onChange={(e) => {
@@ -640,11 +650,11 @@ const IPDAdmissionRegistration = () => {
 
                 {/* 4. Room (Optional) */}
                 <FormControl isDisabled={!selectedWardCode}>
-                  <FormLabel fontSize="11px" color="#475569" mb="2px">4. Room (Optional)</FormLabel>
+                  <FormLabel fontSize="13px" color="var(--hx-ink-2)" mb="2px">4. Room (Optional)</FormLabel>
                   <Select
                     size="sm"
                     borderRadius="6px"
-                    fontSize="12px"
+                    fontSize="13px"
                     placeholder="All Rooms in Ward"
                     value={selectedRoomCode}
                     onChange={(e) => {
@@ -654,7 +664,7 @@ const IPDAdmissionRegistration = () => {
                   >
                     {availableRooms.map((rm) => (
                       <option key={rm.room_code} value={rm.room_code}>
-                        {rm.room_name} · {rm.room_type || "Standard"}
+                        {rm.room_name}, {rm.room_type || "Standard"}
                       </option>
                     ))}
                   </Select>
@@ -662,7 +672,7 @@ const IPDAdmissionRegistration = () => {
 
                 {/* 5. Available Bed Selection */}
                 <FormControl isRequired isDisabled={!selectedWardCode}>
-                  <FormLabel fontSize="11px" color="#475569" mb="4px">
+                  <FormLabel fontSize="13px" color="var(--hx-ink-2)" mb="4px">
                     5. Select Available Bed ({availableBeds.length} Available)
                   </FormLabel>
                   {availableBeds.length > 0 ? (
@@ -683,14 +693,14 @@ const IPDAdmissionRegistration = () => {
                             _hover={{ borderColor: "#111111", shadow: "xs" }}
                           >
                             <Flex justify="space-between" align="center">
-                              <Text fontSize="12px" fontWeight="700" color={isSelected ? "#111111" : "#161616"}>
+                              <Text fontSize="13px" fontWeight="700" color={isSelected ? "var(--hx-ink)" : "var(--hx-ink)"}>
                                 Bed {b.bed_number}
                               </Text>
-                              <Badge colorScheme={isSelected ? "blue" : "green"} fontSize="9px">
+                              <Badge colorScheme={isSelected ? "blue" : "green"} fontSize="13px">
                                 {isSelected ? "Selected" : "Available"}
                               </Badge>
                             </Flex>
-                            <Text fontSize="10px" color="#969696" mt="2px">
+                            <Text fontSize="13px" color="var(--hx-muted)" mt="2px">
                               Type: {b.bed_type || "General"}
                             </Text>
                           </Box>
@@ -699,7 +709,7 @@ const IPDAdmissionRegistration = () => {
                     </SimpleGrid>
                   ) : (
                     <Box p="10px" borderRadius="6px" bg="#F1F1F1" border="1px dashed #cbd5e1" textAlign="center">
-                      <Text fontSize="11px" color="#94a3b8">
+                      <Text fontSize="13px" color="var(--hx-muted)">
                         {selectedWardCode ? "No available beds found in this selection." : "Select Ward to view available beds."}
                       </Text>
                     </Box>
@@ -709,7 +719,7 @@ const IPDAdmissionRegistration = () => {
             </Box>
 
             {/* CARD 4: INITIAL ADMISSION DEPOSIT (EXISTING BILLING INTEGRATION) */}
-            <Box bg="white" p="16px" borderRadius="10px" border="1px solid #EFEFEF" shadow="xs" mb="16px">
+            <Box bg="white" p="16px" borderRadius="8px" border="1px solid var(--hx-line-soft)" shadow="xs" mb="16px">
               <HStack spacing="8px" mb="12px">
                 <Icon as={FaMoneyBillWave} color="#15803d" boxSize="15px" />
                 <Text fontSize="13px" fontWeight="700" color="#161616">
@@ -719,12 +729,12 @@ const IPDAdmissionRegistration = () => {
 
               <SimpleGrid columns={2} spacing="10px" mb="10px">
                 <FormControl>
-                  <FormLabel fontSize="11px" color="#475569" mb="2px">Deposit Amount (₹)</FormLabel>
+                  <FormLabel fontSize="13px" color="var(--hx-ink-2)" mb="2px">Deposit Amount (₹)</FormLabel>
                   <Input
                     type="number"
                     size="sm"
                     borderRadius="6px"
-                    fontSize="12px"
+                    fontSize="13px"
                     placeholder="0.00"
                     value={formData.initial_deposit}
                     onChange={(e) => setFormData({ ...formData, initial_deposit: e.target.value })}
@@ -732,11 +742,11 @@ const IPDAdmissionRegistration = () => {
                 </FormControl>
 
                 <FormControl>
-                  <FormLabel fontSize="11px" color="#475569" mb="2px">Payment Mode</FormLabel>
+                  <FormLabel fontSize="13px" color="var(--hx-ink-2)" mb="2px">Payment Mode</FormLabel>
                   <Select
                     size="sm"
                     borderRadius="6px"
-                    fontSize="12px"
+                    fontSize="13px"
                     value={formData.payment_mode}
                     onChange={(e) => setFormData({ ...formData, payment_mode: e.target.value })}
                   >
@@ -748,21 +758,26 @@ const IPDAdmissionRegistration = () => {
                   </Select>
                 </FormControl>
               </SimpleGrid>
+              {Number(formData.initial_deposit) > 0 && (
+                <Box mb="10px">
+                  <SplitPayment total={Number(formData.initial_deposit)} mode={formData.payment_mode} value={depositSplit} onChange={setDepositSplit} />
+                </Box>
+              )}
 
               {formData.initial_deposit > 0 && (
                 <FormControl mb="10px">
-                  <FormLabel fontSize="11px" color="#475569" mb="2px">Transaction Reference / UTR</FormLabel>
+                  <FormLabel fontSize="13px" color="var(--hx-ink-2)" mb="2px">Transaction Reference / UTR</FormLabel>
                   <Input
                     size="sm"
                     borderRadius="6px"
-                    fontSize="12px"
+                    fontSize="13px"
                     placeholder="e.g. Card Auth Code / UPI Ref #..."
                     value={formData.payment_reference}
                     onChange={(e) => setFormData({ ...formData, payment_reference: e.target.value })}
                   />
                 </FormControl>
               )}
-              <Text fontSize="10.5px" color="#969696">
+              <Text fontSize="13px" color="var(--hx-muted)">
                 * Deposits are stored in existing HIMS <code>advance_payments</code> and credited against the patient's interim and final hospital bill.
               </Text>
             </Box>

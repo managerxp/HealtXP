@@ -209,7 +209,7 @@ const HouseKeepingAllocation = () => {
                         <Avatar size="sm" name={employee.name} bg="blue.500" />
                         <Box>
                           <Text fontWeight="medium">{employee.name}</Text>
-                          <Text fontSize="xs" color="gray.500">
+                          <Text fontSize="sm" color="gray.500">
                             Updated {employee.lastUpdate}
                           </Text>
                         </Box>

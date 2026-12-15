@@ -1,0 +1,118 @@
+// Builds docs/user-manual (HTML + PDF) from live screenshots of the test hospital. Saves are blocked.
+// Run with the backend (6100) and built frontend (5174) up:  node user-manual.mjs
+import { chromium } from "playwright-core";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+
+const APP = "http://localhost:5174", API = "http://localhost:6100";
+const OUT = new URL("../../docs/user-manual/", import.meta.url);
+mkdirSync(new URL("img/", OUT), { recursive: true });
+const [email, password] = readFileSync(new URL("../../backend/tests/e2e/results/dev-login.txt", import.meta.url), "utf8").trim().split(/\r?\n/);
+const login = await fetch(`${API}/api/auth/login`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password }) }).then((r) => r.json());
+
+const browser = await chromium.launch({ channel: "msedge", headless: true });
+async function open(signedIn) {
+  const ctx = await browser.newContext({ viewport: { width: 1366, height: 800 } });
+  await ctx.addInitScript((t) => { try { if (t) localStorage.setItem("token", t); localStorage.setItem("hx_nav", "expanded"); } catch {} }, signedIn ? login.token : null);
+  await ctx.route(`${API}/**`, (r) => (["GET", "OPTIONS"].includes(r.request().method()) ? r.continue() : r.abort()));
+  return ctx.newPage();
+}
+const missed = [];
+async function shot(page, file, path, act) {
+  try {
+    if (path) await page.goto(APP + path, { waitUntil: "load" });
+    await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
+    await page.waitForFunction(() => !/Loading( dashboard)?\.\.\./.test(document.body.innerText), null, { timeout: 45000 });
+    await page.waitForFunction(() => ![...document.querySelectorAll(".chakra-spinner")].some((e) => e.offsetParent), null, { timeout: 60000 });
+    await page.waitForTimeout(2500);
+    if (act) { await act(page); await page.waitForTimeout(800); }
+    await page.screenshot({ path: new URL(`img/${file}.png`, OUT).pathname.replace(/^\/(\w:)/, "$1") });
+    return `img/${file}.png`;
+  } catch (e) { missed.push(`${file}: ${e.message.split("\n")[0]}`); return null; }
+}
+
+const guest = await open(false), user = await open(true);
+const chapters = [];
+const chapter = (title, who, intro) => chapters.push({ title, who, intro, steps: [] });
+const step = async (page, file, path, title, lines, act) => chapters.at(-1).steps.push({ title, lines, img: await shot(page, file, path, act) });
+
+chapter("Getting started", "Everyone", "How to sign in and find your way around.");
+await step(guest, "01-signin", "/login", "Sign in", ["Open HealthXP and choose Sign In.", "Type your work email and password, then press Sign in to workspace.", "Forgot your password? Use the link above the password box."]);
+await step(user, "02-home", "/dashboard", "Your dashboard", ["The left bar lists every module by name.", "The large cards are the daily jobs: register a patient, book an appointment, open the patient list.", "Press Ctrl K (or click the search box) to jump to any page."]);
+await step(user, "03-minimise", "/dashboard", "Make the side bar smaller", ["Press Minimise at the bottom of the side bar to keep only the icons. Press it again to bring the names back.", "Dark mode / Light mode is just below it. Both choices are remembered on this computer."], (p) => p.getByRole("button", { name: "Minimise sidebar" }).click());
+await user.getByRole("button", { name: "Expand sidebar" }).click().catch(() => {});
+
+chapter("1. Register a patient", "Front desk", "Do this once, the first time a patient visits. The patient gets a UMR number that follows them everywhere.");
+await step(user, "10-register", "/add-patient/basic", "Basic details", ["Choose Primary Profile, or Family Member if they belong to someone already registered.", "Fill name, date of birth, gender and phone. Fields are saved as you move to the next step."], async (p) => {
+  await p.getByPlaceholder("e.g. Rohan").fill("Test");
+  await p.getByPlaceholder("e.g. Pillai").fill("Patient");
+});
+await step(user, "11-contact", "/add-patient/contact", "Contact, address, ID and medical details", ["Continue through the 5 steps: Basic, Contact, Address, Identification, Medical.", "On the last step, save. The UMR number is shown: write it on the patient's file."]);
+await step(user, "12-patients", "/patients", "Find a registered patient", ["Open Patients and type the name, phone or UMR number."]);
+
+chapter("2. Book an appointment or check in", "Front desk", "Book ahead with a doctor, or check in a walk-in patient for today.");
+await step(user, "20-appointments", "/appointments", "Appointments", ["Search, filter by status or date, and see every booking.", "To book, choose the patient, the doctor, then a free time slot. A slot can be booked only once."]);
+await step(user, "21-checkin", "/opd-checkin", "OPD check-in", ["Find the patient, pick the doctor and write the main complaint.", "Saving creates today's visit and a token for the queue."]);
+
+chapter("3. Vitals, consultation and prescription", "Nurse and doctor", "The nurse records vitals; the doctor sees them during the consultation.");
+await step(user, "30-vitals", "/opd-vitals", "Record vitals (nurse)", ["Pick the waiting patient and enter the vitals your hospital uses.", "Save; the doctor sees exactly what was recorded."]);
+await step(user, "31-consult", "/opd-consultation", "Consult (doctor)", ["Open the patient from your queue.", "Write complaints and diagnosis, add medicines with dose, days and food timing, and add lab tests.", "Lab tests the lab offers become lab orders automatically; priced tests go onto the visit's bill."]);
+
+chapter("4. Laboratory", "Lab staff", "The tube label is linked to the patient when the sample is collected, not when the label is printed.");
+await step(user, "40-labels", "/lab-labels", "Print tube labels", ["Create labels by container type and print them. Each has its own number, a QR code and a barcode.", "Stick the label along the length of the tube, so the barcode lines go around it.", "A printed label belongs to no patient yet."]);
+await step(user, "41-collect", "/sample-collection", "Collect the sample", ["Open the patient's test order.", "Stick a label on the tube, press Collect on the order, then press Scan and point at the barcode.", "That links the label to the patient, visit and test. The label cannot be used again.", "Check the name and UMR on screen against the patient before saving."]);
+await step(user, "41b-scan", "/sample-collection", "Scan the tube label", ["On the collection form press Scan.", "Phone on a secure (https) address: point the camera at the barcode.", "Otherwise press Take or choose a photo and photograph the barcode, close and in good light.", "A USB or Bluetooth scanner also works: click the label box and scan.", "If a QR code will not read, scan the barcode or type the number printed on the label."], async (p) => {
+  await p.getByRole("button", { name: "Collect" }).first().click();
+  await p.getByRole("button", { name: "Scan", exact: true }).click();
+});
+await step(user, "42-result", "/add-test-result-entry", "Enter results", ["Collected samples are listed here. Press Enter Results on the test.", "Type each value, then save for verification."], (p) => p.getByText("Lab Test Management").waitFor({ timeout: 20000 }).catch(async (e) => { throw new Error(p.url() + " | " + (await p.locator("main").innerText()).replace(/\s+/g, " ").slice(0, 120)); }));
+await step(user, "43-reports", "/lab-reports", "Reports", ["View and print finished reports."]);
+
+chapter("5. Billing", "Billing desk", "Make a bill and take the money on one screen.");
+await step(user, "50-billing", "/billing", "Bills", ["Unpaid and paid bills are on two tabs. Search by invoice number, patient or UMR.", "Press Create Invoice to start a new bill."]);
+await step(user, "51-newbill", null, "Find the patient", ["Type a name, UMR or phone and tap the patient."], (p) => p.getByRole("button", { name: "Create Invoice" }).first().click());
+await step(user, "52-charge", null, "Add services and charge", ["Search a service and tap it. Tap again, or use + and −, to change the quantity.", "Choose a discount if there is one, choose Cash, UPI or Card, and press Charge.", "Split across methods takes part cash, part UPI.", "Not paying now? Press Save unpaid, collect later."], async (p) => {
+  const dialog = p.getByRole("dialog");
+  await dialog.getByLabel("Find patient").waitFor();
+  await dialog.locator('button:has-text("UMR")').first().click();
+  await dialog.getByLabel("Find service").waitFor();
+  await dialog.locator('button:has-text("₹")').first().click();
+});
+
+for (const [title, who, intro, steps] of [["Pharmacy","Pharmacist","Give medicines and take payment.",[["70-dispense","/pharmacy/dispense","Dispense and charge",["Choose your store.","Pick the doctor's prescription, or Direct / Walk-in Sale.","Press Add on a medicine, or scan its barcode to find it.","Choose the payment mode and press Charge."]],["71-prescriptions","/pharmacy/prescriptions","Prescriptions waiting",["See prescriptions sent by doctors."]],["72-stock","/pharmacy/stock","Stock",["Check quantity, batch and expiry date."]],["73-returns","/pharmacy/returns","Returns",["Take back medicines a patient returns."]],["74-reports","/pharmacy/reports","Pharmacy reports",["Review dispensing and sales."]]]],["Inpatients","Nurse, doctor, front desk","Admit a patient, care for them on the ward and discharge them.",[["80-ipd","/ipd/dashboard","Inpatient overview",["See who is admitted."]],["81-admit","/ipd/admission","Admit a patient",["Choose the patient, doctor, ward and bed, then save."]],["82-beds","/ipd/bed-chart","Bed chart",["See which beds are free or occupied."]],["83-nursing","/ipd/nursing-rounds","Nursing rounds",["Record observations for each admitted patient."]],["84-doctor","/ipd/doctor-rounds","Doctor rounds",["Record the doctor's notes and orders."]],["85-discharge","/ipd/discharge-summary","Discharge",["Write the discharge summary, get clearance, then release the bed."]]]],["Insurance and accounts","Billing and accounts staff","Insurance companies, claims and the books.",[["90-insurers","/insurance-company-master","Insurance companies",["Add the insurers your hospital works with."]],["91-claims","/claims","Claims",["Raise and follow up claims."]],["92-finance","/finance/dashboard","Finance",["See income, payables and receivables."]],["93-vouchers","/finance/vouchers","Vouchers",["Enter payments and journal entries."]]]],["Staff","Administrator, HR","Employees, shifts, leave and pay.",[["A0-employees","/employees","Employees",["Add staff and set what each role can do."]],["A1-shifts","/assign-shift","Shifts",["Assign shifts to staff."]],["A2-leave","/leave-apply","Leave",["Apply for leave; an approver accepts or rejects it."]],["A3-payroll","/payroll","Payroll",["Prepare salaries."]]]],["Setting up the hospital","Administrator","Do this once before the first patient.",[["B0-dept","/add-department","1. Departments",["Add each department."]],["B1-doctor","/add-employee","2. Doctors and staff",["Add each person with their role and department."]],["B2-slots","/add-doctor-availability","3. Doctor time slots",["Set when each doctor takes appointments."]],["B3-building","/building-master","4. Buildings, wards, rooms and beds",["Add buildings first, then wards, rooms and beds."]],["B4-services","/services","5. Services and prices",["Add what you charge for. These appear on the billing screen."]],["B5-lab","/lab-data","6. Lab tests",["Add the tests your lab offers, with their parameters."]]]]]) {
+  chapter(title, who, intro);
+  for (const [file, path, name, lines] of steps) await step(user, file, path, name, lines);
+}
+chapter("Adding a medicine", "Pharmacist, administrator", "Look the medicine up in RxNorm so the generic name, strength and form are filled for you.");
+// the test hospital has no drug category yet, so stand-ins fill the two lists (read only, nothing is saved)
+const cors = { "access-control-allow-origin": APP, "access-control-allow-credentials": "true" };
+await user.route(/items-subCategory-master\/drugs/, (r) => r.fulfill({ json: { success: true, data: [{ subcategory_id: 1, subcategory_name: "Medicines" }] }, headers: cors }));
+await user.route(/items-master\?subcategory_id/, (r) => r.fulfill({ json: { success: true, data: [{ item_id: 1, item_name: "Paracetamol", item_code: "MED-PCM" }] }, headers: cors }));
+await step(user, "C0-drug", "/drug-master", "Add a medicine", ["Open Drug Master, choose the category and the item, then press Add.", "Type the generic name in Look up medicine, e.g. paracetamol 500, and tap the right line.", "RxNorm is a US list: check the boxes. Indian brand names are often not in it, so type those yourself.", "Fill brand and manufacturer, then save."], async (p) => {
+  await p.locator("select").nth(0).selectOption({ index: 1 });
+  await p.locator("select").nth(1).selectOption({ index: 1 });
+  await p.getByRole("button", { name: /add.*drug/i }).first().click();
+  const dialog = p.getByRole("dialog");
+  await dialog.getByPlaceholder("Type a generic name, e.g. paracetamol 500").fill("paracetamol 500");
+  await dialog.getByRole("button", { name: "Paracetamol, 500 mg, Oral Tablet" }).waitFor({ timeout: 30000 });
+});
+chapter("Patient portal", "Patients", "Patients see their own lab reports and appointments on their phone. Staff only need to tell them the address.");
+await step(guest, "D0-portal-login", "/patient-login?h=1", "Patient sign-in", ["Give the patient your hospital's portal link: the address ends in /patient-login?h= followed by your hospital number. Without it the page asks for the link.", "Type the mobile number given at registration and choose WhatsApp or SMS.", "Press Send code, then type the 6-digit code and press Sign in.", "A wrong number or code is refused, so nobody sees another patient's records."], (p) => p.locator("#pp-phone").fill("98765 43210"));
+chapter("Patient feedback", "Front desk, administrator", "Patients rate their visit from a link; staff read the answers.");
+await step(user, "D1-feedback", "/feedback-dashboard", "Read the feedback", ["After a visit the patient is sent a personal feedback link (WhatsApp, once it is set up for your hospital).", "The patient opens it, answers and submits. A link can be used once.", "Open Feedback here to read the answers and spot problems early."]);
+chapter("Sign out", "Everyone", "Always sign out on a shared computer.");
+await step(user, "60-signout", "/dashboard", "Sign out", ["Press Sign out at the bottom of the side bar."]);
+await browser.close();
+chapters.slice(1).forEach((c, i) => { c.title = `${i + 1}. ${c.title.replace(/^\d+\. /, "")}`; });
+
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const html = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HealthXP user manual</title>
+<style>body{font:15px/1.6 "Segoe UI",sans-serif;color:#161616;max-width:900px;margin:0 auto;padding:24px}h1{font-size:30px}h2{font-size:22px;margin-top:40px;border-bottom:2px solid #A39AF5;padding-bottom:6px;break-before:page}h3{font-size:17px;margin-bottom:4px}.who{color:#5F5F6B}img{width:100%;border:1px solid #ddd;border-radius:10px}section{break-inside:avoid;margin-bottom:28px}a{color:#4A3FD1}</style>
+<h1>HealthXP user manual</h1><p class="who">Screens show a test hospital with made-up patients.</p><ul>${chapters.map((c, i) => `<li><a href="#c${i}">${esc(c.title)}</a> <span class="who">(${c.who})</span></li>`).join("")}</ul>
+${chapters.map((c, i) => `<h2 id="c${i}">${esc(c.title)}</h2><p class="who">For: ${c.who}. ${esc(c.intro)}</p>${c.steps.map((s) => `<section><h3>${esc(s.title)}</h3><ol>${s.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ol>${s.img ? `<img src="${s.img}" alt="${esc(s.title)} screen">` : ""}</section>`).join("")}`).join("")}`;
+writeFileSync(new URL("index.html", OUT), html);
+const pb = await chromium.launch({ channel: "msedge", headless: true });
+const pp = await pb.newPage();
+await pp.goto(new URL("index.html", OUT).href, { waitUntil: "load" });
+await pp.pdf({ path: new URL("HealthXP-user-manual.pdf", OUT).pathname.replace(/^\/(\w:)/, "$1"), format: "A4", printBackground: true, margin: { top: "14mm", bottom: "14mm", left: "12mm", right: "12mm" } });
+await pb.close();
+console.log("steps", chapters.flatMap((c) => c.steps).length, "missed:", missed.join(" | ") || "none");

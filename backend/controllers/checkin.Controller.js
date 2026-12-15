@@ -69,29 +69,6 @@ export const createCheckIn = async (req, res) => {
       }
     }
 
-    // Ensure OPD visits table exists
-    await client.query(`
-      CREATE TABLE IF NOT EXISTS opd_visits(
-        visit_id SERIAL PRIMARY KEY,
-        patient_id INTEGER NOT NULL REFERENCES patients(patient_id) ON DELETE CASCADE,
-        case_sheet_id INTEGER REFERENCES casesheets(casesheet_id) ON DELETE SET NULL,
-        visit_date TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
-        visit_type VARCHAR(50) DEFAULT 'new',
-        cheif_complaint TEXT,
-        visit_status VARCHAR(20) DEFAULT 'open'
-      )
-    `);
-
-    // Add preferred_departments column if not exists
-    try {
-      await client.query(`
-        ALTER TABLE casesheets 
-        ADD COLUMN IF NOT EXISTS preferred_departments JSONB
-      `);
-    } catch (alterError) {
-      // Column already exists, ignore error
-    }
-
     // Step 1: Create casesheet with hospital_id
     const casesheetQuery = `
       INSERT INTO casesheets (

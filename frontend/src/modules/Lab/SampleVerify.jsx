@@ -23,8 +23,8 @@ const API_BASE_URL = import.meta.env.VITE_API_URL;
 // Helper functions for flat badge colors
 const getPriorityColors = (priority) => {
   switch (priority?.toLowerCase()) {
-    case 'stat': return { bg: '#fef2f2', color: '#dc2626' };
-    case 'urgent': return { bg: '#fff7ed', color: '#ea580c' };
+    case 'stat': return { bg: '#fef2f2', color: '#B91C1C' };
+    case 'urgent': return { bg: '#fff7ed', color: '#C2410C' };
     case 'routine': return { bg: '#F0EEFE', color: '#111111' };
     default: return { bg: '#f5f7fa', color: '#5f6b7a' };
   }
@@ -33,8 +33,8 @@ const getPriorityColors = (priority) => {
 const getStatusColors = (status) => {
   switch (status?.toLowerCase()) {
     case 'verified': return { bg: '#f0fdf4', color: '#166534' };
-    case 'rejected': return { bg: '#fef2f2', color: '#dc2626' };
-    case 'pending': return { bg: '#fffbeb', color: '#d97706' };
+    case 'rejected': return { bg: '#fef2f2', color: '#B91C1C' };
+    case 'pending': return { bg: '#fffbeb', color: '#92400E' };
     default: return { bg: '#f5f7fa', color: '#5f6b7a' };
   }
 };
@@ -255,7 +255,7 @@ const PendingSamples = () => {
   const renderPaginationButtons = () => {
     const buttons = [];
     buttons.push(
-      <Button key={1} size="sm" h="30px" minW="30px" px="10px" variant={currentPage === 1 ? "solid" : "outline"} bg={currentPage === 1 ? "#111111" : "white"} color={currentPage === 1 ? "white" : "#5f6b7a"} borderColor={currentPage === 1 ? "#111111" : "#EFEFEF"} borderRadius="6px" fontSize="11px" fontWeight="500" _hover={currentPage === 1 ? { bg: "#262629" } : { bg: "#F1F1F1" }} onClick={() => handlePageChange(1)}>1</Button>
+      <Button key={1} size="sm" h="30px" minW="30px" px="10px" variant={currentPage === 1 ? "solid" : "outline"} bg={currentPage === 1 ? "var(--hx-accent)" : "white"} color={currentPage === 1 ? "white" : "var(--hx-ink-2)"} borderColor={currentPage === 1 ? "var(--hx-accent)" : "var(--hx-line-soft)"} borderRadius="6px" fontSize="13px" fontWeight="500" _hover={currentPage === 1 ? { bg: "var(--hx-accent-hover)" } : { bg: "var(--hx-surface-2)" }} onClick={() => handlePageChange(1)}>1</Button>
     );
 
     let startPage = Math.max(2, currentPage - 1);
@@ -264,21 +264,21 @@ const PendingSamples = () => {
     if (currentPage <= 3) endPage = Math.min(4, totalPages - 1);
     if (currentPage >= totalPages - 2) startPage = Math.max(totalPages - 3, 2);
 
-    if (startPage > 2) buttons.push(<Text key="ellipsis1" color="#969696" px="4px" fontSize="12px">...</Text>);
+    if (startPage > 2) buttons.push(<Text key="ellipsis1" color="var(--hx-muted)" px="4px" fontSize="13px">...</Text>);
 
     for (let i = startPage; i <= endPage; i++) {
       if (i > 1 && i < totalPages) {
         buttons.push(
-          <Button key={i} size="sm" h="30px" minW="30px" px="10px" variant={currentPage === i ? "solid" : "outline"} bg={currentPage === i ? "#111111" : "white"} color={currentPage === i ? "white" : "#5f6b7a"} borderColor={currentPage === i ? "#111111" : "#EFEFEF"} borderRadius="6px" fontSize="11px" fontWeight="500" _hover={currentPage === i ? { bg: "#262629" } : { bg: "#F1F1F1" }} onClick={() => handlePageChange(i)}>{i}</Button>
+          <Button key={i} size="sm" h="30px" minW="30px" px="10px" variant={currentPage === i ? "solid" : "outline"} bg={currentPage === i ? "var(--hx-accent)" : "white"} color={currentPage === i ? "white" : "var(--hx-ink-2)"} borderColor={currentPage === i ? "var(--hx-accent)" : "var(--hx-line-soft)"} borderRadius="6px" fontSize="13px" fontWeight="500" _hover={currentPage === i ? { bg: "var(--hx-accent-hover)" } : { bg: "var(--hx-surface-2)" }} onClick={() => handlePageChange(i)}>{i}</Button>
         );
       }
     }
 
-    if (endPage < totalPages - 1) buttons.push(<Text key="ellipsis2" color="#969696" px="4px" fontSize="12px">...</Text>);
+    if (endPage < totalPages - 1) buttons.push(<Text key="ellipsis2" color="var(--hx-muted)" px="4px" fontSize="13px">...</Text>);
 
     if (totalPages > 1) {
       buttons.push(
-        <Button key={totalPages} size="sm" h="30px" minW="30px" px="10px" variant={currentPage === totalPages ? "solid" : "outline"} bg={currentPage === totalPages ? "#111111" : "white"} color={currentPage === totalPages ? "white" : "#5f6b7a"} borderColor={currentPage === totalPages ? "#111111" : "#EFEFEF"} borderRadius="6px" fontSize="11px" fontWeight="500" _hover={currentPage === totalPages ? { bg: "#262629" } : { bg: "#F1F1F1" }} onClick={() => handlePageChange(totalPages)}>{totalPages}</Button>
+        <Button key={totalPages} size="sm" h="30px" minW="30px" px="10px" variant={currentPage === totalPages ? "solid" : "outline"} bg={currentPage === totalPages ? "var(--hx-accent)" : "white"} color={currentPage === totalPages ? "white" : "var(--hx-ink-2)"} borderColor={currentPage === totalPages ? "var(--hx-accent)" : "var(--hx-line-soft)"} borderRadius="6px" fontSize="13px" fontWeight="500" _hover={currentPage === totalPages ? { bg: "var(--hx-accent-hover)" } : { bg: "var(--hx-surface-2)" }} onClick={() => handlePageChange(totalPages)}>{totalPages}</Button>
       );
     }
     return buttons;
@@ -289,7 +289,7 @@ const PendingSamples = () => {
       <Flex justify="center" align="center" minH="100vh" bg="#F1F1F1">
         <VStack spacing={4}>
           <Spinner size="xl" color="#111111" thickness="4px" />
-          <Text color="#969696" fontSize="12px">Loading samples...</Text>
+          <Text color="var(--hx-muted)" fontSize="13px">Loading samples...</Text>
         </VStack>
       </Flex>
     );
@@ -314,31 +314,31 @@ const PendingSamples = () => {
                 <Box bg="#F0EEFE" p="8px" borderRadius="6px"><FaVial size={16} color="#111111" /></Box>
                 <Heading fontSize="18px" fontWeight="600" color="#161616">Sample Verification</Heading>
               </Flex>
-              <Text fontSize="12px" color="#969696">Manage and review laboratory sample collections</Text>
+              <Text fontSize="13px" color="var(--hx-muted)">Manage and review laboratory sample collections</Text>
             </Box>
           </Flex>
 
           {/* Stats Cards */}
           <SimpleGrid columns={{ base: 1, md: 4 }} spacing="12px" mb="16px">
             <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #111111" borderRadius="8px" p="14px">
-              <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Total Samples</Text>
+              <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">Total Samples</Text>
               <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{stats.total}</Text>
-              <Text fontSize="11px" color="#b0b8c4" mt="2px">All statuses</Text>
+              <Text fontSize="13px" color="var(--hx-placeholder)" mt="2px">All statuses</Text>
             </Box>
-            <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #d97706" borderRadius="8px" p="14px">
-              <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Pending</Text>
+            <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #92400E" borderRadius="8px" p="14px">
+              <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">Pending</Text>
               <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{stats.pending}</Text>
-              <Text fontSize="11px" color="#b0b8c4" mt="2px">Awaiting verification</Text>
+              <Text fontSize="13px" color="var(--hx-placeholder)" mt="2px">Awaiting verification</Text>
             </Box>
             <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #166534" borderRadius="8px" p="14px">
-              <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Verified</Text>
+              <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">Verified</Text>
               <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{stats.verified}</Text>
-              <Text fontSize="11px" color="#b0b8c4" mt="2px">Approved samples</Text>
+              <Text fontSize="13px" color="var(--hx-placeholder)" mt="2px">Approved samples</Text>
             </Box>
-            <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #dc2626" borderRadius="8px" p="14px">
-              <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Rejected</Text>
+            <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #B91C1C" borderRadius="8px" p="14px">
+              <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">Rejected</Text>
               <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{stats.rejected}</Text>
-              <Text fontSize="11px" color="#b0b8c4" mt="2px">Declined samples</Text>
+              <Text fontSize="13px" color="var(--hx-placeholder)" mt="2px">Declined samples</Text>
             </Box>
           </SimpleGrid>
 
@@ -346,14 +346,14 @@ const PendingSamples = () => {
           <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" overflow="hidden">
             <Tabs variant="unstyled" index={activeTab} onChange={handleTabChange}>
               <TabList borderBottom="1px solid #EFEFEF" px="8px">
-                <Tab _selected={{ color: "#111111", borderBottom: "2px solid #111111" }} color="#969696" fontWeight="500" fontSize="12.5px" py="12px" px="12px" borderBottom="2px solid transparent" mb="-1px">
-                  <HStack spacing="6px"><Text>Pending</Text>{stats.pending > 0 && <Flex bg="#fffbeb" borderRadius="4px" px="4px" py="1px"><Text fontSize="10px" fontWeight="600" color="#d97706">{stats.pending}</Text></Flex>}</HStack>
+                <Tab _selected={{ color: "var(--hx-ink)", borderBottom: "2px solid var(--hx-accent)" }} color="var(--hx-muted)" fontWeight="500" fontSize="14px" py="12px" px="12px" borderBottom="2px solid transparent" mb="-1px">
+                  <HStack spacing="6px"><Text>Pending</Text>{stats.pending > 0 && <Flex bg="var(--hx-warning-soft)" borderRadius="4px" px="4px" py="1px"><Text fontSize="13px" fontWeight="600" color="var(--hx-warning-ink)">{stats.pending}</Text></Flex>}</HStack>
                 </Tab>
-                <Tab _selected={{ color: "#111111", borderBottom: "2px solid #111111" }} color="#969696" fontWeight="500" fontSize="12.5px" py="12px" px="12px" borderBottom="2px solid transparent" mb="-1px">
-                  <HStack spacing="6px"><Text>Verified</Text>{stats.verified > 0 && <Flex bg="#f0fdf4" borderRadius="4px" px="4px" py="1px"><Text fontSize="10px" fontWeight="600" color="#166534">{stats.verified}</Text></Flex>}</HStack>
+                <Tab _selected={{ color: "var(--hx-ink)", borderBottom: "2px solid var(--hx-accent)" }} color="var(--hx-muted)" fontWeight="500" fontSize="14px" py="12px" px="12px" borderBottom="2px solid transparent" mb="-1px">
+                  <HStack spacing="6px"><Text>Verified</Text>{stats.verified > 0 && <Flex bg="var(--hx-success-soft)" borderRadius="4px" px="4px" py="1px"><Text fontSize="13px" fontWeight="600" color="var(--hxp-green-ink)">{stats.verified}</Text></Flex>}</HStack>
                 </Tab>
-                <Tab _selected={{ color: "#111111", borderBottom: "2px solid #111111" }} color="#969696" fontWeight="500" fontSize="12.5px" py="12px" px="12px" borderBottom="2px solid transparent" mb="-1px">
-                  <HStack spacing="6px"><Text>Rejected</Text>{stats.rejected > 0 && <Flex bg="#fef2f2" borderRadius="4px" px="4px" py="1px"><Text fontSize="10px" fontWeight="600" color="#dc2626">{stats.rejected}</Text></Flex>}</HStack>
+                <Tab _selected={{ color: "var(--hx-ink)", borderBottom: "2px solid var(--hx-accent)" }} color="var(--hx-muted)" fontWeight="500" fontSize="14px" py="12px" px="12px" borderBottom="2px solid transparent" mb="-1px">
+                  <HStack spacing="6px"><Text>Rejected</Text>{stats.rejected > 0 && <Flex bg="var(--hx-danger-soft)" borderRadius="4px" px="4px" py="1px"><Text fontSize="13px" fontWeight="600" color="var(--hx-danger)">{stats.rejected}</Text></Flex>}</HStack>
                 </Tab>
               </TabList>
 
@@ -375,7 +375,7 @@ const PendingSamples = () => {
                             value={globalSearch}
                             onChange={(e) => setGlobalSearch(e.target.value)}
                             variant="unstyled"
-                            fontSize="12.5px"
+                            fontSize="14px"
                             color="#161616"
                             _placeholder={{ color: "#b0b8c4" }}
                             flex="1"
@@ -391,7 +391,7 @@ const PendingSamples = () => {
                                 onClick={() => setGlobalSearch('')}
                                 _hover={{ bg: "#d0d5dd" }}
                               >
-                                <Text fontSize="10px" color="#5f6b7a" fontWeight="500">Clear</Text>
+                                <Text fontSize="13px" color="var(--hx-ink-2)" fontWeight="500">Clear</Text>
                               </Flex>
                             )}
                             <Tooltip label="Scan QR Code" placement="top">
@@ -412,34 +412,34 @@ const PendingSamples = () => {
                         <Grid templateColumns={{ base: "1fr", md: "repeat(4, 1fr)" }} gap="8px">
                           <InputGroup size="sm">
                             <InputLeftElement pointerEvents="none"><FaQrcode size={10} color="#b0b8c4" /></InputLeftElement>
-                            <Input placeholder="UMR No..." value={searchUmr} onChange={(e) => setSearchUmr(e.target.value)} bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _placeholder={{ color: "#b0b8c4" }} _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
+                            <Input placeholder="UMR No..." value={searchUmr} onChange={(e) => setSearchUmr(e.target.value)} bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _placeholder={{ color: "var(--hx-placeholder)" }} _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }} />
                           </InputGroup>
                           <InputGroup size="sm">
                             <InputLeftElement pointerEvents="none"><FaHospital size={10} color="#b0b8c4" /></InputLeftElement>
-                            <Input placeholder="Visit ID..." value={searchVisitId} onChange={(e) => setSearchVisitId(e.target.value)} bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _placeholder={{ color: "#b0b8c4" }} _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
+                            <Input placeholder="Visit ID..." value={searchVisitId} onChange={(e) => setSearchVisitId(e.target.value)} bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _placeholder={{ color: "var(--hx-placeholder)" }} _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }} />
                           </InputGroup>
                           <InputGroup size="sm">
                             <InputLeftElement pointerEvents="none"><FaQrcode size={10} color="#b0b8c4" /></InputLeftElement>
-                            <Input placeholder="Label ID..." value={searchLabelId} onChange={(e) => setSearchLabelId(e.target.value)} bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _placeholder={{ color: "#b0b8c4" }} _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
+                            <Input placeholder="Label ID..." value={searchLabelId} onChange={(e) => setSearchLabelId(e.target.value)} bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _placeholder={{ color: "var(--hx-placeholder)" }} _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }} />
                           </InputGroup>
-                          <Select value={filterPriority} onChange={(e) => setFilterPriority(e.target.value)} size="sm" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}>
+                          <Select value={filterPriority} onChange={(e) => setFilterPriority(e.target.value)} size="sm" bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }}>
                             <option value="all">All Priorities</option><option value="stat">STAT</option><option value="urgent">Urgent</option><option value="routine">Routine</option>
                           </Select>
                         </Grid>
 
                         <Flex gap="6px" flexWrap="wrap" align="center">
                           {getUniqueSampleTypes().map((type, index) => (
-                            <Button key={index} size="sm" h="26px" px="10px" variant={filterSampleType === type ? "solid" : "outline"} bg={filterSampleType === type ? "#4A3FD1" : "white"} color={filterSampleType === type ? "white" : "#5f6b7a"} borderColor={filterSampleType === type ? "#4A3FD1" : "#EFEFEF"} borderRadius="4px" fontSize="11px" _hover={filterSampleType === type ? { bg: "#6d28d9" } : { bg: "#F1F1F1" }} onClick={() => setFilterSampleType(type)}>{type}</Button>
+                            <Button key={index} size="sm" h="26px" px="10px" variant={filterSampleType === type ? "solid" : "outline"} bg={filterSampleType === type ? "var(--hx-accent-ink)" : "white"} color={filterSampleType === type ? "white" : "var(--hx-ink-2)"} borderColor={filterSampleType === type ? "var(--hx-accent-ink)" : "var(--hx-line-soft)"} borderRadius="4px" fontSize="13px" _hover={filterSampleType === type ? { bg: "var(--hx-accent-ink)" } : { bg: "var(--hx-surface-2)" }} onClick={() => setFilterSampleType(type)}>{type}</Button>
                           ))}
                           {getUniqueSampleTypes().length > 0 && (
-                            <Button size="sm" h="26px" px="10px" variant="ghost" color="#969696" borderRadius="4px" fontSize="11px" _hover={{ bg: "#f5f7fa" }} onClick={() => setFilterSampleType('all')}>All Types</Button>
+                            <Button size="sm" h="26px" px="10px" variant="ghost" color="var(--hx-muted)" borderRadius="4px" fontSize="13px" _hover={{ bg: "var(--hx-surface-2)" }} onClick={() => setFilterSampleType('all')}>All Types</Button>
                           )}
-                          <Button size="sm" h="26px" px="10px" variant="ghost" color="#969696" borderRadius="4px" fontSize="11px" _hover={{ bg: "#f5f7fa" }} onClick={clearAllFilters}>Clear All</Button>
+                          <Button size="sm" h="26px" px="10px" variant="ghost" color="var(--hx-muted)" borderRadius="4px" fontSize="13px" _hover={{ bg: "var(--hx-surface-2)" }} onClick={clearAllFilters}>Clear All</Button>
                         </Flex>
 
                         <Flex justify="space-between" align="center">
-                          <Text fontSize="11px" color="#969696">Showing {startItem} to {endItem} of {totalItems} {getTabLabel(tabIndex).toLowerCase()} samples</Text>
-                          <Text fontSize="11px" color="#969696">Page {currentPage} of {totalPages}</Text>
+                          <Text fontSize="13px" color="var(--hx-muted)">Showing {startItem} to {endItem} of {totalItems} {getTabLabel(tabIndex).toLowerCase()} samples</Text>
+                          <Text fontSize="13px" color="var(--hx-muted)">Page {currentPage} of {totalPages}</Text>
                         </Flex>
 
                         {/* Table */}
@@ -447,64 +447,64 @@ const PendingSamples = () => {
                           <Table variant="simple" size="sm">
                             <Thead bg="#fafbfc">
                               <Tr>
-                                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Collection ID</Th>
-                                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Patient</Th>
-                                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">UMR</Th>
-                                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Visit ID</Th>
-                                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Test</Th>
-                                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Label ID</Th>
-                                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Priority</Th>
-                                {tabIndex !== 0 && <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Status</Th>}
-                                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="right">Actions</Th>
+                                <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Collection ID</Th>
+                                <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Patient</Th>
+                                <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">UMR</Th>
+                                <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Visit ID</Th>
+                                <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Test</Th>
+                                <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Label ID</Th>
+                                <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Priority</Th>
+                                {tabIndex !== 0 && <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Status</Th>}
+                                <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" textAlign="right">Actions</Th>
                               </Tr>
                             </Thead>
                             <Tbody>
                               {loading ? (
-                                <Tr><Td colSpan={10} textAlign="center" py="40px"><VStack spacing="8px"><Spinner size="sm" color="#111111" /><Text fontSize="12px" color="#969696">Loading {getTabLabel(tabIndex).toLowerCase()} samples...</Text></VStack></Td></Tr>
+                                <Tr><Td colSpan={10} textAlign="center" py="40px"><VStack spacing="8px"><Spinner size="sm" color="var(--hx-ink)" /><Text fontSize="13px" color="var(--hx-muted)">Loading {getTabLabel(tabIndex).toLowerCase()} samples...</Text></VStack></Td></Tr>
                               ) : currentItems.length === 0 ? (
-                                <Tr><Td colSpan={10} textAlign="center" py="40px"><VStack spacing="8px"><FaVial size={24} color="#b0b8c4" /><Text fontSize="12px" color="#969696" fontWeight="500">No {getTabLabel(tabIndex).toLowerCase()} samples found</Text></VStack></Td></Tr>
+                                <Tr><Td colSpan={10} textAlign="center" py="40px"><VStack spacing="8px"><FaVial size={24} color="var(--hx-placeholder)" /><Text fontSize="13px" color="var(--hx-muted)" fontWeight="500">No {getTabLabel(tabIndex).toLowerCase()} samples found</Text></VStack></Td></Tr>
                               ) : (
                                 currentItems.map((sample) => {
                                   const pColors = getPriorityColors(sample.priority);
                                   const sColors = getStatusColors(sample.status);
                                   return (
                                     <Tr key={sample.collection_id} _hover={{ bg: "#F1F1F1" }} borderBottom="1px solid #f0f2f5">
-                                      <Td fontSize="12px" fontWeight="600" color="#161616">#{sample.collection_id}</Td>
+                                      <Td fontSize="13px" fontWeight="600" color="var(--hx-ink)">#{sample.collection_id}</Td>
                                       <Td>
-                                        <Text fontSize="12px" color="#161616">{sample.patient_first_name} {sample.patient_last_name}</Text>
-                                        <Text fontSize="11px" color="#b0b8c4">ID: {sample.patient_id}</Text>
+                                        <Text fontSize="13px" color="var(--hx-ink)">{sample.patient_first_name} {sample.patient_last_name}</Text>
+                                        <Text fontSize="13px" color="var(--hx-placeholder)">ID: {sample.patient_id}</Text>
                                       </Td>
-                                      <Td fontSize="12px" color="#5f6b7a">{sample.umr_no || '—'}</Td>
-                                      <Td fontSize="12px" color="#5f6b7a">{sample.visit_id || '—'}</Td>
+                                      <Td fontSize="13px" color="var(--hx-ink-2)">{sample.umr_no || '—'}</Td>
+                                      <Td fontSize="13px" color="var(--hx-ink-2)">{sample.visit_id || '—'}</Td>
                                       <Td>
-                                        <Text fontSize="12px" color="#161616">{sample.test_name}</Text>
-                                        <Text fontSize="11px" color="#b0b8c4">Order: #{sample.order_id}</Text>
+                                        <Text fontSize="13px" color="var(--hx-ink)">{sample.test_name}</Text>
+                                        <Text fontSize="13px" color="var(--hx-placeholder)">Order: #{sample.order_id}</Text>
                                       </Td>
-                                      <Td fontSize="12px" color="#5f6b7a">{sample.lable_id || '—'}</Td>
+                                      <Td fontSize="13px" color="var(--hx-ink-2)">{sample.lable_id || '—'}</Td>
                                       <Td>
                                         <Flex bg={pColors.bg} borderRadius="4px" px="6px" py="2px" display="inline-flex">
-                                          <Text fontSize="11px" fontWeight="500" color={pColors.color}>{sample.priority || 'Routine'}</Text>
+                                          <Text fontSize="13px" fontWeight="500" color={pColors.color}>{sample.priority || 'Routine'}</Text>
                                         </Flex>
                                       </Td>
                                       {tabIndex !== 0 && (
                                         <Td>
                                           <Flex bg={sColors.bg} borderRadius="4px" px="6px" py="2px" display="inline-flex">
-                                            <Text fontSize="11px" fontWeight="500" color={sColors.color}>{sample.status}</Text>
+                                            <Text fontSize="13px" fontWeight="500" color={sColors.color}>{sample.status}</Text>
                                           </Flex>
                                         </Td>
                                       )}
                                       <Td>
                                         <HStack spacing="2px" justify="flex-end">
                                           <Tooltip label="View Details" placement="top">
-                                            <IconButton icon={<FaEye size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#969696" borderRadius="6px" _hover={{ bg: "#F0EEFE", color: "#111111" }} onClick={() => handleViewDetails(sample)} aria-label="View" />
+                                            <IconButton icon={<FaEye size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#6B6B75" borderRadius="6px" _hover={{ bg: "#F0EEFE", color: "#111111" }} onClick={() => handleViewDetails(sample)} aria-label="View" />
                                           </Tooltip>
                                           {tabIndex === 0 && (
                                             <>
                                               <Tooltip label="Verify Sample" placement="top">
-                                                <IconButton icon={<FaCheck size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#969696" borderRadius="6px" _hover={{ bg: "#f0fdf4", color: "#166534" }} onClick={() => handleVerifySample(sample)} aria-label="Verify" />
+                                                <IconButton icon={<FaCheck size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#6B6B75" borderRadius="6px" _hover={{ bg: "#f0fdf4", color: "#166534" }} onClick={() => handleVerifySample(sample)} aria-label="Verify" />
                                               </Tooltip>
                                               <Tooltip label="Reject Sample" placement="top">
-                                                <IconButton icon={<FaTimes size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#969696" borderRadius="6px" _hover={{ bg: "#fef2f2", color: "#dc2626" }} onClick={() => handleRejectSample(sample)} aria-label="Reject" />
+                                                <IconButton icon={<FaTimes size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#6B6B75" borderRadius="6px" _hover={{ bg: "#fef2f2", color: "#B91C1C" }} onClick={() => handleRejectSample(sample)} aria-label="Reject" />
                                               </Tooltip>
                                             </>
                                           )}
@@ -521,9 +521,9 @@ const PendingSamples = () => {
                         {filteredSamples.length > itemsPerPage && (
                           <Flex justify="center" align="center" pt="8px">
                             <HStack spacing="4px">
-                              <Button size="sm" h="30px" px="10px" variant="outline" borderColor="#EFEFEF" color="#5f6b7a" borderRadius="6px" fontSize="11px" _hover={{ bg: "#F1F1F1" }} isDisabled={currentPage === 1} onClick={() => handlePageChange(currentPage - 1)}>Prev</Button>
+                              <Button size="sm" h="30px" px="10px" variant="outline" borderColor="var(--hx-line-soft)" color="var(--hx-ink-2)" borderRadius="6px" fontSize="13px" _hover={{ bg: "var(--hx-surface-2)" }} isDisabled={currentPage === 1} onClick={() => handlePageChange(currentPage - 1)}>Prev</Button>
                               {renderPaginationButtons()}
-                              <Button size="sm" h="30px" px="10px" variant="outline" borderColor="#EFEFEF" color="#5f6b7a" borderRadius="6px" fontSize="11px" _hover={{ bg: "#F1F1F1" }} isDisabled={currentPage === totalPages} onClick={() => handlePageChange(currentPage + 1)}>Next</Button>
+                              <Button size="sm" h="30px" px="10px" variant="outline" borderColor="var(--hx-line-soft)" color="var(--hx-ink-2)" borderRadius="6px" fontSize="13px" _hover={{ bg: "var(--hx-surface-2)" }} isDisabled={currentPage === totalPages} onClick={() => handlePageChange(currentPage + 1)}>Next</Button>
                             </HStack>
                           </Flex>
                         )}
@@ -539,7 +539,7 @@ const PendingSamples = () => {
 
       {/* Verification/Rejection Modal */}
       <Modal isOpen={isOpen} onClose={onClose} size="lg">
-        <ModalOverlay backdropFilter="blur(4px)" bg="rgba(0,0,0,0.1)" />
+        <ModalOverlay bg="rgba(0,0,0,0.1)" />
         <ModalContent borderRadius="8px" border="1px solid #EFEFEF" overflow="hidden">
           <ModalHeader bg="white" borderBottom="1px solid #EFEFEF" py="16px" px="20px">
             <Text fontSize="14px" fontWeight="600" color="#161616">{verificationStatus === 'Verified' ? 'Verify Sample' : 'Reject Sample'}</Text>
@@ -549,20 +549,20 @@ const PendingSamples = () => {
             {selectedSample && (
               <VStack spacing="20px" align="stretch">
                 <Box bg="white" p="16px" borderRadius="6px" border="1px solid #EFEFEF">
-                  <Text fontSize="11px" color="#969696" textTransform="uppercase" fontWeight="600" mb="12px">Sample Details</Text>
+                  <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" mb="12px">Sample Details</Text>
                   <SimpleGrid columns={2} spacing="12px">
-                    <Box><Text fontSize="10px" color="#b0b8c4">Collection ID</Text><Text fontSize="12px" fontWeight="600" color="#161616">#{selectedSample.collection_id}</Text></Box>
-                    <Box><Text fontSize="10px" color="#b0b8c4">Patient</Text><Text fontSize="12px" fontWeight="500" color="#161616">{selectedSample.patient_first_name} {selectedSample.patient_last_name}</Text></Box>
-                    <Box><Text fontSize="10px" color="#b0b8c4">UMR No</Text><Text fontSize="12px" fontWeight="500" color="#161616">{selectedSample.umr_no || 'N/A'}</Text></Box>
-                    <Box><Text fontSize="10px" color="#b0b8c4">Visit ID</Text><Text fontSize="12px" fontWeight="500" color="#161616">{selectedSample.visit_id || 'N/A'}</Text></Box>
-                    <Box><Text fontSize="10px" color="#b0b8c4">Label ID</Text><Text fontSize="12px" fontWeight="500" color="#161616">{selectedSample.lable_id || 'N/A'}</Text></Box>
-                    <Box><Text fontSize="10px" color="#b0b8c4">Test</Text><Text fontSize="12px" fontWeight="500" color="#161616">{selectedSample.test_name}</Text></Box>
+                    <Box><Text fontSize="13px" color="var(--hx-placeholder)">Collection ID</Text><Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">#{selectedSample.collection_id}</Text></Box>
+                    <Box><Text fontSize="13px" color="var(--hx-placeholder)">Patient</Text><Text fontSize="13px" fontWeight="500" color="var(--hx-ink)">{selectedSample.patient_first_name} {selectedSample.patient_last_name}</Text></Box>
+                    <Box><Text fontSize="13px" color="var(--hx-placeholder)">UMR No</Text><Text fontSize="13px" fontWeight="500" color="var(--hx-ink)">{selectedSample.umr_no || 'N/A'}</Text></Box>
+                    <Box><Text fontSize="13px" color="var(--hx-placeholder)">Visit ID</Text><Text fontSize="13px" fontWeight="500" color="var(--hx-ink)">{selectedSample.visit_id || 'N/A'}</Text></Box>
+                    <Box><Text fontSize="13px" color="var(--hx-placeholder)">Label ID</Text><Text fontSize="13px" fontWeight="500" color="var(--hx-ink)">{selectedSample.lable_id || 'N/A'}</Text></Box>
+                    <Box><Text fontSize="13px" color="var(--hx-placeholder)">Test</Text><Text fontSize="13px" fontWeight="500" color="var(--hx-ink)">{selectedSample.test_name}</Text></Box>
                   </SimpleGrid>
                 </Box>
 
                 <FormControl>
-                  <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Action</FormLabel>
-                  <Select value={verificationStatus} onChange={(e) => setVerificationStatus(e.target.value)} size="sm" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}>
+                  <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="4px">Action</FormLabel>
+                  <Select value={verificationStatus} onChange={(e) => setVerificationStatus(e.target.value)} size="sm" bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }}>
                     <option value="Verified">Verify Sample</option>
                     <option value="Rejected">Reject Sample</option>
                   </Select>
@@ -570,16 +570,16 @@ const PendingSamples = () => {
 
                 {verificationStatus === 'Rejected' && (
                   <FormControl isRequired>
-                    <FormLabel fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="4px">Reason for Rejection</FormLabel>
-                    <Textarea placeholder="Please specify the reason for rejection..." value={rejectionReason} onChange={(e) => setRejectionReason(e.target.value)} rows={3} bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#dc2626", boxShadow: "0 0 0 1px #dc2626" }} />
+                    <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="4px">Reason for Rejection</FormLabel>
+                    <Textarea placeholder="Please specify the reason for rejection..." value={rejectionReason} onChange={(e) => setRejectionReason(e.target.value)} rows={3} bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-danger)", boxShadow: "0 0 0 1px var(--hx-danger)" }} />
                   </FormControl>
                 )}
               </VStack>
             )}
           </ModalBody>
           <ModalFooter bg="white" borderTop="1px solid #EFEFEF">
-            <Button variant="ghost" mr="8px" onClick={onClose} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" fontWeight="500" color="#5f6b7a" _hover={{ bg: "#f5f7fa" }}>Cancel</Button>
-            <Button bg={verificationStatus === 'Verified' ? "#166534" : "#dc2626"} color="white" onClick={handleSubmitVerification} isLoading={submitting} isDisabled={verificationStatus === 'Rejected' && !rejectionReason.trim()} size="sm" h="32px" px="16px" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={verificationStatus === 'Verified' ? { bg: "#14532D" } : { bg: "#b91c1c" }}>
+            <Button variant="ghost" mr="8px" onClick={onClose} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="13px" fontWeight="500" color="var(--hx-ink-2)" _hover={{ bg: "var(--hx-surface-2)" }}>Cancel</Button>
+            <Button bg={verificationStatus === 'Verified' ? "var(--hxp-green-ink)" : "var(--hx-danger)"} color="white" onClick={handleSubmitVerification} isLoading={submitting} isDisabled={verificationStatus === 'Rejected' && !rejectionReason.trim()} size="sm" h="32px" px="16px" borderRadius="6px" fontSize="13px" fontWeight="500" _hover={verificationStatus === 'Verified' ? { bg: "var(--hxp-green-ink)" } : { bg: "var(--hx-danger)" }}>
               {verificationStatus === 'Verified' ? 'Verify Sample' : 'Reject Sample'}
             </Button>
           </ModalFooter>
@@ -588,11 +588,11 @@ const PendingSamples = () => {
 
       {/* Sample Details Modal */}
       <Modal isOpen={isDetailsOpen} onClose={onDetailsClose} size="4xl">
-        <ModalOverlay backdropFilter="blur(4px)" bg="rgba(0,0,0,0.1)" />
+        <ModalOverlay bg="rgba(0,0,0,0.1)" />
         <ModalContent borderRadius="8px" border="1px solid #EFEFEF" overflow="hidden">
           <ModalHeader bg="white" borderBottom="1px solid #EFEFEF" py="16px" px="20px">
             <Text fontSize="14px" fontWeight="600" color="#161616">Sample Collection Details</Text>
-            <Text fontSize="12px" color="#969696" mt="2px">Collection ID: #{selectedSample?.collection_id}</Text>
+            <Text fontSize="13px" color="var(--hx-muted)" mt="2px">Collection ID: #{selectedSample?.collection_id}</Text>
           </ModalHeader>
           <ModalCloseButton />
           <ModalBody p="24px" bg="#F1F1F1" maxH="70vh" overflowY="auto">
@@ -600,41 +600,41 @@ const PendingSamples = () => {
               <VStack spacing="16px" align="stretch">
                 <SimpleGrid columns={{ base: 2, md: 4 }} spacing="12px">
                   <Box bg="white" border="1px solid #EFEFEF" borderRadius="6px" p="12px">
-                    <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600" mb="4px">Patient</Text>
-                    <Text fontSize="12px" fontWeight="600" color="#161616">{selectedSample.patient_first_name} {selectedSample.patient_last_name}</Text>
+                    <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" mb="4px">Patient</Text>
+                    <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">{selectedSample.patient_first_name} {selectedSample.patient_last_name}</Text>
                   </Box>
                   <Box bg="white" border="1px solid #EFEFEF" borderRadius="6px" p="12px">
-                    <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600" mb="4px">UMR No</Text>
-                    <Text fontSize="12px" fontWeight="600" color="#161616">{selectedSample.umr_no || 'N/A'}</Text>
+                    <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" mb="4px">UMR No</Text>
+                    <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">{selectedSample.umr_no || 'N/A'}</Text>
                   </Box>
                   <Box bg="white" border="1px solid #EFEFEF" borderRadius="6px" p="12px">
-                    <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600" mb="4px">Visit ID</Text>
-                    <Text fontSize="12px" fontWeight="600" color="#161616">{selectedSample.visit_id || 'N/A'}</Text>
+                    <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" mb="4px">Visit ID</Text>
+                    <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">{selectedSample.visit_id || 'N/A'}</Text>
                   </Box>
                   <Box bg="white" border="1px solid #EFEFEF" borderRadius="6px" p="12px">
-                    <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600" mb="4px">Priority</Text>
-                    <Flex bg={getPriorityColors(selectedSample.priority).bg} borderRadius="4px" px="6px" py="2px" display="inline-flex"><Text fontSize="11px" fontWeight="500" color={getPriorityColors(selectedSample.priority).color}>{selectedSample.priority}</Text></Flex>
+                    <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" mb="4px">Priority</Text>
+                    <Flex bg={getPriorityColors(selectedSample.priority).bg} borderRadius="4px" px="6px" py="2px" display="inline-flex"><Text fontSize="13px" fontWeight="500" color={getPriorityColors(selectedSample.priority).color}>{selectedSample.priority}</Text></Flex>
                   </Box>
                 </SimpleGrid>
 
                 <Box bg="white" border="1px solid #EFEFEF" borderRadius="6px" p="16px">
                   <SimpleGrid columns={{ base: 1, md: 2 }} spacing="16px">
                     <Box>
-                      <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600" mb="8px">Sample Information</Text>
-                      <VStack align="stretch" spacing="6px" fontSize="12px">
-                        <Flex justify="space-between"><Text color="#969696">Collection ID:</Text><Text fontWeight="500" color="#161616">#{selectedSample.collection_id}</Text></Flex>
-                        <Flex justify="space-between"><Text color="#969696">Label ID:</Text><Text fontWeight="500" color="#161616">{selectedSample.lable_id || 'N/A'}</Text></Flex>
-                        <Flex justify="space-between"><Text color="#969696">Sample Type:</Text><Text fontWeight="500" color="#161616">{selectedSample.sample_type || 'N/A'}</Text></Flex>
-                        <Flex justify="space-between"><Text color="#969696">Container:</Text><Text fontWeight="500" color="#161616">{selectedSample.container_type || 'N/A'}</Text></Flex>
+                      <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" mb="8px">Sample Information</Text>
+                      <VStack align="stretch" spacing="6px" fontSize="13px">
+                        <Flex justify="space-between"><Text color="#6B6B75">Collection ID:</Text><Text fontWeight="500" color="#161616">#{selectedSample.collection_id}</Text></Flex>
+                        <Flex justify="space-between"><Text color="#6B6B75">Label ID:</Text><Text fontWeight="500" color="#161616">{selectedSample.lable_id || 'N/A'}</Text></Flex>
+                        <Flex justify="space-between"><Text color="#6B6B75">Sample Type:</Text><Text fontWeight="500" color="#161616">{selectedSample.sample_type || 'N/A'}</Text></Flex>
+                        <Flex justify="space-between"><Text color="#6B6B75">Container:</Text><Text fontWeight="500" color="#161616">{selectedSample.container_type || 'N/A'}</Text></Flex>
                       </VStack>
                     </Box>
                     <Box>
-                      <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600" mb="8px">Test Information</Text>
-                      <VStack align="stretch" spacing="6px" fontSize="12px">
-                        <Flex justify="space-between"><Text color="#969696">Order ID:</Text><Text fontWeight="500" color="#161616">#{selectedSample.order_id}</Text></Flex>
-                        <Flex justify="space-between"><Text color="#969696">Test Name:</Text><Text fontWeight="500" color="#161616">{selectedSample.test_name}</Text></Flex>
-                        <Flex justify="space-between"><Text color="#969696">Order Status:</Text><Flex bg="#F0EEFE" borderRadius="4px" px="6px" py="1px"><Text fontSize="11px" fontWeight="500" color="#111111">{selectedSample.order_status}</Text></Flex></Flex>
-                        <Flex justify="space-between"><Text color="#969696">Casesheet ID:</Text><Text fontWeight="500" color="#161616">#{selectedSample.casesheet_id || 'N/A'}</Text></Flex>
+                      <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" mb="8px">Test Information</Text>
+                      <VStack align="stretch" spacing="6px" fontSize="13px">
+                        <Flex justify="space-between"><Text color="#6B6B75">Order ID:</Text><Text fontWeight="500" color="#161616">#{selectedSample.order_id}</Text></Flex>
+                        <Flex justify="space-between"><Text color="#6B6B75">Test Name:</Text><Text fontWeight="500" color="#161616">{selectedSample.test_name}</Text></Flex>
+                        <Flex justify="space-between"><Text color="var(--hx-muted)">Order Status:</Text><Flex bg="var(--hx-accent-soft)" borderRadius="4px" px="6px" py="1px"><Text fontSize="13px" fontWeight="500" color="var(--hx-ink)">{selectedSample.order_status}</Text></Flex></Flex>
+                        <Flex justify="space-between"><Text color="#6B6B75">Casesheet ID:</Text><Text fontWeight="500" color="#161616">#{selectedSample.casesheet_id || 'N/A'}</Text></Flex>
                       </VStack>
                     </Box>
                   </SimpleGrid>
@@ -642,33 +642,33 @@ const PendingSamples = () => {
 
                 {selectedSample.status === 'Rejected' && selectedSample.rejection_reason && (
                   <Box bg="white" border="1px solid #fed7d7" borderRadius="6px" p="16px">
-                    <Text fontSize="10px" color="#dc2626" textTransform="uppercase" fontWeight="600" mb="8px">Rejection Details</Text>
+                    <Text fontSize="13px" color="var(--hx-danger)" fontWeight="600" mb="8px">Rejection Details</Text>
                     <Box bg="#fef2f2" p="12px" borderRadius="4px">
-                      <Text fontSize="12px" color="#161616">{selectedSample.rejection_reason}</Text>
+                      <Text fontSize="13px" color="var(--hx-ink)">{selectedSample.rejection_reason}</Text>
                     </Box>
                   </Box>
                 )}
 
                 {selectedSample.test_parameters && selectedSample.test_parameters.length > 0 && (
                   <Box bg="white" border="1px solid #EFEFEF" borderRadius="6px" overflow="hidden">
-                    <Flex px="16px" py="10px" bg="#fafbfc" borderBottom="1px solid #EFEFEF"><Text fontSize="11px" fontWeight="600" color="#5f6b7a" textTransform="uppercase">Test Parameters</Text></Flex>
+                    <Flex px="16px" py="10px" bg="var(--hx-surface-2)" borderBottom="1px solid var(--hx-line-soft)"><Text fontSize="13px" fontWeight="600" color="var(--hx-ink-2)">Test Parameters</Text></Flex>
                     <Box overflowX="auto">
                       <Table variant="simple" size="sm">
                         <Thead bg="#fafbfc">
                           <Tr>
-                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Parameter</Th>
-                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Unit</Th>
-                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Min Range</Th>
-                            <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Max Range</Th>
+                            <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Parameter</Th>
+                            <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Unit</Th>
+                            <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Min Range</Th>
+                            <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Max Range</Th>
                           </Tr>
                         </Thead>
                         <Tbody>
                           {selectedSample.test_parameters.map((param, index) => (
                             <Tr key={index} _hover={{ bg: "#F1F1F1" }} borderBottom="1px solid #f0f2f5">
-                              <Td fontSize="12px" color="#161616" fontWeight="500">{param.name}</Td>
-                              <Td fontSize="12px" color="#5f6b7a">{param.unit || '—'}</Td>
-                              <Td fontSize="12px" color="#5f6b7a">{param.min_range || '—'}</Td>
-                              <Td fontSize="12px" color="#5f6b7a">{param.max_range || '—'}</Td>
+                              <Td fontSize="13px" color="var(--hx-ink)" fontWeight="500">{param.name}</Td>
+                              <Td fontSize="13px" color="var(--hx-ink-2)">{param.unit || '—'}</Td>
+                              <Td fontSize="13px" color="var(--hx-ink-2)">{param.min_range || '—'}</Td>
+                              <Td fontSize="13px" color="var(--hx-ink-2)">{param.max_range || '—'}</Td>
                             </Tr>
                           ))}
                         </Tbody>
@@ -680,8 +680,8 @@ const PendingSamples = () => {
                 {selectedSample.qr_code_url && (
                   <Box bg="white" border="1px solid #EFEFEF" borderRadius="6px" p="16px">
                     <Flex justify="space-between" align="center" mb="12px">
-                      <Text fontSize="11px" fontWeight="600" color="#5f6b7a" textTransform="uppercase">QR Code</Text>
-                      <Button leftIcon={<FaDownload size={10} />} variant="outline" borderColor="#111111" color="#111111" size="sm" h="28px" px="12px" borderRadius="6px" fontSize="11px" _hover={{ bg: "#F0EEFE" }} onClick={() => downloadQRCode(selectedSample.qr_code_url)}>Download</Button>
+                      <Text fontSize="13px" fontWeight="600" color="var(--hx-ink-2)">QR Code</Text>
+                      <Button leftIcon={<FaDownload size={10} />} variant="outline" borderColor="var(--hx-accent)" color="var(--hx-ink)" size="sm" h="28px" px="12px" borderRadius="6px" fontSize="13px" _hover={{ bg: "var(--hx-accent-soft)" }} onClick={() => downloadQRCode(selectedSample.qr_code_url)}>Download</Button>
                     </Flex>
                     <Flex justify="center">
                       <Box p="8px" border="1px solid #EFEFEF" borderRadius="6px" bg="white">
@@ -697,11 +697,11 @@ const PendingSamples = () => {
             <HStack spacing="8px">
               {selectedSample?.status === 'Pending' && (
                 <>
-                  <Button leftIcon={<FaCheck size={12} />} bg="#166534" color="white" _hover={{ bg: "#14532D" }} onClick={() => { onDetailsClose(); handleVerifySample(selectedSample); }} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" fontWeight="500">Verify Sample</Button>
-                  <Button leftIcon={<FaTimes size={12} />} variant="outline" borderColor="#dc2626" color="#dc2626" _hover={{ bg: "#fef2f2" }} onClick={() => { onDetailsClose(); handleRejectSample(selectedSample); }} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" fontWeight="500">Reject Sample</Button>
+                  <Button leftIcon={<FaCheck size={12} />} bg="var(--hxp-green-ink)" color="white" _hover={{ bg: "var(--hxp-green-ink)" }} onClick={() => { onDetailsClose(); handleVerifySample(selectedSample); }} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="13px" fontWeight="500">Verify Sample</Button>
+                  <Button leftIcon={<FaTimes size={12} />} variant="outline" borderColor="var(--hx-danger)" color="var(--hx-danger)" _hover={{ bg: "var(--hx-danger-soft)" }} onClick={() => { onDetailsClose(); handleRejectSample(selectedSample); }} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="13px" fontWeight="500">Reject Sample</Button>
                 </>
               )}
-              <Button variant="ghost" onClick={onDetailsClose} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" fontWeight="500" color="#5f6b7a" _hover={{ bg: "#f5f7fa" }}>Close</Button>
+              <Button variant="ghost" onClick={onDetailsClose} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="13px" fontWeight="500" color="var(--hx-ink-2)" _hover={{ bg: "var(--hx-surface-2)" }}>Close</Button>
             </HStack>
           </ModalFooter>
         </ModalContent>

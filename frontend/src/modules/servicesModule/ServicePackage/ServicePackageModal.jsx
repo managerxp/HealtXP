@@ -226,7 +226,7 @@ const ServicePackageModal = ({
                   maxLength={50}
                 />
                 <FormErrorMessage>{errors.package_code}</FormErrorMessage>
-                <Badge colorScheme="blue" mt={1} fontSize="xs">
+                <Badge colorScheme="blue" mt={1} fontSize="sm">
                   Must be unique
                 </Badge>
               </FormControl>

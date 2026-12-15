@@ -190,7 +190,7 @@ const ServiceChargeRevisionModal = ({
                               <Text fontWeight="medium">
                                 Rev #{revision.revision_id}
                               </Text>
-                              <Text fontSize="xs" color="gray.500">
+                              <Text fontSize="sm" color="gray.500">
                                 ID: {revision.charge_id}
                               </Text>
                             </VStack>
@@ -240,7 +240,7 @@ const ServiceChargeRevisionModal = ({
                                 <Text fontSize="sm">
                                   User #{revision.changed_by}
                                 </Text>
-                                <Text fontSize="xs" color="gray.500">
+                                <Text fontSize="sm" color="gray.500">
                                   Service: {revision.service_code}
                                 </Text>
                               </VStack>
@@ -257,7 +257,7 @@ const ServiceChargeRevisionModal = ({
                               </HStack>
                               <HStack spacing={1}>
                                 <TimeIcon color="gray.500" boxSize={3} />
-                                <Text fontSize="xs" color="gray.500">
+                                <Text fontSize="sm" color="gray.500">
                                   {formatTime(revision.changed_at)}
                                 </Text>
                               </HStack>

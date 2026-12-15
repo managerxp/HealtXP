@@ -183,7 +183,7 @@ const IPDBedManagement = () => {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(175px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(175px, 100%), 1fr))",
             gap: "14px",
           }}
         >
@@ -216,7 +216,7 @@ const IPDBedManagement = () => {
             icon={Sparkles}
             label="Cleaning & reserved"
             value={counts.cleaning + counts.reserved}
-            detail={`${counts.cleaning} cleaning · ${counts.reserved} reserved`}
+            detail={`${counts.cleaning} cleaning, ${counts.reserved} reserved`}
             onClick={() => setStatusFilter("cleaning")}
           />
         </div>
@@ -248,7 +248,7 @@ const IPDBedManagement = () => {
                 style={{
                   height: "44px",
                   padding: "0 14px",
-                  borderRadius: "14px",
+                  borderRadius: "12px",
                   border: "1px solid #E5E5E5",
                   background: "#FFFFFF",
                   fontSize: "13px",
@@ -270,7 +270,7 @@ const IPDBedManagement = () => {
                 style={{
                   height: "44px",
                   padding: "0 14px",
-                  borderRadius: "14px",
+                  borderRadius: "12px",
                   border: "1px solid #E5E5E5",
                   background: "#FFFFFF",
                   fontSize: "13px",
@@ -304,18 +304,18 @@ const IPDBedManagement = () => {
           subtitle="Click a bed action to admit, view patient, or mark cleaned"
         >
           {loading ? (
-            <div style={{ padding: "40px", textAlign: "center", color: "#969696" }}>
+            <div style={{ padding: "40px", textAlign: "center", color: "#6B6B75" }}>
               Loading bed layout...
             </div>
           ) : filteredBeds.length === 0 ? (
-            <div style={{ padding: "40px", textAlign: "center", color: "#969696" }}>
+            <div style={{ padding: "40px", textAlign: "center", color: "#6B6B75" }}>
               No beds match the selected filters.
             </div>
           ) : viewMode === "layout" ? (
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(230px, 1fr))",
+                gridTemplateColumns: "repeat(auto-fill, minmax(min(230px, 100%), 1fr))",
                 gap: "14px",
               }}
             >
@@ -335,7 +335,7 @@ const IPDBedManagement = () => {
                   <article
                     key={bed.bed_id}
                     style={{
-                      borderRadius: "20px",
+                      borderRadius: "12px",
                       border: "1px solid #EFEFEF",
                       background: "#FFFFFF",
                       overflow: "hidden",
@@ -361,11 +361,11 @@ const IPDBedManagement = () => {
                     </div>
 
                     <div style={{ padding: "14px", display: "grid", gap: "10px" }}>
-                      <div style={{ fontSize: "12px", color: "#5C5C66" }}>
+                      <div style={{ fontSize: "13px", color: "var(--hx-ink-2)" }}>
                         <strong style={{ color: "#161616" }}>
                           {bed.bed_type || "General Ward"}
                         </strong>
-                        <div style={{ marginTop: "3px", color: "#969696" }}>
+                        <div style={{ marginTop: "3px", color: "#6B6B75" }}>
                           {[bed.building_name, bed.floor_name, bed.ward_name, bed.room_name]
                             .filter(Boolean)
                             .join(" · ")}
@@ -507,7 +507,7 @@ const IPDBedManagement = () => {
             </div>
           </div>
 
-          <div style={{ display: "grid", gap: "7px", fontSize: "12.5px", flex: 1 }}>
+          <div style={{ display: "grid", gap: "7px", fontSize: "14px", flex: 1 }}>
             <div style={{ display: "flex", justifyContent: "space-between" }}>
               <span>Occupied</span>
               <strong>{counts.occupied}</strong>

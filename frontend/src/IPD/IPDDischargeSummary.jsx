@@ -119,7 +119,7 @@ const IPDDischargeSummary = () => {
     bed_id: "",
     consultant_doctor_id: "",
     discharge_type: "Normal",
-    discharge_date: new Date().toISOString().split("T")[0],
+    discharge_date: new Date().toLocaleDateString("en-CA"),
     discharge_time: new Date().toTimeString().slice(0, 5),
     condition_at_discharge: "Stable",
     final_diagnosis_text: "",
@@ -320,8 +320,8 @@ const IPDDischargeSummary = () => {
       consultant_doctor_id: sum.consultant_doctor_id || sum.doctor_id || "",
       discharge_type: sum.discharge_type || "Normal",
       discharge_date: sum.discharge_date
-        ? new Date(sum.discharge_date).toISOString().split("T")[0]
-        : new Date().toISOString().split("T")[0],
+        ? new Date(sum.discharge_date).toLocaleDateString("en-CA")
+        : new Date().toLocaleDateString("en-CA"),
       discharge_time: sum.discharge_time ? sum.discharge_time.slice(0, 5) : "12:00",
       condition_at_discharge: sum.condition_at_discharge || "Stable",
       final_diagnosis_text: typeof sum.final_diagnosis_text === "object" ? JSON.stringify(sum.final_diagnosis_text) : (sum.final_diagnosis_text || ""),
@@ -339,7 +339,7 @@ const IPDDischargeSummary = () => {
       wound_care_instructions: sum.wound_care_instructions || "",
       diet_advice: sum.diet_advice || "",
       follow_up_instructions: sum.follow_up_instructions || "",
-      follow_up_date: sum.follow_up_date ? new Date(sum.follow_up_date).toISOString().split("T")[0] : "",
+      follow_up_date: sum.follow_up_date ? new Date(sum.follow_up_date).toLocaleDateString("en-CA") : "",
       follow_up_required: sum.follow_up_required !== false,
       emergency_warning_signs: sum.emergency_warning_signs || sum.advice_on_discharge || "",
       referral_facility: sum.referral_facility || "",
@@ -548,11 +548,11 @@ const IPDDischargeSummary = () => {
                   <Heading fontSize="17px" fontWeight="700" color="#161616">
                     {isEditing ? `Edit Discharge Summary (ADM-${formData.admission_id})` : "Draft Inpatient Discharge Summary"}
                   </Heading>
-                  <Badge colorScheme={isEditing ? "purple" : "teal"} fontSize="11px" px={2} py={0.5} borderRadius="full">
+                  <Badge colorScheme={isEditing ? "purple" : "teal"} fontSize="12px" px={2} py={0.5} borderRadius="full">
                     {isEditing ? "Editing Mode" : "New Record"}
                   </Badge>
                 </HStack>
-                <Text fontSize="11.5px" color="#969696">
+                <Text fontSize="12px" color="#6B6B75">
                   Accredited Hospital Inpatient Clinical Summary & Home Medication Card
                 </Text>
               </Box>
@@ -598,7 +598,7 @@ const IPDDischargeSummary = () => {
             <Box
               bg="white"
               border="1px solid #E5E5E5"
-              borderLeft="5px solid #111111"
+              borderLeft="1px solid #111111"
               borderRadius="10px"
               p={4}
               mb={6}
@@ -623,10 +623,10 @@ const IPDDischargeSummary = () => {
                       <Heading fontSize="16px" fontWeight="700" color="#161616">
                         {selectedPatientObj.patient_name || `${selectedPatientObj.first_name} ${selectedPatientObj.last_name}`}
                       </Heading>
-                      <Badge colorScheme="blue" fontSize="11px">UMR: {selectedPatientObj.umr_no || "N/A"}</Badge>
-                      <Badge colorScheme="teal" fontSize="11px">ADM: {selectedPatientObj.admission_number || `ADM-${selectedPatientObj.admission_id}`}</Badge>
+                      <Badge colorScheme="blue" fontSize="12px">UMR: {selectedPatientObj.umr_no || "N/A"}</Badge>
+                      <Badge colorScheme="teal" fontSize="12px">ADM: {selectedPatientObj.admission_number || `ADM-${selectedPatientObj.admission_id}`}</Badge>
                     </HStack>
-                    <HStack spacing={3} fontSize="12px" color="#969696" mt="2px">
+                    <HStack spacing={3} fontSize="12px" color="#6B6B75" mt="2px">
                       <Text>{selectedPatientObj.age ? `${selectedPatientObj.age} Years` : ""} • {selectedPatientObj.gender || "Gender N/A"}</Text>
                       <Text>•</Text>
                       <Text fontWeight="600" color="#334155">Bed: {selectedPatientObj.bed_number ? `${selectedPatientObj.bed_number} (${selectedPatientObj.ward_name || "General"})` : "Unassigned"}</Text>
@@ -638,7 +638,7 @@ const IPDDischargeSummary = () => {
 
                 <HStack spacing={4}>
                   <Box textAlign="right">
-                    <Text fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase">Length of Inpatient Stay</Text>
+                    <Text fontSize="12px" fontWeight="600" color="#6B6B75">Length of Inpatient Stay</Text>
                     <Badge colorScheme="purple" fontSize="13px" px={3} py={1} borderRadius="md" fontWeight="700">
                       {los.text} ({los.days} Days, {los.hours} Hours)
                     </Badge>
@@ -650,13 +650,13 @@ const IPDDischargeSummary = () => {
             <Box
               bg="#fffbeb"
               border="1px solid #fef3c7"
-              borderLeft="5px solid #f59e0b"
+              borderLeft="1px solid #f59e0b"
               borderRadius="10px"
               p={4}
               mb={6}
             >
               <HStack spacing={3}>
-                <AlertTriangle size={20} color="#d97706" />
+                <AlertTriangle size={20} color="#92400E" />
                 <Box>
                   <Text fontWeight="600" fontSize="13px" color="#92400e">
                     Select an Inpatient Admission Below
@@ -675,7 +675,7 @@ const IPDDischargeSummary = () => {
               <Box bg="white" border="1px solid #E5E5E5" borderRadius="10px" p={5} boxShadow="0 1px 3px rgba(0,0,0,0.03)">
                 <Flex align="center" gap={2} mb={4} pb={2} borderBottom="1px solid #f1f5f9">
                   <Building size={18} color="#111111" />
-                  <Heading fontSize="14px" fontWeight="700" color="#161616" textTransform="uppercase" letterSpacing="0.03em">
+                  <Heading fontSize="14px" fontWeight="700" color="#161616">
                     1. Admission & Discharge Particulars
                   </Heading>
                 </Flex>
@@ -868,7 +868,7 @@ const IPDDischargeSummary = () => {
               <Box bg="white" border="1px solid #E5E5E5" borderRadius="10px" p={5} boxShadow="0 1px 3px rgba(0,0,0,0.03)">
                 <Flex align="center" gap={2} mb={4} pb={2} borderBottom="1px solid #f1f5f9">
                   <ClipboardList size={18} color="#111111" />
-                  <Heading fontSize="14px" fontWeight="700" color="#161616" textTransform="uppercase" letterSpacing="0.03em">
+                  <Heading fontSize="14px" fontWeight="700" color="#161616">
                     2. Clinical Presentation & Past History
                   </Heading>
                 </Flex>
@@ -934,7 +934,7 @@ const IPDDischargeSummary = () => {
               <Box bg="white" border="1px solid #E5E5E5" borderRadius="10px" p={5} boxShadow="0 1px 3px rgba(0,0,0,0.03)">
                 <Flex align="center" gap={2} mb={4} pb={2} borderBottom="1px solid #f1f5f9">
                   <Stethoscope size={18} color="#111111" />
-                  <Heading fontSize="14px" fontWeight="700" color="#161616" textTransform="uppercase" letterSpacing="0.03em">
+                  <Heading fontSize="14px" fontWeight="700" color="#161616">
                     3. Diagnoses, Hospital Stay Course & Interventions
                   </Heading>
                 </Flex>
@@ -1009,7 +1009,7 @@ const IPDDischargeSummary = () => {
               <Box bg="white" border="1px solid #E5E5E5" borderRadius="10px" p={5} boxShadow="0 1px 3px rgba(0,0,0,0.03)">
                 <Flex align="center" gap={2} mb={4} pb={2} borderBottom="1px solid #f1f5f9">
                   <Activity size={18} color="#111111" />
-                  <Heading fontSize="14px" fontWeight="700" color="#161616" textTransform="uppercase" letterSpacing="0.03em">
+                  <Heading fontSize="14px" fontWeight="700" color="#161616">
                     4. Diagnostic Investigations & Findings
                   </Heading>
                 </Flex>
@@ -1047,7 +1047,7 @@ const IPDDischargeSummary = () => {
               <Box bg="white" border="1px solid #E5E5E5" borderRadius="10px" p={5} boxShadow="0 1px 3px rgba(0,0,0,0.03)">
                 <Flex align="center" gap={2} mb={4} pb={2} borderBottom="1px solid #f1f5f9">
                   <Thermometer size={18} color="#111111" />
-                  <Heading fontSize="14px" fontWeight="700" color="#161616" textTransform="uppercase" letterSpacing="0.03em">
+                  <Heading fontSize="14px" fontWeight="700" color="#161616">
                     5. Discharge Vitals & Physical Status
                   </Heading>
                 </Flex>
@@ -1057,7 +1057,7 @@ const IPDDischargeSummary = () => {
                 </Text>
                 <SimpleGrid columns={{ base: 2, sm: 3, md: 7 }} spacing={3} mb={4}>
                   <Box bg="#F1F1F1" p={2.5} borderRadius="8px" border="1px solid #E5E5E5">
-                    <Text fontSize="10px" fontWeight="700" color="#969696" textTransform="uppercase">Blood Pressure</Text>
+                    <Text fontSize="12px" fontWeight="700" color="#6B6B75">Blood Pressure</Text>
                     <Input
                       size="xs"
                       mt={1}
@@ -1067,7 +1067,7 @@ const IPDDischargeSummary = () => {
                     />
                   </Box>
                   <Box bg="#F1F1F1" p={2.5} borderRadius="8px" border="1px solid #E5E5E5">
-                    <Text fontSize="10px" fontWeight="700" color="#969696" textTransform="uppercase">Pulse Rate</Text>
+                    <Text fontSize="12px" fontWeight="700" color="#6B6B75">Pulse Rate</Text>
                     <Input
                       size="xs"
                       mt={1}
@@ -1077,7 +1077,7 @@ const IPDDischargeSummary = () => {
                     />
                   </Box>
                   <Box bg="#F1F1F1" p={2.5} borderRadius="8px" border="1px solid #E5E5E5">
-                    <Text fontSize="10px" fontWeight="700" color="#969696" textTransform="uppercase">Temperature</Text>
+                    <Text fontSize="12px" fontWeight="700" color="#6B6B75">Temperature</Text>
                     <Input
                       size="xs"
                       mt={1}
@@ -1087,7 +1087,7 @@ const IPDDischargeSummary = () => {
                     />
                   </Box>
                   <Box bg="#F1F1F1" p={2.5} borderRadius="8px" border="1px solid #E5E5E5">
-                    <Text fontSize="10px" fontWeight="700" color="#969696" textTransform="uppercase">SpO2 Oxygen</Text>
+                    <Text fontSize="12px" fontWeight="700" color="#6B6B75">SpO2 Oxygen</Text>
                     <Input
                       size="xs"
                       mt={1}
@@ -1097,7 +1097,7 @@ const IPDDischargeSummary = () => {
                     />
                   </Box>
                   <Box bg="#F1F1F1" p={2.5} borderRadius="8px" border="1px solid #E5E5E5">
-                    <Text fontSize="10px" fontWeight="700" color="#969696" textTransform="uppercase">Resp Rate</Text>
+                    <Text fontSize="12px" fontWeight="700" color="#6B6B75">Resp Rate</Text>
                     <Input
                       size="xs"
                       mt={1}
@@ -1107,7 +1107,7 @@ const IPDDischargeSummary = () => {
                     />
                   </Box>
                   <Box bg="#F1F1F1" p={2.5} borderRadius="8px" border="1px solid #E5E5E5">
-                    <Text fontSize="10px" fontWeight="700" color="#969696" textTransform="uppercase">Blood Glucose</Text>
+                    <Text fontSize="12px" fontWeight="700" color="#6B6B75">Blood Glucose</Text>
                     <Input
                       size="xs"
                       mt={1}
@@ -1117,7 +1117,7 @@ const IPDDischargeSummary = () => {
                     />
                   </Box>
                   <Box bg="#F1F1F1" p={2.5} borderRadius="8px" border="1px solid #E5E5E5">
-                    <Text fontSize="10px" fontWeight="700" color="#969696" textTransform="uppercase">Body Weight</Text>
+                    <Text fontSize="12px" fontWeight="700" color="#6B6B75">Body Weight</Text>
                     <Input
                       size="xs"
                       mt={1}
@@ -1147,7 +1147,7 @@ const IPDDischargeSummary = () => {
                 <Flex justify="space-between" align="center" mb={4} pb={2} borderBottom="1px solid #f1f5f9">
                   <HStack spacing={2}>
                     <Pill size={18} color="#111111" />
-                    <Heading fontSize="14px" fontWeight="700" color="#161616" textTransform="uppercase" letterSpacing="0.03em">
+                    <Heading fontSize="14px" fontWeight="700" color="#161616">
                       6. Discharge Prescription (Medicines to Continue at Home)
                     </Heading>
                   </HStack>
@@ -1167,20 +1167,20 @@ const IPDDischargeSummary = () => {
                   <Table size="sm" variant="simple">
                     <Thead bg="#F1F1F1">
                       <Tr>
-                        <Th fontSize="10px" color="#969696" w="30px">#</Th>
-                        <Th fontSize="10px" color="#969696">Medicine Name & Strength</Th>
-                        <Th fontSize="10px" color="#969696" w="110px">Dosage / Form</Th>
-                        <Th fontSize="10px" color="#969696" w="110px">Route</Th>
-                        <Th fontSize="10px" color="#969696" w="120px">Frequency</Th>
-                        <Th fontSize="10px" color="#969696" w="110px">Duration</Th>
-                        <Th fontSize="10px" color="#969696">Instructions / Advice</Th>
-                        <Th fontSize="10px" color="#969696" w="45px" textAlign="center">Del</Th>
+                        <Th fontSize="12px" color="#6B6B75" w="30px">#</Th>
+                        <Th fontSize="12px" color="#6B6B75">Medicine Name & Strength</Th>
+                        <Th fontSize="12px" color="#6B6B75" w="110px">Dosage / Form</Th>
+                        <Th fontSize="12px" color="#6B6B75" w="110px">Route</Th>
+                        <Th fontSize="12px" color="#6B6B75" w="120px">Frequency</Th>
+                        <Th fontSize="12px" color="#6B6B75" w="110px">Duration</Th>
+                        <Th fontSize="12px" color="#6B6B75">Instructions / Advice</Th>
+                        <Th fontSize="12px" color="#6B6B75" w="45px" textAlign="center">Del</Th>
                       </Tr>
                     </Thead>
                     <Tbody>
                       {formData.medications_prescribed.map((med, idx) => (
                         <Tr key={idx}>
-                          <Td fontSize="12px" color="#969696" fontWeight="600">{idx + 1}</Td>
+                          <Td fontSize="12px" color="#6B6B75" fontWeight="600">{idx + 1}</Td>
                           <Td>
                             <Input
                               size="xs"
@@ -1268,7 +1268,7 @@ const IPDDischargeSummary = () => {
               <Box bg="white" border="1px solid #E5E5E5" borderRadius="10px" p={5} boxShadow="0 1px 3px rgba(0,0,0,0.03)">
                 <Flex align="center" gap={2} mb={4} pb={2} borderBottom="1px solid #f1f5f9">
                   <Heart size={18} color="#111111" />
-                  <Heading fontSize="14px" fontWeight="700" color="#161616" textTransform="uppercase" letterSpacing="0.03em">
+                  <Heading fontSize="14px" fontWeight="700" color="#161616">
                     7. Post-Discharge Care, Follow-up & Red Flag Warnings
                   </Heading>
                 </Flex>
@@ -1363,7 +1363,7 @@ const IPDDischargeSummary = () => {
           <Flex justify="space-between" align="center" maxW="1400px" mx="auto">
             <HStack spacing={2} display={{ base: "none", md: "flex" }}>
               <CheckCircle size={16} color="#16a34a" />
-              <Text fontSize="12px" color="#969696">
+              <Text fontSize="12px" color="#6B6B75">
                 NABH / JCI compliant discharge record. All entered clinical data will be permanently archived into patient EHR.
               </Text>
             </HStack>
@@ -1435,12 +1435,12 @@ const IPDDischargeSummary = () => {
               align="center"
               h="20px"
             >
-              <Text fontSize="11px" fontWeight="600" color="#111111">
+              <Text fontSize="12px" fontWeight="600" color="#111111">
                 {totalSummaries} Records
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#969696">
+          <Text fontSize="12px" color="#6B6B75">
             Hospital inpatient clinical discharge records, treatment course, prescription cards, and follow-up advice
           </Text>
         </Box>
@@ -1502,65 +1502,65 @@ const IPDDischargeSummary = () => {
       <SimpleGrid columns={{ base: 1, sm: 2, md: 5 }} spacing="12px" mb="16px">
         <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="14px">
           <Stat>
-            <StatLabel color="#969696" fontSize="11px" fontWeight="600" textTransform="uppercase" letterSpacing="0.05em">
+            <StatLabel color="#6B6B75" fontSize="12px" fontWeight="600">
               Total Summaries
             </StatLabel>
             <StatNumber fontSize="20px" fontWeight="700" color="#161616" mt="2px">
               {totalSummaries}
             </StatNumber>
-            <StatHelpText mb={0} fontSize="11px" color="#969696" mt="2px">
+            <StatHelpText mb={0} fontSize="12px" color="#6B6B75" mt="2px">
               Discharge cards created
             </StatHelpText>
           </Stat>
         </Box>
         <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="14px">
           <Stat>
-            <StatLabel color="#969696" fontSize="11px" fontWeight="600" textTransform="uppercase" letterSpacing="0.05em">
+            <StatLabel color="#6B6B75" fontSize="12px" fontWeight="600">
               Normal Discharge
             </StatLabel>
             <StatNumber fontSize="20px" fontWeight="700" color="#16a34a" mt="2px">
               {normalCount}
             </StatNumber>
-            <StatHelpText mb={0} fontSize="11px" color="#969696" mt="2px">
+            <StatHelpText mb={0} fontSize="12px" color="#6B6B75" mt="2px">
               Routine clinical recovery
             </StatHelpText>
           </Stat>
         </Box>
         <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="14px">
           <Stat>
-            <StatLabel color="#969696" fontSize="11px" fontWeight="600" textTransform="uppercase" letterSpacing="0.05em">
+            <StatLabel color="#6B6B75" fontSize="12px" fontWeight="600">
               LAMA / DAMA
             </StatLabel>
-            <StatNumber fontSize="20px" fontWeight="700" color="#dc2626" mt="2px">
+            <StatNumber fontSize="20px" fontWeight="700" color="#B91C1C" mt="2px">
               {lamaCount}
             </StatNumber>
-            <StatHelpText mb={0} fontSize="11px" color="#969696" mt="2px">
+            <StatHelpText mb={0} fontSize="12px" color="#6B6B75" mt="2px">
               Against medical advice
             </StatHelpText>
           </Stat>
         </Box>
         <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="14px">
           <Stat>
-            <StatLabel color="#969696" fontSize="11px" fontWeight="600" textTransform="uppercase" letterSpacing="0.05em">
+            <StatLabel color="#6B6B75" fontSize="12px" fontWeight="600">
               Transferred Out
             </StatLabel>
-            <StatNumber fontSize="20px" fontWeight="700" color="#ea580c" mt="2px">
+            <StatNumber fontSize="20px" fontWeight="700" color="#C2410C" mt="2px">
               {transferCount}
             </StatNumber>
-            <StatHelpText mb={0} fontSize="11px" color="#969696" mt="2px">
+            <StatHelpText mb={0} fontSize="12px" color="#6B6B75" mt="2px">
               Referred to other facility
             </StatHelpText>
           </Stat>
         </Box>
         <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="14px">
           <Stat>
-            <StatLabel color="#969696" fontSize="11px" fontWeight="600" textTransform="uppercase" letterSpacing="0.05em">
+            <StatLabel color="#6B6B75" fontSize="12px" fontWeight="600">
               Deceased
             </StatLabel>
             <StatNumber fontSize="20px" fontWeight="700" color="#4b5563" mt="2px">
               {deathCount}
             </StatNumber>
-            <StatHelpText mb={0} fontSize="11px" color="#969696" mt="2px">
+            <StatHelpText mb={0} fontSize="12px" color="#6B6B75" mt="2px">
               Death summary filed
             </StatHelpText>
           </Stat>
@@ -1640,7 +1640,7 @@ const IPDDischargeSummary = () => {
               fontSize="12px"
               variant="outline"
               borderColor="#EFEFEF"
-              color="#969696"
+              color="#6B6B75"
               onClick={() => {
                 setSearchQuery("");
                 setTypeFilter("all");
@@ -1658,7 +1658,7 @@ const IPDDischargeSummary = () => {
           <Flex justify="center" align="center" h="300px">
             <VStack spacing={3}>
               <Spinner size="md" color="#111111" thickness="3px" />
-              <Text fontSize="12px" color="#969696">
+              <Text fontSize="12px" color="#6B6B75">
                 Loading discharge summaries…
               </Text>
             </VStack>
@@ -1669,7 +1669,7 @@ const IPDDischargeSummary = () => {
               <Text fontSize="14px" fontWeight="600" color="#161616">
                 No Discharge Summaries Recorded
               </Text>
-              <Text fontSize="12px" color="#969696" maxW="420px" textAlign="center">
+              <Text fontSize="12px" color="#6B6B75" maxW="420px" textAlign="center">
                 There are no discharge summary sheets created yet. Draft a complete accredited discharge card for an inpatient.
               </Text>
               <Button
@@ -1695,16 +1695,16 @@ const IPDDischargeSummary = () => {
             <Table variant="simple" size="sm">
               <Thead bg="#fafbfc">
                 <Tr>
-                  <Th py="10px" pl="16px" fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Discharge Date</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Patient Details</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Admission No</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Bed / Ward</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Attending Doctor</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Stay (LOS)</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Discharge Type</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Condition</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Primary Diagnosis</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF" textAlign="center" w="100px">Actions</Th>
+                  <Th py="10px" pl="16px" fontSize="12px" fontWeight="600" color="#6B6B75" borderBottom="1px solid #EFEFEF">Discharge Date</Th>
+                  <Th fontSize="12px" fontWeight="600" color="#6B6B75" borderBottom="1px solid #EFEFEF">Patient Details</Th>
+                  <Th fontSize="12px" fontWeight="600" color="#6B6B75" borderBottom="1px solid #EFEFEF">Admission No</Th>
+                  <Th fontSize="12px" fontWeight="600" color="#6B6B75" borderBottom="1px solid #EFEFEF">Bed / Ward</Th>
+                  <Th fontSize="12px" fontWeight="600" color="#6B6B75" borderBottom="1px solid #EFEFEF">Attending Doctor</Th>
+                  <Th fontSize="12px" fontWeight="600" color="#6B6B75" borderBottom="1px solid #EFEFEF">Stay (LOS)</Th>
+                  <Th fontSize="12px" fontWeight="600" color="#6B6B75" borderBottom="1px solid #EFEFEF">Discharge Type</Th>
+                  <Th fontSize="12px" fontWeight="600" color="#6B6B75" borderBottom="1px solid #EFEFEF">Condition</Th>
+                  <Th fontSize="12px" fontWeight="600" color="#6B6B75" borderBottom="1px solid #EFEFEF">Primary Diagnosis</Th>
+                  <Th fontSize="12px" fontWeight="600" color="#6B6B75" borderBottom="1px solid #EFEFEF" textAlign="center" w="100px">Actions</Th>
                 </Tr>
               </Thead>
               <Tbody>
@@ -1714,13 +1714,13 @@ const IPDDischargeSummary = () => {
                       <Text fontWeight="600" color="#161616">
                         {new Date(sum.discharge_date || sum.created_at).toLocaleDateString()}
                       </Text>
-                      <Text color="#969696" fontSize="11px">{sum.discharge_time || "12:00"}</Text>
+                      <Text color="#6B6B75" fontSize="12px">{sum.discharge_time || "12:00"}</Text>
                     </Td>
                     <Td py="10px">
                       <Text fontWeight="600" fontSize="12.5px" color="#161616" lineHeight="1.3">
                         {sum.patient_first_name} {sum.patient_last_name}
                       </Text>
-                      <HStack spacing={1} fontSize="11px" color="#969696">
+                      <HStack spacing={1} fontSize="12px" color="#6B6B75">
                         <Text>UMR: {sum.umr_no || "N/A"}</Text>
                         <Text>•</Text>
                         <Text>
@@ -1732,7 +1732,7 @@ const IPDDischargeSummary = () => {
                       <Text fontWeight="600" color="#111111">
                         {sum.admission_number || `ADM-${sum.admission_id}`}
                       </Text>
-                      <Text color="#969696" fontSize="11px">
+                      <Text color="#6B6B75" fontSize="12px">
                         {sum.admission_time
                           ? `Adm: ${new Date(sum.admission_time).toLocaleDateString()}`
                           : ""}
@@ -1742,7 +1742,7 @@ const IPDDischargeSummary = () => {
                       <Text fontWeight="500" color="#161616">
                         {sum.bed_number ? `Bed ${sum.bed_number}` : "Unassigned"}
                       </Text>
-                      <Text fontSize="11px" color="#969696">
+                      <Text fontSize="12px" color="#6B6B75">
                         {sum.ward_name || ""}
                       </Text>
                     </Td>
@@ -1750,7 +1750,7 @@ const IPDDischargeSummary = () => {
                       {sum.doctor_name || "Attending Physician"}
                     </Td>
                     <Td py="10px" fontSize="12px">
-                      <Badge colorScheme="purple" fontSize="10.5px">
+                      <Badge colorScheme="purple" fontSize="12px">
                         {sum.length_of_stay_days || 0}d {sum.length_of_stay_hours || 0}h
                       </Badge>
                     </Td>

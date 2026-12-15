@@ -83,7 +83,7 @@ export const populateNextYearOfHolidays = async (req, res) => {
       const query = `
         INSERT INTO holidays (holiday_date, name) 
         VALUES ${placeholders} 
-        ON CONFLICT (holiday_date) DO NOTHING 
+        ON CONFLICT ((COALESCE(hospital_id, 0)), holiday_date) DO NOTHING 
         RETURNING *`;
       
       const result = await pool.query(query, values);
@@ -619,7 +619,7 @@ export const createHoliday = async (req, res) => {
     const result = await pool.query(
       `INSERT INTO holidays (holiday_date, name, holiday_type)
        VALUES ($1, $2, $3)
-       ON CONFLICT (holiday_date) DO UPDATE SET name = $2, holiday_type = $3
+       ON CONFLICT ((COALESCE(hospital_id, 0)), holiday_date) DO UPDATE SET name = $2, holiday_type = $3
        RETURNING holiday_id, TO_CHAR(holiday_date, 'YYYY-MM-DD') as holiday_date, name, holiday_type`,
       [holiday_date, name, type]
     );

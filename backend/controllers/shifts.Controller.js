@@ -303,7 +303,7 @@ export const assignShifts = async (req, res) => {
 export const getAllShiftDetails = async (req, res) => {
   const {hospital_id} = req.query;
   try {
-    const query = `SELECT * FROM schedule_details WHERE hospital_id = $1`;
+    const query = `SELECT sd.* FROM schedule_details sd JOIN employees e ON e.employee_id = sd.employee_id WHERE e.hospital_id = $1`;
 
     const result = await pool.query(query, [hospital_id]);
 
@@ -315,7 +315,6 @@ export const getAllShiftDetails = async (req, res) => {
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Internal Server Error" });
-    throw error.message;
   }
 };
 
@@ -339,7 +338,6 @@ export const getShiftDetailsById = async (req, res) => {
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Internal Server Error" });
-    throw error.message;
   }
 };
 
@@ -359,7 +357,6 @@ export const getAllShiftSchedules = async (req, res) => {
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Internal Server Error" });
-    throw error.message;
   }
 };
 
@@ -381,7 +378,6 @@ export const getSchedulesById = async (req, res) => {
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Internal Server Error" });
-    throw error.message;
   }
 };
 
@@ -400,9 +396,13 @@ export const deleteSchedule = async (req, res) => {
     ]);
 
     // delete main schedule
-    await client.query("DELETE FROM schedules WHERE schedule_id = $1", [
+    const removed = await client.query("DELETE FROM schedules WHERE schedule_id = $1", [
       scheduleId,
     ]);
+    if (!removed.rowCount) {
+      await client.query("ROLLBACK");
+      return res.status(404).json({ error: "Schedule not found" });
+    }
 
     await client.query("COMMIT");
     res
@@ -660,7 +660,6 @@ export const getAllShiftDetailsById = async (req, res) => {
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Internal Server Error" });
-    throw error.message;
   }
 };
 
@@ -713,7 +712,7 @@ export const getAllWorkLocations = async (req, res) => {
     });
   } catch (error) {
     console.error(error);
-    throw error;
+    res.status(500).json({ message: "Internal Server Error" });
   }
 };
 
@@ -776,6 +775,5 @@ export const updateScheduleDetail = async (req, res) => {
   } catch (error) {
     console.error("Error updating schedule detail:", error);
     res.status(500).json({ error: "Internal server error." });
-    throw error;
   }
 };

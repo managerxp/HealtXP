@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../utils/apiOrigin';
 // EmrDocument.jsx
 import React, { useState, useEffect } from 'react';
 import {
@@ -75,9 +76,10 @@ import { useDropzone } from 'react-dropzone';
 import axios from 'axios';
 import { format } from 'date-fns';
 
-const API_BASE_URL = 'http://localhost:6100/api';
+const API_BASE_URL = `${API_ORIGIN}/api`;
 // FastAPI OCR service
-const FASTAPI_OCR_URL = 'http://localhost:8000';
+// set VITE_OCR_URL where the OCR service is not on the same machine
+const FASTAPI_OCR_URL = import.meta.env.VITE_OCR_URL || 'http://localhost:8000';
 
 const EMRDocuments = () => {
   // State variables
@@ -1019,7 +1021,7 @@ const EMRDocuments = () => {
                                 <Text fontSize="sm" fontWeight="medium">
                                   {file.name}
                                 </Text>
-                                <Text fontSize="xs" color="gray.500">
+                                <Text fontSize="sm" color="gray.500">
                                   {formatFileSize(file.size)}
                                 </Text>
                               </Box>
@@ -1135,7 +1137,7 @@ const EMRDocuments = () => {
                                     overflowY="auto"
                                   >
                                     <Code colorScheme="dark" w="100%">
-                                      <pre style={{ fontSize: '12px', color: 'white', margin: 0 }}>
+                                      <pre style={{ fontSize: '13px', color: 'white', margin: 0 }}>
                                         {JSON.stringify(extractedData[filename].jsonOutput, null, 2)}
                                       </pre>
                                     </Code>
@@ -1160,12 +1162,12 @@ const EMRDocuments = () => {
                                 <Text fontWeight="medium" fontSize="sm">{filename}</Text>
                               </HStack>
                               {extractedData[filename].success && (
-                                <Text fontSize="xs" color="gray.600" mt={1}>
-                                  📝 Extracted: {extractedData[filename].plainText?.length || 0} characters
+                                <Text fontSize="sm" color="gray.600" mt={1}>
+                                  Extracted: {extractedData[filename].plainText?.length || 0} characters
                                 </Text>
                               )}
                               {extractedData[filename].error && (
-                                <Text fontSize="xs" color="red.500" mt={1}>
+                                <Text fontSize="sm" color="red.500" mt={1}>
                                   ❌ Error: {extractedData[filename].error}
                                 </Text>
                               )}
@@ -1331,7 +1333,7 @@ const EMRDocuments = () => {
                                     {getDocumentTypeLabel(doc.doc_type)}
                                   </Badge>
                                 </HStack>
-                                <HStack fontSize="xs" color="gray.500">
+                                <HStack fontSize="sm" color="gray.500">
                                   <CalendarIcon />
                                   <Text>
                                     {format(new Date(doc.uploaded_at), 'MMM dd, yyyy HH:mm')}
@@ -1414,8 +1416,8 @@ const EMRDocuments = () => {
                                               >
                                                 {file.originalname || file.filename}
                                               </Text>
-                                              <Text fontSize="xs" color="gray.500">
-                                                {file.size ? formatFileSize(file.size) : 'N/A'} • {file.mimetype ? file.mimetype.split('/').pop() : 'unknown'}
+                                              <Text fontSize="sm" color="gray.500">
+                                                {file.size ? formatFileSize(file.size) : 'N/A'}, {file.mimetype ? file.mimetype.split('/').pop() : 'unknown'}
                                               </Text>
                                             </VStack>
                                           </HStack>
@@ -1427,7 +1429,7 @@ const EMRDocuments = () => {
                                                 size="xs"
                                                 variant="solid"
                                                 colorScheme="blue"
-                                                onClick={() => window.open(`http://localhost:6100${file.path || doc.doc_url || ''}`, '_blank')}
+                                                onClick={() => window.open(`${API_ORIGIN}${file.path || doc.doc_url || ''}`, '_blank')}
                                               />
                                             </Tooltip>
                                             <Tooltip label="Delete File">
@@ -1541,13 +1543,13 @@ const EMRDocuments = () => {
                               <FileIcon size={20} color="#4299E1" />
                               <Box>
                                 <Text fontWeight="medium">{file.originalname || file.filename}</Text>
-                                <Text fontSize="xs" color="gray.500">{file.size ? formatFileSize(file.size) : 'N/A'}</Text>
+                                <Text fontSize="sm" color="gray.500">{file.size ? formatFileSize(file.size) : 'N/A'}</Text>
                               </Box>
                             </HStack>
                             <Button
                               size="xs"
                               leftIcon={<DownloadIcon />}
-                              onClick={() => window.open(`http://localhost:6100${file.path || selectedDocument.doc_url || ''}`, '_blank')}
+                              onClick={() => window.open(`${API_ORIGIN}${file.path || selectedDocument.doc_url || ''}`, '_blank')}
                             >
                               View
                             </Button>
@@ -1674,7 +1676,7 @@ const EMRDocuments = () => {
                         overflowY="auto"
                       >
                         <Code colorScheme="dark" w="100%">
-                          <pre style={{ fontSize: '12px', color: 'white', margin: 0 }}>
+                          <pre style={{ fontSize: '13px', color: 'white', margin: 0 }}>
                             {(() => {
                               const filesList = typeof selectedDocumentOCR.docs_content === 'string' ? JSON.parse(selectedDocumentOCR.docs_content) : (selectedDocumentOCR.docs_content || []);
                               const file = Array.isArray(filesList) && filesList[0];
@@ -1734,7 +1736,7 @@ const EMRDocuments = () => {
                                   </Badge>
                                 </HStack>
                                 {file.plainText && (
-                                  <Text fontSize="xs" color="gray.600">
+                                  <Text fontSize="sm" color="gray.600">
                                     {typeof file.plainText === 'string' ? 
                                       (() => {
                                         try {
@@ -1749,7 +1751,7 @@ const EMRDocuments = () => {
                                   </Text>
                                 )}
                                 {file.extractedAt && (
-                                  <Text fontSize="xs" color="gray.500" mt={1}>
+                                  <Text fontSize="sm" color="gray.500" mt={1}>
                                     Extracted: {format(new Date(file.extractedAt), 'MMM dd, yyyy HH:mm')}
                                   </Text>
                                 )}
@@ -1831,7 +1833,7 @@ const EMRDocuments = () => {
                     <VStack>
                       <AttachmentIcon boxSize={6} color="gray.400" />
                       <Text fontSize="sm">Drag & drop files here, or click to select</Text>
-                      <Text fontSize="xs" color="gray.500">Files will be processed with OCR</Text>
+                      <Text fontSize="sm" color="gray.500">Files will be processed with OCR</Text>
                     </VStack>
                   </Box>
                 </FormControl>

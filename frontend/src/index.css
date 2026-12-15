@@ -1,10 +1,56 @@
+/* Hallmark · redesign: full · phase 1 (system and shell) · shape: app screen · theme: obsidian and mint (custom, from the landing page) · genre: modern-minimal
+ * critique: staff must find a screen by its name, read every label at arm's length and know what to press; black marks action, mint marks place, nothing else
+ * built: the project */
 :root {
-  font-family: "Plus Jakarta Sans", Inter, "Segoe UI", system-ui, sans-serif;
+  --hx-font: "Plus Jakarta Sans", Inter, "Segoe UI", system-ui, sans-serif;
+  --hx-canvas: #F1F1F1;
+  --hx-surface: #FFFFFF;
+  --hx-surface-2: #F7F7F9;
+  --hx-ink: #161616;
+  --hx-ink-2: #5C5C66;
+  --hx-muted: #6B6B75;
+  --hx-line: #E5E5E5;
+  --hx-line-soft: #EFEFEF;
+  --hx-accent: #111111;
+  --hx-accent-hover: #262629;
+  --hx-accent-soft: #F0EEFE;
+  --hx-signal: #A6E89B;
+  --hx-on-dark-muted: rgb(255 255 255 / 0.72);
+  --hx-nav-bg: #0D0B16;
+  --hx-nav-ink: #FFFFFF;
+  --hx-nav-muted: rgb(255 255 255 / 0.68);
+  --hx-nav-hover: rgb(255 255 255 / 0.07);
+  --hx-nav-line: rgb(255 255 255 / 0.09);
+  --hx-nav-lip: 0 3px 0 #A6E89B, 0 8px 18px rgb(0 0 0 / 0.28);
+  --hx-accent-ink: #4A3FD1;
+  --hx-danger: #B42318;
+  --hx-danger-soft: #FEF3F2;
+  --hx-warning-soft: #FFF8E6;
+  --hx-warning-line: #F5D88A;
+  --hx-warning-ink: #8A5300;
+  --hx-placeholder: #6B6B75;
+  --hx-focus-ring: 0 0 0 3px rgb(74 63 209 / 0.28);
+  --hx-success-soft: #EAF9E7;
+  --hx-print-ink: #111111;
+  --hx-print-paper: #FFFFFF;
+  --hx-print-font: Arial, sans-serif;
+  --hx-scrim: rgb(13 11 22 / 0.45);
+  --hx-shadow: 0 2px 10px rgb(13 11 22 / 0.035);
+  --hx-shadow-pop: 0 14px 36px rgb(13 11 22 / 0.14);
+  --hx-radius-control: 12px;
+  --hx-radius-panel: 24px;
+  --hx-text: 15px;
+  --hx-text-sm: 14px;
+  --hx-text-xs: 13px;
+  --hx-control-h: 40px;
+  --dur-micro: 120ms;
+  --dur-short: 180ms;
+  font-family: var(--hx-font);
   line-height: 1.5;
   font-weight: 400;
   color-scheme: light;
-  color: #161616;
-  background-color: #F1F1F1;
+  color: var(--hx-ink);
+  background-color: var(--hx-canvas);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -23,9 +69,20 @@ body {
   padding: 0;
   min-width: 320px;
   min-height: 100vh;
-  background-color: #F1F1F1;
-  color: #161616;
-  font-family: "Plus Jakarta Sans", Inter, "Segoe UI", system-ui, sans-serif;
+  overflow-x: clip;
+  background-color: var(--hx-canvas);
+  color: var(--hx-ink);
+  font-family: var(--hx-font);
+}
+
+/* one focus ring for anything a keyboard can reach, shown at once */
+:focus-visible {
+  outline: 2px solid var(--hx-accent);
+  outline-offset: 2px;
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
 #root {
@@ -79,3 +136,37 @@ a {
     background: white;
   }
 }
+
+/* Dark mode. Many screens hard-code their colours, so the whole page is inverted and the
+   parts that are already dark, and photographs, are flipped back. Printing is unaffected. */
+@media screen {
+  html[data-hx-theme="dark"] {
+    filter: invert(0.92) hue-rotate(180deg);
+    background: #F1F1F1;
+    min-height: 100%;
+  }
+  html[data-hx-theme="dark"] :is(
+    img:not([src$=".svg"]):not([src^="data:image/svg"]), video, canvas, iframe,
+    .ws-rail, .hxp-auth-hero, .hxp-lp-hero-stage, .hxp-lp-spotlight-nav, .hxp-lp-cta-banner, .hxp-lp-footer
+  ) {
+    filter: invert(1) hue-rotate(180deg);
+  }
+}
+
+.hx-theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #E5E5E5;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #161616;
+  cursor: pointer;
+}
+
+.hx-theme-corner { position: fixed; top: 14px; right: 14px; z-index: 40; }
+
+/* icons inside search boxes must not sit on the placeholder */
+.chakra-input__left-element ~ .chakra-input { padding-inline-start: 2.5rem !important; }

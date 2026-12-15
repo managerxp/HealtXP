@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../utils/apiOrigin';
 import React, { useState, useEffect } from 'react';
 import {
   Box, Container, VStack, HStack, Heading, Text, Button, Flex,
@@ -26,9 +27,9 @@ const BaseUrl = import.meta.env.VITE_API_URL;
 const getStatusColors = (status) => {
   switch(status?.toLowerCase()) {
     case 'verified': return { bg: '#f0fdf4', color: '#166534' };
-    case 'pending': return { bg: '#fffbeb', color: '#d97706' };
+    case 'pending': return { bg: '#fffbeb', color: '#92400E' };
     case 'collected': return { bg: '#F0EEFE', color: '#111111' };
-    case 'in_progress': return { bg: '#fff7ed', color: '#ea580c' };
+    case 'in_progress': return { bg: '#fff7ed', color: '#C2410C' };
     case 'completed': return { bg: '#f5f3ff', color: '#4A3FD1' };
     default: return { bg: '#f5f7fa', color: '#5f6b7a' };
   }
@@ -36,7 +37,7 @@ const getStatusColors = (status) => {
 
 const getPriorityColors = (priority) => {
   switch(priority?.toLowerCase()) {
-    case 'urgent': return { bg: '#fef2f2', color: '#dc2626' };
+    case 'urgent': return { bg: '#fef2f2', color: '#B91C1C' };
     case 'stat': return { bg: '#f5f3ff', color: '#4A3FD1' };
     case 'routine': return { bg: '#F0EEFE', color: '#111111' };
     default: return { bg: '#f5f7fa', color: '#5f6b7a' };
@@ -183,14 +184,14 @@ const LabTestListPage = () => {
   const paginatedHistory = getPaginatedData(filteredHistory, historyCurrentPage, historyPageSize);
 
   const calculateStats = () => {
-    const today = new Date().toISOString().split('T')[0];
+    const today = new Date().toLocaleDateString("en-CA");
     const total = verifiedTests.length;
     const verified = verifiedTests.filter(t => t.status === 'Verified').length;
     const urgent = verifiedTests.filter(t => t.priority === 'urgent').length;
     const pending = total - verified;
-    const todayCount = verifiedTests.filter(t => new Date(t.collection_created_at).toISOString().split('T')[0] === today).length;
+    const todayCount = verifiedTests.filter(t => new Date(t.collection_created_at).toLocaleDateString("en-CA") === today).length;
     const totalHistory = historyResults.length;
-    const todayHistory = historyResults.filter(r => new Date(r.result_entry_date).toISOString().split('T')[0] === today).length;
+    const todayHistory = historyResults.filter(r => new Date(r.result_entry_date).toLocaleDateString("en-CA") === today).length;
     setStats({ total, verified, urgent, pending, today: todayCount, totalHistory, todayHistory });
   };
 
@@ -258,7 +259,7 @@ const LabTestListPage = () => {
   };
 
   const handleViewResult = (result) => {
-    if (result.result_url) window.open(`http://localhost:6100${result.result_url}`, '_blank');
+    if (result.result_url) window.open(`${API_ORIGIN}${result.result_url}`, '_blank');
   };
 
   const handleViewDetails = (result) => {
@@ -266,32 +267,21 @@ const LabTestListPage = () => {
     onOpen();
   };
 
-  const StatCard = ({ label, value, icon, color, description }) => {
-    const colorMap = { blue: '#111111', green: '#166534', red: '#dc2626', yellow: '#d97706', purple: '#4A3FD1' };
-    const bgMap = { blue: '#F0EEFE', green: '#f0fdf4', red: '#fef2f2', yellow: '#fffbeb', purple: '#f5f3ff' };
-    return (
-      <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid" borderTopColor={colorMap[color]} borderRadius="8px" p="14px">
-        <Flex justify="space-between" align="start">
-          <Box>
-            <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">{label}</Text>
-            <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{value}</Text>
-            {description && <Text fontSize="11px" color="#b0b8c4" mt="2px">{description}</Text>}
-          </Box>
-          <Box p="6px" bg={bgMap[color]} borderRadius="6px">
-            <Icon as={icon} boxSize={4} color={colorMap[color]} />
-          </Box>
-        </Flex>
-      </Box>
-    );
-  };
+  const StatCard = ({ label, value, icon, color, description }) => (
+    <div style={{ borderTop: "2px solid var(--hx-line)", padding: "10px 0 4px" }}>
+      <div style={{ fontSize: "13px", fontWeight: 600, color: "var(--hx-muted)" }}>{label}</div>
+      <div style={{ fontSize: "26px", fontWeight: 700, lineHeight: 1.2, color: "var(--hx-ink)", marginTop: "4px" }}>{value ?? "—"}</div>
+      {description && <div style={{ fontSize: "13px", color: "var(--hx-muted)", marginTop: "2px" }}>{description}</div>}
+    </div>
+  );
 
   const PaginationControls = ({ currentPage, totalPages, onPageChange, pageSize, onPageSizeChange, totalItems }) => (
     <Flex justify="space-between" align="center" mt="12px" pt="12px" borderTop="1px solid #EFEFEF">
-      <Text fontSize="11px" color="#969696">
+      <Text fontSize="13px" color="var(--hx-muted)">
         Showing {Math.min((currentPage - 1) * pageSize + 1, totalItems)} to {Math.min(currentPage * pageSize, totalItems)} of {totalItems} entries
       </Text>
       <HStack spacing="4px">
-        <Select size="sm" h="30px" value={pageSize} onChange={(e) => onPageSizeChange(Number(e.target.value))} width="auto" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="11px">
+        <Select size="sm" h="30px" value={pageSize} onChange={(e) => onPageSizeChange(Number(e.target.value))} width="auto" bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px">
           <option value={5}>5 / page</option>
           <option value={10}>10 / page</option>
           <option value={25}>25 / page</option>
@@ -305,7 +295,7 @@ const LabTestListPage = () => {
           else if (currentPage >= totalPages - 2) pageNum = totalPages - 4 + i;
           else pageNum = currentPage - 2 + i;
           return (
-            <Button key={pageNum} size="sm" h="30px" minW="30px" px="10px" variant={currentPage === pageNum ? "solid" : "outline"} bg={currentPage === pageNum ? "#111111" : "white"} color={currentPage === pageNum ? "white" : "#5f6b7a"} borderColor={currentPage === pageNum ? "#111111" : "#EFEFEF"} borderRadius="6px" fontSize="11px" fontWeight="500" _hover={currentPage === pageNum ? { bg: "#262629" } : { bg: "#F1F1F1" }} onClick={() => onPageChange(pageNum)}>{pageNum}</Button>
+            <Button key={pageNum} size="sm" h="30px" minW="30px" px="10px" variant={currentPage === pageNum ? "solid" : "outline"} bg={currentPage === pageNum ? "var(--hx-accent)" : "white"} color={currentPage === pageNum ? "white" : "var(--hx-ink-2)"} borderColor={currentPage === pageNum ? "var(--hx-accent)" : "var(--hx-line-soft)"} borderRadius="6px" fontSize="13px" fontWeight="500" _hover={currentPage === pageNum ? { bg: "var(--hx-accent-hover)" } : { bg: "var(--hx-surface-2)" }} onClick={() => onPageChange(pageNum)}>{pageNum}</Button>
           );
         })}
         <IconButton icon={<FiChevronRightIcon size={12} />} size="sm" w="30px" h="30px" minW="30px" variant="outline" borderColor="#EFEFEF" color="#5f6b7a" borderRadius="6px" _hover={{ bg: "#F1F1F1" }} onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))} isDisabled={currentPage === totalPages} aria-label="Next" />
@@ -318,7 +308,7 @@ const LabTestListPage = () => {
       <Flex justify="center" align="center" minH="100vh" bg="#F1F1F1">
         <VStack spacing={4}>
           <Spinner size="xl" color="#111111" thickness="4px" />
-          <Text color="#969696" fontSize="12px">Loading verified lab tests...</Text>
+          <Text color="var(--hx-muted)" fontSize="13px">Loading verified lab tests...</Text>
         </VStack>
       </Flex>
     );
@@ -335,24 +325,23 @@ const LabTestListPage = () => {
                 <Box bg="#F0EEFE" p="8px" borderRadius="6px"><FaFlask size={16} color="#111111" /></Box>
                 <Heading fontSize="18px" fontWeight="600" color="#161616">Lab Test Management</Heading>
               </Flex>
-              <Text fontSize="12px" color="#969696">Manage and process laboratory tests</Text>
+              <Text fontSize="13px" color="var(--hx-muted)">Manage and process laboratory tests</Text>
             </Box>
             {activeTab === 0 && (
-              <Button leftIcon={<FiSend size={12} />} bg="#111111" color="white" onClick={handleBulkSend} isDisabled={selectedTests.length === 0} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#262629" }}>
+              <Button leftIcon={<FiSend size={12} />} bg="var(--hx-accent)" color="white" onClick={handleBulkSend} isDisabled={selectedTests.length === 0} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="13px" fontWeight="500" _hover={{ bg: "var(--hx-accent-hover)" }}>
                 Process Selected ({selectedTests.length})
               </Button>
             )}
           </Flex>
 
           {/* Stats Overview */}
-          <SimpleGrid columns={{ base: 1, md: 2, lg: activeTab === 0 ? 5 : 4 }} spacing="12px" mb="8px">
+          <SimpleGrid columns={{ base: 1, md: 2, lg: 4 }} spacing="12px" mb="8px">
             <StatCard label={activeTab === 0 ? "Total Tests" : "Total Results"} value={activeTab === 0 ? stats.total : stats.totalHistory} icon={FaFlask} color="blue" />
             <StatCard label={activeTab === 0 ? "Today's Tests" : "Today's Results"} value={activeTab === 0 ? stats.today : stats.todayHistory} icon={FiCheckCircle} color="green" description="Last 24 hours" />
             {activeTab === 0 && (
               <>
                 <StatCard label="Urgent Priority" value={stats.urgent} icon={FiAlertCircle} color="red" />
                 <StatCard label="Pending Results" value={stats.pending} icon={FiClock} color="yellow" />
-                <StatCard label="Avg. Processing" value="2.4h" icon={FiActivity} color="purple" description="Time to result" />
               </>
             )}
             {activeTab === 1 && (
@@ -367,11 +356,11 @@ const LabTestListPage = () => {
           <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" overflow="hidden">
             <Tabs index={activeTab} onChange={setActiveTab} variant="unstyled">
               <TabList borderBottom="1px solid #EFEFEF" px="8px">
-                <Tab _selected={{ color: "#111111", borderBottom: "2px solid #111111" }} color="#969696" fontWeight="500" fontSize="12.5px" py="12px" px="12px" borderBottom="2px solid transparent" mb="-1px">
-                  <HStack spacing="6px"><FaFlask size={12} /><Text>Verified Tests</Text>{filteredTests.length > 0 && <Flex bg="#F0EEFE" borderRadius="4px" px="4px" py="1px"><Text fontSize="10px" fontWeight="600" color="#111111">{filteredTests.length}</Text></Flex>}</HStack>
+                <Tab _selected={{ color: "var(--hx-ink)", borderBottom: "2px solid var(--hx-accent)" }} color="var(--hx-muted)" fontWeight="500" fontSize="14px" py="12px" px="12px" borderBottom="2px solid transparent" mb="-1px">
+                  <HStack spacing="6px"><FaFlask size={12} /><Text>Verified Tests</Text>{filteredTests.length > 0 && <Flex bg="var(--hx-accent-soft)" borderRadius="4px" px="4px" py="1px"><Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">{filteredTests.length}</Text></Flex>}</HStack>
                 </Tab>
-                <Tab _selected={{ color: "#111111", borderBottom: "2px solid #111111" }} color="#969696" fontWeight="500" fontSize="12.5px" py="12px" px="12px" borderBottom="2px solid transparent" mb="-1px">
-                  <HStack spacing="6px"><FaHistory size={12} /><Text>History Results</Text>{filteredHistory.length > 0 && <Flex bg="#f0fdf4" borderRadius="4px" px="4px" py="1px"><Text fontSize="10px" fontWeight="600" color="#166534">{filteredHistory.length}</Text></Flex>}</HStack>
+                <Tab _selected={{ color: "var(--hx-ink)", borderBottom: "2px solid var(--hx-accent)" }} color="var(--hx-muted)" fontWeight="500" fontSize="14px" py="12px" px="12px" borderBottom="2px solid transparent" mb="-1px">
+                  <HStack spacing="6px"><FaHistory size={12} /><Text>History Results</Text>{filteredHistory.length > 0 && <Flex bg="var(--hx-success-soft)" borderRadius="4px" px="4px" py="1px"><Text fontSize="13px" fontWeight="600" color="var(--hxp-green-ink)">{filteredHistory.length}</Text></Flex>}</HStack>
                 </Tab>
               </TabList>
 
@@ -383,48 +372,48 @@ const LabTestListPage = () => {
                     <Grid templateColumns={{ base: "1fr", md: "1fr 1fr" }} gap="12px">
                       <InputGroup size="sm">
                         <InputLeftElement pointerEvents="none"><FiSearch size={12} color="#b0b8c4" /></InputLeftElement>
-                        <Input placeholder="Search test, patient, or ID..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _placeholder={{ color: "#b0b8c4" }} _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
+                        <Input placeholder="Search test, patient, or ID..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _placeholder={{ color: "var(--hx-placeholder)" }} _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }} />
                       </InputGroup>
-                      <Grid templateColumns="1fr 1fr" gap="12px">
-                        <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} size="sm" bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}>
+                      <Grid templateColumns={{ base: "1fr", md: "1fr 1fr" }} gap="12px">
+                        <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} size="sm" bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }}>
                           <option value="all">All Status</option><option value="Verified">Verified</option><option value="Collected">Collected</option><option value="Pending">Pending</option><option value="in_progress">In Progress</option>
                         </Select>
-                        <Button leftIcon={<FiFilter size={12} />} variant="outline" borderColor="#EFEFEF" color="#5f6b7a" size="sm" h="30px" borderRadius="6px" fontSize="12px" _hover={{ bg: "#F1F1F1" }} onClick={clearAllFilters}>Clear Filters</Button>
+                        <Button leftIcon={<FiFilter size={12} />} variant="outline" borderColor="var(--hx-line-soft)" color="var(--hx-ink-2)" size="sm" h="30px" borderRadius="6px" fontSize="13px" _hover={{ bg: "var(--hx-surface-2)" }} onClick={clearAllFilters}>Clear Filters</Button>
                       </Grid>
                     </Grid>
 
                     <Grid templateColumns={{ base: "1fr", md: "repeat(3, 1fr)" }} gap="12px">
                       <InputGroup size="sm">
                         <InputLeftElement pointerEvents="none"><FiHash size={12} color="#b0b8c4" /></InputLeftElement>
-                        <Input placeholder="Label ID..." value={searchLabelId} onChange={(e) => setSearchLabelId(e.target.value)} bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _placeholder={{ color: "#b0b8c4" }} _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
+                        <Input placeholder="Label ID..." value={searchLabelId} onChange={(e) => setSearchLabelId(e.target.value)} bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _placeholder={{ color: "var(--hx-placeholder)" }} _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }} />
                       </InputGroup>
                       <InputGroup size="sm">
                         <InputLeftElement pointerEvents="none"><FaQrcode size={10} color="#b0b8c4" /></InputLeftElement>
-                        <Input placeholder="UMR No..." value={searchUmr} onChange={(e) => setSearchUmr(e.target.value)} bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _placeholder={{ color: "#b0b8c4" }} _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
+                        <Input placeholder="UMR No..." value={searchUmr} onChange={(e) => setSearchUmr(e.target.value)} bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _placeholder={{ color: "var(--hx-placeholder)" }} _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }} />
                       </InputGroup>
                       <InputGroup size="sm">
                         <InputLeftElement pointerEvents="none"><FaHospital size={10} color="#b0b8c4" /></InputLeftElement>
-                        <Input placeholder="Visit ID..." value={searchVisitId} onChange={(e) => setSearchVisitId(e.target.value)} bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _placeholder={{ color: "#b0b8c4" }} _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
+                        <Input placeholder="Visit ID..." value={searchVisitId} onChange={(e) => setSearchVisitId(e.target.value)} bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _placeholder={{ color: "var(--hx-placeholder)" }} _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }} />
                       </InputGroup>
                     </Grid>
                   </VStack>
 
                   <Flex justify="space-between" align="center" mb="12px">
                     <Box>
-                      <Text fontSize="12.5px" fontWeight="600" color="#161616">Verified Tests</Text>
-                      <Text fontSize="11px" color="#969696">{filteredTests.length} tests found • {selectedTests.length} selected</Text>
+                      <Text fontSize="14px" fontWeight="600" color="var(--hx-ink)">Verified Tests</Text>
+                      <Text fontSize="13px" color="var(--hx-muted)">{filteredTests.length} tests found, {selectedTests.length} selected</Text>
                     </Box>
                     <HStack spacing="12px">
                       <Checkbox isChecked={selectedTests.length === paginatedTests.length && paginatedTests.length > 0} isIndeterminate={selectedTests.length > 0 && selectedTests.length < paginatedTests.length} onChange={handleSelectAll} colorScheme="blue">Select All</Checkbox>
-                      <Button variant="ghost" size="sm" h="28px" color="#969696" fontSize="11px" onClick={() => setSelectedTests([])} isDisabled={selectedTests.length === 0}>Clear</Button>
+                      <Button variant="ghost" size="sm" h="28px" color="var(--hx-muted)" fontSize="13px" onClick={() => setSelectedTests([])} isDisabled={selectedTests.length === 0}>Clear</Button>
                     </HStack>
                   </Flex>
 
                   {paginatedTests.length === 0 ? (
                     <Flex justify="center" align="center" h="200px" flexDirection="column">
                       <FaFlask size={24} color="#b0b8c4" />
-                      <Text fontSize="13px" color="#969696" fontWeight="500" mt="8px">No tests found</Text>
-                      <Text fontSize="11px" color="#b0b8c4">Try adjusting your search or filter criteria</Text>
+                      <Text fontSize="13px" color="#6B6B75" fontWeight="500" mt="8px">No tests found</Text>
+                      <Text fontSize="13px" color="var(--hx-placeholder)">Try adjusting your search or filter criteria</Text>
                     </Flex>
                   ) : (
                     <>
@@ -440,13 +429,13 @@ const LabTestListPage = () => {
                                   <Box>
                                     <Flex align="center" gap="6px" mb="4px">
                                       <FaFlask size={10} color="#111111" />
-                                      <Text fontSize="12.5px" fontWeight="600" color="#161616">{test.test_name}</Text>
-                                      <Flex bg={pColors.bg} borderRadius="4px" px="6px" py="2px"><Text fontSize="11px" fontWeight="500" color={pColors.color}>{test.priority || 'Routine'}</Text></Flex>
+                                      <Text fontSize="14px" fontWeight="600" color="var(--hx-ink)">{test.test_name}</Text>
+                                      <Flex bg={pColors.bg} borderRadius="4px" px="6px" py="2px"><Text fontSize="13px" fontWeight="500" color={pColors.color}>{test.priority || 'Routine'}</Text></Flex>
                                     </Flex>
-                                    <HStack spacing="8px" fontSize="11px" color="#5f6b7a" flexWrap="wrap">
+                                    <HStack spacing="8px" fontSize="13px" color="var(--hx-ink-2)" flexWrap="wrap">
                                       <HStack spacing="3px"><FaRegUserCircle size={10} color="#b0b8c4" /><Text>{test.patient_first_name} {test.patient_last_name}</Text></HStack>
                                       <Text color="#d0d5dd">•</Text>
-                                      <HStack spacing="3px"><FiUser size={10} color="#b0b8c4" /><Text>{calculateAge(test.date_of_birth)}y • {test.gender || 'N/A'}</Text></HStack>
+                                      <HStack spacing="3px"><FiUser size={10} color="var(--hx-placeholder)" /><Text>{calculateAge(test.date_of_birth)}y, {test.gender || 'N/A'}</Text></HStack>
                                       <Text color="#d0d5dd">•</Text>
                                       <HStack spacing="3px"><FaQrcode size={10} color="#b0b8c4" /><Text>UMR: {test.umr_no || 'N/A'}</Text></HStack>
                                       <Text color="#d0d5dd">•</Text>
@@ -457,10 +446,10 @@ const LabTestListPage = () => {
 
                                 <Flex align="center" gap="12px">
                                   <Box textAlign="right">
-                                    <Flex bg={sColors.bg} borderRadius="4px" px="6px" py="2px" justifyContent="flex-end"><Text fontSize="11px" fontWeight="500" color={sColors.color}>{test.status}</Text></Flex>
-                                    <Text fontSize="10px" color="#b0b8c4" mt="4px">{formatTimeAgo(test.collection_created_at)}</Text>
+                                    <Flex bg={sColors.bg} borderRadius="4px" px="6px" py="2px" justifyContent="flex-end"><Text fontSize="13px" fontWeight="500" color={sColors.color}>{test.status}</Text></Flex>
+                                    <Text fontSize="13px" color="var(--hx-placeholder)" mt="4px">{formatTimeAgo(test.collection_created_at)}</Text>
                                   </Box>
-                                  <Button rightIcon={<FiChevronRight size={12} />} bg="#111111" color="white" size="sm" h="28px" px="12px" borderRadius="6px" fontSize="11px" fontWeight="500" _hover={{ bg: "#262629" }} onClick={() => handleSendForResult(test)}>Enter Results</Button>
+                                  <Button rightIcon={<FiChevronRight size={12} />} bg="var(--hx-accent)" color="white" size="sm" h="28px" px="12px" borderRadius="6px" fontSize="13px" fontWeight="500" _hover={{ bg: "var(--hx-accent-hover)" }} onClick={() => handleSendForResult(test)}>Enter Results</Button>
                                 </Flex>
                               </Flex>
                             </Box>
@@ -479,13 +468,13 @@ const LabTestListPage = () => {
                         <HStack spacing="8px">
                           <Box bg="#F0EEFE" p="6px" borderRadius="6px"><FiCheckCircle size={14} color="#111111" /></Box>
                           <Box>
-                            <Text fontSize="12px" fontWeight="600" color="#161616">{selectedTests.length} test(s) selected</Text>
-                            <Text fontSize="11px" color="#969696">Ready for result entry</Text>
+                            <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">{selectedTests.length} test(s) selected</Text>
+                            <Text fontSize="13px" color="var(--hx-muted)">Ready for result entry</Text>
                           </Box>
                         </HStack>
                         <HStack spacing="8px">
-                          <Button variant="outline" borderColor="#EFEFEF" color="#5f6b7a" size="sm" h="30px" px="12px" borderRadius="6px" fontSize="12px" _hover={{ bg: "#F1F1F1" }} onClick={() => setSelectedTests([])}>Deselect All</Button>
-                          <Button leftIcon={<FiSend size={12} />} bg="#111111" color="white" size="sm" h="30px" px="14px" borderRadius="6px" fontSize="12px" _hover={{ bg: "#262629" }} onClick={handleBulkSend}>Process Selected</Button>
+                          <Button variant="outline" borderColor="var(--hx-line-soft)" color="var(--hx-ink-2)" size="sm" h="30px" px="12px" borderRadius="6px" fontSize="13px" _hover={{ bg: "var(--hx-surface-2)" }} onClick={() => setSelectedTests([])}>Deselect All</Button>
+                          <Button leftIcon={<FiSend size={12} />} bg="var(--hx-accent)" color="white" size="sm" h="30px" px="14px" borderRadius="6px" fontSize="13px" _hover={{ bg: "var(--hx-accent-hover)" }} onClick={handleBulkSend}>Process Selected</Button>
                         </HStack>
                       </Flex>
                     </Box>
@@ -497,23 +486,23 @@ const LabTestListPage = () => {
                   <Flex mb="16px" gap="12px" flexWrap="wrap">
                     <InputGroup size="sm" flex={1}>
                       <InputLeftElement pointerEvents="none"><FiSearch size={12} color="#b0b8c4" /></InputLeftElement>
-                      <Input placeholder="Search history by test, patient, or ID..." value={historySearchTerm} onChange={(e) => setHistorySearchTerm(e.target.value)} bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _placeholder={{ color: "#b0b8c4" }} _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }} />
+                      <Input placeholder="Search history by test, patient, or ID..." value={historySearchTerm} onChange={(e) => setHistorySearchTerm(e.target.value)} bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _placeholder={{ color: "var(--hx-placeholder)" }} _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }} />
                     </InputGroup>
-                    <Select size="sm" w="180px" value={historyStatusFilter} onChange={(e) => setHistoryStatusFilter(e.target.value)} bg="white" borderColor="#EFEFEF" borderRadius="6px" fontSize="12px" _hover={{ borderColor: "#d0d5dd" }} _focus={{ borderColor: "#111111", boxShadow: "0 0 0 1px #111111" }}>
+                    <Select size="sm" w="180px" value={historyStatusFilter} onChange={(e) => setHistoryStatusFilter(e.target.value)} bg="white" borderColor="var(--hx-line-soft)" borderRadius="6px" fontSize="13px" _hover={{ borderColor: "var(--hx-line)" }} _focus={{ borderColor: "var(--hx-accent)", boxShadow: "0 0 0 1px var(--hx-ink)" }}>
                       <option value="all">All Dates</option><option value="today">Today</option><option value="week">This Week</option><option value="month">This Month</option>
                     </Select>
-                    <Button leftIcon={<FiFilter size={12} />} variant="outline" borderColor="#EFEFEF" color="#5f6b7a" size="sm" h="30px" px="12px" borderRadius="6px" fontSize="12px" _hover={{ bg: "#F1F1F1" }} onClick={() => { setHistorySearchTerm(''); setHistoryStatusFilter('all'); }}>Clear Filters</Button>
+                    <Button leftIcon={<FiFilter size={12} />} variant="outline" borderColor="var(--hx-line-soft)" color="var(--hx-ink-2)" size="sm" h="30px" px="12px" borderRadius="6px" fontSize="13px" _hover={{ bg: "var(--hx-surface-2)" }} onClick={() => { setHistorySearchTerm(''); setHistoryStatusFilter('all'); }}>Clear Filters</Button>
                   </Flex>
 
                   {historyLoading ? (
                     <Flex justify="center" align="center" h="200px">
-                      <VStack spacing="8px"><Spinner size="lg" color="#111111" /><Text fontSize="12px" color="#969696">Loading history results...</Text></VStack>
+                      <VStack spacing="8px"><Spinner size="lg" color="var(--hx-ink)" /><Text fontSize="13px" color="var(--hx-muted)">Loading history results...</Text></VStack>
                     </Flex>
                   ) : paginatedHistory.length === 0 ? (
                     <Flex justify="center" align="center" h="200px" flexDirection="column">
                       <FaHistory size={24} color="#b0b8c4" />
-                      <Text fontSize="13px" color="#969696" fontWeight="500" mt="8px">No results found</Text>
-                      <Text fontSize="11px" color="#b0b8c4">Try adjusting your search or filter criteria</Text>
+                      <Text fontSize="13px" color="#6B6B75" fontWeight="500" mt="8px">No results found</Text>
+                      <Text fontSize="13px" color="var(--hx-placeholder)">Try adjusting your search or filter criteria</Text>
                     </Flex>
                   ) : (
                     <>
@@ -521,45 +510,45 @@ const LabTestListPage = () => {
                         <Table variant="simple" size="sm">
                           <Thead bg="#fafbfc">
                             <Tr>
-                              <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Test Details</Th>
-                              <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Patient Info</Th>
-                              <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">UMR/Visit</Th>
-                              <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Entry Details</Th>
-                              <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="right">Actions</Th>
+                              <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Test Details</Th>
+                              <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Patient Info</Th>
+                              <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">UMR/Visit</Th>
+                              <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Entry Details</Th>
+                              <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" textAlign="right">Actions</Th>
                             </Tr>
                           </Thead>
                           <Tbody>
                             {paginatedHistory.map((result) => (
                               <Tr key={result.result_id} _hover={{ bg: "#F1F1F1" }} borderBottom="1px solid #f0f2f5">
                                 <Td>
-                                  <Text fontSize="12px" fontWeight="600" color="#161616">{result.test_name}</Text>
-                                  <Flex bg="#F0EEFE" borderRadius="4px" px="6px" py="1px" mt="2px" display="inline-flex"><Text fontSize="10px" fontWeight="500" color="#111111">Order #{result.test_order_id}</Text></Flex>
-                                  <Text fontSize="11px" color="#b0b8c4" mt="2px">Result ID: {result.result_id}</Text>
+                                  <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">{result.test_name}</Text>
+                                  <Flex bg="var(--hx-accent-soft)" borderRadius="4px" px="6px" py="1px" mt="2px" display="inline-flex"><Text fontSize="13px" fontWeight="500" color="var(--hx-ink)">Order #{result.test_order_id}</Text></Flex>
+                                  <Text fontSize="13px" color="var(--hx-placeholder)" mt="2px">Result ID: {result.result_id}</Text>
                                 </Td>
                                 <Td>
-                                  <Text fontSize="12px" color="#161616">{result.patient_first_name} {result.patient_last_name}</Text>
-                                  <Text fontSize="11px" color="#b0b8c4" mt="2px">ID: {result.patient_id}</Text>
-                                  <Text fontSize="11px" color="#b0b8c4">Case: #{result.casesheet_id}</Text>
+                                  <Text fontSize="13px" color="var(--hx-ink)">{result.patient_first_name} {result.patient_last_name}</Text>
+                                  <Text fontSize="13px" color="var(--hx-placeholder)" mt="2px">ID: {result.patient_id}</Text>
+                                  <Text fontSize="13px" color="var(--hx-placeholder)">Case: #{result.casesheet_id}</Text>
                                 </Td>
                                 <Td>
                                   <VStack align="start" spacing="4px">
-                                    <Flex bg="#f5f3ff" borderRadius="4px" px="6px" py="1px"><Text fontSize="10px" fontWeight="500" color="#4A3FD1">UMR: {result.umr_no || 'N/A'}</Text></Flex>
-                                    <Flex bg="#f0fdf4" borderRadius="4px" px="6px" py="1px"><Text fontSize="10px" fontWeight="500" color="#166534">Visit: {result.visit_id || 'N/A'}</Text></Flex>
+                                    <Flex bg="var(--hx-accent-soft)" borderRadius="4px" px="6px" py="1px"><Text fontSize="13px" fontWeight="500" color="var(--hx-accent-ink)">UMR: {result.umr_no || 'N/A'}</Text></Flex>
+                                    <Flex bg="var(--hx-success-soft)" borderRadius="4px" px="6px" py="1px"><Text fontSize="13px" fontWeight="500" color="var(--hxp-green-ink)">Visit: {result.visit_id || 'N/A'}</Text></Flex>
                                   </VStack>
                                 </Td>
                                 <Td>
-                                  <Text fontSize="12px" color="#5f6b7a">{formatDateTime(result.result_entry_date)}</Text>
-                                  <Text fontSize="11px" color="#b0b8c4" mt="2px">By: #{result.result_entered_by}</Text>
-                                  <Text fontSize="11px" color="#b0b8c4">{formatTimeAgo(result.created_at)}</Text>
+                                  <Text fontSize="13px" color="var(--hx-ink-2)">{formatDateTime(result.result_entry_date)}</Text>
+                                  <Text fontSize="13px" color="var(--hx-placeholder)" mt="2px">By: #{result.result_entered_by}</Text>
+                                  <Text fontSize="13px" color="var(--hx-placeholder)">{formatTimeAgo(result.created_at)}</Text>
                                 </Td>
                                 <Td>
                                   <HStack spacing="2px" justify="flex-end">
                                     <Tooltip label="View Test Results" placement="top">
-                                      <IconButton icon={<FiEye size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#969696" borderRadius="6px" _hover={{ bg: "#F0EEFE", color: "#111111" }} onClick={() => handleViewDetails(result)} aria-label="View Results" />
+                                      <IconButton icon={<FiEye size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#6B6B75" borderRadius="6px" _hover={{ bg: "#F0EEFE", color: "#111111" }} onClick={() => handleViewDetails(result)} aria-label="View Results" />
                                     </Tooltip>
                                     {result.result_url && (
                                       <Tooltip label="View PDF Report" placement="top">
-                                        <IconButton icon={<FiFile size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#969696" borderRadius="6px" _hover={{ bg: "#f0fdf4", color: "#166534" }} onClick={() => handleViewResult(result)} aria-label="View PDF" />
+                                        <IconButton icon={<FiFile size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#6B6B75" borderRadius="6px" _hover={{ bg: "#f0fdf4", color: "#166534" }} onClick={() => handleViewResult(result)} aria-label="View PDF" />
                                       </Tooltip>
                                     )}
                                   </HStack>
@@ -583,7 +572,7 @@ const LabTestListPage = () => {
 
       {/* Test Results Modal */}
       <Modal isOpen={isOpen} onClose={onClose} size="md">
-        <ModalOverlay backdropFilter="blur(4px)" bg="rgba(0,0,0,0.1)" />
+        <ModalOverlay bg="rgba(0,0,0,0.1)" />
         <ModalContent borderRadius="8px" border="1px solid #EFEFEF" overflow="hidden">
           <ModalHeader bg="white" borderBottom="1px solid #EFEFEF" py="16px" px="20px">
             <Flex align="center" gap="8px"><FiEye size={14} color="#111111" /><Text fontSize="14px" fontWeight="600" color="#161616">Test Results Details</Text></Flex>
@@ -593,8 +582,8 @@ const LabTestListPage = () => {
             {selectedResult && (
               <VStack spacing="16px" align="stretch">
                 <Box bg="white" p="12px" borderRadius="6px" border="1px solid #EFEFEF">
-                  <Text fontSize="11px" color="#969696" textTransform="uppercase" fontWeight="600" mb="8px">Test Information</Text>
-                  <VStack align="start" spacing="4px" fontSize="12px">
+                  <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" mb="8px">Test Information</Text>
+                  <VStack align="start" spacing="4px" fontSize="13px">
                     <Text color="#161616"><strong>Test Name:</strong> {selectedResult.test_name}</Text>
                     <Text color="#5f6b7a"><strong>Order ID:</strong> #{selectedResult.test_order_id}</Text>
                     <Text color="#5f6b7a"><strong>Result ID:</strong> {selectedResult.result_id}</Text>
@@ -602,8 +591,8 @@ const LabTestListPage = () => {
                 </Box>
 
                 <Box bg="white" p="12px" borderRadius="6px" border="1px solid #EFEFEF">
-                  <Text fontSize="11px" color="#969696" textTransform="uppercase" fontWeight="600" mb="8px">Patient Information</Text>
-                  <VStack align="start" spacing="4px" fontSize="12px">
+                  <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" mb="8px">Patient Information</Text>
+                  <VStack align="start" spacing="4px" fontSize="13px">
                     <Text color="#161616"><strong>Patient:</strong> {selectedResult.patient_first_name} {selectedResult.patient_last_name}</Text>
                     <Text color="#5f6b7a"><strong>Patient ID:</strong> {selectedResult.patient_id}</Text>
                     <Text color="#5f6b7a"><strong>Case Sheet:</strong> #{selectedResult.casesheet_id}</Text>
@@ -613,14 +602,14 @@ const LabTestListPage = () => {
                 </Box>
 
                 <Box bg="white" p="12px" borderRadius="6px" border="1px solid #EFEFEF">
-                  <Text fontSize="11px" color="#969696" textTransform="uppercase" fontWeight="600" mb="8px">Test Results</Text>
+                  <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" mb="8px">Test Results</Text>
                   <VStack align="start" spacing="6px">
                     {Object.entries(selectedResult.result_data || {}).map(([key, value]) => {
-                      const valColors = value.result === 'abnormal' ? { bg: '#fef2f2', color: '#dc2626' } : { bg: '#f0fdf4', color: '#166534' };
+                      const valColors = value.result === 'abnormal' ? { bg: '#fef2f2', color: '#B91C1C' } : { bg: '#f0fdf4', color: '#166534' };
                       return (
                         <Flex key={key} width="100%" p="8px" bg="#F1F1F1" borderRadius="4px" border="1px solid #EFEFEF" justify="space-between" align="center">
-                          <Text fontSize="12px" fontWeight="500" color="#161616">{key}</Text>
-                          <Flex bg={valColors.bg} borderRadius="4px" px="6px" py="2px"><Text fontSize="11px" fontWeight="500" color={valColors.color}>{value.value} ({value.result})</Text></Flex>
+                          <Text fontSize="13px" fontWeight="500" color="var(--hx-ink)">{key}</Text>
+                          <Flex bg={valColors.bg} borderRadius="4px" px="6px" py="2px"><Text fontSize="13px" fontWeight="500" color={valColors.color}>{value.value} ({value.result})</Text></Flex>
                         </Flex>
                       );
                     })}
@@ -629,14 +618,14 @@ const LabTestListPage = () => {
 
                 {selectedResult.remarks && (
                   <Box bg="white" p="12px" borderRadius="6px" border="1px solid #EFEFEF">
-                    <Text fontSize="11px" color="#969696" textTransform="uppercase" fontWeight="600" mb="8px">Remarks</Text>
-                    <Text fontSize="12px" color="#5f6b7a">{selectedResult.remarks}</Text>
+                    <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" mb="8px">Remarks</Text>
+                    <Text fontSize="13px" color="var(--hx-ink-2)">{selectedResult.remarks}</Text>
                   </Box>
                 )}
 
                 <Box bg="white" p="12px" borderRadius="6px" border="1px solid #EFEFEF">
-                  <Text fontSize="11px" color="#969696" textTransform="uppercase" fontWeight="600" mb="8px">Entry Details</Text>
-                  <VStack align="start" spacing="4px" fontSize="12px">
+                  <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" mb="8px">Entry Details</Text>
+                  <VStack align="start" spacing="4px" fontSize="13px">
                     <Text color="#5f6b7a"><strong>Entry Date:</strong> {formatDateTime(selectedResult.result_entry_date)}</Text>
                     <Text color="#5f6b7a"><strong>Entered By:</strong> User #{selectedResult.result_entered_by}</Text>
                     <Text color="#5f6b7a"><strong>Created:</strong> {formatTimeAgo(selectedResult.created_at)}</Text>
@@ -646,9 +635,9 @@ const LabTestListPage = () => {
             )}
           </ModalBody>
           <ModalFooter bg="white" borderTop="1px solid #EFEFEF">
-            <Button variant="ghost" mr="8px" onClick={onClose} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" fontWeight="500" color="#5f6b7a" _hover={{ bg: "#f5f7fa" }}>Close</Button>
+            <Button variant="ghost" mr="8px" onClick={onClose} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="13px" fontWeight="500" color="var(--hx-ink-2)" _hover={{ bg: "var(--hx-surface-2)" }}>Close</Button>
             {selectedResult?.result_url && (
-              <Button leftIcon={<FiFile size={12} />} variant="outline" borderColor="#111111" color="#111111" size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" _hover={{ bg: "#F0EEFE" }} onClick={() => handleViewResult(selectedResult)}>View PDF Report</Button>
+              <Button leftIcon={<FiFile size={12} />} variant="outline" borderColor="var(--hx-accent)" color="var(--hx-ink)" size="sm" h="32px" px="14px" borderRadius="6px" fontSize="13px" _hover={{ bg: "var(--hx-accent-soft)" }} onClick={() => handleViewResult(selectedResult)}>View PDF Report</Button>
             )}
           </ModalFooter>
         </ModalContent>

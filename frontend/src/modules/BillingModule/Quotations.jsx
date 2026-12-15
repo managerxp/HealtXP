@@ -348,7 +348,7 @@ const QuotationsPage = () => {
       <Flex justify="center" align="center" minH="100vh" bg="#F1F1F1">
         <VStack spacing={4}>
           <Spinner size="xl" color="#111111" thickness="4px" />
-          <Text color="#969696" fontSize="12px">Loading quotations...</Text>
+          <Text color="var(--hx-muted)" fontSize="13px">Loading quotations...</Text>
         </VStack>
       </Flex>
     );
@@ -367,7 +367,7 @@ const QuotationsPage = () => {
                 </Box>
                 <Heading fontSize="18px" fontWeight="600" color="#161616">Quotations</Heading>
               </Flex>
-              <Text fontSize="12px" color="#969696">Manage patient quotations and estimates</Text>
+              <Text fontSize="13px" color="var(--hx-muted)">Manage patient quotations and estimates</Text>
             </Box>
             <Button 
               leftIcon={<FiPlus size={12} />} 
@@ -378,7 +378,7 @@ const QuotationsPage = () => {
               h="32px" 
               px="14px" 
               borderRadius="6px" 
-              fontSize="12px" 
+              fontSize="13px" 
               fontWeight="500" 
               _hover={{ bg: "#14532D" }}
             >
@@ -389,24 +389,24 @@ const QuotationsPage = () => {
           {/* Stats */}
           <SimpleGrid columns={{ base: 1, md: 5 }} spacing="12px" mb="8px">
             <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #166534" borderRadius="8px" p="14px">
-              <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Total Quotations</Text>
+              <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">Total Quotations</Text>
               <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{summary.total_quotations}</Text>
             </Box>
             <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #111111" borderRadius="8px" p="14px">
-              <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Total Amount</Text>
+              <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">Total Amount</Text>
               <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">₹{formatCurrency(summary.total_amount)}</Text>
             </Box>
             <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #4A3FD1" borderRadius="8px" p="14px">
-              <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Total Items</Text>
+              <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">Total Items</Text>
               <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{summary.total_items}</Text>
             </Box>
             <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #166534" borderRadius="8px" p="14px">
-              <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Approved</Text>
+              <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">Approved</Text>
               <Text fontSize="18px" fontWeight="700" color="#166534" mt="4px">{summary.approved_count}</Text>
             </Box>
-            <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #ea580c" borderRadius="8px" p="14px">
-              <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Pending</Text>
-              <Text fontSize="18px" fontWeight="700" color="#ea580c" mt="4px">{summary.pending_count}</Text>
+            <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #C2410C" borderRadius="8px" p="14px">
+              <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">Pending</Text>
+              <Text fontSize="18px" fontWeight="700" color="#C2410C" mt="4px">{summary.pending_count}</Text>
             </Box>
           </SimpleGrid>
 
@@ -418,7 +418,7 @@ const QuotationsPage = () => {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               variant="unstyled"
-              fontSize="12.5px"
+              fontSize="14px"
               color="#161616"
               _placeholder={{ color: "#b0b8c4" }}
               flex="1"
@@ -428,14 +428,14 @@ const QuotationsPage = () => {
           {/* Results Table */}
           <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" overflow="hidden">
             <Flex justify="space-between" align="center" px="16px" py="10px" bg="#fafbfc" borderBottom="1px solid #EFEFEF">
-              <Text fontSize="12.5px" fontWeight="600" color="#161616">Quotations List</Text>
+              <Text fontSize="14px" fontWeight="600" color="var(--hx-ink)">Quotations List</Text>
             </Flex>
             
             {filteredQuotations.length === 0 ? (
               <Flex justify="center" align="center" h="250px" flexDirection="column">
                 <FiFileText size={24} color="#b0b8c4" />
-                <Text fontSize="13px" color="#969696" fontWeight="500" mt="8px">No quotations found</Text>
-                <Text fontSize="11px" color="#b0b8c4">Create a new quotation to get started</Text>
+                <Text fontSize="13px" color="#6B6B75" fontWeight="500" mt="8px">No quotations found</Text>
+                <Text fontSize="13px" color="var(--hx-placeholder)">Create a new quotation to get started</Text>
               </Flex>
             ) : (
               <>
@@ -443,14 +443,14 @@ const QuotationsPage = () => {
                   <Table variant="simple" size="sm">
                     <Thead bg="#fafbfc">
                       <Tr>
-                        <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase">Quotation #</Th>
-                        <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase">Patient</Th>
-                        <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase">UMR</Th>
-                        <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase">Amount</Th>
-                        <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase">Items</Th>
-                        <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase">Status</Th>
-                        <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase">Date</Th>
-                        <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" textAlign="right">Action</Th>
+                        <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)">Quotation #</Th>
+                        <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)">Patient</Th>
+                        <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)">UMR</Th>
+                        <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)">Amount</Th>
+                        <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)">Items</Th>
+                        <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)">Status</Th>
+                        <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)">Date</Th>
+                        <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" textAlign="right">Action</Th>
                       </Tr>
                     </Thead>
                     <Tbody>
@@ -458,16 +458,16 @@ const QuotationsPage = () => {
                         <Tr key={quotation.id} _hover={{ bg: "#F1F1F1" }} borderBottom="1px solid #f0f2f5">
                           <Td>
                             <Flex bg="#F0EEFE" borderRadius="4px" px="6px" py="2px" display="inline-flex">
-                              <Text fontSize="11px" fontWeight="600" color="#111111">{quotation.quotation_number}</Text>
+                              <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">{quotation.quotation_number}</Text>
                             </Flex>
                           </Td>
                           <Td>
-                            <Text fontSize="12px" color="#161616">{quotation.patient_name}</Text>
-                            <Text fontSize="11px" color="#b0b8c4">ID: {quotation.patient_id}</Text>
+                            <Text fontSize="13px" color="var(--hx-ink)">{quotation.patient_name}</Text>
+                            <Text fontSize="13px" color="var(--hx-placeholder)">ID: {quotation.patient_id}</Text>
                           </Td>
                           <Td>
                             <Flex bg="#f5f3ff" borderRadius="4px" px="6px" py="1px" display="inline-flex">
-                              <Text fontSize="10px" fontWeight="500" color="#4A3FD1">{quotation.umr_number}</Text>
+                              <Text fontSize="13px" fontWeight="500" color="var(--hx-accent-ink)">{quotation.umr_number}</Text>
                             </Flex>
                           </Td>
                           <Td>
@@ -475,21 +475,21 @@ const QuotationsPage = () => {
                           </Td>
                           <Td>
                             <Flex bg="#F0EEFE" borderRadius="4px" px="6px" py="2px" display="inline-flex">
-                              <Text fontSize="11px" fontWeight="500" color="#111111">{quotation.items?.length || 0} items</Text>
+                              <Text fontSize="13px" fontWeight="500" color="var(--hx-ink)">{quotation.items?.length || 0} items</Text>
                             </Flex>
                           </Td>
                           <Td>
                             {quotation.is_approved ? (
-                              <Badge colorScheme="green" fontSize="10px" px="6px" py="2px" borderRadius="4px">
+                              <Badge colorScheme="green" fontSize="13px" px="6px" py="2px" borderRadius="4px">
                                 Approved
                               </Badge>
                             ) : (
-                              <Badge colorScheme="orange" fontSize="10px" px="6px" py="2px" borderRadius="4px">
+                              <Badge colorScheme="orange" fontSize="13px" px="6px" py="2px" borderRadius="4px">
                                 Pending
                               </Badge>
                             )}
                           </Td>
-                          <Td fontSize="12px" color="#5f6b7a">{formatDate(quotation.quotation_date)}</Td>
+                          <Td fontSize="13px" color="var(--hx-ink-2)">{formatDate(quotation.quotation_date)}</Td>
                           <Td textAlign="right">
                             <Button 
                               leftIcon={<FiEye size={10} />} 
@@ -499,7 +499,7 @@ const QuotationsPage = () => {
                               bg="#111111" 
                               color="white" 
                               borderRadius="6px" 
-                              fontSize="11px" 
+                              fontSize="13px" 
                               fontWeight="500" 
                               _hover={{ bg: "#262629" }}
                               onClick={() => handleViewQuotation(quotation)}
@@ -524,7 +524,7 @@ const QuotationsPage = () => {
                         borderColor="#EFEFEF" 
                         color="#5f6b7a" 
                         borderRadius="6px" 
-                        fontSize="11px" 
+                        fontSize="13px" 
                         isDisabled={currentPage === 1} 
                         onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                       >
@@ -548,7 +548,7 @@ const QuotationsPage = () => {
                             color={currentPage === pageNum ? "white" : "#5f6b7a"} 
                             borderColor={currentPage === pageNum ? "#111111" : "#EFEFEF"} 
                             borderRadius="6px" 
-                            fontSize="11px" 
+                            fontSize="13px" 
                             onClick={() => setCurrentPage(pageNum)}
                           >
                             {pageNum}
@@ -563,7 +563,7 @@ const QuotationsPage = () => {
                         borderColor="#EFEFEF" 
                         color="#5f6b7a" 
                         borderRadius="6px" 
-                        fontSize="11px" 
+                        fontSize="13px" 
                         isDisabled={currentPage === totalPages} 
                         onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
                       >
@@ -580,14 +580,14 @@ const QuotationsPage = () => {
 
       {/* Create Quotation Modal */}
       <Modal isOpen={isOpen} onClose={onClose} size="6xl" scrollBehavior="inside">
-        <ModalOverlay backdropFilter="blur(4px)" bg="rgba(0,0,0,0.1)" />
+        <ModalOverlay bg="rgba(0,0,0,0.1)" />
         <ModalContent borderRadius="8px" border="1px solid #EFEFEF" overflow="hidden">
           <ModalHeader bg="white" borderBottom="1px solid #EFEFEF" py="16px" px="20px">
             <Flex align="center" gap="8px">
               <FiPlus size={14} color="#166534" />
               <Box>
                 <Text fontSize="14px" fontWeight="600" color="#161616">Create Quotation</Text>
-                <Text fontSize="12px" color="#969696" mt="2px">Search patient and add services to generate quotation</Text>
+                <Text fontSize="13px" color="var(--hx-muted)" mt="2px">Search patient and add services to generate quotation</Text>
               </Box>
             </Flex>
           </ModalHeader>
@@ -598,7 +598,7 @@ const QuotationsPage = () => {
               {/* Step 1: Patient Search */}
               {!selectedPatient ? (
                 <Box bg="white" border="1px solid #EFEFEF" borderRadius="6px" p="16px">
-                  <Text fontSize="11px" color="#969696" textTransform="uppercase" fontWeight="600" mb="12px">
+                  <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" mb="12px">
                     <FiUser size={12} style={{ display: 'inline', marginRight: '6px' }} />
                     Step 1: Select Patient
                   </Text>
@@ -613,7 +613,7 @@ const QuotationsPage = () => {
                       bg="white"
                       borderColor="#EFEFEF"
                       borderRadius="6px"
-                      fontSize="12px"
+                      fontSize="13px"
                       _placeholder={{ color: "#b0b8c4" }}
                       _hover={{ borderColor: "#d0d5dd" }}
                       _focus={{ borderColor: "#166534", boxShadow: "0 0 0 1px #166534" }}
@@ -636,25 +636,25 @@ const QuotationsPage = () => {
                               <FiUser size={12} color="#111111" />
                             </Flex>
                             <Box>
-                              <Text fontSize="12px" color="#161616" fontWeight="600">{p.first_name} {p.last_name}</Text>
-                              <Text fontSize="11px" color="#b0b8c4">ID: {p.patient_id} • {p.gender} • {p.age}y</Text>
+                              <Text fontSize="13px" color="var(--hx-ink)" fontWeight="600">{p.first_name} {p.last_name}</Text>
+                              <Text fontSize="13px" color="var(--hx-placeholder)">ID: {p.patient_id} • {p.gender} • {p.age}y</Text>
                             </Box>
                           </HStack>
                           <Flex bg="#f5f3ff" borderRadius="4px" px="8px" py="4px">
-                            <Text fontSize="11px" color="#4A3FD1" fontWeight="500">UMR: {p.umr_no}</Text>
+                            <Text fontSize="13px" color="var(--hx-accent-ink)" fontWeight="500">UMR: {p.umr_no}</Text>
                           </Flex>
                         </Flex>
                       ))
                     ) : (
                       <Flex p="20px" justify="center" align="center" flexDirection="column">
                         <FiUser size={20} color="#b0b8c4" />
-                        <Text fontSize="12px" color="#969696" mt="8px">No patients found. Try a different search.</Text>
+                        <Text fontSize="13px" color="var(--hx-muted)" mt="8px">No patients found. Try a different search.</Text>
                       </Flex>
                     )}
                   </Box>
                 </Box>
               ) : (
-                <Box bg="white" border="1px solid #EFEFEF" borderLeft="3px solid #166534" borderRadius="6px" p="16px">
+                <Box bg="white" border="1px solid var(--hx-line-soft)" borderLeft="1px solid var(--hxp-green-ink)" borderRadius="6px" p="16px">
                   <Flex justify="space-between" align="center">
                     <HStack spacing="12px">
                       <Flex w="36px" h="36px" bg="#F0EEFE" borderRadius="6px" align="center" justify="center">
@@ -662,14 +662,14 @@ const QuotationsPage = () => {
                       </Flex>
                       <Box>
                         <Text fontSize="13px" color="#161616" fontWeight="600">{selectedPatient.first_name} {selectedPatient.last_name}</Text>
-                        <Text fontSize="11px" color="#969696">
+                        <Text fontSize="13px" color="var(--hx-muted)">
                           ID: {selectedPatient.patient_id} • {selectedPatient.gender} • {selectedPatient.age}y
                         </Text>
                       </Box>
                     </HStack>
                     <HStack spacing="12px">
                       <Flex bg="#f5f3ff" borderRadius="4px" px="8px" py="4px">
-                        <Text fontSize="11px" color="#4A3FD1" fontWeight="500">UMR: {selectedPatient.umr_no}</Text>
+                        <Text fontSize="13px" color="var(--hx-accent-ink)" fontWeight="500">UMR: {selectedPatient.umr_no}</Text>
                       </Flex>
                       <Button 
                         size="xs" 
@@ -679,7 +679,7 @@ const QuotationsPage = () => {
                         borderColor="#EFEFEF" 
                         color="#5f6b7a" 
                         borderRadius="4px" 
-                        fontSize="11px" 
+                        fontSize="13px" 
                         onClick={() => setSelectedPatient(null)}
                       >
                         Change
@@ -692,7 +692,7 @@ const QuotationsPage = () => {
               {/* Step 2: Service Entry */}
               {selectedPatient && (
                 <Box bg="white" border="1px solid #EFEFEF" borderRadius="6px" p="16px">
-                  <Text fontSize="11px" color="#969696" textTransform="uppercase" fontWeight="600" mb="12px">
+                  <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" mb="12px">
                     Step 2: Add Services
                   </Text>
                   
@@ -700,19 +700,19 @@ const QuotationsPage = () => {
                     <Table variant="simple" size="sm">
                       <Thead bg="#fafbfc">
                         <Tr>
-                          <Th fontSize="10px" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Type</Th>
-                          <Th fontSize="10px" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Service Name</Th>
-                          <Th fontSize="10px" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="right">Qty</Th>
-                          <Th fontSize="10px" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="right">Rate</Th>
-                          <Th fontSize="10px" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="right">Amount</Th>
-                          <Th fontSize="10px" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="right">Action</Th>
+                          <Th fontSize="13px" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Type</Th>
+                          <Th fontSize="13px" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Service Name</Th>
+                          <Th fontSize="13px" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" textAlign="right">Qty</Th>
+                          <Th fontSize="13px" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" textAlign="right">Rate</Th>
+                          <Th fontSize="13px" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" textAlign="right">Amount</Th>
+                          <Th fontSize="13px" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" textAlign="right">Action</Th>
                         </Tr>
                       </Thead>
                       <Tbody>
                         {quotationItems.map(item => (
                           <Tr key={item.service_id} borderBottom="1px solid #f0f2f5" _hover={{ bg: "#F1F1F1" }}>
-                            <Td fontSize="12px" color="#5f6b7a">{item.service_type}</Td>
-                            <Td fontSize="12px" color="#161616" fontWeight="500">{item.service_name}</Td>
+                            <Td fontSize="13px" color="var(--hx-ink-2)">{item.service_type}</Td>
+                            <Td fontSize="13px" color="var(--hx-ink)" fontWeight="500">{item.service_name}</Td>
                             <Td textAlign="right">
                               <Input
                                 type="number"
@@ -726,8 +726,8 @@ const QuotationsPage = () => {
                                 borderRadius="4px"
                               />
                             </Td>
-                            <Td fontSize="12px" color="#5f6b7a" textAlign="right">₹{item.unit_price}</Td>
-                            <Td fontSize="12px" color="#161616" fontWeight="600" textAlign="right">₹{item.total_price}</Td>
+                            <Td fontSize="13px" color="var(--hx-ink-2)" textAlign="right">₹{item.unit_price}</Td>
+                            <Td fontSize="13px" color="var(--hx-ink)" fontWeight="600" textAlign="right">₹{item.total_price}</Td>
                             <Td textAlign="right">
                               <IconButton
                                 icon={<FiTrash2 size={11} />}
@@ -736,9 +736,9 @@ const QuotationsPage = () => {
                                 h="28px"
                                 minW="28px"
                                 variant="ghost"
-                                color="#969696"
+                                color="#6B6B75"
                                 borderRadius="6px"
-                                _hover={{ bg: "#fef2f2", color: "#dc2626" }}
+                                _hover={{ bg: "#fef2f2", color: "#B91C1C" }}
                                 onClick={() => handleRemoveItem(item.service_id)}
                                 aria-label="Remove"
                               />
@@ -757,7 +757,7 @@ const QuotationsPage = () => {
                               bg="white"
                               borderColor="#EFEFEF"
                               borderRadius="4px"
-                              fontSize="11px"
+                              fontSize="13px"
                             >
                               {serviceTypes.map(type => <option key={type} value={type}>{type}</option>)}
                             </Select>
@@ -771,7 +771,7 @@ const QuotationsPage = () => {
                               bg="white"
                               borderColor="#EFEFEF"
                               borderRadius="4px"
-                              fontSize="11px"
+                              fontSize="13px"
                               isDisabled={!newServiceType}
                             >
                               {availableServices.map(s => (
@@ -790,14 +790,14 @@ const QuotationsPage = () => {
                               bg="white"
                               borderColor="#EFEFEF"
                               borderRadius="4px"
-                              fontSize="11px"
+                              fontSize="13px"
                               isDisabled={!newServiceId}
                             />
                           </Td>
-                          <Td fontSize="12px" color="#5f6b7a" textAlign="right">
+                          <Td fontSize="13px" color="var(--hx-ink-2)" textAlign="right">
                             ₹{newServiceId ? parseFloat(servicesList.find(s => s.service_id === parseInt(newServiceId))?.price || 0).toFixed(2) : '0.00'}
                           </Td>
-                          <Td fontSize="12px" color="#161616" fontWeight="600" textAlign="right">
+                          <Td fontSize="13px" color="var(--hx-ink)" fontWeight="600" textAlign="right">
                             ₹{newServiceId && newQty ? (parseFloat(servicesList.find(s => s.service_id === parseInt(newServiceId))?.price || 0) * parseInt(newQty || 0)).toFixed(2) : '0.00'}
                           </Td>
                           <Td textAlign="right">
@@ -810,7 +810,7 @@ const QuotationsPage = () => {
                               h="24px"
                               px="8px"
                               borderRadius="4px"
-                              fontSize="10px"
+                              fontSize="13px"
                               isDisabled={!newServiceId}
                               _hover={{ bg: "#14532D" }}
                             >
@@ -823,7 +823,7 @@ const QuotationsPage = () => {
                   </TableContainer>
                   
                   <Flex justify="flex-end" align="center" width="100%" gap="12px" p="12px 16px" mt="8px" bg="#fafbfc" borderTop="1px solid #EFEFEF" borderRadius="6px">
-                    <Text fontSize="12px" fontWeight="600" color="#5f6b7a">Total:</Text>
+                    <Text fontSize="13px" fontWeight="600" color="var(--hx-ink-2)">Total:</Text>
                     <Text fontSize="16px" fontWeight="700" color="#166534">₹{calculateTotal()}</Text>
                   </Flex>
                 </Box>
@@ -840,7 +840,7 @@ const QuotationsPage = () => {
                 h="32px" 
                 px="16px" 
                 borderRadius="6px" 
-                fontSize="12px" 
+                fontSize="13px" 
                 color="#5f6b7a" 
                 _hover={{ bg: "#f5f7fa" }}
               >
@@ -857,7 +857,7 @@ const QuotationsPage = () => {
                 h="32px"
                 px="20px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
                 _hover={{ bg: "#14532D" }}
                 isDisabled={!selectedPatient || quotationItems.length === 0}
@@ -872,7 +872,7 @@ const QuotationsPage = () => {
 
       {/* View Quotation Modal with Print and Download */}
       <Modal isOpen={isViewOpen} onClose={onViewClose} size="6xl" scrollBehavior="inside">
-        <ModalOverlay backdropFilter="blur(4px)" bg="rgba(0,0,0,0.1)" />
+        <ModalOverlay bg="rgba(0,0,0,0.1)" />
         <ModalContent borderRadius="8px" border="1px solid #EFEFEF" overflow="hidden">
           <ModalHeader bg="white" borderBottom="1px solid #EFEFEF" py="16px" px="20px">
             <Flex justify="space-between" align="center">
@@ -880,7 +880,7 @@ const QuotationsPage = () => {
                 <FiFileText size={14} color="#166534" />
                 <Box>
                   <Text fontSize="14px" fontWeight="600" color="#161616">Quotation Details</Text>
-                  <Text fontSize="12px" color="#969696" mt="2px">{selectedQuotation?.quotation_number}</Text>
+                  <Text fontSize="13px" color="var(--hx-muted)" mt="2px">{selectedQuotation?.quotation_number}</Text>
                 </Box>
               </Flex>
               <HStack spacing="8px" className="no-print">
@@ -893,7 +893,7 @@ const QuotationsPage = () => {
                   h="32px" 
                   px="14px" 
                   borderRadius="6px" 
-                  fontSize="12px" 
+                  fontSize="13px" 
                   isDisabled={!selectedQuotation} 
                   _hover={{ bg: "#14532D" }}
                 >
@@ -909,7 +909,7 @@ const QuotationsPage = () => {
                   h="32px" 
                   px="14px" 
                   borderRadius="6px" 
-                  fontSize="12px" 
+                  fontSize="13px" 
                   isDisabled={!selectedQuotation} 
                   _hover={{ bg: "#EAF9E7" }}
                 >
@@ -923,7 +923,7 @@ const QuotationsPage = () => {
                   h="32px" 
                   px="14px" 
                   borderRadius="6px" 
-                  fontSize="12px" 
+                  fontSize="13px" 
                   color="#5f6b7a" 
                   _hover={{ bg: "#f5f7fa" }}
                 >
@@ -939,33 +939,33 @@ const QuotationsPage = () => {
                 <Box bg="white" border="1px solid #EFEFEF" borderRadius="6px" p="16px">
                   <SimpleGrid columns={{ base: 1, md: 2 }} spacing="16px">
                     <Box>
-                      <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600" mb="8px">Patient Information</Text>
-                      <VStack align="start" spacing="6px" fontSize="12px">
-                        <Box><Text color="#b0b8c4" fontSize="11px">Patient Name</Text><Text color="#161616" fontWeight="500">{selectedQuotation.patient_name}</Text></Box>
-                        <Box><Text color="#b0b8c4" fontSize="11px">Patient ID</Text><Text color="#161616" fontWeight="500">#{selectedQuotation.patient_id}</Text></Box>
-                        <Box><Text color="#b0b8c4" fontSize="11px">UMR Number</Text><Text color="#161616" fontWeight="500">{selectedQuotation.umr_number}</Text></Box>
+                      <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" mb="8px">Patient Information</Text>
+                      <VStack align="start" spacing="6px" fontSize="13px">
+                        <Box><Text color="var(--hx-placeholder)" fontSize="13px">Patient Name</Text><Text color="var(--hx-ink)" fontWeight="500">{selectedQuotation.patient_name}</Text></Box>
+                        <Box><Text color="var(--hx-placeholder)" fontSize="13px">Patient ID</Text><Text color="var(--hx-ink)" fontWeight="500">#{selectedQuotation.patient_id}</Text></Box>
+                        <Box><Text color="var(--hx-placeholder)" fontSize="13px">UMR Number</Text><Text color="var(--hx-ink)" fontWeight="500">{selectedQuotation.umr_number}</Text></Box>
                       </VStack>
                     </Box>
                     <Box>
-                      <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600" mb="8px">Quotation Information</Text>
-                      <VStack align="start" spacing="6px" fontSize="12px">
-                        <Box><Text color="#b0b8c4" fontSize="11px">Quotation Number</Text><Text color="#161616" fontWeight="500">{selectedQuotation.quotation_number}</Text></Box>
-                        <Box><Text color="#b0b8c4" fontSize="11px">Quotation Date</Text><Text color="#161616" fontWeight="500">{formatDate(selectedQuotation.quotation_date)}</Text></Box>
+                      <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" mb="8px">Quotation Information</Text>
+                      <VStack align="start" spacing="6px" fontSize="13px">
+                        <Box><Text color="var(--hx-placeholder)" fontSize="13px">Quotation Number</Text><Text color="var(--hx-ink)" fontWeight="500">{selectedQuotation.quotation_number}</Text></Box>
+                        <Box><Text color="var(--hx-placeholder)" fontSize="13px">Quotation Date</Text><Text color="var(--hx-ink)" fontWeight="500">{formatDate(selectedQuotation.quotation_date)}</Text></Box>
                         <Box>
-                          <Text color="#b0b8c4" fontSize="11px">Status</Text>
+                          <Text color="var(--hx-placeholder)" fontSize="13px">Status</Text>
                           {selectedQuotation.is_approved ? (
-                            <Badge colorScheme="green" fontSize="11px" px="6px" py="2px" borderRadius="4px">Approved</Badge>
+                            <Badge colorScheme="green" fontSize="13px" px="6px" py="2px" borderRadius="4px">Approved</Badge>
                           ) : (
-                            <Badge colorScheme="orange" fontSize="11px" px="6px" py="2px" borderRadius="4px">Pending</Badge>
+                            <Badge colorScheme="orange" fontSize="13px" px="6px" py="2px" borderRadius="4px">Pending</Badge>
                           )}
                         </Box>
                         <Box>
-                          <Text color="#b0b8c4" fontSize="11px">Total Amount</Text>
+                          <Text color="var(--hx-placeholder)" fontSize="13px">Total Amount</Text>
                           <Text fontSize="16px" fontWeight="700" color="#161616">₹{formatCurrency(selectedQuotation.total_amount)}</Text>
                         </Box>
                         {selectedQuotation.final_amount && selectedQuotation.final_amount !== selectedQuotation.total_amount && (
                           <Box>
-                            <Text color="#b0b8c4" fontSize="11px">Final Amount</Text>
+                            <Text color="var(--hx-placeholder)" fontSize="13px">Final Amount</Text>
                             <Text fontSize="16px" fontWeight="700" color="#166534">₹{formatCurrency(selectedQuotation.final_amount)}</Text>
                           </Box>
                         )}
@@ -976,44 +976,44 @@ const QuotationsPage = () => {
 
                 <Box bg="white" border="1px solid #EFEFEF" borderRadius="6px" overflow="hidden">
                   <Flex px="16px" py="10px" bg="#fafbfc" borderBottom="1px solid #EFEFEF">
-                    <Text fontSize="11px" fontWeight="600" color="#5f6b7a" textTransform="uppercase">Quotation Items</Text>
+                    <Text fontSize="13px" fontWeight="600" color="var(--hx-ink-2)">Quotation Items</Text>
                   </Flex>
                   <TableContainer>
                     <Table variant="simple" size="sm">
                       <Thead bg="#fafbfc">
                         <Tr>
-                          <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">#</Th>
-                          <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Service Name</Th>
-                          <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="right">Qty</Th>
-                          <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="right">Unit Price</Th>
-                          <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF" textAlign="right">Total</Th>
+                          <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">#</Th>
+                          <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Service Name</Th>
+                          <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" textAlign="right">Qty</Th>
+                          <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" textAlign="right">Unit Price</Th>
+                          <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" textAlign="right">Total</Th>
                         </Tr>
                       </Thead>
                       <Tbody>
                         {selectedQuotation.items && selectedQuotation.items.length > 0 ? (
                           selectedQuotation.items.map((item, index) => (
                             <Tr key={item.id || index} _hover={{ bg: "#F1F1F1" }} borderBottom="1px solid #f0f2f5">
-                              <Td fontSize="12px" color="#969696">{index + 1}</Td>
-                              <Td fontSize="12px" color="#161616">{item.service_name}</Td>
-                              <Td fontSize="12px" color="#5f6b7a" textAlign="right">{item.quantity}</Td>
-                              <Td fontSize="12px" color="#5f6b7a" textAlign="right">₹{formatCurrency(item.unit_price)}</Td>
-                              <Td fontSize="12px" color="#161616" fontWeight="600" textAlign="right">₹{formatCurrency(item.total_price)}</Td>
+                              <Td fontSize="13px" color="var(--hx-muted)">{index + 1}</Td>
+                              <Td fontSize="13px" color="var(--hx-ink)">{item.service_name}</Td>
+                              <Td fontSize="13px" color="var(--hx-ink-2)" textAlign="right">{item.quantity}</Td>
+                              <Td fontSize="13px" color="var(--hx-ink-2)" textAlign="right">₹{formatCurrency(item.unit_price)}</Td>
+                              <Td fontSize="13px" color="var(--hx-ink)" fontWeight="600" textAlign="right">₹{formatCurrency(item.total_price)}</Td>
                             </Tr>
                           ))
                         ) : (
-                          <Tr><Td colSpan={5} textAlign="center" py="16px"><Text fontSize="12px" color="#969696">No items found</Text></Td></Tr>
+                          <Tr><Td colSpan={5} textAlign="center" py="16px"><Text fontSize="13px" color="var(--hx-muted)">No items found</Text></Td></Tr>
                         )}
                       </Tbody>
                     </Table>
                   </TableContainer>
                   <Flex justify="flex-end" align="center" width="100%" gap="12px" p="12px 16px" bg="#fafbfc" borderTop="1px solid #EFEFEF">
-                    <Text fontSize="12px" fontWeight="600" color="#5f6b7a">Total:</Text>
+                    <Text fontSize="13px" fontWeight="600" color="var(--hx-ink-2)">Total:</Text>
                     <Text fontSize="16px" fontWeight="700" color="#166534">₹{formatCurrency(selectedQuotation.final_amount || selectedQuotation.total_amount)}</Text>
-                    <Text fontSize="11px" color="#b0b8c4">({selectedQuotation.items?.length || 0} items)</Text>
+                    <Text fontSize="13px" color="var(--hx-placeholder)">({selectedQuotation.items?.length || 0} items)</Text>
                   </Flex>
                 </Box>
 
-                <Text fontSize="11px" color="#b0b8c4" textAlign="right">Created by: {selectedQuotation.created_by_name || 'N/A'} • {formatDate(selectedQuotation.created_at)}</Text>
+                <Text fontSize="13px" color="var(--hx-placeholder)" textAlign="right">Created by: {selectedQuotation.created_by_name || 'N/A'} • {formatDate(selectedQuotation.created_at)}</Text>
               </VStack>
             )}
           </ModalBody>
@@ -1026,7 +1026,7 @@ const QuotationsPage = () => {
               h="32px" 
               px="14px" 
               borderRadius="6px" 
-              fontSize="12px" 
+              fontSize="13px" 
               color="#5f6b7a" 
               _hover={{ bg: "#f5f7fa" }}
             >
@@ -1039,18 +1039,18 @@ const QuotationsPage = () => {
       {/* HIDDEN PRINT LAYOUT - Quotation Print Style */}
       {selectedQuotation && (
         <Box style={{ position: 'absolute', left: '-9999px', top: 0, width: '210mm' }}>
-          <Box className="quotation-print" ref={printRef} bg="white" color="#000" p="24px" fontFamily="'Helvetica Neue, Arial, sans-serif'" fontSize="12px">
+          <Box className="quotation-print" ref={printRef} bg="white" color="var(--hx-ink)" p="24px" fontFamily="'Helvetica Neue, Arial, sans-serif'" fontSize="13px">
             <Flex direction="column" align="center" borderBottom="2px solid #000" pb="8px" mb="16px">
               <Heading fontSize="20px" fontWeight="bold" color="#000">{hospitalName}</Heading>
-              <Text fontSize="11px" color="#333">{hospitalAddress}</Text>
-              <Text fontSize="11px" color="#333">Ph: {hospitalPhone} | Email: {hospitalEmail}</Text>
+              <Text fontSize="13px" color="var(--hx-ink-2)">{hospitalAddress}</Text>
+              <Text fontSize="13px" color="var(--hx-ink-2)">Ph: {hospitalPhone} | Email: {hospitalEmail}</Text>
             </Flex>
 
             <Flex justify="space-between" align="flex-end" mb="16px">
               <Box>
-                <Text fontSize="18px" fontWeight="bold" color="#000" textTransform="uppercase">Quotation</Text>
+                <Text fontSize="18px" fontWeight="bold" color="var(--hx-ink)">Quotation</Text>
               </Box>
-              <VStack align="flex-start" spacing="1" fontSize="11px">
+              <VStack align="flex-start" spacing="1" fontSize="13px">
                 <Text><strong>Quotation No:</strong> {selectedQuotation.quotation_number}</Text>
                 <Text><strong>Date:</strong> {formatDate(selectedQuotation.quotation_date)}</Text>
               </VStack>
@@ -1058,15 +1058,15 @@ const QuotationsPage = () => {
 
             <Grid templateColumns="1fr 1fr" gap="0" border="1px solid #000" mb="16px">
               <Box p="12px" borderRight="1px solid #000">
-                <Text fontSize="11px" fontWeight="bold" mb="6px" textTransform="uppercase" borderBottom="1px solid #ccc" pb="4px">Patient Details</Text>
+                <Text fontSize="13px" fontWeight="bold" mb="6px" borderBottom="1px solid var(--hx-line)" pb="4px">Patient Details</Text>
                 <Text fontWeight="bold" fontSize="13px">{selectedQuotation.patient_name}</Text>
-                <Text fontSize="11px">Patient ID: {selectedQuotation.patient_id}</Text>
-                <Text fontSize="11px">UMR No: {selectedQuotation.umr_number}</Text>
+                <Text fontSize="13px">Patient ID: {selectedQuotation.patient_id}</Text>
+                <Text fontSize="13px">UMR No: {selectedQuotation.umr_number}</Text>
               </Box>
               <Box p="12px">
-                <Text fontSize="11px" fontWeight="bold" mb="6px" textTransform="uppercase" borderBottom="1px solid #ccc" pb="4px">Other Details</Text>
-                <Text fontSize="11px"><strong>Status:</strong> {selectedQuotation.is_approved ? 'Approved' : 'Pending'}</Text>
-                <Text fontSize="11px"><strong>Created By:</strong> {selectedQuotation.created_by_name || 'N/A'}</Text>
+                <Text fontSize="13px" fontWeight="bold" mb="6px" borderBottom="1px solid var(--hx-line)" pb="4px">Other Details</Text>
+                <Text fontSize="13px"><strong>Status:</strong> {selectedQuotation.is_approved ? 'Approved' : 'Pending'}</Text>
+                <Text fontSize="13px"><strong>Created By:</strong> {selectedQuotation.created_by_name || 'N/A'}</Text>
               </Box>
             </Grid>
 
@@ -1084,34 +1084,34 @@ const QuotationsPage = () => {
                 {selectedQuotation.items && selectedQuotation.items.length > 0 ? (
                   selectedQuotation.items.map((item, index) => (
                     <Tr key={item.id || index} borderBottom="1px solid #ccc">
-                      <Td borderRight="1px solid #ccc" textAlign="center" fontSize="11px">{index + 1}</Td>
-                      <Td borderRight="1px solid #ccc" fontSize="11px">{item.service_name}</Td>
-                      <Td borderRight="1px solid #ccc" textAlign="right" fontSize="11px">{item.quantity}</Td>
-                      <Td borderRight="1px solid #ccc" textAlign="right" fontSize="11px">{formatCurrency(item.unit_price)}</Td>
-                      <Td textAlign="right" fontSize="11px">{formatCurrency(item.total_price)}</Td>
+                      <Td borderRight="1px solid var(--hx-line)" textAlign="center" fontSize="13px">{index + 1}</Td>
+                      <Td borderRight="1px solid var(--hx-line)" fontSize="13px">{item.service_name}</Td>
+                      <Td borderRight="1px solid var(--hx-line)" textAlign="right" fontSize="13px">{item.quantity}</Td>
+                      <Td borderRight="1px solid var(--hx-line)" textAlign="right" fontSize="13px">{formatCurrency(item.unit_price)}</Td>
+                      <Td textAlign="right" fontSize="13px">{formatCurrency(item.total_price)}</Td>
                     </Tr>
                   ))
                 ) : (
-                  <Tr><Td colSpan={5} textAlign="center" fontSize="11px">No items found</Td></Tr>
+                  <Tr><Td colSpan={5} textAlign="center" fontSize="13px">No items found</Td></Tr>
                 )}
               </Tbody>
             </Table>
 
             <Flex justify="space-between" align="stretch" mb="16px">
               <Box width="60%" p="12px" border="1px solid #000" mr="16px">
-                <Text fontSize="11px" fontWeight="bold" mb="4px">Amount in Words:</Text>
-                <Text fontSize="12px" fontStyle="italic">{numberToWords(selectedQuotation.final_amount || selectedQuotation.total_amount)}</Text>
-                <Text fontSize="10px" mt="12px" color="#555">This is a computer generated quotation and does not require physical signature.</Text>
+                <Text fontSize="13px" fontWeight="bold" mb="4px">Amount in Words:</Text>
+                <Text fontSize="13px" fontStyle="italic">{numberToWords(selectedQuotation.final_amount || selectedQuotation.total_amount)}</Text>
+                <Text fontSize="13px" mt="12px" color="var(--hx-ink-2)">This is a computer generated quotation and does not require physical signature.</Text>
               </Box>
               <VStack align="stretch" width="40%" spacing="0">
                 <Flex justify="space-between" p="8px 12px" border="1px solid #000" borderBottom="none">
-                  <Text fontSize="11px" fontWeight="medium">Subtotal:</Text>
-                  <Text fontSize="11px" fontWeight="medium">₹{formatCurrency(selectedQuotation.total_amount)}</Text>
+                  <Text fontSize="13px" fontWeight="medium">Subtotal:</Text>
+                  <Text fontSize="13px" fontWeight="medium">₹{formatCurrency(selectedQuotation.total_amount)}</Text>
                 </Flex>
                 {selectedQuotation.final_amount && selectedQuotation.final_amount !== selectedQuotation.total_amount && (
                   <Flex justify="space-between" p="8px 12px" border="1px solid #000" borderBottom="none" bg="#f5f3ff">
-                    <Text fontSize="11px" fontWeight="medium" color="#4A3FD1">Discount:</Text>
-                    <Text fontSize="11px" fontWeight="medium" color="#4A3FD1">
+                    <Text fontSize="13px" fontWeight="medium" color="var(--hx-accent-ink)">Discount:</Text>
+                    <Text fontSize="13px" fontWeight="medium" color="var(--hx-accent-ink)">
                       -₹{(parseFloat(selectedQuotation.total_amount) - parseFloat(selectedQuotation.final_amount)).toFixed(2)}
                     </Text>
                   </Flex>
@@ -1126,13 +1126,13 @@ const QuotationsPage = () => {
             </Flex>
 
             <Flex justify="space-between" align="flex-end" mt="32px">
-              <Box fontSize="10px" color="#555">
+              <Box fontSize="13px" color="var(--hx-ink-2)">
                 <Text>This quotation is valid for 30 days from the date of issue.</Text>
               </Box>
               <VStack align="center">
-                <Text fontSize="11px" fontWeight="medium">For {hospitalName}</Text>
+                <Text fontSize="13px" fontWeight="medium">For {hospitalName}</Text>
                 <Box h="40px" />
-                <Text fontSize="11px" fontWeight="bold" borderTop="1px solid #000" pt="4px" width="100%" textAlign="center">Authorized Signatory</Text>
+                <Text fontSize="13px" fontWeight="bold" borderTop="1px solid var(--hx-accent)" pt="4px" width="100%" textAlign="center">Authorized Signatory</Text>
               </VStack>
             </Flex>
           </Box>

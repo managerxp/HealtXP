@@ -300,7 +300,7 @@ const StoreInchargePage = () => {
   };
 
   const getInchargeAvatar = (incharge) => {
-    const colors = ["#111111", "#166534", "#4A3FD1", "#ea580c", "#dc2626"];
+    const colors = ["#111111", "#166534", "#4A3FD1", "#C2410C", "#B91C1C"];
     const color = colors[(incharge.employee_id || 0) % colors.length];
     return (
       <Avatar
@@ -520,7 +520,7 @@ const StoreInchargePage = () => {
               "@keyframes spin": { to: { transform: "rotate(360deg)" } },
             }}
           />
-          <Text fontSize="12px" color="#969696">
+          <Text fontSize="13px" color="var(--hx-muted)">
             Loading store in-charges…
           </Text>
         </VStack>
@@ -559,12 +559,12 @@ const StoreInchargePage = () => {
               align="center"
               h="20px"
             >
-              <Text fontSize="11px" fontWeight="600" color="#111111">
+              <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                 {totalCount}
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#969696">
+          <Text fontSize="13px" color="var(--hx-muted)">
             Assign department employees as store supervisors and manage permissions
           </Text>
         </Box>
@@ -576,9 +576,9 @@ const StoreInchargePage = () => {
           h="32px"
           px="14px"
           borderRadius="6px"
-          fontSize="12px"
+          fontSize="13px"
           fontWeight="500"
-          leftIcon={<FaPlus fontSize="10px" />}
+          leftIcon={<FaPlus fontSize="13px" />}
           _hover={{ bg: "#262629" }}
           _active={{ bg: "#111111" }}
           transition="background 0.1s"
@@ -600,7 +600,7 @@ const StoreInchargePage = () => {
         px="14px"
         py="10px"
       >
-        <Text fontSize="12px" color="#b0b8c4" flexShrink={0}>
+        <Text fontSize="13px" color="var(--hx-placeholder)" flexShrink={0}>
           ⌕
         </Text>
         <Input
@@ -608,7 +608,7 @@ const StoreInchargePage = () => {
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           variant="unstyled"
-          fontSize="12.5px"
+          fontSize="14px"
           color="#161616"
           _placeholder={{ color: "#b0b8c4" }}
           flex="1"
@@ -621,8 +621,8 @@ const StoreInchargePage = () => {
             h="16px"
             borderRadius="4px"
             bg="#EFEFEF"
-            color="#969696"
-            fontSize="10px"
+            color="#6B6B75"
+            fontSize="13px"
             fontWeight="700"
             display="flex"
             alignItems="center"
@@ -647,7 +647,7 @@ const StoreInchargePage = () => {
           h="30px"
           borderRadius="6px"
           borderColor="#EFEFEF"
-          fontSize="12px"
+          fontSize="13px"
           color="#161616"
           value={storeFilter}
           onChange={(e) => {
@@ -671,7 +671,7 @@ const StoreInchargePage = () => {
           h="30px"
           borderRadius="6px"
           borderColor="#EFEFEF"
-          fontSize="12px"
+          fontSize="13px"
           color="#161616"
           value={roleFilter}
           onChange={(e) => {
@@ -692,7 +692,7 @@ const StoreInchargePage = () => {
           h="30px"
           borderRadius="6px"
           borderColor="#EFEFEF"
-          fontSize="12px"
+          fontSize="13px"
           color="#161616"
           value={statusFilter}
           onChange={(e) => {
@@ -708,7 +708,7 @@ const StoreInchargePage = () => {
 
         <Box w="1px" h="20px" bg="#EFEFEF" flexShrink={0} display={{ base: "none", md: "block" }} />
 
-        <Text fontSize="11px" color="#969696" flexShrink={0} whiteSpace="nowrap">
+        <Text fontSize="13px" color="var(--hx-muted)" flexShrink={0} whiteSpace="nowrap">
           {incharges.length} of {totalCount}
         </Text>
       </Flex>
@@ -727,71 +727,71 @@ const StoreInchargePage = () => {
                 <Th
                   py="10px"
                   pl="16px"
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   In-Charge Employee
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Store Assigned
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Contact
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Role Level
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Status
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Assigned On
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                   w="100px"
                   textAlign="center"
@@ -821,7 +821,7 @@ const StoreInchargePage = () => {
                         <Box>
                           <HStack spacing="6px">
                             <Text
-                              fontSize="12.5px"
+                              fontSize="14px"
                               fontWeight="500"
                               color="#161616"
                               lineHeight="1.3"
@@ -832,13 +832,13 @@ const StoreInchargePage = () => {
                             </Text>
                             {isMain && (
                               <Tooltip label="Main Store In-Charge" placement="top">
-                                <Box color="#d97706">
-                                  <FaCrown fontSize="11px" />
+                                <Box color="#92400E">
+                                  <FaCrown fontSize="13px" />
                                 </Box>
                               </Tooltip>
                             )}
                           </HStack>
-                          <Text fontSize="11px" color="#969696" lineHeight="1.3">
+                          <Text fontSize="13px" color="var(--hx-muted)" lineHeight="1.3">
                             {incharge.designation || `EMP ID: #${incharge.employee_id}`}
                           </Text>
                         </Box>
@@ -849,9 +849,9 @@ const StoreInchargePage = () => {
                     <Td py="10px">
                       <Box>
                         <HStack spacing="4px">
-                          <Icon as={FaWarehouse} fontSize="11px" color="#969696" />
+                          <Icon as={FaWarehouse} fontSize="13px" color="var(--hx-muted)" />
                           <Text
-                            fontSize="12px"
+                            fontSize="13px"
                             fontWeight="500"
                             color="#161616"
                             lineHeight="1.3"
@@ -862,15 +862,15 @@ const StoreInchargePage = () => {
                         <HStack spacing="6px" mt="2px">
                           {incharge.store_code && (
                             <Text
-                              fontSize="10.5px"
-                              color="#969696"
+                              fontSize="13px"
+                              color="#6B6B75"
                               fontFamily="monospace"
                             >
                               {incharge.store_code}
                             </Text>
                           )}
                           {incharge.store_type && (
-                            <Text fontSize="10.5px" color="#969696">
+                            <Text fontSize="13px" color="var(--hx-muted)">
                               • {incharge.store_type}
                             </Text>
                           )}
@@ -883,22 +883,22 @@ const StoreInchargePage = () => {
                       <VStack align="start" spacing="2px">
                         {incharge.phone_number && (
                           <HStack spacing="5px">
-                            <Icon as={FaPhone} fontSize="9px" color="#969696" />
-                            <Text fontSize="11px" color="#5f6b7a" noOfLines={1}>
+                            <Icon as={FaPhone} fontSize="13px" color="var(--hx-muted)" />
+                            <Text fontSize="13px" color="var(--hx-ink-2)" noOfLines={1}>
                               {incharge.phone_number}
                             </Text>
                           </HStack>
                         )}
                         {incharge.email && (
                           <HStack spacing="5px">
-                            <Icon as={FaEnvelope} fontSize="9px" color="#969696" />
-                            <Text fontSize="11px" color="#5f6b7a" noOfLines={1}>
+                            <Icon as={FaEnvelope} fontSize="13px" color="var(--hx-muted)" />
+                            <Text fontSize="13px" color="var(--hx-ink-2)" noOfLines={1}>
                               {incharge.email}
                             </Text>
                           </HStack>
                         )}
                         {!incharge.phone_number && !incharge.email && (
-                          <Text fontSize="11px" color="#b0b8c4">—</Text>
+                          <Text fontSize="13px" color="var(--hx-placeholder)">—</Text>
                         )}
                       </VStack>
                     </Td>
@@ -916,8 +916,8 @@ const StoreInchargePage = () => {
                           align="center"
                           gap="4px"
                         >
-                          <Icon as={FaCrown} fontSize="10px" color="#d97706" />
-                          <Text fontSize="11px" fontWeight="600" color="#b45309">
+                          <Icon as={FaCrown} fontSize="13px" color="var(--hx-warning-ink)" />
+                          <Text fontSize="13px" fontWeight="600" color="var(--hx-warning-ink)">
                             Main In-Charge
                           </Text>
                         </Flex>
@@ -932,7 +932,7 @@ const StoreInchargePage = () => {
                           align="center"
                           gap="4px"
                         >
-                          <Text fontSize="11px" fontWeight="500" color="#2563eb">
+                          <Text fontSize="13px" fontWeight="500" color="var(--hx-accent)">
                             Secondary
                           </Text>
                         </Flex>
@@ -949,9 +949,9 @@ const StoreInchargePage = () => {
                           bg={isActive ? "#27ae60" : "#b0b8c4"}
                         />
                         <Text
-                          fontSize="11px"
+                          fontSize="13px"
                           fontWeight="500"
-                          color={isActive ? "#27ae60" : "#969696"}
+                          color={isActive ? "#27ae60" : "#6B6B75"}
                         >
                           {isActive ? "Active" : "Inactive"}
                         </Text>
@@ -960,7 +960,7 @@ const StoreInchargePage = () => {
 
                     {/* Created Date */}
                     <Td py="10px">
-                      <Text fontSize="11.5px" color="#5f6b7a" lineHeight="1.3">
+                      <Text fontSize="13px" color="var(--hx-ink-2)" lineHeight="1.3">
                         {formatDate(incharge.created_at)}
                       </Text>
                     </Td>
@@ -970,13 +970,13 @@ const StoreInchargePage = () => {
                       <HStack spacing="2px" justify="center">
                         <Tooltip label="View details" hasArrow placement="top">
                           <IconButton
-                            icon={<FaEye fontSize="11px" />}
+                            icon={<FaEye fontSize="13px" />}
                             size="sm"
                             w="28px"
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#969696"
+                            color="#6B6B75"
                             borderRadius="6px"
                             _hover={{ bg: "#F0EEFE", color: "#111111" }}
                             onClick={() => handleViewIncharge(incharge)}
@@ -985,30 +985,30 @@ const StoreInchargePage = () => {
                         </Tooltip>
                         <Tooltip label="Edit incharge" hasArrow placement="top">
                           <IconButton
-                            icon={<FaEdit fontSize="11px" />}
+                            icon={<FaEdit fontSize="13px" />}
                             size="sm"
                             w="28px"
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#969696"
+                            color="#6B6B75"
                             borderRadius="6px"
-                            _hover={{ bg: "#fef3c7", color: "#d97706" }}
+                            _hover={{ bg: "#fef3c7", color: "#92400E" }}
                             onClick={() => handleOpenEditModal(incharge)}
                             aria-label="Edit"
                           />
                         </Tooltip>
                         <Tooltip label="Remove incharge" hasArrow placement="top">
                           <IconButton
-                            icon={<FaTrash fontSize="11px" />}
+                            icon={<FaTrash fontSize="13px" />}
                             size="sm"
                             w="28px"
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#969696"
+                            color="#6B6B75"
                             borderRadius="6px"
-                            _hover={{ bg: "#fef2f2", color: "#dc2626" }}
+                            _hover={{ bg: "#fef2f2", color: "#B91C1C" }}
                             onClick={() => handleOpenDelete(incharge)}
                             aria-label="Delete"
                           />
@@ -1049,7 +1049,7 @@ const StoreInchargePage = () => {
                 ? "No store in-charges match your search"
                 : "No store in-charges assigned yet"}
             </Text>
-            <Text fontSize="11px" color="#b0b8c4">
+            <Text fontSize="13px" color="var(--hx-placeholder)">
               {searchTerm || storeFilter !== "all" || roleFilter !== "all" || statusFilter !== "all"
                 ? "Try adjusting your search terms or filters"
                 : "Assign department employees to manage hospital stores"}
@@ -1062,9 +1062,9 @@ const StoreInchargePage = () => {
                 h="30px"
                 px="12px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
-                leftIcon={<FaPlus fontSize="10px" />}
+                leftIcon={<FaPlus fontSize="13px" />}
                 _hover={{ bg: "#262629" }}
                 mt="8px"
                 onClick={handleOpenAddModal}
@@ -1086,7 +1086,7 @@ const StoreInchargePage = () => {
           wrap="wrap"
           gap="10px"
         >
-          <Text fontSize="11.5px" color="#969696">
+          <Text fontSize="13px" color="var(--hx-muted)">
             Showing{" "}
             <Text as="span" fontWeight="600" color="#161616">
               {(page - 1) * limit + 1}
@@ -1108,14 +1108,14 @@ const StoreInchargePage = () => {
               h="28px"
               px="8px"
               borderRadius="6px"
-              fontSize="11.5px"
+              fontSize="13px"
               fontWeight="500"
               variant="outline"
               borderColor="#EFEFEF"
               color="#5f6b7a"
               isDisabled={page <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              leftIcon={<FaChevronLeft fontSize="9px" />}
+              leftIcon={<FaChevronLeft fontSize="13px" />}
               _hover={{ bg: "#f5f7fa" }}
             >
               Previous
@@ -1139,7 +1139,7 @@ const StoreInchargePage = () => {
                   h="28px"
                   minW="28px"
                   borderRadius="6px"
-                  fontSize="11.5px"
+                  fontSize="13px"
                   fontWeight={page === pageNumber ? "600" : "500"}
                   bg={page === pageNumber ? "#111111" : "white"}
                   color={page === pageNumber ? "white" : "#5f6b7a"}
@@ -1158,14 +1158,14 @@ const StoreInchargePage = () => {
               h="28px"
               px="8px"
               borderRadius="6px"
-              fontSize="11.5px"
+              fontSize="13px"
               fontWeight="500"
               variant="outline"
               borderColor="#EFEFEF"
               color="#5f6b7a"
               isDisabled={page >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              rightIcon={<FaChevronRight fontSize="9px" />}
+              rightIcon={<FaChevronRight fontSize="13px" />}
               _hover={{ bg: "#f5f7fa" }}
             >
               Next
@@ -1178,7 +1178,7 @@ const StoreInchargePage = () => {
       <Modal isOpen={isViewOpen} onClose={onCloseView} size="md" isCentered>
         <ModalOverlay bg="blackAlpha.200" />
         <ModalContent
-          borderRadius="10px"
+          borderRadius="8px"
           boxShadow="0 8px 32px rgba(0,0,0,0.12)"
           border="1px solid #EFEFEF"
           overflow="hidden"
@@ -1206,9 +1206,9 @@ const StoreInchargePage = () => {
                     bg={selectedIncharge.is_active ? "#27ae60" : "#b0b8c4"}
                   />
                   <Text
-                    fontSize="10.5px"
+                    fontSize="13px"
                     fontWeight="500"
-                    color={selectedIncharge.is_active ? "#27ae60" : "#969696"}
+                    color={selectedIncharge.is_active ? "#27ae60" : "#6B6B75"}
                   >
                     {selectedIncharge.is_active ? "Active" : "Inactive"}
                   </Text>
@@ -1216,7 +1216,7 @@ const StoreInchargePage = () => {
               )}
             </Flex>
           </ModalHeader>
-          <ModalCloseButton top="10px" right="12px" fontSize="10px" color="#969696" />
+          <ModalCloseButton top="10px" right="12px" fontSize="13px" color="var(--hx-muted)" />
 
           {selectedIncharge && (
             <ModalBody p="18px">
@@ -1246,15 +1246,15 @@ const StoreInchargePage = () => {
                             bg="#fef3c7"
                             color="#b45309"
                             border="1px solid #fde68a"
-                            fontSize="10px"
+                            fontSize="13px"
                             px="6px"
                           >
                             Main
                           </Badge>
                         )}
                       </HStack>
-                      <Text fontSize="11px" color="#969696" mt="2px">
-                        {selectedIncharge.designation || "Employee"} • ID #{selectedIncharge.employee_id}
+                      <Text fontSize="13px" color="var(--hx-muted)" mt="2px">
+                        {selectedIncharge.designation || "Employee"}, ID #{selectedIncharge.employee_id}
                       </Text>
                     </Box>
                   </Flex>
@@ -1268,14 +1268,14 @@ const StoreInchargePage = () => {
                     border="1px solid #f0f2f5"
                     bg="white"
                   >
-                    <Text fontSize="10.5px" color="#969696" textTransform="uppercase" fontWeight="600" mb="2px">
+                    <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" mb="2px">
                       Assigned Store
                     </Text>
-                    <Text fontSize="12px" fontWeight="500" color="#161616">
+                    <Text fontSize="13px" fontWeight="500" color="var(--hx-ink)">
                       {selectedIncharge.store_name}
                     </Text>
                     {selectedIncharge.store_code && (
-                      <Text fontSize="11px" color="#969696">
+                      <Text fontSize="13px" color="var(--hx-muted)">
                         Code: {selectedIncharge.store_code}
                       </Text>
                     )}
@@ -1287,10 +1287,10 @@ const StoreInchargePage = () => {
                     border="1px solid #f0f2f5"
                     bg="white"
                   >
-                    <Text fontSize="10.5px" color="#969696" textTransform="uppercase" fontWeight="600" mb="2px">
+                    <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" mb="2px">
                       Store Type
                     </Text>
-                    <Text fontSize="12px" fontWeight="500" color="#161616">
+                    <Text fontSize="13px" fontWeight="500" color="var(--hx-ink)">
                       {selectedIncharge.store_type || "Store"}
                     </Text>
                   </GridItem>
@@ -1301,10 +1301,10 @@ const StoreInchargePage = () => {
                     border="1px solid #f0f2f5"
                     bg="white"
                   >
-                    <Text fontSize="10.5px" color="#969696" textTransform="uppercase" fontWeight="600" mb="2px">
+                    <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" mb="2px">
                       Contact Phone
                     </Text>
-                    <Text fontSize="12px" fontWeight="500" color="#161616">
+                    <Text fontSize="13px" fontWeight="500" color="var(--hx-ink)">
                       {selectedIncharge.phone_number || "—"}
                     </Text>
                   </GridItem>
@@ -1315,10 +1315,10 @@ const StoreInchargePage = () => {
                     border="1px solid #f0f2f5"
                     bg="white"
                   >
-                    <Text fontSize="10.5px" color="#969696" textTransform="uppercase" fontWeight="600" mb="2px">
+                    <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" mb="2px">
                       Email Address
                     </Text>
-                    <Text fontSize="12px" fontWeight="500" color="#161616" noOfLines={1}>
+                    <Text fontSize="13px" fontWeight="500" color="var(--hx-ink)" noOfLines={1}>
                       {selectedIncharge.email || "—"}
                     </Text>
                   </GridItem>
@@ -1329,10 +1329,10 @@ const StoreInchargePage = () => {
                     border="1px solid #f0f2f5"
                     bg="white"
                   >
-                    <Text fontSize="10.5px" color="#969696" textTransform="uppercase" fontWeight="600" mb="2px">
+                    <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" mb="2px">
                       Specialization
                     </Text>
-                    <Text fontSize="12px" fontWeight="500" color="#161616">
+                    <Text fontSize="13px" fontWeight="500" color="var(--hx-ink)">
                       {selectedIncharge.specialization || "General"}
                     </Text>
                   </GridItem>
@@ -1343,17 +1343,17 @@ const StoreInchargePage = () => {
                     border="1px solid #f0f2f5"
                     bg="white"
                   >
-                    <Text fontSize="10.5px" color="#969696" textTransform="uppercase" fontWeight="600" mb="2px">
+                    <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" mb="2px">
                       Hospital
                     </Text>
-                    <Text fontSize="12px" fontWeight="500" color="#161616">
+                    <Text fontSize="13px" fontWeight="500" color="var(--hx-ink)">
                       {selectedIncharge.hospital_name || `Hospital #${selectedIncharge.hospital_id}`}
                     </Text>
                   </GridItem>
                 </Grid>
 
                 <Box px="2px">
-                  <Text fontSize="10.5px" color="#969696">
+                  <Text fontSize="13px" color="var(--hx-muted)">
                     Assigned on: {formatDate(selectedIncharge.created_at)}
                     {selectedIncharge.updated_at &&
                       selectedIncharge.updated_at !== selectedIncharge.created_at &&
@@ -1375,7 +1375,7 @@ const StoreInchargePage = () => {
                 size="sm"
                 h="30px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
                 variant="outline"
                 borderColor="#d0d5dd"
@@ -1389,11 +1389,11 @@ const StoreInchargePage = () => {
                 size="sm"
                 h="30px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
                 bg="#111111"
                 color="white"
-                leftIcon={<FaEdit fontSize="10px" />}
+                leftIcon={<FaEdit fontSize="13px" />}
                 _hover={{ bg: "#262629" }}
                 onClick={() => handleOpenEditModal(selectedIncharge)}
               >
@@ -1410,7 +1410,7 @@ const StoreInchargePage = () => {
         <ModalContent
           as="form"
           onSubmit={handleSubmitForm}
-          borderRadius="10px"
+          borderRadius="8px"
           boxShadow="0 8px 32px rgba(0,0,0,0.12)"
           border="1px solid #EFEFEF"
         >
@@ -1427,21 +1427,21 @@ const StoreInchargePage = () => {
               <Icon
                 as={isEditMode ? FaEdit : FaUserShield}
                 color="#111111"
-                fontSize="12px"
+                fontSize="13px"
               />
               <Text>
                 {isEditMode ? "Edit Store In-Charge" : "Assign Store In-Charge"}
               </Text>
             </HStack>
           </ModalHeader>
-          <ModalCloseButton top="10px" right="12px" fontSize="10px" color="#969696" />
+          <ModalCloseButton top="10px" right="12px" fontSize="13px" color="var(--hx-muted)" />
 
           <ModalBody p="20px">
             <VStack spacing="16px" align="stretch">
               {/* Store Selection */}
               <FormControl isRequired isInvalid={!!formErrors.store_id}>
                 <FormLabel
-                  fontSize="12px"
+                  fontSize="13px"
                   fontWeight="500"
                   color="#5f6b7a"
                   mb="4px"
@@ -1457,7 +1457,7 @@ const StoreInchargePage = () => {
                       setFormErrors({ ...formErrors, store_id: "" });
                     }
                   }}
-                  fontSize="12.5px"
+                  fontSize="14px"
                   borderRadius="6px"
                   borderColor="#d0d5dd"
                   _focus={{ borderColor: "#111111" }}
@@ -1470,7 +1470,7 @@ const StoreInchargePage = () => {
                   ))}
                 </Select>
                 {formErrors.store_id && (
-                  <Text fontSize="11px" color="#dc2626" mt="2px">
+                  <Text fontSize="13px" color="var(--hx-danger)" mt="2px">
                     {formErrors.store_id}
                   </Text>
                 )}
@@ -1480,7 +1480,7 @@ const StoreInchargePage = () => {
               <FormControl isRequired isInvalid={!!formErrors.department}>
                 <Flex justify="space-between" align="center" mb="4px">
                   <FormLabel
-                    fontSize="12px"
+                    fontSize="13px"
                     fontWeight="500"
                     color="#5f6b7a"
                     mb="0"
@@ -1490,7 +1490,7 @@ const StoreInchargePage = () => {
                   {loadingDeptEmployees && (
                     <HStack spacing="4px">
                       <Spinner size="xs" color="#111111" />
-                      <Text fontSize="11px" color="#111111">
+                      <Text fontSize="13px" color="var(--hx-ink)">
                         Loading employees…
                       </Text>
                     </HStack>
@@ -1500,7 +1500,7 @@ const StoreInchargePage = () => {
                   placeholder="-- Select Department to Load Employees --"
                   value={selectedDepartment}
                   onChange={(e) => handleDepartmentChange(e.target.value)}
-                  fontSize="12.5px"
+                  fontSize="14px"
                   borderRadius="6px"
                   borderColor="#d0d5dd"
                   _focus={{ borderColor: "#111111" }}
@@ -1512,11 +1512,11 @@ const StoreInchargePage = () => {
                   ))}
                 </Select>
                 {formErrors.department && (
-                  <Text fontSize="11px" color="#dc2626" mt="2px">
+                  <Text fontSize="13px" color="var(--hx-danger)" mt="2px">
                     {formErrors.department}
                   </Text>
                 )}
-                <Text fontSize="11px" color="#969696" mt="3px">
+                <Text fontSize="13px" color="var(--hx-muted)" mt="3px">
                   First choose the department to filter eligible employees
                 </Text>
               </FormControl>
@@ -1524,7 +1524,7 @@ const StoreInchargePage = () => {
               {/* Employee Selection (Step 2 of In-Charge selection) */}
               <FormControl isRequired isInvalid={!!formErrors.employee_id}>
                 <FormLabel
-                  fontSize="12px"
+                  fontSize="13px"
                   fontWeight="500"
                   color="#5f6b7a"
                   mb="4px"
@@ -1549,7 +1549,7 @@ const StoreInchargePage = () => {
                       setFormErrors({ ...formErrors, employee_id: "" });
                     }
                   }}
-                  fontSize="12.5px"
+                  fontSize="14px"
                   borderRadius="6px"
                   borderColor="#d0d5dd"
                   _focus={{ borderColor: "#111111" }}
@@ -1563,7 +1563,7 @@ const StoreInchargePage = () => {
                   ))}
                 </Select>
                 {formErrors.employee_id && (
-                  <Text fontSize="11px" color="#dc2626" mt="2px">
+                  <Text fontSize="13px" color="var(--hx-danger)" mt="2px">
                     {formErrors.employee_id}
                   </Text>
                 )}
@@ -1587,11 +1587,11 @@ const StoreInchargePage = () => {
                       bg="#111111"
                     />
                     <Box flex="1">
-                      <Text fontSize="12px" fontWeight="600" color="#161616">
+                      <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                         {selectedEmployeeObj.full_name ||
                           `${selectedEmployeeObj.first_name} ${selectedEmployeeObj.last_name}`}
                       </Text>
-                      <Text fontSize="11px" color="#969696">
+                      <Text fontSize="13px" color="var(--hx-muted)">
                         Designation: {selectedEmployeeObj.designation || "Staff"}
                         {selectedEmployeeObj.specialization
                           ? ` • ${selectedEmployeeObj.specialization}`
@@ -1613,12 +1613,12 @@ const StoreInchargePage = () => {
               >
                 <Box pr="12px">
                   <HStack spacing="6px">
-                    <Icon as={FaCrown} color="#d97706" fontSize="12px" />
-                    <Text fontSize="12px" fontWeight="600" color="#161616">
+                    <Icon as={FaCrown} color="var(--hx-warning-ink)" fontSize="13px" />
+                    <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                       Primary / Main In-Charge
                     </Text>
                   </HStack>
-                  <Text fontSize="11px" color="#969696" mt="2px">
+                  <Text fontSize="13px" color="var(--hx-muted)" mt="2px">
                     When enabled, sets this user as the primary contact for this store
                     and demotes previous main in-charges.
                   </Text>
@@ -1645,10 +1645,10 @@ const StoreInchargePage = () => {
                 borderRadius="6px"
               >
                 <Box>
-                  <Text fontSize="12px" fontWeight="500" color="#161616">
+                  <Text fontSize="13px" fontWeight="500" color="var(--hx-ink)">
                     Active Assignment
                   </Text>
-                  <Text fontSize="11px" color="#969696">
+                  <Text fontSize="13px" color="var(--hx-muted)">
                     Inactive in-charges cannot authorize transactions or approvals
                   </Text>
                 </Box>
@@ -1674,7 +1674,7 @@ const StoreInchargePage = () => {
                 size="sm"
                 h="30px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
                 variant="outline"
                 borderColor="#d0d5dd"
@@ -1690,7 +1690,7 @@ const StoreInchargePage = () => {
                 h="30px"
                 px="16px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
                 bg="#111111"
                 color="white"
@@ -1714,7 +1714,7 @@ const StoreInchargePage = () => {
       >
         <AlertDialogOverlay bg="blackAlpha.200">
           <AlertDialogContent
-            borderRadius="10px"
+            borderRadius="8px"
             boxShadow="0 8px 32px rgba(0,0,0,0.12)"
             border="1px solid #EFEFEF"
           >
@@ -1727,7 +1727,7 @@ const StoreInchargePage = () => {
               Remove Store In-Charge
             </AlertDialogHeader>
 
-            <AlertDialogBody fontSize="12px" color="#5f6b7a" pb="4px">
+            <AlertDialogBody fontSize="13px" color="var(--hx-ink-2)" pb="4px">
               Are you sure you want to remove{" "}
               <Text as="span" fontWeight="600" color="#161616">
                 "{inchargeToDelete?.employee_name}"
@@ -1746,7 +1746,7 @@ const StoreInchargePage = () => {
                 size="sm"
                 h="30px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
                 variant="outline"
                 borderColor="#d0d5dd"
@@ -1756,12 +1756,12 @@ const StoreInchargePage = () => {
                 Cancel
               </Button>
               <Button
-                bg="#dc2626"
+                bg="#B91C1C"
                 color="white"
                 size="sm"
                 h="30px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
                 onClick={handleDeleteConfirm}
                 isLoading={isDeleting}

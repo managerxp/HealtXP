@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../../utils/apiOrigin';
 import React, { useState, useEffect, useRef } from "react";
 import {
   Box,
@@ -140,7 +141,7 @@ const StoreMasterPage = () => {
   const cancelDeleteRef = useRef();
 
   /* ------------------------------------------------------------
-     1. FETCH STORE ROOMS (http://localhost:6100/api/rooms-master/store-rooms)
+     1. FETCH STORE ROOMS (${API_ORIGIN}/api/rooms-master/store-rooms)
   ------------------------------------------------------------ */
   const fetchStoreRooms = async () => {
     try {
@@ -250,7 +251,7 @@ const StoreMasterPage = () => {
   };
 
   const getStoreAvatar = (store) => {
-    const colors = ["#111111", "#166534", "#4A3FD1", "#ea580c", "#dc2626"];
+    const colors = ["#111111", "#166534", "#4A3FD1", "#C2410C", "#B91C1C"];
     const color = colors[(store.store_id || 0) % colors.length];
     return (
       <Avatar
@@ -270,9 +271,9 @@ const StoreMasterPage = () => {
       case "Central Store":
         return { bg: "#f5f3ff", color: "#4A3FD1", border: "#ddd6fe" };
       case "Laboratory":
-        return { bg: "#fffbeb", color: "#d97706", border: "#fde68a" };
+        return { bg: "#fffbeb", color: "#92400E", border: "#fde68a" };
       case "Operation Theatre":
-        return { bg: "#fef2f2", color: "#dc2626", border: "#fecaca" };
+        return { bg: "#fef2f2", color: "#B91C1C", border: "#fecaca" };
       case "Emergency Store":
         return { bg: "#fff1f2", color: "#e11d48", border: "#fecdd3" };
       case "ICU Store":
@@ -450,7 +451,7 @@ const StoreMasterPage = () => {
               "@keyframes spin": { to: { transform: "rotate(360deg)" } },
             }}
           />
-          <Text fontSize="12px" color="#969696">
+          <Text fontSize="13px" color="var(--hx-muted)">
             Loading stores…
           </Text>
         </VStack>
@@ -489,12 +490,12 @@ const StoreMasterPage = () => {
               align="center"
               h="20px"
             >
-              <Text fontSize="11px" fontWeight="600" color="#111111">
+              <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                 {totalCount}
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#969696">
+          <Text fontSize="13px" color="var(--hx-muted)">
             Manage hospital stores, inventory locations, and room mappings
           </Text>
         </Box>
@@ -506,9 +507,9 @@ const StoreMasterPage = () => {
           h="32px"
           px="14px"
           borderRadius="6px"
-          fontSize="12px"
+          fontSize="13px"
           fontWeight="500"
-          leftIcon={<FaPlus fontSize="10px" />}
+          leftIcon={<FaPlus fontSize="13px" />}
           _hover={{ bg: "#262629" }}
           _active={{ bg: "#111111" }}
           transition="background 0.1s"
@@ -530,7 +531,7 @@ const StoreMasterPage = () => {
         px="14px"
         py="10px"
       >
-        <Text fontSize="12px" color="#b0b8c4" flexShrink={0}>
+        <Text fontSize="13px" color="var(--hx-placeholder)" flexShrink={0}>
           ⌕
         </Text>
         <Input
@@ -538,7 +539,7 @@ const StoreMasterPage = () => {
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           variant="unstyled"
-          fontSize="12.5px"
+          fontSize="14px"
           color="#161616"
           _placeholder={{ color: "#b0b8c4" }}
           flex="1"
@@ -551,8 +552,8 @@ const StoreMasterPage = () => {
             h="16px"
             borderRadius="4px"
             bg="#EFEFEF"
-            color="#969696"
-            fontSize="10px"
+            color="#6B6B75"
+            fontSize="13px"
             fontWeight="700"
             display="flex"
             alignItems="center"
@@ -577,7 +578,7 @@ const StoreMasterPage = () => {
           h="30px"
           borderRadius="6px"
           borderColor="#EFEFEF"
-          fontSize="12px"
+          fontSize="13px"
           color="#161616"
           value={typeFilter}
           onChange={(e) => {
@@ -601,7 +602,7 @@ const StoreMasterPage = () => {
           h="30px"
           borderRadius="6px"
           borderColor="#EFEFEF"
-          fontSize="12px"
+          fontSize="13px"
           color="#161616"
           value={roomFilter}
           onChange={(e) => {
@@ -625,7 +626,7 @@ const StoreMasterPage = () => {
           h="30px"
           borderRadius="6px"
           borderColor="#EFEFEF"
-          fontSize="12px"
+          fontSize="13px"
           color="#161616"
           value={statusFilter}
           onChange={(e) => {
@@ -641,7 +642,7 @@ const StoreMasterPage = () => {
 
         <Box w="1px" h="20px" bg="#EFEFEF" flexShrink={0} display={{ base: "none", md: "block" }} />
 
-        <Text fontSize="11px" color="#969696" flexShrink={0} whiteSpace="nowrap">
+        <Text fontSize="13px" color="var(--hx-muted)" flexShrink={0} whiteSpace="nowrap">
           {stores.length} of {totalCount}
         </Text>
       </Flex>
@@ -660,81 +661,81 @@ const StoreMasterPage = () => {
                 <Th
                   py="10px"
                   pl="16px"
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Store
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Code
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Store Type
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Assigned Room
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Hospital
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Status
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Created
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                   w="100px"
                   textAlign="center"
@@ -763,14 +764,14 @@ const StoreMasterPage = () => {
                         {getStoreAvatar(store)}
                         <Box>
                           <Text
-                            fontSize="12.5px"
+                            fontSize="14px"
                             fontWeight="500"
                             color="#161616"
                             lineHeight="1.3"
                           >
                             {store.store_name}
                           </Text>
-                          <Text fontSize="11px" color="#969696" lineHeight="1.3">
+                          <Text fontSize="13px" color="var(--hx-muted)" lineHeight="1.3">
                             ID #{store.store_id}
                           </Text>
                         </Box>
@@ -781,7 +782,7 @@ const StoreMasterPage = () => {
                     <Td py="10px">
                       {store.store_code ? (
                         <Text
-                          fontSize="11.5px"
+                          fontSize="13px"
                           fontWeight="500"
                           color="#4a5568"
                           fontFamily="monospace"
@@ -789,7 +790,7 @@ const StoreMasterPage = () => {
                           {store.store_code}
                         </Text>
                       ) : (
-                        <Text fontSize="11px" color="#b0b8c4">
+                        <Text fontSize="13px" color="var(--hx-placeholder)">
                           —
                         </Text>
                       )}
@@ -808,7 +809,7 @@ const StoreMasterPage = () => {
                         gap="4px"
                       >
                         <Text
-                          fontSize="11px"
+                          fontSize="13px"
                           fontWeight="500"
                           color={typeStyle.color}
                         >
@@ -822,9 +823,9 @@ const StoreMasterPage = () => {
                       {store.room_name || store.room_id ? (
                         <Box>
                           <HStack spacing="4px">
-                            <Icon as={FaDoorOpen} fontSize="11px" color="#969696" />
+                            <Icon as={FaDoorOpen} fontSize="13px" color="var(--hx-muted)" />
                             <Text
-                              fontSize="12px"
+                              fontSize="13px"
                               fontWeight="500"
                               color="#161616"
                               lineHeight="1.3"
@@ -833,7 +834,7 @@ const StoreMasterPage = () => {
                             </Text>
                           </HStack>
                           {(store.floor || store.building || store.room_number) && (
-                            <Text fontSize="11px" color="#969696" lineHeight="1.3">
+                            <Text fontSize="13px" color="var(--hx-muted)" lineHeight="1.3">
                               {[
                                 store.building && `Bldg: ${store.building}`,
                                 store.floor && `Floor: ${store.floor}`,
@@ -845,7 +846,7 @@ const StoreMasterPage = () => {
                           )}
                         </Box>
                       ) : (
-                        <Text fontSize="11px" color="#b0b8c4">
+                        <Text fontSize="13px" color="var(--hx-placeholder)">
                           Unassigned
                         </Text>
                       )}
@@ -853,11 +854,11 @@ const StoreMasterPage = () => {
 
                     {/* Hospital Info */}
                     <Td py="10px">
-                      <Text fontSize="11.5px" color="#5f6b7a" lineHeight="1.3">
+                      <Text fontSize="13px" color="var(--hx-ink-2)" lineHeight="1.3">
                         {store.hospital_name || `Hospital #${store.hospital_id}`}
                       </Text>
                       {store.hospital_code && (
-                        <Text fontSize="10.5px" color="#969696">
+                        <Text fontSize="13px" color="var(--hx-muted)">
                           {store.hospital_code}
                         </Text>
                       )}
@@ -873,9 +874,9 @@ const StoreMasterPage = () => {
                           bg={isActive ? "#27ae60" : "#b0b8c4"}
                         />
                         <Text
-                          fontSize="11px"
+                          fontSize="13px"
                           fontWeight="500"
-                          color={isActive ? "#27ae60" : "#969696"}
+                          color={isActive ? "#27ae60" : "#6B6B75"}
                         >
                           {isActive ? "Active" : "Inactive"}
                         </Text>
@@ -884,11 +885,11 @@ const StoreMasterPage = () => {
 
                     {/* Created Date */}
                     <Td py="10px">
-                      <Text fontSize="11.5px" color="#5f6b7a" lineHeight="1.3">
+                      <Text fontSize="13px" color="var(--hx-ink-2)" lineHeight="1.3">
                         {formatDate(store.created_at)}
                       </Text>
                       {store.updated_at && store.updated_at !== store.created_at && (
-                        <Text fontSize="10px" color="#969696">
+                        <Text fontSize="13px" color="var(--hx-muted)">
                           Rev: {formatDate(store.updated_at)}
                         </Text>
                       )}
@@ -899,13 +900,13 @@ const StoreMasterPage = () => {
                       <HStack spacing="2px" justify="center">
                         <Tooltip label="View details" hasArrow placement="top">
                           <IconButton
-                            icon={<FaEye fontSize="11px" />}
+                            icon={<FaEye fontSize="13px" />}
                             size="sm"
                             w="28px"
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#969696"
+                            color="#6B6B75"
                             borderRadius="6px"
                             _hover={{ bg: "#F0EEFE", color: "#111111" }}
                             onClick={() => handleViewStore(store)}
@@ -914,30 +915,30 @@ const StoreMasterPage = () => {
                         </Tooltip>
                         <Tooltip label="Edit store" hasArrow placement="top">
                           <IconButton
-                            icon={<FaEdit fontSize="11px" />}
+                            icon={<FaEdit fontSize="13px" />}
                             size="sm"
                             w="28px"
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#969696"
+                            color="#6B6B75"
                             borderRadius="6px"
-                            _hover={{ bg: "#fef3c7", color: "#d97706" }}
+                            _hover={{ bg: "#fef3c7", color: "#92400E" }}
                             onClick={() => handleOpenEditModal(store)}
                             aria-label="Edit"
                           />
                         </Tooltip>
                         <Tooltip label="Delete store" hasArrow placement="top">
                           <IconButton
-                            icon={<FaTrash fontSize="11px" />}
+                            icon={<FaTrash fontSize="13px" />}
                             size="sm"
                             w="28px"
                             h="28px"
                             minW="28px"
                             variant="ghost"
-                            color="#969696"
+                            color="#6B6B75"
                             borderRadius="6px"
-                            _hover={{ bg: "#fef2f2", color: "#dc2626" }}
+                            _hover={{ bg: "#fef2f2", color: "#B91C1C" }}
                             onClick={() => handleOpenDelete(store)}
                             aria-label="Delete"
                           />
@@ -978,7 +979,7 @@ const StoreMasterPage = () => {
                 ? "No stores match your search"
                 : "No stores registered yet"}
             </Text>
-            <Text fontSize="11px" color="#b0b8c4">
+            <Text fontSize="13px" color="var(--hx-placeholder)">
               {searchTerm || typeFilter !== "all" || roomFilter !== "all" || statusFilter !== "all"
                 ? "Try adjusting your search terms or filters"
                 : "Add your first hospital store to get started"}
@@ -991,9 +992,9 @@ const StoreMasterPage = () => {
                 h="30px"
                 px="12px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
-                leftIcon={<FaPlus fontSize="10px" />}
+                leftIcon={<FaPlus fontSize="13px" />}
                 _hover={{ bg: "#262629" }}
                 mt="8px"
                 onClick={handleOpenAddModal}
@@ -1015,7 +1016,7 @@ const StoreMasterPage = () => {
           wrap="wrap"
           gap="10px"
         >
-          <Text fontSize="11.5px" color="#969696">
+          <Text fontSize="13px" color="var(--hx-muted)">
             Showing{" "}
             <Text as="span" fontWeight="600" color="#161616">
               {(page - 1) * limit + 1}
@@ -1037,14 +1038,14 @@ const StoreMasterPage = () => {
               h="28px"
               px="8px"
               borderRadius="6px"
-              fontSize="11.5px"
+              fontSize="13px"
               fontWeight="500"
               variant="outline"
               borderColor="#EFEFEF"
               color="#5f6b7a"
               isDisabled={page <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              leftIcon={<FaChevronLeft fontSize="9px" />}
+              leftIcon={<FaChevronLeft fontSize="13px" />}
               _hover={{ bg: "#f5f7fa" }}
             >
               Previous
@@ -1068,7 +1069,7 @@ const StoreMasterPage = () => {
                   h="28px"
                   minW="28px"
                   borderRadius="6px"
-                  fontSize="11.5px"
+                  fontSize="13px"
                   fontWeight={page === pageNumber ? "600" : "500"}
                   bg={page === pageNumber ? "#111111" : "white"}
                   color={page === pageNumber ? "white" : "#5f6b7a"}
@@ -1087,14 +1088,14 @@ const StoreMasterPage = () => {
               h="28px"
               px="8px"
               borderRadius="6px"
-              fontSize="11.5px"
+              fontSize="13px"
               fontWeight="500"
               variant="outline"
               borderColor="#EFEFEF"
               color="#5f6b7a"
               isDisabled={page >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              rightIcon={<FaChevronRight fontSize="9px" />}
+              rightIcon={<FaChevronRight fontSize="13px" />}
               _hover={{ bg: "#f5f7fa" }}
             >
               Next
@@ -1107,7 +1108,7 @@ const StoreMasterPage = () => {
       <Modal isOpen={isViewOpen} onClose={onCloseView} size="md" isCentered>
         <ModalOverlay bg="blackAlpha.200" />
         <ModalContent
-          borderRadius="10px"
+          borderRadius="8px"
           boxShadow="0 8px 32px rgba(0,0,0,0.12)"
           border="1px solid #EFEFEF"
           overflow="hidden"
@@ -1135,9 +1136,9 @@ const StoreMasterPage = () => {
                     bg={selectedStore.is_active ? "#27ae60" : "#b0b8c4"}
                   />
                   <Text
-                    fontSize="10.5px"
+                    fontSize="13px"
                     fontWeight="500"
-                    color={selectedStore.is_active ? "#27ae60" : "#969696"}
+                    color={selectedStore.is_active ? "#27ae60" : "#6B6B75"}
                   >
                     {selectedStore.is_active ? "Active" : "Inactive"}
                   </Text>
@@ -1145,7 +1146,7 @@ const StoreMasterPage = () => {
               )}
             </Flex>
           </ModalHeader>
-          <ModalCloseButton top="10px" right="12px" fontSize="10px" color="#969696" />
+          <ModalCloseButton top="10px" right="12px" fontSize="13px" color="var(--hx-muted)" />
 
           {selectedStore && (
             <ModalBody p="18px">
@@ -1171,14 +1172,14 @@ const StoreMasterPage = () => {
                       <HStack spacing="8px" mt="3px">
                         {selectedStore.store_code && (
                           <Text
-                            fontSize="11px"
-                            color="#969696"
+                            fontSize="13px"
+                            color="#6B6B75"
                             fontFamily="monospace"
                           >
                             Code: {selectedStore.store_code}
                           </Text>
                         )}
-                        <Text fontSize="11px" color="#969696">
+                        <Text fontSize="13px" color="var(--hx-muted)">
                           Store ID: #{selectedStore.store_id}
                         </Text>
                       </HStack>
@@ -1191,7 +1192,7 @@ const StoreMasterPage = () => {
                       py="3px"
                     >
                       <Text
-                        fontSize="11px"
+                        fontSize="13px"
                         fontWeight="600"
                         color={getStoreTypeBadgeStyle(selectedStore.store_type).color}
                       >
@@ -1209,14 +1210,14 @@ const StoreMasterPage = () => {
                     border="1px solid #f0f2f5"
                     bg="white"
                   >
-                    <Text fontSize="10.5px" color="#969696" textTransform="uppercase" fontWeight="600" mb="2px">
+                    <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" mb="2px">
                       Assigned Room
                     </Text>
-                    <Text fontSize="12px" fontWeight="500" color="#161616">
+                    <Text fontSize="13px" fontWeight="500" color="var(--hx-ink)">
                       {selectedStore.room_name || "None / Unassigned"}
                     </Text>
                     {selectedStore.room_number && (
-                      <Text fontSize="11px" color="#969696">
+                      <Text fontSize="13px" color="var(--hx-muted)">
                         Room No: {selectedStore.room_number}
                       </Text>
                     )}
@@ -1228,10 +1229,10 @@ const StoreMasterPage = () => {
                     border="1px solid #f0f2f5"
                     bg="white"
                   >
-                    <Text fontSize="10.5px" color="#969696" textTransform="uppercase" fontWeight="600" mb="2px">
+                    <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" mb="2px">
                       Floor & Building
                     </Text>
-                    <Text fontSize="12px" fontWeight="500" color="#161616">
+                    <Text fontSize="13px" fontWeight="500" color="var(--hx-ink)">
                       {selectedStore.building || selectedStore.floor
                         ? [selectedStore.building, selectedStore.floor].filter(Boolean).join(" - ")
                         : "—"}
@@ -1244,14 +1245,14 @@ const StoreMasterPage = () => {
                     border="1px solid #f0f2f5"
                     bg="white"
                   >
-                    <Text fontSize="10.5px" color="#969696" textTransform="uppercase" fontWeight="600" mb="2px">
+                    <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" mb="2px">
                       Hospital
                     </Text>
-                    <Text fontSize="12px" fontWeight="500" color="#161616">
+                    <Text fontSize="13px" fontWeight="500" color="var(--hx-ink)">
                       {selectedStore.hospital_name || `Hospital #${selectedStore.hospital_id}`}
                     </Text>
                     {selectedStore.hospital_code && (
-                      <Text fontSize="11px" color="#969696">
+                      <Text fontSize="13px" color="var(--hx-muted)">
                         Code: {selectedStore.hospital_code}
                       </Text>
                     )}
@@ -1263,14 +1264,14 @@ const StoreMasterPage = () => {
                     border="1px solid #f0f2f5"
                     bg="white"
                   >
-                    <Text fontSize="10.5px" color="#969696" textTransform="uppercase" fontWeight="600" mb="2px">
+                    <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" mb="2px">
                       Registration Date
                     </Text>
-                    <Text fontSize="12px" fontWeight="500" color="#161616">
+                    <Text fontSize="13px" fontWeight="500" color="var(--hx-ink)">
                       {formatDate(selectedStore.created_at)}
                     </Text>
                     {selectedStore.created_by && (
-                      <Text fontSize="11px" color="#969696">
+                      <Text fontSize="13px" color="var(--hx-muted)">
                         Created By: User #{selectedStore.created_by}
                       </Text>
                     )}
@@ -1279,7 +1280,7 @@ const StoreMasterPage = () => {
 
                 {selectedStore.updated_at && (
                   <Box px="2px">
-                    <Text fontSize="10.5px" color="#969696">
+                    <Text fontSize="13px" color="var(--hx-muted)">
                       Last modified: {formatDateTime(selectedStore.updated_at)}
                       {selectedStore.updated_by ? ` by User #${selectedStore.updated_by}` : ""}
                     </Text>
@@ -1300,7 +1301,7 @@ const StoreMasterPage = () => {
                 size="sm"
                 h="30px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
                 variant="outline"
                 borderColor="#d0d5dd"
@@ -1314,11 +1315,11 @@ const StoreMasterPage = () => {
                 size="sm"
                 h="30px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
                 bg="#111111"
                 color="white"
-                leftIcon={<FaEdit fontSize="10px" />}
+                leftIcon={<FaEdit fontSize="13px" />}
                 _hover={{ bg: "#262629" }}
                 onClick={() => handleOpenEditModal(selectedStore)}
               >
@@ -1335,7 +1336,7 @@ const StoreMasterPage = () => {
         <ModalContent
           as="form"
           onSubmit={handleSubmitForm}
-          borderRadius="10px"
+          borderRadius="8px"
           boxShadow="0 8px 32px rgba(0,0,0,0.12)"
           border="1px solid #EFEFEF"
         >
@@ -1352,12 +1353,12 @@ const StoreMasterPage = () => {
               <Icon
                 as={isEditMode ? FaEdit : FaPlus}
                 color="#111111"
-                fontSize="12px"
+                fontSize="13px"
               />
               <Text>{isEditMode ? "Edit Store Location" : "New Store Registration"}</Text>
             </HStack>
           </ModalHeader>
-          <ModalCloseButton top="10px" right="12px" fontSize="10px" color="#969696" />
+          <ModalCloseButton top="10px" right="12px" fontSize="13px" color="var(--hx-muted)" />
 
           <ModalBody p="20px">
             <VStack spacing="16px" align="stretch">
@@ -1366,7 +1367,7 @@ const StoreMasterPage = () => {
                 <GridItem colSpan={{ base: 1, md: 2 }}>
                   <FormControl isRequired isInvalid={!!formErrors.store_name}>
                     <FormLabel
-                      fontSize="12px"
+                      fontSize="13px"
                       fontWeight="500"
                       color="#5f6b7a"
                       mb="4px"
@@ -1382,13 +1383,13 @@ const StoreMasterPage = () => {
                           setFormErrors({ ...formErrors, store_name: "" });
                         }
                       }}
-                      fontSize="12.5px"
+                      fontSize="14px"
                       borderRadius="6px"
                       borderColor="#d0d5dd"
                       _focus={{ borderColor: "#111111" }}
                     />
                     {formErrors.store_name && (
-                      <Text fontSize="11px" color="#dc2626" mt="2px">
+                      <Text fontSize="13px" color="var(--hx-danger)" mt="2px">
                         {formErrors.store_name}
                       </Text>
                     )}
@@ -1399,7 +1400,7 @@ const StoreMasterPage = () => {
                 <GridItem>
                   <FormControl>
                     <FormLabel
-                      fontSize="12px"
+                      fontSize="13px"
                       fontWeight="500"
                       color="#5f6b7a"
                       mb="4px"
@@ -1412,7 +1413,7 @@ const StoreMasterPage = () => {
                       onChange={(e) =>
                         setFormData({ ...formData, store_code: e.target.value })
                       }
-                      fontSize="12.5px"
+                      fontSize="14px"
                       borderRadius="6px"
                       borderColor="#d0d5dd"
                       _focus={{ borderColor: "#111111" }}
@@ -1424,7 +1425,7 @@ const StoreMasterPage = () => {
                 <GridItem>
                   <FormControl isRequired isInvalid={!!formErrors.store_type}>
                     <FormLabel
-                      fontSize="12px"
+                      fontSize="13px"
                       fontWeight="500"
                       color="#5f6b7a"
                       mb="4px"
@@ -1440,7 +1441,7 @@ const StoreMasterPage = () => {
                           setFormErrors({ ...formErrors, store_type: "" });
                         }
                       }}
-                      fontSize="12.5px"
+                      fontSize="14px"
                       borderRadius="6px"
                       borderColor="#d0d5dd"
                       _focus={{ borderColor: "#111111" }}
@@ -1452,7 +1453,7 @@ const StoreMasterPage = () => {
                       ))}
                     </Select>
                     {formErrors.store_type && (
-                      <Text fontSize="11px" color="#dc2626" mt="2px">
+                      <Text fontSize="13px" color="var(--hx-danger)" mt="2px">
                         {formErrors.store_type}
                       </Text>
                     )}
@@ -1463,7 +1464,7 @@ const StoreMasterPage = () => {
                 <GridItem colSpan={{ base: 1, md: 2 }}>
                   <FormControl>
                     <FormLabel
-                      fontSize="12px"
+                      fontSize="13px"
                       fontWeight="500"
                       color="#5f6b7a"
                       mb="4px"
@@ -1476,7 +1477,7 @@ const StoreMasterPage = () => {
                       onChange={(e) =>
                         setFormData({ ...formData, room_id: e.target.value })
                       }
-                      fontSize="12.5px"
+                      fontSize="14px"
                       borderRadius="6px"
                       borderColor="#d0d5dd"
                       _focus={{ borderColor: "#111111" }}
@@ -1489,7 +1490,7 @@ const StoreMasterPage = () => {
                         </option>
                       ))}
                     </Select>
-                    <Text fontSize="11px" color="#969696" mt="3px">
+                    <Text fontSize="13px" color="var(--hx-muted)" mt="3px">
                       Rooms filtered with room type "Store" from Rooms Master
                     </Text>
                   </FormControl>
@@ -1506,10 +1507,10 @@ const StoreMasterPage = () => {
                     borderRadius="6px"
                   >
                     <Box>
-                      <Text fontSize="12px" fontWeight="500" color="#161616">
+                      <Text fontSize="13px" fontWeight="500" color="var(--hx-ink)">
                         Active Store Status
                       </Text>
-                      <Text fontSize="11px" color="#969696">
+                      <Text fontSize="13px" color="var(--hx-muted)">
                         Inactive stores will be hidden from new inventory transactions
                       </Text>
                     </Box>
@@ -1537,7 +1538,7 @@ const StoreMasterPage = () => {
                 size="sm"
                 h="30px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
                 variant="outline"
                 borderColor="#d0d5dd"
@@ -1553,7 +1554,7 @@ const StoreMasterPage = () => {
                 h="30px"
                 px="16px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
                 bg="#111111"
                 color="white"
@@ -1577,7 +1578,7 @@ const StoreMasterPage = () => {
       >
         <AlertDialogOverlay bg="blackAlpha.200">
           <AlertDialogContent
-            borderRadius="10px"
+            borderRadius="8px"
             boxShadow="0 8px 32px rgba(0,0,0,0.12)"
             border="1px solid #EFEFEF"
           >
@@ -1590,7 +1591,7 @@ const StoreMasterPage = () => {
               Delete Store
             </AlertDialogHeader>
 
-            <AlertDialogBody fontSize="12px" color="#5f6b7a" pb="4px">
+            <AlertDialogBody fontSize="13px" color="var(--hx-ink-2)" pb="4px">
               Are you sure you want to delete{" "}
               <Text as="span" fontWeight="600" color="#161616">
                 "{storeToDelete?.store_name}"
@@ -1606,7 +1607,7 @@ const StoreMasterPage = () => {
                 size="sm"
                 h="30px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
                 variant="outline"
                 borderColor="#d0d5dd"
@@ -1616,12 +1617,12 @@ const StoreMasterPage = () => {
                 Cancel
               </Button>
               <Button
-                bg="#dc2626"
+                bg="#B91C1C"
                 color="white"
                 size="sm"
                 h="30px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
                 onClick={handleDeleteConfirm}
                 isLoading={isDeleting}

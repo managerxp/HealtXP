@@ -300,7 +300,7 @@ const IPDDischargeClearance = () => {
       case "housekeeping":
         return <Sparkles size={16} color="#E53E3E" />;
       default:
-        return <CheckCircle2 size={16} color="#718096" />;
+        return <CheckCircle2 size={16} color="#556072" />;
     }
   };
 
@@ -338,12 +338,12 @@ const IPDDischargeClearance = () => {
               align="center"
               h="20px"
             >
-              <Text fontSize="11px" fontWeight="600" color="#111111">
+              <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                 {totalUnderClearance}
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#969696">
+          <Text fontSize="13px" color="var(--hx-muted)">
             Multi-department discharge approvals, pending clinical balances, bed settlement, and final patient clearance
           </Text>
         </Box>
@@ -354,7 +354,7 @@ const IPDDischargeClearance = () => {
             h="32px"
             px="12px"
             borderRadius="6px"
-            fontSize="12px"
+            fontSize="13px"
             variant="outline"
             borderColor="#EFEFEF"
             bg="white"
@@ -370,7 +370,7 @@ const IPDDischargeClearance = () => {
             h="32px"
             px="14px"
             borderRadius="6px"
-            fontSize="12px"
+            fontSize="13px"
             fontWeight="500"
             bg="#111111"
             color="white"
@@ -387,52 +387,52 @@ const IPDDischargeClearance = () => {
       <SimpleGrid columns={{ base: 1, sm: 2, md: 4 }} spacing="12px" mb="16px">
         <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="14px">
           <Stat>
-            <StatLabel color="#969696" fontSize="11px" fontWeight="600" textTransform="uppercase" letterSpacing="0.05em">
+            <StatLabel color="var(--hx-muted)" fontSize="13px" fontWeight="600">
               Under Clearance
             </StatLabel>
             <StatNumber fontSize="20px" fontWeight="700" color="#161616" mt="2px">
               {totalUnderClearance}
             </StatNumber>
-            <StatHelpText mb={0} fontSize="11px" color="#969696" mt="2px">
+            <StatHelpText mb={0} fontSize="13px" color="var(--hx-muted)" mt="2px">
               Inpatient admissions evaluated
             </StatHelpText>
           </Stat>
         </Box>
         <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="14px">
           <Stat>
-            <StatLabel color="#969696" fontSize="11px" fontWeight="600" textTransform="uppercase" letterSpacing="0.05em">
+            <StatLabel color="var(--hx-muted)" fontSize="13px" fontWeight="600">
               Fully Cleared (Ready)
             </StatLabel>
             <StatNumber fontSize="20px" fontWeight="700" color="#16a34a" mt="2px">
               {fullyClearedCount}
             </StatNumber>
-            <StatHelpText mb={0} fontSize="11px" color="#969696" mt="2px">
+            <StatHelpText mb={0} fontSize="13px" color="var(--hx-muted)" mt="2px">
               All departments approved
             </StatHelpText>
           </Stat>
         </Box>
         <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="14px">
           <Stat>
-            <StatLabel color="#969696" fontSize="11px" fontWeight="600" textTransform="uppercase" letterSpacing="0.05em">
+            <StatLabel color="var(--hx-muted)" fontSize="13px" fontWeight="600">
               Pending Approvals
             </StatLabel>
-            <StatNumber fontSize="20px" fontWeight="700" color="#d97706" mt="2px">
+            <StatNumber fontSize="20px" fontWeight="700" color="#92400E" mt="2px">
               {pendingClearanceCount}
             </StatNumber>
-            <StatHelpText mb={0} fontSize="11px" color="#969696" mt="2px">
+            <StatHelpText mb={0} fontSize="13px" color="var(--hx-muted)" mt="2px">
               Awaiting department sign-off
             </StatHelpText>
           </Stat>
         </Box>
         <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="14px">
           <Stat>
-            <StatLabel color="#969696" fontSize="11px" fontWeight="600" textTransform="uppercase" letterSpacing="0.05em">
+            <StatLabel color="var(--hx-muted)" fontSize="13px" fontWeight="600">
               Pending Billing / Balance
             </StatLabel>
             <StatNumber fontSize="20px" fontWeight="700" color="#e53e3e" mt="2px">
               {pendingBillingCount}
             </StatNumber>
-            <StatHelpText mb={0} fontSize="11px" color="#969696" mt="2px">
+            <StatHelpText mb={0} fontSize="13px" color="var(--hx-muted)" mt="2px">
               Outstanding dues or unbilled items
             </StatHelpText>
           </Stat>
@@ -452,13 +452,13 @@ const IPDDischargeClearance = () => {
         direction={{ base: "column", md: "row" }}
       >
         <Flex align="center" gap="10px" flex="1" w="100%">
-          <Text fontSize="12px" color="#b0b8c4" flexShrink={0}>⌕</Text>
+          <Text fontSize="13px" color="var(--hx-placeholder)" flexShrink={0}>⌕</Text>
           <Input
             placeholder="Search by Patient name, UMR, Admission No, Bed..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             variant="unstyled"
-            fontSize="12.5px"
+            fontSize="14px"
             color="#161616"
             _placeholder={{ color: "#b0b8c4" }}
             flex="1"
@@ -470,8 +470,8 @@ const IPDDischargeClearance = () => {
               h="16px"
               borderRadius="4px"
               bg="#EFEFEF"
-              color="#969696"
-              fontSize="10px"
+              color="#6B6B75"
+              fontSize="13px"
               fontWeight="700"
               display="flex"
               alignItems="center"
@@ -496,7 +496,7 @@ const IPDDischargeClearance = () => {
             onChange={(e) => setStatusFilter(e.target.value)}
             borderRadius="6px"
             borderColor="#EFEFEF"
-            fontSize="12px"
+            fontSize="13px"
             color="#161616"
           >
             <option value="admitted">Currently Admitted</option>
@@ -508,7 +508,7 @@ const IPDDischargeClearance = () => {
             h="32px"
             px="14px"
             borderRadius="6px"
-            fontSize="12px"
+            fontSize="13px"
             fontWeight="500"
             bg="#111111"
             color="white"
@@ -523,10 +523,10 @@ const IPDDischargeClearance = () => {
               h="32px"
               px="10px"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               variant="outline"
               borderColor="#EFEFEF"
-              color="#969696"
+              color="#6B6B75"
               onClick={() => {
                 setSearchQuery("");
                 setStatusFilter("admitted");
@@ -554,7 +554,7 @@ const IPDDischargeClearance = () => {
                   "@keyframes spin": { to: { transform: "rotate(360deg)" } },
                 }}
               />
-              <Text fontSize="12px" color="#969696">
+              <Text fontSize="13px" color="var(--hx-muted)">
                 Loading discharge clearances…
               </Text>
             </VStack>
@@ -565,7 +565,7 @@ const IPDDischargeClearance = () => {
               <Text fontSize="14px" fontWeight="600" color="#161616">
                 No Inpatients Pending Clearance
               </Text>
-              <Text fontSize="12px" color="#969696" maxW="420px" textAlign="center">
+              <Text fontSize="13px" color="var(--hx-muted)" maxW="420px" textAlign="center">
                 There are no patients currently under discharge clearance evaluation.
               </Text>
               <Button
@@ -573,7 +573,7 @@ const IPDDischargeClearance = () => {
                 h="32px"
                 px="14px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
                 bg="#111111"
                 color="white"
@@ -590,14 +590,14 @@ const IPDDischargeClearance = () => {
             <Table variant="simple" size="sm">
               <Thead bg="#fafbfc">
                 <Tr>
-                  <Th py="10px" pl="16px" fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Patient & Admission</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Bed / Ward</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Doctor</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Stay (LOS)</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Department Clearances Matrix</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Clearance Progress</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Balance Due</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF" textAlign="center" w="180px">Actions</Th>
+                  <Th py="10px" pl="16px" fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Patient & Admission</Th>
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Bed / Ward</Th>
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Doctor</Th>
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Stay (LOS)</Th>
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Department Clearances Matrix</Th>
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Clearance Progress</Th>
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Balance Due</Th>
+                  <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" textAlign="center" w="180px">Actions</Th>
                 </Tr>
               </Thead>
               <Tbody>
@@ -610,10 +610,10 @@ const IPDDischargeClearance = () => {
                   return (
                     <Tr key={adm.admission_id} _hover={{ bg: "#F1F1F1" }} transition="background 0.1s" borderBottom="1px solid #f0f2f5">
                       <Td py="10px" pl="16px">
-                        <Text fontWeight="500" fontSize="12.5px" color="#161616" lineHeight="1.3">
+                        <Text fontWeight="500" fontSize="14px" color="var(--hx-ink)" lineHeight="1.3">
                           {adm.patient_first_name} {adm.patient_last_name}
                         </Text>
-                        <HStack spacing={1} fontSize="11px" color="#969696">
+                        <HStack spacing={1} fontSize="13px" color="var(--hx-muted)">
                           <Text>UMR: {adm.umr_no || "N/A"}</Text>
                           <Text>•</Text>
                           <Text color="#111111">
@@ -621,30 +621,30 @@ const IPDDischargeClearance = () => {
                           </Text>
                         </HStack>
                       </Td>
-                      <Td py="10px" fontSize="12px">
+                      <Td py="10px" fontSize="13px">
                         <Text fontWeight="500" color="#161616">
                           {adm.bed_number ? `Bed ${adm.bed_number}` : "Unassigned"}
                         </Text>
-                        <HStack spacing={1} fontSize="11px" wrap="wrap">
-                          <Text color="#969696">{adm.ward_name || adm.bed_type || ""}</Text>
+                        <HStack spacing={1} fontSize="13px" wrap="wrap">
+                          <Text color="#6B6B75">{adm.ward_name || adm.bed_type || ""}</Text>
                           {adm.bed_hourly_rate > 0 && (
                             <>
-                              <Text color="#969696">•</Text>
-                              <Badge colorScheme="teal" variant="subtle" fontSize="10px" px={1.5} py={0} borderRadius="3px">
+                              <Text color="#6B6B75">•</Text>
+                              <Badge colorScheme="teal" variant="subtle" fontSize="13px" px={1.5} py={0} borderRadius="3px">
                                 ₹{parseFloat(adm.bed_hourly_rate).toFixed(0)}/hr
                               </Badge>
                             </>
                           )}
                         </HStack>
                       </Td>
-                      <Td py="10px" fontSize="12px" color="#5f6b7a">
+                      <Td py="10px" fontSize="13px" color="var(--hx-ink-2)">
                         {adm.doctor_name || "Attending Doctor"}
                       </Td>
-                      <Td py="10px" fontSize="12px">
-                        <Badge bg="#f3e8ff" color="#7e22ce" fontSize="11px" borderRadius="4px" px="6px" py="1px" fontWeight="600">
+                      <Td py="10px" fontSize="13px">
+                        <Badge bg="var(--hx-accent-soft)" color="var(--hx-accent-ink)" fontSize="13px" borderRadius="4px" px="6px" py="1px" fontWeight="600">
                           {adm.stay_duration_hours || Math.round((adm.length_of_stay_days || 0) * 24)} hrs
                         </Badge>
-                        <Text fontSize="10.5px" color="#969696" mt={0.5}>
+                        <Text fontSize="13px" color="var(--hx-muted)" mt={0.5}>
                           ({adm.length_of_stay_days || 0} days)
                         </Text>
                       </Td>
@@ -662,7 +662,7 @@ const IPDDischargeClearance = () => {
                               <Badge
                                 bg={d.is_cleared ? "#dcfce7" : "#fef3c7"}
                                 color={d.is_cleared ? "#15803d" : "#b45309"}
-                                fontSize="10px"
+                                fontSize="13px"
                                 px="6px"
                                 py="1px"
                                 borderRadius="4px"
@@ -683,18 +683,18 @@ const IPDDischargeClearance = () => {
                             borderRadius="full"
                             flex="1"
                           />
-                          <Text fontSize="11px" fontWeight="600" color="#161616">
+                          <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                             {clearedCount}/{totalDepts}
                           </Text>
                         </HStack>
                       </Td>
-                      <Td py="10px" fontSize="12px">
+                      <Td py="10px" fontSize="13px">
                         {adm.balance_due > 0 ? (
                           <Text fontWeight="600" color="#e53e3e">
                             ₹{adm.balance_due.toFixed(2)}
                           </Text>
                         ) : (
-                          <Badge bg="#dcfce7" color="#15803d" fontSize="11px" borderRadius="4px" px="6px" py="1px" fontWeight="600">
+                          <Badge bg="var(--hx-success-soft)" color="var(--hxp-green-ink)" fontSize="13px" borderRadius="4px" px="6px" py="1px" fontWeight="600">
                             Cleared (₹0)
                           </Badge>
                         )}
@@ -706,7 +706,7 @@ const IPDDischargeClearance = () => {
                             h="26px"
                             px="8px"
                             borderRadius="5px"
-                            fontSize="11px"
+                            fontSize="13px"
                             variant="outline"
                             borderColor="#EFEFEF"
                             color="#111111"
@@ -721,7 +721,7 @@ const IPDDischargeClearance = () => {
                               h="26px"
                               px="8px"
                               borderRadius="5px"
-                              fontSize="11px"
+                              fontSize="13px"
                               bg="#16a34a"
                               color="white"
                               _hover={{ bg: "#15803d" }}
@@ -763,7 +763,7 @@ const IPDDischargeClearance = () => {
                         {selectedAdmission.patient_first_name}{" "}
                         {selectedAdmission.patient_last_name}
                       </Heading>
-                      <HStack spacing={3} fontSize="xs" color="gray.600" mt={1}>
+                      <HStack spacing={3} fontSize="sm" color="gray.600" mt={1}>
                         <Text>UMR: {selectedAdmission.umr_no || "N/A"}</Text>
                         <Text>•</Text>
                         <Text>
@@ -777,7 +777,7 @@ const IPDDischargeClearance = () => {
                       </HStack>
                     </Box>
                     <Box textAlign={{ base: "left", md: "right" }}>
-                      <Text fontSize="xs" color="gray.500">
+                      <Text fontSize="sm" color="gray.500">
                         Financial Status
                       </Text>
                       {selectedAdmission.balance_due > 0 ? (
@@ -828,14 +828,14 @@ const IPDDischargeClearance = () => {
                   >
                     <Box>
                       <Text
-                        fontSize="10.5px"
+                        fontSize="13px"
                         fontWeight="600"
-                        color="#969696"
-                        textTransform="uppercase"
+                        color="#6B6B75"
+
                       >
                         Admitted At
                       </Text>
-                      <Text fontSize="12px" fontWeight="600" color="#161616" mt={0.5}>
+                      <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)" mt={0.5}>
                         {selectedAdmission.admission_time
                           ? new Date(selectedAdmission.admission_time).toLocaleString(
                               "en-US",
@@ -852,14 +852,14 @@ const IPDDischargeClearance = () => {
 
                     <Box>
                       <Text
-                        fontSize="10.5px"
+                        fontSize="13px"
                         fontWeight="600"
-                        color="#969696"
-                        textTransform="uppercase"
+                        color="#6B6B75"
+
                       >
                         Discharge / Current
                       </Text>
-                      <Text fontSize="12px" fontWeight="600" color="#161616" mt={0.5}>
+                      <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)" mt={0.5}>
                         {stayDetails?.discharge_time
                           ? new Date(stayDetails.discharge_time).toLocaleString(
                               "en-US",
@@ -881,17 +881,17 @@ const IPDDischargeClearance = () => {
 
                     <Box>
                       <Text
-                        fontSize="10.5px"
+                        fontSize="13px"
                         fontWeight="600"
-                        color="#969696"
-                        textTransform="uppercase"
+                        color="#6B6B75"
+
                       >
                         Stay Hours
                       </Text>
                       <HStack spacing={1} mt={0.5}>
                         <Badge
                           colorScheme="purple"
-                          fontSize="12px"
+                          fontSize="13px"
                           px={2}
                           py={0.5}
                           borderRadius="4px"
@@ -906,14 +906,14 @@ const IPDDischargeClearance = () => {
 
                     <Box>
                       <Text
-                        fontSize="10.5px"
+                        fontSize="13px"
                         fontWeight="600"
-                        color="#969696"
-                        textTransform="uppercase"
+                        color="#6B6B75"
+
                       >
                         Bed Hourly Rate
                       </Text>
-                      <Text fontSize="12px" fontWeight="700" color="#14532D" mt={0.5}>
+                      <Text fontSize="13px" fontWeight="700" color="var(--hxp-green-ink)" mt={0.5}>
                         ₹
                         {parseFloat(
                           stayDetails?.hourly_rate ||
@@ -935,7 +935,7 @@ const IPDDischargeClearance = () => {
                     wrap="wrap"
                     gap={2}
                   >
-                    <HStack spacing={2} fontSize="12px" color="#14532D">
+                    <HStack spacing={2} fontSize="13px" color="var(--hxp-green-ink)">
                       <Text fontWeight="500">Bill Formula:</Text>
                       <Text
                         fontWeight="700"
@@ -958,7 +958,7 @@ const IPDDischargeClearance = () => {
                     </HStack>
 
                     <HStack spacing={2} align="center">
-                      <Text fontSize="12px" fontWeight="600" color="#14532D">
+                      <Text fontSize="13px" fontWeight="600" color="var(--hxp-green-ink)">
                         Total Bed Accommodation Bill:
                       </Text>
                       <Text fontSize="15px" fontWeight="800" color="#14532D">
@@ -977,7 +977,7 @@ const IPDDischargeClearance = () => {
                 {selectedAdmission.balance_due > 0 && (
                   <Alert status="warning" borderRadius="md" py={2}>
                     <AlertIcon />
-                    <Box fontSize="xs">
+                    <Box fontSize="sm">
                       <AlertTitle fontWeight="bold">Outstanding Dues Detected</AlertTitle>
                       <AlertDescription>
                         This patient has a pending balance of ₹
@@ -1017,11 +1017,11 @@ const IPDDischargeClearance = () => {
                                 <Text fontWeight="bold" fontSize="sm" color="gray.800">
                                   {dept} Clearance
                                 </Text>
-                                <Badge colorScheme={isCleared ? "green" : "orange"} fontSize="2xs">
+                                <Badge colorScheme={isCleared ? "green" : "orange"} fontSize="sm">
                                   {isCleared ? "Approved" : "Pending Approval"}
                                 </Badge>
                               </HStack>
-                              <Text fontSize="2xs" color="gray.500" mt={0.5}>
+                              <Text fontSize="sm" color="gray.500" mt={0.5}>
                                 {isCleared
                                   ? `Approved by ${
                                       clearance.cleared_by_name || "Authorized Staff"
@@ -1077,7 +1077,7 @@ const IPDDischargeClearance = () => {
                           <Text fontWeight="bold" color="green.800">
                             100% Clearances Approved
                           </Text>
-                          <Text fontSize="xs" color="green.700">
+                          <Text fontSize="sm" color="green.700">
                             All required departments have approved clearance. The patient is ready for final
                             discharge.
                           </Text>

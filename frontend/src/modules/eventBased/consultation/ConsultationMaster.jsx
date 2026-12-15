@@ -115,7 +115,7 @@ const ConsultationMaster = () => {
         `${import.meta.env.VITE_API_URL}/consultations`,
       );
 
-      setConsultations(response.data);
+      setConsultations(response.data?.data ?? response.data);
     } catch (error) {
       showToast("Error fetching consultations", "error");
     } finally {

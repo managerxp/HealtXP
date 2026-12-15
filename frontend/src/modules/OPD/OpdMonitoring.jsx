@@ -29,10 +29,10 @@ const ClinicalChartCard = ({ title, data, dataKey, color, unit, range }) => {
       <Flex justify="space-between" align="center" px="14px" py="10px" borderBottom="1px solid #EFEFEF">
         <HStack spacing="8px">
           <Box w="6px" h="6px" borderRadius="50%" bg={color}></Box>
-          <Text fontSize="11.5px" fontWeight="600" color="#161616">{title}</Text>
+          <Text fontSize="13px" fontWeight="600" color="#161616">{title}</Text>
         </HStack>
         {range && (
-          <HStack spacing="4px" fontSize="10px" color="#969696">
+          <HStack spacing="4px" fontSize="13px" color="#6B6B75">
             <Text>Ref:</Text>
             <Text fontWeight="600" color="#5f6b7a">{range.min} - {range.max}</Text>
             <Text>{unit}</Text>
@@ -42,7 +42,7 @@ const ClinicalChartCard = ({ title, data, dataKey, color, unit, range }) => {
       <Box p="8px">
         {validData.length === 0 ? (
           <Center py="32px" bg="#fafbfc" borderRadius="6px" m="4px">
-            <Text fontSize="11px" color="#b0b8c4">No data available</Text>
+            <Text fontSize="13px" color="#b0b8c4">No data available</Text>
           </Center>
         ) : (
           <ResponsiveContainer width="100%" height={160}>
@@ -56,7 +56,7 @@ const ClinicalChartCard = ({ title, data, dataKey, color, unit, range }) => {
               <CartesianGrid strokeDasharray="3 3" stroke="#f0f2f5" vertical={false} />
               <XAxis dataKey="dateLabel" tick={{ fontSize: 10, fill: '#b0b8c4' }} interval="preserveStartEnd" tickLine={false} axisLine={false} />
               <YAxis tick={{ fontSize: 10, fill: '#b0b8c4' }} domain={['auto', 'auto']} tickLine={false} axisLine={false} />
-              <RechartsTooltip contentStyle={{ borderRadius: '6px', border: '1px solid #EFEFEF', fontSize: '11px', boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }} />
+              <RechartsTooltip contentStyle={{ borderRadius: '6px', border: '1px solid #EFEFEF', fontSize: '13px', boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }} />
               {range && <ReferenceLine y={range.max} stroke="#cbd5e1" strokeDasharray="4 4" />}
               {range && <ReferenceLine y={range.min} stroke="#cbd5e1" strokeDasharray="4 4" />}
               <Area type="monotone" dataKey={dataKey} stroke={color} strokeWidth={2} fillOpacity={1} fill={`url(#grad${dataKey})`} />
@@ -79,9 +79,9 @@ const ClinicalBPChartCard = ({ data }) => {
       <Flex justify="space-between" align="center" px="14px" py="10px" borderBottom="1px solid #EFEFEF">
         <HStack spacing="8px">
           <Box w="6px" h="6px" borderRadius="50%" bg="#111111"></Box>
-          <Text fontSize="11.5px" fontWeight="600" color="#161616">Blood Pressure</Text>
+          <Text fontSize="13px" fontWeight="600" color="#161616">Blood Pressure</Text>
         </HStack>
-        <HStack spacing="12px" fontSize="10px" color="#969696">
+        <HStack spacing="12px" fontSize="13px" color="#6B6B75">
           <HStack spacing="4px"><Box w="8px" h="2px" bg="#111111"></Box><Text>Systolic</Text></HStack>
           <HStack spacing="4px"><Box w="8px" h="2px" bg="#63B3ED"></Box><Text>Diastolic</Text></HStack>
         </HStack>
@@ -89,7 +89,7 @@ const ClinicalBPChartCard = ({ data }) => {
       <Box p="8px">
         {validData.length === 0 ? (
           <Center py="32px" bg="#fafbfc" borderRadius="6px" m="4px">
-            <Text fontSize="11px" color="#b0b8c4">No data available</Text>
+            <Text fontSize="13px" color="#b0b8c4">No data available</Text>
           </Center>
         ) : (
           <ResponsiveContainer width="100%" height={180}>
@@ -107,7 +107,7 @@ const ClinicalBPChartCard = ({ data }) => {
               <CartesianGrid strokeDasharray="3 3" stroke="#f0f2f5" vertical={false} />
               <XAxis dataKey="dateLabel" tick={{ fontSize: 10, fill: '#b0b8c4' }} interval="preserveStartEnd" tickLine={false} axisLine={false} />
               <YAxis tick={{ fontSize: 10, fill: '#b0b8c4' }} domain={['auto', 'auto']} tickLine={false} axisLine={false} />
-              <RechartsTooltip contentStyle={{ borderRadius: '6px', border: '1px solid #EFEFEF', fontSize: '11px', boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }} />
+              <RechartsTooltip contentStyle={{ borderRadius: '6px', border: '1px solid #EFEFEF', fontSize: '13px', boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }} />
               <ReferenceLine y={120} stroke="#cbd5e1" strokeDasharray="4 4" />
               <ReferenceLine y={80} stroke="#cbd5e1" strokeDasharray="4 4" />
               <Area type="monotone" dataKey="systolic" name="Systolic" stroke="#111111" strokeWidth={2} fillOpacity={1} fill="url(#gradSys)" />
@@ -231,7 +231,7 @@ const OpdVitalsDashboard = () => {
 
   const getStatusColor = (type, value) => {
     if (!value) return '#b0b8c4';
-    return isVitalNormal(type, value) ? '#161616' : '#dc2626'; 
+    return isVitalNormal(type, value) ? '#161616' : '#B91C1C'; 
   };
 
   // ================= VIEW 1: PATIENT LIST =================
@@ -244,16 +244,16 @@ const OpdVitalsDashboard = () => {
             <Flex align="center" gap="10px" mb="4px">
               <Heading fontSize="18px" fontWeight="600" color="#161616">OPD Vitals Monitoring</Heading>
               <Flex bg="#F0EEFE" borderRadius="6px" px="8px" py="2px" align="center" h="20px">
-                <Text fontSize="11px" fontWeight="600" color="#111111">{patients.length}</Text>
+                <Text fontSize="13px" fontWeight="600" color="#111111">{patients.length}</Text>
               </Flex>
             </Flex>
-            <Text fontSize="12px" color="#969696">Manage and view all today's clinical vitals</Text>
+            <Text fontSize="13px" color="#6B6B75">Manage and view all today's clinical vitals</Text>
           </Box>
           <Button 
             onClick={fetchPatients} 
             variant="outline" 
             size="sm" h="32px" px="14px" borderRadius="6px" 
-            fontSize="12px" fontWeight="500" borderColor="#111111" color="#111111"
+            fontSize="13px" fontWeight="500" borderColor="#111111" color="#111111"
             _hover={{ bg: "#f5f7fa" }}
           >
             Refresh Queue
@@ -262,21 +262,21 @@ const OpdVitalsDashboard = () => {
 
         {/* Search Bar */}
         <Flex mb="16px" gap="12px" align="center" bg="white" border="1px solid #EFEFEF" borderRadius="8px" px="14px" py="10px">
-          <Text fontSize="12px" color="#b0b8c4">⌕</Text>
+          <Text fontSize="13px" color="#b0b8c4">⌕</Text>
           <Input
             placeholder="Search by name, UMR, ID, or complaint..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            variant="unstyled" fontSize="12.5px" color="#161616"
+            variant="unstyled" fontSize="14px" color="#161616"
             _placeholder={{ color: "#b0b8c4" }} flex="1"
           />
           {searchTerm && (
-            <Box as="button" w="16px" h="16px" borderRadius="4px" bg="#EFEFEF" color="#969696" fontSize="10px" fontWeight="700" display="flex" alignItems="center" justifyContent="center" cursor="pointer" border="none" onClick={() => setSearchTerm("")} _hover={{ bg: "#d0d5dd" }}>
+            <Box as="button" w="16px" h="16px" borderRadius="4px" bg="#EFEFEF" color="#6B6B75" fontSize="13px" fontWeight="700" display="flex" alignItems="center" justifyContent="center" cursor="pointer" border="none" onClick={() => setSearchTerm("")} _hover={{ bg: "#d0d5dd" }}>
               ×
             </Box>
           )}
           <Box w="1px" h="20px" bg="#EFEFEF" />
-          <Text fontSize="11px" color="#969696" whiteSpace="nowrap">{filteredPatients.length} of {patients.length}</Text>
+          <Text fontSize="13px" color="#6B6B75" whiteSpace="nowrap">{filteredPatients.length} of {patients.length}</Text>
         </Flex>
 
         {/* Table */}
@@ -284,7 +284,7 @@ const OpdVitalsDashboard = () => {
           <Flex justify="center" align="center" h="400px">
             <VStack spacing={3}>
               <Box w="24px" h="24px" border="2.5px solid #EFEFEF" borderTopColor="#111111" borderRadius="50%" animation="spin 0.6s linear infinite" sx={{ "@keyframes spin": { to: { transform: "rotate(360deg)" } } }} />
-              <Text fontSize="12px" color="#969696">Loading patient records…</Text>
+              <Text fontSize="13px" color="#6B6B75">Loading patient records…</Text>
             </VStack>
           </Flex>
         ) : filteredPatients.length === 0 ? (
@@ -294,7 +294,7 @@ const OpdVitalsDashboard = () => {
                 <Activity size={20} color="#b0b8c4" />
               </Box>
               <Text fontSize="13px" fontWeight="500" color="#5f6b7a">{searchTerm ? "No patients match your search" : "No patients in queue"}</Text>
-              <Text fontSize="11px" color="#b0b8c4">{searchTerm ? "Try adjusting your search terms" : "Waiting for today's OPD visits"}</Text>
+              <Text fontSize="13px" color="#b0b8c4">{searchTerm ? "Try adjusting your search terms" : "Waiting for today's OPD visits"}</Text>
             </VStack>
           </Flex>
         ) : (
@@ -302,11 +302,11 @@ const OpdVitalsDashboard = () => {
             <Table variant="simple" size="sm">
               <Thead>
                 <Tr bg="#fafbfc">
-                  <Th py="10px" pl="16px" fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Patient</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Demographics</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Chief Complaint</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">Department</Th>
-                  <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF" w="100px" textAlign="center">Actions</Th>
+                  <Th py="10px" pl="16px" fontSize="13px" fontWeight="600" color="#6B6B75" borderBottom="1px solid #EFEFEF">Patient</Th>
+                  <Th fontSize="13px" fontWeight="600" color="#6B6B75" borderBottom="1px solid #EFEFEF">Demographics</Th>
+                  <Th fontSize="13px" fontWeight="600" color="#6B6B75" borderBottom="1px solid #EFEFEF">Chief Complaint</Th>
+                  <Th fontSize="13px" fontWeight="600" color="#6B6B75" borderBottom="1px solid #EFEFEF">Department</Th>
+                  <Th fontSize="13px" fontWeight="600" color="#6B6B75" borderBottom="1px solid #EFEFEF" w="100px" textAlign="center">Actions</Th>
                 </Tr>
               </Thead>
               <Tbody>
@@ -316,28 +316,28 @@ const OpdVitalsDashboard = () => {
                       <HStack spacing="10px">
                         <Avatar size="sm" name={patient.patient_name} bg="#F0EEFE" color="#111111" />
                         <Box>
-                          <Text fontSize="12.5px" fontWeight="500" color="#161616">{patient.patient_name}</Text>
-                          <Text fontSize="11px" color="#969696">UMR {patient.umr_no || patient.patient_id}</Text>
+                          <Text fontSize="14px" fontWeight="500" color="#161616">{patient.patient_name}</Text>
+                          <Text fontSize="13px" color="#6B6B75">UMR {patient.umr_no || patient.patient_id}</Text>
                         </Box>
                       </HStack>
                     </Td>
                     <Td py="10px">
-                      <Text fontSize="12px" color="#161616">{patient.age || '—'} yrs / {patient.gender ? patient.gender.charAt(0).toUpperCase() : '—'}</Text>
+                      <Text fontSize="13px" color="#161616">{patient.age || '—'} yrs / {patient.gender ? patient.gender.charAt(0).toUpperCase() : '—'}</Text>
                     </Td>
                     <Td py="10px">
-                      <Text fontSize="11.5px" color="#5f6b7a" noOfLines={1}>{patient.cheif_complaint || 'Not recorded'}</Text>
+                      <Text fontSize="13px" color="#5f6b7a" noOfLines={1}>{patient.cheif_complaint || 'Not recorded'}</Text>
                     </Td>
                     <Td py="10px">
                       {patient.preferred_department ? (
                         <Flex bg="#F0EEFE" borderRadius="4px" px="6px" py="2px" display="inline-flex" align="center">
-                          <Text fontSize="11px" fontWeight="500" color="#111111">{patient.preferred_department.department_name}</Text>
+                          <Text fontSize="13px" fontWeight="500" color="#111111">{patient.preferred_department.department_name}</Text>
                         </Flex>
-                      ) : <Text fontSize="11px" color="#b0b8c4">—</Text>}
+                      ) : <Text fontSize="13px" color="#b0b8c4">—</Text>}
                     </Td>
                     <Td py="10px" onClick={(e) => e.stopPropagation()}>
                       <HStack spacing="2px" justify="center">
                         <Tooltip label="View Vitals" hasArrow placement="top">
-                          <IconButton icon={<FaEye fontSize="11px" />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#969696" borderRadius="6px" _hover={{ bg: "#F0EEFE", color: "#111111" }} onClick={() => setSelectedPatient(patient)} aria-label="View" />
+                          <IconButton icon={<FaEye fontSize="13px" />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#6B6B75" borderRadius="6px" _hover={{ bg: "#F0EEFE", color: "#111111" }} onClick={() => setSelectedPatient(patient)} aria-label="View" />
                         </Tooltip>
                       </HStack>
                     </Td>
@@ -361,14 +361,14 @@ const OpdVitalsDashboard = () => {
             <IconButton icon={<IoArrowBack />} onClick={() => { setSelectedPatient(null); setVitals([]); }} variant="ghost" aria-label="Back" size="sm" />
             <Breadcrumb spacing="6px" separator={<FaChevronRight  color="#b0b8c4" />}>
               <BreadcrumbItem>
-                <BreadcrumbLink onClick={() => { setSelectedPatient(null); setVitals([]); }} cursor="pointer" fontSize="13px" color="#969696" _hover={{ color: "#111111" }}>Patient Queue</BreadcrumbLink>
+                <BreadcrumbLink onClick={() => { setSelectedPatient(null); setVitals([]); }} cursor="pointer" fontSize="13px" color="#6B6B75" _hover={{ color: "#111111" }}>Patient Queue</BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbItem isCurrentPage>
                 <BreadcrumbLink fontSize="13px" fontWeight="600" color="#161616">Clinical Vitals</BreadcrumbLink>
               </BreadcrumbItem>
             </Breadcrumb>
           </HStack>
-          <Button onClick={() => fetchVitals(selectedPatient.patient_id)} variant="outline" size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" fontWeight="500" borderColor="#111111" color="#111111" _hover={{ bg: "#f5f7fa" }}>
+          <Button onClick={() => fetchVitals(selectedPatient.patient_id)} variant="outline" size="sm" h="32px" px="14px" borderRadius="6px" fontSize="13px" fontWeight="500" borderColor="#111111" color="#111111" _hover={{ bg: "#f5f7fa" }}>
             Refresh Data
           </Button>
         </Flex>
@@ -377,7 +377,7 @@ const OpdVitalsDashboard = () => {
           <Flex justify="center" align="center" h="400px">
             <VStack spacing={3}>
               <Box w="24px" h="24px" border="2.5px solid #EFEFEF" borderTopColor="#111111" borderRadius="50%" animation="spin 0.6s linear infinite" sx={{ "@keyframes spin": { to: { transform: "rotate(360deg)" } } }} />
-              <Text fontSize="12px" color="#969696">Loading vitals records…</Text>
+              <Text fontSize="13px" color="#6B6B75">Loading vitals records…</Text>
             </VStack>
           </Flex>
         ) : (
@@ -389,29 +389,29 @@ const OpdVitalsDashboard = () => {
                 <Avatar size="lg" name={selectedPatient?.patient_name} bg="#111111" color="white" />
                 <Box>
                   <Heading fontSize="16px" fontWeight="600" color="#161616">{selectedPatient?.patient_name}</Heading>
-                  <Text fontSize="12px" color="#969696" mt="2px">{selectedPatient?.gender || 'N/A'} • {selectedPatient?.age || 'N/A'} yrs</Text>
+                  <Text fontSize="13px" color="#6B6B75" mt="2px">{selectedPatient?.gender || 'N/A'}, {selectedPatient?.age || 'N/A'} yrs</Text>
                   <HStack spacing="16px" mt="12px">
                     <Box>
-                      <Text fontSize="10px" color="#b0b8c4" textTransform="uppercase" fontWeight="600">Patient ID</Text>
-                      <Text fontSize="12px" color="#161616" fontWeight="500">{selectedPatient?.patient_id}</Text>
+                      <Text fontSize="13px" color="#b0b8c4" fontWeight="600">Patient ID</Text>
+                      <Text fontSize="13px" color="#161616" fontWeight="500">{selectedPatient?.patient_id}</Text>
                     </Box>
                     <Box>
-                      <Text fontSize="10px" color="#b0b8c4" textTransform="uppercase" fontWeight="600">UMR No</Text>
-                      <Text fontSize="12px" color="#161616" fontWeight="500">{selectedPatient?.umr_no}</Text>
+                      <Text fontSize="13px" color="#b0b8c4" fontWeight="600">UMR No</Text>
+                      <Text fontSize="13px" color="#161616" fontWeight="500">{selectedPatient?.umr_no}</Text>
                     </Box>
                     <Box>
-                      <Text fontSize="10px" color="#b0b8c4" textTransform="uppercase" fontWeight="600">Visit ID</Text>
-                      <Text fontSize="12px" color="#161616" fontWeight="500">{selectedPatient?.visit_id}</Text>
+                      <Text fontSize="13px" color="#b0b8c4" fontWeight="600">Visit ID</Text>
+                      <Text fontSize="13px" color="#161616" fontWeight="500">{selectedPatient?.visit_id}</Text>
                     </Box>
                   </HStack>
                 </Box>
               </HStack>
               
               <Box bg="#fff5f5" border="1px solid #fed7d7" borderRadius="6px" p="12px" maxW="400px">
-                <Text fontSize="10px" color="#dc2626" textTransform="uppercase" fontWeight="600">Chief Complaint</Text>
-                <Text fontSize="12px" color="#161616" mt="4px">{selectedPatient?.cheif_complaint || 'Not recorded'}</Text>
+                <Text fontSize="13px" color="#B91C1C" fontWeight="600">Chief Complaint</Text>
+                <Text fontSize="13px" color="#161616" mt="4px">{selectedPatient?.cheif_complaint || 'Not recorded'}</Text>
                 {selectedPatient?.preferred_department && (
-                  <Text fontSize="11px" color="#969696" mt="8px">{selectedPatient.preferred_department.department_name}</Text>
+                  <Text fontSize="13px" color="#6B6B75" mt="8px">{selectedPatient.preferred_department.department_name}</Text>
                 )}
               </Box>
             </Flex>
@@ -419,25 +419,25 @@ const OpdVitalsDashboard = () => {
             {/* Latest Vitals Quick Stats */}
             {latestVitals && (
               <Box>
-                <Text fontSize="11px" color="#969696" textTransform="uppercase" letterSpacing="0.06em" mb="10px" fontWeight="600">Latest Reading</Text>
+                <Text fontSize="13px" color="#6B6B75" mb="10px" fontWeight="600">Latest Reading</Text>
                 <SimpleGrid columns={{ base: 2, md: 4, lg: 8 }} spacing="12px">
                   {[
-                    { label: 'Temp', val: latestVitals.temperature, unit: '°C', type: 'temperature', icon: Thermometer, color: '#ea580c' },
-                    { label: 'Heart Rate', val: latestVitals.heart_rate, unit: 'bpm', type: 'heart_rate', icon: Heart, color: '#dc2626' },
+                    { label: 'Temp', val: latestVitals.temperature, unit: '°C', type: 'temperature', icon: Thermometer, color: '#C2410C' },
+                    { label: 'Heart Rate', val: latestVitals.heart_rate, unit: 'bpm', type: 'heart_rate', icon: Heart, color: '#B91C1C' },
                     { label: 'BP Sys', val: latestVitals.blood_pressure_systolic, unit: 'mmHg', type: 'systolic', icon: Wind, color: '#111111' },
                     { label: 'BP Dia', val: latestVitals.blood_pressure_diastolic, unit: 'mmHg', type: 'diastolic', icon: Wind, color: '#63B3ED' },
                     { label: 'SpO2', val: latestVitals.spo2, unit: '%', type: 'spo2', icon: Droplets, color: '#4A3FD1' },
                     { label: 'Resp Rate', val: latestVitals.respiratory_rate, unit: '/min', type: 'respiratory_rate', icon: Activity, color: '#166534' },
-                    { label: 'Weight', val: latestVitals.weight, unit: 'kg', type: 'weight', icon: Scale, color: '#d97706' },
+                    { label: 'Weight', val: latestVitals.weight, unit: 'kg', type: 'weight', icon: Scale, color: '#92400E' },
                     { label: 'Height', val: latestVitals.height, unit: 'cm', type: 'height', icon: Ruler, color: '#4a5568' },
                   ].map((stat, i) => (
                     <Box key={i} bg="white" border="1px solid #EFEFEF" borderTop="3px solid" borderColor={stat.color} borderRadius="6px" p="12px">
                       <HStack justify="space-between" mb="6px">
-                        <Text fontSize="10px" color="#969696" fontWeight="600" textTransform="uppercase">{stat.label}</Text>
+                        <Text fontSize="13px" color="#6B6B75" fontWeight="600">{stat.label}</Text>
                         <Box as={stat.icon} size={12} color={stat.color} />
                       </HStack>
                       <Text fontSize="16px" fontWeight="600" color={getStatusColor(stat.type, stat.val)}>
-                        {stat.val || '—'} <Text as="span" fontSize="11px" color="#b0b8c4">{stat.unit}</Text>
+                        {stat.val || '—'} <Text as="span" fontSize="13px" color="#b0b8c4">{stat.unit}</Text>
                       </Text>
                     </Box>
                   ))}
@@ -447,13 +447,13 @@ const OpdVitalsDashboard = () => {
 
             {/* Trends Section */}
             <Box>
-              <Text fontSize="11px" color="#969696" textTransform="uppercase" letterSpacing="0.06em" mb="10px" fontWeight="600">Vital Signs Trends</Text>
+              <Text fontSize="13px" color="#6B6B75" mb="10px" fontWeight="600">Vital Signs Trends</Text>
               <SimpleGrid columns={{ base: 1, lg: 2 }} spacing="16px">
-                <ClinicalChartCard title="Temperature (°C)" data={chartData} dataKey="temperature" color="#ea580c" unit="°C" range={getNormalRange('temperature')} />
-                <ClinicalChartCard title="Heart Rate (bpm)" data={chartData} dataKey="heart_rate" color="#dc2626" unit="bpm" range={getNormalRange('heart_rate')} />
+                <ClinicalChartCard title="Temperature (°C)" data={chartData} dataKey="temperature" color="#C2410C" unit="°C" range={getNormalRange('temperature')} />
+                <ClinicalChartCard title="Heart Rate (bpm)" data={chartData} dataKey="heart_rate" color="#B91C1C" unit="bpm" range={getNormalRange('heart_rate')} />
                 <ClinicalChartCard title="SpO2 (%)" data={chartData} dataKey="spo2" color="#4A3FD1" unit="%" range={getNormalRange('spo2')} />
                 <ClinicalChartCard title="Respiratory Rate (/min)" data={chartData} dataKey="respiratory_rate" color="#166534" unit="/min" range={getNormalRange('respiratory_rate')} />
-                <ClinicalChartCard title="Weight (kg)" data={chartData} dataKey="weight" color="#d97706" unit="kg" />
+                <ClinicalChartCard title="Weight (kg)" data={chartData} dataKey="weight" color="#92400E" unit="kg" />
                 <ClinicalChartCard title="Height (cm)" data={chartData} dataKey="height" color="#4a5568" unit="cm" />
               </SimpleGrid>
               <Box mt="16px">
@@ -466,46 +466,46 @@ const OpdVitalsDashboard = () => {
               <Flex justify="space-between" align="center" px="16px" py="12px" borderBottom="1px solid #EFEFEF">
                 <Text fontSize="13px" fontWeight="600" color="#161616">Vitals History Log</Text>
                 <Flex bg="#F0EEFE" borderRadius="6px" px="8px" py="2px" align="center" h="20px">
-                  <Text fontSize="11px" fontWeight="600" color="#111111">{vitals.length} Records</Text>
+                  <Text fontSize="13px" fontWeight="600" color="#111111">{vitals.length} Records</Text>
                 </Flex>
               </Flex>
               <Box overflowX="auto">
                 <Table variant="simple" size="sm">
                   <Thead bg="#fafbfc">
                     <Tr>
-                      <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Date & Time</Th>
-                      <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Temp</Th>
-                      <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">HR</Th>
-                      <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">BP Sys</Th>
-                      <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">BP Dia</Th>
-                      <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">SpO2</Th>
-                      <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Resp</Th>
-                      <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Weight</Th>
-                      <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" borderBottom="1px solid #EFEFEF">Height</Th>
+                      <Th fontSize="13px" fontWeight="600" color="#6B6B75" borderBottom="1px solid #EFEFEF">Date & Time</Th>
+                      <Th fontSize="13px" fontWeight="600" color="#6B6B75" borderBottom="1px solid #EFEFEF">Temp</Th>
+                      <Th fontSize="13px" fontWeight="600" color="#6B6B75" borderBottom="1px solid #EFEFEF">HR</Th>
+                      <Th fontSize="13px" fontWeight="600" color="#6B6B75" borderBottom="1px solid #EFEFEF">BP Sys</Th>
+                      <Th fontSize="13px" fontWeight="600" color="#6B6B75" borderBottom="1px solid #EFEFEF">BP Dia</Th>
+                      <Th fontSize="13px" fontWeight="600" color="#6B6B75" borderBottom="1px solid #EFEFEF">SpO2</Th>
+                      <Th fontSize="13px" fontWeight="600" color="#6B6B75" borderBottom="1px solid #EFEFEF">Resp</Th>
+                      <Th fontSize="13px" fontWeight="600" color="#6B6B75" borderBottom="1px solid #EFEFEF">Weight</Th>
+                      <Th fontSize="13px" fontWeight="600" color="#6B6B75" borderBottom="1px solid #EFEFEF">Height</Th>
                       <Th borderBottom="1px solid #EFEFEF"></Th>
                     </Tr>
                   </Thead>
                   <Tbody>
                     {vitals.length === 0 ? (
-                      <Tr><Td colSpan={10} textAlign="center" py="16px"><Text fontSize="12px" color="#969696">No vitals records found</Text></Td></Tr>
+                      <Tr><Td colSpan={10} textAlign="center" py="16px"><Text fontSize="13px" color="#6B6B75">No vitals records found</Text></Td></Tr>
                     ) : (
                       vitals.map((vital, index) => (
                         <Tr key={index} _hover={{ bg: "#f8f9fb" }} borderBottom="1px solid #f0f2f5">
-                          <Td py="10px" fontSize="12px">
+                          <Td py="10px" fontSize="13px">
                             <Text fontWeight="500" color="#161616">{vital.date}</Text>
-                            <Text fontSize="11px" color="#969696">{vital.time}</Text>
+                            <Text fontSize="13px" color="#6B6B75">{vital.time}</Text>
                           </Td>
-                          <Td py="10px" fontSize="12px" color={getStatusColor('temperature', vital.temperature)} fontWeight="500">{vital.temperature || '—'}</Td>
-                          <Td py="10px" fontSize="12px" color={getStatusColor('heart_rate', vital.heart_rate)} fontWeight="500">{vital.heart_rate || '—'}</Td>
-                          <Td py="10px" fontSize="12px" color={getStatusColor('systolic', vital.blood_pressure_systolic)} fontWeight="500">{vital.blood_pressure_systolic || '—'}</Td>
-                          <Td py="10px" fontSize="12px" color={getStatusColor('diastolic', vital.blood_pressure_diastolic)} fontWeight="500">{vital.blood_pressure_diastolic || '—'}</Td>
-                          <Td py="10px" fontSize="12px" color={getStatusColor('spo2', vital.spo2)} fontWeight="500">{vital.spo2 || '—'}</Td>
-                          <Td py="10px" fontSize="12px" color={getStatusColor('respiratory_rate', vital.respiratory_rate)} fontWeight="500">{vital.respiratory_rate || '—'}</Td>
-                          <Td py="10px" fontSize="12px" color="#161616">{vital.weight || '—'}</Td>
-                          <Td py="10px" fontSize="12px" color="#161616">{vital.height || '—'}</Td>
+                          <Td py="10px" fontSize="13px" color={getStatusColor('temperature', vital.temperature)} fontWeight="500">{vital.temperature || '—'}</Td>
+                          <Td py="10px" fontSize="13px" color={getStatusColor('heart_rate', vital.heart_rate)} fontWeight="500">{vital.heart_rate || '—'}</Td>
+                          <Td py="10px" fontSize="13px" color={getStatusColor('systolic', vital.blood_pressure_systolic)} fontWeight="500">{vital.blood_pressure_systolic || '—'}</Td>
+                          <Td py="10px" fontSize="13px" color={getStatusColor('diastolic', vital.blood_pressure_diastolic)} fontWeight="500">{vital.blood_pressure_diastolic || '—'}</Td>
+                          <Td py="10px" fontSize="13px" color={getStatusColor('spo2', vital.spo2)} fontWeight="500">{vital.spo2 || '—'}</Td>
+                          <Td py="10px" fontSize="13px" color={getStatusColor('respiratory_rate', vital.respiratory_rate)} fontWeight="500">{vital.respiratory_rate || '—'}</Td>
+                          <Td py="10px" fontSize="13px" color="#161616">{vital.weight || '—'}</Td>
+                          <Td py="10px" fontSize="13px" color="#161616">{vital.height || '—'}</Td>
                           <Td py="10px">
                             <Tooltip label="View Details" hasArrow placement="top">
-                              <IconButton icon={<FaEye fontSize="11px" />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#969696" borderRadius="6px" _hover={{ bg: "#F0EEFE", color: "#111111" }} onClick={() => { setSelectedVital(vital); onOpen(); }} aria-label="View details" />
+                              <IconButton icon={<FaEye fontSize="13px" />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#6B6B75" borderRadius="6px" _hover={{ bg: "#F0EEFE", color: "#111111" }} onClick={() => { setSelectedVital(vital); onOpen(); }} aria-label="View details" />
                             </Tooltip>
                           </Td>
                         </Tr>
@@ -521,7 +521,7 @@ const OpdVitalsDashboard = () => {
 
       {/* Details Modal */}
       <Modal isOpen={isOpen} onClose={onClose} size="2xl">
-        <ModalOverlay backdropFilter="blur(4px)" bg="rgba(0,0,0,0.1)" />
+        <ModalOverlay bg="rgba(0,0,0,0.1)" />
         <ModalContent borderRadius="8px" border="1px solid #EFEFEF" overflow="hidden">
           <ModalHeader bg="white" borderBottom="1px solid #EFEFEF" py="16px" px="20px">
             <HStack spacing="8px">
@@ -533,7 +533,7 @@ const OpdVitalsDashboard = () => {
           <ModalBody p="24px" bg="#F1F1F1">
             {selectedVital && (
               <Box mb="24px" pb="16px" borderBottom="1px solid #EFEFEF">
-                <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">Recorded On</Text>
+                <Text fontSize="13px" color="#6B6B75" fontWeight="600">Recorded On</Text>
                 <Text fontSize="13px" fontWeight="600" color="#161616" mt="4px">{selectedVital.date} at {selectedVital.time}</Text>
               </Box>
             )}
@@ -550,9 +550,9 @@ const OpdVitalsDashboard = () => {
                   { label: 'Height', val: selectedVital.height, unit: 'cm', type: 'height' },
                 ].map((stat, i) => (
                   <Box key={i} p="14px" bg="white" border="1px solid #EFEFEF" borderRadius="6px">
-                    <Text fontSize="10px" color="#969696" textTransform="uppercase" fontWeight="600">{stat.label}</Text>
+                    <Text fontSize="13px" color="#6B6B75" fontWeight="600">{stat.label}</Text>
                     <Text fontSize="18px" fontWeight="600" color={getStatusColor(stat.type, stat.val)} mt="4px">
-                      {stat.val || '—'} <Text as="span" fontSize="12px" color="#b0b8c4">{stat.unit}</Text>
+                      {stat.val || '—'} <Text as="span" fontSize="13px" color="#b0b8c4">{stat.unit}</Text>
                     </Text>
                   </Box>
                 ))}
@@ -560,7 +560,7 @@ const OpdVitalsDashboard = () => {
             )}
           </ModalBody>
           <ModalFooter bg="white" borderTop="1px solid #EFEFEF">
-            <Button onClick={onClose} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" fontWeight="500" variant="outline" borderColor="#111111" color="#111111" _hover={{ bg: "#f5f7fa" }}>Close</Button>
+            <Button onClick={onClose} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="13px" fontWeight="500" variant="outline" borderColor="#111111" color="#111111" _hover={{ bg: "#f5f7fa" }}>Close</Button>
           </ModalFooter>
         </ModalContent>
       </Modal>

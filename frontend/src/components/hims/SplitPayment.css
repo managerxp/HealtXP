@@ -1,0 +1,139 @@
+/* Hallmark · redesign: full · split payment control · theme: obsidian and mint (custom) · see src/index.css for the stamp and tokens */
+.hx-split {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 12px;
+  border: 1px solid var(--hx-line);
+  border-radius: var(--hx-radius-control);
+  background: var(--hx-surface-2);
+  font-family: var(--hx-font);
+  container-type: inline-size;
+}
+
+.hx-split legend {
+  padding: 0 4px;
+  color: var(--hx-ink-2);
+  font-size: var(--hx-text-sm);
+  font-weight: 600;
+}
+
+.hx-split-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.2fr) 32px;
+  gap: 8px;
+  align-items: center;
+}
+
+.hx-split-row select,
+.hx-split-row input {
+  min-width: 0;
+  height: 36px;
+  padding: 0 8px;
+  border: 1px solid var(--hx-line);
+  border-radius: var(--hx-radius-control);
+  background: var(--hx-surface);
+  color: var(--hx-ink);
+  font: inherit;
+  font-size: var(--hx-text-sm);
+}
+
+.hx-split-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hx-split-toggle,
+.hx-split-remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--hx-radius-control);
+  background: transparent;
+  color: var(--hx-ink);
+  font: inherit;
+  font-size: var(--hx-text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) ease;
+}
+
+.hx-split-remove {
+  justify-content: center;
+  color: var(--hx-muted);
+}
+
+.hx-split-toggle:hover,
+.hx-split-remove:hover {
+  background: var(--hx-line-soft);
+}
+
+.hx-split-toggle:active,
+.hx-split-remove:active {
+  background: var(--hx-line);
+}
+
+.hx-split-toggle:focus-visible,
+.hx-split-remove:focus-visible,
+.hx-split-row select:focus-visible,
+.hx-split-row input:focus-visible {
+  outline: 2px solid var(--hx-accent);
+  outline-offset: 2px;
+}
+
+.hx-split-left {
+  color: var(--hx-warning-ink);
+  font-size: var(--hx-text-sm);
+  font-weight: 600;
+}
+
+.hx-split-ok {
+  color: var(--hx-accent-ink);
+  font-size: var(--hx-text-sm);
+  font-weight: 600;
+}
+
+/* Narrow places (the pharmacy summary column): method and amount on one line, the reference under them */
+@container (max-width: 360px) {
+  .hx-split-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 32px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--hx-line-soft);
+  }
+  .hx-split-row > input[aria-label^="Reference"],
+  .hx-split-row > span:empty {
+    grid-column: 1 / 3;
+    grid-row: 2;
+  }
+  .hx-split-remove {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .hx-split-foot {
+    flex-wrap: wrap;
+  }
+}
+
+/* Very narrow: method, then amount, then reference, each full width */
+@container (max-width: 240px) {
+  .hx-split-row {
+    grid-template-columns: minmax(0, 1fr) 32px;
+  }
+  .hx-split-row > select { grid-column: 1; grid-row: 1; }
+  .hx-split-row > input[aria-label^="Amount"] { grid-column: 1 / 3; grid-row: 2; }
+  .hx-split-row > input[aria-label^="Reference"],
+  .hx-split-row > span:empty { grid-column: 1 / 3; grid-row: 3; }
+  .hx-split-remove { grid-column: 2; grid-row: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-split-toggle,
+  .hx-split-remove {
+    transition-duration: 1ms;
+  }
+}

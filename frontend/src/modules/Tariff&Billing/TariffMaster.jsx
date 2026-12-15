@@ -321,7 +321,7 @@ const TariffMaster = () => {
                       </Select>
                     </FormControl>
 
-                    <Grid templateColumns="1fr 1fr" gap={4}>
+                    <Grid templateColumns={{ base: "1fr", md: "1fr 1fr" }} gap={4}>
                       <FormControl>
                         <FormLabel display="flex" alignItems="center">
                           <Icon as={FiDollarSign} mr={2} /> Daily Rate (₹)

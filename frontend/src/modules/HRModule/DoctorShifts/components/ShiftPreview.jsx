@@ -214,7 +214,7 @@ const ShiftPreview = ({ employees, dateGroups }) => {
                         <Td>{group.dates.length} dates</Td>
                         <Td>
                           {slot.fromTime} - {slot.toTime}
-                          <Text fontSize="xs" color="gray.500">
+                          <Text fontSize="sm" color="gray.500">
                             {slot.slotDuration} min slots
                           </Text>
                         </Td>

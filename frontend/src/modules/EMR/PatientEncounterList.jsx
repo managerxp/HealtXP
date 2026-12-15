@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../utils/apiOrigin';
 // PatientsPage.jsx
 import React, { useState, useEffect, useMemo } from 'react';
 import {
@@ -427,7 +428,7 @@ const PatientsPage = () => {
                     <Flex align="center" gap={4}>
                       <Avatar
                         size="md"
-                        src={patient.photo_url ? `http://localhost:6100${patient.photo_url}` : undefined}
+                        src={patient.photo_url ? `${API_ORIGIN}${patient.photo_url}` : undefined}
                         name={`${patient.first_name} ${patient.last_name}`}
                         bg="blue.500"
                         color="white"
@@ -440,11 +441,11 @@ const PatientsPage = () => {
                           {getGenderIcon(patient.gender)}
                         </Flex>
                         <Flex align="center" gap={2} flexWrap="wrap">
-                          <Badge colorScheme="blue" fontSize="xs" px={2} py={1}>
+                          <Badge colorScheme="blue" fontSize="sm" px={2} py={1}>
                             ID: {patient.patient_id}
                           </Badge>
                           {patient.blood_group && (
-                            <Badge colorScheme="red" fontSize="xs" px={2} py={1}>
+                            <Badge colorScheme="red" fontSize="sm" px={2} py={1}>
                               {patient.blood_group}
                             </Badge>
                           )}

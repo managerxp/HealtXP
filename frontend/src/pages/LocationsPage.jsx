@@ -842,7 +842,7 @@ const LocationsPage = () => {
                           <Text fontWeight="medium">
                             #{location.location_id}
                           </Text>
-                          <Text fontSize="xs" color="gray.500">
+                          <Text fontSize="sm" color="gray.500">
                             {location.location_uuid?.substring(0, 8)}...
                           </Text>
                         </VStack>
@@ -851,7 +851,7 @@ const LocationsPage = () => {
                       <Td>
                         <VStack align="start" spacing={0}>
                           <Text>{location.location_text}</Text>
-                          <Text fontSize="xs" color="gray.500">
+                          <Text fontSize="sm" color="gray.500">
                             {location.ward_code &&
                               `Ward: ${location.ward_code}`}
                             {location.room_code &&
@@ -871,7 +871,7 @@ const LocationsPage = () => {
                           colorScheme={
                             location.qr_code_value ? "green" : "yellow"
                           }
-                          fontSize="xs"
+                          fontSize="sm"
                           whiteSpace={"normal"}
                           wordBreak={"break-all"}
                           maxW="200px"

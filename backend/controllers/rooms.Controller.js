@@ -289,7 +289,7 @@ export const getRoomsByBuildingAndFloor = async (req, res) => {
 
   try {
     const query =
-      "SELECT * FROM rooms WHERE building_id = $1 AND floor_id = $2 ORDER BY room_name ASC;";
+      "SELECT r.* FROM rooms r JOIN floors f ON f.floor_code = r.floor_code WHERE f.building_id = $1 AND f.floor_id = $2 ORDER BY r.room_name ASC;";
     const result = await client.query(query, [building_id, floor_id]);
 
     if (result.rows.length === 0) {

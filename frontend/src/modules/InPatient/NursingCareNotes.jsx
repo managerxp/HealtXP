@@ -929,7 +929,7 @@ const NursingCareNotesForm = () => {
                                 <Text fontSize="sm" fontWeight="medium">
                                   {formatDateTime(note.note_date)}
                                 </Text>
-                                <Text fontSize="xs" color="gray.500">
+                                <Text fontSize="sm" color="gray.500">
                                   {new Date(note.note_date).toLocaleDateString()}
                                 </Text>
                               </VStack>
@@ -965,7 +965,7 @@ const NursingCareNotesForm = () => {
                               <Text fontSize="sm">
                                 {note.created_by_first_name} {note.created_by_last_name}
                               </Text>
-                              <Text fontSize="xs" color="gray.500">
+                              <Text fontSize="sm" color="gray.500">
                                 {note.created_by_designation}
                               </Text>
                             </Td>

@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../../utils/apiOrigin';
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import {
   Box,
@@ -99,7 +100,7 @@ const CreateTabAccess = () => {
   const [roleEmployeesLoading, setRoleEmployeesLoading] = useState(false);
 
   const API_BASE_URL =
-    import.meta.env.VITE_API_URL || "http://localhost:6100/api";
+    import.meta.env.VITE_API_URL || `${API_ORIGIN}/api`;
   const toast = useToast();
   const navigate = useNavigate();
 
@@ -719,20 +720,20 @@ const CreateTabAccess = () => {
                         {selectedEmployee.first_name} {selectedEmployee.last_name}
                       </Text>
                       <Text fontSize="sm" color="gray.600">
-                        {selectedEmployee.designation} • {selectedEmployee.department}
+                        {selectedEmployee.designation}, {selectedEmployee.department}
                       </Text>
                       <Text fontSize="sm" color="gray.600">
-                        {selectedEmployee.email_id} • {selectedEmployee.phone_number}
+                        {selectedEmployee.email_id}, {selectedEmployee.phone_number}
                       </Text>
                       {loadingAssignedTabs ? (
                         <HStack mt={2}>
                           <Spinner size="xs" />
-                          <Text fontSize="xs" color="blue.600">
+                          <Text fontSize="sm" color="blue.600">
                             Loading currently assigned tabs...
                           </Text>
                         </HStack>
                       ) : (
-                        <Text fontSize="xs" color="blue.700" fontWeight="semibold" mt={2}>
+                        <Text fontSize="sm" color="blue.700" fontWeight="semibold" mt={2}>
                           Currently has {assignedTabs[selectedEmployee.employee_id]?.length || 0} tabs assigned in database.
                         </Text>
                       )}
@@ -822,8 +823,8 @@ const CreateTabAccess = () => {
                                 <Text fontSize="sm" fontWeight="medium">
                                   {employee.first_name} {employee.last_name}
                                 </Text>
-                                <Text fontSize="xs" color="gray.600">
-                                  {employee.designation} • ID: {employee.employee_id}
+                                <Text fontSize="sm" color="gray.600">
+                                  {employee.designation}, ID: {employee.employee_id}
                                 </Text>
                               </VStack>
                             </Checkbox>
@@ -859,7 +860,7 @@ const CreateTabAccess = () => {
               gap={3}
             >
               <Box>
-                <Text fontSize="xs" color="gray.500" textTransform="uppercase" fontWeight="bold">
+                <Text fontSize="sm" color="gray.500" fontWeight="bold">
                   Managing Access For
                 </Text>
                 <Heading size="sm" color="blue.700">
@@ -927,51 +928,51 @@ const CreateTabAccess = () => {
             <SimpleGrid columns={{ base: 2, md: 5 }} spacing={3}>
               <Card bg="gray.50" border="1px solid" borderColor="gray.200" p={3}>
                 <Stat size="sm">
-                  <StatLabel fontSize="xs">Originally Assigned</StatLabel>
+                  <StatLabel fontSize="sm">Originally Assigned</StatLabel>
                   <StatNumber fontSize="xl" color="gray.700">
                     {originallyAssignedIds.length}
                   </StatNumber>
-                  <StatHelpText fontSize="10px">In database</StatHelpText>
+                  <StatHelpText fontSize="13px">In database</StatHelpText>
                 </Stat>
               </Card>
 
               <Card bg="green.50" border="1px solid" borderColor="green.200" p={3}>
                 <Stat size="sm">
-                  <StatLabel fontSize="xs" color="green.700">Maintained</StatLabel>
+                  <StatLabel fontSize="sm" color="green.700">Maintained</StatLabel>
                   <StatNumber fontSize="xl" color="green.700">
                     {tabsToKeep.length}
                   </StatNumber>
-                  <StatHelpText fontSize="10px" color="green.600">Kept active</StatHelpText>
+                  <StatHelpText fontSize="13px" color="green.600">Kept active</StatHelpText>
                 </Stat>
               </Card>
 
               <Card bg="blue.50" border="1px solid" borderColor="blue.200" p={3}>
                 <Stat size="sm">
-                  <StatLabel fontSize="xs" color="blue.700">+ To Add</StatLabel>
+                  <StatLabel fontSize="sm" color="blue.700">+ To Add</StatLabel>
                   <StatNumber fontSize="xl" color="blue.700">
                     +{tabsToAdd.length}
                   </StatNumber>
-                  <StatHelpText fontSize="10px" color="blue.600">Newly checked</StatHelpText>
+                  <StatHelpText fontSize="13px" color="blue.600">Newly checked</StatHelpText>
                 </Stat>
               </Card>
 
               <Card bg="red.50" border="1px solid" borderColor="red.200" p={3}>
                 <Stat size="sm">
-                  <StatLabel fontSize="xs" color="red.700">- To Remove</StatLabel>
+                  <StatLabel fontSize="sm" color="red.700">- To Remove</StatLabel>
                   <StatNumber fontSize="xl" color="red.700">
                     -{tabsToRemove.length}
                   </StatNumber>
-                  <StatHelpText fontSize="10px" color="red.600">Unchecked</StatHelpText>
+                  <StatHelpText fontSize="13px" color="red.600">Unchecked</StatHelpText>
                 </Stat>
               </Card>
 
               <Card bg="purple.50" border="1px solid" borderColor="purple.200" p={3}>
                 <Stat size="sm">
-                  <StatLabel fontSize="xs" color="purple.700">Total Active</StatLabel>
+                  <StatLabel fontSize="sm" color="purple.700">Total Active</StatLabel>
                   <StatNumber fontSize="xl" color="purple.700">
                     {selectedTabs.length}
                   </StatNumber>
-                  <StatHelpText fontSize="10px" color="purple.600">After sync</StatHelpText>
+                  <StatHelpText fontSize="13px" color="purple.600">After sync</StatHelpText>
                 </Stat>
               </Card>
             </SimpleGrid>
@@ -979,7 +980,7 @@ const CreateTabAccess = () => {
             {/* Quick-Removal Chips for Selected Tabs */}
             {selectedTabs.length > 0 && (
               <Box bg="white" p={3} borderRadius="md" border="1px solid" borderColor="gray.200">
-                <Text fontSize="xs" fontWeight="bold" color="gray.600" mb={2}>
+                <Text fontSize="sm" fontWeight="bold" color="gray.600" mb={2}>
                   SELECTED TABS ({selectedTabs.length}) — Click 'x' on any chip to remove:
                 </Text>
                 <Wrap spacing={2} maxH="130px" overflowY="auto">
@@ -1056,7 +1057,7 @@ const CreateTabAccess = () => {
               <CardBody py={4}>
                 <Flex align="center" justify="space-between" wrap="wrap" gap={3}>
                   <Box>
-                    <Text fontSize="xs" fontWeight="bold" color="blue.700" textTransform="uppercase">
+                    <Text fontSize="sm" fontWeight="bold" color="blue.700">
                       Target
                     </Text>
                     <Text fontSize="md" fontWeight="bold" color="blue.900">
@@ -1064,7 +1065,7 @@ const CreateTabAccess = () => {
                         ? `${selectedEmployee?.first_name} ${selectedEmployee?.last_name}`
                         : `Role: ${selectedRole}`}
                     </Text>
-                    <Text fontSize="xs" color="gray.600">
+                    <Text fontSize="sm" color="gray.600">
                       {assignmentMode === "individual"
                         ? `Designation: ${selectedEmployee?.designation || "Staff"} | Dept: ${selectedEmployee?.department || "General"}`
                         : `Synchronizing across ${selectedRoleEmployees.length} selected employees`}
@@ -1099,15 +1100,15 @@ const CreateTabAccess = () => {
                 </CardHeader>
                 <CardBody pt={2} maxH="250px" overflowY="auto">
                   {tabsToAdd.length === 0 ? (
-                    <Text fontSize="xs" color="gray.500">No new tabs being added</Text>
+                    <Text fontSize="sm" color="gray.500">No new tabs being added</Text>
                   ) : (
                     <VStack align="stretch" spacing={1}>
                       {tabsToAdd.map((tab) => (
                         <Box key={tab.tab_id} p={1.5} bg="white" borderRadius="md" border="1px solid" borderColor="blue.200">
-                          <Text fontSize="xs" fontWeight="semibold" color="blue.700">
+                          <Text fontSize="sm" fontWeight="semibold" color="blue.700">
                             + {tab.tab_name}
                           </Text>
-                          <Text fontSize="10px" color="gray.500">
+                          <Text fontSize="13px" color="gray.500">
                             Code: {tab.tab_code} | Route: {tab.tab_routes}
                           </Text>
                         </Box>
@@ -1129,15 +1130,15 @@ const CreateTabAccess = () => {
                 </CardHeader>
                 <CardBody pt={2} maxH="250px" overflowY="auto">
                   {tabsToRemove.length === 0 ? (
-                    <Text fontSize="xs" color="gray.500">No tabs being removed</Text>
+                    <Text fontSize="sm" color="gray.500">No tabs being removed</Text>
                   ) : (
                     <VStack align="stretch" spacing={1}>
                       {tabsToRemove.map((tab) => (
                         <Box key={tab.tab_id} p={1.5} bg="white" borderRadius="md" border="1px solid" borderColor="red.200">
-                          <Text fontSize="xs" fontWeight="semibold" color="red.700" textDecoration="line-through">
+                          <Text fontSize="sm" fontWeight="semibold" color="red.700" textDecoration="line-through">
                             - {tab.tab_name}
                           </Text>
-                          <Text fontSize="10px" color="gray.500">
+                          <Text fontSize="13px" color="gray.500">
                             Code: {tab.tab_code} | Route: {tab.tab_routes}
                           </Text>
                         </Box>
@@ -1159,15 +1160,15 @@ const CreateTabAccess = () => {
                 </CardHeader>
                 <CardBody pt={2} maxH="250px" overflowY="auto">
                   {tabsToKeep.length === 0 ? (
-                    <Text fontSize="xs" color="gray.500">No previous tabs kept</Text>
+                    <Text fontSize="sm" color="gray.500">No previous tabs kept</Text>
                   ) : (
                     <VStack align="stretch" spacing={1}>
                       {tabsToKeep.map((tab) => (
                         <Box key={tab.tab_id} p={1.5} bg="white" borderRadius="md" border="1px solid" borderColor="green.200">
-                          <Text fontSize="xs" fontWeight="semibold" color="green.800">
+                          <Text fontSize="sm" fontWeight="semibold" color="green.800">
                             ✓ {tab.tab_name}
                           </Text>
-                          <Text fontSize="10px" color="gray.500">
+                          <Text fontSize="13px" color="gray.500">
                             Code: {tab.tab_code}
                           </Text>
                         </Box>
@@ -1201,7 +1202,7 @@ const CreateTabAccess = () => {
             </Button>
             <Box>
               <Heading size="lg">Manage & Synchronize Tab Access</Heading>
-              <Text fontSize="xs" color="gray.500">
+              <Text fontSize="sm" color="gray.500">
                 Assign new tabs, add more tabs to existing access, or revoke tab permissions
               </Text>
             </Box>

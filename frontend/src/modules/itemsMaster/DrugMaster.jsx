@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../utils/apiOrigin';
 import React, { useState, useEffect } from 'react';
 import {
   Box,
@@ -51,6 +52,7 @@ import {
   NumberDecrementStepper
 } from '@chakra-ui/react';
 import { AddIcon, EditIcon, DeleteIcon, SearchIcon, CopyIcon } from '@chakra-ui/icons';
+import RxLookup, { toFormType } from './RxLookup';
 
 const DrugItemsManagement = () => {
   const [subcategories, setSubcategories] = useState([]);
@@ -94,7 +96,7 @@ const DrugItemsManagement = () => {
   const fetchSubcategories = async () => {
     try {
       setLoading(true);
-      const response = await fetch('http://localhost:6100/api/items-subCategory-master/drugs');
+      const response = await fetch(`${API_ORIGIN}/api/items-subCategory-master/drugs`);
       const data = await response.json();
       
       if (data.success) {
@@ -117,7 +119,7 @@ const DrugItemsManagement = () => {
   // Fetch items based on selected subcategory
   const fetchItems = async (subcategoryId) => {
     try {
-      const response = await fetch(`http://localhost:6100/api/items-master?subcategory_id=${subcategoryId}`);
+      const response = await fetch(`${API_ORIGIN}/api/items-master?subcategory_id=${subcategoryId}`);
       const data = await response.json();
       
       if (data.success) {
@@ -139,7 +141,7 @@ const DrugItemsManagement = () => {
   const fetchDrugItems = async () => {
     try {
       setLoading(true);
-      const response = await fetch('http://localhost:6100/api/drugs-items');
+      const response = await fetch(`${API_ORIGIN}/api/drugs-items`);
       const data = await response.json();
       
       if (data.success) {
@@ -256,8 +258,8 @@ const DrugItemsManagement = () => {
     try {
       setFormLoading(true);
       const url = editingDrug 
-        ? `http://localhost:6100/api/drugs-items/${editingDrug.drug_id}`
-        : 'http://localhost:6100/api/drugs-items/create';
+        ? `${API_ORIGIN}/api/drugs-items/${editingDrug.drug_id}`
+        : `${API_ORIGIN}/api/drugs-items/create`;
       
       const method = editingDrug ? 'PUT' : 'POST';
       
@@ -326,7 +328,7 @@ const DrugItemsManagement = () => {
     }
 
     try {
-      const response = await fetch(`http://localhost:6100/api/drugs-items/${drugId}`, {
+      const response = await fetch(`${API_ORIGIN}/api/drugs-items/${drugId}`, {
         method: 'DELETE',
       });
 
@@ -671,6 +673,7 @@ const DrugItemsManagement = () => {
           
           <form onSubmit={handleSubmit}>
             <ModalBody>
+              <RxLookup onPick={(r) => setFormData((prev) => ({ ...prev, generic_name: r.generic, strength: r.strength || prev.strength, form: toFormType(r.form) || prev.form }))} />
               <SimpleGrid columns={{ base: 1, md: 2 }} spacing={6}>
                 <FormControl>
                   <FormLabel>Generic Name</FormLabel>
@@ -744,6 +747,8 @@ const DrugItemsManagement = () => {
                     <option value="Cream">Cream</option>
                     <option value="Powder">Powder</option>
                     <option value="Solution">Solution</option>
+                    <option value="Drops">Drops</option>
+                    <option value="Inhaler">Inhaler</option>
                   </Select>
                 </FormControl>
 

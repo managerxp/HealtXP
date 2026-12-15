@@ -430,7 +430,7 @@ const StockManagementPage = () => {
               <Heading size="md" color="#161616" fontWeight="700">
                 Stock & Inventory Management
               </Heading>
-              <Text fontSize="12px" color="#969696" mt="1px">
+              <Text fontSize="13px" color="var(--hx-muted)" mt="1px">
                 Real-time stock levels grouped by Item & Variant, batch tracking, and store allocation
               </Text>
             </Box>
@@ -443,21 +443,21 @@ const StockManagementPage = () => {
             to="/inventory/non-asset-transfers"
             size="sm"
             colorScheme="teal"
-            leftIcon={<Icon as={FaExchangeAlt} fontSize="11px" />}
-            fontSize="12px"
+            leftIcon={<Icon as={FaExchangeAlt} fontSize="13px" />}
+            fontSize="13px"
           >
             Inter-Store Transfers
           </Button>
           <Button
             size="sm"
             variant="outline"
-            leftIcon={<Icon as={FaRedo} fontSize="11px" />}
+            leftIcon={<Icon as={FaRedo} fontSize="13px" />}
             onClick={() => {
               fetchStockData();
               fetchMetrics();
             }}
             isLoading={loading}
-            fontSize="12px"
+            fontSize="13px"
             bg="white"
           >
             Refresh Stock
@@ -479,12 +479,12 @@ const StockManagementPage = () => {
         <Box
           bg="white"
           p="14px 16px"
-          borderRadius="10px"
+          borderRadius="8px"
           border="1px solid #E5E5E5"
           boxShadow="0 1px 3px rgba(0,0,0,0.03)"
         >
           <HStack justify="space-between" mb="4px">
-            <Text fontSize="11px" color="#969696" fontWeight="600" textTransform="uppercase">
+            <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">
               Distinct Items
             </Text>
             <Icon as={FaCube} color="#2563eb" fontSize="13px" />
@@ -492,7 +492,7 @@ const StockManagementPage = () => {
           <Text fontSize="20px" fontWeight="700" color="#161616">
             {metrics.total_items}
           </Text>
-          <Text fontSize="10.5px" color="#94a3b8" mt="1px">
+          <Text fontSize="13px" color="var(--hx-muted)" mt="1px">
             {metrics.total_variants} Variant profiles
           </Text>
         </Box>
@@ -501,13 +501,13 @@ const StockManagementPage = () => {
         <Box
           bg="white"
           p="14px 16px"
-          borderRadius="10px"
+          borderRadius="8px"
           border="1px solid #bbf7d0"
-          bgGradient="linear(to-br, #ffffff, #f0fdf4)"
+          bg="#ffffff"
           boxShadow="0 1px 3px rgba(0,0,0,0.03)"
         >
           <HStack justify="space-between" mb="4px">
-            <Text fontSize="11px" color="#166534" fontWeight="600" textTransform="uppercase">
+            <Text fontSize="13px" color="var(--hxp-green-ink)" fontWeight="600">
               Total Units in Stock
             </Text>
             <Icon as={FaBoxes} color="#16a34a" fontSize="13px" />
@@ -515,7 +515,7 @@ const StockManagementPage = () => {
           <Text fontSize="20px" fontWeight="700" color="#15803d">
             {Number(metrics.total_stock_units).toLocaleString()}
           </Text>
-          <Text fontSize="10.5px" color="#166534" mt="1px">
+          <Text fontSize="13px" color="var(--hxp-green-ink)" mt="1px">
             Across {metrics.active_stores_count || 1} destination stores
           </Text>
         </Box>
@@ -524,12 +524,12 @@ const StockManagementPage = () => {
         <Box
           bg="white"
           p="14px 16px"
-          borderRadius="10px"
+          borderRadius="8px"
           border="1px solid #E5E5E5"
           boxShadow="0 1px 3px rgba(0,0,0,0.03)"
         >
           <HStack justify="space-between" mb="4px">
-            <Text fontSize="11px" color="#969696" fontWeight="600" textTransform="uppercase">
+            <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">
               Active Batches
             </Text>
             <Icon as={FaLayerGroup} color="#0284c7" fontSize="13px" />
@@ -537,7 +537,7 @@ const StockManagementPage = () => {
           <Text fontSize="20px" fontWeight="700" color="#0369a1">
             {metrics.total_batches}
           </Text>
-          <Text fontSize="10.5px" color="#94a3b8" mt="1px">
+          <Text fontSize="13px" color="var(--hx-muted)" mt="1px">
             Lot & GRN tracked
           </Text>
         </Box>
@@ -546,12 +546,12 @@ const StockManagementPage = () => {
         <Box
           bg="white"
           p="14px 16px"
-          borderRadius="10px"
+          borderRadius="8px"
           border="1px solid #E5E5E5"
           boxShadow="0 1px 3px rgba(0,0,0,0.03)"
         >
           <HStack justify="space-between" mb="4px">
-            <Text fontSize="11px" color="#969696" fontWeight="600" textTransform="uppercase">
+            <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">
               Selling Items Stock
             </Text>
             <Icon as={FaTag} color="#4A3FD1" fontSize="13px" />
@@ -559,7 +559,7 @@ const StockManagementPage = () => {
           <Text fontSize="20px" fontWeight="700" color="#4A3FD1">
             {Number(metrics.total_selling_units).toLocaleString()}
           </Text>
-          <Text fontSize="10.5px" color="#94a3b8" mt="1px">
+          <Text fontSize="13px" color="var(--hx-muted)" mt="1px">
             For retail / billing
           </Text>
         </Box>
@@ -568,20 +568,20 @@ const StockManagementPage = () => {
         <Box
           bg="white"
           p="14px 16px"
-          borderRadius="10px"
+          borderRadius="8px"
           border="1px solid #E5E5E5"
           boxShadow="0 1px 3px rgba(0,0,0,0.03)"
         >
           <HStack justify="space-between" mb="4px">
-            <Text fontSize="11px" color="#969696" fontWeight="600" textTransform="uppercase">
+            <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">
               Internal Stock
             </Text>
-            <Icon as={FaWarehouse} color="#d97706" fontSize="13px" />
+            <Icon as={FaWarehouse} color="#92400E" fontSize="13px" />
           </HStack>
           <Text fontSize="20px" fontWeight="700" color="#b45309">
             {Number(metrics.total_internal_units).toLocaleString()}
           </Text>
-          <Text fontSize="10.5px" color="#94a3b8" mt="1px">
+          <Text fontSize="13px" color="var(--hx-muted)" mt="1px">
             Non-selling consumption
           </Text>
         </Box>
@@ -590,7 +590,7 @@ const StockManagementPage = () => {
         <Box
           bg={metrics.expiring_soon_batches_count > 0 ? "#fffbeb" : "white"}
           p="14px 16px"
-          borderRadius="10px"
+          borderRadius="8px"
           border={
             metrics.expiring_soon_batches_count > 0
               ? "1px solid #fde68a"
@@ -600,10 +600,10 @@ const StockManagementPage = () => {
         >
           <HStack justify="space-between" mb="4px">
             <Text
-              fontSize="11px"
-              color={metrics.expiring_soon_batches_count > 0 ? "#b45309" : "#969696"}
+              fontSize="13px"
+              color={metrics.expiring_soon_batches_count > 0 ? "#b45309" : "#6B6B75"}
               fontWeight="600"
-              textTransform="uppercase"
+
             >
               Expiring Soon
             </Text>
@@ -616,11 +616,11 @@ const StockManagementPage = () => {
           <Text
             fontSize="20px"
             fontWeight="700"
-            color={metrics.expiring_soon_batches_count > 0 ? "#d97706" : "#969696"}
+            color={metrics.expiring_soon_batches_count > 0 ? "#92400E" : "#6B6B75"}
           >
             {metrics.expiring_soon_batches_count}
           </Text>
-          <Text fontSize="10.5px" color="#94a3b8" mt="1px">
+          <Text fontSize="13px" color="var(--hx-muted)" mt="1px">
             Within next 60 days
           </Text>
         </Box>
@@ -630,7 +630,7 @@ const StockManagementPage = () => {
       <Box
         bg="white"
         p="16px"
-        borderRadius="10px"
+        borderRadius="8px"
         border="1px solid #E5E5E5"
         boxShadow="0 1px 3px rgba(0,0,0,0.02)"
         mb="16px"
@@ -647,14 +647,14 @@ const StockManagementPage = () => {
           <GridItem>
             <InputGroup size="sm">
               <InputLeftElement pointerEvents="none">
-                <Icon as={FaSearch} color="#94a3b8" fontSize="12px" />
+                <Icon as={FaSearch} color="var(--hx-muted)" fontSize="13px" />
               </InputLeftElement>
               <Input
                 placeholder="Search Item Name, Code, Variant, SKU, or Batch #..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 bg="#F1F1F1"
               />
             </InputGroup>
@@ -667,7 +667,7 @@ const StockManagementPage = () => {
               value={selectedStore}
               onChange={(e) => setSelectedStore(e.target.value)}
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               bg="#F1F1F1"
             >
               <option value="all">-- All Stores --</option>
@@ -686,7 +686,7 @@ const StockManagementPage = () => {
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               bg="#F1F1F1"
             >
               <option value="all">-- All Categories --</option>
@@ -705,7 +705,7 @@ const StockManagementPage = () => {
               value={selectedSellingFilter}
               onChange={(e) => setSelectedSellingFilter(e.target.value)}
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               bg="#F1F1F1"
             >
               <option value="all">-- All Item Types --</option>
@@ -721,7 +721,7 @@ const StockManagementPage = () => {
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value)}
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               bg="#F1F1F1"
             >
               <option value="all">-- Stock Status --</option>
@@ -741,7 +741,7 @@ const StockManagementPage = () => {
           borderTop="1px solid #f1f5f9"
         >
           <HStack spacing="6px">
-            <Text fontSize="11.5px" color="#969696" fontWeight="500">
+            <Text fontSize="13px" color="var(--hx-muted)" fontWeight="500">
               View Mode:
             </Text>
             <Button
@@ -749,7 +749,7 @@ const StockManagementPage = () => {
               variant={viewMode === "grouped" ? "solid" : "outline"}
               colorScheme="blue"
               onClick={() => setViewMode("grouped")}
-              leftIcon={<Icon as={FaLayerGroup} fontSize="10px" />}
+              leftIcon={<Icon as={FaLayerGroup} fontSize="13px" />}
             >
               Grouped by Item & Variant
             </Button>
@@ -758,7 +758,7 @@ const StockManagementPage = () => {
               variant={viewMode === "batches" ? "solid" : "outline"}
               colorScheme="blue"
               onClick={() => setViewMode("batches")}
-              leftIcon={<Icon as={FaBoxes} fontSize="10px" />}
+              leftIcon={<Icon as={FaBoxes} fontSize="13px" />}
             >
               All Batches Ledger
             </Button>
@@ -771,16 +771,16 @@ const StockManagementPage = () => {
                 variant="ghost"
                 color="#2563eb"
                 onClick={expandAllRows}
-                fontSize="11.5px"
+                fontSize="13px"
               >
                 Expand All Batches
               </Button>
               <Button
                 size="xs"
                 variant="ghost"
-                color="#969696"
+                color="#6B6B75"
                 onClick={collapseAllRows}
-                fontSize="11.5px"
+                fontSize="13px"
               >
                 Collapse All
               </Button>
@@ -797,11 +797,11 @@ const StockManagementPage = () => {
           align="center"
           h="260px"
           bg="white"
-          borderRadius="10px"
+          borderRadius="8px"
           border="1px solid #E5E5E5"
         >
           <Spinner size="lg" color="#111111" thickness="3px" mb="12px" />
-          <Text fontSize="13px" color="#969696" fontWeight="500">
+          <Text fontSize="13px" color="#6B6B75" fontWeight="500">
             Loading real-time stock balances...
           </Text>
         </Flex>
@@ -813,7 +813,7 @@ const StockManagementPage = () => {
           align="center"
           py="60px"
           bg="white"
-          borderRadius="10px"
+          borderRadius="8px"
           border="1px solid #E5E5E5"
         >
           <Box
@@ -831,7 +831,7 @@ const StockManagementPage = () => {
           <Heading size="sm" color="#334155" mb="4px">
             No Stock Records Found
           </Heading>
-          <Text fontSize="12px" color="#94a3b8" maxW="400px" textAlign="center">
+          <Text fontSize="13px" color="var(--hx-muted)" maxW="400px" textAlign="center">
             {searchTerm || selectedStore !== "all" || selectedCategory !== "all"
               ? "No inventory matches your active search or filters. Try resetting the filters."
               : "No items have been received into stock yet. Complete a Goods Receipt Note (GRN) to populate store stock."}
@@ -843,7 +843,7 @@ const StockManagementPage = () => {
         ────────────────────────────────────────────────────────── */
         <Box
           bg="white"
-          borderRadius="10px"
+          borderRadius="8px"
           border="1px solid #E5E5E5"
           overflow="hidden"
           boxShadow="0 1px 3px rgba(0,0,0,0.02)"
@@ -851,25 +851,25 @@ const StockManagementPage = () => {
           <Table variant="simple" size="sm">
             <Thead bg="#F1F1F1">
               <Tr>
-                <Th w="40px" textAlign="center" fontSize="10px" color="#969696">
+                <Th w="40px" textAlign="center" fontSize="13px" color="var(--hx-muted)">
                   #
                 </Th>
-                <Th fontSize="10px" color="#969696">
+                <Th fontSize="13px" color="var(--hx-muted)">
                   Item Details
                 </Th>
-                <Th fontSize="10px" color="#969696">
+                <Th fontSize="13px" color="var(--hx-muted)">
                   Variant & Pack Profile
                 </Th>
-                <Th fontSize="10px" color="#969696">
+                <Th fontSize="13px" color="var(--hx-muted)">
                   Item Type / Selling
                 </Th>
-                <Th fontSize="10px" color="#969696" textAlign="center">
+                <Th fontSize="13px" color="var(--hx-muted)" textAlign="center">
                   Batches
                 </Th>
-                <Th fontSize="10px" color="#969696" textAlign="center">
+                <Th fontSize="13px" color="var(--hx-muted)" textAlign="center">
                   Total Stock
                 </Th>
-                <Th fontSize="10px" color="#969696" textAlign="center">
+                <Th fontSize="13px" color="var(--hx-muted)" textAlign="center">
                   Actions
                 </Th>
               </Tr>
@@ -900,12 +900,12 @@ const StockManagementPage = () => {
                           icon={
                             <Icon
                               as={isExpanded ? FaChevronUp : FaChevronDown}
-                              fontSize="11px"
+                              fontSize="13px"
                             />
                           }
                           size="xs"
                           variant="ghost"
-                          color="#969696"
+                          color="#6B6B75"
                           aria-label="Toggle Batches"
                           onClick={(e) => {
                             e.stopPropagation();
@@ -946,7 +946,7 @@ const StockManagementPage = () => {
                               </Tag>
                             )}
                             {item.uom_unit && (
-                              <Text fontSize="11px" color="#94a3b8">
+                              <Text fontSize="13px" color="var(--hx-muted)">
                                 UOM: {item.uom_unit}
                               </Text>
                             )}
@@ -957,16 +957,16 @@ const StockManagementPage = () => {
                       {/* Variant & Pack Profile */}
                       <Td py="12px">
                         <Box>
-                          <Text fontSize="12.5px" fontWeight="600" color="#334155">
+                          <Text fontSize="14px" fontWeight="600" color="var(--hx-ink-2)">
                             {item.varient_name}
                           </Text>
                           <HStack spacing="8px" mt="2px">
-                            <Text fontSize="11px" color="#969696">
+                            <Text fontSize="13px" color="var(--hx-muted)">
                               Pack: {item.pack_size || 1} units
                             </Text>
                             {item.sku_code && (
                               <Text
-                                fontSize="10.5px"
+                                fontSize="13px"
                                 color="#94a3b8"
                                 fontFamily="mono"
                               >
@@ -987,13 +987,13 @@ const StockManagementPage = () => {
                                 color="#0369a1"
                                 borderRadius="full"
                                 px="8px"
-                                fontSize="10.5px"
+                                fontSize="13px"
                               >
                                 Selling Item
                               </Badge>
                               {item.min_selling_price ? (
                                 <Text
-                                  fontSize="12px"
+                                  fontSize="13px"
                                   fontWeight="700"
                                   color="#16a34a"
                                 >
@@ -1004,7 +1004,7 @@ const StockManagementPage = () => {
                                     : ""}
                                 </Text>
                               ) : (
-                                <Text fontSize="10.5px" color="#94a3b8">
+                                <Text fontSize="13px" color="var(--hx-muted)">
                                   Price not set
                                 </Text>
                               )}
@@ -1012,10 +1012,10 @@ const StockManagementPage = () => {
                           ) : (
                             <Badge
                               bg="#f1f5f9"
-                              color="#969696"
+                              color="#6B6B75"
                               borderRadius="full"
                               px="8px"
-                              fontSize="10.5px"
+                              fontSize="13px"
                             >
                               Internal Use
                             </Badge>
@@ -1030,7 +1030,7 @@ const StockManagementPage = () => {
                           bg="#F0EEFE"
                           color="#2563eb"
                           fontWeight="600"
-                          fontSize="11.5px"
+                          fontSize="13px"
                         >
                           {batchCount} {batchCount === 1 ? "Batch" : "Batches"}
                         </Tag>
@@ -1050,8 +1050,8 @@ const StockManagementPage = () => {
                             totalQty > 20
                               ? "#16a34a"
                               : totalQty > 0
-                              ? "#d97706"
-                              : "#dc2626"
+                              ? "#92400E"
+                              : "#B91C1C"
                           }
                           border={
                             totalQty > 20
@@ -1068,7 +1068,7 @@ const StockManagementPage = () => {
                         >
                           {Number(totalQty).toLocaleString()} Units
                         </Badge>
-                        <Text fontSize="10px" color="#94a3b8" mt="2px">
+                        <Text fontSize="13px" color="var(--hx-muted)" mt="2px">
                           {totalQty > 20
                             ? "In Stock"
                             : totalQty > 0
@@ -1086,7 +1086,7 @@ const StockManagementPage = () => {
                           rightIcon={
                             <Icon
                               as={isExpanded ? FaChevronUp : FaChevronDown}
-                              fontSize="10px"
+                              fontSize="13px"
                             />
                           }
                           onClick={(e) => {
@@ -1106,23 +1106,23 @@ const StockManagementPage = () => {
                           <Box
                             p="14px 20px"
                             bg="#F1F1F1"
-                            borderLeft="4px solid #3b82f6"
+                            borderLeft="1px solid var(--hx-accent)"
                           >
                             <Flex align="center" justify="space-between" mb="8px">
                               <HStack spacing="8px">
                                 <Icon as={FaLayerGroup} color="#2563eb" fontSize="13px" />
                                 <Text
-                                  fontSize="12px"
+                                  fontSize="13px"
                                   fontWeight="700"
                                   color="#161616"
-                                  textTransform="uppercase"
-                                  letterSpacing="0.03em"
+
+
                                 >
                                   Batch-Wise Stock Breakdown: {item.item_name} (
                                   {item.varient_name})
                                 </Text>
                               </HStack>
-                              <Text fontSize="11px" color="#969696">
+                              <Text fontSize="13px" color="var(--hx-muted)">
                                 Showing {batchCount} lot records in store inventory
                               </Text>
                             </Flex>
@@ -1135,7 +1135,7 @@ const StockManagementPage = () => {
                                 border="1px dashed #cbd5e1"
                                 textAlign="center"
                               >
-                                <Text fontSize="12px" color="#94a3b8">
+                                <Text fontSize="13px" color="var(--hx-muted)">
                                   No batches recorded for this item variant.
                                 </Text>
                               </Box>
@@ -1149,28 +1149,28 @@ const StockManagementPage = () => {
                                 <Table size="xs" variant="simple">
                                   <Thead bg="#f1f5f9">
                                     <Tr>
-                                      <Th fontSize="9.5px" color="#475569">
+                                      <Th fontSize="13px" color="var(--hx-ink-2)">
                                         Batch Number
                                       </Th>
-                                      <Th fontSize="9.5px" color="#475569">
+                                      <Th fontSize="13px" color="var(--hx-ink-2)">
                                         Store
                                       </Th>
-                                      <Th fontSize="9.5px" color="#475569">
+                                      <Th fontSize="13px" color="var(--hx-ink-2)">
                                         GRN Reference
                                       </Th>
-                                      <Th fontSize="9.5px" color="#475569">
+                                      <Th fontSize="13px" color="var(--hx-ink-2)">
                                         Expiry Date
                                       </Th>
-                                      <Th fontSize="9.5px" color="#475569" textAlign="right">
+                                      <Th fontSize="13px" color="var(--hx-ink-2)" textAlign="right">
                                         Quantity
                                       </Th>
-                                      <Th fontSize="9.5px" color="#475569" textAlign="right">
+                                      <Th fontSize="13px" color="var(--hx-ink-2)" textAlign="right">
                                         Selling Price
                                       </Th>
-                                      <Th fontSize="9.5px" color="#475569" textAlign="center">
+                                      <Th fontSize="13px" color="var(--hx-ink-2)" textAlign="center">
                                         Selling Item?
                                       </Th>
-                                      <Th fontSize="9.5px" color="#475569" textAlign="center">
+                                      <Th fontSize="13px" color="var(--hx-ink-2)" textAlign="center">
                                         Action
                                       </Th>
                                     </Tr>
@@ -1201,10 +1201,10 @@ const StockManagementPage = () => {
                                             <HStack spacing="4px">
                                               <Icon
                                                 as={FaWarehouse}
-                                                color="#969696"
-                                                fontSize="10px"
+                                                color="#6B6B75"
+                                                fontSize="13px"
                                               />
-                                              <Text fontSize="11.5px" color="#334155">
+                                              <Text fontSize="13px" color="var(--hx-ink-2)">
                                                 {batch.store_name || "Main Store"}
                                               </Text>
                                             </HStack>
@@ -1213,7 +1213,7 @@ const StockManagementPage = () => {
                                           {/* GRN ID */}
                                           <Td py="8px">
                                             <Text
-                                              fontSize="11.5px"
+                                              fontSize="13px"
                                               fontFamily="mono"
                                               color="#2563eb"
                                             >
@@ -1225,7 +1225,7 @@ const StockManagementPage = () => {
                                           <Td py="8px">
                                             <Badge
                                               colorScheme={exp.color}
-                                              fontSize="10.5px"
+                                              fontSize="13px"
                                               borderRadius="full"
                                               px="6px"
                                             >
@@ -1236,7 +1236,7 @@ const StockManagementPage = () => {
                                           {/* Quantity */}
                                           <Td py="8px" textAlign="right">
                                             <Text
-                                              fontSize="12.5px"
+                                              fontSize="14px"
                                               fontWeight="700"
                                               color="#161616"
                                             >
@@ -1249,14 +1249,14 @@ const StockManagementPage = () => {
                                           <Td py="8px" textAlign="right">
                                             {batch.is_selling_item && batch.selling_price ? (
                                               <Text
-                                                fontSize="12px"
+                                                fontSize="13px"
                                                 fontWeight="600"
                                                 color="#16a34a"
                                               >
                                                 ₹{Number(batch.selling_price).toLocaleString()}
                                               </Text>
                                             ) : (
-                                              <Text fontSize="11px" color="#94a3b8">
+                                              <Text fontSize="13px" color="var(--hx-muted)">
                                                 —
                                               </Text>
                                             )}
@@ -1265,11 +1265,11 @@ const StockManagementPage = () => {
                                           {/* Is Selling Item */}
                                           <Td py="8px" textAlign="center">
                                             {batch.is_selling_item ? (
-                                              <Badge bg="#e0f2fe" color="#0369a1" fontSize="10px">
+                                              <Badge bg="var(--hx-accent-soft)" color="var(--hx-accent-ink)" fontSize="13px">
                                                 Yes
                                               </Badge>
                                             ) : (
-                                              <Badge bg="#f1f5f9" color="#969696" fontSize="10px">
+                                              <Badge bg="var(--hx-surface-2)" color="var(--hx-muted)" fontSize="13px">
                                                 No
                                               </Badge>
                                             )}
@@ -1282,7 +1282,7 @@ const StockManagementPage = () => {
                                               hasArrow
                                             >
                                               <IconButton
-                                                icon={<FaEdit fontSize="10px" />}
+                                                icon={<FaEdit fontSize="13px" />}
                                                 size="xs"
                                                 variant="ghost"
                                                 color="#2563eb"
@@ -1319,8 +1319,8 @@ const StockManagementPage = () => {
             justify="space-between"
             align="center"
           >
-            <Text fontSize="11.5px" color="#969696">
-              Page {currentPage} of {totalPages} • Showing {paginatedStock.length} of{" "}
+            <Text fontSize="13px" color="var(--hx-muted)">
+              Page {currentPage} of {totalPages}, Showing {paginatedStock.length} of{" "}
               {stockList.length} grouped items
             </Text>
 
@@ -1350,7 +1350,7 @@ const StockManagementPage = () => {
         ────────────────────────────────────────────────────────── */
         <Box
           bg="white"
-          borderRadius="10px"
+          borderRadius="8px"
           border="1px solid #E5E5E5"
           overflow="hidden"
           boxShadow="0 1px 3px rgba(0,0,0,0.02)"
@@ -1358,31 +1358,31 @@ const StockManagementPage = () => {
           <Table variant="simple" size="sm">
             <Thead bg="#F1F1F1">
               <Tr>
-                <Th fontSize="10px" color="#969696">
+                <Th fontSize="13px" color="var(--hx-muted)">
                   Batch #
                 </Th>
-                <Th fontSize="10px" color="#969696">
+                <Th fontSize="13px" color="var(--hx-muted)">
                   Item & Variant
                 </Th>
-                <Th fontSize="10px" color="#969696">
+                <Th fontSize="13px" color="var(--hx-muted)">
                   Store
                 </Th>
-                <Th fontSize="10px" color="#969696">
+                <Th fontSize="13px" color="var(--hx-muted)">
                   GRN #
                 </Th>
-                <Th fontSize="10px" color="#969696">
+                <Th fontSize="13px" color="var(--hx-muted)">
                   Expiry
                 </Th>
-                <Th fontSize="10px" color="#969696" textAlign="right">
+                <Th fontSize="13px" color="var(--hx-muted)" textAlign="right">
                   Quantity
                 </Th>
-                <Th fontSize="10px" color="#969696" textAlign="right">
+                <Th fontSize="13px" color="var(--hx-muted)" textAlign="right">
                   Selling Price
                 </Th>
-                <Th fontSize="10px" color="#969696" textAlign="center">
+                <Th fontSize="13px" color="var(--hx-muted)" textAlign="center">
                   Selling?
                 </Th>
-                <Th fontSize="10px" color="#969696" textAlign="center">
+                <Th fontSize="13px" color="var(--hx-muted)" textAlign="center">
                   Action
                 </Th>
               </Tr>
@@ -1405,59 +1405,59 @@ const StockManagementPage = () => {
                     </Td>
                     <Td py="10px">
                       <Box>
-                        <Text fontSize="12.5px" fontWeight="600" color="#111111">
+                        <Text fontSize="14px" fontWeight="600" color="var(--hx-ink)">
                           {b.item_name}
                         </Text>
-                        <Text fontSize="11px" color="#969696">
+                        <Text fontSize="13px" color="var(--hx-muted)">
                           Variant: {b.varient_name} ({b.sku_code || "SKU"})
                         </Text>
                       </Box>
                     </Td>
                     <Td py="10px">
-                      <Text fontSize="12px" color="#334155">
+                      <Text fontSize="13px" color="var(--hx-ink-2)">
                         {b.store_name || "Central Store"}
                       </Text>
                     </Td>
                     <Td py="10px">
-                      <Text fontSize="11.5px" fontFamily="mono" color="#2563eb">
+                      <Text fontSize="13px" fontFamily="mono" color="var(--hx-accent)">
                         {b.grn_id || "Direct"}
                       </Text>
                     </Td>
                     <Td py="10px">
-                      <Badge colorScheme={exp.color} fontSize="10.5px">
+                      <Badge colorScheme={exp.color} fontSize="13px">
                         {exp.label}
                       </Badge>
                     </Td>
                     <Td py="10px" textAlign="right">
-                      <Text fontSize="12.5px" fontWeight="700" color="#161616">
+                      <Text fontSize="14px" fontWeight="700" color="var(--hx-ink)">
                         {Number(b.quantity).toLocaleString()} units
                       </Text>
                     </Td>
                     <Td py="10px" textAlign="right">
                       {b.is_selling_item && b.selling_price ? (
-                        <Text fontSize="12px" fontWeight="600" color="#16a34a">
+                        <Text fontSize="13px" fontWeight="600" color="var(--hxp-green-ink)">
                           ₹{Number(b.selling_price).toLocaleString()}
                         </Text>
                       ) : (
-                        <Text fontSize="11px" color="#94a3b8">
+                        <Text fontSize="13px" color="var(--hx-muted)">
                           —
                         </Text>
                       )}
                     </Td>
                     <Td py="10px" textAlign="center">
                       {b.is_selling_item ? (
-                        <Badge bg="#e0f2fe" color="#0369a1" fontSize="10.5px">
+                        <Badge bg="var(--hx-accent-soft)" color="var(--hx-accent-ink)" fontSize="13px">
                           Yes
                         </Badge>
                       ) : (
-                        <Badge bg="#f1f5f9" color="#969696" fontSize="10.5px">
+                        <Badge bg="var(--hx-surface-2)" color="var(--hx-muted)" fontSize="13px">
                           No
                         </Badge>
                       )}
                     </Td>
                     <Td py="10px" textAlign="center">
                       <IconButton
-                        icon={<FaEdit fontSize="10px" />}
+                        icon={<FaEdit fontSize="13px" />}
                         size="xs"
                         variant="ghost"
                         color="#2563eb"
@@ -1480,7 +1480,7 @@ const StockManagementPage = () => {
             justify="space-between"
             align="center"
           >
-            <Text fontSize="11.5px" color="#969696">
+            <Text fontSize="13px" color="var(--hx-muted)">
               Showing {paginatedFlatBatches.length} of {allFlattenedBatches.length}{" "}
               batches
             </Text>
@@ -1517,8 +1517,8 @@ const StockManagementPage = () => {
         isCentered
         size="md"
       >
-        <ModalOverlay bg="rgba(0,0,0,0.3)" backdropFilter="blur(3px)" />
-        <ModalContent borderRadius="10px">
+        <ModalOverlay bg="rgba(0,0,0,0.3)" />
+        <ModalContent borderRadius="8px">
           <ModalHeader fontSize="15px" fontWeight="700" color="#161616" pb="8px">
             Adjust Stock Batch
           </ModalHeader>
@@ -1535,19 +1535,19 @@ const StockManagementPage = () => {
                   <Text fontSize="13px" fontWeight="600" color="#111111">
                     {selectedBatch.item_name}
                   </Text>
-                  <Text fontSize="11.5px" color="#969696" mt="1px">
-                    Variant: {selectedBatch.varient_name} • Batch:{" "}
+                  <Text fontSize="13px" color="var(--hx-muted)" mt="1px">
+                    Variant: {selectedBatch.varient_name}, Batch:{" "}
                     <strong>{selectedBatch.batch_no}</strong>
                   </Text>
-                  <Text fontSize="11px" color="#94a3b8" mt="1px">
-                    Store: {selectedBatch.store_name || "Central Store"} • GRN:{" "}
+                  <Text fontSize="13px" color="var(--hx-muted)" mt="1px">
+                    Store: {selectedBatch.store_name || "Central Store"}, GRN:{" "}
                     {selectedBatch.grn_id || "Direct"}
                   </Text>
                 </Box>
 
                 {/* Quantity */}
                 <FormControl isRequired>
-                  <FormLabel fontSize="11.5px" fontWeight="600" color="#475569">
+                  <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-ink-2)">
                     Stock Quantity in Store
                   </FormLabel>
                   <NumberInput
@@ -1566,7 +1566,7 @@ const StockManagementPage = () => {
                       <NumberDecrementStepper />
                     </NumberInputStepper>
                   </NumberInput>
-                  <Text fontSize="10.5px" color="#94a3b8" mt="2px">
+                  <Text fontSize="13px" color="var(--hx-muted)" mt="2px">
                     Update current physical units available in this batch.
                   </Text>
                 </FormControl>
@@ -1584,11 +1584,11 @@ const StockManagementPage = () => {
                     }
                     colorScheme="blue"
                   >
-                    <Text fontSize="12.5px" fontWeight="600" color="#334155">
+                    <Text fontSize="14px" fontWeight="600" color="var(--hx-ink-2)">
                       Is this a Selling Item?
                     </Text>
                   </Checkbox>
-                  <Text fontSize="10.5px" color="#969696" mt="2px">
+                  <Text fontSize="13px" color="var(--hx-muted)" mt="2px">
                     If checked, item is dispensed / sold to patients at selling price.
                   </Text>
                 </FormControl>
@@ -1596,7 +1596,7 @@ const StockManagementPage = () => {
                 {/* Selling Price (Conditional) */}
                 {adjustFormData.is_selling_item && (
                   <FormControl isRequired>
-                    <FormLabel fontSize="11.5px" fontWeight="600" color="#1e40af">
+                    <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-accent-ink)">
                       Selling Price (₹)
                     </FormLabel>
                     <Input
@@ -1624,7 +1624,7 @@ const StockManagementPage = () => {
               variant="ghost"
               mr={3}
               onClick={adjustModal.onClose}
-              fontSize="12px"
+              fontSize="13px"
             >
               Cancel
             </Button>
@@ -1633,7 +1633,7 @@ const StockManagementPage = () => {
               colorScheme="blue"
               isLoading={isUpdatingBatch}
               onClick={handleSaveBatchAdjustment}
-              fontSize="12px"
+              fontSize="13px"
             >
               Save Changes
             </Button>

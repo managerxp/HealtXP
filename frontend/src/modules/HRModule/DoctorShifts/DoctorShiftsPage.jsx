@@ -526,7 +526,7 @@ const DoctorShiftCard = ({ shift, isSelected, onSelect }) => {
 
           {/* Mini slot preview */}
           <Box bg="gray.50" p={2} borderRadius="md">
-            <Text fontSize="xs" fontWeight="medium" mb={1}>
+            <Text fontSize="sm" fontWeight="medium" mb={1}>
               Next Available Slots:
             </Text>
             <Flex gap={2} flexWrap="wrap">

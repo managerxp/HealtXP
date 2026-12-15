@@ -128,7 +128,7 @@ const PatientAccordionItem = React.memo(({
           {/* Patient Info - Only show basic details */}
           <Grid templateColumns="repeat(3, 1fr)" gap={4}>
             <Box>
-              <Text fontSize="xs" color="gray.500">Age</Text>
+              <Text fontSize="sm" color="gray.500">Age</Text>
               <Text fontSize="sm" fontWeight="medium">
                 {patient.date_of_birth ? 
                   `${new Date().getFullYear() - new Date(patient.date_of_birth).getFullYear()} yrs` : 
@@ -136,13 +136,13 @@ const PatientAccordionItem = React.memo(({
               </Text>
             </Box>
             <Box>
-              <Text fontSize="xs" color="gray.500">Gender</Text>
+              <Text fontSize="sm" color="gray.500">Gender</Text>
               <Text fontSize="sm" fontWeight="medium" textTransform="capitalize">
                 {patient.gender || 'N/A'}
               </Text>
             </Box>
             <Box>
-              <Text fontSize="xs" color="gray.500">Check-in</Text>
+              <Text fontSize="sm" color="gray.500">Check-in</Text>
               <Text fontSize="sm" fontWeight="medium">
                 {formatDate(patient.check_in_time)}
               </Text>
@@ -289,12 +289,12 @@ const PatientAccordionItem = React.memo(({
                       {bmi ? (
                         <HStack spacing={2}>
                           <Text fontWeight="bold" color="blue.600">{bmi} kg/m²</Text>
-                          <Badge colorScheme={bmi < 18.5 ? "blue" : bmi < 25 ? "green" : bmi < 30 ? "orange" : "red"} fontSize="xs">
+                          <Badge colorScheme={bmi < 18.5 ? "blue" : bmi < 25 ? "green" : bmi < 30 ? "orange" : "red"} fontSize="sm">
                             {bmi < 18.5 ? "Underweight" : bmi < 25 ? "Normal" : bmi < 30 ? "Overweight" : "Obese"}
                           </Badge>
                         </HStack>
                       ) : (
-                        <Text fontSize="xs" color="gray.400">Enter Height & Weight</Text>
+                        <Text fontSize="sm" color="gray.400">Enter Height & Weight</Text>
                       )}
                     </Flex>
                   </FormControl>
@@ -363,7 +363,7 @@ const PatientAccordionItem = React.memo(({
                           <Tr key={idx}>
                             <Td fontSize="sm">{formatDate(vital.created_at || vital.recorded_at)}</Td>
                             <Td>
-                              <Badge colorScheme={vital.source === 'IPD' || vital.admission_id ? 'purple' : 'blue'} fontSize="10px">
+                              <Badge colorScheme={vital.source === 'IPD' || vital.admission_id ? 'purple' : 'blue'} fontSize="13px">
                                 {vital.source || (vital.admission_id ? 'IPD' : 'OPD')}
                               </Badge>
                             </Td>
@@ -379,14 +379,14 @@ const PatientAccordionItem = React.memo(({
                             <Td fontWeight="semibold" color="purple.600">{vital.blood_glucose ? `${vital.blood_glucose} mg/dL` : '-'}</Td>
                             <Td>
                               {vital.pain_score !== null && vital.pain_score !== undefined ? (
-                                <Badge colorScheme={vital.pain_score > 6 ? "red" : vital.pain_score > 3 ? "orange" : "green"} fontSize="10px">
+                                <Badge colorScheme={vital.pain_score > 6 ? "red" : vital.pain_score > 3 ? "orange" : "green"} fontSize="13px">
                                   {vital.pain_score}/10
                                 </Badge>
                               ) : '-'}
                             </Td>
                             <Td>{vital.weight || vital.weight_kg ? `${vital.weight || vital.weight_kg} kg` : '-'}</Td>
                             <Td>{vital.height || vital.height_cm ? `${vital.height || vital.height_cm} cm` : '-'}</Td>
-                            <Td fontSize="xs" fontWeight="semibold">{vBmi !== '-' ? `${vBmi}` : '-'}</Td>
+                            <Td fontSize="sm" fontWeight="semibold">{vBmi !== '-' ? `${vBmi}` : '-'}</Td>
                           </Tr>
                         );
                       })}

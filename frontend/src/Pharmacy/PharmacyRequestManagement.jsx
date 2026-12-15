@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../utils/apiOrigin';
 import React, { useState, useEffect } from "react";
 import {
   Box,
@@ -52,7 +53,7 @@ import axios from "axios";
 import { useAuth } from "../context/AuthContext";
 import usePharmacyStore from "./usePharmacyStore";
 
-const BaseUrl = import.meta.env.VITE_API_URL || "http://localhost:6100/api";
+const BaseUrl = import.meta.env.VITE_API_URL || `${API_ORIGIN}/api`;
 
 const PharmacyRequestManagement = () => {
   const { user } = useAuth();
@@ -357,7 +358,7 @@ const PharmacyRequestManagement = () => {
       return (
         <Flex bg="#fef2f2" borderRadius="4px" px="6px" py="2px" display="inline-flex" align="center" gap="4px">
           <Box w="4px" h="4px" borderRadius="50%" bg="#ef4444" />
-          <Text fontSize="11px" fontWeight="600" color="#dc2626">STAT Emergency</Text>
+          <Text fontSize="13px" fontWeight="600" color="var(--hx-danger)">STAT Emergency</Text>
         </Flex>
       );
     }
@@ -365,14 +366,14 @@ const PharmacyRequestManagement = () => {
       return (
         <Flex bg="#fffbeb" borderRadius="4px" px="6px" py="2px" display="inline-flex" align="center" gap="4px">
           <Box w="4px" h="4px" borderRadius="50%" bg="#f59e0b" />
-          <Text fontSize="11px" fontWeight="600" color="#b45309">Urgent</Text>
+          <Text fontSize="13px" fontWeight="600" color="var(--hx-warning-ink)">Urgent</Text>
         </Flex>
       );
     }
     return (
       <Flex bg="#F0EEFE" borderRadius="4px" px="6px" py="2px" display="inline-flex" align="center" gap="4px">
         <Box w="4px" h="4px" borderRadius="50%" bg="#3b82f6" />
-        <Text fontSize="11px" fontWeight="500" color="#1d4ed8">Normal</Text>
+        <Text fontSize="13px" fontWeight="500" color="var(--hx-accent-ink)">Normal</Text>
       </Flex>
     );
   };
@@ -383,35 +384,35 @@ const PharmacyRequestManagement = () => {
         return (
           <Flex bg="#f0fdf4" borderRadius="4px" px="6px" py="2px" display="inline-flex" align="center" gap="4px">
             <Box w="4px" h="4px" borderRadius="50%" bg="#22c55e" />
-            <Text fontSize="11px" fontWeight="500" color="#15803d">Completed</Text>
+            <Text fontSize="13px" fontWeight="500" color="var(--hxp-green-ink)">Completed</Text>
           </Flex>
         );
       case "APPROVED":
         return (
           <Flex bg="#F0EEFE" borderRadius="4px" px="6px" py="2px" display="inline-flex" align="center" gap="4px">
             <Box w="4px" h="4px" borderRadius="50%" bg="#3b82f6" />
-            <Text fontSize="11px" fontWeight="500" color="#1d4ed8">Approved for Dispense</Text>
+            <Text fontSize="13px" fontWeight="500" color="var(--hx-accent-ink)">Approved for Dispense</Text>
           </Flex>
         );
       case "PARTIALLY_DISPENSED":
         return (
           <Flex bg="#faf5ff" borderRadius="4px" px="6px" py="2px" display="inline-flex" align="center" gap="4px">
             <Box w="4px" h="4px" borderRadius="50%" bg="#a855f7" />
-            <Text fontSize="11px" fontWeight="500" color="#7e22ce">Partially Dispensed</Text>
+            <Text fontSize="13px" fontWeight="500" color="var(--hx-accent-ink)">Partially Dispensed</Text>
           </Flex>
         );
       case "REJECTED":
         return (
           <Flex bg="#fef2f2" borderRadius="4px" px="6px" py="2px" display="inline-flex" align="center" gap="4px">
             <Box w="4px" h="4px" borderRadius="50%" bg="#ef4444" />
-            <Text fontSize="11px" fontWeight="500" color="#dc2626">Rejected</Text>
+            <Text fontSize="13px" fontWeight="500" color="var(--hx-danger)">Rejected</Text>
           </Flex>
         );
       default:
         return (
           <Flex bg="#fffbeb" borderRadius="4px" px="6px" py="2px" display="inline-flex" align="center" gap="4px">
             <Box w="4px" h="4px" borderRadius="50%" bg="#f59e0b" />
-            <Text fontSize="11px" fontWeight="500" color="#b45309">Pending Review</Text>
+            <Text fontSize="13px" fontWeight="500" color="var(--hx-warning-ink)">Pending Review</Text>
           </Flex>
         );
     }
@@ -435,12 +436,12 @@ const PharmacyRequestManagement = () => {
               Ward & Department Indents
             </Heading>
             <Flex bg="#F0EEFE" borderRadius="6px" px="8px" py="2px" align="center" h="20px">
-              <Text fontSize="11px" fontWeight="600" color="#111111">
+              <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                 {requests.length} Indents
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#969696">
+          <Text fontSize="13px" color="var(--hx-muted)">
             Review, approve and dispense medicine requisitions from inpatient wards, ICU and Emergency
           </Text>
         </Box>
@@ -457,7 +458,7 @@ const PharmacyRequestManagement = () => {
               gap="6px"
             >
               <Box w="6px" h="6px" borderRadius="50%" bg="#15803d" />
-              <Text fontSize="11.5px" fontWeight="600" color="#15803d">
+              <Text fontSize="13px" fontWeight="600" color="var(--hxp-green-ink)">
                 {selectedStore.store_name}
               </Text>
             </Flex>
@@ -468,7 +469,7 @@ const PharmacyRequestManagement = () => {
               size="sm"
               h="32px"
               w="180px"
-              fontSize="12px"
+              fontSize="13px"
               borderRadius="6px"
               borderColor="#EFEFEF"
               bg="white"
@@ -491,9 +492,9 @@ const PharmacyRequestManagement = () => {
             h="32px"
             px="14px"
             borderRadius="6px"
-            fontSize="12px"
+            fontSize="13px"
             fontWeight="500"
-            leftIcon={<FaPlus fontSize="10px" />}
+            leftIcon={<FaPlus fontSize="13px" />}
             onClick={onCreateOpen}
             _hover={{ bg: "#262629" }}
             _active={{ bg: "#111111" }}
@@ -516,13 +517,13 @@ const PharmacyRequestManagement = () => {
         py="10px"
         flexWrap="wrap"
       >
-        <Text fontSize="12px" color="#b0b8c4" flexShrink={0}>⌕</Text>
+        <Text fontSize="13px" color="var(--hx-placeholder)" flexShrink={0}>⌕</Text>
         <Input
           placeholder="Search by indent #, department, or patient UMR..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           variant="unstyled"
-          fontSize="12.5px"
+          fontSize="14px"
           color="#161616"
           _placeholder={{ color: "#b0b8c4" }}
           flex="1"
@@ -536,8 +537,8 @@ const PharmacyRequestManagement = () => {
             h="16px"
             borderRadius="4px"
             bg="#EFEFEF"
-            color="#969696"
-            fontSize="10px"
+            color="#6B6B75"
+            fontSize="13px"
             fontWeight="700"
             display="flex"
             alignItems="center"
@@ -558,7 +559,7 @@ const PharmacyRequestManagement = () => {
         <Select
           size="sm"
           w="150px"
-          fontSize="12px"
+          fontSize="13px"
           borderRadius="6px"
           borderColor="#EFEFEF"
           value={statusFilter}
@@ -575,7 +576,7 @@ const PharmacyRequestManagement = () => {
         <Select
           size="sm"
           w="130px"
-          fontSize="12px"
+          fontSize="13px"
           borderRadius="6px"
           borderColor="#EFEFEF"
           value={priorityFilter}
@@ -588,7 +589,7 @@ const PharmacyRequestManagement = () => {
         </Select>
 
         <Box w="1px" h="20px" bg="#EFEFEF" flexShrink={0} />
-        <Text fontSize="11px" color="#969696" flexShrink={0} whiteSpace="nowrap">
+        <Text fontSize="13px" color="var(--hx-muted)" flexShrink={0} whiteSpace="nowrap">
           {filteredRequests.length} of {requests.length}
         </Text>
       </Flex>
@@ -599,28 +600,28 @@ const PharmacyRequestManagement = () => {
           <Table variant="simple" size="sm">
             <Thead>
               <Tr bg="#fafbfc">
-                <Th py="10px" pl="16px" fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
+                <Th py="10px" pl="16px" fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">
                   Indent #
                 </Th>
-                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
+                <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">
                   Department / Ward
                 </Th>
-                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
+                <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">
                   Priority
                 </Th>
-                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
+                <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">
                   Items Count
                 </Th>
-                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
+                <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">
                   Progress (Dispensed / Req)
                 </Th>
-                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
+                <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">
                   Status
                 </Th>
-                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
+                <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">
                   Created Date
                 </Th>
-                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF" textAlign="center" w="100px">
+                <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" textAlign="center" w="100px">
                   Actions
                 </Th>
               </Tr>
@@ -629,17 +630,17 @@ const PharmacyRequestManagement = () => {
               {filteredRequests.map((req) => (
                 <Tr key={req.request_id} _hover={{ bg: "#F1F1F1" }} transition="background 0.1s" borderBottom="1px solid #f0f2f5">
                   <Td py="10px" pl="16px">
-                    <Text fontSize="12.5px" fontWeight="600" color="#111111">
+                    <Text fontSize="14px" fontWeight="600" color="var(--hx-ink)">
                       {req.request_number}
                     </Text>
                   </Td>
 
                   <Td py="10px">
-                    <Text fontSize="12px" fontWeight="500" color="#161616">
+                    <Text fontSize="13px" fontWeight="500" color="var(--hx-ink)">
                       {req.department_name || `Dept #${req.requesting_department_id || "N/A"}`}
                     </Text>
                     {req.umr_no && (
-                      <Text fontSize="10.5px" color="#969696">
+                      <Text fontSize="13px" color="var(--hx-muted)">
                         Patient UMR: {req.umr_no}
                       </Text>
                     )}
@@ -649,12 +650,12 @@ const PharmacyRequestManagement = () => {
                     {getPriorityPill(req.priority)}
                   </Td>
 
-                  <Td py="10px" fontSize="12px" fontWeight="500" color="#161616">
+                  <Td py="10px" fontSize="13px" fontWeight="500" color="var(--hx-ink)">
                     {req.item_count || 1} items
                   </Td>
 
                   <Td py="10px">
-                    <Text fontSize="11.5px" fontWeight="600" color="#161616">
+                    <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                       {req.total_dispensed_qty || 0} / {req.total_requested_qty || 0} units
                     </Text>
                   </Td>
@@ -663,7 +664,7 @@ const PharmacyRequestManagement = () => {
                     {getStatusPill(req.status)}
                   </Td>
 
-                  <Td py="10px" fontSize="11.5px" color="#5f6b7a">
+                  <Td py="10px" fontSize="13px" color="var(--hx-ink-2)">
                     {new Date(req.created_at).toLocaleDateString()}
                   </Td>
 
@@ -671,13 +672,13 @@ const PharmacyRequestManagement = () => {
                     <HStack spacing="4px" justify="center">
                       <Tooltip label="Review Indent" hasArrow placement="top">
                         <IconButton
-                          icon={<FaEye fontSize="11px" />}
+                          icon={<FaEye fontSize="13px" />}
                           size="sm"
                           w="28px"
                           h="28px"
                           minW="28px"
                           variant="ghost"
-                          color="#969696"
+                          color="#6B6B75"
                           borderRadius="6px"
                           _hover={{ bg: "#F0EEFE", color: "#111111" }}
                           onClick={() => handleOpenDetails(req.request_id)}
@@ -688,7 +689,7 @@ const PharmacyRequestManagement = () => {
                       {(req.status === "APPROVED" || req.status === "PARTIALLY_DISPENSED") && (
                         <Tooltip label="Dispense Medicines" hasArrow placement="top">
                           <IconButton
-                            icon={<FaPills fontSize="11px" />}
+                            icon={<FaPills fontSize="13px" />}
                             size="sm"
                             w="28px"
                             h="28px"
@@ -715,7 +716,7 @@ const PharmacyRequestManagement = () => {
           <Heading fontSize="14px" fontWeight="600" color="#161616">
             No Ward Indents Found
           </Heading>
-          <Text fontSize="12px" color="#969696" mt="4px">
+          <Text fontSize="13px" color="var(--hx-muted)" mt="4px">
             Requisitions created by wards or departments will appear here.
           </Text>
         </Box>
@@ -732,11 +733,11 @@ const PharmacyRequestManagement = () => {
           <ModalBody py="16px" px="16px">
             <SimpleGrid columns={{ base: 1, md: 2 }} spacing="12px" mb="16px">
               <Box>
-                <Text fontSize="11px" fontWeight="600" color="#969696" mb="4px">Requesting Department *</Text>
+                <Text fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="4px">Requesting Department *</Text>
                 <Select
                   size="sm"
                   h="32px"
-                  fontSize="12px"
+                  fontSize="13px"
                   borderRadius="6px"
                   borderColor="#EFEFEF"
                   value={newRequestDept}
@@ -749,11 +750,11 @@ const PharmacyRequestManagement = () => {
               </Box>
 
               <Box>
-                <Text fontSize="11px" fontWeight="600" color="#969696" mb="4px">Fulfilling Store *</Text>
+                <Text fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="4px">Fulfilling Store *</Text>
                 <Select
                   size="sm"
                   h="32px"
-                  fontSize="12px"
+                  fontSize="13px"
                   borderRadius="6px"
                   borderColor="#EFEFEF"
                   value={newRequestStore}
@@ -766,11 +767,11 @@ const PharmacyRequestManagement = () => {
               </Box>
 
               <Box>
-                <Text fontSize="11px" fontWeight="600" color="#969696" mb="4px">Priority Level</Text>
+                <Text fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="4px">Priority Level</Text>
                 <Select
                   size="sm"
                   h="32px"
-                  fontSize="12px"
+                  fontSize="13px"
                   borderRadius="6px"
                   borderColor="#EFEFEF"
                   value={newRequestPriority}
@@ -783,11 +784,11 @@ const PharmacyRequestManagement = () => {
               </Box>
 
               <Box>
-                <Text fontSize="11px" fontWeight="600" color="#969696" mb="4px">Patient UMR (Optional)</Text>
+                <Text fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="4px">Patient UMR (Optional)</Text>
                 <Input
                   size="sm"
                   h="32px"
-                  fontSize="12px"
+                  fontSize="13px"
                   borderRadius="6px"
                   borderColor="#EFEFEF"
                   placeholder="e.g. UMR-2024-0012"
@@ -799,15 +800,15 @@ const PharmacyRequestManagement = () => {
 
             {/* Medicines List Search in Modal */}
             <Box mb="12px" p="12px" bg="#fafbfc" border="1px solid #EFEFEF" borderRadius="6px">
-              <Text fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" mb="8px">
+              <Text fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="8px">
                 Search & Add Medicines
               </Text>
 
               <Flex gap="8px" align="center" bg="white" border="1px solid #EFEFEF" borderRadius="6px" px="8px" py="4px" mb="8px">
-                <Text fontSize="11px" color="#b0b8c4">⌕</Text>
+                <Text fontSize="13px" color="var(--hx-placeholder)">⌕</Text>
                 <Input
                   variant="unstyled"
-                  fontSize="11.5px"
+                  fontSize="13px"
                   placeholder="Type medicine name or code..."
                   value={itemSearchTerm}
                   onChange={(e) => handleSearchStockItems(e.target.value)}
@@ -828,10 +829,10 @@ const PharmacyRequestManagement = () => {
                       onClick={() => handleAddItemToRequest(it)}
                     >
                       <Box>
-                        <Text fontSize="11.5px" fontWeight="600" color="#161616">{it.item_name}</Text>
-                        <Text fontSize="10.5px" color="#969696">Store Stock: {it.quantity}</Text>
+                        <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">{it.item_name}</Text>
+                        <Text fontSize="13px" color="var(--hx-muted)">Store Stock: {it.quantity}</Text>
                       </Box>
-                      <Button size="2xs" h="20px" bg="#111111" color="white" fontSize="10px">
+                      <Button size="2xs" h="20px" bg="var(--hx-accent)" color="white" fontSize="13px">
                         + Add
                       </Button>
                     </Flex>
@@ -843,15 +844,15 @@ const PharmacyRequestManagement = () => {
                 <Table size="sm" variant="simple" bg="white" border="1px solid #EFEFEF" borderRadius="6px">
                   <Thead bg="#fafbfc">
                     <Tr>
-                      <Th fontSize="10px" color="#969696">Medicine</Th>
-                      <Th fontSize="10px" color="#969696" w="100px">Req Qty</Th>
-                      <Th fontSize="10px" color="#969696" w="40px"></Th>
+                      <Th fontSize="13px" color="var(--hx-muted)">Medicine</Th>
+                      <Th fontSize="13px" color="var(--hx-muted)" w="100px">Req Qty</Th>
+                      <Th fontSize="13px" color="var(--hx-muted)" w="40px"></Th>
                     </Tr>
                   </Thead>
                   <Tbody>
                     {newRequestItems.map((it, idx) => (
                       <Tr key={it.item_id} borderBottom="1px solid #f0f2f5">
-                        <Td py="6px" fontSize="11.5px" fontWeight="500">{it.item_name}</Td>
+                        <Td py="6px" fontSize="13px" fontWeight="500">{it.item_name}</Td>
                         <Td py="6px">
                           <NumberInput
                             size="xs"
@@ -860,7 +861,7 @@ const PharmacyRequestManagement = () => {
                             value={it.requested_quantity}
                             onChange={(val) => handleUpdateItemQty(idx, val)}
                           >
-                            <NumberInputField textAlign="center" fontSize="11px" />
+                            <NumberInputField textAlign="center" fontSize="13px" />
                             <NumberInputStepper>
                               <NumberIncrementStepper />
                               <NumberDecrementStepper />
@@ -869,12 +870,12 @@ const PharmacyRequestManagement = () => {
                         </Td>
                         <Td py="6px">
                           <IconButton
-                            icon={<FaTrash fontSize="10px" />}
+                            icon={<FaTrash fontSize="13px" />}
                             size="xs"
                             w="22px"
                             h="22px"
                             variant="ghost"
-                            color="#dc2626"
+                            color="#B91C1C"
                             onClick={() => handleRemoveItem(idx)}
                             aria-label="Remove"
                           />
@@ -887,9 +888,9 @@ const PharmacyRequestManagement = () => {
             </Box>
 
             <Box>
-              <Text fontSize="11px" fontWeight="600" color="#969696" mb="4px">Clinical Remarks</Text>
+              <Text fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="4px">Clinical Remarks</Text>
               <Textarea
-                fontSize="12px"
+                fontSize="13px"
                 borderRadius="6px"
                 borderColor="#EFEFEF"
                 placeholder="Reason for requisition..."
@@ -900,7 +901,7 @@ const PharmacyRequestManagement = () => {
             </Box>
           </ModalBody>
           <ModalFooter py="12px" px="16px" borderTop="1px solid #EFEFEF">
-            <Button size="sm" h="30px" variant="ghost" fontSize="12px" mr="8px" onClick={onCreateClose}>
+            <Button size="sm" h="30px" variant="ghost" fontSize="13px" mr="8px" onClick={onCreateClose}>
               Cancel
             </Button>
             <Button
@@ -908,7 +909,7 @@ const PharmacyRequestManagement = () => {
               h="30px"
               bg="#111111"
               color="white"
-              fontSize="12px"
+              fontSize="13px"
               fontWeight="500"
               isLoading={createSubmitting}
               onClick={handleCreateSubmit}
@@ -931,36 +932,36 @@ const PharmacyRequestManagement = () => {
           <ModalBody py="16px" px="16px">
             {detailLoading || !selectedRequest ? (
               <Flex justify="center" align="center" py="32px">
-                <Text fontSize="12px" color="#969696">Loading details...</Text>
+                <Text fontSize="13px" color="var(--hx-muted)">Loading details...</Text>
               </Flex>
             ) : (
               <Box>
                 <SimpleGrid columns={4} spacing="10px" mb="14px" p="10px" bg="#fafbfc" borderRadius="6px" border="1px solid #EFEFEF">
                   <Box>
-                    <Text fontSize="10.5px" color="#969696">Department</Text>
-                    <Text fontSize="12px" fontWeight="600" color="#161616">{selectedRequest.department_name}</Text>
+                    <Text fontSize="13px" color="var(--hx-muted)">Department</Text>
+                    <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">{selectedRequest.department_name}</Text>
                   </Box>
                   <Box>
-                    <Text fontSize="10.5px" color="#969696">Priority</Text>
+                    <Text fontSize="13px" color="var(--hx-muted)">Priority</Text>
                     <Box mt="2px">{getPriorityPill(selectedRequest.priority)}</Box>
                   </Box>
                   <Box>
-                    <Text fontSize="10.5px" color="#969696">Target Store</Text>
-                    <Text fontSize="12px" fontWeight="600" color="#161616">{selectedRequest.store_name}</Text>
+                    <Text fontSize="13px" color="var(--hx-muted)">Target Store</Text>
+                    <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">{selectedRequest.store_name}</Text>
                   </Box>
                   <Box>
-                    <Text fontSize="10.5px" color="#969696">Status</Text>
+                    <Text fontSize="13px" color="var(--hx-muted)">Status</Text>
                     <Box mt="2px">{getStatusPill(selectedRequest.status)}</Box>
                   </Box>
                 </SimpleGrid>
 
                 {selectedRequest.request_notes && (
                   <Box mb="12px" p="8px 10px" bg="#F0EEFE" borderRadius="6px" border="1px solid #bfdbfe">
-                    <Text fontSize="11.5px" color="#1e40af">{selectedRequest.request_notes}</Text>
+                    <Text fontSize="13px" color="var(--hx-accent-ink)">{selectedRequest.request_notes}</Text>
                   </Box>
                 )}
 
-                <Text fontSize="11px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.05em" mb="8px">
+                <Text fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="8px">
                   Requested Medicines ({selectedRequest.items?.length || 0})
                 </Text>
 
@@ -968,23 +969,23 @@ const PharmacyRequestManagement = () => {
                   <Table size="sm" variant="simple">
                     <Thead bg="#fafbfc">
                       <Tr>
-                        <Th fontSize="10px" color="#969696" borderBottom="1px solid #EFEFEF">Medicine</Th>
-                        <Th fontSize="10px" color="#969696" borderBottom="1px solid #EFEFEF" isNumeric>Req Qty</Th>
-                        <Th fontSize="10px" color="#969696" borderBottom="1px solid #EFEFEF" isNumeric>Approved</Th>
-                        <Th fontSize="10px" color="#969696" borderBottom="1px solid #EFEFEF" isNumeric>Dispensed</Th>
-                        <Th fontSize="10px" color="#969696" borderBottom="1px solid #EFEFEF" isNumeric>Store Stock</Th>
+                        <Th fontSize="13px" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">Medicine</Th>
+                        <Th fontSize="13px" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" isNumeric>Req Qty</Th>
+                        <Th fontSize="13px" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" isNumeric>Approved</Th>
+                        <Th fontSize="13px" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" isNumeric>Dispensed</Th>
+                        <Th fontSize="13px" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" isNumeric>Store Stock</Th>
                       </Tr>
                     </Thead>
                     <Tbody>
                       {selectedRequest.items?.map((item) => (
                         <Tr key={item.id} borderBottom="1px solid #f0f2f5">
-                          <Td py="8px" fontSize="12px" fontWeight="500">{item.item_name}</Td>
-                          <Td py="8px" isNumeric fontSize="12px" fontWeight="600">{item.requested_quantity}</Td>
-                          <Td py="8px" isNumeric fontSize="12px" fontWeight="600" color="#111111">{item.approved_quantity}</Td>
-                          <Td py="8px" isNumeric fontSize="12px" fontWeight="600" color={item.dispensed_quantity >= item.requested_quantity ? "#15803d" : "#5f6b7a"}>
+                          <Td py="8px" fontSize="13px" fontWeight="500">{item.item_name}</Td>
+                          <Td py="8px" isNumeric fontSize="13px" fontWeight="600">{item.requested_quantity}</Td>
+                          <Td py="8px" isNumeric fontSize="13px" fontWeight="600" color="var(--hx-ink)">{item.approved_quantity}</Td>
+                          <Td py="8px" isNumeric fontSize="13px" fontWeight="600" color={item.dispensed_quantity >= item.requested_quantity ? "var(--hxp-green-ink)" : "var(--hx-ink-2)"}>
                             {item.dispensed_quantity}
                           </Td>
-                          <Td py="8px" isNumeric fontSize="12px" fontWeight="600" color={item.current_store_stock > 0 ? "#15803d" : "#dc2626"}>
+                          <Td py="8px" isNumeric fontSize="13px" fontWeight="600" color={item.current_store_stock > 0 ? "var(--hxp-green-ink)" : "var(--hx-danger)"}>
                             {item.current_store_stock}
                           </Td>
                         </Tr>
@@ -996,7 +997,7 @@ const PharmacyRequestManagement = () => {
             )}
           </ModalBody>
           <ModalFooter py="12px" px="16px" borderTop="1px solid #EFEFEF">
-            <Button size="sm" h="30px" variant="ghost" fontSize="12px" mr="8px" onClick={onDetailClose}>
+            <Button size="sm" h="30px" variant="ghost" fontSize="13px" mr="8px" onClick={onDetailClose}>
               Close
             </Button>
 
@@ -1005,10 +1006,10 @@ const PharmacyRequestManagement = () => {
                 <Button
                   size="sm"
                   h="30px"
-                  color="#dc2626"
+                  color="#B91C1C"
                   variant="outline"
                   borderColor="#fca5a5"
-                  fontSize="12px"
+                  fontSize="13px"
                   onClick={onRejectOpen}
                 >
                   Reject
@@ -1018,7 +1019,7 @@ const PharmacyRequestManagement = () => {
                   h="30px"
                   bg="#111111"
                   color="white"
-                  fontSize="12px"
+                  fontSize="13px"
                   fontWeight="500"
                   isLoading={actionSubmitting}
                   onClick={handleApproveRequest}
@@ -1035,9 +1036,9 @@ const PharmacyRequestManagement = () => {
                 h="30px"
                 bg="#111111"
                 color="white"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
-                leftIcon={<FaPills fontSize="10px" />}
+                leftIcon={<FaPills fontSize="13px" />}
                 onClick={() => {
                   onDetailClose();
                   handleProceedToDispense(selectedRequest);
@@ -1060,11 +1061,11 @@ const PharmacyRequestManagement = () => {
           </ModalHeader>
           <ModalCloseButton />
           <ModalBody py="16px" px="16px">
-            <Text fontSize="12px" fontWeight="500" color="#161616" mb="6px">
+            <Text fontSize="13px" fontWeight="500" color="var(--hx-ink)" mb="6px">
               Rejection Reason *
             </Text>
             <Textarea
-              fontSize="12px"
+              fontSize="13px"
               borderRadius="6px"
               borderColor="#EFEFEF"
               placeholder="e.g. Stock unavailable, Duplicate request..."
@@ -1074,15 +1075,15 @@ const PharmacyRequestManagement = () => {
             />
           </ModalBody>
           <ModalFooter py="12px" px="16px" borderTop="1px solid #EFEFEF">
-            <Button size="sm" h="30px" variant="ghost" fontSize="12px" mr="8px" onClick={onRejectClose}>
+            <Button size="sm" h="30px" variant="ghost" fontSize="13px" mr="8px" onClick={onRejectClose}>
               Cancel
             </Button>
             <Button
               size="sm"
               h="30px"
-              bg="#dc2626"
+              bg="#B91C1C"
               color="white"
-              fontSize="12px"
+              fontSize="13px"
               fontWeight="500"
               isLoading={actionSubmitting}
               onClick={handleRejectRequest}

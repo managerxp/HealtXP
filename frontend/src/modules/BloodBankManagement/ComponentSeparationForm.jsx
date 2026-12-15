@@ -43,7 +43,7 @@ const BloodComponentSeparationForm = () => {
     collection_id: "",
     separated_by: user?.id,
     separation_method: "",
-    separation_date: new Date().toISOString().split("T")[0],
+    separation_date: new Date().toLocaleDateString("en-CA"),
     remarks: "",
 
     // Blood Inventory Data (for components)
@@ -277,7 +277,7 @@ const BloodComponentSeparationForm = () => {
       collection_id: "",
       separated_by: user?.id,
       separation_method: "",
-      separation_date: new Date().toISOString().split("T")[0],
+      separation_date: new Date().toLocaleDateString("en-CA"),
       remarks: "",
       components: [
         {

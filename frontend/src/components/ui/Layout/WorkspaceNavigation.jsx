@@ -1,3 +1,5 @@
+import ThemeToggle from "../ThemeToggle";
+import { API_ORIGIN } from "../../../utils/apiOrigin";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
@@ -16,6 +18,9 @@ import {
   FlaskConical,
   HeartPulse,
   HelpCircle,
+  BookOpen,
+  PanelLeftClose,
+  PanelLeftOpen,
   Home,
   Landmark,
   LifeBuoy,
@@ -37,11 +42,11 @@ import {
 } from "lucide-react";
 import WorkspaceAccountMenu from "./WorkspaceAccountMenu";
 import { useAuth } from "../../../context/AuthContext";
-import healthxpLogo from "../../../assets/healthxp.png";
+import healthxpLogo from "../../../assets/logo/healthxp-mark-light.svg";
 
 const API_BASE =
   import.meta.env.VITE_API_URL ||
-  (import.meta.env.VITE_API_BASE_URL || "http://localhost:6100") + "/api";
+  (import.meta.env.VITE_API_BASE_URL || API_ORIGIN) + "/api";
 
 const moduleIcons = {
   Overview: Home,
@@ -112,6 +117,15 @@ export default function WorkspaceNavigation({ modules, home }) {
         pathname.startsWith(item.path.slice(0, item.path.indexOf("/:")) + "/"))
   );
 
+  // names beside the icons: on by default where there is room, and remembered per browser
+  const [expanded, setExpanded] = useState(() => {
+    const saved = localStorage.getItem("hx_nav");
+    return saved ? saved === "expanded" : window.innerWidth >= 1100;
+  });
+  const toggleExpanded = () => setExpanded((value) => {
+    localStorage.setItem("hx_nav", value ? "collapsed" : "expanded");
+    return !value;
+  });
   const [openModule, setOpenModule] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [searchFocused, setSearchFocused] = useState(false);
@@ -273,9 +287,16 @@ export default function WorkspaceNavigation({ modules, home }) {
 
   return (
     <>
-      <aside className="ws-rail" aria-label="Workspace navigation">
-        <Link className="ws-rail-brand" to={home} aria-label="HealthXP home">
-          <img src={healthxpLogo} alt="HealthXP" />
+      <aside className={`ws-rail${expanded ? " is-expanded" : ""}`} aria-label="Workspace navigation">
+        <Link className="ws-rail-brand" to={home} aria-label={`${user?.hospital_name || "HealthXP"} home`} title={user?.hospital_name || "HealthXP"}>
+          <img src={user?.hospital_logo || healthxpLogo} alt={user?.hospital_name || "HealthXP"}
+            onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = healthxpLogo; }} />
+          {expanded && (
+            <span className="ws-rail-name">
+              {user?.hospital_name || "HealthXP"}
+              {user?.hospital_name && <small>HealthXP</small>}
+            </span>
+          )}
         </Link>
 
         <nav className="ws-rail-items" aria-label="Modules">
@@ -316,6 +337,18 @@ export default function WorkspaceNavigation({ modules, home }) {
         </nav>
 
         <div className="ws-rail-footer">
+          <button
+            type="button"
+            className="ws-rail-item"
+            title={expanded ? "Minimise sidebar" : "Expand sidebar"}
+            aria-label={expanded ? "Minimise sidebar" : "Expand sidebar"}
+            aria-expanded={expanded}
+            onClick={toggleExpanded}
+          >
+            {expanded ? <PanelLeftClose size={18} strokeWidth={1.8} /> : <PanelLeftOpen size={18} strokeWidth={1.8} />}
+            <span className="ws-rail-tooltip">{expanded ? "Minimise" : "Expand"}</span>
+          </button>
+          <ThemeToggle className="ws-rail-item" showLabel />
           {settingsModule && (
             <button
               type="button"
@@ -328,6 +361,17 @@ export default function WorkspaceNavigation({ modules, home }) {
               <span className="ws-rail-tooltip">Settings & Masters</span>
             </button>
           )}
+          <a
+            className="ws-rail-item"
+            href={`${API_ORIGIN}/uploads/manual/index.html`}
+            target="_blank"
+            rel="noopener"
+            title="User manual"
+            aria-label="User manual"
+          >
+            <BookOpen size={18} strokeWidth={1.8} />
+            <span className="ws-rail-tooltip">User manual</span>
+          </a>
           <button
             type="button"
             className="ws-rail-item"
@@ -412,13 +456,13 @@ export default function WorkspaceNavigation({ modules, home }) {
           <div style={{ padding: "12px 6px", fontSize: "12.5px", color: "#5C5C66", display: "grid", gap: "10px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span>Global search</span>
-              <kbd style={{ padding: "3px 8px", borderRadius: "8px", background: "#F7F7F9", border: "1px solid #E5E5E5", fontSize: "11px", fontWeight: 700 }}>Ctrl + K</kbd>
+              <kbd style={{ padding: "3px 8px", borderRadius: "8px", background: "#F7F7F9", border: "1px solid #E5E5E5", fontSize: "12px", fontWeight: 700 }}>Ctrl + K</kbd>
             </div>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span>Close menus</span>
-              <kbd style={{ padding: "3px 8px", borderRadius: "8px", background: "#F7F7F9", border: "1px solid #E5E5E5", fontSize: "11px", fontWeight: 700 }}>Esc</kbd>
+              <kbd style={{ padding: "3px 8px", borderRadius: "8px", background: "#F7F7F9", border: "1px solid #E5E5E5", fontSize: "12px", fontWeight: 700 }}>Esc</kbd>
             </div>
-            <p style={{ margin: "4px 0 0", color: "#969696", lineHeight: 1.45 }}>
+            <p style={{ margin: "4px 0 0", color: "#6B6B75", lineHeight: 1.45 }}>
               Click any icon on the dark left rail to switch modules or browse sub-pages.
             </p>
           </div>
@@ -428,7 +472,7 @@ export default function WorkspaceNavigation({ modules, home }) {
       <header className="ws-topbar">
         <div className="ws-topbar-left">
           <div className="ws-global-search">
-            <Search size={17} color="#969696" strokeWidth={2} />
+            <Search size={17} color="#6B6B75" strokeWidth={2} />
             <input
               ref={searchInputRef}
               type="search"
@@ -439,7 +483,7 @@ export default function WorkspaceNavigation({ modules, home }) {
               onBlur={() => setTimeout(() => setSearchFocused(false), 180)}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
-            <span className="ws-search-kbd">⌘K</span>
+            <span className="ws-search-kbd">{/Mac|iP(hone|ad)/.test(navigator.platform) ? "⌘K" : "Ctrl K"}</span>
 
             {searchFocused && searchTerm.trim() !== "" && (
               <div className="ws-search-dropdown" role="listbox">
@@ -542,7 +586,7 @@ export default function WorkspaceNavigation({ modules, home }) {
                   </div>
                 ) : (
                   <div className="ws-notif-empty">
-                    <Sparkles size={18} color="#969696" />
+                    <Sparkles size={18} color="#6B6B75" />
                     <p>No new notifications right now.</p>
                   </div>
                 )}

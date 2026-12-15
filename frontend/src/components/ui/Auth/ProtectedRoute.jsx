@@ -2,7 +2,7 @@ import { useAuth } from '../../../context/AuthContext';
 import { Navigate, useLocation } from 'react-router-dom';
 import { Spinner, Flex, Text } from '@chakra-ui/react';
 
-const ProtectedRoute = ({ children, allowWithoutSubscription = false }) => {
+const ProtectedRoute = ({ children, allowWithoutSubscription = false, superAdminOnly = false }) => {
   const { user, isAuthenticated, loading } = useAuth();
   const location = useLocation();
 
@@ -44,6 +44,8 @@ const ProtectedRoute = ({ children, allowWithoutSubscription = false }) => {
   ) {
     return <Navigate to="/select-plan" replace />;
   }
+
+  if (superAdminOnly && !isSuperAdmin) return <Navigate to="/dashboard" replace />;
 
   return children;
 };

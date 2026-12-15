@@ -219,7 +219,7 @@ const TaxModal = ({
                   maxLength={30}
                 />
                 <FormErrorMessage>{errors.tax_code}</FormErrorMessage>
-                <Badge colorScheme="blue" mt={1} fontSize="xs">
+                <Badge colorScheme="blue" mt={1} fontSize="sm">
                   Must be unique
                 </Badge>
               </FormControl>

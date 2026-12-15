@@ -107,7 +107,7 @@ const BooksAndLedgers = () => {
         hospital_id: hospitalId,
         entry_id: tx.entry_id,
         is_reconciled: newState,
-        reconciled_date: new Date().toISOString().split("T")[0],
+        reconciled_date: new Date().toLocaleDateString("en-CA"),
         bank_statement_ref: ref,
       });
       if (res.success) {
@@ -142,10 +142,10 @@ const BooksAndLedgers = () => {
         subtitle="Inspect full transaction histories, running balances, cash inflows/outflows, and bank reconciliation"
         actions={
           <HStack spacing="8px">
-            <Button size="sm" h="32px" px="12px" borderRadius="6px" fontSize="12px" fontWeight="500" variant="outline" borderColor="#EFEFEF" bg="white" color="#161616" _hover={{ bg: "#f5f7fa" }} leftIcon={<FiDownload size={12} />} onClick={handleExport}>
+            <Button size="sm" h="32px" px="12px" borderRadius="6px" fontSize="13px" fontWeight="500" variant="outline" borderColor="var(--hx-line-soft)" bg="white" color="var(--hx-ink)" _hover={{ bg: "var(--hx-surface-2)" }} leftIcon={<FiDownload size={12} />} onClick={handleExport}>
               Export CSV
             </Button>
-            <Button size="sm" h="32px" px="12px" borderRadius="6px" fontSize="12px" fontWeight="500" variant="outline" borderColor="#EFEFEF" bg="white" color="#161616" _hover={{ bg: "#f5f7fa" }} leftIcon={<FiPrinter size={12} />} onClick={() => window.print()}>
+            <Button size="sm" h="32px" px="12px" borderRadius="6px" fontSize="13px" fontWeight="500" variant="outline" borderColor="var(--hx-line-soft)" bg="white" color="var(--hx-ink)" _hover={{ bg: "var(--hx-surface-2)" }} leftIcon={<FiPrinter size={12} />} onClick={() => window.print()}>
               Print Book
             </Button>
           </HStack>
@@ -154,13 +154,13 @@ const BooksAndLedgers = () => {
 
       <Tabs index={tabIndex} onChange={(idx) => setTabIndex(idx)} variant="line" colorScheme="blue">
         <TabList borderBottom="1px solid #EFEFEF" mb="16px">
-          <Tab fontSize="12.5px" fontWeight="500" color="#5f6b7a" _selected={{ color: "#111111", borderColor: "#111111", fontWeight: "600" }}>
+          <Tab fontSize="14px" fontWeight="500" color="var(--hx-ink-2)" _selected={{ color: "var(--hx-ink)", borderColor: "var(--hx-accent)", fontWeight: "600" }}>
             <FiBookOpen style={{ marginRight: 6 }} /> Account Ledger
           </Tab>
-          <Tab fontSize="12.5px" fontWeight="500" color="#5f6b7a" _selected={{ color: "#111111", borderColor: "#111111", fontWeight: "600" }}>
+          <Tab fontSize="14px" fontWeight="500" color="var(--hx-ink-2)" _selected={{ color: "var(--hx-ink)", borderColor: "var(--hx-accent)", fontWeight: "600" }}>
             <FiDollarSign style={{ marginRight: 6 }} /> Cash Book
           </Tab>
-          <Tab fontSize="12.5px" fontWeight="500" color="#5f6b7a" _selected={{ color: "#111111", borderColor: "#111111", fontWeight: "600" }}>
+          <Tab fontSize="14px" fontWeight="500" color="var(--hx-ink-2)" _selected={{ color: "var(--hx-ink)", borderColor: "var(--hx-accent)", fontWeight: "600" }}>
             <FiCreditCard style={{ marginRight: 6 }} /> Bank Book & Reconciliation
           </Tab>
         </TabList>
@@ -179,7 +179,7 @@ const BooksAndLedgers = () => {
       >
         {tabIndex === 0 && (
           <FormControl w="280px">
-            <FormLabel fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase">Select Account Ledger</FormLabel>
+            <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)">Select Account Ledger</FormLabel>
             <Select size="sm" borderRadius="6px" borderColor="#EFEFEF" value={selectedLedgerId} onChange={(e) => setSelectedLedgerId(e.target.value)}>
               {ledgers.map((l) => (
                 <option key={l.ledger_id} value={l.ledger_id}>
@@ -192,7 +192,7 @@ const BooksAndLedgers = () => {
 
         {tabIndex === 2 && (
           <FormControl w="280px">
-            <FormLabel fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase">Select Bank Account</FormLabel>
+            <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)">Select Bank Account</FormLabel>
             <Select size="sm" borderRadius="6px" borderColor="#EFEFEF" placeholder={bankAccounts.length === 0 ? "No Bank Accounts Configured" : "Select Bank"} value={selectedBankLedgerId} onChange={(e) => setSelectedBankLedgerId(e.target.value)}>
               {bankAccounts.map((b) => (
                 <option key={b.bank_account_id} value={b.ledger_id}>
@@ -204,14 +204,14 @@ const BooksAndLedgers = () => {
         )}
 
         <FormControl w="150px">
-          <FormLabel fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase">From Date</FormLabel>
+          <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)">From Date</FormLabel>
           <Input size="sm" borderRadius="6px" borderColor="#EFEFEF" type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
         </FormControl>
         <FormControl w="150px">
-          <FormLabel fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase">To Date</FormLabel>
+          <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)">To Date</FormLabel>
           <Input size="sm" borderRadius="6px" borderColor="#EFEFEF" type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} />
         </FormControl>
-        <Button size="sm" h="32px" px="14px" borderRadius="6px" fontSize="12px" fontWeight="500" bg="#111111" color="white" _hover={{ bg: "#262629" }} onClick={() => fetchStatement(tabIndex)}>
+        <Button size="sm" h="32px" px="14px" borderRadius="6px" fontSize="13px" fontWeight="500" bg="var(--hx-accent)" color="white" _hover={{ bg: "var(--hx-accent-hover)" }} onClick={() => fetchStatement(tabIndex)}>
           View Statement
         </Button>
       </Flex>
@@ -236,32 +236,32 @@ const BooksAndLedgers = () => {
             align="center"
           >
             <Box>
-              <Text fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase">Ledger Account</Text>
+              <Text fontSize="13px" fontWeight="600" color="var(--hx-muted)">Ledger Account</Text>
               <Text fontSize="14px" fontWeight="600" color="#161616">
                 {statement.ledger?.ledger_name}{" "}
-                <Text as="span" fontSize="11.5px" color="#969696" fontWeight="400">
+                <Text as="span" fontSize="13px" color="var(--hx-muted)" fontWeight="400">
                   ({statement.ledger?.group_name})
                 </Text>
               </Text>
             </Box>
             <HStack spacing="24px">
               <Box textAlign="right">
-                <Text fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase">Opening Bal</Text>
+                <Text fontSize="13px" fontWeight="600" color="var(--hx-muted)">Opening Bal</Text>
                 <Text fontSize="13px" fontWeight="600" color="#161616">
                   {formatINR(statement.opening_balance)} {statement.opening_balance_type}
                 </Text>
               </Box>
               <Box textAlign="right">
-                <Text fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase">Total Debit</Text>
+                <Text fontSize="13px" fontWeight="600" color="var(--hx-muted)">Total Debit</Text>
                 <Text fontSize="13px" fontWeight="600" color="#166534">{formatINR(statement.total_debit)}</Text>
               </Box>
               <Box textAlign="right">
-                <Text fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase">Total Credit</Text>
-                <Text fontSize="13px" fontWeight="600" color="#dc2626">{formatINR(statement.total_credit)}</Text>
+                <Text fontSize="13px" fontWeight="600" color="var(--hx-muted)">Total Credit</Text>
+                <Text fontSize="13px" fontWeight="600" color="#B91C1C">{formatINR(statement.total_credit)}</Text>
               </Box>
               <Box textAlign="right" bg="#F0EEFE" px="10px" py="4px" borderRadius="6px">
-                <Text fontSize="10px" fontWeight="600" color="#111111" textTransform="uppercase">Closing Bal</Text>
-                <Text fontSize="13.5px" fontWeight="700" color="#111111">
+                <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">Closing Bal</Text>
+                <Text fontSize="14px" fontWeight="700" color="var(--hx-ink)">
                   {formatINR(statement.closing_balance)} {statement.closing_balance_type}
                 </Text>
               </Box>
@@ -284,10 +284,10 @@ const BooksAndLedgers = () => {
               </Thead>
               <Tbody>
                 <Tr bg="#fafbfc" borderBottom="1px solid #f0f2f5">
-                  <Td py="9px" pl="16px" fontSize="12px" color="#969696">—</Td>
-                  <Td py="9px" fontSize="12px" fontWeight="600" fontStyle="italic" color="#5f6b7a">Opening Balance b/f</Td>
+                  <Td py="9px" pl="16px" fontSize="13px" color="var(--hx-muted)">—</Td>
+                  <Td py="9px" fontSize="13px" fontWeight="600" fontStyle="italic" color="var(--hx-ink-2)">Opening Balance b/f</Td>
                   <Td colSpan={4}></Td>
-                  <Td py="9px" pr={tabIndex === 2 ? "12px" : "16px"} isNumeric fontSize="12px" fontWeight="600" color="#161616">
+                  <Td py="9px" pr={tabIndex === 2 ? "12px" : "16px"} isNumeric fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                     {formatINR(statement.opening_balance)} {statement.opening_balance_type}
                   </Td>
                   {tabIndex === 2 && <Td></Td>}
@@ -295,40 +295,40 @@ const BooksAndLedgers = () => {
 
                 {(statement.transactions || []).length === 0 ? (
                   <Tr>
-                    <Td colSpan={tabIndex === 2 ? 8 : 7} textAlign="center" py="36px" color="#969696" fontSize="12px">
+                    <Td colSpan={tabIndex === 2 ? 8 : 7} textAlign="center" py="36px" color="var(--hx-muted)" fontSize="13px">
                       No transactions posted in this period.
                     </Td>
                   </Tr>
                 ) : (
                   statement.transactions.map((tx) => (
                     <Tr key={tx.entry_id} _hover={{ bg: "#F1F1F1" }} borderBottom="1px solid #f0f2f5">
-                      <Td py="10px" pl="16px" fontSize="12px" color="#5f6b7a">
+                      <Td py="10px" pl="16px" fontSize="13px" color="var(--hx-ink-2)">
                         {new Date(tx.voucher_date).toLocaleDateString("en-IN")}
                       </Td>
                       <Td py="10px">
-                        <Text fontSize="12.5px" fontWeight="500" color="#161616">{tx.particulars || "Contra / Journal Entry"}</Text>
-                        <Text fontSize="11px" color="#969696" noOfLines={1}>{tx.line_narration || tx.narration}</Text>
+                        <Text fontSize="14px" fontWeight="500" color="var(--hx-ink)">{tx.particulars || "Contra / Journal Entry"}</Text>
+                        <Text fontSize="13px" color="var(--hx-muted)" noOfLines={1}>{tx.line_narration || tx.narration}</Text>
                       </Td>
                       <Td py="10px">
                         <StatusPill label={tx.voucher_type} tone="purple" showDot={false} />
                       </Td>
-                      <Td py="10px" fontSize="12px" fontWeight="500" color="#111111">
+                      <Td py="10px" fontSize="13px" fontWeight="500" color="var(--hx-ink)">
                         {tx.voucher_number}
                       </Td>
-                      <Td py="10px" isNumeric fontSize="12px" color="#166534" fontWeight={tx.debit > 0 ? "600" : "400"}>
+                      <Td py="10px" isNumeric fontSize="13px" color="var(--hxp-green-ink)" fontWeight={tx.debit > 0 ? "600" : "400"}>
                         {tx.debit > 0 ? formatINR(tx.debit) : ""}
                       </Td>
-                      <Td py="10px" isNumeric fontSize="12px" color="#dc2626" fontWeight={tx.credit > 0 ? "600" : "400"}>
+                      <Td py="10px" isNumeric fontSize="13px" color="var(--hx-danger)" fontWeight={tx.credit > 0 ? "600" : "400"}>
                         {tx.credit > 0 ? formatINR(tx.credit) : ""}
                       </Td>
-                      <Td py="10px" pr={tabIndex === 2 ? "12px" : "16px"} isNumeric fontSize="12.5px" fontWeight="600" color="#161616">
+                      <Td py="10px" pr={tabIndex === 2 ? "12px" : "16px"} isNumeric fontSize="14px" fontWeight="600" color="var(--hx-ink)">
                         {formatINR(tx.running_balance)} {tx.running_balance_type}
                       </Td>
                       {tabIndex === 2 && (
                         <Td py="10px" pr="16px" textAlign="center">
                           <Checkbox isChecked={Boolean(tx.is_reconciled)} onChange={() => handleToggleReconcile(tx)} colorScheme="teal" />
                           {tx.bank_statement_ref && (
-                            <Text fontSize="9.5px" color="#166534">{tx.bank_statement_ref}</Text>
+                            <Text fontSize="13px" color="var(--hxp-green-ink)">{tx.bank_statement_ref}</Text>
                           )}
                         </Td>
                       )}

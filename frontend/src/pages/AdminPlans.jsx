@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../utils/apiOrigin';
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Badge,
@@ -46,7 +47,7 @@ import {
 
 const API_BASE =
   import.meta.env.VITE_API_URL ||
-  (import.meta.env.VITE_API_BASE_URL || "http://localhost:6100") + "/api";
+  (import.meta.env.VITE_API_BASE_URL || API_ORIGIN) + "/api";
 
 const emptyPlanForm = {
   plan_name: "",
@@ -310,7 +311,7 @@ export default function AdminPlans() {
           <Text fontWeight="600" color="#161616" fontSize="13px">
             {s.hospital_name}
           </Text>
-          <Text fontSize="11.5px" color="#969696">
+          <Text fontSize="13px" color="var(--hx-muted)">
             {s.hospital_email}
           </Text>
         </Box>
@@ -325,7 +326,7 @@ export default function AdminPlans() {
             {s.plan_name}
           </Text>
           {s.is_free_trial && (
-            <Badge colorScheme="green" borderRadius="full" fontSize="10px" px={2}>
+            <Badge colorScheme="green" borderRadius="full" fontSize="13px" px={2}>
               Trial
             </Badge>
           )}
@@ -460,7 +461,7 @@ export default function AdminPlans() {
                 <Box
                   key={plan.plan_id}
                   p="20px"
-                  borderRadius="20px"
+                  borderRadius="12px"
                   border="1px solid #EFEFEF"
                   bg={plan.is_free_trial ? "#F6FCF5" : "#FFFFFF"}
                   display="flex"
@@ -476,13 +477,13 @@ export default function AdminPlans() {
                             {plan.plan_name}
                           </Text>
                           {plan.is_free_trial && (
-                            <Badge colorScheme="green" borderRadius="full" px={2} fontSize="10px">
+                            <Badge colorScheme="green" borderRadius="full" px={2} fontSize="13px">
                               14-Day Trial
                             </Badge>
                           )}
                         </HStack>
-                        <Text fontSize="11px" color="#969696" mt={0.5}>
-                          Code: {plan.plan_code} · {plan.active_subscribers || 0} active
+                        <Text fontSize="13px" color="var(--hx-muted)" mt={0.5}>
+                          Code: {plan.plan_code}, {plan.active_subscribers || 0} active
                         </Text>
                       </Box>
                       <StatusBadge
@@ -497,13 +498,13 @@ export default function AdminPlans() {
                           ? "Free"
                           : `${plan.currency || "INR"} ${Number(plan.price).toLocaleString()}`}
                       </Text>
-                      <Text fontSize="12.5px" color="#969696" fontWeight="500">
+                      <Text fontSize="14px" color="var(--hx-muted)" fontWeight="500">
                         / {plan.duration_days} days
                       </Text>
                     </Flex>
 
                     {plan.description && (
-                      <Text fontSize="12.5px" color="#5F6B7A" mb={3}>
+                      <Text fontSize="14px" color="var(--hx-ink-2)" mb={3}>
                         {plan.description}
                       </Text>
                     )}
@@ -515,7 +516,7 @@ export default function AdminPlans() {
                             <Box mt="3px" color="#166534">
                               <Check size={13} />
                             </Box>
-                            <Text fontSize="12px" color="#161616">
+                            <Text fontSize="13px" color="var(--hx-ink)">
                               {feat}
                             </Text>
                           </HStack>
@@ -537,7 +538,7 @@ export default function AdminPlans() {
                         onChange={() => handleTogglePlan(plan)}
                         colorScheme="green"
                       />
-                      <Text fontSize="11.5px" color="#5F6B7A">
+                      <Text fontSize="13px" color="var(--hx-ink-2)">
                         {plan.is_active ? "Enabled" : "Disabled"}
                       </Text>
                     </HStack>
@@ -584,8 +585,8 @@ export default function AdminPlans() {
 
       {/* Create / Edit Plan Modal */}
       <Modal isOpen={isOpen} onClose={onClose} size="lg" isCentered>
-        <ModalOverlay backdropFilter="blur(4px)" bg="blackAlpha.400" />
-        <ModalContent borderRadius="22px" bg="white">
+        <ModalOverlay bg="blackAlpha.400" />
+        <ModalContent borderRadius="12px" bg="white">
           <ModalHeader borderBottom="1px solid #EFEFEF" pb={4}>
             <Text fontSize="17px" fontWeight="700" color="#161616">
               {editingPlan ? `Edit Plan: ${editingPlan.plan_name}` : "Create Subscription Plan"}
@@ -596,7 +597,7 @@ export default function AdminPlans() {
             <VStack spacing={4}>
               <SimpleGrid columns={2} spacing={3} w="100%">
                 <FormControl isRequired>
-                  <FormLabel fontSize="12px" fontWeight="600">
+                  <FormLabel fontSize="13px" fontWeight="600">
                     Plan Name
                   </FormLabel>
                   <Input
@@ -610,7 +611,7 @@ export default function AdminPlans() {
                 </FormControl>
 
                 <FormControl>
-                  <FormLabel fontSize="12px" fontWeight="600">
+                  <FormLabel fontSize="13px" fontWeight="600">
                     Plan Code
                   </FormLabel>
                   <Input
@@ -626,7 +627,7 @@ export default function AdminPlans() {
 
               <SimpleGrid columns={3} spacing={3} w="100%">
                 <FormControl isRequired>
-                  <FormLabel fontSize="12px" fontWeight="600">
+                  <FormLabel fontSize="13px" fontWeight="600">
                     Price
                   </FormLabel>
                   <Input
@@ -640,7 +641,7 @@ export default function AdminPlans() {
                 </FormControl>
 
                 <FormControl>
-                  <FormLabel fontSize="12px" fontWeight="600">
+                  <FormLabel fontSize="13px" fontWeight="600">
                     Currency
                   </FormLabel>
                   <Select
@@ -658,7 +659,7 @@ export default function AdminPlans() {
                 </FormControl>
 
                 <FormControl isRequired>
-                  <FormLabel fontSize="12px" fontWeight="600">
+                  <FormLabel fontSize="13px" fontWeight="600">
                     Duration (Days)
                   </FormLabel>
                   <Input
@@ -674,7 +675,7 @@ export default function AdminPlans() {
               </SimpleGrid>
 
               <FormControl>
-                <FormLabel fontSize="12px" fontWeight="600">
+                <FormLabel fontSize="13px" fontWeight="600">
                   Description
                 </FormLabel>
                 <Input
@@ -688,7 +689,7 @@ export default function AdminPlans() {
               </FormControl>
 
               <FormControl>
-                <FormLabel fontSize="12px" fontWeight="600">
+                <FormLabel fontSize="13px" fontWeight="600">
                   Features (One per line)
                 </FormLabel>
                 <Textarea
@@ -716,7 +717,7 @@ export default function AdminPlans() {
                     }
                     colorScheme="green"
                   />
-                  <Text fontSize="12.5px" fontWeight="600" color="#161616">
+                  <Text fontSize="14px" fontWeight="600" color="var(--hx-ink)">
                     One-Time Free Trial Plan
                   </Text>
                 </HStack>
@@ -729,7 +730,7 @@ export default function AdminPlans() {
                     }
                     colorScheme="purple"
                   />
-                  <Text fontSize="12.5px" fontWeight="600" color="#161616">
+                  <Text fontSize="14px" fontWeight="600" color="var(--hx-ink)">
                     Active
                   </Text>
                 </HStack>

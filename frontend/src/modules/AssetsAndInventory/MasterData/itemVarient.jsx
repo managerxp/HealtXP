@@ -518,7 +518,7 @@ const ItemVariantPage = () => {
     bg: "#fafbfc",
     border: "1px solid #EFEFEF",
     borderRadius: "6px",
-    fontSize: "12.5px",
+    fontSize: "14px",
     color: "#161616",
     h: "36px",
     _hover: { borderColor: "#d0d5dd" },
@@ -559,12 +559,12 @@ const ItemVariantPage = () => {
               align="center"
               h="20px"
             >
-              <Text fontSize="11px" fontWeight="600" color="#111111">
+              <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                 {metrics.totalVariants} Variants
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#969696">
+          <Text fontSize="13px" color="var(--hx-muted)">
             Configure packaging specifications, pack sizes, and SKU codes categorized by Item Master
           </Text>
         </Box>
@@ -577,9 +577,9 @@ const ItemVariantPage = () => {
             variant="outline"
             borderColor="#d0d5dd"
             color="#5f6b7a"
-            fontSize="12px"
+            fontSize="13px"
             fontWeight="500"
-            leftIcon={<FaRedo fontSize="10px" />}
+            leftIcon={<FaRedo fontSize="13px" />}
             onClick={() => {
               loadMetadata();
               fetchVariants();
@@ -596,9 +596,9 @@ const ItemVariantPage = () => {
             h="32px"
             px="14px"
             borderRadius="6px"
-            fontSize="12px"
+            fontSize="13px"
             fontWeight="500"
-            leftIcon={<FaPlus fontSize="10px" />}
+            leftIcon={<FaPlus fontSize="13px" />}
             _hover={{ bg: "#262629" }}
             _active={{ bg: "#111111" }}
             transition="background 0.1s"
@@ -635,7 +635,7 @@ const ItemVariantPage = () => {
               icon={<FaBoxes fontSize="13px" />}
             />
             <Box minW="0">
-              <Text fontSize="11px" color="#969696" fontWeight="500">
+              <Text fontSize="13px" color="var(--hx-muted)" fontWeight="500">
                 Total Variants
               </Text>
               <Text fontSize="18px" fontWeight="700" color="#161616" lineHeight="1.2">
@@ -661,12 +661,12 @@ const ItemVariantPage = () => {
               icon={<FaCube fontSize="13px" />}
             />
             <Box minW="0">
-              <Text fontSize="11px" color="#969696" fontWeight="500">
+              <Text fontSize="13px" color="var(--hx-muted)" fontWeight="500">
                 Items with Variants
               </Text>
               <Text fontSize="18px" fontWeight="700" color="#161616" lineHeight="1.2">
                 {metrics.itemsWithVariants}{" "}
-                <Text as="span" fontSize="11px" color="#94a3b8" fontWeight="400">
+                <Text as="span" fontSize="13px" color="var(--hx-muted)" fontWeight="400">
                   / {metrics.totalItemsAvailable} items
                 </Text>
               </Text>
@@ -686,16 +686,16 @@ const ItemVariantPage = () => {
             <Avatar
               size="sm"
               bg="#fef3c7"
-              color="#d97706"
+              color="#92400E"
               icon={<FaBoxOpen fontSize="13px" />}
             />
             <Box minW="0">
-              <Text fontSize="11px" color="#969696" fontWeight="500">
+              <Text fontSize="13px" color="var(--hx-muted)" fontWeight="500">
                 Avg. Pack Size
               </Text>
               <Text fontSize="18px" fontWeight="700" color="#161616" lineHeight="1.2">
                 {metrics.avgPackSize}{" "}
-                <Text as="span" fontSize="11px" color="#94a3b8" fontWeight="400">
+                <Text as="span" fontSize="13px" color="var(--hx-muted)" fontWeight="400">
                   units/pack
                 </Text>
               </Text>
@@ -719,7 +719,7 @@ const ItemVariantPage = () => {
               icon={<FaLayerGroup fontSize="13px" />}
             />
             <Box minW="0">
-              <Text fontSize="11px" color="#969696" fontWeight="500">
+              <Text fontSize="13px" color="var(--hx-muted)" fontWeight="500">
                 Categories
               </Text>
               <Text fontSize="18px" fontWeight="700" color="#161616" lineHeight="1.2">
@@ -748,8 +748,8 @@ const ItemVariantPage = () => {
           <Flex gap="10px" wrap="wrap" flex="1" align="center">
             {/* 1. Category Filter */}
             <Flex align="center" gap="6px" minW={{ base: "100%", sm: "180px" }}>
-              <Icon as={FaFilter} fontSize="11px" color="#969696" />
-              <Text fontSize="11px" fontWeight="600" color="#5f6b7a" whiteSpace="nowrap">
+              <Icon as={FaFilter} fontSize="13px" color="var(--hx-muted)" />
+              <Text fontSize="13px" fontWeight="600" color="var(--hx-ink-2)" whiteSpace="nowrap">
                 Category:
               </Text>
               <Select
@@ -763,7 +763,7 @@ const ItemVariantPage = () => {
                 }}
                 borderRadius="6px"
                 borderColor="#EFEFEF"
-                fontSize="11.5px"
+                fontSize="13px"
                 color="#161616"
                 fontWeight="500"
                 bg="#fafbfc"
@@ -780,7 +780,7 @@ const ItemVariantPage = () => {
 
             {/* 2. Subcategory Filter (Dependent on Category) */}
             <Flex align="center" gap="6px" minW={{ base: "100%", sm: "200px" }}>
-              <Text fontSize="11px" fontWeight="600" color="#5f6b7a" whiteSpace="nowrap">
+              <Text fontSize="13px" fontWeight="600" color="var(--hx-ink-2)" whiteSpace="nowrap">
                 Subcategory:
               </Text>
               <Select
@@ -793,7 +793,7 @@ const ItemVariantPage = () => {
                 }}
                 borderRadius="6px"
                 borderColor="#EFEFEF"
-                fontSize="11.5px"
+                fontSize="13px"
                 color="#161616"
                 fontWeight="500"
                 bg="#fafbfc"
@@ -812,7 +812,7 @@ const ItemVariantPage = () => {
 
             {/* 3. Item Master Filter (Dependent on Category & Subcategory) */}
             <Flex align="center" gap="6px" minW={{ base: "100%", sm: "220px" }}>
-              <Text fontSize="11px" fontWeight="600" color="#5f6b7a" whiteSpace="nowrap">
+              <Text fontSize="13px" fontWeight="600" color="var(--hx-ink-2)" whiteSpace="nowrap">
                 Item:
               </Text>
               <Select
@@ -822,7 +822,7 @@ const ItemVariantPage = () => {
                 onChange={(e) => setSelectedItemFilter(e.target.value)}
                 borderRadius="6px"
                 borderColor="#EFEFEF"
-                fontSize="11.5px"
+                fontSize="13px"
                 color="#161616"
                 fontWeight="500"
                 bg="#fafbfc"
@@ -850,7 +850,7 @@ const ItemVariantPage = () => {
               px="10px"
               h="28px"
             >
-              <Text fontSize="12px" color="#b0b8c4">
+              <Text fontSize="13px" color="var(--hx-placeholder)">
                 ⌕
               </Text>
               <Input
@@ -858,7 +858,7 @@ const ItemVariantPage = () => {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 variant="unstyled"
-                fontSize="12px"
+                fontSize="13px"
                 color="#161616"
                 _placeholder={{ color: "#b0b8c4" }}
               />
@@ -869,8 +869,8 @@ const ItemVariantPage = () => {
                   h="14px"
                   borderRadius="3px"
                   bg="#EFEFEF"
-                  color="#969696"
-                  fontSize="9px"
+                  color="#6B6B75"
+                  fontSize="13px"
                   display="flex"
                   alignItems="center"
                   justifyContent="center"
@@ -890,7 +890,7 @@ const ItemVariantPage = () => {
                 h="28px"
                 variant="ghost"
                 color="#111111"
-                fontSize="11px"
+                fontSize="13px"
                 onClick={() => {
                   setSelectedCategoryFilter("all");
                   setSelectedSubcategoryFilter("all");
@@ -922,8 +922,8 @@ const ItemVariantPage = () => {
           gap="8px"
         >
           <HStack spacing="8px" wrap="wrap">
-            <Icon as={FaFilter} color="#111111" fontSize="11px" />
-            <Text fontSize="12px" fontWeight="600" color="#111111">
+            <Icon as={FaFilter} color="var(--hx-ink)" fontSize="13px" />
+            <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
               Filtering by:
             </Text>
             {selectedCategoryFilter !== "all" && (
@@ -957,7 +957,7 @@ const ItemVariantPage = () => {
             h="22px"
             variant="link"
             color="#111111"
-            fontSize="11.5px"
+            fontSize="13px"
             onClick={() => {
               setSelectedCategoryFilter("all");
               setSelectedSubcategoryFilter("all");
@@ -984,7 +984,7 @@ const ItemVariantPage = () => {
                 "@keyframes spin": { to: { transform: "rotate(360deg)" } },
               }}
             />
-            <Text fontSize="12px" color="#969696">
+            <Text fontSize="13px" color="var(--hx-muted)">
               Loading item variants…
             </Text>
           </VStack>
@@ -1003,76 +1003,76 @@ const ItemVariantPage = () => {
                 <Th
                   py="10px"
                   pl="16px"
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Variant Name
                 </Th>
                 <Th
                   w="140px"
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Variant Code
                 </Th>
                 <Th
                   w="100px"
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Pack Size
                 </Th>
                 <Th
                   w="140px"
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   SKU Code
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Associated Item Master
                 </Th>
                 <Th
                   w="110px"
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                 >
                   Date Created
                 </Th>
                 <Th
                   w="100px"
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
-                  color="#969696"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+                  color="#6B6B75"
+
+
                   borderBottom="1px solid #EFEFEF"
                   textAlign="center"
                 >
@@ -1097,7 +1097,7 @@ const ItemVariantPage = () => {
                         size="sm"
                         bg="#0284c7"
                         color="white"
-                        icon={<FaBoxes fontSize="11px" />}
+                        icon={<FaBoxes fontSize="13px" />}
                       />
                       <Box minW="0">
                         <Text
@@ -1110,8 +1110,8 @@ const ItemVariantPage = () => {
                           {v.varient_name}
                         </Text>
                         <Text
-                          fontSize="11px"
-                          color="#969696"
+                          fontSize="13px"
+                          color="#6B6B75"
                           lineHeight="1.3"
                           fontFamily="mono"
                         >
@@ -1129,7 +1129,7 @@ const ItemVariantPage = () => {
                       border="1px solid #E5E5E5"
                       color="#0f172a"
                       fontFamily="mono"
-                      fontSize="11px"
+                      fontSize="13px"
                       fontWeight="600"
                       borderRadius="4px"
                       px="8px"
@@ -1148,7 +1148,7 @@ const ItemVariantPage = () => {
                       borderRadius="full"
                       px="8px"
                       py="2px"
-                      fontSize="11px"
+                      fontSize="13px"
                       fontWeight="600"
                       textTransform="none"
                     >
@@ -1159,9 +1159,9 @@ const ItemVariantPage = () => {
                   {/* SKU Code */}
                   <Td py="10px">
                     <HStack spacing="4px">
-                      <Icon as={FaBarcode} color="#969696" fontSize="11px" />
+                      <Icon as={FaBarcode} color="var(--hx-muted)" fontSize="13px" />
                       <Text
-                        fontSize="11.5px"
+                        fontSize="13px"
                         color="#334155"
                         fontFamily="mono"
                         fontWeight="500"
@@ -1177,7 +1177,7 @@ const ItemVariantPage = () => {
                     <Box minW="0">
                       <HStack spacing="6px" mb="2px">
                         <Text
-                          fontSize="12.5px"
+                          fontSize="14px"
                           fontWeight="600"
                           color="#111111"
                           noOfLines={1}
@@ -1188,14 +1188,14 @@ const ItemVariantPage = () => {
                           size="xs"
                           bg="#F0EEFE"
                           color="#111111"
-                          fontSize="10px"
+                          fontSize="13px"
                           fontFamily="mono"
                         >
                           {v.item_code}
                         </Tag>
                       </HStack>
                       {v.hsn_code && (
-                        <Text fontSize="10.5px" color="#94a3b8">
+                        <Text fontSize="13px" color="var(--hx-muted)">
                           HSN: {v.hsn_code}
                         </Text>
                       )}
@@ -1204,7 +1204,7 @@ const ItemVariantPage = () => {
 
                   {/* Date Created */}
                   <Td py="10px">
-                    <Text fontSize="11.5px" color="#5f6b7a">
+                    <Text fontSize="13px" color="var(--hx-ink-2)">
                       {formatDate(v.created_at)}
                     </Text>
                   </Td>
@@ -1214,13 +1214,13 @@ const ItemVariantPage = () => {
                     <HStack spacing="2px" justify="center">
                       <Tooltip label="View Details" hasArrow placement="top">
                         <IconButton
-                          icon={<FaEye fontSize="11px" />}
+                          icon={<FaEye fontSize="13px" />}
                           size="sm"
                           w="28px"
                           h="28px"
                           minW="28px"
                           variant="ghost"
-                          color="#969696"
+                          color="#6B6B75"
                           borderRadius="6px"
                           _hover={{ bg: "#F0EEFE", color: "#111111" }}
                           onClick={() => handleOpenView(v)}
@@ -1230,15 +1230,15 @@ const ItemVariantPage = () => {
 
                       <Tooltip label="Edit Variant" hasArrow placement="top">
                         <IconButton
-                          icon={<FaEdit fontSize="11px" />}
+                          icon={<FaEdit fontSize="13px" />}
                           size="sm"
                           w="28px"
                           h="28px"
                           minW="28px"
                           variant="ghost"
-                          color="#969696"
+                          color="#6B6B75"
                           borderRadius="6px"
-                          _hover={{ bg: "#fef3c7", color: "#d97706" }}
+                          _hover={{ bg: "#fef3c7", color: "#92400E" }}
                           onClick={() => handleOpenEdit(v)}
                           aria-label="Edit Variant"
                         />
@@ -1246,15 +1246,15 @@ const ItemVariantPage = () => {
 
                       <Tooltip label="Delete Variant" hasArrow placement="top">
                         <IconButton
-                          icon={<FaTrash fontSize="11px" />}
+                          icon={<FaTrash fontSize="13px" />}
                           size="sm"
                           w="28px"
                           h="28px"
                           minW="28px"
                           variant="ghost"
-                          color="#969696"
+                          color="#6B6B75"
                           borderRadius="6px"
-                          _hover={{ bg: "#fef2f2", color: "#dc2626" }}
+                          _hover={{ bg: "#fef2f2", color: "#B91C1C" }}
                           onClick={() => handleOpenDelete(v)}
                           aria-label="Delete Variant"
                         />
@@ -1278,13 +1278,13 @@ const ItemVariantPage = () => {
             gap="8px"
           >
             <HStack spacing="8px">
-              <Text fontSize="11.5px" color="#969696">
+              <Text fontSize="13px" color="var(--hx-muted)">
                 Page {currentPage} of {totalPages}
               </Text>
-              <Text fontSize="11px" color="#cbd5e1">
+              <Text fontSize="13px" color="var(--hx-line)">
                 •
               </Text>
-              <Text fontSize="11.5px" color="#969696">
+              <Text fontSize="13px" color="var(--hx-muted)">
                 Showing {paginatedVariants.length} of {filteredVariants.length} variants
               </Text>
             </HStack>
@@ -1298,7 +1298,7 @@ const ItemVariantPage = () => {
                 borderColor="#d0d5dd"
                 color="#5f6b7a"
                 borderRadius="5px"
-                fontSize="11.5px"
+                fontSize="13px"
                 isDisabled={currentPage <= 1}
                 onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                 _hover={{ bg: "#f1f5f9" }}
@@ -1323,7 +1323,7 @@ const ItemVariantPage = () => {
                       h="26px"
                       p={0}
                       borderRadius="5px"
-                      fontSize="11.5px"
+                      fontSize="13px"
                       variant={currentPage === pNum ? "solid" : "ghost"}
                       bg={currentPage === pNum ? "#111111" : "transparent"}
                       color={currentPage === pNum ? "white" : "#5f6b7a"}
@@ -1344,7 +1344,7 @@ const ItemVariantPage = () => {
                 borderColor="#d0d5dd"
                 color="#5f6b7a"
                 borderRadius="5px"
-                fontSize="11.5px"
+                fontSize="13px"
                 isDisabled={currentPage >= totalPages}
                 onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                 _hover={{ bg: "#f1f5f9" }}
@@ -1385,7 +1385,7 @@ const ItemVariantPage = () => {
                 ? "No item variants match your filter criteria"
                 : "No item variants created yet"}
             </Text>
-            <Text fontSize="11px" color="#b0b8c4">
+            <Text fontSize="13px" color="var(--hx-placeholder)">
               {searchTerm ||
               selectedCategoryFilter !== "all" ||
               selectedSubcategoryFilter !== "all" ||
@@ -1400,9 +1400,9 @@ const ItemVariantPage = () => {
               h="30px"
               px="14px"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               fontWeight="500"
-              leftIcon={<FaPlus fontSize="10px" />}
+              leftIcon={<FaPlus fontSize="13px" />}
               _hover={{ bg: "#262629" }}
               mt="6px"
               onClick={handleOpenCreate}
@@ -1422,7 +1422,7 @@ const ItemVariantPage = () => {
         isCentered
         size="xl"
       >
-        <ModalOverlay bg="rgba(0,0,0,0.3)" backdropFilter="blur(4px)" />
+        <ModalOverlay bg="rgba(0,0,0,0.3)" />
         <ModalContent
           bg="white"
           borderRadius="12px"
@@ -1445,19 +1445,19 @@ const ItemVariantPage = () => {
           >
             <Avatar
               size="sm"
-              bg={isEditMode ? "#d97706" : "#111111"}
+              bg={isEditMode ? "#92400E" : "#111111"}
               color="white"
-              icon={isEditMode ? <FaEdit fontSize="12px" /> : <FaPlus fontSize="12px" />}
+              icon={isEditMode ? <FaEdit fontSize="13px" /> : <FaPlus fontSize="13px" />}
             />
             <Box flex="1" minW="0">
               <Text fontSize="16px" fontWeight="600" color="#161616" lineHeight="1.3">
                 {isEditMode ? "Edit Item Variant" : "Create New Item Variant"}
               </Text>
-              <Text fontSize="11.5px" color="#969696" lineHeight="1.3" mt="2px">
+              <Text fontSize="13px" color="var(--hx-muted)" lineHeight="1.3" mt="2px">
                 Select Item Category, Subcategory, and Item Master, then define packaging specifications
               </Text>
             </Box>
-            <ModalCloseButton position="static" size="sm" color="#969696" />
+            <ModalCloseButton position="static" size="sm" color="#6B6B75" />
           </Flex>
 
           {/* Form Body */}
@@ -1481,7 +1481,7 @@ const ItemVariantPage = () => {
               >
                 <Flex align="center" gap="8px" mb="12px">
                   <Icon as={FaLayerGroup} color="#111111" fontSize="13px" />
-                  <Text fontSize="12px" fontWeight="600" color="#161616" textTransform="uppercase" letterSpacing="0.04em">
+                  <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                     Step 1: Select Item Master (Category → Subcategory → Item)
                   </Text>
                 </Flex>
@@ -1490,7 +1490,7 @@ const ItemVariantPage = () => {
                   {/* 1. Category */}
                   <GridItem>
                     <FormControl isRequired isInvalid={!!formErrors.category_id}>
-                      <FormLabel fontSize="11px" fontWeight="600" color="#5f6b7a" mb="4px">
+                      <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-ink-2)" mb="4px">
                         Item Category
                       </FormLabel>
                       <Select
@@ -1517,7 +1517,7 @@ const ItemVariantPage = () => {
                         ))}
                       </Select>
                       {formErrors.category_id && (
-                        <FormErrorMessage fontSize="10.5px">
+                        <FormErrorMessage fontSize="13px">
                           {formErrors.category_id}
                         </FormErrorMessage>
                       )}
@@ -1527,7 +1527,7 @@ const ItemVariantPage = () => {
                   {/* 2. Subcategory (Dependent on Category) */}
                   <GridItem>
                     <FormControl>
-                      <FormLabel fontSize="11px" fontWeight="600" color="#5f6b7a" mb="4px">
+                      <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-ink-2)" mb="4px">
                         Subcategory (Optional)
                       </FormLabel>
                       <Select
@@ -1562,7 +1562,7 @@ const ItemVariantPage = () => {
                   {/* 3. Item Master (Dependent on Category & Subcategory) */}
                   <GridItem>
                     <FormControl isRequired isInvalid={!!formErrors.item_id}>
-                      <FormLabel fontSize="11px" fontWeight="600" color="#5f6b7a" mb="4px">
+                      <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-ink-2)" mb="4px">
                         Item Master
                       </FormLabel>
                       <Select
@@ -1594,7 +1594,7 @@ const ItemVariantPage = () => {
                         ))}
                       </Select>
                       {formErrors.item_id && (
-                        <FormErrorMessage fontSize="10.5px">
+                        <FormErrorMessage fontSize="13px">
                           {formErrors.item_id}
                         </FormErrorMessage>
                       )}
@@ -1620,24 +1620,24 @@ const ItemVariantPage = () => {
                         size="xs"
                         bg="#111111"
                         color="white"
-                        icon={<FaCube fontSize="10px" />}
+                        icon={<FaCube fontSize="13px" />}
                       />
                       <Box>
                         <HStack spacing="6px">
-                          <Text fontSize="12px" fontWeight="600" color="#111111">
+                          <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                             {selectedItemObj.item_name}
                           </Text>
                           <Tag size="xs" bg="#F0EEFE" color="#111111" fontFamily="mono">
                             {selectedItemObj.item_code}
                           </Tag>
                           {selectedItemObj.hsn_code && (
-                            <Tag size="xs" bg="#f1f5f9" color="#969696" fontFamily="mono">
+                            <Tag size="xs" bg="#f1f5f9" color="#6B6B75" fontFamily="mono">
                               HSN: {selectedItemObj.hsn_code}
                             </Tag>
                           )}
                         </HStack>
                         {selectedItemObj.description && (
-                          <Text fontSize="11px" color="#969696" noOfLines={1} mt="1px">
+                          <Text fontSize="13px" color="var(--hx-muted)" noOfLines={1} mt="1px">
                             {selectedItemObj.description}
                           </Text>
                         )}
@@ -1650,9 +1650,9 @@ const ItemVariantPage = () => {
                       px="8px"
                       bg="#F0EEFE"
                       color="#111111"
-                      fontSize="10.5px"
+                      fontSize="13px"
                       fontWeight="600"
-                      leftIcon={<FaMagic fontSize="9px" />}
+                      leftIcon={<FaMagic fontSize="13px" />}
                       _hover={{ bg: "#111111", color: "white" }}
                       onClick={handleAutoGenerateCodes}
                     >
@@ -1667,7 +1667,7 @@ const ItemVariantPage = () => {
                 <Flex align="center" justify="space-between" mb="12px">
                   <Flex align="center" gap="8px">
                     <Icon as={FaBoxes} color="#0284c7" fontSize="13px" />
-                    <Text fontSize="12px" fontWeight="600" color="#161616" textTransform="uppercase" letterSpacing="0.04em">
+                    <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                       Step 2: Variant Specification & Packaging
                     </Text>
                   </Flex>
@@ -1678,8 +1678,8 @@ const ItemVariantPage = () => {
                       h="22px"
                       variant="link"
                       color="#111111"
-                      fontSize="11px"
-                      leftIcon={<FaMagic fontSize="9px" />}
+                      fontSize="13px"
+                      leftIcon={<FaMagic fontSize="13px" />}
                       onClick={handleAutoGenerateCodes}
                     >
                       Auto-generate Codes
@@ -1690,7 +1690,7 @@ const ItemVariantPage = () => {
                 <VStack spacing="14px" align="stretch">
                   {/* Variant Name */}
                   <FormControl isRequired isInvalid={!!formErrors.varient_name}>
-                    <FormLabel fontSize="11.5px" fontWeight="600" color="#5f6b7a" mb="4px">
+                    <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-ink-2)" mb="4px">
                       Variant Name
                     </FormLabel>
                     <Input
@@ -1705,7 +1705,7 @@ const ItemVariantPage = () => {
                       sx={inputStyles}
                     />
                     {formErrors.varient_name && (
-                      <FormErrorMessage fontSize="11px">
+                      <FormErrorMessage fontSize="13px">
                         {formErrors.varient_name}
                       </FormErrorMessage>
                     )}
@@ -1714,18 +1714,18 @@ const ItemVariantPage = () => {
                   {/* Pack Size + Quick Presets */}
                   <FormControl isRequired isInvalid={!!formErrors.pack_size}>
                     <Flex justify="space-between" align="center" mb="4px">
-                      <FormLabel fontSize="11.5px" fontWeight="600" color="#5f6b7a" mb="0">
+                      <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-ink-2)" mb="0">
                         Pack Size (Units per package)
                       </FormLabel>
                       <HStack spacing="4px">
-                        <Text fontSize="10px" color="#94a3b8">Presets:</Text>
+                        <Text fontSize="13px" color="var(--hx-muted)">Presets:</Text>
                         {[1, 10, 20, 50, 100].map((num) => (
                           <Button
                             key={num}
                             size="xs"
                             h="20px"
                             px="6px"
-                            fontSize="10px"
+                            fontSize="13px"
                             variant={parseInt(formData.pack_size) === num ? "solid" : "outline"}
                             colorScheme="blue"
                             onClick={() =>
@@ -1749,14 +1749,14 @@ const ItemVariantPage = () => {
                       }}
                       sx={inputStyles}
                     >
-                      <NumberInputField h="36px" fontSize="12.5px" />
+                      <NumberInputField h="36px" fontSize="14px" />
                       <NumberInputStepper>
                         <NumberIncrementStepper />
                         <NumberDecrementStepper />
                       </NumberInputStepper>
                     </NumberInput>
                     {formErrors.pack_size && (
-                      <FormErrorMessage fontSize="11px">
+                      <FormErrorMessage fontSize="13px">
                         {formErrors.pack_size}
                       </FormErrorMessage>
                     )}
@@ -1766,7 +1766,7 @@ const ItemVariantPage = () => {
                   <Grid templateColumns={{ base: "1fr", md: "1fr 1fr" }} gap="14px">
                     <GridItem>
                       <FormControl isRequired isInvalid={!!formErrors.varient_code}>
-                        <FormLabel fontSize="11.5px" fontWeight="600" color="#5f6b7a" mb="4px">
+                        <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-ink-2)" mb="4px">
                           Variant Code (Unique)
                         </FormLabel>
                         <Input
@@ -1785,7 +1785,7 @@ const ItemVariantPage = () => {
                           sx={inputStyles}
                         />
                         {formErrors.varient_code && (
-                          <FormErrorMessage fontSize="11px">
+                          <FormErrorMessage fontSize="13px">
                             {formErrors.varient_code}
                           </FormErrorMessage>
                         )}
@@ -1794,7 +1794,7 @@ const ItemVariantPage = () => {
 
                     <GridItem>
                       <FormControl isRequired isInvalid={!!formErrors.sku_code}>
-                        <FormLabel fontSize="11.5px" fontWeight="600" color="#5f6b7a" mb="4px">
+                        <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-ink-2)" mb="4px">
                           SKU Code (Stock Keeping Unit)
                         </FormLabel>
                         <Input
@@ -1813,7 +1813,7 @@ const ItemVariantPage = () => {
                           sx={inputStyles}
                         />
                         {formErrors.sku_code && (
-                          <FormErrorMessage fontSize="11px">
+                          <FormErrorMessage fontSize="13px">
                             {formErrors.sku_code}
                           </FormErrorMessage>
                         )}
@@ -1841,7 +1841,7 @@ const ItemVariantPage = () => {
               h="32px"
               px="16px"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               fontWeight="500"
               borderColor="#d0d5dd"
               color="#5f6b7a"
@@ -1856,7 +1856,7 @@ const ItemVariantPage = () => {
               h="32px"
               px="18px"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               fontWeight="500"
               _hover={{ bg: "#262629" }}
               _active={{ bg: "#111111" }}
@@ -1879,7 +1879,7 @@ const ItemVariantPage = () => {
         isCentered
         size="lg"
       >
-        <ModalOverlay bg="rgba(0,0,0,0.3)" backdropFilter="blur(4px)" />
+        <ModalOverlay bg="rgba(0,0,0,0.3)" />
         <ModalContent
           bg="white"
           borderRadius="12px"
@@ -1897,16 +1897,16 @@ const ItemVariantPage = () => {
             align="center"
             gap="14px"
           >
-            <Avatar size="sm" bg="#0284c7" color="white" icon={<FaBoxes fontSize="12px" />} />
+            <Avatar size="sm" bg="var(--hx-accent)" color="white" icon={<FaBoxes fontSize="13px" />} />
             <Box flex="1" minW="0">
               <Text fontSize="16px" fontWeight="600" color="#161616" lineHeight="1.3" noOfLines={1}>
                 {selectedVariant?.varient_name}
               </Text>
-              <Text fontSize="12px" color="#969696" lineHeight="1.3" mt="2px">
+              <Text fontSize="13px" color="var(--hx-muted)" lineHeight="1.3" mt="2px">
                 Item: {selectedVariant?.item_name} ({selectedVariant?.item_code})
               </Text>
             </Box>
-            <ModalCloseButton position="static" size="sm" color="#969696" />
+            <ModalCloseButton position="static" size="sm" color="#6B6B75" />
           </Flex>
 
           <Box px="24px" py="20px">
@@ -1915,11 +1915,11 @@ const ItemVariantPage = () => {
                 {/* Variant Specs */}
                 <Box>
                   <Text
-                    fontSize="10px"
+                    fontSize="13px"
                     fontWeight="600"
                     color="#b0b8c4"
-                    textTransform="uppercase"
-                    letterSpacing="0.08em"
+
+
                     mb="8px"
                     pb="8px"
                     borderBottom="1px solid #EFEFEF"
@@ -1928,7 +1928,7 @@ const ItemVariantPage = () => {
                   </Text>
                   <VStack align="stretch" spacing="0">
                     <Flex justify="space-between" py="8px" borderBottom="1px solid #f0f2f5">
-                      <Text fontSize="12px" fontWeight="500" color="#969696">
+                      <Text fontSize="13px" fontWeight="500" color="var(--hx-muted)">
                         Variant Name
                       </Text>
                       <Text fontSize="13px" color="#161616" fontWeight="600">
@@ -1936,15 +1936,15 @@ const ItemVariantPage = () => {
                       </Text>
                     </Flex>
                     <Flex justify="space-between" py="8px" borderBottom="1px solid #f0f2f5">
-                      <Text fontSize="12px" fontWeight="500" color="#969696">
+                      <Text fontSize="13px" fontWeight="500" color="var(--hx-muted)">
                         Variant Code
                       </Text>
-                      <Text fontSize="12.5px" color="#0f172a" fontFamily="mono" fontWeight="600">
+                      <Text fontSize="14px" color="var(--hx-ink)" fontFamily="mono" fontWeight="600">
                         {selectedVariant.varient_code}
                       </Text>
                     </Flex>
                     <Flex justify="space-between" py="8px" borderBottom="1px solid #f0f2f5">
-                      <Text fontSize="12px" fontWeight="500" color="#969696">
+                      <Text fontSize="13px" fontWeight="500" color="var(--hx-muted)">
                         Pack Size
                       </Text>
                       <Badge bg="#f0fdf4" color="#16a34a" borderRadius="full" px="8px" py="2px">
@@ -1952,26 +1952,26 @@ const ItemVariantPage = () => {
                       </Badge>
                     </Flex>
                     <Flex justify="space-between" py="8px" borderBottom="1px solid #f0f2f5">
-                      <Text fontSize="12px" fontWeight="500" color="#969696">
+                      <Text fontSize="13px" fontWeight="500" color="var(--hx-muted)">
                         SKU Code
                       </Text>
-                      <Text fontSize="12.5px" color="#161616" fontFamily="mono">
+                      <Text fontSize="14px" color="var(--hx-ink)" fontFamily="mono">
                         {selectedVariant.sku_code}
                       </Text>
                     </Flex>
                     <Flex justify="space-between" py="8px" borderBottom="1px solid #f0f2f5">
-                      <Text fontSize="12px" fontWeight="500" color="#969696">
+                      <Text fontSize="13px" fontWeight="500" color="var(--hx-muted)">
                         Variant ID
                       </Text>
-                      <Text fontSize="12px" color="#969696" fontFamily="mono">
+                      <Text fontSize="13px" color="var(--hx-muted)" fontFamily="mono">
                         #{selectedVariant.id}
                       </Text>
                     </Flex>
                     <Flex justify="space-between" py="8px" borderBottom="1px solid #f0f2f5">
-                      <Text fontSize="12px" fontWeight="500" color="#969696">
+                      <Text fontSize="13px" fontWeight="500" color="var(--hx-muted)">
                         Created At
                       </Text>
-                      <Text fontSize="12px" color="#5f6b7a">
+                      <Text fontSize="13px" color="var(--hx-ink-2)">
                         {formatDate(selectedVariant.created_at)}
                       </Text>
                     </Flex>
@@ -1981,11 +1981,11 @@ const ItemVariantPage = () => {
                 {/* Parent Item Master Details */}
                 <Box>
                   <Text
-                    fontSize="10px"
+                    fontSize="13px"
                     fontWeight="600"
                     color="#b0b8c4"
-                    textTransform="uppercase"
-                    letterSpacing="0.08em"
+
+
                     mb="8px"
                     pb="8px"
                     borderBottom="1px solid #EFEFEF"
@@ -1994,7 +1994,7 @@ const ItemVariantPage = () => {
                   </Text>
                   <VStack align="stretch" spacing="0">
                     <Flex justify="space-between" py="8px" borderBottom="1px solid #f0f2f5">
-                      <Text fontSize="12px" fontWeight="500" color="#969696">
+                      <Text fontSize="13px" fontWeight="500" color="var(--hx-muted)">
                         Item Name
                       </Text>
                       <Text fontSize="13px" color="#111111" fontWeight="600">
@@ -2002,7 +2002,7 @@ const ItemVariantPage = () => {
                       </Text>
                     </Flex>
                     <Flex justify="space-between" py="8px" borderBottom="1px solid #f0f2f5">
-                      <Text fontSize="12px" fontWeight="500" color="#969696">
+                      <Text fontSize="13px" fontWeight="500" color="var(--hx-muted)">
                         Item Code
                       </Text>
                       <Tag size="sm" bg="#F0EEFE" color="#111111" fontFamily="mono">
@@ -2011,21 +2011,21 @@ const ItemVariantPage = () => {
                     </Flex>
                     {selectedVariant.hsn_code && (
                       <Flex justify="space-between" py="8px" borderBottom="1px solid #f0f2f5">
-                        <Text fontSize="12px" fontWeight="500" color="#969696">
+                        <Text fontSize="13px" fontWeight="500" color="var(--hx-muted)">
                           HSN Code
                         </Text>
-                        <Text fontSize="12.5px" color="#334155" fontFamily="mono">
+                        <Text fontSize="14px" color="var(--hx-ink-2)" fontFamily="mono">
                           {selectedVariant.hsn_code}
                         </Text>
                       </Flex>
                     )}
                     {selectedVariant.item_description && (
                       <Box pt="8px">
-                        <Text fontSize="11px" fontWeight="500" color="#969696" mb="4px">
+                        <Text fontSize="13px" fontWeight="500" color="var(--hx-muted)" mb="4px">
                           Description
                         </Text>
                         <Box p="8px" bg="#fafbfc" border="1px solid #EFEFEF" borderRadius="6px">
-                          <Text fontSize="12px" color="#5f6b7a">
+                          <Text fontSize="13px" color="var(--hx-ink-2)">
                             {selectedVariant.item_description}
                           </Text>
                         </Box>
@@ -2051,7 +2051,7 @@ const ItemVariantPage = () => {
               h="32px"
               px="16px"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               color="#5f6b7a"
             >
               Close
@@ -2063,7 +2063,7 @@ const ItemVariantPage = () => {
               h="32px"
               px="16px"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               fontWeight="500"
               _hover={{ bg: "#262629" }}
               onClick={() => handleOpenEdit(selectedVariant)}
@@ -2084,7 +2084,7 @@ const ItemVariantPage = () => {
       >
         <AlertDialogOverlay bg="blackAlpha.200">
           <AlertDialogContent
-            borderRadius="10px"
+            borderRadius="8px"
             boxShadow="0 8px 32px rgba(0,0,0,0.12)"
             border="1px solid #EFEFEF"
           >
@@ -2092,7 +2092,7 @@ const ItemVariantPage = () => {
               Delete Item Variant
             </AlertDialogHeader>
 
-            <AlertDialogBody fontSize="12px" color="#5f6b7a" pb="4px">
+            <AlertDialogBody fontSize="13px" color="var(--hx-ink-2)" pb="4px">
               Are you sure you want to delete variant{" "}
               <Text as="span" fontWeight="600" color="#161616">
                 "{deleteTarget?.varient_name}"
@@ -2115,7 +2115,7 @@ const ItemVariantPage = () => {
                 size="sm"
                 h="30px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
                 variant="outline"
                 borderColor="#d0d5dd"
@@ -2124,12 +2124,12 @@ const ItemVariantPage = () => {
                 Cancel
               </Button>
               <Button
-                bg="#dc2626"
+                bg="#B91C1C"
                 color="white"
                 size="sm"
                 h="30px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
                 _hover={{ bg: "#b91c1c" }}
                 onClick={handleDeleteVariant}

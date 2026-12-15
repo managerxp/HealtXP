@@ -1,0 +1,239 @@
+/* Hallmark · redesign: full · phase 2 · shape: app screen (plan choice) · theme: clinical (custom) · see src/index.css for the stamp and tokens */
+.hx-plan {
+  min-height: 100dvh;
+  background: var(--hx-canvas);
+  color: var(--hx-ink);
+  font-family: var(--hx-font);
+}
+
+.hx-plan-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px clamp(16px, 3vw, 32px);
+  background: var(--hx-surface);
+  border-bottom: 1px solid var(--hx-line);
+}
+
+.hx-plan-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.hx-plan-brand img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.hx-plan-brand strong,
+.hx-plan-brand span {
+  display: block;
+}
+
+.hx-plan-brand strong {
+  font-size: 16px;
+}
+
+.hx-plan-brand span {
+  color: var(--hx-muted);
+  font-size: var(--hx-text-sm);
+}
+
+.hx-plan-main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 32px 16px 48px;
+}
+
+.hx-plan-step {
+  margin: 0 0 4px;
+  color: var(--hx-accent-ink);
+  font-size: var(--hx-text-sm);
+  font-weight: 600;
+}
+
+.hx-plan-main h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.hx-plan-lead {
+  max-width: 60ch;
+  margin: 0 0 24px;
+  color: var(--hx-ink-2);
+  font-size: 16px;
+}
+
+.hx-plan-current {
+  margin: -8px 0 24px;
+  color: var(--hx-ink-2);
+  font-size: var(--hx-text-sm);
+}
+
+.hx-plan-state {
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 64px 16px;
+  border: 1px solid var(--hx-line-soft);
+  border-radius: var(--hx-radius-panel);
+  background: var(--hx-surface);
+  color: var(--hx-muted);
+}
+
+.hx-plan-grid {
+  margin: 0 0 24px;
+  padding: 0;
+  border: 0;
+}
+
+.hx-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.hx-plan-card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 20px 20px 20px 56px;
+  border: 1px solid var(--hx-line);
+  border-radius: var(--hx-radius-panel);
+  background: var(--hx-surface);
+  cursor: pointer;
+  transition: border-color var(--dur-micro) ease, background-color var(--dur-micro) ease;
+}
+
+.hx-plan-card:hover {
+  border-color: var(--hx-muted);
+}
+
+.hx-plan-card.is-selected {
+  border-color: var(--hx-accent);
+  box-shadow: inset 0 0 0 1px var(--hx-accent);
+  background: var(--hx-accent-soft);
+}
+
+.hx-plan-card.is-blocked {
+  background: var(--hx-surface-2);
+  color: var(--hx-muted);
+  cursor: not-allowed;
+}
+
+.hx-plan-card input {
+  position: absolute;
+  top: 22px;
+  left: 20px;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--hx-accent);
+}
+
+.hx-plan-card:focus-within {
+  outline: 2px solid var(--hx-accent);
+  outline-offset: 2px;
+}
+
+.hx-plan-name {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.hx-plan-name small {
+  color: var(--hx-danger);
+  font-size: var(--hx-text-xs);
+  font-weight: 600;
+}
+
+.hx-plan-desc {
+  color: var(--hx-ink-2);
+  font-size: var(--hx-text-sm);
+}
+
+.hx-plan-price {
+  font-size: 26px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.hx-plan-price small {
+  color: var(--hx-muted);
+  font-size: var(--hx-text-sm);
+  font-weight: 500;
+}
+
+.hx-plan-card ul {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--hx-line-soft);
+  list-style: none;
+}
+
+.hx-plan-card li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--hx-ink-2);
+  font-size: var(--hx-text-sm);
+}
+
+.hx-plan-card li svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--hx-accent);
+}
+
+.hx-plan-confirm {
+  position: sticky;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px 20px;
+  border: 1px solid var(--hx-line);
+  border-radius: var(--hx-radius-panel);
+  background: var(--hx-surface);
+  box-shadow: var(--hx-shadow-pop);
+}
+
+.hx-plan-confirm strong,
+.hx-plan-confirm span {
+  display: block;
+}
+
+.hx-plan-confirm span {
+  color: var(--hx-muted);
+  font-size: var(--hx-text-sm);
+}
+
+@media (max-width: 560px) {
+  .hx-plan-confirm .chakra-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-plan-card {
+    transition: none;
+  }
+}

@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../utils/apiOrigin';
 // MedicineManagement.jsx (Fixed version)
 import React, { useState, useEffect } from 'react';
 import {
@@ -79,7 +80,7 @@ const MedicineManagement = () => {
   // Fetch categories
   const fetchCategories = async () => {
     try {
-      const response = await fetch('http://localhost:6100/api/medicine-categories');
+      const response = await fetch(`${API_ORIGIN}/api/medicine-categories`);
       const data = await response.json();
       if (data.success) {
         setCategories(data.data);
@@ -106,9 +107,9 @@ const MedicineManagement = () => {
         }
       });
 
-      console.log('Fetching medicines from:', `http://localhost:6100/api/medicines/?${params}`);
+      console.log('Fetching medicines from:', `${API_ORIGIN}/api/medicines/?${params}`);
       
-      const response = await fetch(`http://localhost:6100/api/medicines/?${params}`);
+      const response = await fetch(`${API_ORIGIN}/api/medicines/?${params}`);
       const result = await response.json();
       
       console.log('Full API response:', result);
@@ -271,11 +272,11 @@ const MedicineManagement = () => {
       let url, method;
       if (selectedMedicine) {
         // Update existing medicine
-        url = `http://localhost:6100/api/medicines/${selectedMedicine.medicine_id}`;
+        url = `${API_ORIGIN}/api/medicines/${selectedMedicine.medicine_id}`;
         method = 'PUT';
       } else {
         // Create new medicine - using POST /api/medicines/create
-        url = 'http://localhost:6100/api/medicines/create';
+        url = `${API_ORIGIN}/api/medicines/create`;
         method = 'POST';
       }
 
@@ -322,7 +323,7 @@ const MedicineManagement = () => {
   const handleDelete = async (medicineId) => {
     if (window.confirm('Are you sure you want to delete this medicine?')) {
       try {
-        const response = await fetch(`http://localhost:6100/api/medicines/${medicineId}`, {
+        const response = await fetch(`${API_ORIGIN}/api/medicines/${medicineId}`, {
           method: 'DELETE',
         });
         const data = await response.json();
@@ -351,7 +352,7 @@ const MedicineManagement = () => {
 
   const handleToggleStatus = async (medicineId) => {
     try {
-      const response = await fetch(`http://localhost:6100/api/medicines/${medicineId}/toggle-status`, {
+      const response = await fetch(`${API_ORIGIN}/api/medicines/${medicineId}/toggle-status`, {
         method: 'PATCH',
       });
       const data = await response.json();
@@ -379,7 +380,7 @@ const MedicineManagement = () => {
 
   const handleViewInvoice = async (medicineId) => {
     try {
-      const response = await fetch(`http://localhost:6100/api/medicines/${medicineId}/invoice`);
+      const response = await fetch(`${API_ORIGIN}/api/medicines/${medicineId}/invoice`);
       if (response.ok) {
         const blob = await response.blob();
         const url = window.URL.createObjectURL(blob);
@@ -843,7 +844,7 @@ const MedicineManagement = () => {
                           <Avatar 
                             size="sm" 
                             bg="blue.500" 
-                            icon={<Text fontSize="xs">PDF</Text>}
+                            icon={<Text fontSize="sm">PDF</Text>}
                           />
                           <Box flex={1}>
                             <Text fontWeight="medium" color="gray.700">

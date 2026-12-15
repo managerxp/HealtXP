@@ -123,7 +123,7 @@ export const createQuotation = async (req, res) => {
        WHERE DATE(quotation_date) = CURRENT_DATE 
        AND hospital_id = $1
        AND id LIKE $2`,
-      [hospital_id, `QUA-${dateStr}-%`]
+      [hospital_id, `QUA-${hospital_id}-${dateStr}-%`]
     );
     
     let sequence = 1;
@@ -136,7 +136,7 @@ export const createQuotation = async (req, res) => {
     
     // Generate quotation ID in format: QUA-DDMMYY-SEQUENCE
     // Example: QUA-260813-0001
-    const quotation_id = `QUA-${dateStr}-${sequenceStr}`;
+    const quotation_id = `QUA-${hospital_id}-${dateStr}-${sequenceStr}`;
 
     // Generate quotation number (can be same as ID or different format)
     const quotation_number = quotation_id;

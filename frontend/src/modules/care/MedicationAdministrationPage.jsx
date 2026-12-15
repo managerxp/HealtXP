@@ -194,7 +194,7 @@ export default function MedicationAdministrationPage() {
               <Text>
                 ID: {patient.id} | Age: {patient.age} | Gender: {patient.gender}
               </Text>
-              <Text>Ward: {patient.ward} • Bed: {patient.bed}</Text>
+              <Text>Ward: {patient.ward}, Bed: {patient.bed}</Text>
             </VStack>
             <VStack align="end">
               <Badge colorScheme="green">Active</Badge>

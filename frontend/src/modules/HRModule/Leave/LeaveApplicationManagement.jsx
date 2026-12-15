@@ -423,7 +423,7 @@ const LeaveApplicationManagement = () => {
                         </Stat>
                     </CardBody>
                 </Card>
-                <Card borderLeft="4px" borderLeftColor="yellow.400">
+                <Card borderLeft="1px" borderLeftColor="yellow.400">
                     <CardBody py={3}>
                         <Stat size="sm">
                             <StatLabel fontSize="sm" color="yellow.600">Pending</StatLabel>
@@ -431,7 +431,7 @@ const LeaveApplicationManagement = () => {
                         </Stat>
                     </CardBody>
                 </Card>
-                <Card borderLeft="4px" borderLeftColor="green.400">
+                <Card borderLeft="1px" borderLeftColor="green.400">
                     <CardBody py={3}>
                         <Stat size="sm">
                             <StatLabel fontSize="sm" color="green.600">Approved</StatLabel>
@@ -439,7 +439,7 @@ const LeaveApplicationManagement = () => {
                         </Stat>
                     </CardBody>
                 </Card>
-                <Card borderLeft="4px" borderLeftColor="red.400">
+                <Card borderLeft="1px" borderLeftColor="red.400">
                     <CardBody py={3}>
                         <Stat size="sm">
                             <StatLabel fontSize="sm" color="red.600">Rejected</StatLabel>
@@ -447,7 +447,7 @@ const LeaveApplicationManagement = () => {
                         </Stat>
                     </CardBody>
                 </Card>
-                <Card borderLeft="4px" borderLeftColor="gray.400">
+                <Card borderLeft="1px" borderLeftColor="gray.400">
                     <CardBody py={3}>
                         <Stat size="sm">
                             <StatLabel fontSize="sm" color="gray.600">Cancelled</StatLabel>

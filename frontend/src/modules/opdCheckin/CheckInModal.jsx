@@ -23,6 +23,7 @@ import {
   VStack,
 } from "@chakra-ui/react";
 import { Stethoscope } from "lucide-react";
+import SplitPayment, { splitIsValid, splitPayload } from "../../components/hims/SplitPayment";
 
 /* ── Payment Modal ──────────────────────────────────────────────── */
 const PaymentModal = ({
@@ -35,9 +36,13 @@ const PaymentModal = ({
   const [paymentMode, setPaymentMode] = useState("cash");
   const [paymentReference, setPaymentReference] = useState("");
   const [currency, setCurrency] = useState("INR");
+  const [splitRows, setSplitRows] = useState(null);
+  const splitOk = splitIsValid(splitRows, totalAmount);
 
   const handleSubmit = () => {
+    if (!splitOk) return;
     onPaymentSubmit({
+      ...(splitRows ? { payments: splitPayload(splitRows) } : {}),
       payment_mode: paymentMode,
       payment_reference: paymentReference || null,
       currency,
@@ -54,12 +59,12 @@ const PaymentModal = ({
               px="16px"
               py="12px"
               bg="#EAF9E7"
-              borderRadius="16px"
+              borderRadius="12px"
               justify="space-between"
               align="center"
               w="100%"
             >
-              <Text fontSize="12.5px" color="#166534" fontWeight="600">
+              <Text fontSize="14px" color="var(--hxp-green-ink)" fontWeight="600">
                 Consultation Fee
               </Text>
               <Text fontSize="18px" fontWeight="700" color="#161616">
@@ -68,7 +73,7 @@ const PaymentModal = ({
             </Flex>
 
             <FormControl isRequired>
-              <FormLabel fontSize="12px" fontWeight="600" color="#4B4B55">
+              <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-ink-2)">
                 Payment Mode
               </FormLabel>
               <Select value={paymentMode} onChange={(e) => setPaymentMode(e.target.value)}>
@@ -79,10 +84,11 @@ const PaymentModal = ({
                 <option value="insurance">Insurance</option>
                 <option value="other">Other</option>
               </Select>
+              <SplitPayment total={totalAmount} mode={paymentMode} value={splitRows} onChange={setSplitRows} />
             </FormControl>
 
             <FormControl>
-              <FormLabel fontSize="12px" fontWeight="600" color="#4B4B55">
+              <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-ink-2)">
                 Reference (Optional)
               </FormLabel>
               <Input
@@ -93,7 +99,7 @@ const PaymentModal = ({
             </FormControl>
 
             <FormControl>
-              <FormLabel fontSize="12px" fontWeight="600" color="#4B4B55">
+              <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-ink-2)">
                 Currency
               </FormLabel>
               <Select value={currency} onChange={(e) => setCurrency(e.target.value)}>
@@ -121,7 +127,7 @@ const PaymentModal = ({
             color="white"
             _hover={{ bg: "#262629" }}
             onClick={handleSubmit}
-            isDisabled={isLoading}
+            isDisabled={isLoading || !splitOk}
           >
             {isLoading ? "Processing..." : "Confirm Payment & Check In"}
           </Button>
@@ -330,6 +336,7 @@ const CheckInModal = ({
       service_id: selectedServiceId,
       service_name: `Consultation - ${doctorName}`,
       payment_mode: payment?.payment_mode || null,
+      payments: payment?.payments,
       payment_reference: payment?.payment_reference || null,
       currency: payment?.currency || "INR",
       referralRequired,
@@ -366,7 +373,7 @@ const CheckInModal = ({
       isOpen && (
         <VisitWorkspace title="Patient check-in" backLabel="Check-in queue" onBack={onClose}>
           <Box py="40px" textAlign="center">
-            <Text fontSize="13px" color="#969696">
+            <Text fontSize="13px" color="#6B6B75">
               Loading patient information...
             </Text>
           </Box>
@@ -400,7 +407,7 @@ const CheckInModal = ({
                 <Text fontSize="16px" fontWeight="700" color="#161616">
                   {getPatientFullName(selectedPatient)}
                 </Text>
-                <Text fontSize="12px" color="#969696">
+                <Text fontSize="13px" color="var(--hx-muted)">
                   UMR: {selectedPatient.umr_no || selectedPatient.patient_id}
                   {selectedPatient.age ? ` · ${selectedPatient.age} yrs` : ""}
                   {selectedPatient.gender ? ` · ${selectedPatient.gender}` : ""}
@@ -424,7 +431,7 @@ const CheckInModal = ({
             <VStack spacing="18px" align="stretch">
               {/* Step 1: Chief Complaint */}
               <FormControl isRequired>
-                <FormLabel fontSize="12px" fontWeight="600" color="#4B4B55">
+                <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-ink-2)">
                   Chief Complaint
                 </FormLabel>
                 <Textarea
@@ -438,7 +445,7 @@ const CheckInModal = ({
               {/* Step 2: Select Doctor (with optional Department filter) */}
               <SimpleGrid columns={{ base: 1, md: 2 }} spacing="14px">
                 <FormControl isRequired>
-                  <FormLabel fontSize="12px" fontWeight="600" color="#4B4B55">
+                  <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-ink-2)">
                     Select Doctor
                   </FormLabel>
                   <Select
@@ -457,7 +464,7 @@ const CheckInModal = ({
                 </FormControl>
 
                 <FormControl>
-                  <FormLabel fontSize="12px" fontWeight="600" color="#4B4B55">
+                  <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-ink-2)">
                     Department Filter (Optional)
                   </FormLabel>
                   <Select
@@ -480,7 +487,7 @@ const CheckInModal = ({
                   px="16px"
                   py="12px"
                   bg={effectiveFlowMode === "direct_to_doctor" ? "#EAF9E7" : "#F0EEFE"}
-                  borderRadius="16px"
+                  borderRadius="12px"
                   align="center"
                   justify="space-between"
                   flexWrap="wrap"
@@ -497,7 +504,7 @@ const CheckInModal = ({
                           ? "Direct Doctor Queue Enabled"
                           : "Nurse Vitals & Examination First"}
                       </Text>
-                      <Text fontSize="12px" color="#5C5C66">
+                      <Text fontSize="13px" color="var(--hx-ink-2)">
                         {effectiveFlowMode === "direct_to_doctor"
                           ? "Check-in immediately generates this doctor's consultation queue number for today."
                           : "Check-in generates a Nurse Queue token first. Doctor Queue token is generated once nurse vitals & examination are completed."}
@@ -513,7 +520,7 @@ const CheckInModal = ({
               )}
 
               <FormControl>
-                <FormLabel fontSize="12px" fontWeight="600" color="#4B4B55">
+                <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-ink-2)">
                   Notes (Optional)
                 </FormLabel>
                 <Textarea
@@ -527,7 +534,7 @@ const CheckInModal = ({
               {/* Referral section */}
               <Box pt="6px" borderTop="1px solid #EFEFEF">
                 <FormControl mb="10px">
-                  <FormLabel fontSize="12px" fontWeight="600" color="#4B4B55">
+                  <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-ink-2)">
                     Referral Required?
                   </FormLabel>
                   <RadioGroup value={referralRequired} onChange={setReferralRequired}>
@@ -545,7 +552,7 @@ const CheckInModal = ({
                 {referralRequired === "yes" && (
                   <>
                     <FormControl mb="10px">
-                      <FormLabel fontSize="12px" fontWeight="600" color="#4B4B55">
+                      <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-ink-2)">
                         Referral Type
                       </FormLabel>
                       <RadioGroup value={referralType} onChange={handleReferralTypeChange}>
@@ -561,10 +568,10 @@ const CheckInModal = ({
                     </FormControl>
 
                     {referralType === "external" ? (
-                      <Box bg="#F7F7F9" borderRadius="16px" border="1px solid #EFEFEF" p="14px">
+                      <Box bg="var(--hx-surface-2)" borderRadius="12px" border="1px solid var(--hx-line-soft)" p="14px">
                         <SimpleGrid columns={{ base: 1, md: 2 }} spacing="12px">
                           <FormControl isRequired>
-                            <FormLabel fontSize="12px">Physician Name</FormLabel>
+                            <FormLabel fontSize="13px">Physician Name</FormLabel>
                             <Input
                               value={referralData.referring_physician_name}
                               onChange={(e) =>
@@ -577,7 +584,7 @@ const CheckInModal = ({
                             />
                           </FormControl>
                           <FormControl>
-                            <FormLabel fontSize="12px">Hospital</FormLabel>
+                            <FormLabel fontSize="13px">Hospital</FormLabel>
                             <Input
                               value={referralData.referring_hospital_name}
                               onChange={(e) =>
@@ -590,7 +597,7 @@ const CheckInModal = ({
                             />
                           </FormControl>
                           <FormControl isRequired>
-                            <FormLabel fontSize="12px">Phone</FormLabel>
+                            <FormLabel fontSize="13px">Phone</FormLabel>
                             <Input
                               value={referralData.physician_phone_number}
                               onChange={(e) =>
@@ -603,7 +610,7 @@ const CheckInModal = ({
                             />
                           </FormControl>
                           <FormControl isRequired>
-                            <FormLabel fontSize="12px">Reason</FormLabel>
+                            <FormLabel fontSize="13px">Reason</FormLabel>
                             <Input
                               value={referralData.reason_for_referral}
                               onChange={(e) =>
@@ -619,10 +626,10 @@ const CheckInModal = ({
                       </Box>
                     ) : (
                       <VStack spacing="10px" align="stretch">
-                        <Box bg="#F7F7F9" borderRadius="16px" border="1px solid #EFEFEF" p="14px">
+                        <Box bg="var(--hx-surface-2)" borderRadius="12px" border="1px solid var(--hx-line-soft)" p="14px">
                           <SimpleGrid columns={{ base: 1, md: 2 }} spacing="12px">
                             <FormControl>
-                              <FormLabel fontSize="12px">Department</FormLabel>
+                              <FormLabel fontSize="13px">Department</FormLabel>
                               <Select
                                 value={currentInternalReferral.department}
                                 onChange={(e) =>
@@ -645,7 +652,7 @@ const CheckInModal = ({
                               </Select>
                             </FormControl>
                             <FormControl>
-                              <FormLabel fontSize="12px">Doctor</FormLabel>
+                              <FormLabel fontSize="13px">Doctor</FormLabel>
                               <Select
                                 value={currentInternalReferral.emp_id}
                                 onChange={(e) => {
@@ -700,8 +707,8 @@ const CheckInModal = ({
                             align="center"
                             justify="space-between"
                           >
-                            <Text fontSize="12.5px" fontWeight="600">
-                              {referral.department} · {referral.doctor_name}
+                            <Text fontSize="14px" fontWeight="600">
+                              {referral.department}, {referral.doctor_name}
                             </Text>
                             <CloseButton
                               size="sm"
@@ -720,15 +727,15 @@ const CheckInModal = ({
               </Box>
 
               {/* Summary */}
-              <Alert status="info" borderRadius="16px" bg="#F7F7F9" border="1px solid #EFEFEF">
+              <Alert status="info" borderRadius="12px" bg="var(--hx-surface-2)" border="1px solid var(--hx-line-soft)">
                 <AlertIcon color="#4A3FD1" />
                 <Box>
-                  <AlertTitle fontSize="12.5px" fontWeight="700" color="#161616">
+                  <AlertTitle fontSize="14px" fontWeight="700" color="var(--hx-ink)">
                     Check-in Summary
                   </AlertTitle>
-                  <AlertDescription fontSize="12px" color="#5C5C66">
+                  <AlertDescription fontSize="13px" color="var(--hx-ink-2)">
                     {getPatientFullName(selectedPatient)} ·{" "}
-                    {departmentName || "General"} · {chiefComplaint || "No complaint entered"}
+                    {departmentName || "General"}, {chiefComplaint || "No complaint entered"}
                   </AlertDescription>
                 </Box>
               </Alert>

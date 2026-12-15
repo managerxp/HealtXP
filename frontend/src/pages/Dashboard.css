@@ -1,0 +1,242 @@
+/* Hallmark · redesign: full · phase 2 · shape: app screen (dashboard by role) · theme: clinical (custom) · see src/index.css for the stamp and tokens */
+.hx-dash {
+  display: grid;
+  gap: 24px;
+  color: var(--hx-ink);
+}
+
+.hx-dash-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hx-dash-head h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.hx-dash-head p {
+  margin: 4px 0 0;
+  color: var(--hx-ink-2);
+}
+
+.hx-dash-refresh,
+.hx-dash-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--hx-line);
+  border-radius: var(--hx-radius-control);
+  background: var(--hx-surface);
+  color: var(--hx-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hx-dash-refresh:hover,
+.hx-dash-link:hover {
+  background: var(--hx-surface-2);
+}
+
+.hx-dash-link {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 0;
+  color: var(--hx-accent-ink);
+}
+
+.hx-dash-actions h2,
+.hx-dash-side h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.hx-dash-action-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 12px;
+}
+
+.hx-dash-action {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 88px;
+  padding: 16px 20px;
+  border: 1px solid var(--hx-line);
+  border-radius: var(--hx-radius-panel);
+  background: var(--hx-surface);
+  color: var(--hx-ink);
+  text-decoration: none;
+  transition: border-color var(--dur-micro) ease, background-color var(--dur-micro) ease;
+}
+
+.hx-dash-action:first-child {
+  border-color: var(--hx-accent);
+  background: var(--hx-accent);
+  color: var(--hx-surface);
+}
+
+.hx-dash-action:first-child small {
+  color: var(--hx-accent-soft);
+}
+
+.hx-dash-action:hover {
+  border-color: var(--hx-accent);
+  background: var(--hx-accent-soft);
+}
+
+.hx-dash-action:first-child:hover {
+  background: var(--hx-accent-hover);
+}
+
+.hx-dash-action svg {
+  flex: none;
+}
+
+.hx-dash-action strong,
+.hx-dash-action small {
+  display: block;
+}
+
+.hx-dash-action strong {
+  font-size: 16px;
+}
+
+.hx-dash-action small {
+  margin-top: 2px;
+  color: var(--hx-ink-2);
+  font-size: var(--hx-text-sm);
+}
+
+.hx-dash-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+  gap: 20px;
+}
+
+.hx-dash-side {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.hx-dash-side-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.hx-dash-side-head h2 {
+  margin: 0;
+}
+
+.hx-dash-side-head a,
+.hx-dash-empty a,
+.hx-dash-footer-link {
+  color: var(--hx-accent-ink);
+  font-weight: 600;
+}
+
+.hx-dash-day {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hx-dash-day > span {
+  min-width: 112px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.hx-dash-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--hx-line-soft);
+}
+
+.hx-dash-list a {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--hx-line-soft);
+  color: var(--hx-ink);
+  text-decoration: none;
+}
+
+.hx-dash-list a:hover {
+  background: var(--hx-surface-2);
+}
+
+.hx-dash-time {
+  font-size: var(--hx-text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.hx-dash-who {
+  min-width: 0;
+}
+
+.hx-dash-who strong,
+.hx-dash-who small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hx-dash-who small {
+  color: var(--hx-muted);
+  font-size: var(--hx-text-sm);
+}
+
+.hx-dash-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--hx-warning-soft);
+  color: var(--hx-warning-ink);
+  font-size: var(--hx-text-xs);
+  font-weight: 600;
+}
+
+.hx-dash-status.is-done {
+  background: var(--hx-success-soft);
+  color: var(--hxp-green-ink);
+}
+
+.hx-dash-empty {
+  padding: 20px 16px;
+  border-radius: var(--hx-radius-control);
+  background: var(--hx-surface-2);
+  text-align: center;
+}
+
+.hx-dash-empty p {
+  margin: 0 0 8px;
+  color: var(--hx-ink-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-dash-action {
+    transition: none;
+  }
+}

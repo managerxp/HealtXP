@@ -533,7 +533,7 @@ const TreatmentPlan = () => {
                             borderRadius="full"
                             px={3}
                             py={1}
-                            fontSize="xs"
+                            fontSize="sm"
                             fontWeight="bold"
                           >
                             {plan.status?.toUpperCase() || 'ACTIVE'}
@@ -545,7 +545,7 @@ const TreatmentPlan = () => {
                             borderRadius="full"
                             px={3}
                             py={1}
-                            fontSize="xs"
+                            fontSize="sm"
                             fontWeight="bold"
                           >
                             {plan.priority?.toUpperCase() || 'NORMAL'}
@@ -600,7 +600,7 @@ const TreatmentPlan = () => {
                 {filteredPlans.length > 0 && (
                   <Flex justify="space-between" align="center" p={4} borderTop="1px" borderColor="gray.100">
                     <Text color="gray.600" fontSize="sm">
-                      Page {currentPage} of {totalPages} • Showing {currentPlans.length} plans
+                      Page {currentPage} of {totalPages}, Showing {currentPlans.length} plans
                     </Text>
                     <HStack spacing={2}>
                       <Button
@@ -772,7 +772,7 @@ const TreatmentPlan = () => {
                         rows={3}
                         fontSize="sm"
                       />
-                      <Text fontSize="xs" color="gray.500" mt={1}>
+                      <Text fontSize="sm" color="gray.500" mt={1}>
                         Separate multiple procedures with commas
                       </Text>
                     </FormControl>
@@ -786,7 +786,7 @@ const TreatmentPlan = () => {
                         rows={3}
                         fontSize="sm"
                       />
-                      <Text fontSize="xs" color="gray.500" mt={1}>
+                      <Text fontSize="sm" color="gray.500" mt={1}>
                         Enter simple text for medications and notes
                       </Text>
                     </FormControl>

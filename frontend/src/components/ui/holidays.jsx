@@ -55,7 +55,7 @@ const HolidaysCalendar = () => {
   const dayHeight = useBreakpointValue({ base: '80px', md: '100px' });
   const dayPadding = useBreakpointValue({ base: 1, md: 2 });
 
-  const normalizeDate = (d) => new Date(d).toISOString().split('T')[0];
+  const normalizeDate = (d) => new Date(d).toLocaleDateString("en-CA");
 
   const fetchHolidays = async () => {
     try {
@@ -204,11 +204,11 @@ const HolidaysCalendar = () => {
         <Flex gap={4} mt={2}>
           <Flex align="center" gap={1}>
             <Box w={3} h={3} bg="red.400" borderRadius="sm" />
-            <Text fontSize="xs" color="gray.600">Declared Holiday</Text>
+            <Text fontSize="sm" color="gray.600">Declared Holiday</Text>
           </Flex>
           <Flex align="center" gap={1}>
             <Box w={3} h={3} bg="purple.400" borderRadius="sm" />
-            <Text fontSize="xs" color="gray.600">Optional Holiday</Text>
+            <Text fontSize="sm" color="gray.600">Optional Holiday</Text>
           </Flex>
         </Flex>
       </Box>
@@ -227,7 +227,7 @@ const HolidaysCalendar = () => {
           {/* Calendar Grid */}
           <SimpleGrid columns={7} spacing={1} mb={8}>
             {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
-              <Box key={day} textAlign="center" py={2} fontWeight="bold" bg="gray.100" fontSize="xs">{day}</Box>
+              <Box key={day} textAlign="center" py={2} fontWeight="bold" bg="gray.100" fontSize="sm">{day}</Box>
             ))}
 
             {calendarDays.map((day, index) => {
@@ -247,11 +247,11 @@ const HolidaysCalendar = () => {
                   {day.date && (
                     <>
                       <Flex justify="space-between" align="flex-start">
-                        <Text fontWeight="bold" fontSize="xs" color={day.isToday ? 'blue.800' : 'inherit'}>
+                        <Text fontWeight="bold" fontSize="sm" color={day.isToday ? 'blue.800' : 'inherit'}>
                           {day.day}
                         </Text>
                         {day.isToday && (
-                          <Badge colorScheme="blue" fontSize="2xs" borderRadius="full" px={1}>Today</Badge>
+                          <Badge colorScheme="blue" fontSize="sm" borderRadius="full" px={1}>Today</Badge>
                         )}
                       </Flex>
                       {day.holidays.map(h => {
@@ -259,11 +259,11 @@ const HolidaysCalendar = () => {
                         return (
                           <Tooltip
                             key={h.holiday_id}
-                            label={<Box><Text>{h.name}</Text><Text fontSize="xs">{cfg.label}</Text><Text fontSize="xs">Click to edit</Text></Box>}
+                            label={<Box><Text>{h.name}</Text><Text fontSize="sm">{cfg.label}</Text><Text fontSize="sm">Click to edit</Text></Box>}
                             placement="top"
                           >
                             <Box
-                              fontSize="2xs"
+                              fontSize="sm"
                               fontWeight="semibold"
                               color={`${cfg.color}.700`}
                               mt={1}
@@ -311,7 +311,7 @@ const HolidaysCalendar = () => {
                       >
                         <Flex justify="space-between" align="flex-start">
                           <Box flex="1">
-                            <Text fontSize="xs" fontWeight="bold" color={`${cfg.color}.700`}>
+                            <Text fontSize="sm" fontWeight="bold" color={`${cfg.color}.700`}>
                               {formatDate(h.holiday_date)}
                             </Text>
                             <Text fontSize="sm" fontWeight="medium" noOfLines={1}>{h.name}</Text>

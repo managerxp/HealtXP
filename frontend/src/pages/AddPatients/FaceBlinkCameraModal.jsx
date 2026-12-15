@@ -357,7 +357,7 @@ const FaceBlinkCameraModal = ({ isOpen, onClose, onCapture }) => {
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} size="lg" isCentered>
-      <ModalOverlay bg="blackAlpha.600" backdropFilter="blur(3px)" />
+      <ModalOverlay bg="blackAlpha.600" />
       <ModalContent
         borderRadius="12px"
         overflow="hidden"
@@ -387,7 +387,7 @@ const FaceBlinkCameraModal = ({ isOpen, onClose, onCapture }) => {
                   ? "green"
                   : "orange"
               }
-              fontSize="11px"
+              fontSize="13px"
               px="8px"
               py="2px"
               borderRadius="full"
@@ -395,9 +395,9 @@ const FaceBlinkCameraModal = ({ isOpen, onClose, onCapture }) => {
               {cameraLoading
                 ? "Starting Camera..."
                 : blinkDetected
-                ? "✓ Blink Detected • Storing Photo..."
+                ? "✓ Blink Detected, Storing Photo..."
                 : faceDetected
-                ? "✓ Face Detected • Blink to Snap"
+                ? "✓ Face Detected, Blink to Snap"
                 : "Position Face in Frame"}
             </Badge>
           </Flex>
@@ -465,7 +465,7 @@ const FaceBlinkCameraModal = ({ isOpen, onClose, onCapture }) => {
                 <Text fontSize="13px" fontWeight="600">
                   Camera Access Issue
                 </Text>
-                <Text fontSize="12px" color="#94a3b8" maxW="360px">
+                <Text fontSize="13px" color="var(--hx-muted)" maxW="360px">
                   {cameraError}
                 </Text>
               </VStack>
@@ -483,7 +483,7 @@ const FaceBlinkCameraModal = ({ isOpen, onClose, onCapture }) => {
                 zIndex={10}
               >
                 <Spinner size="lg" color="#111111" thickness="3px" />
-                <Text fontSize="12px" color="#94a3b8">
+                <Text fontSize="13px" color="var(--hx-muted)">
                   Accessing camera…
                 </Text>
               </VStack>
@@ -510,7 +510,7 @@ const FaceBlinkCameraModal = ({ isOpen, onClose, onCapture }) => {
                   py="4px"
                   borderRadius="6px"
                 >
-                  <Text fontSize="11px" fontWeight="600" color="#22c55e">
+                  <Text fontSize="13px" fontWeight="600" color="var(--hxp-green-ink)">
                     ✓ Photo Captured & Storing...
                   </Text>
                 </Box>
@@ -549,7 +549,7 @@ const FaceBlinkCameraModal = ({ isOpen, onClose, onCapture }) => {
                   left="50%"
                   transform="translateX(-50%)"
                   bg="rgba(15, 23, 42, 0.85)"
-                  backdropFilter="blur(8px)"
+
                   px="14px"
                   py="6px"
                   borderRadius="full"
@@ -563,7 +563,7 @@ const FaceBlinkCameraModal = ({ isOpen, onClose, onCapture }) => {
                       borderRadius="50%"
                       bg={faceDetected ? "#22c55e" : "#eab308"}
                     />
-                    <Text fontSize="11.5px" fontWeight="500" color="white">
+                    <Text fontSize="13px" fontWeight="500" color="white">
                       {faceDetected
                         ? "Blink your eyes to snap & store 📸"
                         : "Align your face in the oval"}
@@ -599,7 +599,7 @@ const FaceBlinkCameraModal = ({ isOpen, onClose, onCapture }) => {
             bg="#111111"
             color="white"
             _hover={{ bg: "#262629" }}
-            leftIcon={<FaCamera fontSize="11px" />}
+            leftIcon={<FaCamera fontSize="13px" />}
             onClick={triggerCapture}
             isDisabled={cameraLoading || !!cameraError || !!capturedImage}
           >

@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../utils/apiOrigin';
 import React, { useState, useEffect } from 'react';
 import {
   Box,
@@ -112,7 +113,7 @@ const TabAccess = () => {
   const toast = useToast();
 
   // API base URL
-  const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:6100/api';
+  const API_BASE_URL = import.meta.env.VITE_API_URL || `${API_ORIGIN}/api`;
 
   // Fetch tab access data
   const fetchTabAccessData = async (page = 1) => {
@@ -622,7 +623,7 @@ const TabAccess = () => {
                     Role-Based Assignment
                   </Button>
                 </ButtonGroup>
-                <Text fontSize="xs" color="gray.600" mt={2}>
+                <Text fontSize="sm" color="gray.600" mt={2}>
                   {assignmentMode === 'individual' 
                     ? 'Assign tabs to a specific employee'
                     : 'Assign tabs to all employees with a specific role'
@@ -665,11 +666,11 @@ const TabAccess = () => {
                             {selectedEmployee.email_id} | {selectedEmployee.phone_number}
                           </Text>
                           {assignedTabsLoading ? (
-                            <Text fontSize="xs" color="blue.600">
+                            <Text fontSize="sm" color="blue.600">
                               <Spinner size="xs" mr={1} />Loading assigned tabs...
                             </Text>
                           ) : (
-                            <Text fontSize="xs" color="blue.600">
+                            <Text fontSize="sm" color="blue.600">
                               {assignedTabs.length} tabs currently assigned
                             </Text>
                           )}
@@ -715,11 +716,11 @@ const TabAccess = () => {
                             {roleEmployees.length} employees found with this role
                           </Text>
                           {assignedTabsLoading ? (
-                            <Text fontSize="xs" color="green.600">
+                            <Text fontSize="sm" color="green.600">
                               <Spinner size="xs" mr={1} />Loading assigned tabs...
                             </Text>
                           ) : selectedRoleEmployees.length > 0 ? (
-                            <Text fontSize="xs" color="green.600">
+                            <Text fontSize="sm" color="green.600">
                               {assignedTabs.length} unique tabs assigned across selected employees
                             </Text>
                           ) : null}
@@ -781,13 +782,13 @@ const TabAccess = () => {
                                       <Text fontSize="sm" fontWeight="medium">
                                         {employee.first_name} {employee.last_name}
                                       </Text>
-                                      <Text fontSize="xs" color="gray.600">
+                                      <Text fontSize="sm" color="gray.600">
                                         {employee.designation} - {employee.department}
                                       </Text>
-                                      <Badge fontSize="xs" colorScheme="green">
+                                      <Badge fontSize="sm" colorScheme="green">
                                         ID: {employee.employee_id}
                                       </Badge>
-                                      <Text fontSize="xs" color="gray.500">
+                                      <Text fontSize="sm" color="gray.500">
                                         {employee.specialization} ({employee.experience_years}y exp)
                                       </Text>
                                     </VStack>
@@ -881,17 +882,17 @@ const TabAccess = () => {
                                     </Text>
                                     <HStack spacing={2}>
                                       <Badge 
-                                        fontSize="xs" 
+                                        fontSize="sm" 
                                         colorScheme={isBeingRemoved ? 'red' : isBeingAdded ? 'blue' : isKept ? 'green' : 'gray'}
                                       >
                                         {isBeingRemoved ? '- Will Remove' : isBeingAdded ? '+ Will Add' : isKept ? 'Assigned' : tab.tab_code}
                                       </Badge>
-                                      <Badge fontSize="xs" colorScheme="gray">
+                                      <Badge fontSize="sm" colorScheme="gray">
                                         {tab.tab_code}
                                       </Badge>
                                     </HStack>
                                     <Text 
-                                      fontSize="xs" 
+                                      fontSize="sm" 
                                       color={isBeingRemoved ? 'red.400' : 'gray.500'}
                                     >
                                       Route: {tab.tab_routes}
@@ -963,7 +964,7 @@ const TabAccess = () => {
                             : `Assign ${selectedTabs.length} tabs to ${selectedRoleEmployees.length} employees with ${selectedRole} role`
                           }
                         </Text>
-                        <Text fontSize="xs" color="green.600" mt={1}>
+                        <Text fontSize="sm" color="green.600" mt={1}>
                           This will create {assignmentMode === 'individual' 
                             ? selectedTabs.length 
                             : selectedRoleEmployees.length * selectedTabs.length
@@ -1157,7 +1158,7 @@ const TabAccess = () => {
                           <Text fontSize="sm" fontWeight="medium">
                             {record.employee_name}
                           </Text>
-                          <Text fontSize="xs" color="gray.600">
+                          <Text fontSize="sm" color="gray.600">
                             {record.employee_code}
                           </Text>
                         </VStack>
@@ -1165,13 +1166,13 @@ const TabAccess = () => {
                       <Td>
                         <VStack align="start" spacing={1}>
                           <Text fontSize="sm">{record.tab_name}</Text>
-                          <Text fontSize="xs" color="gray.600">
+                          <Text fontSize="sm" color="gray.600">
                             Master: {record.master_tab_code}
                           </Text>
                         </VStack>
                       </Td>
                       <Td>
-                        <Badge colorScheme="blue" fontSize="xs">
+                        <Badge colorScheme="blue" fontSize="sm">
                           {record.tab_code}
                         </Badge>
                       </Td>
@@ -1180,7 +1181,7 @@ const TabAccess = () => {
                       <Td>
                         <Badge
                           colorScheme={record.is_active ? 'green' : 'red'}
-                          fontSize="xs"
+                          fontSize="sm"
                         >
                           {record.is_active ? 'Active' : 'Inactive'}
                         </Badge>

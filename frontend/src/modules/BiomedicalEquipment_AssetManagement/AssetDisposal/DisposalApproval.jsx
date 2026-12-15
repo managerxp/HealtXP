@@ -271,7 +271,7 @@ const DisposalApproval = () => {
                   <Text fontSize="2xl" fontWeight="bold" color="blue.700">
                     {stats.total}
                   </Text>
-                  <Text fontSize="xs" color="gray.600">
+                  <Text fontSize="sm" color="gray.600">
                     Awaiting your review
                   </Text>
                 </VStack>
@@ -301,7 +301,7 @@ const DisposalApproval = () => {
                   <Text fontSize="2xl" fontWeight="bold" color="orange.700">
                     {stats.highValue}
                   </Text>
-                  <Text fontSize="xs" color="gray.600">Over ₹10,000</Text>
+                  <Text fontSize="sm" color="gray.600">Over ₹10,000</Text>
                 </VStack>
               </Flex>
             </CardBody>
@@ -329,7 +329,7 @@ const DisposalApproval = () => {
                   <Text fontSize="2xl" fontWeight="bold" color="red.700">
                     {stats.urgent}
                   </Text>
-                  <Text fontSize="xs" color="gray.600">Older than 7 days</Text>
+                  <Text fontSize="sm" color="gray.600">Older than 7 days</Text>
                 </VStack>
               </Flex>
             </CardBody>
@@ -351,7 +351,7 @@ const DisposalApproval = () => {
                   <Text fontSize="md" fontWeight="bold" color="green.700">
                     {user?.name || "Admin"}
                   </Text>
-                  <Text fontSize="xs" color="gray.600">Ready to review</Text>
+                  <Text fontSize="sm" color="gray.600">Ready to review</Text>
                 </VStack>
               </Flex>
             </CardBody>
@@ -474,11 +474,11 @@ const DisposalApproval = () => {
                               {row.asset_name}
                             </Text>
                             <HStack spacing={2}>
-                              <Text fontSize="xs" color="gray.500">
+                              <Text fontSize="sm" color="gray.500">
                                 {row.model || "No Model"}
                               </Text>
                               {row.serial_number && (
-                                <Text fontSize="xs" color="gray.500">
+                                <Text fontSize="sm" color="gray.500">
                                   • SN: {row.serial_number}
                                 </Text>
                               )}
@@ -495,7 +495,7 @@ const DisposalApproval = () => {
                                 {row.requested_by_name}
                               </Text>
                             </Flex>
-                            <Text fontSize="xs" color="gray.500">
+                            <Text fontSize="sm" color="gray.500">
                               {row.department || "No Department"}
                             </Text>
                           </VStack>
@@ -512,7 +512,7 @@ const DisposalApproval = () => {
                             >
                               <TagLabel>{row.disposal_type}</TagLabel>
                             </Tag>
-                            <Text fontSize="xs" color="gray.600" noOfLines={2}>
+                            <Text fontSize="sm" color="gray.600" noOfLines={2}>
                               {row.disposal_reason?.substring(0, 80) || "No reason provided"}
                               {row.disposal_reason?.length > 80 ? "..." : ""}
                             </Text>
@@ -531,7 +531,7 @@ const DisposalApproval = () => {
                                   ? "red" 
                                   : "yellow"
                               }
-                              fontSize="xs"
+                              fontSize="sm"
                               px={2}
                               py={0.5}
                               borderRadius="full"
@@ -548,7 +548,7 @@ const DisposalApproval = () => {
                               {formatCurrency(row.scrap_value)}
                             </Text>
                             {row.scrap_value > 10000 && (
-                              <Badge colorScheme="orange" fontSize="xs">
+                              <Badge colorScheme="orange" fontSize="sm">
                                 High Value
                               </Badge>
                             )}
@@ -566,7 +566,7 @@ const DisposalApproval = () => {
                               variant="outline"
                               borderRadius="lg"
                               _hover={{
-                                transform: "translateY(-1px)",
+                                
                                 boxShadow: "sm",
                               }}
                               transition="all 0.2s"
@@ -592,7 +592,7 @@ const DisposalApproval = () => {
           scrollBehavior="outside"
           closeOnOverlayClick={!actionLoading}
         >
-          <ModalOverlay backdropFilter="blur(2px)" />
+          <ModalOverlay />
           <ModalContent borderRadius="xl" maxW="800px">
             <ModalHeader borderBottom="1px" borderColor={borderColor} pb={4}>
               <Flex align="center" gap={3}>
@@ -649,19 +649,19 @@ const DisposalApproval = () => {
                     </Heading>
                     <Grid templateColumns={{ base: "1fr", md: "repeat(2, 1fr)" }} gap={4}>
                       <GridItem>
-                        <Text fontSize="xs" color="gray.500" mb={1}>Asset Code</Text>
+                        <Text fontSize="sm" color="gray.500" mb={1}>Asset Code</Text>
                         <Text fontWeight="medium" fontSize="sm">{selected.asset_code}</Text>
                       </GridItem>
                       <GridItem>
-                        <Text fontSize="xs" color="gray.500" mb={1}>Asset Name</Text>
+                        <Text fontSize="sm" color="gray.500" mb={1}>Asset Name</Text>
                         <Text fontWeight="medium" fontSize="sm">{selected.asset_name}</Text>
                       </GridItem>
                       <GridItem>
-                        <Text fontSize="xs" color="gray.500" mb={1}>Model</Text>
+                        <Text fontSize="sm" color="gray.500" mb={1}>Model</Text>
                         <Text fontSize="sm">{selected.model || "Not specified"}</Text>
                       </GridItem>
                       <GridItem>
-                        <Text fontSize="xs" color="gray.500" mb={1}>Serial Number</Text>
+                        <Text fontSize="sm" color="gray.500" mb={1}>Serial Number</Text>
                         <Text fontSize="sm">{selected.serial_number || "Not available"}</Text>
                       </GridItem>
                     </Grid>
@@ -680,7 +680,7 @@ const DisposalApproval = () => {
                           <Avatar size="sm" name={selected.requested_by_name} bg="blue.500" />
                           <VStack align="start" spacing={0}>
                             <Text fontSize="sm" fontWeight="medium">{selected.requested_by_name}</Text>
-                            <Text fontSize="xs" color="gray.500">Requester</Text>
+                            <Text fontSize="sm" color="gray.500">Requester</Text>
                           </VStack>
                         </Flex>
                       </GridItem>
@@ -688,7 +688,7 @@ const DisposalApproval = () => {
                         <Flex align="center" gap={2} mb={2}>
                           <Icon as={FaTags} color="blue.500" />
                           <VStack align="start" spacing={0}>
-                            <Text fontSize="xs" color="gray.500">Disposal Type</Text>
+                            <Text fontSize="sm" color="gray.500">Disposal Type</Text>
                             <Text fontWeight="medium">{selected.disposal_type}</Text>
                           </VStack>
                         </Flex>
@@ -697,7 +697,7 @@ const DisposalApproval = () => {
                         <Flex align="center" gap={2} mb={2}>
                           <Icon as={FaCalendarAlt} color="blue.500" />
                           <VStack align="start" spacing={0}>
-                            <Text fontSize="xs" color="gray.500">Proposed Date</Text>
+                            <Text fontSize="sm" color="gray.500">Proposed Date</Text>
                             <Text fontWeight="medium">
                               {formatDateOnly(selected.proposed_disposal_date)}
                             </Text>
@@ -708,7 +708,7 @@ const DisposalApproval = () => {
                         <Flex align="center" gap={2} mb={2}>
                           <Icon as={FaBuilding} color="blue.500" />
                           <VStack align="start" spacing={0}>
-                            <Text fontSize="xs" color="gray.500">Location</Text>
+                            <Text fontSize="sm" color="gray.500">Location</Text>
                             <Text fontWeight="medium">{selected.location_name || "Not specified"}</Text>
                           </VStack>
                         </Flex>
@@ -762,7 +762,7 @@ const DisposalApproval = () => {
                       }}
                       isDisabled={actionLoading}
                     />
-                    <Text fontSize="xs" color="gray.500" mt={2}>
+                    <Text fontSize="sm" color="gray.500" mt={2}>
                       Minimum 10 characters required. Be specific about your decision.
                     </Text>
                   </Box>
@@ -804,7 +804,7 @@ const DisposalApproval = () => {
                   loadingText="Approving..."
                   boxShadow="md"
                   _hover={{
-                    transform: "translateY(-1px)",
+                    
                     boxShadow: "lg",
                   }}
                   transition="all 0.2s"

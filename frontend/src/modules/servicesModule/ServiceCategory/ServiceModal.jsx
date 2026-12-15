@@ -357,7 +357,7 @@ const ServiceModal = ({
   return (
     <Modal isOpen={isOpen} onClose={onClose} size={serviceType === "bed" ? "xl" : "lg"}>
       <ModalOverlay />
-      <ModalContent borderRadius="10px" overflow="hidden">
+      <ModalContent borderRadius="8px" overflow="hidden">
         <ModalHeader
           bg={serviceType === "bed" ? "#14532D" : "#161616"}
           color="white"
@@ -388,7 +388,7 @@ const ServiceModal = ({
                 borderRadius="8px"
                 border="1px solid #E5E5E5"
               >
-                <FormLabel fontSize="12px" fontWeight="600" color="#475569" mb={2}>
+                <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-ink-2)" mb={2}>
                   SERVICE TYPE
                 </FormLabel>
                 <HStack spacing={4}>
@@ -455,7 +455,7 @@ const ServiceModal = ({
                       borderRadius="8px"
                     >
                       <FormControl isRequired isInvalid={errors.bed_type}>
-                        <FormLabel fontSize="12.5px" fontWeight="600" color="#14532D">
+                        <FormLabel fontSize="14px" fontWeight="600" color="var(--hxp-green-ink)">
                           Select Bed Type (Bulk Assignment)
                         </FormLabel>
                         <Select
@@ -479,7 +479,7 @@ const ServiceModal = ({
                                 .length}{" "}
                               Beds will be updated
                             </Badge>
-                            <Text fontSize="11px" color="#166534">
+                            <Text fontSize="13px" color="var(--hxp-green-ink)">
                               All hospital beds of this type will have this hourly rate.
                             </Text>
                           </HStack>
@@ -499,7 +499,7 @@ const ServiceModal = ({
                     >
                       <Flex justify="space-between" align="center" mb={2}>
                         <FormLabel
-                          fontSize="12.5px"
+                          fontSize="14px"
                           fontWeight="600"
                           color="#161616"
                           mb={0}
@@ -544,7 +544,7 @@ const ServiceModal = ({
                         borderRadius="6px"
                       >
                         {filteredBeds.length === 0 ? (
-                          <Text fontSize="12px" color="gray.500" textAlign="center" py={3}>
+                          <Text fontSize="13px" color="gray.500" textAlign="center" py={3}>
                             No matching beds found.
                           </Text>
                         ) : (
@@ -571,14 +571,14 @@ const ServiceModal = ({
                                     />
                                     <Box flex="1" overflow="hidden">
                                       <Text
-                                        fontSize="12px"
+                                        fontSize="13px"
                                         fontWeight="600"
                                         color="#0f172a"
                                         isTruncated
                                       >
                                         {b.bed_number}
                                       </Text>
-                                      <HStack spacing={1} fontSize="10.5px" color="#969696">
+                                      <HStack spacing={1} fontSize="13px" color="var(--hx-muted)">
                                         <Text>{b.bed_type}</Text>
                                         <Text>•</Text>
                                         <Text>
@@ -587,7 +587,7 @@ const ServiceModal = ({
                                       </HStack>
                                     </Box>
                                     <Badge
-                                      fontSize="9px"
+                                      fontSize="13px"
                                       colorScheme={
                                         b.status === "Available"
                                           ? "green"
@@ -606,7 +606,7 @@ const ServiceModal = ({
                         )}
                       </Box>
                       {errors.bed_ids && (
-                        <Text fontSize="12px" color="red.500" mt={1}>
+                        <Text fontSize="13px" color="red.500" mt={1}>
                           {errors.bed_ids}
                         </Text>
                       )}
@@ -644,11 +644,11 @@ const ServiceModal = ({
                         fontWeight="600"
                         color="#14532D"
                       />
-                      <InputRightAddon fontSize="12px" color="#969696">
+                      <InputRightAddon fontSize="13px" color="var(--hx-muted)">
                         per hour
                       </InputRightAddon>
                     </InputGroup>
-                    <Text fontSize="11px" color="#969696" mt={1}>
+                    <Text fontSize="13px" color="var(--hx-muted)" mt={1}>
                       Stay Bill = (Discharge Date/Time − Admitted Date/Time in hours) × Hourly Rate.
                     </Text>
                     <FormErrorMessage>{errors.hourly_rate}</FormErrorMessage>
@@ -657,7 +657,7 @@ const ServiceModal = ({
                   {/* Service Code & Name (Optional or Auto) */}
                   <HStack spacing={3}>
                     <FormControl flex="1">
-                      <FormLabel fontSize="12px" color="#475569">
+                      <FormLabel fontSize="13px" color="var(--hx-ink-2)">
                         Service Code (Auto if blank)
                       </FormLabel>
                       <Input
@@ -671,7 +671,7 @@ const ServiceModal = ({
                     </FormControl>
 
                     <FormControl flex="2">
-                      <FormLabel fontSize="12px" color="#475569">
+                      <FormLabel fontSize="13px" color="var(--hx-ink-2)">
                         Service Name
                       </FormLabel>
                       <Input

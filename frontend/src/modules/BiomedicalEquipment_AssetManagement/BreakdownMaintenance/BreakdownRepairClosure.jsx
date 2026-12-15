@@ -1,3 +1,4 @@
+import { Navigate } from "react-router-dom";
 import React, { useState, useRef, useEffect } from "react";
 import {
   Card,
@@ -30,7 +31,7 @@ const repairTypes = [
   { value: "Other", label: "Other" },
 ];
 
-const BreakdownRepairClosure = ({ breakdown, onSuccess }) => {
+const ClosureForm = ({ breakdown, onSuccess }) => {
   const toast = useToast();
   
   const cardBg = useColorModeValue("white", "gray.800");
@@ -157,9 +158,9 @@ const BreakdownRepairClosure = ({ breakdown, onSuccess }) => {
             <VStack align="start" spacing={1}>
               <Text fontWeight="600">{breakdown.complaint_no}</Text>
               <Text fontSize="sm" color="gray.600">
-                {breakdown.asset_name} • {breakdown.breakdown_type}
+                {breakdown.asset_name}, {breakdown.breakdown_type}
               </Text>
-              <Text fontSize="xs" color="gray.500">
+              <Text fontSize="sm" color="gray.500">
                 Priority: {breakdown.priority}
               </Text>
             </VStack>
@@ -204,7 +205,7 @@ Example:
                 resize="vertical"
                 isDisabled={submitting}
               />
-              <Text fontSize="xs" color="gray.500" mt={1}>
+              <Text fontSize="sm" color="gray.500" mt={1}>
                 Be specific about what caused the problem
               </Text>
             </FormControl>
@@ -228,7 +229,7 @@ Example:
                 resize="vertical"
                 isDisabled={submitting}
               />
-              <Text fontSize="xs" color="gray.500" mt={1}>
+              <Text fontSize="sm" color="gray.500" mt={1}>
                 Detail the specific repair steps and any parts used
               </Text>
             </FormControl>
@@ -273,7 +274,7 @@ Example:
                 resize="vertical"
                 isDisabled={submitting}
               />
-              <Text fontSize="xs" color="gray.500" mt={1}>
+              <Text fontSize="sm" color="gray.500" mt={1}>
                 Optional: Future recommendations or observations
               </Text>
             </FormControl>
@@ -291,7 +292,7 @@ Example:
               Close Breakdown
             </Button>
             
-            <Text fontSize="xs" color="gray.500" textAlign="center">
+            <Text fontSize="sm" color="gray.500" textAlign="center">
               This action will mark the complaint as resolved and close it from your assigned list
             </Text>
           </Stack>
@@ -300,5 +301,9 @@ Example:
     </VStack>
   );
 };
+
+// Closing needs a complaint; without one, pick it from the assigned list first.
+const BreakdownRepairClosure = (props) =>
+  props.breakdown ? <ClosureForm {...props} /> : <Navigate to="/biomedical/breakdown/assigned" replace />;
 
 export default BreakdownRepairClosure;

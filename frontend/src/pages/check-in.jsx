@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../utils/apiOrigin';
 import React, { useState, useEffect } from 'react';
 import {
   Box,
@@ -93,7 +94,7 @@ const FollowUpCheckInTab = ({
 
   const getAvatarUrl = (photoUrl, name) => {
     if (photoUrl && !photoUrl.includes('null')) {
-      return `http://localhost:6100${photoUrl}`;
+      return `${API_ORIGIN}${photoUrl}`;
     }
     return null;
   };
@@ -175,10 +176,10 @@ const FollowUpCheckInTab = ({
                         <Text fontSize="sm" color="gray.600">
                           ID: {patient.patient_id}
                         </Text>
-                        <Text fontSize="xs" color="gray.500">
-                          Age: {calculateAge(patient.date_of_birth)} • {getGenderDisplay(patient.gender)}
+                        <Text fontSize="sm" color="gray.500">
+                          Age: {calculateAge(patient.date_of_birth)}, {getGenderDisplay(patient.gender)}
                         </Text>
-                        <Badge colorScheme="purple" variant="subtle" fontSize="xs">
+                        <Badge colorScheme="purple" variant="subtle" fontSize="sm">
                           Follow-up
                         </Badge>
                       </Box>
@@ -189,7 +190,7 @@ const FollowUpCheckInTab = ({
                       <Text fontSize="sm" fontWeight="500">
                         {getFollowUpDate(patient)}
                       </Text>
-                      <Text fontSize="xs" color="gray.500">
+                      <Text fontSize="sm" color="gray.500">
                         Scheduled
                       </Text>
                     </VStack>
@@ -208,7 +209,7 @@ const FollowUpCheckInTab = ({
                         <strong>Type:</strong> {patient.check_in_type || 'OPD'}
                       </Text>
                       {patient.medications && (
-                        <Text fontSize="xs" color="gray.600" fontStyle="italic">
+                        <Text fontSize="sm" color="gray.600" fontStyle="italic">
                           Meds: {patient.medications}
                         </Text>
                       )}
@@ -607,7 +608,7 @@ const PatientCheckInPage = () => {
 
   const getAvatarUrl = (photoUrl, name) => {
     if (photoUrl && !photoUrl.includes('null')) {
-      return `http://localhost:6100${photoUrl}`;
+      return `${API_ORIGIN}${photoUrl}`;
     }
     return null;
   };
@@ -973,7 +974,7 @@ const PatientCheckInPage = () => {
         checkInPayload.appointment_id = selectedAppointment.appointment_id;
       }
 
-      const checkInResponse = await fetch('http://localhost:6100/api/check-in/create', {
+      const checkInResponse = await fetch(`${API_ORIGIN}/api/check-in/create`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -997,7 +998,7 @@ const PatientCheckInPage = () => {
             ...referralData
           };
 
-          const referralResponse = await fetch('http://localhost:6100/api/referrals/create', {
+          const referralResponse = await fetch(`${API_ORIGIN}/api/referrals/create`, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
@@ -1021,7 +1022,7 @@ const PatientCheckInPage = () => {
               emp_id: referral.emp_id
             };
 
-            const referralResponse = await fetch('http://localhost:6100/api/referrals/create', {
+            const referralResponse = await fetch(`${API_ORIGIN}/api/referrals/create`, {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
@@ -1165,7 +1166,7 @@ const PatientCheckInPage = () => {
                 <Icon as={List} size={16} />
                 <Text>Pending Check-ins</Text>
                 {pendingCheckIns.length > 0 && (
-                  <Badge colorScheme="blue" variant="solid" borderRadius="full" fontSize="xs">
+                  <Badge colorScheme="blue" variant="solid" borderRadius="full" fontSize="sm">
                     {pendingCheckIns.length}
                   </Badge>
                 )}
@@ -1176,7 +1177,7 @@ const PatientCheckInPage = () => {
                 <Icon as={Calendar} size={16} />
                 <Text>Appointments</Text>
                 {pendingAppointments.length > 0 && (
-                  <Badge colorScheme="orange" variant="solid" borderRadius="full" fontSize="xs">
+                  <Badge colorScheme="orange" variant="solid" borderRadius="full" fontSize="sm">
                     {pendingAppointments.length}
                   </Badge>
                 )}
@@ -1187,7 +1188,7 @@ const PatientCheckInPage = () => {
                 <Icon as={RefreshCw} size={16} />
                 <Text>Follow-up Check-in</Text>
                 {followUpPatients.length > 0 && (
-                  <Badge colorScheme="purple" variant="solid" borderRadius="full" fontSize="xs">
+                  <Badge colorScheme="purple" variant="solid" borderRadius="full" fontSize="sm">
                     {followUpPatients.length}
                   </Badge>
                 )}
@@ -1198,7 +1199,7 @@ const PatientCheckInPage = () => {
                 <Icon as={Users} size={16} />
                 <Text>Checked-in Patients</Text>
                 {checkedInPatients.length > 0 && (
-                  <Badge colorScheme="green" variant="solid" borderRadius="full" fontSize="xs">
+                  <Badge colorScheme="green" variant="solid" borderRadius="full" fontSize="sm">
                     {checkedInPatients.length}
                   </Badge>
                 )}
@@ -1274,7 +1275,7 @@ const PatientCheckInPage = () => {
                                       ID: {patient.patient_id}
                                     </Text>
                                     {hasAppointment && (
-                                      <Badge colorScheme="orange" variant="subtle" fontSize="xs">
+                                      <Badge colorScheme="orange" variant="subtle" fontSize="sm">
                                         Has Appointment
                                       </Badge>
                                     )}
@@ -1300,7 +1301,7 @@ const PatientCheckInPage = () => {
                                     <Text fontSize="sm" color="gray.600">
                                       {appointmentDetails?.department || 'General'}
                                     </Text>
-                                    <Text fontSize="xs" color="gray.500">
+                                    <Text fontSize="sm" color="gray.500">
                                       {appointmentDetails?.purpose || 'Regular Consultation'}
                                     </Text>
                                   </VStack>
@@ -1638,7 +1639,7 @@ const PatientCheckInPage = () => {
                             Patient ID: {selectedPatient.patient_id}
                           </Text>
                           <Text fontSize="sm" color="gray.600">
-                            Age: {selectedPatient.age || 'N/A'} • Gender: {selectedPatient.gender || 'N/A'}
+                            Age: {selectedPatient.age || 'N/A'}, Gender: {selectedPatient.gender || 'N/A'}
                           </Text>
                         </Box>
                       </HStack>
@@ -1840,8 +1841,8 @@ const PatientCheckInPage = () => {
                                   <HStack spacing={2}>
                                     <Box>
                                       <Text fontWeight="600">{dept.department}</Text>
-                                      <Text fontSize="xs">{dept.doctor_name}</Text>
-                                      <Text fontSize="xs" textTransform="capitalize">
+                                      <Text fontSize="sm">{dept.doctor_name}</Text>
+                                      <Text fontSize="sm" textTransform="capitalize">
                                         {dept.priority} priority
                                       </Text>
                                     </Box>
@@ -1886,8 +1887,8 @@ const PatientCheckInPage = () => {
                               <HStack spacing={2}>
                                 <Box>
                                   <Text fontWeight="600">{dept.department}</Text>
-                                  <Text fontSize="xs">{dept.doctor_name}</Text>
-                                  <Text fontSize="xs">Appointment Booking</Text>
+                                  <Text fontSize="sm">{dept.doctor_name}</Text>
+                                  <Text fontSize="sm">Appointment Booking</Text>
                                 </Box>
                               </HStack>
                             </Badge>
@@ -1944,7 +1945,7 @@ const PatientCheckInPage = () => {
                                 ...prev,
                                 referring_physician_name: e.target.value
                               }))}
-                              placeholder="Dr. John Smith"
+                              placeholder="Doctor name"
                               bg="white"
                             />
                           </FormControl>
@@ -2130,7 +2131,7 @@ const PatientCheckInPage = () => {
                                       <HStack spacing={2}>
                                         <Box>
                                           <Text fontWeight="600">{referral.department}</Text>
-                                          <Text fontSize="xs">{referral.doctor_name}</Text>
+                                          <Text fontSize="sm">{referral.doctor_name}</Text>
                                         </Box>
                                         <CloseButton 
                                           size="sm" 

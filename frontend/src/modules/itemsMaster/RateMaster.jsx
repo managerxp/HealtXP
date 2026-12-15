@@ -564,7 +564,7 @@ const RateMaster = () => {
                                                 <Td>{startIndex + idx + 1}</Td>
                                                 <Td>
                                                     <Text fontWeight="bold">{r.item_name}</Text>
-                                                    <Text fontSize="xs" color="gray.500">{r.item_code}</Text>
+                                                    <Text fontSize="sm" color="gray.500">{r.item_code}</Text>
                                                 </Td>
                                                 <Td>{r.vendor_name}</Td>
                                                 <Td>{r.uom_name || r.uom_code}</Td>
@@ -572,7 +572,7 @@ const RateMaster = () => {
                                                 <Td isNumeric>{r.gst_percentage ?? 0}</Td>
                                                 <Td isNumeric>{r.discount_percentage ?? 0}</Td>
                                                 <Td>
-                                                    <Text fontSize="xs">
+                                                    <Text fontSize="sm">
                                                         {r.effective_from ? new Date(r.effective_from).toLocaleDateString() : "-"} → {r.effective_to ? new Date(r.effective_to).toLocaleDateString() : "Open"}
                                                     </Text>
                                                 </Td>
@@ -850,7 +850,7 @@ const RateFormModal = ({
                             <Box>
                                 <Text fontWeight="medium" mb={2}>Effective To</Text>
                                 <Input type="date" value={formData.effective_to} onChange={(e) => setFormData((p) => ({ ...p, effective_to: e.target.value }))} />
-                                <Text fontSize="xs" color="gray.500">Leave blank if open-ended</Text>
+                                <Text fontSize="sm" color="gray.500">Leave blank if open-ended</Text>
                             </Box>
                         </Flex>
 

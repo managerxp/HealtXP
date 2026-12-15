@@ -1,4 +1,5 @@
 import pool from "../../config/database.js";
+import { normalizeTenders } from "../../utils/tenders.js";
 
 /* =========================================================================
    1. IPD DASHBOARD & ANALYTICS
@@ -259,8 +260,9 @@ export const createPatientAdmission = async (req, res) => {
 
     // 9. Initial Deposit / Advance Payment if provided
     let depositRecord = null;
-    if (initial_deposit && parseFloat(initial_deposit) > 0) {
-      const depositAmount = parseFloat(initial_deposit);
+    const depositRecords = [];
+    const deposits = initial_deposit && parseFloat(initial_deposit) > 0 ? normalizeTenders({ ...req.body, payment_mode }, parseFloat(initial_deposit)) : [];
+    for (const tender of deposits) {
       const depRes = await client.query(
         `INSERT INTO advance_payments (
           hospital_id,
@@ -280,14 +282,15 @@ export const createPatientAdmission = async (req, res) => {
           resolvedHospitalId,
           patient_id,
           newAdmission.admission_id,
-          depositAmount,
-          payment_mode,
-          payment_reference || null,
+          tender.amount,
+          tender.mode,
+          tender.reference || payment_reference || null,
           resolvedAdmittedBy,
           `Initial IPD admission deposit for ${admission_number}`,
         ]
       );
-      depositRecord = depRes.rows[0];
+      depositRecords.push(depRes.rows[0]);
+      depositRecord = depositRecord || depRes.rows[0];
     }
 
     // 10. Initialize standard departmental clearances
@@ -322,12 +325,13 @@ export const createPatientAdmission = async (req, res) => {
           patient_name: `${patient.first_name} ${patient.last_name}`,
         },
         initial_deposit: depositRecord,
+        initial_deposits: depositRecords,
       },
     });
   } catch (error) {
     await client.query("ROLLBACK");
     console.error("Error creating admission:", error);
-    return res.status(500).json({ success: false, message: "Failed to admit patient", error: error.message });
+    return res.status(error.statusCode || 500).json({ success: false, message: error.statusCode ? error.message : "Failed to admit patient", error: error.message });
   } finally {
     client.release();
   }

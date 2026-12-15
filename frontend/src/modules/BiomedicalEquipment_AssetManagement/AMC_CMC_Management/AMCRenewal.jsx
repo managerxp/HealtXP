@@ -642,7 +642,7 @@ const AMCRenewal = () => {
                             <AlertIcon />
                             <Box>
                                 <Text fontWeight="medium">Important Information</Text>
-                                <Text fontSize="xs">
+                                <Text fontSize="sm">
                                     This will create a new AMC contract with the selected assets.
                                     The current contract will be marked as Renewed immediately.
                                 </Text>

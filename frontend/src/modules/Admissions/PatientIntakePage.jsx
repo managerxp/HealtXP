@@ -452,7 +452,7 @@ const PatientIntakeForm = () => {
                     <Text fontSize="sm">
                       {new Date(intake.submitted_at).toLocaleDateString()}
                     </Text>
-                    <Text fontSize="xs" color="gray.600">
+                    <Text fontSize="sm" color="gray.600">
                       by {intake.added_by_first_name} {intake.added_by_last_name}
                     </Text>
                   </Td>

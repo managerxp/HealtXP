@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../utils/apiOrigin';
 import {
   Box,
   Button,
@@ -52,7 +53,7 @@ const DocumentSearch = () => {
     const fetchPatients = async () => {
       try {
         setPatientsLoading(true);
-        const response = await fetch('http://localhost:6100/api/patients');
+        const response = await fetch(`${API_ORIGIN}/api/patients`);
         const data = await response.json();
         setPatients(data.patients || []);
       } catch (error) {
@@ -106,7 +107,7 @@ const DocumentSearch = () => {
     try {
       setLoading(true);
       const response = await fetch(
-        `http://localhost:6100/api/emr-documents/patient/${selectedPatient}`
+        `${API_ORIGIN}/api/emr-documents/patient/${selectedPatient}`
       );
       const data = await response.json();
 
@@ -150,7 +151,7 @@ const DocumentSearch = () => {
   };
 
   const handleDownloadFile = (file) => {
-    const filePath = `http://localhost:6100${file.path}`;
+    const filePath = `${API_ORIGIN}${file.path}`;
     const link = document.createElement('a');
     link.href = filePath;
     link.download = file.originalname;
@@ -250,9 +251,9 @@ const DocumentSearch = () => {
 
           {/* Patient Info Card */}
           {selectedPatientData && (
-            <Card bg="white" boxShadow="sm" borderLeft="4px" borderLeftColor="blue.500">
+            <Card bg="white" boxShadow="sm" borderLeft="1px" borderLeftColor="blue.500">
               <CardBody>
-                <Grid templateColumns="repeat(auto-fit, minmax(200px, 1fr))" gap={4}>
+                <Grid templateColumns="repeat(auto-fit, minmax(min(200px, 100%), 1fr))" gap={4}>
                   <Box>
                     <Text fontSize="sm" color="gray.500" fontWeight="600">
                       FULL NAME
@@ -367,7 +368,7 @@ const DocumentSearch = () => {
                       <Heading size="md" color="gray.800" mb={4}>
                         Recent Documents
                       </Heading>
-                      <Grid templateColumns="repeat(auto-fit, minmax(300px, 1fr))" gap={6}>
+                      <Grid templateColumns="repeat(auto-fit, minmax(min(300px, 100%), 1fr))" gap={6}>
                         {filteredDocuments.map((doc) => (
                           <Card
                             key={doc.doc_id}
@@ -375,9 +376,9 @@ const DocumentSearch = () => {
                             boxShadow="lg"
                             cursor="pointer"
                             onClick={() => handleViewDocument(doc)}
-                            _hover={{ transform: 'translateY(-4px)', boxShadow: 'xl' }}
+                            _hover={{ boxShadow: 'xl' }}
                             transition="all 0.3s"
-                            borderLeft="4px"
+                            borderLeft="1px"
                             borderLeftColor="blue.500"
                           >
                             <CardBody>
@@ -532,7 +533,7 @@ const DocumentSearch = () => {
                     {file.mimetype && file.mimetype.includes('image') && (
                       <Box borderRadius="md" overflow="hidden" border="1px" borderColor="gray.200">
                         <Image
-                          src={`http://localhost:6100${file.path}`}
+                          src={`${API_ORIGIN}${file.path}`}
                           alt={file.originalname}
                           maxH="400px"
                           w="100%"

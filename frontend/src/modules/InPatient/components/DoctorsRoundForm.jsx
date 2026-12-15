@@ -208,7 +208,7 @@ const DoctorsRoundForm = ({ patient, onRoundCreated, quickActions }) => {
     const [formData, setFormData] = useState({
         patient_id: patient.patient_id,
         casesheet_id: patient.case_sheet_id,
-        progress_date: new Date().toISOString().split('T')[0],
+        progress_date: new Date().toLocaleDateString("en-CA"),
         subjective: '',
         objective: '',
         assessment: '',
@@ -715,7 +715,7 @@ const DoctorsRoundForm = ({ patient, onRoundCreated, quickActions }) => {
             // Reset form
             setFormData({
                 ...formData,
-                progress_date: new Date().toISOString().split('T')[0],
+                progress_date: new Date().toLocaleDateString("en-CA"),
                 subjective: '',
                 objective: '',
                 assessment: '',
@@ -1196,7 +1196,7 @@ const DoctorsRoundForm = ({ patient, onRoundCreated, quickActions }) => {
                                                             {(medication.number_of_doses || 0) >= 1 && formData.mar_start_date && (
                                                                 <Box mt={2}>
                                                                     <Flex justify="space-between" align="center" mb={2}>
-                                                                        <Text fontSize="xs" fontWeight="bold">
+                                                                        <Text fontSize="sm" fontWeight="bold">
                                                                             <TimeIcon mr={1} />
                                                                             Administration Times:
                                                                         </Text>
@@ -1340,7 +1340,7 @@ const DoctorsRoundForm = ({ patient, onRoundCreated, quickActions }) => {
                                                                         onChange={(e) => updateAdministrationStage(index, 'scheduled_time', e.target.value)}
                                                                     />
                                                                 ) : (
-                                                                    <Text fontSize="xs">N/A</Text>
+                                                                    <Text fontSize="sm">N/A</Text>
                                                                 )}
                                                             </Td>
                                                         </Tr>

@@ -462,7 +462,7 @@ const GRNListPage = () => {
                           variant="subtle"
                           px={3} py={1}
                           borderRadius="full"
-                          fontSize="xs"
+                          fontSize="sm"
                           fontWeight="600"
                         >
                           {status.toUpperCase()}
@@ -477,7 +477,7 @@ const GRNListPage = () => {
                             colorScheme={status === "completed" ? "green" : "blue"}
                             borderRadius="full"
                           />
-                          <Text fontSize="xs" color="gray.600">{progress.toFixed(0)}%</Text>
+                          <Text fontSize="sm" color="gray.600">{progress.toFixed(0)}%</Text>
                         </VStack>
                       </Td>
                       <Td textAlign="center">
@@ -609,19 +609,19 @@ const GRNListPage = () => {
                     <HStack spacing={8}>
                       {viewing.header.invoice_no && (
                         <VStack align="start" spacing={0}>
-                          <Text fontSize="xs" color="gray.500" fontWeight="600">Invoice No</Text>
+                          <Text fontSize="sm" color="gray.500" fontWeight="600">Invoice No</Text>
                           <Text fontWeight="600">{viewing.header.invoice_no}</Text>
                         </VStack>
                       )}
                       {viewing.header.invoice_date && (
                         <VStack align="start" spacing={0}>
-                          <Text fontSize="xs" color="gray.500" fontWeight="600">Invoice Date</Text>
+                          <Text fontSize="sm" color="gray.500" fontWeight="600">Invoice Date</Text>
                           <Text fontWeight="600">{fmtDate(viewing.header.invoice_date)}</Text>
                         </VStack>
                       )}
                       {viewing.header.remarks && (
                         <VStack align="start" spacing={0}>
-                          <Text fontSize="xs" color="gray.500" fontWeight="600">Remarks</Text>
+                          <Text fontSize="sm" color="gray.500" fontWeight="600">Remarks</Text>
                           <Text>{viewing.header.remarks}</Text>
                         </VStack>
                       )}

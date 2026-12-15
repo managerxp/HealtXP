@@ -267,7 +267,7 @@ const CreatePrescription = ({ onSuccess }) => {
               <IconButton icon={<ChevronLeftIcon />} onClick={() => navigate(-1)} variant="ghost" aria-label="Back" size="md" />
               <VStack align="start" spacing={0}>
                 <Heading size="md" color="gray.800">{isEditMode ? 'Edit Prescription' : 'New Prescription'}</Heading>
-                <Text fontSize="xs" color="gray.500">Case ID: {formData.casesheet_id || 'N/A'}</Text>
+                <Text fontSize="sm" color="gray.500">Case ID: {formData.casesheet_id || 'N/A'}</Text>
               </VStack>
             </HStack>
             {prescriptionData?.allergies && (
@@ -307,12 +307,12 @@ const CreatePrescription = ({ onSuccess }) => {
                 <Card bg="white" borderRadius="xl" boxShadow="sm" border="1px solid" borderColor="gray.100">
                   <Box p={6}>
                     <Flex justify="space-between" align="center" mb={4}>
-                      <Heading size="sm" color="gray.700" fontWeight="700">📋 Medications</Heading>
+                      <Heading size="sm" color="gray.700" fontWeight="700">Medications</Heading>
                       <Button size="sm" leftIcon={<AddIcon />} colorScheme="blue" variant="solid" onClick={addMedicine}>Add Med</Button>
                     </Flex>
                     
                     <HStack spacing={2} mb={4} flexWrap="wrap">
-                      <Text fontSize="xs" color="gray.500">Quick Add:</Text>
+                      <Text fontSize="sm" color="gray.500">Quick Add:</Text>
                       {commonMeds.map(med => (
                         <Badge key={med} colorScheme="gray" py={1} px={2} borderRadius="md" cursor="pointer" _hover={{ bg: "blue.50", color: "blue.600" }} onClick={() => handleQuickAdd(med)}>{med}</Badge>
                       ))}
@@ -320,7 +320,7 @@ const CreatePrescription = ({ onSuccess }) => {
 
                     <VStack spacing={4} align="stretch">
                       {formData.medicines.map((med, index) => (
-                        <Box key={index} p={4} bg="gray.50" borderRadius="lg" borderLeft="4px solid" borderLeftColor="blue.400">
+                        <Box key={index} p={4} bg="gray.50" borderRadius="lg" borderLeft="1px solid" borderLeftColor="blue.400">
                           <Flex justify="space-between" align="center" mb={3}>
                             <Badge colorScheme="blue" variant="subtle">Rx #{index + 1}</Badge>
                             {formData.medicines.length > 1 && <IconButton icon={<DeleteIcon />} size="xs" colorScheme="red" variant="ghost" onClick={() => removeMedicine(index)} />}
@@ -329,11 +329,11 @@ const CreatePrescription = ({ onSuccess }) => {
                           {/* Row 1: Name & Type */}
                           <HStack spacing={3} mb={3}>
                             <FormControl flex={2} isRequired>
-                              <FormLabel fontSize="2xs" textTransform="uppercase" color="gray.500">Drug Name</FormLabel>
+                              <FormLabel fontSize="sm" color="gray.500">Drug Name</FormLabel>
                               <Input size="sm" bg="white" value={med.generic_name} onChange={(e) => handleMedicineDetailChange(index, 'generic_name', e.target.value)} placeholder="e.g., Paracetamol" />
                             </FormControl>
                             <FormControl flex={1}>
-                              <FormLabel fontSize="2xs" textTransform="uppercase" color="gray.500">Type</FormLabel>
+                              <FormLabel fontSize="sm" color="gray.500">Type</FormLabel>
                               <Select size="sm" bg="white" value={med.medicine_type} onChange={(e) => handleMedicineDetailChange(index, 'medicine_type', e.target.value)}>
                                 <option value="tablet">Tablet</option><option value="capsule">Capsule</option><option value="syrup">Syrup</option><option value="injection">Injection</option><option value="drops">Drops</option>
                               </Select>
@@ -343,15 +343,15 @@ const CreatePrescription = ({ onSuccess }) => {
                           {/* Row 2: Dosage, Qty, Days */}
                           <HStack spacing={3} mb={3}>
                             <FormControl>
-                              <FormLabel fontSize="2xs" textTransform="uppercase" color="gray.500">Dosage</FormLabel>
+                              <FormLabel fontSize="sm" color="gray.500">Dosage</FormLabel>
                               <Input size="sm" bg="white" value={med.dosage} onChange={(e) => handleMedicineDetailChange(index, 'dosage', e.target.value)} placeholder="500mg" />
                             </FormControl>
                             <FormControl>
-                              <FormLabel fontSize="2xs" textTransform="uppercase" color="gray.500">Total Qty</FormLabel>
+                              <FormLabel fontSize="sm" color="gray.500">Total Qty</FormLabel>
                               <Input size="sm" bg="white" type="number" value={med.quantity} onChange={(e) => updateMedicine(index, 'quantity', e.target.value)} placeholder="10" />
                             </FormControl>
                             <FormControl>
-                              <FormLabel fontSize="2xs" textTransform="uppercase" color="gray.500">Days</FormLabel>
+                              <FormLabel fontSize="sm" color="gray.500">Days</FormLabel>
                               <Input size="sm" bg="white" type="number" value={med.no_of_days} onChange={(e) => updateMedicine(index, 'no_of_days', e.target.value)} placeholder="5" />
                             </FormControl>
                           </HStack>
@@ -359,13 +359,13 @@ const CreatePrescription = ({ onSuccess }) => {
                           {/* Row 3: Frequency & Timing */}
                           <HStack spacing={3} mb={3}>
                             <FormControl>
-                              <FormLabel fontSize="2xs" textTransform="uppercase" color="gray.500">Frequency</FormLabel>
+                              <FormLabel fontSize="sm" color="gray.500">Frequency</FormLabel>
                               <Select size="sm" bg="white" value={med.frequency} onChange={(e) => updateMedicine(index, 'frequency', e.target.value)} placeholder="Select">
                                 <option value="Once daily">1-0-0 (OD)</option><option value="Twice daily">1-0-1 (BD)</option><option value="Thrice daily">1-1-1 (TDS)</option><option value="As needed">SOS (PRN)</option>
                               </Select>
                             </FormControl>
                             <FormControl>
-                              <FormLabel fontSize="2xs" textTransform="uppercase" color="gray.500">Food Timing</FormLabel>
+                              <FormLabel fontSize="sm" color="gray.500">Food Timing</FormLabel>
                               <Select size="sm" bg="white" value={med.food_timing} onChange={(e) => updateMedicine(index, 'food_timing', e.target.value)} placeholder="Select">
                                 <option value="Before food">Before food</option><option value="After food">After food</option><option value="With food">With food</option>
                               </Select>
@@ -374,7 +374,7 @@ const CreatePrescription = ({ onSuccess }) => {
 
                           {/* Row 4: Instructions */}
                           <FormControl>
-                            <FormLabel fontSize="2xs" textTransform="uppercase" color="gray.500">Special Instructions</FormLabel>
+                            <FormLabel fontSize="sm" color="gray.500">Special Instructions</FormLabel>
                             <Input size="sm" bg="white" value={med.instructions} onChange={(e) => updateMedicine(index, 'instructions', e.target.value)} placeholder="e.g., Take at night" />
                           </FormControl>
                         </Box>
@@ -386,24 +386,24 @@ const CreatePrescription = ({ onSuccess }) => {
                 {/* Card 2: Clinical Notes */}
                 <Card bg="white" borderRadius="xl" boxShadow="sm" border="1px solid" borderColor="gray.100">
                   <Box p={6}>
-                    <Heading size="sm" color="gray.700" fontWeight="700" mb={4}>📝 Clinical Notes</Heading>
+                    <Heading size="sm" color="gray.700" fontWeight="700" mb={4}>Clinical Notes</Heading>
                     <VStack spacing={4} align="stretch">
                       <FormControl>
-                        <FormLabel fontSize="2xs" textTransform="uppercase" color="gray.500">Diagnosis</FormLabel>
+                        <FormLabel fontSize="sm" color="gray.500">Diagnosis</FormLabel>
                         <Textarea size="sm" value={formData.diagnosis} onChange={(e) => setFormData(prev => ({ ...prev, diagnosis: e.target.value }))} placeholder="Primary diagnosis..." rows={2} />
                       </FormControl>
                       <HStack spacing={4}>
                         <FormControl>
-                          <FormLabel fontSize="2xs" textTransform="uppercase" color="gray.500">RX (Advice)</FormLabel>
+                          <FormLabel fontSize="sm" color="gray.500">RX (Advice)</FormLabel>
                           <Textarea size="sm" value={formData.rx} onChange={(e) => setFormData(prev => ({ ...prev, rx: e.target.value }))} placeholder="Prescription advice..." rows={2} />
                         </FormControl>
                         <FormControl>
-                          <FormLabel fontSize="2xs" textTransform="uppercase" color="gray.500">TX (Treatment)</FormLabel>
+                          <FormLabel fontSize="sm" color="gray.500">TX (Treatment)</FormLabel>
                           <Textarea size="sm" value={formData.tx} onChange={(e) => setFormData(prev => ({ ...prev, tx: e.target.value }))} placeholder="Treatment plan..." rows={2} />
                         </FormControl>
                       </HStack>
                       <FormControl>
-                        <FormLabel fontSize="2xs" textTransform="uppercase" color="gray.500">General Instructions</FormLabel>
+                        <FormLabel fontSize="sm" color="gray.500">General Instructions</FormLabel>
                         <Textarea size="sm" value={formData.instructions} onChange={(e) => setFormData(prev => ({ ...prev, instructions: e.target.value }))} placeholder="General advice for patient..." rows={2} />
                       </FormControl>
                       <FormControl display="flex" alignItems="center" bg="blue.50" p={3} borderRadius="lg">
@@ -417,7 +417,7 @@ const CreatePrescription = ({ onSuccess }) => {
                 {/* Card 3: Lifestyle (Collapsible) */}
                 <Card bg="white" borderRadius="xl" boxShadow="sm" border="1px solid" borderColor="gray.100">
                   <Flex p={6} justify="space-between" align="center" cursor="pointer" onClick={() => setShowLifestyle(!showLifestyle)}>
-                    <Heading size="sm" color="gray.700" fontWeight="700">🥗 Diet & Exercise</Heading>
+                    <Heading size="sm" color="gray.700" fontWeight="700">Diet & Exercise</Heading>
                     <Icon as={ChevronDownIcon} transform={showLifestyle ? "rotate(180deg)" : "none"} transition="0.2s" color="gray.500" />
                   </Flex>
                   <Collapse in={showLifestyle}>
@@ -468,7 +468,7 @@ const CreatePrescription = ({ onSuccess }) => {
                       <Flex justify="space-between" mb={3}>
                         <VStack align="start" spacing={0}>
                           <Heading size="sm">Rx #{p.prescription_id}</Heading>
-                          <Text fontSize="xs" color="gray.500">{formatDate(p.prescription_date)} • By {p.prescribed_by_first_name}</Text>
+                          <Text fontSize="sm" color="gray.500">{formatDate(p.prescription_date)}, By {p.prescribed_by_first_name}</Text>
                         </VStack>
                         <Button size="xs" colorScheme="blue" variant="outline" onClick={() => navigate(`/prescriptions/edit/${p.prescription_id}`)}>Edit</Button>
                       </Flex>

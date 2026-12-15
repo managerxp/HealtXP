@@ -1,3 +1,4 @@
+import ThemeToggle from "../components/ui/ThemeToggle";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { Flex, Spinner, Text } from "@chakra-ui/react";
@@ -22,7 +23,6 @@ import {
   Package,
   Pill,
   ShieldCheck,
-  Sparkles,
   Stethoscope,
   Users,
   Utensils,
@@ -30,7 +30,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
-import healthxpLogo from "../assets/healthxp.png";
+import healthxpLogo from "../assets/logo/healthxp-mark-light.svg";
 import "./LandingPage.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -797,20 +797,21 @@ const LandingPage = () => {
 
             <div className="hxp-lp-links">
               <a href="#highlights" className="hxp-lp-link">
-                Specialties
+                Why HealthXP
               </a>
               <a href="#modules" className="hxp-lp-link">
                 Modules
               </a>
               <a href="#workflow" className="hxp-lp-link">
-                Care Flow
+                How it works
               </a>
               <a href="#trial" className="hxp-lp-link">
-                14-Day Trial
+                Free trial
               </a>
             </div>
 
             <div className="hxp-lp-nav-actions">
+              <ThemeToggle />
               <button
                 type="button"
                 onClick={goSignIn}
@@ -835,21 +836,14 @@ const LandingPage = () => {
         {/* Hero Showcase */}
         <section className="hxp-lp-hero">
           <div>
-            <div className="hxp-lp-eyebrow hxp-lp-hero-item">
-              <Sparkles size={14} />
-              <span>Powered by ManagerXP · ManagerXP Private Limited</span>
-            </div>
-
             <h1 className="hxp-lp-hero-title hxp-lp-hero-item">
-              Hospital Operations, Clinical Care &amp; ERP in One Calm Workspace.
+              OPD, wards, lab, pharmacy and billing in one place.
             </h1>
 
             <p className="hxp-lp-hero-desc hxp-lp-hero-item">
-              <strong>HealthXP</strong> is a next-generation Hospital Information Management
-              System engineered by <strong>ManagerXP Private Limited</strong>. Connect
-              outpatient check-ins, inpatient wards, laboratory diagnostics, pharmacy
-              dispensing, procurement stores, HR payroll, and double-entry finance inside
-              a unified platform.
+              <strong>HealthXP</strong> runs your whole hospital on one screen: check-in,
+              wards, lab, pharmacy, billing, stores, staff pay and accounts. Everyone
+              sees the same patient, so nothing is typed twice.
             </p>
 
             <div className="hxp-lp-hero-actions hxp-lp-hero-item">
@@ -866,7 +860,7 @@ const LandingPage = () => {
                 onClick={goTryNow}
                 className="hxp-lp-btn hxp-lp-btn--primary hxp-lp-btn--lg"
               >
-                <span>Try Now — 14-Day Free Trial</span>
+                <span>Start your 14-day free trial</span>
                 <ArrowRight size={16} />
               </button>
             </div>
@@ -874,15 +868,15 @@ const LandingPage = () => {
             <div className="hxp-lp-trust-row hxp-lp-hero-item">
               <div className="hxp-lp-trust-item">
                 <CheckCircle2 size={15} color="#16A34A" />
-                <span>2-Stage Self Hospital Onboarding</span>
+                <span>Set up your hospital in minutes</span>
               </div>
               <div className="hxp-lp-trust-item">
                 <CheckCircle2 size={15} color="#16A34A" />
-                <span>Configurable Nurse-to-Doctor OP Queues</span>
+                <span>Nurse and doctor queues that match your OPD</span>
               </div>
               <div className="hxp-lp-trust-item">
                 <CheckCircle2 size={15} color="#16A34A" />
-                <span>Granular RBAC &amp; Audit-Ready Ledgers</span>
+                <span>Each role sees only its own screens</span>
               </div>
             </div>
           </div>
@@ -917,10 +911,10 @@ const LandingPage = () => {
                 </div>
                 <div>
                   <div style={{ fontSize: "14px", fontWeight: 700 }}>
-                    HealthXP Clinical OS
+                    HealthXP
                   </div>
-                  <div style={{ fontSize: "11px", color: "rgba(255,255,255,0.62)" }}>
-                    ManagerXP Private Limited
+                  <div style={{ fontSize: "12px", color: "rgba(255,255,255,0.62)" }}>
+                    Hospital software
                   </div>
                 </div>
               </div>
@@ -928,13 +922,13 @@ const LandingPage = () => {
                 style={{
                   background: "rgba(166, 232, 155, 0.16)",
                   color: "#A6E89B",
-                  fontSize: "11px",
+                  fontSize: "12px",
                   fontWeight: 700,
                   padding: "5px 11px",
                   borderRadius: "999px",
                 }}
               >
-                Live Multi-Module Suite
+                All modules live
               </span>
             </div>
 
@@ -953,11 +947,11 @@ const LandingPage = () => {
                   <Stethoscope size={17} color="#161616" />
                 </div>
                 <div>
-                  <div style={{ fontSize: "11px", fontWeight: 700, opacity: 0.72 }}>
-                    SMART OPD ROUTING
+                  <div style={{ fontSize: "12px", fontWeight: 700 }}>
+                    OUTPATIENT QUEUE
                   </div>
                   <div style={{ fontSize: "15.5px", fontWeight: 800, marginTop: "3px" }}>
-                    Nurse Vitals or Direct Queue
+                    Nurse first or straight to doctor
                   </div>
                 </div>
               </div>
@@ -976,11 +970,11 @@ const LandingPage = () => {
                   <BedDouble size={17} color="#161616" />
                 </div>
                 <div>
-                  <div style={{ fontSize: "11px", fontWeight: 700, opacity: 0.72 }}>
-                    IPD &amp; WARD CONTROL
+                  <div style={{ fontSize: "12px", fontWeight: 700 }}>
+                    WARDS
                   </div>
                   <div style={{ fontSize: "15.5px", fontWeight: 800, marginTop: "3px" }}>
-                    Live Bed Chart &amp; Rounds
+                    Bed chart and rounds
                   </div>
                 </div>
               </div>
@@ -997,21 +991,21 @@ const LandingPage = () => {
                   color: "rgba(255,255,255,0.85)",
                 }}
               >
-                <span>Connected Hospital Workflows</span>
-                <span style={{ color: "#A6E89B" }}>Zero Re-Entry</span>
+                <span>One patient, every desk</span>
+                <span style={{ color: "#A6E89B" }}>Typed once</span>
               </div>
 
               <div className="hxp-lp-queue-pill">
-                <span style={{ fontWeight: 600 }}>1. OP Check-In &amp; Chief Complaint</span>
-                <span style={{ color: "#A6E89B", fontWeight: 700 }}>Auto Token</span>
+                <span style={{ fontWeight: 600 }}>1. Check-in and complaint</span>
+                <span style={{ color: "#A6E89B", fontWeight: 700 }}>Token given</span>
               </div>
               <div className="hxp-lp-queue-pill">
-                <span style={{ fontWeight: 600 }}>2. Consultation, LIS Lab &amp; Pharmacy Rx</span>
-                <span style={{ color: "#A39AF5", fontWeight: 700 }}>Synced</span>
+                <span style={{ fontWeight: 600 }}>2. Doctor, lab and pharmacy</span>
+                <span style={{ color: "#A39AF5", fontWeight: 700 }}>Linked</span>
               </div>
               <div className="hxp-lp-queue-pill">
-                <span style={{ fontWeight: 600 }}>3. Billing, GST, GRN &amp; Double-Entry Ledger</span>
-                <span style={{ color: "#F3F4E3", fontWeight: 700 }}>Audit-Ready</span>
+                <span style={{ fontWeight: 600 }}>3. Bill, stock and accounts</span>
+                <span style={{ color: "#F3F4E3", fontWeight: 700 }}>Up to date</span>
               </div>
             </div>
           </div>
@@ -1027,10 +1021,9 @@ const LandingPage = () => {
                   <HeartPulse size={13} />
                   <span>Built Around Real Hospital Workflows</span>
                 </span>
-                <h2 className="hxp-lp-h2">What Makes HealthXP Stand Out</h2>
+                <h2 className="hxp-lp-h2">Built around how hospitals really work</h2>
                 <p className="hxp-lp-sub">
-                  Designed under <strong>ManagerXP Private Limited</strong> to replace
-                  disconnected legacy software, manual registers, and fragmented spreadsheets.
+                  Replaces paper registers, spreadsheets and software that do not talk to each other.
                 </p>
               </div>
             </div>
@@ -1062,11 +1055,11 @@ const LandingPage = () => {
                       </div>
                       <span
                         style={{
-                          fontSize: "10.5px",
+                          fontSize: "12px",
                           fontWeight: 800,
                           letterSpacing: "0.04em",
                           color: "#161616",
-                          opacity: 0.72,
+                          opacity: 1,
                         }}
                       >
                         {item.tag}
@@ -1112,11 +1105,10 @@ const LandingPage = () => {
                   <Database size={13} />
                   <span>Complete Suite Breakdown</span>
                 </span>
-                <h2 className="hxp-lp-h2">Explore Every HealthXP Module in Detail</h2>
+                <h2 className="hxp-lp-h2">Every module, one by one</h2>
                 <p className="hxp-lp-sub">
-                  Select a core suite below to inspect its architecture, or browse the
-                  complete module catalog across Clinical Care, Diagnostics, Supply Chain,
-                  Finance, HR, and Hospital Administration.
+                  Pick a module to see what it does, or browse the full list: clinical care,
+                  lab, stores, finance, HR and administration.
                 </p>
               </div>
             </div>
@@ -1127,9 +1119,8 @@ const LandingPage = () => {
                 <div
                   style={{
                     padding: "6px 12px 10px",
-                    fontSize: "11px",
+                    fontSize: "12px",
                     fontWeight: 700,
-                    textTransform: "uppercase",
                     letterSpacing: "0.06em",
                     color: "rgba(255,255,255,0.5)",
                   }}
@@ -1179,7 +1170,7 @@ const LandingPage = () => {
                         borderRadius: "999px",
                         background: activeSuite.accent,
                         color: "#161616",
-                        fontSize: "11.5px",
+                        fontSize: "12px",
                         fontWeight: 800,
                       }}
                     >
@@ -1257,7 +1248,7 @@ const LandingPage = () => {
                     borderTop: "1px solid #EAEAEF",
                   }}
                 >
-                  <span style={{ fontSize: "11.5px", fontWeight: 700, color: "#6F6F7B" }}>
+                  <span style={{ fontSize: "12px", fontWeight: 700, color: "#6F6F7B" }}>
                     Included screens:
                   </span>
                   {activeSuite.subModules.map((sub) => (
@@ -1268,7 +1259,7 @@ const LandingPage = () => {
                         borderRadius: "999px",
                         background: "#FFFFFF",
                         border: "1px solid #E5E5EA",
-                        fontSize: "11.5px",
+                        fontSize: "12px",
                         fontWeight: 600,
                         color: "#2C2C35",
                       }}
@@ -1346,7 +1337,7 @@ const LandingPage = () => {
                             borderRadius: "999px",
                             background: "#FFFFFF",
                             border: "1px solid #EAEAEF",
-                            fontSize: "11px",
+                            fontSize: "12px",
                             fontWeight: 700,
                             color: "#5C5C68",
                           }}
@@ -1426,11 +1417,10 @@ const LandingPage = () => {
                   <span>Connected Hospital Lifecycle</span>
                 </span>
                 <h2 className="hxp-lp-h2">
-                  From Walk-In Check-In to Verified Financial Reports
+                  From check-in to the finished report
                 </h2>
                 <p className="hxp-lp-sub">
-                  Every clinical action automatically updates pharmacy stock, billing charges,
-                  ward occupancy, and accounting vouchers in real time.
+                  Each step updates pharmacy stock, bills, bed occupancy and accounts for you.
                 </p>
               </div>
             </div>
@@ -1445,7 +1435,7 @@ const LandingPage = () => {
                       borderRadius: "999px",
                       background: s.accent,
                       color: "#161616",
-                      fontSize: "11px",
+                      fontSize: "12px",
                       fontWeight: 800,
                       marginBottom: "12px",
                     }}
@@ -1491,13 +1481,13 @@ const LandingPage = () => {
                   borderRadius: "999px",
                   background: "rgba(166, 232, 155, 0.16)",
                   color: "#A6E89B",
-                  fontSize: "11.5px",
+                  fontSize: "12px",
                   fontWeight: 700,
                   marginBottom: "14px",
                 }}
               >
                 <Building2 size={13} />
-                <span>Product of ManagerXP Private Limited</span>
+                <span>Free for 14 days</span>
               </div>
 
               <h2
@@ -1509,7 +1499,7 @@ const LandingPage = () => {
                   lineHeight: 1.15,
                 }}
               >
-                Launch Your Hospital on HealthXP Today with a 14-Day Free Trial.
+                Start your hospital on HealthXP. Free for 14 days.
               </h2>
 
               <p
@@ -1521,10 +1511,9 @@ const LandingPage = () => {
                   maxWidth: "560px",
                 }}
               >
-                Onboard your hospital in two guided stages, configure departments and
-                doctors, activate your 14-day Free Trial, and empower your entire clinical
-                and administrative staff immediately.
-              </p>
+                Set up your hospital in two steps, add departments and doctors, and let
+                your staff start working straight away.
+                </p>
 
               <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
                 <button
@@ -1539,7 +1528,7 @@ const LandingPage = () => {
                   onClick={goTryNow}
                   className="hxp-lp-btn hxp-lp-btn--green hxp-lp-btn--lg"
                 >
-                  <span>Try Now — Start 14-Day Free Trial</span>
+                  <span>Start your free trial</span>
                   <ArrowRight size={16} />
                 </button>
               </div>
@@ -1594,7 +1583,7 @@ const LandingPage = () => {
                   <div style={{ fontSize: "14px", fontWeight: 800, marginTop: "8px" }}>
                     Custom Print Studio
                   </div>
-                  <div style={{ fontSize: "11.5px", opacity: 0.78, marginTop: "2px" }}>
+                  <div style={{ fontSize: "12px", opacity: 1, marginTop: "2px" }}>
                     Lab, Rx, Bills &amp; Discharge
                   </div>
                 </div>
@@ -1610,7 +1599,7 @@ const LandingPage = () => {
                   <div style={{ fontSize: "14px", fontWeight: 800, marginTop: "8px" }}>
                     CSSD &amp; Kitchen
                   </div>
-                  <div style={{ fontSize: "11.5px", opacity: 0.78, marginTop: "2px" }}>
+                  <div style={{ fontSize: "12px", opacity: 1, marginTop: "2px" }}>
                     Sterilization &amp; Diets
                   </div>
                 </div>
@@ -1621,36 +1610,40 @@ const LandingPage = () => {
 
         {/* Corporate Footer */}
         <footer className="hxp-lp-footer">
-          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-            <div className="hxp-lp-brand-mark" style={{ width: "36px", height: "36px" }}>
-              <img src={healthxpLogo} alt="HealthXP" />
+          <div className="hxp-lp-footer-top">
+            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+              <div className="hxp-lp-brand-mark" style={{ width: "36px", height: "36px" }}>
+                <img src={healthxpLogo} alt="HealthXP" />
+              </div>
+              <div>
+                <div style={{ fontSize: "14px", fontWeight: 800, color: "#161616" }}>HealthXP</div>
+                <div style={{ fontSize: "12px", color: "#6F6F7B" }}>
+                  Hospital software for OPD, wards, lab, pharmacy and billing
+                </div>
+              </div>
             </div>
-            <div>
-              <div style={{ fontSize: "14px", fontWeight: 800, color: "#161616" }}>
-                HealthXP · Powered by ManagerXP
-              </div>
-              <div style={{ fontSize: "12px", color: "#6F6F7B" }}>
-                A Healthcare Technology Product under ManagerXP Private Limited
-              </div>
+
+            <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
+              <button type="button" onClick={goSignIn} className="hxp-lp-btn hxp-lp-btn--secondary">
+                <span>Sign In</span>
+              </button>
+              <button type="button" onClick={goTryNow} className="hxp-lp-btn hxp-lp-btn--primary">
+                <span>Try Now</span>
+                <ArrowRight size={14} />
+              </button>
             </div>
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
-            <button
-              type="button"
-              onClick={goSignIn}
-              className="hxp-lp-btn hxp-lp-btn--secondary"
-            >
-              <span>Sign In</span>
-            </button>
-            <button
-              type="button"
-              onClick={goTryNow}
-              className="hxp-lp-btn hxp-lp-btn--primary"
-            >
-              <span>Try Now</span>
-              <ArrowRight size={14} />
-            </button>
+          <nav className="hxp-lp-footer-links" aria-label="Footer">
+            <a href="#highlights">Why HealthXP</a>
+            <a href="#modules">Modules</a>
+            <a href="#workflow">How it works</a>
+            <a href="#trial">Free trial</a>
+            <a href="/privacy">Privacy notice</a>
+          </nav>
+
+          <div className="hxp-lp-footer-legal">
+            © {new Date().getFullYear()} ManagerXP Private Limited. All rights reserved.
           </div>
         </footer>
       </main>

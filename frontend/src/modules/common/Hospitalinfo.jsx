@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../utils/apiOrigin';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import React, { useEffect, useMemo, useState, useCallback } from 'react';
 import {
@@ -67,7 +68,7 @@ import { FaGlobeAmericas, FaHospitalAlt } from "react-icons/fa";
 import { RiMapPin5Fill } from "react-icons/ri";
 import { FaBuildingColumns } from "react-icons/fa6";
 
-const API_BASE = import.meta.env.VITE_API_URL || ((import.meta.env.VITE_API_BASE_URL || 'http://localhost:6100') + '/api');
+const API_BASE = import.meta.env.VITE_API_URL || ((import.meta.env.VITE_API_BASE_URL || API_ORIGIN) + '/api');
 
 const initialForm = {
     country_id: '',
@@ -483,19 +484,19 @@ const HospitalInfo = () => {
                                                 {item.hospital_name}
                                             </Text>
                                             {item.hospital_code && (
-                                                <Badge colorScheme="gray" variant="subtle" borderRadius="md" px={2} py={0.5} fontSize="xs" mt={1}>
+                                                <Badge colorScheme="gray" variant="subtle" borderRadius="md" px={2} py={0.5} fontSize="sm" mt={1}>
                                                     Code: {item.hospital_code}
                                                 </Badge>
                                             )}
                                             <Wrap spacing={2} mt={2}>
                                                 <WrapItem>
-                                                    <Badge colorScheme="blue" variant="subtle" borderRadius="md" px={2} py={0.5} fontSize="xs">
+                                                    <Badge colorScheme="blue" variant="subtle" borderRadius="md" px={2} py={0.5} fontSize="sm">
                                                         <HStack spacing={1}><Icon as={FaGlobeAmericas} boxSize={3} /> <Text>{item.country_name || '—'}</Text></HStack>
                                                     </Badge>
                                                 </WrapItem>
                                                 {item.currency_code && (
                                                     <WrapItem>
-                                                        <Badge colorScheme="purple" variant="subtle" borderRadius="md" px={2} py={0.5} fontSize="xs">
+                                                        <Badge colorScheme="purple" variant="subtle" borderRadius="md" px={2} py={0.5} fontSize="sm">
                                                             {item.currency_code}
                                                         </Badge>
                                                     </WrapItem>
@@ -504,7 +505,7 @@ const HospitalInfo = () => {
                                             {item.address && (
                                                 <HStack spacing={1} mt={1.5}>
                                                     <RiMapPin5Fill size="12px" color="gray.500" />
-                                                    <Text fontSize="xs" color={textColor} noOfLines={1}>
+                                                    <Text fontSize="sm" color={textColor} noOfLines={1}>
                                                         {item.address}
                                                     </Text>
                                                 </HStack>
@@ -533,7 +534,7 @@ const HospitalInfo = () => {
                                                     <Text fontSize="sm" fontWeight="medium" color={headingColor}>{item.admin_first_name}</Text>
                                                 </HStack>
                                             ) : (
-                                                <Text fontSize="xs" color="gray.400" fontStyle="italic">Not assigned</Text>
+                                                <Text fontSize="sm" color="gray.400" fontStyle="italic">Not assigned</Text>
                                             )}
                                         </Td>
                                         <Td borderWidth="0">
@@ -543,7 +544,7 @@ const HospitalInfo = () => {
                                                 borderRadius="full" 
                                                 px={3} 
                                                 py={1}
-                                                fontSize="xs"
+                                                fontSize="sm"
                                                 fontWeight="bold"
                                             >
                                                 {item.is_active ? 'Active' : 'Inactive'}
@@ -624,21 +625,21 @@ const HospitalInfo = () => {
                                         </HStack>
                                         <Stack spacing={4}>
                                             <Box bg="white" p={4} borderRadius="lg" borderWidth="1px">
-                                                <Text fontSize="xs" fontWeight="bold" color="gray.500" mb={1}>Email Address</Text>
-                                                <Code p={2} borderRadius="md" fontSize="md" display="block" bg="transparent" color="blue.900" fontWeight="bold" letterSpacing="wide">
+                                                <Text fontSize="sm" fontWeight="bold" color="gray.500" mb={1}>Email Address</Text>
+                                                <Code p={2} borderRadius="md" fontSize="md" display="block" bg="transparent" color="blue.900" fontWeight="bold">
                                                     {lastCreatedCredentials.email}
                                                 </Code>
                                             </Box>
                                             <Box bg="white" p={4} borderRadius="lg" borderWidth="1px">
-                                                <Text fontSize="xs" fontWeight="bold" color="gray.500" mb={1}>Password</Text>
-                                                <Code p={2} borderRadius="md" fontSize="md" display="block" bg="transparent" color="blue.900" fontWeight="bold" letterSpacing="wide">
+                                                <Text fontSize="sm" fontWeight="bold" color="gray.500" mb={1}>Password</Text>
+                                                <Code p={2} borderRadius="md" fontSize="md" display="block" bg="transparent" color="blue.900" fontWeight="bold">
                                                     {lastCreatedCredentials.password}
                                                 </Code>
                                             </Box>
                                         </Stack>
                                         <Alert status="warning" mt={5} borderRadius="lg" variant="subtle" borderWidth="1px" borderColor="orange.200">
                                             <AlertIcon />
-                                            <Text fontSize="xs" fontWeight="medium">⚠️ Please save these credentials. The password will not be shown again.</Text>
+                                            <Text fontSize="sm" fontWeight="medium">⚠️ Please save these credentials. The password will not be shown again.</Text>
                                         </Alert>
                                     </Card>
                                 </VStack>
@@ -651,12 +652,12 @@ const HospitalInfo = () => {
                                             <FormControl isRequired>
                                                 <FormLabel fontWeight="semibold" fontSize="sm">Hospital Name</FormLabel>
                                                 <Input name="hospital_name" value={form.hospital_name} onChange={handleInputChange} placeholder="e.g., City Care Hospital" size="md" borderRadius="md" />
-                                                <FormHelperText fontSize="xs">This will also become the admin's first name</FormHelperText>
+                                                <FormHelperText fontSize="sm">This will also become the admin's first name</FormHelperText>
                                             </FormControl>
                                             <FormControl>
                                                 <FormLabel fontWeight="semibold" fontSize="sm">Hospital Code</FormLabel>
                                                 <Input name="hospital_code" value={form.hospital_code} onChange={handleInputChange} placeholder="e.g., CCH-001" size="md" borderRadius="md" />
-                                                <FormHelperText fontSize="xs">Optional unique identifier for the hospital</FormHelperText>
+                                                <FormHelperText fontSize="sm">Optional unique identifier for the hospital</FormHelperText>
                                             </FormControl>
                                             <FormControl isRequired>
                                                 <FormLabel fontWeight="semibold" fontSize="sm">Country</FormLabel>
@@ -685,7 +686,7 @@ const HospitalInfo = () => {
                                                 <FormControl>
                                                     <FormLabel fontWeight="semibold" fontSize="sm">Hospital Logo</FormLabel>
                                                     <Input type="file" accept="image/*" onChange={handleFileChange} size="md" borderRadius="md" p={1} />
-                                                    <FormHelperText fontSize="xs">PNG, JPG up to 5MB</FormHelperText>
+                                                    <FormHelperText fontSize="sm">PNG, JPG up to 5MB</FormHelperText>
                                                 </FormControl>
                                             </SimpleGrid>
                                         </VStack>
@@ -698,7 +699,7 @@ const HospitalInfo = () => {
                                             <FormControl isRequired>
                                                 <FormLabel fontWeight="semibold" fontSize="sm">Admin Email</FormLabel>
                                                 <Input type="email" name="email" value={form.email} onChange={handleInputChange} placeholder="admin@hospital.com" size="md" borderRadius="md" />
-                                                <FormHelperText fontSize="xs">This will be the admin login email</FormHelperText>
+                                                <FormHelperText fontSize="sm">This will be the admin login email</FormHelperText>
                                             </FormControl>
                                             <SimpleGrid columns={{ base: 1, md: 2 }} spacing={4} w="full">
                                                 <FormControl isRequired>
@@ -747,7 +748,7 @@ const HospitalInfo = () => {
 
                 {/* Edit Hospital Modal */}
                 <Modal isOpen={isEditOpen} onClose={() => { onEditClose(); resetEditForm(); }} size="2xl" isCentered>
-                    <ModalOverlay backdropFilter="blur(10px)" bg="blackAlpha.600" />
+                    <ModalOverlay bg="blackAlpha.600" />
                     <ModalContent borderRadius="2xl" overflow="hidden" shadow="2xl">
                         <ModalHeader bg="purple.50" py={6} borderBottomWidth="1px" borderColor={borderColor}>
                             <Heading size="lg" color="purple.700">Edit Hospital</Heading>
@@ -757,7 +758,7 @@ const HospitalInfo = () => {
                         <ModalBody py={8} maxH="70vh" overflowY="auto">
                             <VStack spacing={6} align="stretch">
                                 <Box>
-                                    <Heading size="sm" mb={4} color="gray.500" textTransform="uppercase" letterSpacing="wider">Hospital Details</Heading>
+                                    <Heading size="sm" mb={4} color="gray.500">Hospital Details</Heading>
                                     <VStack spacing={4} bg={subtleBg} p={6} borderRadius="xl" borderWidth="1px" borderColor={borderColor}>
                                         <FormControl isRequired>
                                             <FormLabel fontWeight="semibold" fontSize="sm">Hospital Name</FormLabel>
@@ -783,7 +784,7 @@ const HospitalInfo = () => {
                                 </Box>
 
                                 <Box>
-                                    <Heading size="sm" mb={4} color="gray.500" textTransform="uppercase" letterSpacing="wider">Contact & Logo</Heading>
+                                    <Heading size="sm" mb={4} color="gray.500">Contact & Logo</Heading>
                                     <VStack spacing={4} bg={subtleBg} p={6} borderRadius="xl" borderWidth="1px" borderColor={borderColor}>
                                         <SimpleGrid columns={{ base: 1, md: 2 }} spacing={4} w="full">
                                             <FormControl>
@@ -798,7 +799,7 @@ const HospitalInfo = () => {
                                         <FormControl>
                                             <FormLabel fontWeight="semibold" fontSize="sm">New Logo (Optional)</FormLabel>
                                             <Input type="file" accept="image/*" onChange={handleEditFileChange} size="lg" borderRadius="xl" p={1} />
-                                            <FormHelperText fontSize="xs">Leave empty to keep current logo. PNG, JPG up to 5MB</FormHelperText>
+                                            <FormHelperText fontSize="sm">Leave empty to keep current logo. PNG, JPG up to 5MB</FormHelperText>
                                         </FormControl>
                                     </VStack>
                                 </Box>
@@ -827,7 +828,7 @@ const HospitalInfo = () => {
 
                 {/* View Hospital Details Modal */}
                 <Modal isOpen={isViewOpen} onClose={onViewClose} size="lg" isCentered>
-                    <ModalOverlay backdropFilter="blur(10px)" bg="blackAlpha.600" />
+                    <ModalOverlay bg="blackAlpha.600" />
                     <ModalContent borderRadius="2xl" overflow="hidden" shadow="2xl">
                         {/* Header Banner */}
                         <Box bg="blue.500" p={6} position="relative">
@@ -881,36 +882,36 @@ const HospitalInfo = () => {
                                 <VStack spacing={6} align="stretch">
                                     <SimpleGrid columns={{ base: 1, md: 2 }} spacing={5}>
                                         <Box bg={subtleBg} p={4} borderRadius="xl">
-                                            <HStack mb={2} color="blue.500"><Icon as={FaGlobeAmericas} /><Text fontSize="xs" fontWeight="bold" textTransform="uppercase">Country</Text></HStack>
+                                            <HStack mb={2} color="blue.500"><Icon as={FaGlobeAmericas} /><Text fontSize="sm" fontWeight="bold">Country</Text></HStack>
                                             <Text fontWeight="semibold">{selectedHospital.country_name} {selectedHospital.currency_code && `(${selectedHospital.currency_code})`}</Text>
                                         </Box>
                                         
                                         {selectedHospital.hospital_code && (
                                             <Box bg={subtleBg} p={4} borderRadius="xl">
-                                                <HStack mb={2} color="blue.500"><Icon as={FaBuildingColumns} /><Text fontSize="xs" fontWeight="bold" textTransform="uppercase">Hospital Code</Text></HStack>
+                                                <HStack mb={2} color="blue.500"><Icon as={FaBuildingColumns} /><Text fontSize="sm" fontWeight="bold">Hospital Code</Text></HStack>
                                                 <Text fontWeight="semibold">{selectedHospital.hospital_code}</Text>
                                             </Box>
                                         )}
 
                                         <Box bg={subtleBg} p={4} borderRadius="xl">
-                                            <HStack mb={2} color="blue.500"><RiMapPin5Fill /><Text fontSize="xs" fontWeight="bold" textTransform="uppercase">Address</Text></HStack>
+                                            <HStack mb={2} color="blue.500"><RiMapPin5Fill /><Text fontSize="sm" fontWeight="bold">Address</Text></HStack>
                                             <Text fontWeight="semibold">{selectedHospital.address || 'Not provided'}</Text>
                                         </Box>
 
                                         <Box bg={subtleBg} p={4} borderRadius="xl">
-                                            <HStack mb={2} color="blue.500"><EmailIcon /><Text fontSize="xs" fontWeight="bold" textTransform="uppercase">Email</Text></HStack>
+                                            <HStack mb={2} color="blue.500"><EmailIcon /><Text fontSize="sm" fontWeight="bold">Email</Text></HStack>
                                             <Text fontWeight="semibold">{selectedHospital.email || 'Not provided'}</Text>
                                         </Box>
 
                                         <Box bg={subtleBg} p={4} borderRadius="xl">
-                                            <HStack mb={2} color="blue.500"><PhoneIcon /><Text fontSize="xs" fontWeight="bold" textTransform="uppercase">Phone</Text></HStack>
+                                            <HStack mb={2} color="blue.500"><PhoneIcon /><Text fontSize="sm" fontWeight="bold">Phone</Text></HStack>
                                             <Text fontWeight="semibold">{selectedHospital.contact_number || 'Not provided'}</Text>
                                         </Box>
                                     </SimpleGrid>
 
                                     {selectedHospital.admin_first_name && (
                                         <Box bg="blue.50" p={5} borderRadius="xl" borderWidth="1px" borderColor="blue.100">
-                                            <Text fontSize="xs" fontWeight="bold" textTransform="uppercase" color="blue.500" mb={3}>Administrator Details</Text>
+                                            <Text fontSize="sm" fontWeight="bold" color="blue.500" mb={3}>Administrator Details</Text>
                                             <Flex align="center" gap={4}>
                                                 <Avatar name={selectedHospital.admin_first_name} size="md" />
                                                 <Box>
@@ -922,7 +923,7 @@ const HospitalInfo = () => {
                                     )}
 
                                     <Flex justify="flex-end" pt={2}>
-                                        <Text fontSize="xs" color="gray.400">
+                                        <Text fontSize="sm" color="gray.400">
                                             Created on {new Date(selectedHospital.date_created).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
                                         </Text>
                                     </Flex>

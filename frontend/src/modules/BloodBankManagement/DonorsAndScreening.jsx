@@ -1179,7 +1179,7 @@ const DonorsAndScreening = () => {
                                     <Text fontSize="sm">
                                       {result.min_range} - {result.max_range}
                                     </Text>
-                                    <Text fontSize="xs" color="gray.500">
+                                    <Text fontSize="sm" color="gray.500">
                                       Optimal range
                                     </Text>
                                   </VStack>

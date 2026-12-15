@@ -160,7 +160,7 @@ export const createComplaint = async (req, res) => {
       });
     }
 
-    const hospital_code = hospitalRes.rows[0].hospital_code
+    const hospital_code = (hospitalRes.rows[0].hospital_code || `H${hospital_id}`)
       .replace(/\s+/g, "_")
       .toUpperCase();
 

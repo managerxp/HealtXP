@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>HealthXP brochure</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:10.5pt/1.5 "Plus Jakarta Sans","Segoe UI",sans-serif;color:#161616;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:14mm;page-break-after:always;overflow:hidden;display:flex;flex-direction:column;gap:5mm}
+h1{font-size:30pt;line-height:1.1;font-weight:800;letter-spacing:-.5px}
+h2{font-size:17pt;font-weight:800}h3{font-size:11pt;font-weight:800;margin-bottom:1mm}
+.muted{color:#5F5F6B}.small{font-size:8.5pt}
+.brand{display:flex;align-items:center;gap:3mm;font-weight:800;font-size:15pt}.brand img{width:12mm;height:12mm}.brand span{font-weight:400;font-size:9pt;color:#5F5F6B;margin-left:auto}
+img.shot{width:100%;border:1px solid #ddd;border-radius:3mm}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3.5mm}
+.box{background:#F4F4F5;border-radius:3mm;padding:3.5mm 4mm}
+.green{background:#A6E89B}.lav{background:#C9C4FA}.dark{background:#0D0B16;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:9.5pt}
+th,td{text-align:left;padding:2mm 2.5mm;border-bottom:1px solid #E5E5E5;vertical-align:top}
+thead th{background:#0D0B16;color:#fff;border:0}
+.price td{font-weight:800;font-size:12pt}
+ul{padding-left:4mm}
+.end{margin-top:auto}
+</style>
+
+<section class="page">
+  <div class="brand"><img src="logo.svg" alt=""> HealthXP <span>Powered by ManagerXP Private Limited</span></div>
+  <h1>One system for the whole hospital.</h1>
+  <p class="muted" style="font-size:12pt">From the front desk to the doctor, lab, pharmacy and billing counter. Patient details are typed once and follow the patient everywhere.</p>
+  <img class="shot" src="dashboard.png" alt="HealthXP dashboard">
+  <div class="cols">
+    <div class="box green"><h3>Easy to learn</h3>Every page is named in the side bar. Press Ctrl K to jump anywhere.</div>
+    <div class="box lav"><h3>Light or dark, wide or narrow</h3>Each user picks what is comfortable.</div>
+    <div class="box"><h3>Each role sees its own work</h3>Front desk, nurse, doctor, lab, billing and admin.</div>
+    <div class="box"><h3>Patient consent recorded</h3>The privacy notice and WhatsApp choice are saved at registration.</div>
+  </div>
+  <div class="box dark end"><h3>A patient's visit, start to finish</h3>Register → Book or check in → Vitals → Consultation and prescription → Lab and pharmacy → Bill and receipt</div>
+</section>
+
+<section class="page">
+  <h2>What is inside</h2>
+  <div class="cols">
+    <div class="box"><h3>Front desk</h3><ul><li>Registration with UMR number and family members</li><li>Appointments and doctor time slots</li><li>OPD check-in and queue</li></ul></div>
+    <div class="box"><h3>Doctor and nurse</h3><ul><li>Vitals chosen by your hospital</li><li>Consultation notes and prescriptions</li><li>Lab tests ordered from the prescription</li></ul></div>
+    <div class="box"><h3>Inpatients</h3><ul><li>Wards, rooms and bed chart</li><li>Admission, nursing rounds and discharge</li></ul></div>
+    <div class="box"><h3>Lab and pharmacy</h3><ul><li>QR tube labels and sample tracking</li><li>Result entry and reports</li><li>Medicine dispensing</li></ul></div>
+    <div class="box"><h3>Billing and accounts</h3><ul><li>One-screen billing</li><li>Cash, UPI, card or split payment</li><li>Receipts, discounts, insurance</li><li>Finance and accounting</li></ul></div>
+    <div class="box"><h3>People and patients</h3><ul><li>Staff, shifts and payroll</li><li>Patient feedback</li><li>Patient sign-in to see their records</li></ul></div>
+  </div>
+  <img class="shot" src="billing.png" alt="One-screen billing" style="max-height:88mm;object-fit:cover;object-position:top">
+  <div class="cols end">
+    <div class="box green"><h3>WhatsApp</h3>Appointment details, lab-report-ready alerts, sign-in codes and feedback requests, sent to patients who agree. Needs a WhatsApp Business number.</div>
+    <div class="box lav"><h3>ABDM / ABHA</h3>ABHA number is recorded at registration. Full ABDM integration is in progress.</div>
+  </div>
+</section>
+
+<section class="page">
+  <h2>Plans and pricing</h2>
+  <table><thead><tr><th></th><th>Pulse</th><th>Care</th><th>Prime</th></tr></thead><tbody>
+    <tr><th>Best for</th><td>Clinic, up to 10 beds</td><td>Hospital, up to 50 beds</td><td>Hospital, up to 150 beds</td></tr>
+    <tr class="price"><th>Monthly</th><td>₹2,999</td><td>₹7,999</td><td>₹17,999</td></tr>
+    <tr class="price"><th>Yearly</th><td>₹29,990</td><td>₹79,990</td><td>₹1,79,990</td></tr>
+    <tr><th>One-time setup and training</th><td>₹10,000</td><td>₹25,000</td><td>₹60,000</td></tr>
+    <tr><th>Users</th><td>5</td><td>20</td><td>60</td></tr>
+    <tr><th>Includes</th><td>Registration, appointments, OPD, prescriptions, billing</td><td>Everything in Pulse, plus inpatients, lab, pharmacy</td><td>Everything in Care, plus insurance, finance, HR and payroll</td></tr>
+    <tr><th>WhatsApp messages a month</th><td>500</td><td>2,000</td><td>5,000</td></tr>
+  </tbody></table>
+  <h2>Add-ons</h2>
+  <table><thead><tr><th>Add-on</th><th>Charge</th></tr></thead><tbody>
+    <tr><td>Extra beds, per block of 10</td><td>Pulse ₹1,500 · Care ₹1,200 · Prime ₹1,000 a month</td></tr>
+    <tr><td>Extra user</td><td>₹250 a month</td></tr>
+    <tr><td>WhatsApp setup (once)</td><td>₹5,000</td></tr>
+    <tr><td>Extra WhatsApp messages (alerts and codes)</td><td>₹300 per 1,000</td></tr>
+    <tr><td>ABDM integration, once live (Pulse and Care)</td><td>₹25,000 once, then ₹30,000 a year</td></tr>
+    <tr><td>ABDM integration, once live (Prime)</td><td>No one-time fee, ₹30,000 a year</td></tr>
+    <tr><td>More than 150 beds, or several branches</td><td>Custom quote</td></tr>
+  </tbody></table>
+  <p class="small muted">All prices are per hospital, in Indian rupees, with 18% GST extra. Yearly plans give two months free. Promotional or marketing WhatsApp messages are charged separately.</p>
+  <div class="box dark end"><h3>Start with a 14-day free trial</h3>Phone: ______________ &nbsp; Email: ______________ &nbsp; Web: ______________</div>
+  <p class="small muted">Screens show a test hospital with made-up patients.</p>
+</section>

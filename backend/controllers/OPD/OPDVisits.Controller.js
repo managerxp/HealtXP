@@ -310,6 +310,8 @@ export const getVisitById = async (req, res) => {
             'temperature', vit.temperature,
             'weight', vit.weight,
             'height', vit.height,
+            'blood_glucose', vit.blood_glucose,
+            'pain_score', vit.pain_score,
             'notes', vit.notes,
             'created_at', vit.created_at,
             'updated_at', vit.updated_at,
@@ -337,6 +339,8 @@ export const getVisitById = async (req, res) => {
               'temperature', vit.temperature,
               'weight', vit.weight,
               'height', vit.height,
+              'blood_glucose', vit.blood_glucose,
+              'pain_score', vit.pain_score,
               'notes', vit.notes,
               'created_at', vit.created_at,
               'created_by', vit.created_by,
@@ -574,6 +578,8 @@ export const updatePatientVitalsAndNotes = async (req, res) => {
       temperature,
       weight,
       height,
+      blood_glucose,
+      pain_score,
       vitals_notes,
       // Nursing Notes
       nursing_notes,
@@ -608,8 +614,10 @@ export const updatePatientVitalsAndNotes = async (req, res) => {
     let nursingResult = null;
 
     // 1. Add vitals - ALWAYS CREATE NEW RECORD
+    // pain 0 is a real answer, so blank means only '' or null
+    const pain = pain_score === '' || pain_score == null ? null : pain_score;
     if (blood_pressure_systolic || blood_pressure_diastolic || heart_rate || 
-        respiratory_rate || spO2 || temperature || weight || height) {
+        respiratory_rate || spO2 || temperature || weight || height || blood_glucose || pain !== null) {
       
       vitalsResult = await client.query(`
         INSERT INTO opd_vitals (
@@ -628,9 +636,11 @@ export const updatePatientVitalsAndNotes = async (req, res) => {
           notes,
           created_by,
           created_at,
-          updated_at
+          updated_at,
+          blood_glucose,
+          pain_score
         ) VALUES (
-          $1, $2, $3, NULL, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+          $1, $2, $3, NULL, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, $14, $15
         ) RETURNING *
       `, [
         hospital_id,
@@ -645,7 +655,9 @@ export const updatePatientVitalsAndNotes = async (req, res) => {
         weight || null,
         height || null,
         vitals_notes || null,
-        created_by || null
+        created_by || null,
+        blood_glucose || null,
+        pain
       ]);
     }
 
@@ -1215,5 +1227,32 @@ export const updateDoctorOpFlowConfig = async (req, res) => {
   } catch (error) {
     console.error('Error updating doctor OP flow config:', error);
     res.status(500).json({ success: false, message: 'Failed to update doctor OP flow configuration', error: error.message });
+  }
+};
+
+// Which vitals this hospital records. Null in the table means the usual seven.
+export const VITAL_FIELDS = ['bp', 'heart_rate', 'respiratory_rate', 'spo2', 'temperature', 'weight', 'height', 'blood_glucose', 'pain_score'];
+const DEFAULT_VITALS = VITAL_FIELDS.slice(0, 7);
+
+export const getVitalsSettings = async (req, res) => {
+  try {
+    const r = await pool.query('SELECT vitals_fields FROM hospital_info WHERE hospital_id = $1', [req.user?.hospital_id]);
+    res.json({ success: true, data: { fields: r.rows[0]?.vitals_fields || DEFAULT_VITALS } });
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Failed to load vital settings', error: error.message });
+  }
+};
+
+export const updateVitalsSettings = async (req, res) => {
+  // Same rule as the sidebar: an 'admin' role token (roles can read 'Doctor,Admin') or is_admin.
+  const roles = String(req.user?.role || '').toLowerCase().split(',').map((s) => s.trim());
+  if (!roles.includes('admin') && req.user?.is_admin !== true) return res.status(403).json({ success: false, message: 'Only an admin can change which vitals are recorded' });
+  const fields = VITAL_FIELDS.filter((f) => (req.body?.fields || []).includes(f));
+  if (!fields.length) return res.status(400).json({ success: false, message: 'Keep at least one vital switched on' });
+  try {
+    await pool.query('UPDATE hospital_info SET vitals_fields = $1, date_updated = CURRENT_TIMESTAMP WHERE hospital_id = $2', [fields, req.user?.hospital_id]);
+    res.json({ success: true, data: { fields } });
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Failed to save vital settings', error: error.message });
   }
 };

@@ -281,7 +281,7 @@ const SchemeMaster = () => {
                   onClick={handleCreateNew}
                   borderRadius="md"
                   boxShadow="md"
-                  _hover={{ transform: "translateY(-2px)", boxShadow: "lg" }}
+                  _hover={{ boxShadow: "lg" }}
                   transition="all 0.2s"
                 >
                   Add New Scheme
@@ -460,7 +460,7 @@ const SchemeMaster = () => {
         isCentered
         closeOnOverlayClick={false}
       >
-        <ModalOverlay bg="blackAlpha.600" backdropFilter="blur(4px)" />
+        <ModalOverlay bg="blackAlpha.600" />
         <ModalContent borderRadius="xl" boxShadow="xl">
           <ModalHeader 
             bg={editingScheme ? "blue.50" : "medical.50"} 
@@ -645,7 +645,7 @@ const SchemeMaster = () => {
                 isLoading={formLoading}
                 loadingText={editingScheme ? "Updating..." : "Creating..."}
                 boxShadow="md"
-                _hover={{ transform: "translateY(-1px)", boxShadow: "lg" }}
+                _hover={{ boxShadow: "lg" }}
                 transition="all 0.2s"
               >
                 {editingScheme ? "Update Scheme" : "Create Scheme"}

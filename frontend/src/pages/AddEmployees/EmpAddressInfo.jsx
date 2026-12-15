@@ -59,7 +59,7 @@ export function EmpAddressInfo() {
 
   const inputStyle = {
     h: "34px",
-    fontSize: "12.5px",
+    fontSize: "14px",
     color: "#161616",
     borderColor: "#EFEFEF",
     borderRadius: "6px",
@@ -69,7 +69,7 @@ export function EmpAddressInfo() {
   };
 
   const labelStyle = {
-    fontSize: "11.5px",
+    fontSize: "13px",
     fontWeight: "500",
     color: "#5f6b7a",
     mb: "4px",
@@ -90,7 +90,7 @@ export function EmpAddressInfo() {
               "@keyframes spin": { to: { transform: "rotate(360deg)" } },
             }}
           />
-          <Text fontSize="12px" color="#969696">
+          <Text fontSize="13px" color="var(--hx-muted)">
             Loading location data…
           </Text>
         </VStack>
@@ -122,7 +122,7 @@ export function EmpAddressInfo() {
                 </option>
               ))}
             </Select>
-            <FormErrorMessage fontSize="11px">{errors.country}</FormErrorMessage>
+            <FormErrorMessage fontSize="13px">{errors.country}</FormErrorMessage>
           </FormControl>
 
           {/* Postal Code */}
@@ -135,7 +135,7 @@ export function EmpAddressInfo() {
               placeholder="e.g. 500001"
               {...inputStyle}
             />
-            <FormErrorMessage fontSize="11px">
+            <FormErrorMessage fontSize="13px">
               {errors.postalCode}
             </FormErrorMessage>
           </FormControl>
@@ -150,7 +150,7 @@ export function EmpAddressInfo() {
               placeholder="House/flat no, street name"
               {...inputStyle}
             />
-            <FormErrorMessage fontSize="11px">
+            <FormErrorMessage fontSize="13px">
               {errors.addressLine1}
             </FormErrorMessage>
           </FormControl>
@@ -177,7 +177,7 @@ export function EmpAddressInfo() {
               placeholder="Nearby landmark"
               {...inputStyle}
             />
-            <FormErrorMessage fontSize="11px">
+            <FormErrorMessage fontSize="13px">
               {errors.landmark}
             </FormErrorMessage>
           </FormControl>
@@ -192,7 +192,7 @@ export function EmpAddressInfo() {
               placeholder="City / Town"
               {...inputStyle}
             />
-            <FormErrorMessage fontSize="11px">{errors.city}</FormErrorMessage>
+            <FormErrorMessage fontSize="13px">{errors.city}</FormErrorMessage>
           </FormControl>
 
           {/* District */}
@@ -205,7 +205,7 @@ export function EmpAddressInfo() {
               placeholder="District"
               {...inputStyle}
             />
-            <FormErrorMessage fontSize="11px">
+            <FormErrorMessage fontSize="13px">
               {errors.district}
             </FormErrorMessage>
           </FormControl>
@@ -220,7 +220,7 @@ export function EmpAddressInfo() {
               placeholder="State / Region"
               {...inputStyle}
             />
-            <FormErrorMessage fontSize="11px">{errors.state}</FormErrorMessage>
+            <FormErrorMessage fontSize="13px">{errors.state}</FormErrorMessage>
           </FormControl>
 
           {/* Address Type */}
@@ -259,9 +259,9 @@ export function EmpAddressInfo() {
           h="32px"
           px="14px"
           borderRadius="6px"
-          fontSize="12px"
+          fontSize="13px"
           fontWeight="500"
-          leftIcon={<FaArrowLeft fontSize="10px" />}
+          leftIcon={<FaArrowLeft fontSize="13px" />}
           _hover={{ bg: "#f5f7fa" }}
           transition="background 0.1s"
         >
@@ -269,7 +269,7 @@ export function EmpAddressInfo() {
         </Button>
 
         {showGeneralError && (
-          <Text fontSize="11px" color="#dc2626" fontWeight="500">
+          <Text fontSize="13px" color="var(--hx-danger)" fontWeight="500">
             ⚠️ Please fill in all required address fields
           </Text>
         )}
@@ -281,9 +281,9 @@ export function EmpAddressInfo() {
           h="32px"
           px="16px"
           borderRadius="6px"
-          fontSize="12px"
+          fontSize="13px"
           fontWeight="500"
-          rightIcon={<FaArrowRight fontSize="10px" />}
+          rightIcon={<FaArrowRight fontSize="13px" />}
           _hover={{ bg: "#262629" }}
           _active={{ bg: "#111111" }}
           transition="background 0.1s"

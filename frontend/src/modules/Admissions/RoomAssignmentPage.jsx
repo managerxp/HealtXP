@@ -59,7 +59,7 @@ export default function RoomAssignmentPage() {
                 </HStack>
             </Box>
 
-            <Grid templateColumns="1fr 400px" gap={6} maxW="1400px" mx="auto">
+            <Grid templateColumns={{ base: "1fr", md: "1fr 400px" }} gap={6} maxW="1400px" mx="auto">
                 {/* Main Assignment Form */}
                 <GridItem>
                     <Card
@@ -265,7 +265,7 @@ export default function RoomAssignmentPage() {
                                                 colorScheme="medical"
                                             />
                                         </Tooltip>
-                                        <Text fontSize="xs" color="gray.500">
+                                        <Text fontSize="sm" color="gray.500">
                                             * Required fields
                                         </Text>
                                     </HStack>
@@ -284,7 +284,7 @@ export default function RoomAssignmentPage() {
                                             borderRadius="lg"
                                             _hover={{
                                                 bg: "medical.600",
-                                                transform: "translateY(-2px)",
+                                                
                                                 boxShadow: "lg"
                                             }}
                                             _active={{
@@ -366,8 +366,8 @@ export default function RoomAssignmentPage() {
                                             <Text fontSize="sm" fontWeight="600">P-12345</Text>
                                             <Badge size="sm" colorScheme="green">Assigned</Badge>
                                         </HStack>
-                                        <Text fontSize="xs" color="gray.600">Room R-301, Bed B-01</Text>
-                                        <Text fontSize="xs" color="gray.500">2 mins ago</Text>
+                                        <Text fontSize="sm" color="gray.600">Room R-301, Bed B-01</Text>
+                                        <Text fontSize="sm" color="gray.500">2 mins ago</Text>
                                     </Box>
 
                                     <Box p={3} bg="gray.50" borderRadius="md">
@@ -375,8 +375,8 @@ export default function RoomAssignmentPage() {
                                             <Text fontSize="sm" fontWeight="600">P-12344</Text>
                                             <Badge size="sm" colorScheme="green">Assigned</Badge>
                                         </HStack>
-                                        <Text fontSize="xs" color="gray.600">Room R-205, Bed B-02</Text>
-                                        <Text fontSize="xs" color="gray.500">15 mins ago</Text>
+                                        <Text fontSize="sm" color="gray.600">Room R-205, Bed B-02</Text>
+                                        <Text fontSize="sm" color="gray.500">15 mins ago</Text>
                                     </Box>
 
                                     <Box p={3} bg="gray.50" borderRadius="md">
@@ -384,8 +384,8 @@ export default function RoomAssignmentPage() {
                                             <Text fontSize="sm" fontWeight="600">P-12343</Text>
                                             <Badge size="sm" colorScheme="blue">Transferred</Badge>
                                         </HStack>
-                                        <Text fontSize="xs" color="gray.600">ICU-01, Bed B-01</Text>
-                                        <Text fontSize="xs" color="gray.500">1 hour ago</Text>
+                                        <Text fontSize="sm" color="gray.600">ICU-01, Bed B-01</Text>
+                                        <Text fontSize="sm" color="gray.500">1 hour ago</Text>
                                     </Box>
                                 </VStack>
                             </CardBody>
@@ -409,7 +409,7 @@ export default function RoomAssignmentPage() {
                                             <Text fontSize="2xl" fontWeight="bold" color="medical.600">
                                                 24
                                             </Text>
-                                            <Text fontSize="xs" color="gray.600">
+                                            <Text fontSize="sm" color="gray.600">
                                                 Assignments
                                             </Text>
                                         </Box>
@@ -417,7 +417,7 @@ export default function RoomAssignmentPage() {
                                             <Text fontSize="2xl" fontWeight="bold" color="medical.600">
                                                 92%
                                             </Text>
-                                            <Text fontSize="xs" color="gray.600">
+                                            <Text fontSize="sm" color="gray.600">
                                                 Occupancy
                                             </Text>
                                         </Box>

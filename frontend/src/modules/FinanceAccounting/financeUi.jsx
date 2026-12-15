@@ -15,7 +15,7 @@ export const PageLoader = ({ label = "Loading…" }) => (
           "@keyframes spin": { to: { transform: "rotate(360deg)" } },
         }}
       />
-      <Text fontSize="12px" color="#969696">
+      <Text fontSize="13px" color="var(--hx-muted)">
         {label}
       </Text>
     </VStack>
@@ -39,14 +39,14 @@ export const PageHeader = ({ title, count, subtitle, actions }) => (
         </Heading>
         {count !== undefined && count !== null && (
           <Flex bg="#F0EEFE" borderRadius="6px" px="8px" py="2px" align="center" h="20px">
-            <Text fontSize="11px" fontWeight="600" color="#111111">
+            <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
               {count}
             </Text>
           </Flex>
         )}
       </Flex>
       {subtitle && (
-        <Text fontSize="12px" color="#969696">
+        <Text fontSize="13px" color="var(--hx-muted)">
           {subtitle}
         </Text>
       )}
@@ -67,7 +67,7 @@ export const SearchFilterBar = ({ value, onChange, placeholder = "Search…", co
     py="10px"
     flexWrap="wrap"
   >
-    <Text fontSize="12px" color="#b0b8c4" flexShrink={0}>
+    <Text fontSize="13px" color="var(--hx-placeholder)" flexShrink={0}>
       ⌕
     </Text>
     <Input
@@ -75,7 +75,7 @@ export const SearchFilterBar = ({ value, onChange, placeholder = "Search…", co
       value={value}
       onChange={(e) => onChange(e.target.value)}
       variant="unstyled"
-      fontSize="12.5px"
+      fontSize="14px"
       color="#161616"
       _placeholder={{ color: "#b0b8c4" }}
       flex="1"
@@ -88,8 +88,8 @@ export const SearchFilterBar = ({ value, onChange, placeholder = "Search…", co
         h="16px"
         borderRadius="4px"
         bg="#EFEFEF"
-        color="#969696"
-        fontSize="10px"
+        color="#6B6B75"
+        fontSize="13px"
         fontWeight="700"
         display="flex"
         alignItems="center"
@@ -108,7 +108,7 @@ export const SearchFilterBar = ({ value, onChange, placeholder = "Search…", co
     {countText && (
       <>
         <Box w="1px" h="20px" bg="#EFEFEF" flexShrink={0} />
-        <Text fontSize="11px" color="#969696" flexShrink={0} whiteSpace="nowrap">
+        <Text fontSize="13px" color="var(--hx-muted)" flexShrink={0} whiteSpace="nowrap">
           {countText}
         </Text>
       </>
@@ -125,11 +125,11 @@ export const TableCard = ({ children }) => (
 export const CleanTh = ({ children, isNumeric, ...props }) => (
   <Th
     py="10px"
-    fontSize="10px"
+    fontSize="13px"
     fontWeight="600"
-    color="#969696"
-    textTransform="uppercase"
-    letterSpacing="0.06em"
+    color="#6B6B75"
+
+
     borderBottom="1px solid #EFEFEF"
     bg="#fafbfc"
     isNumeric={isNumeric}
@@ -142,8 +142,8 @@ export const CleanTh = ({ children, isNumeric, ...props }) => (
 const PILL_THEMES = {
   blue: { bg: "#F0EEFE", color: "#111111", dot: "#111111" },
   green: { bg: "#f0fdf4", color: "#166534", dot: "#10b981" },
-  red: { bg: "#fef2f2", color: "#dc2626", dot: "#ef4444" },
-  amber: { bg: "#fffbeb", color: "#d97706", dot: "#f59e0b" },
+  red: { bg: "#fef2f2", color: "#B91C1C", dot: "#ef4444" },
+  amber: { bg: "#fffbeb", color: "#92400E", dot: "#f59e0b" },
   purple: { bg: "#f5f3ff", color: "#4A3FD1", dot: "#8b5cf6" },
   gray: { bg: "#f5f7fa", color: "#5f6b7a", dot: "#94a3b8" },
 };
@@ -161,7 +161,7 @@ export const StatusPill = ({ label, tone = "gray", showDot = true }) => {
       gap="5px"
     >
       {showDot && <Box w="4px" h="4px" borderRadius="50%" bg={theme.dot} flexShrink={0} />}
-      <Text fontSize="11px" fontWeight="500" color={theme.color} lineHeight="1.3">
+      <Text fontSize="13px" fontWeight="500" color={theme.color} lineHeight="1.3">
         {label}
       </Text>
     </Flex>
@@ -194,7 +194,7 @@ export const EmptyStateCard = ({ icon, title, subtitle, action }) => (
         {title}
       </Text>
       {subtitle && (
-        <Text fontSize="11px" color="#b0b8c4">
+        <Text fontSize="13px" color="var(--hx-placeholder)">
           {subtitle}
         </Text>
       )}

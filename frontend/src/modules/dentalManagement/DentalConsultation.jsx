@@ -205,7 +205,7 @@ const DentalConsultationForm = () => {
                                 fontSize="md"
                                 py={3}
                             >
-                                🦷 General Consultation
+                                General Consultation
                             </Tab>
                             <Tab
                                 _selected={{
@@ -220,7 +220,7 @@ const DentalConsultationForm = () => {
                                 fontSize="md"
                                 py={3}
                             >
-                                😷 Gum Disease (Periodontal)
+                                Gum Disease (Periodontal)
                             </Tab>
                             <Tab
                                 _selected={{
@@ -235,7 +235,7 @@ const DentalConsultationForm = () => {
                                 fontSize="md"
                                 py={3}
                             >
-                                🦷 Dental Caries & Tooth Problems
+                                Dental Caries & Tooth Problems
                             </Tab>
                             <Tab
                                 _selected={{
@@ -250,7 +250,7 @@ const DentalConsultationForm = () => {
                                 fontSize="md"
                                 py={3}
                             >
-                                😬 Orthodontic Case
+                                Orthodontic Case
                             </Tab>
                         </TabList>
 

@@ -617,13 +617,12 @@ export const getDrugIssueById = async (req, res) => {
         e.role as issued_by_role,
         pf.prescription_id,
         pf.fulfillment_date,
-        dr.diagnosis,
-        dr.notes as prescription_notes
+        pr.instructions as prescription_notes
       FROM drug_issues di
       LEFT JOIN patients p ON di.patient_id = p.patient_id
       LEFT JOIN employees e ON di.issued_by = e.employee_id
       LEFT JOIN prescription_fulfillment pf ON di.fulfillment_id = pf.fulfillment_id
-      LEFT JOIN doctor_records dr ON pf.prescription_id = dr.record_id
+      LEFT JOIN prescriptions pr ON pf.prescription_id::text = pr.prescription_id::text
       WHERE di.issue_id = $1
     `;
     
@@ -792,12 +791,11 @@ export const getDrugIssuesByPatientId = async (req, res) => {
         di.*,
         e.first_name as issued_by_first_name,
         e.last_name as issued_by_last_name,
-        dr.diagnosis,
-        dr.record_date as prescription_date
+        pr.prescription_date
       FROM drug_issues di
       LEFT JOIN employees e ON di.issued_by = e.employee_id
       LEFT JOIN prescription_fulfillment pf ON di.fulfillment_id = pf.fulfillment_id
-      LEFT JOIN doctor_records dr ON pf.prescription_id = dr.record_id
+      LEFT JOIN prescriptions pr ON pf.prescription_id::text = pr.prescription_id::text
       WHERE di.patient_id = $1
       ORDER BY di.issue_date DESC
     `;

@@ -8,7 +8,7 @@
   --cream: #F3F4E3;
   --ink: #161616;
   --muted: #6F6F7B;
-  --subtle: #969696;
+  --subtle: #6B6B75;
   --border: #E5E5E5;
   min-height: 100vh;
   background:
@@ -22,7 +22,7 @@
 }
 
 .hxp-lp-wrap {
-  width: min(1240px, calc(100% - 32px));
+  width: min(1760px, calc(100% - clamp(32px, 5vw, 96px)));
   margin: 0 auto;
 }
 
@@ -89,7 +89,6 @@
 }
 
 .hxp-lp-brand:hover .hxp-lp-brand-mark {
-  transform: translateY(-1px) rotate(-2deg);
 }
 
 .hxp-lp-brand-mark img {
@@ -108,7 +107,7 @@
 }
 
 .hxp-lp-brand-sub {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: #6F6F7B;
   line-height: 1.1;
@@ -141,7 +140,6 @@
   background: #FFFFFF;
   color: #161616;
   box-shadow: 0 3px 8px rgba(13, 11, 22, 0.08), 0 1px 0 #DFDFE9;
-  transform: translateY(-1px);
 }
 
 .hxp-lp-nav-actions {
@@ -170,7 +168,6 @@
 }
 
 .hxp-lp-btn:hover {
-  transform: translateY(-2px);
 }
 
 .hxp-lp-btn:active {
@@ -300,7 +297,6 @@
 .hxp-lp-hero-stage-wrap {
   position: relative;
   z-index: 2;
-  perspective: 1100px;
 }
 
 .hxp-lp-hero-stage {
@@ -416,7 +412,7 @@
   gap: 6px;
   padding: 5px 12px;
   border-radius: 999px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   background: #F4F4F8;
   border: 1px solid #E8E8F0;
@@ -464,7 +460,6 @@
 }
 
 .hxp-lp-diff-card:hover {
-  transform: perspective(900px) translateY(-6px) rotateX(3deg);
   box-shadow:
     0 24px 40px -10px rgba(13, 11, 22, 0.16),
     0 6px 0 rgba(13, 11, 22, 0.14),
@@ -510,7 +505,6 @@
 .hxp-lp-filter-pill:hover {
   border-color: #111111;
   color: #161616;
-  transform: translateY(-1px);
 }
 
 .hxp-lp-filter-pill.is-active {
@@ -602,7 +596,6 @@
 }
 
 .hxp-lp-feature-box:hover {
-  transform: translateY(-2px);
   box-shadow: 0 12px 24px rgba(13, 11, 22, 0.08), 0 3px 0 #DFDFE9;
 }
 
@@ -629,7 +622,6 @@
 }
 
 .hxp-lp-module-card:hover {
-  transform: perspective(900px) translateY(-6px) rotateX(2.5deg);
   border-color: #D4D4E4;
   box-shadow:
     0 24px 40px -10px rgba(13, 11, 22, 0.14),
@@ -657,7 +649,6 @@
 }
 
 .hxp-lp-flow-step:hover {
-  transform: perspective(900px) translateY(-5px) rotateX(3deg);
   box-shadow:
     0 20px 32px -10px rgba(13, 11, 22, 0.14),
     0 5px 0 #DCDCE8;
@@ -688,14 +679,45 @@
   border-radius: 28px;
   border: 1px solid #EAEAF2;
   padding: 26px 32px;
+  display: grid;
+  gap: 18px;
+  box-shadow:
+    0 14px 32px -10px rgba(13, 11, 22, 0.07),
+    0 4px 0 #E5E5EF;
+}
+
+.hxp-lp-footer-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
   flex-wrap: wrap;
-  box-shadow:
-    0 14px 32px -10px rgba(13, 11, 22, 0.07),
-    0 4px 0 #E5E5EF;
+}
+
+.hxp-lp-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  padding-top: 18px;
+  border-top: 1px solid #EAEAF2;
+}
+
+.hxp-lp-footer-links a {
+  color: #4A4A55;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.hxp-lp-footer-links a:hover,
+.hxp-lp-footer-links a:focus-visible {
+  color: #161616;
+  text-decoration: underline;
+}
+
+.hxp-lp-footer-legal {
+  font-size: 12px;
+  color: #6F6F7B;
 }
 
 /* Responsive Breakpoints */
@@ -756,4 +778,17 @@
   .hxp-lp-flow-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* narrow phones: keep "Try Now" inside the header */
+@media (max-width: 480px) {
+  .hxp-lp-nav { gap: 8px; padding: 8px 10px; }
+  .hxp-lp-nav-actions { gap: 6px; }
+  .hxp-lp-nav-actions button { padding-left: 12px; padding-right: 12px; white-space: nowrap; }
+  .hxp-lp-brand-sub { display: none; }
+}
+
+@media (max-width: 430px) {
+  .hxp-lp-brand > div:last-child { display: none; }
+  .hxp-lp-nav-actions { gap: 6px; }
 }

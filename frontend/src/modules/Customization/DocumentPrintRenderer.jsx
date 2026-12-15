@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../utils/apiOrigin';
 import React, { forwardRef } from 'react';
 import {
   Box,
@@ -21,7 +22,7 @@ import {
 } from '@chakra-ui/react';
 import { FiShield } from 'react-icons/fi';
 
-const BaseUrl = import.meta.env.VITE_API_URL || 'http://localhost:6100/api';
+const BaseUrl = import.meta.env.VITE_API_URL || `${API_ORIGIN}/api`;
 const UploadBaseUrl = BaseUrl.replace(/\/api\/?$/, '');
 
 const getAssetUrl = (url) => {
@@ -57,6 +58,8 @@ const DocumentPrintRenderer = forwardRef(({
   onSelectElement = () => {},
   onElementPointerDown = () => {},
 }, ref) => {
+  // Made-up filler is for the template preview only; a real document leaves missing values blank.
+  const sample = (value) => (isPrintView ? '' : value);
   const primaryColor = template.primary_color || (documentType === 'lab_report' ? '#111111' : '#000000');
   const secondaryColor = template.secondary_color || '#161616';
   const fontFamily = template.font_family || (documentType === 'bill_receipt' ? "'Helvetica Neue', Arial, sans-serif" : "'Times New Roman', serif");
@@ -67,12 +70,12 @@ const DocumentPrintRenderer = forwardRef(({
   const marginLeft = template.margin_left !== undefined ? `${template.margin_left}mm` : '10mm';
   const marginRight = template.margin_right !== undefined ? `${template.margin_right}mm` : '10mm';
 
-  const hospitalName = template.hospital_name || data.hospital_name || 'City Care Multispeciality Hospital';
+  const hospitalName = template.hospital_name || data.hospital_name || 'Hospital';
   const hospitalTagline = template.hospital_tagline || '';
-  const hospitalAddress = template.hospital_address || '123 Healthcare Boulevard, Medical District, City - 560001';
-  const hospitalContact = template.hospital_contact || '+91 98765 43210 / 080-23456789';
-  const hospitalEmail = template.hospital_email || 'care@cityhospital.com';
-  const hospitalWebsite = template.hospital_website || 'www.cityhospital.org';
+  const hospitalAddress = template.hospital_address || '';
+  const hospitalContact = template.hospital_contact || '';
+  const hospitalEmail = template.hospital_email || '';
+  const hospitalWebsite = template.hospital_website || '';
   const hospitalRegNo = template.hospital_reg_no || '';
   const hospitalGstin = template.hospital_gstin || '';
 
@@ -231,25 +234,25 @@ const DocumentPrintRenderer = forwardRef(({
               {patientCardConfig.show_patient_name !== false && (
                 <Box>
                   <Text fontSize="9px" color="gray.500" fontWeight="bold" textTransform="uppercase">Patient Name</Text>
-                  <Text fontSize="12px" fontWeight="bold">{patient.patient_name || 'Vikash Sharma'}</Text>
+                  <Text fontSize="12px" fontWeight="bold">{patient.patient_name || sample('Vikash Sharma')}</Text>
                 </Box>
               )}
               {patientCardConfig.show_umr !== false && (
                 <Box>
                   <Text fontSize="9px" color="gray.500" fontWeight="bold" textTransform="uppercase">UMR / Visit ID</Text>
-                  <Text fontSize="12px" fontWeight="600">{patient.umr_no || 'UMR-882910'} / {patient.visit_id || 'OPD-4412'}</Text>
+                  <Text fontSize="12px" fontWeight="600">{patient.umr_no || sample('UMR-882910')} / {patient.visit_id || sample('OPD-4412')}</Text>
                 </Box>
               )}
               {patientCardConfig.show_age_gender !== false && (
                 <Box>
                   <Text fontSize="9px" color="gray.500" fontWeight="bold" textTransform="uppercase">Age / Gender</Text>
-                  <Text fontSize="12px" fontWeight="600">{patient.age || '34'} Y / {patient.gender || 'Male'}</Text>
+                  <Text fontSize="12px" fontWeight="600">{patient.age || sample('34')}{(patient.age || !isPrintView) && ' Y'} / {patient.gender || sample('Male')}</Text>
                 </Box>
               )}
               {patientCardConfig.show_sample_date !== false && (
                 <Box textAlign="right">
                   <Text fontSize="9px" color="gray.500" fontWeight="bold" textTransform="uppercase">Reported Date</Text>
-                  <Text fontSize="12px" fontWeight="600">{data.reported_time || '03-Sep-2026'}</Text>
+                  <Text fontSize="12px" fontWeight="600">{data.reported_time || sample('03-Sep-2026')}</Text>
                 </Box>
               )}
             </SimpleGrid>
@@ -379,7 +382,7 @@ const DocumentPrintRenderer = forwardRef(({
                         px="8px"
                         fontSize="11.5px"
                         fontWeight={isAbnormal ? 'bold' : '600'}
-                        color={isAbnormal && abnormalStyle === 'bold_red' ? '#dc2626' : '#111827'}
+                        color={isAbnormal && abnormalStyle === 'bold_red' ? '#B91C1C' : '#111827'}
                         borderRight={borderStyle === 'full_grid' ? `1px solid ${borderColor}` : 'none'}
                       >
                         {param.result}
@@ -412,7 +415,7 @@ const DocumentPrintRenderer = forwardRef(({
                           px="8px"
                           textAlign="center"
                         >
-                          {abnormalStyle === 'badge_pill' ? (
+                          {!param.status && isPrintView ? '-' : abnormalStyle === 'badge_pill' ? (
                             <Flex
                               bg={isAbnormal ? '#fef2f2' : '#f0fdf4'}
                               border={`1px solid ${isAbnormal ? '#fecaca' : '#bbf7d0'}`}
@@ -421,17 +424,17 @@ const DocumentPrintRenderer = forwardRef(({
                               py="1px"
                               display="inline-flex"
                             >
-                              <Text fontSize="9.5px" fontWeight="bold" color={isAbnormal ? '#dc2626' : '#16a34a'}>
-                                {isAbnormal ? 'ABNORMAL' : 'NORMAL'}
+                              <Text fontSize="9.5px" fontWeight="bold" color={isAbnormal ? '#B91C1C' : '#16a34a'}>
+                                {isAbnormal ? 'ABNORMAL' : param.status ? 'NORMAL' : sample('NORMAL')}
                               </Text>
                             </Flex>
                           ) : (
                             <Text
                               fontSize="10px"
                               fontWeight="bold"
-                              color={isAbnormal ? '#dc2626' : '#16a34a'}
+                              color={isAbnormal ? '#B91C1C' : '#16a34a'}
                             >
-                              {isAbnormal ? 'HIGH' : 'NORMAL'}
+                              {isAbnormal ? 'ABNORMAL' : param.status ? 'NORMAL' : sample('NORMAL')}
                             </Text>
                           )}
                         </Td>
@@ -480,15 +483,15 @@ const DocumentPrintRenderer = forwardRef(({
                     mx="auto"
                   />
                 )}
-                <Text fontSize="11.5px" fontWeight="bold">{data.verified_by || signatures[0]?.title || 'Dr. Rajesh K. Varma'}</Text>
-                <Text fontSize="9.5px" color="gray.600">{data.verified_by_designation || signatures[0]?.designation || 'Consultant Pathologist & Lab Director'}</Text>
+                <Text fontSize="11.5px" fontWeight="bold">{data.verified_by || signatures[0]?.title || sample('Dr. Rajesh K. Varma')}</Text>
+                <Text fontSize="9.5px" color="gray.600">{data.verified_by_designation || signatures[0]?.designation || sample('Consultant Pathologist & Lab Director')}</Text>
               </Box>
             ) : (
               <SimpleGrid columns={2} spacing="12px" align="center">
                 <Box>
                   <Text fontSize="8.5px" color="gray.500" fontWeight="bold" textTransform="uppercase">Validated By</Text>
-                  <Text fontSize="11.5px" fontWeight="bold">{data.verified_by || 'Dr. Rajesh K. Varma'}</Text>
-                  <Text fontSize="9.5px" color="gray.600">{data.verified_by_designation || 'Consultant Pathologist'}</Text>
+                  <Text fontSize="11.5px" fontWeight="bold">{data.verified_by || sample('Dr. Rajesh K. Varma')}</Text>
+                  <Text fontSize="9.5px" color="gray.600">{data.verified_by_designation || sample('Consultant Pathologist')}</Text>
                 </Box>
                 <Box textAlign="right">
                   <Text fontSize="8.5px" color="gray.500" fontWeight="bold" textTransform="uppercase">Authorized Signatory</Text>
@@ -504,10 +507,10 @@ const DocumentPrintRenderer = forwardRef(({
                     <Box h="24px" borderBottom="1px dashed #999" w="110px" ml="auto" />
                   )}
                   <Text fontSize="10px" fontWeight="bold" color="gray.800" mt="1px">
-                    {data.verified_by || signatures[0]?.title || 'Dr. Rajesh K. Varma'}
+                    {data.verified_by || signatures[0]?.title || sample('Dr. Rajesh K. Varma')}
                   </Text>
                   <Text fontSize="8.5px" color="gray.600">
-                    {data.verified_by_designation || signatures[0]?.designation || 'Consultant Pathologist & Lab Director'}
+                    {data.verified_by_designation || signatures[0]?.designation || sample('Consultant Pathologist & Lab Director')}
                   </Text>
                 </Box>
               </SimpleGrid>
@@ -535,11 +538,13 @@ const DocumentPrintRenderer = forwardRef(({
     const medicines = data.medicines || [];
     const investigations = Array.isArray(data.investigations) ? data.investigations : [];
 
+    // the template's saved signatory belongs to someone else once the real prescriber is known
+    const saved = doctor.name ? {} : signatures[0] || {};
     const rxDoctorName = doctor.name
       ? (doctor.name.startsWith('Dr.') ? doctor.name : `Dr. ${doctor.name}`)
-      : (signatures[0]?.title || 'Dr. Arvind Ramesh');
-    const rxDoctorDept = doctor.department || signatures[0]?.designation || 'General Medicine';
-    const rxSignatureUrl = data.signature_url || doctor.signature_url || signatures[0]?.signature_url || '';
+      : (saved.title || sample('Dr. Arvind Ramesh'));
+    const rxDoctorDept = doctor.department || saved.designation || sample('General Medicine');
+    const rxSignatureUrl = data.signature_url || doctor.signature_url || saved.signature_url || '';
 
     return (
       <Flex direction="column" justify="space-between" minH="100%" flex="1">
@@ -635,8 +640,8 @@ const DocumentPrintRenderer = forwardRef(({
                 <Tbody>
                   {investigations.map((inv, idx) => {
                     const testName = typeof inv === 'string' ? inv : inv.test_name || inv.order_name || inv.investigation_name || inv.name || 'Lab Test';
-                    const dept = typeof inv === 'object' ? inv.department || inv.order_type || inv.category || inv.sample_type || 'Diagnostics' : 'Diagnostics';
-                    const notes = typeof inv === 'object' ? inv.instructions || inv.notes || inv.remark || 'Routine' : 'Routine';
+                    const dept = typeof inv === 'object' ? inv.department || inv.order_type || inv.category || inv.sample_type || '-' : '-';
+                    const notes = typeof inv === 'object' ? inv.instructions || inv.notes || inv.remark || '-' : '-';
 
                     return (
                       <Tr key={idx} borderBottom="1px solid #ddd">
@@ -757,8 +762,8 @@ const DocumentPrintRenderer = forwardRef(({
               </Text>
             </Box>
             <Box textAlign="right" fontSize="10.5px">
-              <Text><strong>Invoice No:</strong> {data.invoice_number || 'INV-2026-004812'}</Text>
-              <Text><strong>Date:</strong> {data.invoice_date || '03-Sep-2026'}</Text>
+              <Text><strong>Invoice No:</strong> {data.invoice_number || sample('INV-2026-004812')}</Text>
+              <Text><strong>Date:</strong> {data.invoice_date || sample('03-Sep-2026')}</Text>
             </Box>
           </Flex>
 
@@ -766,14 +771,14 @@ const DocumentPrintRenderer = forwardRef(({
           <Grid templateColumns="1fr 1fr" gap="0" border="1px solid #000" mb="10px" fontSize="10.5px">
             <Box p="8px" borderRight="1px solid #000" bg={patientCardBg}>
               <Text fontSize="9.5px" fontWeight="bold" mb="2px" textTransform="uppercase" borderBottom="1px solid #ccc" pb="1px">Buyer Details</Text>
-              <Text fontWeight="bold" fontSize="12px">{patient.patient_name || 'Vikash Sharma'}</Text>
-              <Text>Patient ID: {patient.umr_no || 'UMR-882910'}</Text>
-              <Text>Visit ID: {patient.visit_id || 'OPD-2026-4412'}</Text>
+              <Text fontWeight="bold" fontSize="12px">{patient.patient_name || sample('Vikash Sharma')}</Text>
+              <Text>Patient ID: {patient.umr_no || sample('UMR-882910')}</Text>
+              <Text>Visit ID: {patient.visit_id || sample('OPD-2026-4412')}</Text>
             </Box>
             <Box p="8px" bg={patientCardBg}>
               <Text fontSize="9.5px" fontWeight="bold" mb="2px" textTransform="uppercase" borderBottom="1px solid #ccc" pb="1px">Other Details</Text>
-              <Text><strong>Status:</strong> <span style={{ color: '#166534', fontWeight: 'bold' }}>{data.payment_status || 'PAID'}</span></Text>
-              <Text><strong>Payment Mode:</strong> {data.payment_mode || 'Cash / UPI'}</Text>
+              <Text><strong>Status:</strong> <span style={{ color: '#166534', fontWeight: 'bold' }}>{data.payment_status || sample('PAID')}</span></Text>
+              <Text><strong>Payment Mode:</strong> {data.payment_mode || sample('Cash / UPI')}</Text>
               <Text><strong>Currency:</strong> INR (₹)</Text>
             </Box>
           </Grid>
@@ -806,7 +811,7 @@ const DocumentPrintRenderer = forwardRef(({
           <Flex justify="space-between" align="stretch" mb="10px">
             <Box width="60%" p="8px" border="1px solid #000" mr="10px" fontSize="10px">
               <Text fontWeight="bold" mb="1px">Amount in Words:</Text>
-              <Text fontSize="11px" fontStyle="italic">{data.amount_in_words || numberToWords(data.grand_total || 2880)}</Text>
+              <Text fontSize="11px" fontStyle="italic">{data.amount_in_words || numberToWords(Number(data.grand_total ?? sample(2880)) || 0)}</Text>
               {bankDetails.bank_name && (
                 <Box mt="4px" pt="2px" borderTop="1px dashed #999" fontSize="9px">
                   <Text fontWeight="bold">Bank: {bankDetails.bank_name} | A/C: {bankDetails.account_no} | IFSC: {bankDetails.ifsc_code}</Text>
@@ -817,11 +822,11 @@ const DocumentPrintRenderer = forwardRef(({
             <Box width="40%">
               <Flex justify="space-between" p="4px 8px" border="1px solid #000" borderBottom="none" fontSize="10.5px">
                 <Text fontWeight="medium">Subtotal:</Text>
-                <Text fontWeight="medium">₹{(Number(data.subtotal) || 2880).toFixed(2)}</Text>
+                <Text fontWeight="medium">₹{(Number(data.subtotal ?? sample(2880)) || 0).toFixed(2)}</Text>
               </Flex>
               <Flex justify="space-between" p="8px" border="1px solid #000" bg="#f0fdf4" fontSize="11.5px">
                 <Text fontWeight="bold">Grand Total:</Text>
-                <Text fontWeight="bold" color="#166534">₹{(Number(data.grand_total) || 2880).toFixed(2)}</Text>
+                <Text fontWeight="bold" color="#166534">₹{(Number(data.grand_total ?? sample(2880)) || 0).toFixed(2)}</Text>
               </Flex>
             </Box>
           </Flex>
@@ -879,7 +884,7 @@ const DocumentPrintRenderer = forwardRef(({
     const diagnosisText =
       typeof data.final_diagnosis_text === 'object'
         ? JSON.stringify(data.final_diagnosis_text)
-        : data.final_diagnosis_text || 'Clinical Diagnosis Under Review';
+        : data.final_diagnosis_text || '—';
 
     let vitals = {};
     try {
@@ -921,9 +926,9 @@ const DocumentPrintRenderer = forwardRef(({
           return '#16a34a';
         case 'lama':
         case 'dama':
-          return '#dc2626';
+          return '#B91C1C';
         case 'transfer':
-          return '#ea580c';
+          return '#C2410C';
         case 'death':
           return '#4b5563';
         default:
@@ -944,12 +949,12 @@ const DocumentPrintRenderer = forwardRef(({
                 INPATIENT CLINICAL DISCHARGE SUMMARY
               </Heading>
               <Text fontSize="9.5px" color="gray.600">
-                Official Accredited Medical Record & Post-Discharge Prescription Card
+                Medical Record & Post-Discharge Prescription Card
               </Text>
             </Box>
             <Box textAlign="right" fontSize="10.5px">
               <Text fontWeight="bold" color="gray.800">
-                Summary No: <span style={{ color: primaryColor }}>SUM-{data.summary_id || data.admission_id || '2026-01'}</span>
+                Summary No: <span style={{ color: primaryColor }}>SUM-{data.summary_id || data.admission_id || sample('2026-01')}</span>
               </Text>
               <Text fontSize="9.5px" color="gray.500">
                 Issued: {dischargeDate} {dischargeTime}
@@ -997,7 +1002,7 @@ const DocumentPrintRenderer = forwardRef(({
               <Box textAlign="right">
                 <Text fontSize="9px" color="gray.500" fontWeight="bold" textTransform="uppercase">Bed Location</Text>
                 <Text fontSize="11.5px" fontWeight="bold" color="gray.800">
-                  {patient.bed_number ? `Bed ${patient.bed_number}` : 'Unassigned'} ({patient.ward_name || 'General Ward'})
+                  {patient.bed_number ? `Bed ${patient.bed_number}` : '—'} {patient.ward_name ? `(${patient.ward_name})` : ''}
                 </Text>
               </Box>
 
@@ -1012,7 +1017,7 @@ const DocumentPrintRenderer = forwardRef(({
               <Box>
                 <Text fontSize="9px" color="gray.500" fontWeight="bold" textTransform="uppercase">Length of Stay</Text>
                 <Text fontSize="11px" fontWeight="bold" color="purple.700">
-                  {data.length_of_stay_days || 0} Days, {data.length_of_stay_hours || 0} Hours
+                  {data.length_of_stay_days ?? '—'} Days, {data.length_of_stay_hours ?? '—'} Hours
                 </Text>
               </Box>
               <Box textAlign="right">
@@ -1026,10 +1031,10 @@ const DocumentPrintRenderer = forwardRef(({
                     color="white"
                     bg={getDischargeTypeColor(data.discharge_type)}
                   >
-                    {data.discharge_type || 'Normal'}
+                    {data.discharge_type || sample('Normal')}
                   </Badge>
                   <Badge fontSize="9.5px" px="5px" py="1px" borderRadius="3px" colorScheme="teal">
-                    {data.condition_at_discharge || 'Stable'}
+                    {data.condition_at_discharge || sample('Stable')}
                   </Badge>
                 </HStack>
               </Box>
@@ -1046,7 +1051,7 @@ const DocumentPrintRenderer = forwardRef(({
             {data.discharge_type === 'Death' && (
               <Box mt="6px" pt="4px" borderTop="1px dashed #cbd5e1" fontSize="10.5px" color="red.800">
                 <Text>
-                  <strong>Cause of Death:</strong> {data.cause_of_death || 'Cardiac Arrest'}
+                  <strong>Cause of Death:</strong> {data.cause_of_death || '—'}
                   {data.death_time ? ` | Certified at: ${new Date(data.death_time).toLocaleString()}` : ''}
                 </Text>
               </Box>
@@ -1218,12 +1223,12 @@ const DocumentPrintRenderer = forwardRef(({
                           {m.medicine_name || m.name || '—'}
                         </Td>
                         <Td py={cellPaddingY} px="6px" fontSize="10.5px" color="gray.700" borderRight={`1px solid ${borderColor}`}>{m.dosage || m.dose || '—'}</Td>
-                        <Td py={cellPaddingY} px="6px" fontSize="10.5px" color="gray.700" borderRight={`1px solid ${borderColor}`}>{m.route || 'Oral'}</Td>
+                        <Td py={cellPaddingY} px="6px" fontSize="10.5px" color="gray.700" borderRight={`1px solid ${borderColor}`}>{m.route || '—'}</Td>
                         <Td py={cellPaddingY} px="6px" fontSize="10.5px" fontWeight="600" color="blue.700" borderRight={`1px solid ${borderColor}`}>
-                          <Badge fontSize="9.5px" colorScheme="blue">{m.frequency || m.schedule || '1-0-1'}</Badge>
+                          <Badge fontSize="9.5px" colorScheme="blue">{m.frequency || m.schedule || '—'}</Badge>
                         </Td>
                         <Td py={cellPaddingY} px="6px" fontSize="10.5px" color="gray.700" borderRight={`1px solid ${borderColor}`}>{m.duration || '—'}</Td>
-                        <Td py={cellPaddingY} px="6px" fontSize="10.5px" color="gray.700">{m.instructions || m.instruction || 'After meals'}</Td>
+                        <Td py={cellPaddingY} px="6px" fontSize="10.5px" color="gray.700">{m.instructions || m.instruction || '—'}</Td>
                       </Tr>
                     ))
                   ) : (
@@ -1243,18 +1248,18 @@ const DocumentPrintRenderer = forwardRef(({
             <SimpleGrid columns={3} spacing="6px">
               <Box>
                 <Text fontSize="8.5px" fontWeight="bold" color="gray.500" textTransform="uppercase">Diet & Nutrition</Text>
-                <Text color="gray.800" mt="1px">{data.diet_advice || 'Normal balanced diet'}</Text>
+                <Text color="gray.800" mt="1px">{data.diet_advice || '—'}</Text>
               </Box>
               <Box>
                 <Text fontSize="8.5px" fontWeight="bold" color="gray.500" textTransform="uppercase">Follow-up Review</Text>
                 <Text fontWeight="bold" color={primaryColor} mt="1px">
-                  {data.follow_up_date ? new Date(data.follow_up_date).toLocaleDateString() : 'As advised'}
+                  {data.follow_up_date ? new Date(data.follow_up_date).toLocaleDateString() : '—'}
                 </Text>
-                <Text fontSize="9.5px" color="gray.600">{data.follow_up_instructions || 'OPD review'}</Text>
+                <Text fontSize="9.5px" color="gray.600">{data.follow_up_instructions || ''}</Text>
               </Box>
               <Box>
                 <Text fontSize="8.5px" fontWeight="bold" color="gray.500" textTransform="uppercase">Wound Care / Dressing</Text>
-                <Text color="gray.800" mt="1px">{data.wound_care_instructions || 'Keep area clean & dry'}</Text>
+                <Text color="gray.800" mt="1px">{data.wound_care_instructions || '—'}</Text>
               </Box>
             </SimpleGrid>
 
@@ -1312,7 +1317,7 @@ const DocumentPrintRenderer = forwardRef(({
           {/* Footer Disclaimer & Terms */}
           <Box mt="6px" pt="4px" borderTop={`1px solid ${borderColor}`} textAlign={disclaimerAlign}>
             <Text fontSize="8.5px" color="gray.500">
-              {template.footer_text || 'This is an accredited hospital clinical record. For medical emergency, call hospital hotline.'}
+              {template.footer_text || 'This is a hospital clinical record. For medical emergency, call hospital hotline.'}
             </Text>
           </Box>
         </Box>
@@ -1400,7 +1405,7 @@ const DocumentPrintRenderer = forwardRef(({
               )}
               <Box textAlign="left">
                 <Text fontSize="9px" fontWeight="800" color={el.color || primaryColor} lineHeight="1.1">
-                  {el.badge_text || 'NABH'}
+                  {el.badge_text || sample('NABH')}
                 </Text>
                 {el.title && (
                   <Text fontSize="7px" color="gray.700" lineHeight="1.1">
@@ -1444,7 +1449,7 @@ const DocumentPrintRenderer = forwardRef(({
               <Text fontSize="9.5px" fontWeight="900" textTransform="uppercase" my="1px">
                 {el.content || 'OFFICIALLY VERIFIED'}
               </Text>
-              <Text fontSize="7.5px">{data.reported_time || '03-Sep-2026'}</Text>
+              <Text fontSize="7.5px">{data.reported_time || sample('03-Sep-2026')}</Text>
             </Box>
           )}
 

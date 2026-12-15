@@ -309,7 +309,7 @@ function QRScanner() {
               Scan QR code at your current location to record completed tasks
             </Text>
             <Badge colorScheme="blue" mt={2} p={2} borderRadius="md">
-              👤 Electrician • Nurse • Sweeper
+              Electrician • Nurse • Sweeper
             </Badge>
           </Box>
 
@@ -439,7 +439,7 @@ function QRScanner() {
             >
               <VStack align="stretch" spacing={4}>
                 <Flex justify="space-between" align="center">
-                  <Heading size="md">📍 Location Details</Heading>
+                  <Heading size="md">Location Details</Heading>
                   <Badge colorScheme={location.is_active ? "green" : "red"}>
                     {location.is_active ? "Active" : "Inactive"}
                   </Badge>

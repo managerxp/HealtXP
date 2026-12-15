@@ -1,6 +1,6 @@
 export function convertDisplayToTimestamps(display) {
     // Get today's date (YYYY-MM-DD)
-    const today = new Date().toISOString().split("T")[0];
+    const today = new Date().toLocaleDateString("en-CA");
 
     // Extract "9AM - 5PM"
     const timePart = display.match(/\((.*?)\)/)[1];

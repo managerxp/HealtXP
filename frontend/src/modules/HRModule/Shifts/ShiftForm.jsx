@@ -273,7 +273,7 @@ const ShiftForm = ({
             >
               <Input
                 type="date"
-                min={new Date().toISOString().split("T")[0]}
+                min={new Date().toLocaleDateString("en-CA")}
                 value={schedule.startDate}
                 onChange={(e) =>
                   setSchedule({ ...schedule, startDate: e.target.value })
@@ -288,7 +288,7 @@ const ShiftForm = ({
             </Text>
             <Input
               type="date"
-              min={new Date().toISOString().split("T")[0]}
+              min={new Date().toLocaleDateString("en-CA")}
               value={schedule.endDate}
               onChange={(e) =>
                 setSchedule({ ...schedule, endDate: e.target.value })

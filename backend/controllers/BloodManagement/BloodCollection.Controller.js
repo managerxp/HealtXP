@@ -199,6 +199,7 @@ export const getCollectedBloodDetails = async (req, res) => {
 
 //save components to inventory
 export const storeComponentsToInventory = async (req, res) => {
+  if (!req.body?.separationData) return res.status(400).json({ success: false, message: 'separationData is required' });
   const { separationData, inventoryData, hospital_id } = req.body;
 
   try {
@@ -474,6 +475,10 @@ export const updateStatusAndIssue = async (req, res) => {
     casesheet_id,
     component_type,
   } = req.body;
+
+  if (!new_status || !request_id) {
+    return res.status(400).json({ error: "new_status and request_id are required" });
+  }
 
   try {
     await pool.query("BEGIN");

@@ -458,7 +458,7 @@ const StockIssue = () => {
 
       {/* Stats Cards */}
       <SimpleGrid columns={{ base: 1, md: 3 }} spacing={6} mb={6}>
-        <Card bg="white" shadow="sm" borderLeft="4px" borderColor="blue.500">
+        <Card bg="white" shadow="sm" borderLeft="1px" borderColor="blue.500">
           <CardBody>
             <Flex align="center">
               <Box mr={4} p={3} bg="blue.50" borderRadius="md">
@@ -472,7 +472,7 @@ const StockIssue = () => {
           </CardBody>
         </Card>
 
-        <Card bg="white" shadow="sm" borderLeft="4px" borderColor="orange.500">
+        <Card bg="white" shadow="sm" borderLeft="1px" borderColor="orange.500">
           <CardBody>
             <Flex align="center">
               <Box mr={4} p={3} bg="orange.50" borderRadius="md">
@@ -486,7 +486,7 @@ const StockIssue = () => {
           </CardBody>
         </Card>
 
-        <Card bg="white" shadow="sm" borderLeft="4px" borderColor="green.500">
+        <Card bg="white" shadow="sm" borderLeft="1px" borderColor="green.500">
           <CardBody>
             <Flex align="center">
               <Box mr={4} p={3} bg="green.50" borderRadius="md">
@@ -593,13 +593,13 @@ const StockIssue = () => {
                           <Td>
                             <VStack align="flex-start" spacing={1}>
                               <HStack spacing={2}>
-                                <FiHash size={14} color="#718096" />
+                                <FiHash size={14} color="#556072" />
                                 <Text fontWeight="600" color="blue.600">
                                   {it.indent_no}
                                 </Text>
                               </HStack>
                               <HStack spacing={2}>
-                                <FiUser size={12} color="#718096" />
+                                <FiUser size={12} color="#556072" />
                                 <Text fontSize="sm" color="gray.600">
                                   {it.employee_name}
                                 </Text>
@@ -619,7 +619,7 @@ const StockIssue = () => {
                                 colorScheme="blue"
                                 borderRadius="full"
                               />
-                              <Text fontSize="xs" color="gray.500">
+                              <Text fontSize="sm" color="gray.500">
                                 {it.issued_items || 0} issued
                               </Text>
                             </VStack>
@@ -789,7 +789,7 @@ const StockIssue = () => {
                                         UOM: <Badge colorScheme="blue" variant="subtle">{it.uom_name}</Badge>
                                       </Text>
                                       {it.specifications && typeof it.specifications === "object" && (
-                                        <Text fontSize="xs" color="gray.500">
+                                        <Text fontSize="sm" color="gray.500">
                                           {Object.values(it.specifications).filter(Boolean).join(" • ")}
                                         </Text>
                                       )}
@@ -800,13 +800,13 @@ const StockIssue = () => {
                                   </Td>
                                   <Td isNumeric>
                                     <Text>{Number(it.requested_qty || 0)}</Text>
-                                    <Text fontSize="xs" color="gray.500">requested base qty: {Number(it.pack_size || 0) * Number(it.requested_qty || 0)}</Text>
+                                    <Text fontSize="sm" color="gray.500">requested base qty: {Number(it.pack_size || 0) * Number(it.requested_qty || 0)}</Text>
                                   </Td>
                                   <Td isNumeric>
                                     <Text fontWeight="600" color="green.600">
                                       {Number(it.approved_qty || 0)}
                                     </Text>
-                                    <Text fontSize="xs" color="gray.500">approved base qty: {Number(it.pack_size || 0) * Number(it.approved_qty || 0)}</Text>
+                                    <Text fontSize="sm" color="gray.500">approved base qty: {Number(it.pack_size || 0) * Number(it.approved_qty || 0)}</Text>
                                   </Td>
                                   <Td isNumeric>
                                     <Text color="gray.600">{Number(it.issued_qty || 0)}</Text>
@@ -841,7 +841,7 @@ const StockIssue = () => {
                                         <NumberDecrementStepper />
                                       </NumberInputStepper>
                                     </NumberInput>
-                                    <Text fontSize="xs" color="gray.500" mt={1}>
+                                    <Text fontSize="sm" color="gray.500" mt={1}>
                                       Max: {rec.maxQty || 0}
                                     </Text>
                                   </Td>

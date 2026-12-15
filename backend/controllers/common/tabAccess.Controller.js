@@ -622,10 +622,11 @@ export const removeRoleTabAccess = async (req, res) => {
     const { role, tab_id } = req.params;
     const { hospital_id = 1 } = req.query;
 
-    await pool.query(`
+    const removed = await pool.query(`
       DELETE FROM role_tab_access 
       WHERE LOWER(role_name) = LOWER($1) AND tab_id = $2 AND (hospital_id = $3 OR hospital_id = 1)
     `, [role, parseInt(tab_id), parseInt(hospital_id)]);
+    if (!removed.rowCount) return res.status(404).json({ success: false, message: "Tab access not found for this role" });
 
     res.status(200).json({
       success: true,

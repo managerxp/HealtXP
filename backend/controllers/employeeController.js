@@ -375,7 +375,7 @@ export const deleteEmployee = async (req, res) => {
 
     if (employeeResult.rows.length === 0) {
       await client.query("ROLLBACK");
-      return res.json(404).json({ message: "Employee Not Found" });
+      return res.status(404).json({ message: "Employee Not Found" });
     }
 
     const addressId = employeeResult.rows[0].address_id;

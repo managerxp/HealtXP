@@ -120,13 +120,13 @@ export const getAllCasesheets = async (req, res) => {
     let query = `
       SELECT 
         cs.*,
-        p.patient_name,
+        CONCAT_WS(' ', p.first_name, p.last_name) as patient_name,
         p.age,
         p.gender,
-        p.contact_number,
-        p.email,
+        (SELECT phone_number FROM communication WHERE contact_id = p.contact_id) as contact_number,
+        (SELECT email_id FROM communication WHERE contact_id = p.contact_id) as email,
         a.appointment_date,
-        a.appointment_time,
+        NULL::time AS appointment_time,
         hi.hospital_name
       FROM casesheets cs
       LEFT JOIN patients p ON cs.patient_id = p.patient_id

@@ -4,6 +4,7 @@ import multer from 'multer';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import fs from 'fs';
+import { notifyReportReady } from '../services/reportNotify.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -179,6 +180,7 @@ export const handleStorePDF = async (req, res) => {
       );
 
       console.log('✅ Updated existing report');
+      notifyReportReady(caseSheetId, hospital_id);
 
       // Delete the old file if it exists and is different
       if (oldFileUrl && oldFileUrl !== fileUrl) {
@@ -198,7 +200,7 @@ export const handleStorePDF = async (req, res) => {
         message: 'PDF report updated successfully',
         data: {
           file_url: fileUrl,
-          download_url: `http://localhost:5000${fileUrl}`,
+          download_url: `${process.env.BASE_URL || "http://localhost:5000"}${fileUrl}`,
           report_id: existingReport.rows[0].report_id,
           order_id: orderId,
           case_sheet_id: caseSheetId,
@@ -220,13 +222,14 @@ export const handleStorePDF = async (req, res) => {
     );
 
     console.log('✅ New report created with ID:', result.rows[0].report_id);
+    notifyReportReady(caseSheetId, hospital_id);
 
     res.json({
       success: true,
       message: 'PDF report stored successfully',
       data: {
         file_url: fileUrl,
-        download_url: `http://localhost:5000${fileUrl}`,
+        download_url: `${process.env.BASE_URL || "http://localhost:5000"}${fileUrl}`,
         report_id: result.rows[0].report_id,
         order_id: orderId,
         case_sheet_id: caseSheetId,

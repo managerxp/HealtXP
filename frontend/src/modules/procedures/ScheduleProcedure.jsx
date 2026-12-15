@@ -75,7 +75,7 @@ const toLocalDatetimeInputValue = (dateString) => {
 const fmtDate = (dateString) => {
   if (!dateString) return "N/A";
   const date = new Date(dateString);
-  return format(date, "MMM dd, yyyy • h:mm a");
+  return format(date, "MMM dd, yyyy, h:mm a");
 };
 
 // Status Badge Component
@@ -140,11 +140,11 @@ const DataTable = ({ columns, rows, emptyMsg }) => {
                 as="th"
                 key={col.key}
                 textAlign="left"
-                fontSize="xs"
+                fontSize="sm"
                 fontWeight="600"
                 color="gray.400"
-                textTransform="uppercase"
-                letterSpacing="wider"
+
+
                 pb={4}
                 px={3}
               >
@@ -178,29 +178,10 @@ const DataTable = ({ columns, rows, emptyMsg }) => {
 
 // Stat Card Component
 const StatCard = ({ label, value, icon: Icon, color, trend }) => (
-  <Card variant="outline" border="none" shadow="sm" borderRadius="2xl">
-    <CardBody p={4}>
-      <Flex justify="space-between" align="start">
-        <Box>
-          <Text fontSize="xs" color="gray.400" fontWeight="500" letterSpacing="wider">
-            {label}
-          </Text>
-          <Heading size="xl" color={color} mt={2} fontWeight="bold">
-            {value}
-          </Heading>
-          {trend && (
-            <HStack spacing={1} mt={2}>
-              <CheckCircleIcon w={3} h={3} color="green.500" />
-              <Text fontSize="xs" color="gray.400">{trend}</Text>
-            </HStack>
-          )}
-        </Box>
-        <Box bg={`${color}.50`} p={3} borderRadius="xl">
-          <Icon w={5} h={5} color={color} />
-        </Box>
-      </Flex>
-    </CardBody>
-  </Card>
+  <div style={{ borderTop: "2px solid var(--hx-line)", padding: "10px 0 4px" }}>
+    <div style={{ fontSize: "13px", fontWeight: 600, color: "var(--hx-muted)" }}>{label}</div>
+    <div style={{ fontSize: "26px", fontWeight: 700, lineHeight: 1.2, color: "var(--hx-ink)", marginTop: "4px" }}>{value ?? "—"}</div>
+  </div>
 );
 
 const emptySession = (orderSessions, nextNo, user) => ({
@@ -401,7 +382,7 @@ export default function ScheduleProcedure() {
       value: eq.asset_id,
       label: eq.asset_name,
       code: eq.asset_code,
-      location: `${eq.building_name} • ${eq.floor_name} • ${eq.ward_name}`,
+      location: `${eq.building_name}, ${eq.floor_name}, ${eq.ward_name}`,
     }));
 
   const selectedEquipmentForEdit = equipmentOptions.find(eq => eq.value === editForm.equipment_id);
@@ -470,7 +451,7 @@ export default function ScheduleProcedure() {
           <Flex justify="space-between" align="center" wrap="wrap" gap={4}>
             <HStack spacing={4}>
               <Box
-                bg="linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+                bg="var(--hx-accent-ink)"
                 w={12}
                 h={12}
                 borderRadius="2xl"
@@ -505,18 +486,18 @@ export default function ScheduleProcedure() {
         <Tabs variant="unstyled" colorScheme="blue" size="lg">
           <TabList mb={8} borderBottom="2px solid" borderColor="gray.100" gap={8}>
             <Tab _selected={{ color: "#667eea", borderBottom: "2px solid #667eea" }} fontWeight="600" color="gray.500" pb={3} fontSize="md">
-              📅 Schedule New
+              Schedule New
             </Tab>
             <Tab _selected={{ color: "#667eea", borderBottom: "2px solid #667eea" }} fontWeight="600" color="gray.500" pb={3} fontSize="md">
-              🗓️ Today's Schedule
+              Today's Schedule
               {todaySessions.length > 0 && (
-                <Badge ml={2} bg="#667eea" color="white" borderRadius="full" fontSize="xs">
+                <Badge ml={2} bg="var(--hx-accent)" color="white" borderRadius="full" fontSize="sm">
                   {todaySessions.length}
                 </Badge>
               )}
             </Tab>
             <Tab _selected={{ color: "#667eea", borderBottom: "2px solid #667eea" }} fontWeight="600" color="gray.500" pb={3} fontSize="md">
-              📋 All Sessions
+              All Sessions
             </Tab>
           </TabList>
 
@@ -560,7 +541,7 @@ export default function ScheduleProcedure() {
                               <Flex justify="space-between" align="center">
                                 <Box>
                                   <Text fontWeight="500">{option.label}</Text>
-                                  <Text fontSize="xs" color="gray.500">{option.subtext}</Text>
+                                  <Text fontSize="sm" color="gray.500">{option.subtext}</Text>
                                 </Box>
                                 <Tag bg="#667eea" color="white" borderRadius="full" size="sm">
                                   {option.sessions}
@@ -571,25 +552,25 @@ export default function ScheduleProcedure() {
                         </Box>
 
                         {selectedOrder && (
-                          <Box bg="linear-gradient(135deg, #667eea08 0%, #764ba208 100%)" p={4} borderRadius="xl">
+                          <Box bg="var(--hx-accent-ink)" p={4} borderRadius="xl">
                             <Text fontWeight="600" color="#667eea" mb={3} fontSize="sm">
                               Order Details
                             </Text>
                             <VStack spacing={3} align="stretch">
                               <Flex justify="space-between">
-                                <Text fontSize="xs" color="gray.500">Patient</Text>
+                                <Text fontSize="sm" color="gray.500">Patient</Text>
                                 <Text fontWeight="600" fontSize="sm">{selectedOrder.patient_name}</Text>
                               </Flex>
                               <Flex justify="space-between">
-                                <Text fontSize="xs" color="gray.500">Patient ID</Text>
+                                <Text fontSize="sm" color="gray.500">Patient ID</Text>
                                 <Text fontSize="sm">{selectedOrder.patient_id}</Text>
                               </Flex>
                               <Flex justify="space-between">
-                                <Text fontSize="xs" color="gray.500">Procedure</Text>
+                                <Text fontSize="sm" color="gray.500">Procedure</Text>
                                 <Text fontWeight="600" fontSize="sm">{selectedOrder.procedure_name}</Text>
                               </Flex>
                               <Flex justify="space-between">
-                                <Text fontSize="xs" color="gray.500">Progress</Text>
+                                <Text fontSize="sm" color="gray.500">Progress</Text>
                                 <Text fontWeight="600" fontSize="sm">{selectedOrder.completed_sessions || 0}/{selectedOrder.total_sessions}</Text>
                               </Flex>
                               <Progress
@@ -600,7 +581,7 @@ export default function ScheduleProcedure() {
                                 _filled={{ bg: "#667eea" }}
                               />
                               <Flex justify="space-between" mt={1}>
-                                <Text fontSize="xs" color="gray.500">Remaining</Text>
+                                <Text fontSize="sm" color="gray.500">Remaining</Text>
                                 <Text fontWeight="600" fontSize="md" color="#48BB78">{remainingSessions}</Text>
                               </Flex>
                             </VStack>
@@ -621,7 +602,7 @@ export default function ScheduleProcedure() {
                             <Text fontWeight="600" color="gray.700" fontSize="md">
                               Sessions to Schedule
                             </Text>
-                            <Text fontSize="xs" color="gray.500" mt={1}>
+                            <Text fontSize="sm" color="gray.500" mt={1}>
                               {selectedOrder ? `Configure session details` : "Select an order to begin"}
                             </Text>
                           </Box>
@@ -648,7 +629,7 @@ export default function ScheduleProcedure() {
                               <CalendarIcon w={6} h={6} color="#CBD5E0" />
                             </Box>
                             <Text color="gray.400" fontWeight="500" fontSize="sm">No sessions added</Text>
-                            <Text fontSize="xs" color="gray.300" mt={1}>Click "Add Session" to begin</Text>
+                            <Text fontSize="sm" color="gray.300" mt={1}>Click "Add Session" to begin</Text>
                           </Center>
                         ) : (
                           <>
@@ -667,10 +648,10 @@ export default function ScheduleProcedure() {
                                   <Flex justify="space-between" align="center" mb={3}>
                                     <HStack spacing={2}>
                                       <Box bg="#667eea" w={6} h={6} borderRadius="lg" display="flex" alignItems="center" justifyContent="center">
-                                        <Text color="white" fontWeight="bold" fontSize="xs">#{sess.session_number}</Text>
+                                        <Text color="white" fontWeight="bold" fontSize="sm">#{sess.session_number}</Text>
                                       </Box>
                                       {sess.equipment_id && (
-                                        <Badge bg="#E8F5E9" color="#2E7D32" borderRadius="full" fontSize="xs" py={0.5} px={2}>
+                                        <Badge bg="#E8F5E9" color="#2E7D32" borderRadius="full" fontSize="sm" py={0.5} px={2}>
                                           Equipment Assigned
                                         </Badge>
                                       )}
@@ -689,7 +670,7 @@ export default function ScheduleProcedure() {
 
                                   <Grid templateColumns={{ base: "1fr", md: "1fr 1fr" }} gap={3}>
                                     <FormControl isRequired>
-                                      <FormLabel fontSize="xs" fontWeight="600" color="gray.500" mb={1}>
+                                      <FormLabel fontSize="sm" fontWeight="600" color="gray.500" mb={1}>
                                         Date & Time
                                       </FormLabel>
                                       <Input
@@ -704,7 +685,7 @@ export default function ScheduleProcedure() {
                                     </FormControl>
 
                                     <FormControl>
-                                      <FormLabel fontSize="xs" fontWeight="600" color="gray.500" mb={1}>
+                                      <FormLabel fontSize="sm" fontWeight="600" color="gray.500" mb={1}>
                                         Equipment
                                       </FormLabel>
                                       <Select
@@ -734,8 +715,8 @@ export default function ScheduleProcedure() {
                                         }}
                                       />
                                       {equipmentOptions.find(eq => eq.value === sess.equipment_id)?.location && (
-                                        <Text fontSize="xs" color="gray.400" mt={1}>
-                                          📍 {equipmentOptions.find(eq => eq.value === sess.equipment_id)?.location}
+                                        <Text fontSize="sm" color="gray.400" mt={1}>
+                                          {equipmentOptions.find(eq => eq.value === sess.equipment_id)?.location}
                                         </Text>
                                       )}
                                     </FormControl>
@@ -745,8 +726,8 @@ export default function ScheduleProcedure() {
                                     <HStack spacing={2}>
                                       <Avatar size="xs" name={user?.name} bg="#667eea" />
                                       <Box>
-                                        <Text fontSize="xs" fontWeight="500">{user?.name}</Text>
-                                        <Text fontSize="xs" color="gray.400">Staff ID: {user?.id}</Text>
+                                        <Text fontSize="sm" fontWeight="500">{user?.name}</Text>
+                                        <Text fontSize="sm" color="gray.400">Staff ID: {user?.id}</Text>
                                       </Box>
                                     </HStack>
                                   </Box>
@@ -758,15 +739,15 @@ export default function ScheduleProcedure() {
 
                             <Flex justify="space-between" align="center" wrap="wrap" gap={3}>
                               <Box>
-                                <Text fontSize="xs" color="gray.500">
+                                <Text fontSize="sm" color="gray.500">
                                   Total: <strong>{newSessions.length}</strong> session(s)
                                 </Text>
-                                <Text fontSize="xs" color="gray.400">
+                                <Text fontSize="sm" color="gray.400">
                                   Remaining: {remainingSessions} of {maxSessionsAllowed}
                                 </Text>
                               </Box>
                               <Button
-                                bg="linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+                                bg="var(--hx-accent-ink)"
                                 color="white"
                                 size="md"
                                 isLoading={saving}
@@ -797,7 +778,7 @@ export default function ScheduleProcedure() {
                       <Text fontWeight="600" color="gray.700" fontSize="md">
                         Today's Schedule
                       </Text>
-                      <Text fontSize="xs" color="gray.500">
+                      <Text fontSize="sm" color="gray.500">
                         {format(new Date(), "EEEE, MMMM dd, yyyy")}
                       </Text>
                     </Box>
@@ -817,7 +798,7 @@ export default function ScheduleProcedure() {
                   <VStack spacing={4} align="stretch">
                     <Flex justify="space-between" align="center" wrap="wrap" gap={3}>
                       <Text fontWeight="600" color="gray.700" fontSize="md">
-                        All Sessions • {sessions.length} Total
+                        All Sessions, {sessions.length} Total
                       </Text>
                       <HStack spacing={2}>
                         <Box w="180px">
@@ -878,7 +859,7 @@ export default function ScheduleProcedure() {
 
       {/* Edit Modal */}
       <Modal isOpen={isOpen} onClose={handleClose} size="lg" motionPreset="slideInBottom">
-        <ModalOverlay backdropFilter="blur(10px)" />
+        <ModalOverlay />
         <ModalContent borderRadius="2xl">
           <ModalHeader borderBottom="1px solid" borderColor="gray.100" py={4}>
             <HStack spacing={3}>
@@ -888,8 +869,8 @@ export default function ScheduleProcedure() {
               <Box>
                 <Text fontWeight="600" fontSize="md">Edit Session</Text>
                 {editSession && (
-                  <Text fontSize="xs" color="gray.500">
-                    {editSession.procedure_name} • Session #{editSession.session_number}
+                  <Text fontSize="sm" color="gray.500">
+                    {editSession.procedure_name}, Session #{editSession.session_number}
                   </Text>
                 )}
               </Box>
@@ -899,30 +880,30 @@ export default function ScheduleProcedure() {
           <ModalBody py={4}>
             <VStack spacing={4} align="stretch">
               <Box bg="#F1F1F1" p={4} borderRadius="xl">
-                <Text fontSize="xs" fontWeight="600" color="gray.500" mb={3} letterSpacing="wider">
+                <Text fontSize="sm" fontWeight="600" color="gray.500" mb={3}>
                   SESSION INFORMATION
                 </Text>
                 <SimpleGrid columns={2} spacing={3}>
                   <Box>
-                    <Text fontSize="xs" color="gray.400">Order No.</Text>
+                    <Text fontSize="sm" color="gray.400">Order No.</Text>
                     <Text fontWeight="500" fontSize="sm">{editSession?.order_no}</Text>
                   </Box>
                   <Box>
-                    <Text fontSize="xs" color="gray.400">Patient ID</Text>
+                    <Text fontSize="sm" color="gray.400">Patient ID</Text>
                     <Text fontWeight="500" fontSize="sm">{editSession?.patient_id}</Text>
                   </Box>
                   <Box>
-                    <Text fontSize="xs" color="gray.400">Procedure</Text>
+                    <Text fontSize="sm" color="gray.400">Procedure</Text>
                     <Text fontWeight="500" fontSize="sm">{editSession?.procedure_name}</Text>
                   </Box>
                   <Box>
-                    <Text fontSize="xs" color="gray.400">Session</Text>
+                    <Text fontSize="sm" color="gray.400">Session</Text>
                     <Text fontWeight="500" fontSize="sm">#{editSession?.session_number} of {editSession?.total_sessions}</Text>
                   </Box>
                 </SimpleGrid>
               </Box>
 
-              <Text fontSize="xs" fontWeight="600" color="gray.500" letterSpacing="wider">
+              <Text fontSize="sm" fontWeight="600" color="gray.500">
                 EDITABLE FIELDS
               </Text>
 
@@ -965,8 +946,8 @@ export default function ScheduleProcedure() {
                   }}
                 />
                 {selectedEquipmentForEdit?.location && (
-                  <Text fontSize="xs" color="gray.400" mt={1}>
-                    📍 {selectedEquipmentForEdit.location}
+                  <Text fontSize="sm" color="gray.400" mt={1}>
+                    {selectedEquipmentForEdit.location}
                   </Text>
                 )}
               </FormControl>
@@ -1014,7 +995,7 @@ export default function ScheduleProcedure() {
               {editForm.status === "Cancelled" && editSession?.status !== "Cancelled" && (
                 <Alert status="warning" borderRadius="lg" py={2}>
                   <AlertIcon />
-                  <Text fontSize="xs">Cancelling this session won't affect the order's session count.</Text>
+                  <Text fontSize="sm">Cancelling this session won't affect the order's session count.</Text>
                 </Alert>
               )}
             </VStack>

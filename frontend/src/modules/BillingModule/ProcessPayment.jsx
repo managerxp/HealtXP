@@ -416,7 +416,7 @@ const ProcessPayment = ({ bill, onClose, onPaymentSuccess }) => {
                               <Text fontWeight="medium" fontSize="sm">
                                 {service.service_name || '-'}
                               </Text>
-                              <Text fontSize="xs" color="gray.500">
+                              <Text fontSize="sm" color="gray.500">
                                 SC ID: {service.service_consumed_id}
                               </Text>
                             </VStack>
@@ -453,7 +453,7 @@ const ProcessPayment = ({ bill, onClose, onPaymentSuccess }) => {
                   <AlertIcon />
                   <Box fontSize="sm">
                     <AlertTitle fontSize="sm">Insurance Payment Mode</AlertTitle>
-                    <AlertDescription fontSize="xs">
+                    <AlertDescription fontSize="sm">
                       Select the specific services to be claimed under insurance coverage.
                     </AlertDescription>
                   </Box>
@@ -519,7 +519,7 @@ const ProcessPayment = ({ bill, onClose, onPaymentSuccess }) => {
                                 <Text fontWeight="medium" fontSize="sm">
                                   {service.service_name || '-'}
                                 </Text>
-                                <Text fontSize="xs" color="gray.500">
+                                <Text fontSize="sm" color="gray.500">
                                   SC ID: {service.service_consumed_id}
                                 </Text>
                               </VStack>
@@ -543,7 +543,7 @@ const ProcessPayment = ({ bill, onClose, onPaymentSuccess }) => {
                               </Text>
                             </Td>
                             <Td>
-                              <Text fontSize="xs" color="gray.600">
+                              <Text fontSize="sm" color="gray.600">
                                 {formatDate(service.date_consumed)}
                               </Text>
                             </Td>
@@ -606,7 +606,7 @@ const ProcessPayment = ({ bill, onClose, onPaymentSuccess }) => {
                     <FormControl isRequired>
                       <FormLabel>
                         Payment Amount
-                        <Text as="span" fontSize="xs" color="gray.500" ml={2}>
+                        <Text as="span" fontSize="sm" color="gray.500" ml={2}>
                           (Enter amount: 0.01 to {formatCurrency(totalAmount)})
                         </Text>
                       </FormLabel>
@@ -661,12 +661,12 @@ const ProcessPayment = ({ bill, onClose, onPaymentSuccess }) => {
                         }
                       />
                       {paymentAmount && parseFloat(paymentAmount) > 0 && parseFloat(paymentAmount) <= totalAmount && (
-                        <Text fontSize="xs" color="green.500" mt={1}>
+                        <Text fontSize="sm" color="green.500" mt={1}>
                           ✓ Valid amount entered: {formatCurrency(parseFloat(paymentAmount))}
                         </Text>
                       )}
                       {paymentAmount && (parseFloat(paymentAmount) <= 0 || parseFloat(paymentAmount) > totalAmount) && (
-                        <Text fontSize="xs" color="red.500" mt={1}>
+                        <Text fontSize="sm" color="red.500" mt={1}>
                           Amount must be between 0.01 and {formatCurrency(totalAmount)}
                         </Text>
                       )}
@@ -727,7 +727,7 @@ const ProcessPayment = ({ bill, onClose, onPaymentSuccess }) => {
                       <Flex justify="space-between" align="center">
                         <VStack align="start" spacing={0}>
                           <Text color="gray.700" fontWeight="bold" fontSize="lg">Final Payment Amount</Text>
-                          <Text fontSize="xs" color="gray.600">
+                          <Text fontSize="sm" color="gray.600">
                             ({selectedServices.length} service{selectedServices.length !== 1 ? 's' : ''})
                           </Text>
                         </VStack>
@@ -740,7 +740,7 @@ const ProcessPayment = ({ bill, onClose, onPaymentSuccess }) => {
                         <AlertIcon />
                         <Box fontSize="sm">
                           <Text fontWeight="medium">Payment will be processed for:</Text>
-                          <Text fontSize="xs" mt={1}>
+                          <Text fontSize="sm" mt={1}>
                             {paymentMode === 'insurance' 
                               ? `${selectedServices.length} selected service(s) for insurance claim`
                               : `All ${unpaidServices.length} unpaid service(s)`
@@ -773,7 +773,7 @@ const ProcessPayment = ({ bill, onClose, onPaymentSuccess }) => {
                       {['card', 'upi', 'bank_transfer', 'cheque', 'insurance'].includes(paymentMode) && !paymentReference && (
                         <Alert status="warning" size="sm" variant="subtle" borderRadius="md">
                           <AlertIcon />
-                          <Text fontSize="xs">
+                          <Text fontSize="sm">
                             Payment reference is required for {paymentMode === 'insurance' ? 'insurance claims' : paymentMode}
                           </Text>
                         </Alert>
@@ -782,7 +782,7 @@ const ProcessPayment = ({ bill, onClose, onPaymentSuccess }) => {
                       {totalAmount <= 0 && selectedServices.length > 0 && (
                         <Alert status="success" size="sm" variant="subtle" borderRadius="md">
                           <AlertIcon />
-                          <Text fontSize="xs">
+                          <Text fontSize="sm">
                             Advance amount covers the selected services. No additional payment needed.
                           </Text>
                         </Alert>
@@ -800,7 +800,7 @@ const ProcessPayment = ({ bill, onClose, onPaymentSuccess }) => {
           <AlertIcon />
           <Box>
             <AlertTitle fontSize="sm">Payment Information</AlertTitle>
-            <AlertDescription fontSize="xs">
+            <AlertDescription fontSize="sm">
               {paymentMode === 'insurance' ? (
                 <>
                   Select specific services to be claimed under insurance. You can choose individual services or all services at once.

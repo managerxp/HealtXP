@@ -369,7 +369,7 @@ const PurchaseRequisitionApproval = () => {
 
             {/* VIEW MODAL */}
             <Modal isOpen={viewModal} onClose={() => setViewModal(false)} size="5xl" isCentered>
-                <ModalOverlay bg="blackAlpha.400" backdropFilter="blur(3px)" />
+                <ModalOverlay bg="blackAlpha.400" />
 
                 <ModalContent borderRadius="2xl" bg="#fafbfd">
                     <ModalHeader

@@ -211,7 +211,7 @@ const StockLedgerReport = () => {
 
             {/* Summary Cards */}
             <Grid templateColumns={["1fr", "1fr 1fr", "repeat(4, 1fr)"]} gap={6} mb={6}>
-                <Card bg="white" shadow="sm" borderLeft="4px" borderColor="blue.500">
+                <Card bg="white" shadow="sm" borderLeft="1px" borderColor="blue.500">
                     <CardBody>
                         <Flex align="center">
                             <Box mr={4} p={3} bg="blue.50" borderRadius="md">
@@ -225,7 +225,7 @@ const StockLedgerReport = () => {
                     </CardBody>
                 </Card>
 
-                <Card bg="white" shadow="sm" borderLeft="4px" borderColor="green.500">
+                <Card bg="white" shadow="sm" borderLeft="1px" borderColor="green.500">
                     <CardBody>
                         <Flex align="center">
                             <Box mr={4} p={3} bg="green.50" borderRadius="md">
@@ -241,7 +241,7 @@ const StockLedgerReport = () => {
                     </CardBody>
                 </Card>
 
-                <Card bg="white" shadow="sm" borderLeft="4px" borderColor="red.500">
+                <Card bg="white" shadow="sm" borderLeft="1px" borderColor="red.500">
                     <CardBody>
                         <Flex align="center">
                             <Box mr={4} p={3} bg="red.50" borderRadius="md">
@@ -257,7 +257,7 @@ const StockLedgerReport = () => {
                     </CardBody>
                 </Card>
 
-                <Card bg="white" shadow="sm" borderLeft="4px" borderColor="purple.500">
+                <Card bg="white" shadow="sm" borderLeft="1px" borderColor="purple.500">
                     <CardBody>
                         <Flex align="center">
                             <Box mr={4} p={3} bg="purple.50" borderRadius="md">
@@ -462,7 +462,7 @@ const StockLedgerReport = () => {
                                             key={r.ledger_id || i}
                                             _hover={{ bg: "gray.50" }}
                                             transition="background 0.2s"
-                                            borderLeft="3px solid"
+                                            borderLeft="1px solid"
                                             borderLeftColor={
                                                 Number(r.qty_received) > 0 ? "green.200"
                                                     : Number(r.qty_issued) > 0 ? "red.200"
@@ -475,7 +475,7 @@ const StockLedgerReport = () => {
                                                     <Text fontWeight="500">
                                                         {fmtDate(r.transaction_date)}
                                                     </Text>
-                                                    <Text fontSize="xs" color="gray.500">
+                                                    <Text fontSize="sm" color="gray.500">
                                                         {fmtTime(r.transaction_date)}
                                                     </Text>
                                                 </VStack>

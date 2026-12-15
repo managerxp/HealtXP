@@ -345,13 +345,13 @@ const BreakdownAssign = () => {
                         <Td>
                           <VStack align="start" spacing={1}>
                             <Text fontWeight="600">{br.complaint_no}</Text>
-                            <Text fontSize="xs" color="gray.500">{br.breakdown_type}</Text>
+                            <Text fontSize="sm" color="gray.500">{br.breakdown_type}</Text>
                           </VStack>
                         </Td>
                         <Td>
                           <VStack align="start" spacing={1}>
                             <Text fontWeight="500">{br.asset_name}</Text>
-                            <Text fontSize="xs" color="gray.500">{br.asset_code}</Text>
+                            <Text fontSize="sm" color="gray.500">{br.asset_code}</Text>
                           </VStack>
                         </Td>
                         <Td>
@@ -361,7 +361,7 @@ const BreakdownAssign = () => {
                               br.priority === "High" ? "orange" :
                               br.priority === "Medium" ? "yellow" : "green"
                             }
-                            fontSize="xs"
+                            fontSize="sm"
                             px={3}
                             py={1}
                             borderRadius="full"
@@ -376,8 +376,8 @@ const BreakdownAssign = () => {
                               <FiMapPin size={12} />
                               <Text fontSize="sm">{br.building_name}</Text>
                             </HStack>
-                            <Text fontSize="xs" color="gray.500">
-                              {br.floor_name} • {br.ward_name}
+                            <Text fontSize="sm" color="gray.500">
+                              {br.floor_name}, {br.ward_name}
                             </Text>
                           </VStack>
                         </Td>
@@ -388,7 +388,7 @@ const BreakdownAssign = () => {
                             </Text>
                             <HStack spacing={1}>
                               <FiClock size={12} />
-                              <Text fontSize="xs" color="gray.500">
+                              <Text fontSize="sm" color="gray.500">
                                 {new Date(br.reported_date).toLocaleTimeString([], { 
                                   hour: '2-digit', 
                                   minute: '2-digit' 
@@ -475,7 +475,7 @@ const BreakdownAssign = () => {
               <Box>
                 <Text fontSize="lg" fontWeight="600">Assign Breakdown</Text>
                 <Text fontSize="sm" color="gray.500">
-                  {selectedBreakdown?.complaint_no} • {selectedBreakdown?.asset_name}
+                  {selectedBreakdown?.complaint_no}, {selectedBreakdown?.asset_name}
                 </Text>
               </Box>
             </HStack>
@@ -491,11 +491,11 @@ const BreakdownAssign = () => {
                   
                   <SimpleGrid columns={2} spacing={4} mb={4}>
                     <Box>
-                      <Text fontSize="xs" color="gray.500">Asset</Text>
+                      <Text fontSize="sm" color="gray.500">Asset</Text>
                       <Text fontWeight="500">{selectedBreakdown.asset_name}</Text>
                     </Box>
                     <Box>
-                      <Text fontSize="xs" color="gray.500">Priority</Text>
+                      <Text fontSize="sm" color="gray.500">Priority</Text>
                       <Badge
                         colorScheme={
                           selectedBreakdown.priority === "Critical" ? "red" :
@@ -510,20 +510,20 @@ const BreakdownAssign = () => {
                   </SimpleGrid>
                   
                   <Box mb={4}>
-                    <Text fontSize="xs" color="gray.500">Location</Text>
+                    <Text fontSize="sm" color="gray.500">Location</Text>
                     <HStack spacing={1}>
                       <FiMapPin size={14} />
                       <Text fontSize="sm">
                         {selectedBreakdown.building_name}, {selectedBreakdown.floor_name}
                       </Text>
                     </HStack>
-                    <Text fontSize="xs" color="gray.500" ml={5}>
+                    <Text fontSize="sm" color="gray.500" ml={5}>
                       {selectedBreakdown.ward_name}, {selectedBreakdown.room_name}
                     </Text>
                   </Box>
 
                   <Box>
-                    <Text fontSize="xs" color="gray.500">Reported Issue</Text>
+                    <Text fontSize="sm" color="gray.500">Reported Issue</Text>
                     <Text fontSize="sm" mt={1}>
                       {selectedBreakdown.complaint_description || "No description provided"}
                     </Text>

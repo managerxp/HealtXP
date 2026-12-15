@@ -44,8 +44,8 @@ export const Badge = ({ children, variant = 'default' }) => {
     opd:     { bg: '#dbeafe', color: '#1d4ed8' },
     ipd:     { bg: '#ede9fe', color: '#7c3aed' },
     success: { bg: '#d1fae5', color: '#059669' },
-    danger:  { bg: '#fee2e2', color: '#dc2626' },
-    warning: { bg: '#fef3c7', color: '#d97706' },
+    danger:  { bg: '#fee2e2', color: '#B91C1C' },
+    warning: { bg: '#fef3c7', color: '#92400E' },
   };
   const v = variants[variant] || variants.default;
   return (
@@ -55,7 +55,7 @@ export const Badge = ({ children, variant = 'default' }) => {
       borderRadius: '99px',
       fontSize: '0.78rem',
       fontWeight: 600,
-      letterSpacing: '0.03em',
+      
       background: v.bg,
       color: v.color,
     }}>
@@ -123,27 +123,12 @@ export const Card = ({ children, style = {}, className }) => (
 );
 
 /* ── StatCard ────────────────────────────────────────────────────────────── */
-export const StatCard = ({ label, value, sub, icon, accent = 'var(--brand-accent)' }) => (
-  <Card style={{ padding: '20px 24px' }}>
-    <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
-      <div>
-        <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 500, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 4 }}>
-          {label}
-        </p>
-        <p style={{ fontSize: '2rem', fontWeight: 700, color: accent, lineHeight: 1 }}>{value}</p>
-        {sub && <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: 4 }}>{sub}</p>}
-      </div>
-      {icon && (
-        <div style={{
-          width: 44, height: 44, borderRadius: 'var(--radius-md)',
-          background: accent + '18', display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontSize: '1.4rem',
-        }}>
-          {icon}
-        </div>
-      )}
-    </div>
-  </Card>
+export const StatCard = ({ label, value, sub }) => (
+  <div style={{ borderTop: '2px solid var(--border, var(--hx-line))', padding: '10px 0 4px' }}>
+    <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600, margin: 0 }}>{label}</p>
+    <p style={{ fontSize: '1.7rem', fontWeight: 700, lineHeight: 1.2, margin: '4px 0 0' }}>{value}</p>
+    {sub && <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: '2px 0 0' }}>{sub}</p>}
+  </div>
 );
 
 /* ── Section Header ──────────────────────────────────────────────────────── */

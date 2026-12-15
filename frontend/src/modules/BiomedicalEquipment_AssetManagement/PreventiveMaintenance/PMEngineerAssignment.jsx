@@ -349,7 +349,7 @@ const PMEngineerAssignment = () => {
       schedule_id: null,
       engineer_id: null,
       vendor_id: null,
-      planned_visit_date: new Date().toISOString().split("T")[0],
+      planned_visit_date: new Date().toLocaleDateString("en-CA"),
       remarks: "",
     });
     onOpen();
@@ -499,7 +499,7 @@ const PMEngineerAssignment = () => {
                 size="lg"
                 px={8}
                 _hover={{
-                  transform: "translateY(-2px)",
+                  
                   boxShadow: "lg",
                 }}
                 transition="all 0.2s"
@@ -729,7 +729,7 @@ const PMEngineerAssignment = () => {
                               <Text fontSize="sm" color="gray.500">
                                 Schedule: {formatDateForDisplay(r.next_pm_date)}
                               </Text>
-                              <Text fontSize="xs" color="gray.500">
+                              <Text fontSize="sm" color="gray.500">
                                 Assigned: {formatDateForDisplay(r.assignment_date)}
                               </Text>
                             </VStack>
@@ -911,7 +911,7 @@ const PMEngineerAssignment = () => {
 
       {/* Add/Edit Modal */}
       <Modal isOpen={isOpen} onClose={onClose} size="lg" isCentered>
-        <ModalOverlay backdropFilter="blur(2px)" />
+        <ModalOverlay />
         <ModalContent borderRadius="xl">
           <ModalHeader bg="gray.50" borderTopRadius="xl" py={6}>
             <Flex align="center" gap={3}>
@@ -1053,16 +1053,16 @@ const PMEngineerAssignment = () => {
                     <Text fontSize="sm" fontWeight="medium" mb={2}>
                       Current Assignment Information
                     </Text>
-                    <Grid templateColumns="1fr 1fr" gap={3}>
+                    <Grid templateColumns={{ base: "1fr", md: "1fr 1fr" }} gap={3}>
                       <Box>
-                        <Text fontSize="xs" color="gray.500">Assigned To</Text>
+                        <Text fontSize="sm" color="gray.500">Assigned To</Text>
                         <Text fontSize="sm" fontWeight="medium">
                           {list.find(l => l.assignment_id === editingId)?.engineer_name || 
                            list.find(l => l.assignment_id === editingId)?.vendor_name}
                         </Text>
                       </Box>
                       <Box>
-                        <Text fontSize="xs" color="gray.500">Status</Text>
+                        <Text fontSize="sm" color="gray.500">Status</Text>
                         <Badge
                           colorScheme={
                             list.find(l => l.assignment_id === editingId)?.is_active ? "green" : "red"
@@ -1104,7 +1104,7 @@ const PMEngineerAssignment = () => {
         onClose={onDeleteAlertClose}
         isCentered
       >
-        <AlertDialogOverlay backdropFilter="blur(2px)">
+        <AlertDialogOverlay>
           <AlertDialogContent borderRadius="xl" mx={4}>
             <AlertDialogHeader borderBottom="1px" borderColor="gray.200" pb={3}>
               <Flex align="center" gap={3}>

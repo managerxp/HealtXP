@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../utils/apiOrigin';
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import {
   Box,
@@ -45,7 +46,7 @@ import axios from "axios";
 import { useAuth } from "../context/AuthContext";
 import usePharmacyStore from "./usePharmacyStore";
 
-const BaseUrl = import.meta.env.VITE_API_URL || "http://localhost:6100/api";
+const BaseUrl = import.meta.env.VITE_API_URL || `${API_ORIGIN}/api`;
 
 const PharmacyStockVisibility = () => {
   const { user } = useAuth();
@@ -216,7 +217,7 @@ const PharmacyStockVisibility = () => {
       const encodedUri = encodeURI(csvContent);
       const link = document.createElement("a");
       link.setAttribute("href", encodedUri);
-      link.setAttribute("download", `pharmacy_grouped_stock_${new Date().toISOString().split("T")[0]}.csv`);
+      link.setAttribute("download", `pharmacy_grouped_stock_${new Date().toLocaleDateString("en-CA")}.csv`);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -248,7 +249,7 @@ const PharmacyStockVisibility = () => {
       const encodedUri = encodeURI(csvContent);
       const link = document.createElement("a");
       link.setAttribute("href", encodedUri);
-      link.setAttribute("download", `pharmacy_batches_stock_${new Date().toISOString().split("T")[0]}.csv`);
+      link.setAttribute("download", `pharmacy_batches_stock_${new Date().toLocaleDateString("en-CA")}.csv`);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -261,28 +262,28 @@ const PharmacyStockVisibility = () => {
         return (
           <Flex bg="#fef2f2" borderRadius="4px" px="6px" py="2px" display="inline-flex" align="center" gap="4px">
             <Box w="4px" h="4px" borderRadius="50%" bg="#ef4444" />
-            <Text fontSize="11px" fontWeight="600" color="#dc2626">Expired ({dateStr})</Text>
+            <Text fontSize="13px" fontWeight="600" color="var(--hx-danger)">Expired ({dateStr})</Text>
           </Flex>
         );
       case "CRITICAL_30":
         return (
           <Flex bg="#fffbeb" borderRadius="4px" px="6px" py="2px" display="inline-flex" align="center" gap="4px">
             <Box w="4px" h="4px" borderRadius="50%" bg="#f59e0b" />
-            <Text fontSize="11px" fontWeight="600" color="#b45309">Critical &lt;30d ({dateStr})</Text>
+            <Text fontSize="13px" fontWeight="600" color="var(--hx-warning-ink)">Critical &lt;30d ({dateStr})</Text>
           </Flex>
         );
       case "NEAR_EXPIRY_90":
         return (
           <Flex bg="#fefce8" borderRadius="4px" px="6px" py="2px" display="inline-flex" align="center" gap="4px">
             <Box w="4px" h="4px" borderRadius="50%" bg="#eab308" />
-            <Text fontSize="11px" fontWeight="500" color="#854d0e">Near Expiry &lt;90d ({dateStr})</Text>
+            <Text fontSize="13px" fontWeight="500" color="#854d0e">Near Expiry &lt;90d ({dateStr})</Text>
           </Flex>
         );
       default:
         return (
           <Flex bg="#f0fdf4" borderRadius="4px" px="6px" py="2px" display="inline-flex" align="center" gap="4px">
             <Box w="4px" h="4px" borderRadius="50%" bg="#22c55e" />
-            <Text fontSize="11px" fontWeight="500" color="#15803d">Healthy ({dateStr || "Valid"})</Text>
+            <Text fontSize="13px" fontWeight="500" color="var(--hxp-green-ink)">Healthy ({dateStr || "Valid"})</Text>
           </Flex>
         );
     }
@@ -311,14 +312,14 @@ const PharmacyStockVisibility = () => {
               Pharmacy Store Stock Visibility & Analytics
             </Heading>
             <Flex bg="#F0EEFE" borderRadius="6px" px="8px" py="2px" align="center" h="20px">
-              <Text fontSize="11px" fontWeight="600" color="#111111">
+              <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                 {selectedStoreId && selectedStoreId !== "all"
                   ? `${activeStoreSummary?.store_name || "Store"} Stock`
                   : `${storeSummaries.length} Pharmacy Stores`}
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#969696">
+          <Text fontSize="13px" color="var(--hx-muted)">
             Store-wise inventory breakdown, distinct item counts, batch FEFO tracking, and stock valuation
           </Text>
         </Box>
@@ -331,7 +332,7 @@ const PharmacyStockVisibility = () => {
             h="32px"
             bg="#111111"
             color="white"
-            fontSize="12px"
+            fontSize="13px"
             fontWeight="500"
             _hover={{ bg: "#262629" }}
           >
@@ -342,17 +343,17 @@ const PharmacyStockVisibility = () => {
             h="32px"
             variant="outline"
             borderColor="#EFEFEF"
-            fontSize="12px"
+            fontSize="13px"
             fontWeight="500"
             color="#5f6b7a"
-            leftIcon={<FaFileDownload fontSize="10px" />}
+            leftIcon={<FaFileDownload fontSize="13px" />}
             onClick={handleExportCSV}
             _hover={{ bg: "#F1F1F1" }}
           >
             Export CSV
           </Button>
           <IconButton
-            icon={<FaSyncAlt fontSize="11px" />}
+            icon={<FaSyncAlt fontSize="13px" />}
             size="sm"
             h="32px"
             w="32px"
@@ -373,10 +374,10 @@ const PharmacyStockVisibility = () => {
       {/* ── STORE SELECTION CARDS (Store-Wise Overview like Inventory Module) ── */}
       <Box mb="20px">
         <Flex justify="space-between" align="center" mb="10px">
-          <Text fontSize="11.5px" fontWeight="700" color="#969696" textTransform="uppercase" letterSpacing="0.06em">
+          <Text fontSize="13px" fontWeight="700" color="var(--hx-muted)">
             Select Store to View Stock Breakdown ({storeSummaries.length} Stores Available)
           </Text>
-          <Text fontSize="11px" color="#969696">
+          <Text fontSize="13px" color="var(--hx-muted)">
             Click any store card to see its distinct items & stock units
           </Text>
         </Flex>
@@ -405,24 +406,24 @@ const PharmacyStockVisibility = () => {
                 </Text>
               </HStack>
               {(!selectedStoreId || selectedStoreId === "all") && (
-                <Badge colorScheme="blue" fontSize="9.5px">Active</Badge>
+                <Badge colorScheme="blue" fontSize="13px">Active</Badge>
               )}
             </Flex>
             <SimpleGrid columns={2} spacing="6px" mt="6px">
               <Box>
-                <Text fontSize="10px" color="#969696" textTransform="uppercase">Total Items</Text>
+                <Text fontSize="13px" color="var(--hx-muted)">Total Items</Text>
                 <Text fontSize="15px" fontWeight="700" color="#111111">
                   {overallTotals.all_stores_items || storeSummaries.reduce((a, s) => a + parseInt(s.total_items || 0, 10), 0)}
                 </Text>
               </Box>
               <Box>
-                <Text fontSize="10px" color="#969696" textTransform="uppercase">Total Units</Text>
+                <Text fontSize="13px" color="var(--hx-muted)">Total Units</Text>
                 <Text fontSize="15px" fontWeight="700" color="#15803d">
                   {Number(overallTotals.total_units || 0).toLocaleString()}
                 </Text>
               </Box>
             </SimpleGrid>
-            <Text fontSize="11px" color="#969696" mt="6px">
+            <Text fontSize="13px" color="var(--hx-muted)" mt="6px">
               Valuation: ₹{Number(overallTotals.total_valuation || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}
             </Text>
           </Box>
@@ -448,28 +449,28 @@ const PharmacyStockVisibility = () => {
               >
                 <Flex justify="space-between" align="center" mb="6px">
                   <HStack spacing="6px">
-                    <Icon as={FaStore} color={isSelected ? "#15803d" : "#969696"} boxSize="13px" />
+                    <Icon as={FaStore} color={isSelected ? "#15803d" : "#6B6B75"} boxSize="13px" />
                     <Text fontSize="13px" fontWeight="700" color={isSelected ? "#15803d" : "#161616"} noOfLines={1}>
                       {s.store_name}
                     </Text>
                   </HStack>
                   {isSelected && (
-                    <Badge colorScheme="green" fontSize="9.5px">Selected</Badge>
+                    <Badge colorScheme="green" fontSize="13px">Selected</Badge>
                   )}
                 </Flex>
-                <Text fontSize="10.5px" color="#969696" mb="6px">
-                  Code: {s.store_code || "STORE"} · {s.store_type || "Pharmacy"}
+                <Text fontSize="13px" color="var(--hx-muted)" mb="6px">
+                  Code: {s.store_code || "STORE"}, {s.store_type || "Pharmacy"}
                 </Text>
 
                 <SimpleGrid columns={2} spacing="6px">
                   <Box>
-                    <Text fontSize="10px" color="#969696" textTransform="uppercase">Items in Store</Text>
+                    <Text fontSize="13px" color="var(--hx-muted)">Items in Store</Text>
                     <Text fontSize="15px" fontWeight="700" color="#161616">
                       {s.total_items}
                     </Text>
                   </Box>
                   <Box>
-                    <Text fontSize="10px" color="#969696" textTransform="uppercase">Units in Stock</Text>
+                    <Text fontSize="13px" color="var(--hx-muted)">Units in Stock</Text>
                     <Text fontSize="15px" fontWeight="700" color="#15803d">
                       {Number(s.total_units || 0).toLocaleString()}
                     </Text>
@@ -477,10 +478,10 @@ const PharmacyStockVisibility = () => {
                 </SimpleGrid>
 
                 <Flex justify="space-between" align="center" mt="6px">
-                  <Text fontSize="10.5px" color="#969696">
+                  <Text fontSize="13px" color="var(--hx-muted)">
                     {s.total_batches} Batches
                   </Text>
-                  <Text fontSize="11px" fontWeight="600" color="#111111">
+                  <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                     ₹{Number(s.total_valuation || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}
                   </Text>
                 </Flex>
@@ -495,7 +496,7 @@ const PharmacyStockVisibility = () => {
         {/* Distinct Items in Store */}
         <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="14px">
           <Flex justify="space-between" align="center" mb="4px">
-            <Text fontSize="10.5px" fontWeight="600" color="#969696" textTransform="uppercase">
+            <Text fontSize="13px" fontWeight="600" color="var(--hx-muted)">
               Distinct Items
             </Text>
             <Icon as={FaCube} color="#111111" fontSize="13px" />
@@ -503,7 +504,7 @@ const PharmacyStockVisibility = () => {
           <Heading fontSize="20px" fontWeight="700" color="#161616">
             {metrics.total_items}
           </Heading>
-          <Text fontSize="10.5px" color="#969696" mt="2px">
+          <Text fontSize="13px" color="var(--hx-muted)" mt="2px">
             {selectedStoreId && selectedStoreId !== "all"
               ? `In ${activeStoreSummary?.store_name || "selected store"}`
               : "Across all stores"}
@@ -511,9 +512,9 @@ const PharmacyStockVisibility = () => {
         </Box>
 
         {/* Total Stock Units */}
-        <Box bg="white" border="1px solid #bbf7d0" borderRadius="8px" p="14px" bgGradient="linear(to-br, #ffffff, #f0fdf4)">
+        <Box bg="white" border="1px solid var(--hx-success-soft)" borderRadius="8px" p="14px" bg="#ffffff">
           <Flex justify="space-between" align="center" mb="4px">
-            <Text fontSize="10.5px" fontWeight="600" color="#166534" textTransform="uppercase">
+            <Text fontSize="13px" fontWeight="600" color="var(--hxp-green-ink)">
               Total Units
             </Text>
             <Icon as={FaBoxes} color="#15803d" fontSize="13px" />
@@ -521,7 +522,7 @@ const PharmacyStockVisibility = () => {
           <Heading fontSize="20px" fontWeight="700" color="#15803d">
             {Number(metrics.total_stock_units || 0).toLocaleString()}
           </Heading>
-          <Text fontSize="10.5px" color="#166534" mt="2px">
+          <Text fontSize="13px" color="var(--hxp-green-ink)" mt="2px">
             Available for dispensing
           </Text>
         </Box>
@@ -529,7 +530,7 @@ const PharmacyStockVisibility = () => {
         {/* Active Batches */}
         <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="14px">
           <Flex justify="space-between" align="center" mb="4px">
-            <Text fontSize="10.5px" fontWeight="600" color="#969696" textTransform="uppercase">
+            <Text fontSize="13px" fontWeight="600" color="var(--hx-muted)">
               Active Batches
             </Text>
             <Icon as={FaLayerGroup} color="#0284c7" fontSize="13px" />
@@ -537,7 +538,7 @@ const PharmacyStockVisibility = () => {
           <Heading fontSize="20px" fontWeight="700" color="#0369a1">
             {metrics.total_batches}
           </Heading>
-          <Text fontSize="10.5px" color="#969696" mt="2px">
+          <Text fontSize="13px" color="var(--hx-muted)" mt="2px">
             FEFO lot tracked
           </Text>
         </Box>
@@ -545,7 +546,7 @@ const PharmacyStockVisibility = () => {
         {/* Stock Valuation */}
         <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="14px">
           <Flex justify="space-between" align="center" mb="4px">
-            <Text fontSize="10.5px" fontWeight="600" color="#969696" textTransform="uppercase">
+            <Text fontSize="13px" fontWeight="600" color="var(--hx-muted)">
               Stock Valuation
             </Text>
             <Icon as={FaPills} color="#4A3FD1" fontSize="13px" />
@@ -553,7 +554,7 @@ const PharmacyStockVisibility = () => {
           <Heading fontSize="20px" fontWeight="700" color="#4A3FD1">
             ₹{Number(metrics.estimated_stock_valuation || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}
           </Heading>
-          <Text fontSize="10.5px" color="#969696" mt="2px">
+          <Text fontSize="13px" color="var(--hx-muted)" mt="2px">
             Retail inventory value
           </Text>
         </Box>
@@ -568,27 +569,27 @@ const PharmacyStockVisibility = () => {
         >
           <Flex justify="space-between" align="center" mb="4px">
             <Text
-              fontSize="10.5px"
+              fontSize="13px"
               fontWeight="600"
-              color={metrics.expired_batches_count > 0 ? "#dc2626" : metrics.critical_batches_count > 0 ? "#b45309" : "#969696"}
-              textTransform="uppercase"
+              color={metrics.expired_batches_count > 0 ? "#B91C1C" : metrics.critical_batches_count > 0 ? "#b45309" : "#6B6B75"}
+
             >
               Expiry Alerts
             </Text>
             <Icon
               as={FaExclamationTriangle}
-              color={metrics.expired_batches_count > 0 ? "#ef4444" : metrics.critical_batches_count > 0 ? "#f59e0b" : "#969696"}
+              color={metrics.expired_batches_count > 0 ? "#ef4444" : metrics.critical_batches_count > 0 ? "#f59e0b" : "#6B6B75"}
               fontSize="13px"
             />
           </Flex>
           <Heading
             fontSize="20px"
             fontWeight="700"
-            color={metrics.expired_batches_count > 0 ? "#dc2626" : metrics.critical_batches_count > 0 ? "#b45309" : "#161616"}
+            color={metrics.expired_batches_count > 0 ? "#B91C1C" : metrics.critical_batches_count > 0 ? "#b45309" : "#161616"}
           >
             {metrics.expired_batches_count} Expired
           </Heading>
-          <Text fontSize="10.5px" color="#969696" mt="2px">
+          <Text fontSize="13px" color="var(--hx-muted)" mt="2px">
             +{metrics.critical_batches_count} Critical (&lt;30d)
           </Text>
         </Box>
@@ -608,18 +609,18 @@ const PharmacyStockVisibility = () => {
       >
         {/* Search */}
         <HStack spacing="6px" flex="1" minW="220px">
-          <Icon as={FaSearch} color="#969696" boxSize="11px" />
+          <Icon as={FaSearch} color="#6B6B75" boxSize="11px" />
           <Input
             placeholder={`Search medicine name, code, or batch in ${selectedStoreId && selectedStoreId !== "all" ? activeStoreSummary?.store_name || "store" : "all stores"}...`}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && fetchStock()}
             variant="unstyled"
-            fontSize="12px"
+            fontSize="13px"
             color="#161616"
           />
           {searchTerm && (
-            <Button size="2xs" variant="ghost" color="#969696" onClick={() => setSearchTerm("")}>
+            <Button size="2xs" variant="ghost" color="#6B6B75" onClick={() => setSearchTerm("")}>
               Clear
             </Button>
           )}
@@ -632,7 +633,7 @@ const PharmacyStockVisibility = () => {
           size="sm"
           w="220px"
           h="30px"
-          fontSize="12px"
+          fontSize="13px"
           borderRadius="6px"
           borderColor="#EFEFEF"
           value={selectedStoreId || "all"}
@@ -644,7 +645,7 @@ const PharmacyStockVisibility = () => {
           <option value="all">-- All Pharmacy Stores --</option>
           {storeSummaries.map((s) => (
             <option key={s.store_id} value={s.store_id}>
-              {s.store_name} ({s.total_items} items · {s.total_units} units)
+              {s.store_name} ({s.total_items} items, {s.total_units} units)
             </option>
           ))}
         </Select>
@@ -654,7 +655,7 @@ const PharmacyStockVisibility = () => {
           size="sm"
           w="170px"
           h="30px"
-          fontSize="12px"
+          fontSize="13px"
           borderRadius="6px"
           borderColor="#EFEFEF"
           value={expiryFilter}
@@ -678,7 +679,7 @@ const PharmacyStockVisibility = () => {
             h="28px"
             px="10px"
             borderRadius="4px"
-            fontSize="11.5px"
+            fontSize="13px"
             fontWeight="500"
             bg={viewMode === "grouped" ? "#111111" : "transparent"}
             color={viewMode === "grouped" ? "white" : "#5f6b7a"}
@@ -692,7 +693,7 @@ const PharmacyStockVisibility = () => {
             h="28px"
             px="10px"
             borderRadius="4px"
-            fontSize="11.5px"
+            fontSize="13px"
             fontWeight="500"
             bg={viewMode === "batches" ? "#111111" : "transparent"}
             color={viewMode === "batches" ? "white" : "#5f6b7a"}
@@ -708,7 +709,7 @@ const PharmacyStockVisibility = () => {
             <Button size="2xs" variant="ghost" color="#111111" onClick={expandAllRows}>
               Expand All
             </Button>
-            <Button size="2xs" variant="ghost" color="#969696" onClick={collapseAllRows}>
+            <Button size="2xs" variant="ghost" color="#6B6B75" onClick={collapseAllRows}>
               Collapse All
             </Button>
           </HStack>
@@ -719,7 +720,7 @@ const PharmacyStockVisibility = () => {
       {loadingStock ? (
         <Flex justify="center" align="center" py="50px" gap="10px">
           <Spinner size="md" color="#111111" />
-          <Text fontSize="13px" color="#969696">
+          <Text fontSize="13px" color="#6B6B75">
             Loading {selectedStoreId && selectedStoreId !== "all" ? activeStoreSummary?.store_name || "store" : "pharmacy"} stock items...
           </Text>
         </Flex>
@@ -729,7 +730,7 @@ const PharmacyStockVisibility = () => {
           <Heading fontSize="15px" fontWeight="600" color="#161616">
             No Stock Records Found
           </Heading>
-          <Text fontSize="12px" color="#969696" mt="4px">
+          <Text fontSize="13px" color="var(--hx-muted)" mt="4px">
             No stock items exist in {selectedStoreId && selectedStoreId !== "all" ? activeStoreSummary?.store_name || "this store" : "pharmacy"} matching your filters.
           </Text>
         </Box>
@@ -740,25 +741,25 @@ const PharmacyStockVisibility = () => {
             <Thead>
               <Tr bg="#fafbfc">
                 <Th w="36px" borderBottom="1px solid #EFEFEF"></Th>
-                <Th py="10px" fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
+                <Th py="10px" fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">
                   Medicine / Item Name
                 </Th>
-                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
+                <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">
                   Store Location
                 </Th>
-                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF" isNumeric>
+                <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" isNumeric>
                   Total Stock Qty
                 </Th>
-                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF" isNumeric>
+                <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" isNumeric>
                   Batches
                 </Th>
-                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF" isNumeric>
+                <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" isNumeric>
                   Rate Range (₹)
                 </Th>
-                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF" isNumeric>
+                <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" isNumeric>
                   Total Value (₹)
                 </Th>
-                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF" textAlign="center">
+                <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" textAlign="center">
                   Action
                 </Th>
               </Tr>
@@ -780,12 +781,12 @@ const PharmacyStockVisibility = () => {
                     >
                       <Td py="10px" pl="12px">
                         <IconButton
-                          icon={isExpanded ? <FaChevronUp fontSize="9px" /> : <FaChevronDown fontSize="9px" />}
+                          icon={isExpanded ? <FaChevronUp fontSize="13px" /> : <FaChevronDown fontSize="13px" />}
                           size="xs"
                           h="22px"
                           w="22px"
                           variant="ghost"
-                          color="#969696"
+                          color="#6B6B75"
                           aria-label="Toggle batches"
                           onClick={(e) => {
                             e.stopPropagation();
@@ -795,16 +796,16 @@ const PharmacyStockVisibility = () => {
                       </Td>
 
                       <Td py="10px">
-                        <Text fontSize="12.5px" fontWeight="600" color="#161616">
+                        <Text fontSize="14px" fontWeight="600" color="var(--hx-ink)">
                           {item.item_name}
                         </Text>
-                        <Text fontSize="11px" color="#969696">
+                        <Text fontSize="13px" color="var(--hx-muted)">
                           Code: {item.item_code} {item.varient_name ? `· ${item.varient_name}` : ""} {item.uom_name ? `(${item.uom_name})` : ""}
                         </Text>
                       </Td>
 
                       <Td py="10px">
-                        <Badge colorScheme="blue" fontSize="10px" px="6px">
+                        <Badge colorScheme="blue" fontSize="13px" px="6px">
                           {item.store_name}
                         </Badge>
                       </Td>
@@ -813,17 +814,17 @@ const PharmacyStockVisibility = () => {
                         {item.total_quantity} {item.uom_name || "units"}
                       </Td>
 
-                      <Td py="10px" isNumeric fontSize="12px" fontWeight="600" color="#0369a1">
+                      <Td py="10px" isNumeric fontSize="13px" fontWeight="600" color="var(--hx-accent-ink)">
                         {item.total_batches_count} batch{item.total_batches_count !== 1 ? "es" : ""}
                       </Td>
 
-                      <Td py="10px" isNumeric fontSize="12px">
+                      <Td py="10px" isNumeric fontSize="13px">
                         {item.min_selling_price === item.max_selling_price
                           ? `₹${parseFloat(item.min_selling_price || 0).toFixed(2)}`
                           : `₹${parseFloat(item.min_selling_price || 0).toFixed(2)} - ₹${parseFloat(item.max_selling_price || 0).toFixed(2)}`}
                       </Td>
 
-                      <Td py="10px" isNumeric fontSize="12.5px" fontWeight="600" color="#111111">
+                      <Td py="10px" isNumeric fontSize="14px" fontWeight="600" color="var(--hx-ink)">
                         ₹{parseFloat(item.total_inventory_value || 0).toFixed(2)}
                       </Td>
 
@@ -831,7 +832,7 @@ const PharmacyStockVisibility = () => {
                         <Button
                           size="xs"
                           h="24px"
-                          fontSize="11px"
+                          fontSize="13px"
                           variant="outline"
                           borderColor="#EFEFEF"
                           onClick={(e) => {
@@ -849,49 +850,49 @@ const PharmacyStockVisibility = () => {
                       <Tr bg="#F1F1F1">
                         <Td colSpan={8} p="10px 16px 14px 44px">
                           <Box bg="white" border="1px solid #E5E5E5" borderRadius="6px" overflow="hidden" p="6px">
-                            <Text fontSize="11px" fontWeight="700" color="#475569" mb="6px" textTransform="uppercase" letterSpacing="0.05em">
+                            <Text fontSize="13px" fontWeight="700" color="var(--hx-ink-2)" mb="6px">
                               Batches for {item.item_name} in {item.store_name} ({batches.length} Batches)
                             </Text>
                             <Table variant="simple" size="sm">
                               <Thead bg="#f1f5f9">
                                 <Tr>
-                                  <Th fontSize="9.5px" color="#969696" py="4px">Batch #</Th>
-                                  <Th fontSize="9.5px" color="#969696" py="4px">Expiry Date</Th>
-                                  <Th fontSize="9.5px" color="#969696" py="4px">Status</Th>
-                                  <Th fontSize="9.5px" color="#969696" py="4px" isNumeric>Available Units</Th>
-                                  <Th fontSize="9.5px" color="#969696" py="4px" isNumeric>Unit Rate</Th>
-                                  <Th fontSize="9.5px" color="#969696" py="4px" isNumeric>Batch Value</Th>
-                                  <Th fontSize="9.5px" color="#969696" py="4px" textAlign="center">Dispense Eligibility</Th>
+                                  <Th fontSize="13px" color="var(--hx-muted)" py="4px">Batch #</Th>
+                                  <Th fontSize="13px" color="var(--hx-muted)" py="4px">Expiry Date</Th>
+                                  <Th fontSize="13px" color="var(--hx-muted)" py="4px">Status</Th>
+                                  <Th fontSize="13px" color="var(--hx-muted)" py="4px" isNumeric>Available Units</Th>
+                                  <Th fontSize="13px" color="var(--hx-muted)" py="4px" isNumeric>Unit Rate</Th>
+                                  <Th fontSize="13px" color="var(--hx-muted)" py="4px" isNumeric>Batch Value</Th>
+                                  <Th fontSize="13px" color="var(--hx-muted)" py="4px" textAlign="center">Dispense Eligibility</Th>
                                 </Tr>
                               </Thead>
                               <Tbody>
                                 {batches.map((b) => (
                                   <Tr key={b.stock_id} borderBottom="1px solid #f1f5f9">
-                                    <Td py="6px" fontSize="11px" fontWeight="600" color="#7e22ce">
+                                    <Td py="6px" fontSize="13px" fontWeight="600" color="var(--hx-accent-ink)">
                                       {b.batch_no}
                                     </Td>
-                                    <Td py="6px" fontSize="11px" color="#475569">
+                                    <Td py="6px" fontSize="13px" color="var(--hx-ink-2)">
                                       {b.expiry_date}
                                     </Td>
                                     <Td py="6px">
                                       {getExpiryPill(b.expiry_status, b.expiry_date)}
                                     </Td>
-                                    <Td py="6px" isNumeric fontSize="11.5px" fontWeight="600" color="#15803d">
+                                    <Td py="6px" isNumeric fontSize="13px" fontWeight="600" color="var(--hxp-green-ink)">
                                       {b.quantity}
                                     </Td>
-                                    <Td py="6px" isNumeric fontSize="11px">
+                                    <Td py="6px" isNumeric fontSize="13px">
                                       ₹{parseFloat(b.selling_price || 0).toFixed(2)}
                                     </Td>
-                                    <Td py="6px" isNumeric fontSize="11.5px" fontWeight="600" color="#111111">
+                                    <Td py="6px" isNumeric fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                                       ₹{(parseFloat(b.quantity || 0) * parseFloat(b.selling_price || 0)).toFixed(2)}
                                     </Td>
                                     <Td py="6px" textAlign="center">
                                       {b.expiry_status === "EXPIRED" ? (
-                                        <Badge colorScheme="red" fontSize="9px">BLOCKED (EXPIRED)</Badge>
+                                        <Badge colorScheme="red" fontSize="13px">BLOCKED (EXPIRED)</Badge>
                                       ) : parseFloat(b.quantity || 0) <= 0 ? (
-                                        <Badge colorScheme="gray" fontSize="9px">OUT OF STOCK</Badge>
+                                        <Badge colorScheme="gray" fontSize="13px">OUT OF STOCK</Badge>
                                       ) : (
-                                        <Badge colorScheme="green" fontSize="9px">FEFO DISPENSABLE</Badge>
+                                        <Badge colorScheme="green" fontSize="13px">FEFO DISPENSABLE</Badge>
                                       )}
                                     </Td>
                                   </Tr>
@@ -914,28 +915,28 @@ const PharmacyStockVisibility = () => {
           <Table variant="simple" size="sm">
             <Thead>
               <Tr bg="#fafbfc">
-                <Th py="10px" pl="16px" fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
+                <Th py="10px" pl="16px" fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">
                   Medicine / Item Name
                 </Th>
-                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
+                <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">
                   Batch #
                 </Th>
-                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
+                <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">
                   Store Location
                 </Th>
-                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF">
+                <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)">
                   Expiry Status
                 </Th>
-                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF" isNumeric>
+                <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" isNumeric>
                   Available Units
                 </Th>
-                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF" isNumeric>
+                <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" isNumeric>
                   Selling Rate
                 </Th>
-                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF" isNumeric>
+                <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" isNumeric>
                   Stock Value
                 </Th>
-                <Th fontSize="10px" fontWeight="600" color="#969696" textTransform="uppercase" letterSpacing="0.06em" borderBottom="1px solid #EFEFEF" textAlign="center">
+                <Th fontSize="13px" fontWeight="600" color="var(--hx-muted)" borderBottom="1px solid var(--hx-line-soft)" textAlign="center">
                   Dispense Status
                 </Th>
               </Tr>
@@ -949,37 +950,37 @@ const PharmacyStockVisibility = () => {
                   borderBottom="1px solid #f0f2f5"
                 >
                   <Td py="10px" pl="16px">
-                    <Text fontSize="12.5px" fontWeight="500" color="#161616">
+                    <Text fontSize="14px" fontWeight="500" color="var(--hx-ink)">
                       {item.item_name}
                     </Text>
-                    <Text fontSize="11px" color="#969696">
+                    <Text fontSize="13px" color="var(--hx-muted)">
                       Code: {item.item_code} | UOM: {item.uom_name || item.pack_size || "Units"}
                     </Text>
                   </Td>
 
                   <Td py="10px">
                     <Flex bg="#f3e8ff" borderRadius="4px" px="6px" py="2px" display="inline-flex">
-                      <Text fontSize="11px" fontWeight="600" color="#7e22ce">{item.batch_no}</Text>
+                      <Text fontSize="13px" fontWeight="600" color="var(--hx-accent-ink)">{item.batch_no}</Text>
                     </Flex>
                   </Td>
 
-                  <Td py="10px" fontSize="12px" color="#5f6b7a">
-                    <Badge colorScheme="blue" fontSize="10px">{item.store_name}</Badge>
+                  <Td py="10px" fontSize="13px" color="var(--hx-ink-2)">
+                    <Badge colorScheme="blue" fontSize="13px">{item.store_name}</Badge>
                   </Td>
 
                   <Td py="10px">
                     {getExpiryPill(item.expiry_status, item.expiry_date)}
                   </Td>
 
-                  <Td py="10px" isNumeric fontSize="12px" fontWeight="600" color="#161616">
+                  <Td py="10px" isNumeric fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                     {item.quantity}
                   </Td>
 
-                  <Td py="10px" isNumeric fontSize="11.5px">
+                  <Td py="10px" isNumeric fontSize="13px">
                     ₹{parseFloat(item.selling_price || 0).toFixed(2)}
                   </Td>
 
-                  <Td py="10px" isNumeric fontSize="12px" fontWeight="600" color="#111111">
+                  <Td py="10px" isNumeric fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                     ₹{parseFloat(item.total_inventory_value || 0).toFixed(2)}
                   </Td>
 
@@ -987,16 +988,16 @@ const PharmacyStockVisibility = () => {
                     {item.expiry_status === "EXPIRED" ? (
                       <Flex bg="#fef2f2" borderRadius="4px" px="6px" py="2px" display="inline-flex" align="center" gap="4px">
                         <Box w="4px" h="4px" borderRadius="50%" bg="#ef4444" />
-                        <Text fontSize="10.5px" fontWeight="600" color="#dc2626">BLOCKED</Text>
+                        <Text fontSize="13px" fontWeight="600" color="var(--hx-danger)">BLOCKED</Text>
                       </Flex>
                     ) : parseFloat(item.quantity || 0) <= 0 ? (
                       <Flex bg="#f3f4f6" borderRadius="4px" px="6px" py="2px" display="inline-flex" align="center" gap="4px">
-                        <Text fontSize="10.5px" color="#6b7280">OUT OF STOCK</Text>
+                        <Text fontSize="13px" color="var(--hx-muted)">OUT OF STOCK</Text>
                       </Flex>
                     ) : (
                       <Flex bg="#f0fdf4" borderRadius="4px" px="6px" py="2px" display="inline-flex" align="center" gap="4px">
                         <Box w="4px" h="4px" borderRadius="50%" bg="#22c55e" />
-                        <Text fontSize="10.5px" fontWeight="600" color="#15803d">DISPENSABLE (FEFO)</Text>
+                        <Text fontSize="13px" fontWeight="600" color="var(--hxp-green-ink)">DISPENSABLE (FEFO)</Text>
                       </Flex>
                     )}
                   </Td>
@@ -1010,7 +1011,7 @@ const PharmacyStockVisibility = () => {
       {/* ── Pagination Bar ── */}
       {pagination.total_pages > 1 && (
         <Flex justify="space-between" align="center" mt="16px">
-          <Text fontSize="11px" color="#969696">
+          <Text fontSize="13px" color="var(--hx-muted)">
             Page {pagination.page} of {pagination.total_pages} ({pagination.total} records)
           </Text>
           <HStack spacing="6px">
@@ -1019,7 +1020,7 @@ const PharmacyStockVisibility = () => {
               h="26px"
               variant="outline"
               borderColor="#EFEFEF"
-              fontSize="11px"
+              fontSize="13px"
               isDisabled={pagination.page <= 1}
               onClick={() => setPagination({ ...pagination, page: pagination.page - 1 })}
             >
@@ -1030,7 +1031,7 @@ const PharmacyStockVisibility = () => {
               h="26px"
               variant="outline"
               borderColor="#EFEFEF"
-              fontSize="11px"
+              fontSize="13px"
               isDisabled={pagination.page >= pagination.total_pages}
               onClick={() => setPagination({ ...pagination, page: pagination.page + 1 })}
             >

@@ -308,7 +308,7 @@ const AssignedPMTasks = () => {
         border="1px solid"
         borderColor={isOverdue ? "red.200" : "gray.200"}
         _hover={{
-          transform: "translateY(-4px)",
+          
           boxShadow: "lg",
           borderColor: isOverdue ? "red.300" : "blue.300",
         }}
@@ -320,11 +320,11 @@ const AssignedPMTasks = () => {
             <Flex justify="space-between" align="start">
               <VStack align="start" spacing={1}>
                 <HStack>
-                  <Badge colorScheme="blue" fontSize="xs">
+                  <Badge colorScheme="blue" fontSize="sm">
                     {task.asset_code}
                   </Badge>
                   {isOverdue && (
-                    <Badge colorScheme="red" fontSize="xs">
+                    <Badge colorScheme="red" fontSize="sm">
                       OVERDUE
                     </Badge>
                   )}
@@ -372,7 +372,7 @@ const AssignedPMTasks = () => {
                 <Text fontSize="sm" fontWeight="medium">Due In:</Text>
                 <Badge
                   colorScheme={priorityColor}
-                  fontSize="xs"
+                  fontSize="sm"
                   px={3}
                   py={1}
                   borderRadius="full"
@@ -387,7 +387,7 @@ const AssignedPMTasks = () => {
             {/* Location */}
             <Box>
               <HStack mb={1}>
-                <FaMapMarkerAlt size={12} color="#718096" />
+                <FaMapMarkerAlt size={12} color="#556072" />
                 <Text fontSize="sm" fontWeight="medium" color="gray.600">
                   Location
                 </Text>
@@ -407,7 +407,7 @@ const AssignedPMTasks = () => {
               </Box>
 
               {task.maintenance_log_id && (
-                <Text fontSize="xs" color="gray.500" textAlign="center">
+                <Text fontSize="sm" color="gray.500" textAlign="center">
                   Started: {formatDateShort(task.start_time)}
                 </Text>
               )}
@@ -438,7 +438,7 @@ const AssignedPMTasks = () => {
               )}
             </HStack>
             <Text fontSize="sm">{task.asset_name}</Text>
-            <Text fontSize="xs" color="gray.500">
+            <Text fontSize="sm" color="gray.500">
               {task.model} | SN: {task.serial_number}
             </Text>
           </VStack>
@@ -455,7 +455,7 @@ const AssignedPMTasks = () => {
             <Text fontSize="sm">{formatDate(task.next_pm_date)}</Text>
             <Badge
               colorScheme={getPriorityColor(daysUntilDue)}
-              fontSize="xs"
+              fontSize="sm"
               mt={1}
             >
               {daysUntilDue !== null ? (

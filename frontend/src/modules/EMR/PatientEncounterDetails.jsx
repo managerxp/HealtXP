@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../utils/apiOrigin';
 // PatientEncounterDetails.jsx
 import React, { useState, useEffect } from 'react';
 import {
@@ -131,7 +132,7 @@ const PatientEncounterDetails = () => {
   };
 
   const formatDateTime = (dateString) => {
-    return `${formatDate(dateString)} • ${formatTime(dateString)}`;
+    return `${formatDate(dateString)}, ${formatTime(dateString)}`;
   };
 
   const getEncounterIcon = (encounterType) => {
@@ -282,7 +283,7 @@ const PatientEncounterDetails = () => {
                   </Heading>
                   <Badge
                     colorScheme={colorScheme}
-                    fontSize="xs"
+                    fontSize="sm"
                     fontWeight="600"
                     px={2}
                     py={1}
@@ -384,14 +385,14 @@ const PatientEncounterDetails = () => {
         {/* Metadata */}
         <SimpleGrid columns={2} spacing={4} mt={6} pt={4} borderTop="1px solid" borderColor={borderColor}>
           <Box>
-            <Text fontSize="xs" color="gray.500" fontWeight="600" mb={1}>RECORDED ON</Text>
+            <Text fontSize="sm" color="gray.500" fontWeight="600" mb={1}>RECORDED ON</Text>
             <Text fontSize="sm" color="gray.700" fontWeight="500">
               {formatDateTime(encounter.created_at)}
             </Text>
           </Box>
           {encounter.created_by && (
             <Box>
-              <Text fontSize="xs" color="gray.500" fontWeight="600" mb={1}>PROCESSED BY</Text>
+              <Text fontSize="sm" color="gray.500" fontWeight="600" mb={1}>PROCESSED BY</Text>
               <Text fontSize="sm" color="gray.700" fontWeight="500">
                 Medical Staff #{encounter.created_by}
               </Text>
@@ -410,13 +411,13 @@ const PatientEncounterDetails = () => {
         return (
           <SimpleGrid columns={{ base: 1, md: 2 }} spacing={4}>
             <Box p={4} bg="blue.50" borderRadius="lg" border="1px solid" borderColor="blue.100">
-              <Text fontSize="xs" color="gray.500" fontWeight="600" mb={1}>PATIENT INFORMATION</Text>
+              <Text fontSize="sm" color="gray.500" fontWeight="600" mb={1}>PATIENT INFORMATION</Text>
               <Text fontSize="md" fontWeight="600" color="gray.800">
                 {details.registration_details?.patient_name}
               </Text>
             </Box>
             <Box p={4} bg="blue.50" borderRadius="lg" border="1px solid" borderColor="blue.100">
-              <Text fontSize="xs" color="gray.500" fontWeight="600" mb={1}>CONTACT DETAILS</Text>
+              <Text fontSize="sm" color="gray.500" fontWeight="600" mb={1}>CONTACT DETAILS</Text>
               <VStack align="start" spacing={1}>
                 <Text fontSize="sm" color="gray.700">
                   <strong>Phone:</strong> {details.registration_details?.contact_info?.phone}
@@ -434,19 +435,19 @@ const PatientEncounterDetails = () => {
           <VStack spacing={4} align="stretch">
             <SimpleGrid columns={{ base: 2, md: 3 }} spacing={4}>
               <Box p={3} bg="green.50" borderRadius="md" border="1px solid" borderColor="green.100">
-                <Text fontSize="xs" color="gray.500" fontWeight="600" mb={1}>PRESCRIPTION ID</Text>
+                <Text fontSize="sm" color="gray.500" fontWeight="600" mb={1}>PRESCRIPTION ID</Text>
                 <Text fontSize="md" fontWeight="600" color="gray.800">
                   RX-{details.prescription_id}
                 </Text>
               </Box>
               <Box p={3} bg="green.50" borderRadius="md" border="1px solid" borderColor="green.100">
-                <Text fontSize="xs" color="gray.500" fontWeight="600" mb={1}>MEDICATIONS COUNT</Text>
+                <Text fontSize="sm" color="gray.500" fontWeight="600" mb={1}>MEDICATIONS COUNT</Text>
                 <Text fontSize="md" fontWeight="600" color="gray.800">
                   {details.medicine_count}
                 </Text>
               </Box>
               <Box p={3} bg="green.50" borderRadius="md" border="1px solid" borderColor="green.100">
-                <Text fontSize="xs" color="gray.500" fontWeight="600" mb={1}>PRESCRIBED BY</Text>
+                <Text fontSize="sm" color="gray.500" fontWeight="600" mb={1}>PRESCRIBED BY</Text>
                 <Text fontSize="md" fontWeight="600" color="gray.800">
                   Dr. #{details.prescribed_by}
                 </Text>
@@ -454,7 +455,7 @@ const PatientEncounterDetails = () => {
             </SimpleGrid>
             {details.instructions && (
               <Box p={4} bg="blue.50" borderRadius="lg" border="1px solid" borderColor="blue.100">
-                <Text fontSize="xs" color="gray.500" fontWeight="600" mb={2}>SPECIAL INSTRUCTIONS</Text>
+                <Text fontSize="sm" color="gray.500" fontWeight="600" mb={2}>SPECIAL INSTRUCTIONS</Text>
                 <Text fontSize="sm" color="gray.700">
                   {details.instructions}
                 </Text>
@@ -467,7 +468,7 @@ const PatientEncounterDetails = () => {
         return (
           <SimpleGrid columns={{ base: 1, md: 2 }} spacing={4}>
             <Box p={4} bg="orange.50" borderRadius="lg" border="1px solid" borderColor="orange.100">
-              <Text fontSize="xs" color="gray.500" fontWeight="600" mb={1}>ADMISSION DETAILS</Text>
+              <Text fontSize="sm" color="gray.500" fontWeight="600" mb={1}>ADMISSION DETAILS</Text>
               <VStack align="start" spacing={2}>
                 <Text fontSize="sm" color="gray.700">
                   <strong>Admission ID:</strong> ADM-{details.admission_id}
@@ -481,7 +482,7 @@ const PatientEncounterDetails = () => {
               </VStack>
             </Box>
             <Box p={4} bg="orange.50" borderRadius="lg" border="1px solid" borderColor="orange.100">
-              <Text fontSize="xs" color="gray.500" fontWeight="600" mb={1}>ADMISSION TIMING</Text>
+              <Text fontSize="sm" color="gray.500" fontWeight="600" mb={1}>ADMISSION TIMING</Text>
               <VStack align="start" spacing={2}>
                 <Text fontSize="sm" color="gray.700">
                   <strong>Status:</strong> {details.status}
@@ -499,7 +500,7 @@ const PatientEncounterDetails = () => {
         return (
           <SimpleGrid columns={{ base: 1, md: 2 }} spacing={4}>
             <Box p={4} bg="cyan.50" borderRadius="lg" border="1px solid" borderColor="cyan.100">
-              <Text fontSize="xs" color="gray.500" fontWeight="600" mb={1}>TEST INFORMATION</Text>
+              <Text fontSize="sm" color="gray.500" fontWeight="600" mb={1}>TEST INFORMATION</Text>
               <VStack align="start" spacing={2}>
                 <Text fontSize="sm" color="gray.700">
                   <strong>Test Name:</strong> {details.test_name}
@@ -513,7 +514,7 @@ const PatientEncounterDetails = () => {
               </VStack>
             </Box>
             <Box p={4} bg="cyan.50" borderRadius="lg" border="1px solid" borderColor="cyan.100">
-              <Text fontSize="xs" color="gray.500" fontWeight="600" mb={1}>ORDER DETAILS</Text>
+              <Text fontSize="sm" color="gray.500" fontWeight="600" mb={1}>ORDER DETAILS</Text>
               <VStack align="start" spacing={2}>
                 <Text fontSize="sm" color="gray.700">
                   <strong>Priority:</strong> {details.priority.toUpperCase()}
@@ -533,7 +534,7 @@ const PatientEncounterDetails = () => {
         return (
           <SimpleGrid columns={{ base: 1, md: 2 }} spacing={4}>
             <Box p={4} bg="pink.50" borderRadius="lg" border="1px solid" borderColor="pink.100">
-              <Text fontSize="xs" color="gray.500" fontWeight="600" mb={1}>SAMPLE DETAILS</Text>
+              <Text fontSize="sm" color="gray.500" fontWeight="600" mb={1}>SAMPLE DETAILS</Text>
               <VStack align="start" spacing={2}>
                 <Text fontSize="sm" color="gray.700">
                   <strong>Collection ID:</strong> SMP-{details.sample_collection_id}
@@ -547,7 +548,7 @@ const PatientEncounterDetails = () => {
               </VStack>
             </Box>
             <Box p={4} bg="pink.50" borderRadius="lg" border="1px solid" borderColor="pink.100">
-              <Text fontSize="xs" color="gray.500" fontWeight="600" mb={1}>COLLECTION DETAILS</Text>
+              <Text fontSize="sm" color="gray.500" fontWeight="600" mb={1}>COLLECTION DETAILS</Text>
               <VStack align="start" spacing={2}>
                 <Text fontSize="sm" color="gray.700">
                   <strong>Collected By:</strong> Staff #{details.collection_info?.collected_by}
@@ -568,26 +569,26 @@ const PatientEncounterDetails = () => {
           <VStack spacing={4} align="stretch">
             <SimpleGrid columns={{ base: 1, md: 3 }} spacing={4}>
               <Box p={3} bg="red.50" borderRadius="md" border="1px solid" borderColor="red.100">
-                <Text fontSize="xs" color="gray.500" fontWeight="600" mb={1}>SUMMARY ID</Text>
+                <Text fontSize="sm" color="gray.500" fontWeight="600" mb={1}>SUMMARY ID</Text>
                 <Text fontSize="md" fontWeight="600" color="gray.800">
                   SUM-{details.summary_id}
                 </Text>
               </Box>
               <Box p={3} bg="red.50" borderRadius="md" border="1px solid" borderColor="red.100">
-                <Text fontSize="xs" color="gray.500" fontWeight="600" mb={1}>LENGTH OF STAY</Text>
+                <Text fontSize="sm" color="gray.500" fontWeight="600" mb={1}>LENGTH OF STAY</Text>
                 <Text fontSize="md" fontWeight="600" color="gray.800">
                   {details.discharge_info?.length_of_stay_days} days
                 </Text>
               </Box>
               <Box p={3} bg="red.50" borderRadius="md" border="1px solid" borderColor="red.100">
-                <Text fontSize="xs" color="gray.500" fontWeight="600" mb={1}>CONDITION</Text>
+                <Text fontSize="sm" color="gray.500" fontWeight="600" mb={1}>CONDITION</Text>
                 <Text fontSize="md" fontWeight="600" color="gray.800">
                   {details.clinical_info?.condition_at_discharge}
                 </Text>
               </Box>
             </SimpleGrid>
             <Box p={4} bg="gray.50" borderRadius="lg" border="1px solid" borderColor="gray.200">
-              <Text fontSize="xs" color="gray.500" fontWeight="600" mb={2}>DISCHARGE INFORMATION</Text>
+              <Text fontSize="sm" color="gray.500" fontWeight="600" mb={2}>DISCHARGE INFORMATION</Text>
               <SimpleGrid columns={2} spacing={3}>
                 <Text fontSize="sm" color="gray.700">
                   <strong>Discharge Date:</strong> {details.discharge_info?.date}
@@ -645,7 +646,7 @@ const PatientEncounterDetails = () => {
               <Box position="relative">
                 <Avatar
                   size="2xl"
-                  src={patient.photo_url ? `http://localhost:6100${patient.photo_url}` : undefined}
+                  src={patient.photo_url ? `${API_ORIGIN}${patient.photo_url}` : undefined}
                   name={`${patient.first_name} ${patient.last_name}`}
                   bg="blue.600"
                   color="white"
@@ -674,7 +675,7 @@ const PatientEncounterDetails = () => {
                       <Flex align="center" gap={2}>
                         <Icon as={FiCalendar} color="blue.500" />
                         <Text color="gray.700" fontWeight="500">
-                          {new Date(patient.date_of_birth).toLocaleDateString()} • {patient.age} years
+                          {new Date(patient.date_of_birth).toLocaleDateString()}, {patient.age} years
                         </Text>
                       </Flex>
                       <Flex align="center" gap={2}>
@@ -687,7 +688,7 @@ const PatientEncounterDetails = () => {
                   </Box>
                   
                   <Box textAlign="right">
-                    <Text fontSize="xs" color="gray.500" fontWeight="600" mb={1} textTransform="uppercase">
+                    <Text fontSize="sm" color="gray.500" fontWeight="600" mb={1}>
                       Patient ID
                     </Text>
                     <Text fontSize="lg" fontWeight="700" color="blue.600">
@@ -698,19 +699,19 @@ const PatientEncounterDetails = () => {
 
                 <SimpleGrid columns={{ base: 1, md: 2, lg: 4 }} spacing={4}>
                   <Box p={3} bg="blue.50" borderRadius="md" border="1px solid" borderColor="blue.100">
-                    <Text fontSize="xs" color="gray.500" fontWeight="600" mb={1}>PRIMARY CONTACT</Text>
+                    <Text fontSize="sm" color="gray.500" fontWeight="600" mb={1}>PRIMARY CONTACT</Text>
                     <Text fontSize="md" fontWeight="600" color="gray.800">{patient.phone_number}</Text>
                   </Box>
                   <Box p={3} bg="green.50" borderRadius="md" border="1px solid" borderColor="green.100">
-                    <Text fontSize="xs" color="gray.500" fontWeight="600" mb={1}>EMAIL ADDRESS</Text>
+                    <Text fontSize="sm" color="gray.500" fontWeight="600" mb={1}>EMAIL ADDRESS</Text>
                     <Text fontSize="md" fontWeight="600" color="gray.800">{patient.email_id}</Text>
                   </Box>
                   <Box p={3} bg="purple.50" borderRadius="md" border="1px solid" borderColor="purple.100">
-                    <Text fontSize="xs" color="gray.500" fontWeight="600" mb={1}>LOCATION</Text>
+                    <Text fontSize="sm" color="gray.500" fontWeight="600" mb={1}>LOCATION</Text>
                     <Text fontSize="md" fontWeight="600" color="gray.800">{patient.city}, {patient.state}</Text>
                   </Box>
                   <Box p={3} bg="orange.50" borderRadius="md" border="1px solid" borderColor="orange.100">
-                    <Text fontSize="xs" color="gray.500" fontWeight="600" mb={1}>EMERGENCY CONTACT</Text>
+                    <Text fontSize="sm" color="gray.500" fontWeight="600" mb={1}>EMERGENCY CONTACT</Text>
                     <Text fontSize="md" fontWeight="600" color="gray.800">{patient.emergency_contact_name}</Text>
                   </Box>
                 </SimpleGrid>
@@ -782,7 +783,7 @@ const PatientEncounterDetails = () => {
             <SimpleGrid columns={{ base: 2, md: 4 }} spacing={6}>
               <Box textAlign="center" p={4} bg="blue.50" borderRadius="xl" border="1px solid" borderColor="blue.100">
                 <Icon as={FaHospital} boxSize={6} color="blue.600" mb={3} />
-                <Text fontSize="xs" color="gray.600" fontWeight="600" mb={1} textTransform="uppercase">
+                <Text fontSize="sm" color="gray.600" fontWeight="600" mb={1}>
                   Admissions
                 </Text>
                 <Text fontSize="2xl" fontWeight="700" color="blue.700">
@@ -791,7 +792,7 @@ const PatientEncounterDetails = () => {
               </Box>
               <Box textAlign="center" p={4} bg="green.50" borderRadius="xl" border="1px solid" borderColor="green.100">
                 <Icon as={MdMedication} boxSize={6} color="green.600" mb={3} />
-                <Text fontSize="xs" color="gray.600" fontWeight="600" mb={1} textTransform="uppercase">
+                <Text fontSize="sm" color="gray.600" fontWeight="600" mb={1}>
                   Prescriptions
                 </Text>
                 <Text fontSize="2xl" fontWeight="700" color="green.700">
@@ -800,7 +801,7 @@ const PatientEncounterDetails = () => {
               </Box>
               <Box textAlign="center" p={4} bg="cyan.50" borderRadius="xl" border="1px solid" borderColor="cyan.100">
                 <Icon as={MdScience} boxSize={6} color="cyan.600" mb={3} />
-                <Text fontSize="xs" color="gray.600" fontWeight="600" mb={1} textTransform="uppercase">
+                <Text fontSize="sm" color="gray.600" fontWeight="600" mb={1}>
                   Lab Tests
                 </Text>
                 <Text fontSize="2xl" fontWeight="700" color="cyan.700">
@@ -812,7 +813,7 @@ const PatientEncounterDetails = () => {
               </Box>
               <Box textAlign="center" p={4} bg="red.50" borderRadius="xl" border="1px solid" borderColor="red.100">
                 <Icon as={FiCheckCircle} boxSize={6} color="red.600" mb={3} />
-                <Text fontSize="xs" color="gray.600" fontWeight="600" mb={1} textTransform="uppercase">
+                <Text fontSize="sm" color="gray.600" fontWeight="600" mb={1}>
                   Discharges
                 </Text>
                 <Text fontSize="2xl" fontWeight="700" color="red.700">

@@ -61,9 +61,9 @@ const IPDAdmittedPatientDetailModal = ({
       borderBottom="1px solid #f0f2f5"
     >
       <Text
-        fontSize="12px"
+        fontSize="13px"
         fontWeight="500"
-        color="#969696"
+        color="#6B6B75"
         flexShrink={0}
         mr="16px"
       >
@@ -85,11 +85,11 @@ const IPDAdmittedPatientDetailModal = ({
   const SectionBlock = ({ label, children }) => (
     <Box>
       <Text
-        fontSize="10px"
+        fontSize="13px"
         fontWeight="600"
         color="#b0b8c4"
-        textTransform="uppercase"
-        letterSpacing="0.08em"
+
+
         mb="8px"
         pb="8px"
         borderBottom="1px solid #EFEFEF"
@@ -110,7 +110,7 @@ const IPDAdmittedPatientDetailModal = ({
 
   return (
     <Modal onClose={onClose} isOpen={isOpen} isCentered size="xl">
-      <ModalOverlay bg="rgba(0,0,0,0.3)" backdropFilter="blur(4px)" />
+      <ModalOverlay bg="rgba(0,0,0,0.3)" />
 
       <ModalContent
         bg="white"
@@ -159,13 +159,13 @@ const IPDAdmittedPatientDetailModal = ({
                 align="center"
                 h="20px"
               >
-                <Text fontSize="11px" fontWeight="600" color="#111111">
+                <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                   {data.admission_number || `ADM-${data.admission_id}`}
                 </Text>
               </Flex>
             </Flex>
-            <Text fontSize="12px" color="#969696" lineHeight="1.3" mt="2px">
-              UMR: {data.umr_no || "N/A"} · ID: #{data.patient_id}
+            <Text fontSize="13px" color="var(--hx-muted)" lineHeight="1.3" mt="2px">
+              UMR: {data.umr_no || "N/A"}, ID: #{data.patient_id}
             </Text>
           </Box>
 
@@ -176,7 +176,7 @@ const IPDAdmittedPatientDetailModal = ({
               borderRadius="50%"
               bg={isAdmitted ? "#27ae60" : "#94a3b8"}
             />
-            <Text fontSize="11px" fontWeight="500" color={isAdmitted ? "#27ae60" : "#969696"}>
+            <Text fontSize="13px" fontWeight="500" color={isAdmitted ? "var(--hxp-green-ink)" : "var(--hx-muted)"}>
               {isAdmitted ? "Active Inpatient" : "Discharged"}
             </Text>
           </Flex>
@@ -187,7 +187,7 @@ const IPDAdmittedPatientDetailModal = ({
             w="28px"
             h="28px"
             ml="8px"
-            color="#969696"
+            color="#6B6B75"
             borderRadius="6px"
             _hover={{ bg: "#f5f7fa", color: "#161616" }}
           />
@@ -224,11 +224,11 @@ const IPDAdmittedPatientDetailModal = ({
               {data.gender && (
                 <Flex align="center" gap="6px">
                   <Text
-                    fontSize="10px"
+                    fontSize="13px"
                     color="#b0b8c4"
                     fontWeight="600"
-                    textTransform="uppercase"
-                    letterSpacing="0.04em"
+
+
                   >
                     Gender
                   </Text>
@@ -241,11 +241,11 @@ const IPDAdmittedPatientDetailModal = ({
               {(data.age || data.date_of_birth) && (
                 <Flex align="center" gap="6px">
                   <Text
-                    fontSize="10px"
+                    fontSize="13px"
                     color="#b0b8c4"
                     fontWeight="600"
-                    textTransform="uppercase"
-                    letterSpacing="0.04em"
+
+
                   >
                     Age
                   </Text>
@@ -258,11 +258,11 @@ const IPDAdmittedPatientDetailModal = ({
               {data.blood_group && (
                 <Flex align="center" gap="6px">
                   <Text
-                    fontSize="10px"
+                    fontSize="13px"
                     color="#b0b8c4"
                     fontWeight="600"
-                    textTransform="uppercase"
-                    letterSpacing="0.04em"
+
+
                   >
                     Blood
                   </Text>
@@ -275,7 +275,7 @@ const IPDAdmittedPatientDetailModal = ({
                     gap="4px"
                   >
                     <Box w="4px" h="4px" borderRadius="50%" bg="#ef4444" />
-                    <Text fontSize="12px" fontWeight="500" color="#dc2626">
+                    <Text fontSize="13px" fontWeight="500" color="var(--hx-danger)">
                       {data.blood_group}
                     </Text>
                   </Flex>
@@ -285,11 +285,11 @@ const IPDAdmittedPatientDetailModal = ({
               {data.bed_number && (
                 <Flex align="center" gap="6px">
                   <Text
-                    fontSize="10px"
+                    fontSize="13px"
                     color="#b0b8c4"
                     fontWeight="600"
-                    textTransform="uppercase"
-                    letterSpacing="0.04em"
+
+
                   >
                     Bed
                   </Text>
@@ -300,7 +300,7 @@ const IPDAdmittedPatientDetailModal = ({
                     py="2px"
                     align="center"
                   >
-                    <Text fontSize="12px" fontWeight="600" color="#111111">
+                    <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                       Bed {data.bed_number}
                     </Text>
                   </Flex>
@@ -310,11 +310,11 @@ const IPDAdmittedPatientDetailModal = ({
               {data.ward_name && (
                 <Flex align="center" gap="6px">
                   <Text
-                    fontSize="10px"
+                    fontSize="13px"
                     color="#b0b8c4"
                     fontWeight="600"
-                    textTransform="uppercase"
-                    letterSpacing="0.04em"
+
+
                   >
                     Ward
                   </Text>
@@ -327,11 +327,11 @@ const IPDAdmittedPatientDetailModal = ({
               {data.length_of_stay_days !== undefined && (
                 <Flex align="center" gap="6px">
                   <Text
-                    fontSize="10px"
+                    fontSize="13px"
                     color="#b0b8c4"
                     fontWeight="600"
-                    textTransform="uppercase"
-                    letterSpacing="0.04em"
+
+
                   >
                     Stay
                   </Text>
@@ -344,11 +344,11 @@ const IPDAdmittedPatientDetailModal = ({
               {data.phone_number && (
                 <Flex align="center" gap="6px">
                   <Text
-                    fontSize="10px"
+                    fontSize="13px"
                     color="#b0b8c4"
                     fontWeight="600"
-                    textTransform="uppercase"
-                    letterSpacing="0.04em"
+
+
                   >
                     Phone
                   </Text>
@@ -396,7 +396,7 @@ const IPDAdmittedPatientDetailModal = ({
                   {data.building_name && <FieldRow label="Building" value={data.building_name} />}
                   <FieldRow
                     label="Location Hierarchy"
-                    value={data.location_hierarchy || `${data.ward_name || "Ward"} · Bed ${data.bed_number || ""}`}
+                    value={data.location_hierarchy || `${data.ward_name || "Ward"}, Bed ${data.bed_number || ""}`}
                   />
                 </SectionBlock>
               </VStack>
@@ -465,13 +465,13 @@ const IPDAdmittedPatientDetailModal = ({
                 h="32px"
                 px="14px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
                 borderColor="#EFEFEF"
                 bg="white"
                 color="#161616"
                 _hover={{ bg: "#F1F1F1" }}
-                leftIcon={<FaExchangeAlt fontSize="10px" />}
+                leftIcon={<FaExchangeAlt fontSize="13px" />}
                 onClick={() => {
                   onClose();
                   onOpenTransfer(data);
@@ -490,7 +490,7 @@ const IPDAdmittedPatientDetailModal = ({
               h="32px"
               px="16px"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               fontWeight="500"
               borderColor="#d0d5dd"
               color="#5f6b7a"
@@ -506,11 +506,11 @@ const IPDAdmittedPatientDetailModal = ({
                 h="32px"
                 px="16px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
                 _hover={{ bg: "#262629" }}
                 _active={{ bg: "#111111" }}
-                leftIcon={<FaNotesMedical fontSize="11px" />}
+                leftIcon={<FaNotesMedical fontSize="13px" />}
                 onClick={() => {
                   onClose();
                   navigate(`/ipd/patient/${data.admission_id}`);

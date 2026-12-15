@@ -250,12 +250,12 @@ const RevisedServiceItemMapping = () => {
     if (!mapping.is_active) {
       return { label: "Inactive", color: "#7f8c9b", dot: "#b0b8c4" };
     }
-    const today = new Date().toISOString().split("T")[0];
+    const today = new Date().toLocaleDateString("en-CA");
     const from = mapping.valid_from ? mapping.valid_from.toString().split("T")[0] : null;
     const to = mapping.valid_to ? mapping.valid_to.toString().split("T")[0] : null;
 
     if (to && to < today) {
-      return { label: "Expired", color: "#d97706", dot: "#e67e22" };
+      return { label: "Expired", color: "#92400E", dot: "#e67e22" };
     }
     if (from && from > today) {
       return { label: "Upcoming", color: "#2563eb", dot: "#3b82f6" };
@@ -310,8 +310,8 @@ const RevisedServiceItemMapping = () => {
           label: "Meal",
           icon: FaUtensils,
           bg: "#fff7ed",
-          color: "#ea580c",
-          dotColor: "#ea580c",
+          color: "#C2410C",
+          dotColor: "#C2410C",
         };
       default:
         return {
@@ -340,7 +340,7 @@ const RevisedServiceItemMapping = () => {
               "@keyframes spin": { to: { transform: "rotate(360deg)" } },
             }}
           />
-          <Text fontSize="12px" color="#7f8c9b">
+          <Text fontSize="13px" color="var(--hx-muted)">
             Loading service mappings…
           </Text>
         </VStack>
@@ -376,12 +376,12 @@ const RevisedServiceItemMapping = () => {
               align="center"
               h="20px"
             >
-              <Text fontSize="11px" fontWeight="600" color="#1a73e8">
+              <Text fontSize="13px" fontWeight="600" color="var(--hx-accent)">
                 {serviceMappings.length}
               </Text>
             </Flex>
           </Flex>
-          <Text fontSize="12px" color="#7f8c9b">
+          <Text fontSize="13px" color="var(--hx-muted)">
             Configure and manage billable services, procedures, beds, and lab tests
           </Text>
         </Box>
@@ -393,9 +393,9 @@ const RevisedServiceItemMapping = () => {
           h="32px"
           px="14px"
           borderRadius="6px"
-          fontSize="12px"
+          fontSize="13px"
           fontWeight="500"
-          leftIcon={<FaPlus fontSize="10px" />}
+          leftIcon={<FaPlus fontSize="13px" />}
           _hover={{ bg: "#1557b0" }}
           _active={{ bg: "#0d47a1" }}
           transition="background 0.1s"
@@ -416,7 +416,7 @@ const RevisedServiceItemMapping = () => {
         px="14px"
         py="10px"
       >
-        <Text fontSize="12px" color="#b0b8c4" flexShrink={0}>
+        <Text fontSize="13px" color="var(--hx-placeholder)" flexShrink={0}>
           ⌕
         </Text>
         <Input
@@ -424,7 +424,7 @@ const RevisedServiceItemMapping = () => {
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           variant="unstyled"
-          fontSize="12.5px"
+          fontSize="14px"
           color="#2c3e50"
           _placeholder={{ color: "#b0b8c4" }}
           flex="1"
@@ -438,7 +438,7 @@ const RevisedServiceItemMapping = () => {
             borderRadius="4px"
             bg="#e8ecf1"
             color="#7f8c9b"
-            fontSize="10px"
+            fontSize="13px"
             fontWeight="700"
             display="flex"
             alignItems="center"
@@ -462,7 +462,7 @@ const RevisedServiceItemMapping = () => {
             size="sm"
             value={serviceTypeFilter}
             onChange={(e) => setServiceTypeFilter(e.target.value)}
-            fontSize="12px"
+            fontSize="13px"
             color="#2c3e50"
             borderRadius="6px"
             borderColor="#e8ecf1"
@@ -483,7 +483,7 @@ const RevisedServiceItemMapping = () => {
         <Box w="1px" h="20px" bg="#e8ecf1" flexShrink={0} />
 
         <Text
-          fontSize="11px"
+          fontSize="13px"
           color="#7f8c9b"
           flexShrink={0}
           whiteSpace="nowrap"
@@ -506,71 +506,71 @@ const RevisedServiceItemMapping = () => {
                 <Th
                   py="10px"
                   pl="16px"
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
                   color="#7f8c9b"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+
+
                   borderBottom="1px solid #e8ecf1"
                 >
                   Service
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
                   color="#7f8c9b"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+
+
                   borderBottom="1px solid #e8ecf1"
                 >
                   Type
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
                   color="#7f8c9b"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+
+
                   borderBottom="1px solid #e8ecf1"
                 >
                   Reference
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
                   color="#7f8c9b"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+
+
                   borderBottom="1px solid #e8ecf1"
                 >
                   Price
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
                   color="#7f8c9b"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+
+
                   borderBottom="1px solid #e8ecf1"
                 >
                   Validity
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
                   color="#7f8c9b"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+
+
                   borderBottom="1px solid #e8ecf1"
                 >
                   Status
                 </Th>
                 <Th
-                  fontSize="10px"
+                  fontSize="13px"
                   fontWeight="600"
                   color="#7f8c9b"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
+
+
                   borderBottom="1px solid #e8ecf1"
                   w="90px"
                   textAlign="center"
@@ -610,18 +610,18 @@ const RevisedServiceItemMapping = () => {
                           justify="center"
                           flexShrink={0}
                         >
-                          <Icon as={meta.icon} fontSize="12px" />
+                          <Icon as={meta.icon} fontSize="13px" />
                         </Flex>
                         <Box>
                           <Text
-                            fontSize="12.5px"
+                            fontSize="14px"
                             fontWeight="500"
                             color="#2c3e50"
                             lineHeight="1.3"
                           >
                             {mapping.service_name}
                           </Text>
-                          <Text fontSize="11px" color="#7f8c9b" lineHeight="1.3">
+                          <Text fontSize="13px" color="var(--hx-muted)" lineHeight="1.3">
                             ID #{mapping.service_id}
                           </Text>
                         </Box>
@@ -646,7 +646,7 @@ const RevisedServiceItemMapping = () => {
                           bg={meta.dotColor}
                         />
                         <Text
-                          fontSize="11px"
+                          fontSize="13px"
                           fontWeight="500"
                           color={meta.color}
                         >
@@ -659,7 +659,7 @@ const RevisedServiceItemMapping = () => {
                     <Td py="10px">
                       <VStack align="start" spacing="1px">
                         <Text
-                          fontSize="12px"
+                          fontSize="13px"
                           color="#2c3e50"
                           lineHeight="1.3"
                           fontWeight="400"
@@ -667,7 +667,7 @@ const RevisedServiceItemMapping = () => {
                           Ref: {mapping.service_ref_id || "—"}
                         </Text>
                         {mapping.service_code && (
-                          <Text fontSize="10.5px" color="#7f8c9b">
+                          <Text fontSize="13px" color="var(--hx-muted)">
                             {mapping.service_code}
                             {mapping.service_category ? ` · ${mapping.service_category}` : ""}
                           </Text>
@@ -678,11 +678,11 @@ const RevisedServiceItemMapping = () => {
                     {/* Price & Tax */}
                     <Td py="10px">
                       <VStack align="start" spacing="1px">
-                        <Text fontSize="12.5px" fontWeight="600" color="#2c3e50">
+                        <Text fontSize="14px" fontWeight="600" color="var(--hx-ink-2)">
                           {(mapping.currency || userCurrency) ? `${mapping.currency || userCurrency} ` : ""}{formattedPrice}
                         </Text>
                         {mapping.tax_percent !== undefined && mapping.tax_percent !== null ? (
-                          <Text fontSize="10.5px" color="#7f8c9b">
+                          <Text fontSize="13px" color="var(--hx-muted)">
                             {mapping.tax_name || "Tax"} ({mapping.tax_percent}%)
                           </Text>
                         ) : null}
@@ -692,11 +692,11 @@ const RevisedServiceItemMapping = () => {
                     {/* Validity Period */}
                     <Td py="10px">
                       <VStack align="start" spacing="1px">
-                        <Text fontSize="11.5px" color="#2c3e50" fontWeight="500">
+                        <Text fontSize="13px" color="var(--hx-ink-2)" fontWeight="500">
                           {formatDateDisplay(mapping.valid_from)}
                         </Text>
                         <Text
-                          fontSize="10.5px"
+                          fontSize="13px"
                           color={mapping.valid_to ? "#7f8c9b" : "#16a34a"}
                         >
                           {mapping.valid_to ? `to ${formatDateDisplay(mapping.valid_to)}` : "Ongoing"}
@@ -714,7 +714,7 @@ const RevisedServiceItemMapping = () => {
                           bg={statusMeta.dot}
                         />
                         <Text
-                          fontSize="11px"
+                          fontSize="13px"
                           fontWeight="500"
                           color={statusMeta.color}
                         >
@@ -728,7 +728,7 @@ const RevisedServiceItemMapping = () => {
                       <HStack spacing="2px" justify="center">
                         <Tooltip label="Edit" hasArrow placement="top">
                           <IconButton
-                            icon={<FaEdit fontSize="11px" />}
+                            icon={<FaEdit fontSize="13px" />}
                             size="sm"
                             w="28px"
                             h="28px"
@@ -736,14 +736,14 @@ const RevisedServiceItemMapping = () => {
                             variant="ghost"
                             color="#7f8c9b"
                             borderRadius="6px"
-                            _hover={{ bg: "#fef3c7", color: "#d97706" }}
+                            _hover={{ bg: "#fef3c7", color: "#92400E" }}
                             onClick={() => handleOpenEditModal(mapping)}
                             aria-label="Edit mapping"
                           />
                         </Tooltip>
                         <Tooltip label="Delete" hasArrow placement="top">
                           <IconButton
-                            icon={<FaTrash fontSize="11px" />}
+                            icon={<FaTrash fontSize="13px" />}
                             size="sm"
                             w="28px"
                             h="28px"
@@ -751,7 +751,7 @@ const RevisedServiceItemMapping = () => {
                             variant="ghost"
                             color="#7f8c9b"
                             borderRadius="6px"
-                            _hover={{ bg: "#fef2f2", color: "#dc2626" }}
+                            _hover={{ bg: "#fef2f2", color: "#B91C1C" }}
                             onClick={() => promptDelete(mapping.service_id)}
                             aria-label="Delete mapping"
                           />
@@ -792,7 +792,7 @@ const RevisedServiceItemMapping = () => {
                 ? "No service mappings match your search"
                 : "No service mappings yet"}
             </Text>
-            <Text fontSize="11px" color="#b0b8c4">
+            <Text fontSize="13px" color="var(--hx-placeholder)">
               {searchTerm
                 ? "Try adjusting your search query or filter"
                 : "Add your first service item mapping to get started"}
@@ -805,9 +805,9 @@ const RevisedServiceItemMapping = () => {
                 h="30px"
                 px="12px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
-                leftIcon={<FaPlus fontSize="10px" />}
+                leftIcon={<FaPlus fontSize="13px" />}
                 _hover={{ bg: "#1557b0" }}
                 mt="8px"
                 onClick={handleOpenCreateModal}
@@ -837,7 +837,7 @@ const RevisedServiceItemMapping = () => {
       >
         <AlertDialogOverlay bg="blackAlpha.200">
           <AlertDialogContent
-            borderRadius="10px"
+            borderRadius="8px"
             boxShadow="0 8px 32px rgba(0,0,0,0.12)"
             border="1px solid #e8ecf1"
           >
@@ -850,7 +850,7 @@ const RevisedServiceItemMapping = () => {
               Delete Service Mapping
             </AlertDialogHeader>
 
-            <AlertDialogBody fontSize="12px" color="#5f6b7a" pb="4px">
+            <AlertDialogBody fontSize="13px" color="var(--hx-ink-2)" pb="4px">
               Are you sure you want to delete this service mapping? This action
               cannot be undone and will remove the mapping configuration.
             </AlertDialogBody>
@@ -862,7 +862,7 @@ const RevisedServiceItemMapping = () => {
                 size="sm"
                 h="30px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
                 variant="outline"
                 borderColor="#d0d5dd"
@@ -873,12 +873,12 @@ const RevisedServiceItemMapping = () => {
                 Cancel
               </Button>
               <Button
-                bg="#dc2626"
+                bg="#B91C1C"
                 color="white"
                 size="sm"
                 h="30px"
                 borderRadius="6px"
-                fontSize="12px"
+                fontSize="13px"
                 fontWeight="500"
                 _hover={{ bg: "#b91c1c" }}
                 isLoading={isDeleting}

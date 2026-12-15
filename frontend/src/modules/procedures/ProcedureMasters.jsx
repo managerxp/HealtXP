@@ -116,7 +116,7 @@ const StatusBadge = ({ isActive }) => (
     px={3}
     py={1.5}
     borderRadius="full"
-    fontSize="xs"
+    fontSize="sm"
     fontWeight="semibold"
     display="inline-flex"
     alignItems="center"
@@ -145,7 +145,7 @@ const EquipmentStatusBadge = ({ status }) => {
       px={3}
       py={1.5}
       borderRadius="full"
-      fontSize="xs"
+      fontSize="sm"
       fontWeight="semibold"
       display="inline-flex"
       alignItems="center"
@@ -159,23 +159,10 @@ const EquipmentStatusBadge = ({ status }) => {
 
 // Stat Card Component
 const StatCard = ({ label, value, icon: Icon, color }) => (
-  <Card border="none" shadow="sm" borderRadius="2xl" variant="outline">
-    <CardBody p={4}>
-      <Flex justify="space-between" align="start">
-        <Box>
-          <Text fontSize="xs" color="gray.400" fontWeight="500" letterSpacing="wider">
-            {label}
-          </Text>
-          <Heading size="xl" color={color} mt={2} fontWeight="bold">
-            {value}
-          </Heading>
-        </Box>
-        <Box bg={`${color}.50`} p={3} borderRadius="xl">
-          <Icon size={20} color={color} />
-        </Box>
-      </Flex>
-    </CardBody>
-  </Card>
+  <div style={{ borderTop: "2px solid var(--hx-line)", padding: "10px 0 4px" }}>
+    <div style={{ fontSize: "13px", fontWeight: 600, color: "var(--hx-muted)" }}>{label}</div>
+    <div style={{ fontSize: "26px", fontWeight: 700, lineHeight: 1.2, color: "var(--hx-ink)", marginTop: "4px" }}>{value ?? "—"}</div>
+  </div>
 );
 
 // Pagination Component
@@ -373,11 +360,11 @@ const ResponsiveTable = ({ columns, data, onEdit, type }) => {
                 <Th
                   key={col.key}
                   border="none"
-                  fontSize="xs"
+                  fontSize="sm"
                   fontWeight="600"
                   color="gray.500"
-                  textTransform="uppercase"
-                  letterSpacing="wider"
+
+
                 >
                   {col.label}
                 </Th>
@@ -433,7 +420,7 @@ const ResponsiveTable = ({ columns, data, onEdit, type }) => {
                   <VStack align="start" spacing={3}>
                     {columns.map((col) => (
                       <Flex key={col.key} justify="space-between" align="center" w="100%">
-                        <Text fontSize="xs" fontWeight="600" color="gray.500">
+                        <Text fontSize="sm" fontWeight="600" color="gray.500">
                           {col.label}:
                         </Text>
                         <Box>
@@ -498,6 +485,7 @@ function ProcedureTypesTab() {
         setProcedures(p.data.data);
         setDepartments(d.data.departments);
       })
+      .catch((error) => console.error("Could not load procedures:", error))
       .finally(() => setLoading(false));
 
   useEffect(() => {
@@ -595,7 +583,7 @@ function ProcedureTypesTab() {
         </Box>
         <Button
           leftIcon={<AddIcon />}
-          bg="linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+          bg="var(--hx-accent-ink)"
           color="white"
           _hover={{ opacity: 0.9 }}
           size="md"
@@ -621,7 +609,7 @@ function ProcedureTypesTab() {
 
       {/* Add/Edit Modal */}
       <Modal isOpen={isOpen} onClose={onClose} size="lg" motionPreset="slideInBottom">
-        <ModalOverlay backdropFilter="blur(10px)" />
+        <ModalOverlay />
         <ModalContent borderRadius="2xl">
           <ModalHeader borderBottom="1px solid" borderColor="gray.100" py={5}>
             <HStack spacing={3}>
@@ -703,7 +691,7 @@ function ProcedureTypesTab() {
               <Flex justify="space-between" align="center" p={4} bg="gray.50" borderRadius="2xl">
                 <Box>
                   <Text fontWeight="500" fontSize="sm">Active Status</Text>
-                  <Text fontSize="xs" color="gray.500">Enable/disable this procedure</Text>
+                  <Text fontSize="sm" color="gray.500">Enable/disable this procedure</Text>
                 </Box>
                 <Switch
                   colorScheme="green"
@@ -720,7 +708,7 @@ function ProcedureTypesTab() {
               Cancel
             </Button>
             <Button
-              bg="linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+              bg="var(--hx-accent-ink)"
               color="white"
               _hover={{ opacity: 0.9 }}
               isLoading={saving}

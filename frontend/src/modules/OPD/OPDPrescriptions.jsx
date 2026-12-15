@@ -161,7 +161,7 @@ const OPDPrescriptions = () => {
   const filteredPrescriptions = useMemo(() => {
     if (dateFilter === 'ALL') return prescriptions;
 
-    const todayStr = new Date().toISOString().split('T')[0];
+    const todayStr = new Date().toLocaleDateString("en-CA");
     const now = new Date();
 
     return prescriptions.filter((p) => {
@@ -183,7 +183,7 @@ const OPDPrescriptions = () => {
 
   // Metrics summary
   const metrics = useMemo(() => {
-    const todayStr = new Date().toISOString().split('T')[0];
+    const todayStr = new Date().toLocaleDateString("en-CA");
     const todayCount = prescriptions.filter(
       (p) => (p.prescription_date || p.created_at || '').startsWith(todayStr)
     ).length;
@@ -274,7 +274,7 @@ const OPDPrescriptions = () => {
                   OPD Prescriptions
                 </Heading>
               </Flex>
-              <Text fontSize="13px" color="#969696">
+              <Text fontSize="13px" color="#6B6B75">
                 View, manage, and print all outpatient prescriptions & clinical records
               </Text>
             </Box>
@@ -286,7 +286,7 @@ const OPDPrescriptions = () => {
                 leftIcon={<FiRefreshCw className={refreshing ? 'spin' : ''} />}
                 onClick={() => fetchPrescriptions(false)}
                 isLoading={refreshing}
-                fontSize="12px"
+                fontSize="13px"
                 h="36px"
                 bg="white"
                 borderColor="#cbd5e1"
@@ -299,13 +299,13 @@ const OPDPrescriptions = () => {
 
           {/* Quick Metrics Bar */}
           <SimpleGrid columns={{ base: 2, md: 4 }} spacing="14px">
-            <Box bg="white" p="16px" borderRadius="10px" border="1px solid #E5E5E5" boxShadow="sm">
+            <Box bg="white" p="16px" borderRadius="8px" border="1px solid var(--hx-line-soft)" boxShadow="sm">
               <HStack spacing="12px">
                 <Box bg="#eff6ff" p="10px" borderRadius="8px">
                   <FiFileText size={20} color="#2563eb" />
                 </Box>
                 <Box>
-                  <Text fontSize="11px" color="#969696" fontWeight="600" textTransform="uppercase">
+                  <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">
                     Total Prescriptions
                   </Text>
                   <Heading fontSize="22px" color="#161616" fontWeight="700">
@@ -315,13 +315,13 @@ const OPDPrescriptions = () => {
               </HStack>
             </Box>
 
-            <Box bg="white" p="16px" borderRadius="10px" border="1px solid #E5E5E5" boxShadow="sm">
+            <Box bg="white" p="16px" borderRadius="8px" border="1px solid var(--hx-line-soft)" boxShadow="sm">
               <HStack spacing="12px">
                 <Box bg="#f0fdf4" p="10px" borderRadius="8px">
                   <FiClock size={20} color="#16a34a" />
                 </Box>
                 <Box>
-                  <Text fontSize="11px" color="#969696" fontWeight="600" textTransform="uppercase">
+                  <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">
                     Issued Today
                   </Text>
                   <Heading fontSize="22px" color="#16a34a" fontWeight="700">
@@ -331,13 +331,13 @@ const OPDPrescriptions = () => {
               </HStack>
             </Box>
 
-            <Box bg="white" p="16px" borderRadius="10px" border="1px solid #E5E5E5" boxShadow="sm">
+            <Box bg="white" p="16px" borderRadius="8px" border="1px solid var(--hx-line-soft)" boxShadow="sm">
               <HStack spacing="12px">
                 <Box bg="#faf5ff" p="10px" borderRadius="8px">
                   <FaPills size={20} color="#9333ea" />
                 </Box>
                 <Box>
-                  <Text fontSize="11px" color="#969696" fontWeight="600" textTransform="uppercase">
+                  <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">
                     Medicines Prescribed
                   </Text>
                   <Heading fontSize="22px" color="#9333ea" fontWeight="700">
@@ -347,16 +347,16 @@ const OPDPrescriptions = () => {
               </HStack>
             </Box>
 
-            <Box bg="white" p="16px" borderRadius="10px" border="1px solid #E5E5E5" boxShadow="sm">
+            <Box bg="white" p="16px" borderRadius="8px" border="1px solid var(--hx-line-soft)" boxShadow="sm">
               <HStack spacing="12px">
                 <Box bg="#fff7ed" p="10px" borderRadius="8px">
-                  <FaStethoscope size={20} color="#ea580c" />
+                  <FaStethoscope size={20} color="#C2410C" />
                 </Box>
                 <Box>
-                  <Text fontSize="11px" color="#969696" fontWeight="600" textTransform="uppercase">
+                  <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">
                     Consulting Doctors
                   </Text>
-                  <Heading fontSize="22px" color="#ea580c" fontWeight="700">
+                  <Heading fontSize="22px" color="#C2410C" fontWeight="700">
                     {metrics.doctors}
                   </Heading>
                 </Box>
@@ -368,7 +368,7 @@ const OPDPrescriptions = () => {
           <Flex
             bg="white"
             p="14px"
-            borderRadius="10px"
+            borderRadius="8px"
             border="1px solid #E5E5E5"
             boxShadow="sm"
             gap="12px"
@@ -425,12 +425,12 @@ const OPDPrescriptions = () => {
           </Flex>
 
           {/* Prescriptions Table */}
-          <Box bg="white" borderRadius="10px" border="1px solid #E5E5E5" boxShadow="sm" overflow="hidden">
+          <Box bg="white" borderRadius="8px" border="1px solid var(--hx-line-soft)" boxShadow="sm" overflow="hidden">
             {loading ? (
               <Flex justify="center" align="center" minH="300px">
                 <VStack spacing={3}>
                   <Spinner size="lg" color="#2563eb" thickness="3px" />
-                  <Text fontSize="13px" color="#969696">
+                  <Text fontSize="13px" color="#6B6B75">
                     Loading OPD prescriptions...
                   </Text>
                 </VStack>
@@ -444,7 +444,7 @@ const OPDPrescriptions = () => {
                   <Heading fontSize="16px" color="#161616">
                     No Prescriptions Found
                   </Heading>
-                  <Text fontSize="13px" color="#969696" maxW="420px">
+                  <Text fontSize="13px" color="#6B6B75" maxW="420px">
                     {searchTerm || selectedDoctor !== 'ALL' || dateFilter !== 'ALL'
                       ? 'No prescriptions matched your search filters. Try clearing your filters.'
                       : 'No OPD prescriptions have been created yet.'}
@@ -457,12 +457,12 @@ const OPDPrescriptions = () => {
                   <Table variant="simple" size="sm">
                     <Thead bg="#F1F1F1" borderBottom="1px solid #E5E5E5">
                       <Tr>
-                        <Th fontSize="11px" color="#475569" py="12px">Prescription ID / Date</Th>
-                        <Th fontSize="11px" color="#475569" py="12px">Patient Info</Th>
-                        <Th fontSize="11px" color="#475569" py="12px">Doctor</Th>
-                        <Th fontSize="11px" color="#475569" py="12px">Diagnosis & Complaints</Th>
-                        <Th fontSize="11px" color="#475569" py="12px">Prescribed Rx & Tests</Th>
-                        <Th fontSize="11px" color="#475569" py="12px" textAlign="right">Action</Th>
+                        <Th fontSize="13px" color="var(--hx-ink-2)" py="12px">Prescription ID / Date</Th>
+                        <Th fontSize="13px" color="var(--hx-ink-2)" py="12px">Patient Info</Th>
+                        <Th fontSize="13px" color="var(--hx-ink-2)" py="12px">Doctor</Th>
+                        <Th fontSize="13px" color="var(--hx-ink-2)" py="12px">Diagnosis & Complaints</Th>
+                        <Th fontSize="13px" color="var(--hx-ink-2)" py="12px">Prescribed Rx & Tests</Th>
+                        <Th fontSize="13px" color="var(--hx-ink-2)" py="12px" textAlign="right">Action</Th>
                       </Tr>
                     </Thead>
                     <Tbody>
@@ -477,14 +477,14 @@ const OPDPrescriptions = () => {
                             {/* Prescription ID & Date */}
                             <Td py="12px" verticalAlign="top">
                               <HStack spacing="6px" mb="2px">
-                                <Badge colorScheme="blue" fontSize="11px" px="6px" borderRadius="4px">
+                                <Badge colorScheme="blue" fontSize="13px" px="6px" borderRadius="4px">
                                   #{rx.prescription_id}
                                 </Badge>
                               </HStack>
-                              <Text fontSize="11px" color="#969696">
+                              <Text fontSize="13px" color="var(--hx-muted)">
                                 Visit: <strong>{rx.visit_id}</strong>
                               </Text>
-                              <Text fontSize="11px" color="#94a3b8" mt="2px">
+                              <Text fontSize="13px" color="var(--hx-muted)" mt="2px">
                                 {!isNaN(rxDate.getTime())
                                    ? rxDate.toLocaleDateString('en-GB', {
                                        day: '2-digit',
@@ -501,11 +501,11 @@ const OPDPrescriptions = () => {
                                 {rx.patient_name || 'Patient'}
                               </Text>
                               <HStack spacing="6px" mt="2px" wrap="wrap">
-                                <Badge fontSize="10px" colorScheme="purple" borderRadius="4px">
+                                <Badge fontSize="13px" colorScheme="purple" borderRadius="4px">
                                   UMR: {rx.umr_no || 'N/A'}
                                 </Badge>
                                 {(rx.age || rx.gender) && (
-                                  <Text fontSize="11px" color="#969696">
+                                  <Text fontSize="13px" color="var(--hx-muted)">
                                     {rx.age ? `${rx.age}y` : ''} {rx.gender ? `(${rx.gender})` : ''}
                                   </Text>
                                 )}
@@ -522,10 +522,10 @@ const OPDPrescriptions = () => {
                                   color="#3730a3"
                                 />
                                 <Box>
-                                  <Text fontSize="12px" fontWeight="600" color="#161616">
+                                  <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                                     Dr. {rx.prescribed_by_name || 'Attending Physician'}
                                   </Text>
-                                  <Text fontSize="11px" color="#969696">
+                                  <Text fontSize="13px" color="var(--hx-muted)">
                                     {rx.doctor_specialization || rx.doctor_designation || 'General OPD'}
                                   </Text>
                                 </Box>
@@ -535,11 +535,11 @@ const OPDPrescriptions = () => {
                             {/* Diagnosis & Findings */}
                             <Td py="12px" verticalAlign="top" maxW="240px">
                               {rx.pre_diagnosis && (
-                                <Text fontSize="11px" color="#969696" mb="2px">
+                                <Text fontSize="13px" color="var(--hx-muted)" mb="2px">
                                   <strong>Pre:</strong> {rx.pre_diagnosis}
                                 </Text>
                               )}
-                              <Text fontSize="12px" color="#161616" fontWeight="500">
+                              <Text fontSize="13px" color="var(--hx-ink)" fontWeight="500">
                                 {rx.diagnosis || rx.cheif_complaint || rx.examinations || 'Routine Consultation'}
                               </Text>
                             </Td>
@@ -557,9 +557,9 @@ const OPDPrescriptions = () => {
                                       px="6px"
                                       py="2px"
                                       borderRadius="4px"
-                                      fontSize="11px"
+                                      fontSize="13px"
                                     >
-                                      💊 {m.drug_name || m.name || m} {m.dosage ? `(${m.dosage})` : ''}
+                                      {m.drug_name || m.name || m} {m.dosage ? `(${m.dosage})` : ''}
                                     </Badge>
                                   ))}
                                   {investigations.slice(0, 2).map((inv, iIdx) => (
@@ -571,19 +571,19 @@ const OPDPrescriptions = () => {
                                       px="6px"
                                       py="2px"
                                       borderRadius="4px"
-                                      fontSize="11px"
+                                      fontSize="13px"
                                     >
-                                      🔬 {inv.order_name || inv.name || inv}
+                                      {inv.order_name || inv.name || inv}
                                     </Badge>
                                   ))}
                                   {(medicines.length + investigations.length > 4) && (
-                                    <Badge bg="#eff6ff" color="#2563eb" px="6px" py="2px" borderRadius="4px" fontSize="11px">
+                                    <Badge bg="var(--hx-accent-soft)" color="var(--hx-accent)" px="6px" py="2px" borderRadius="4px" fontSize="13px">
                                       +{medicines.length + investigations.length - 4} more
                                     </Badge>
                                   )}
                                 </Flex>
                               ) : (
-                                <Text fontSize="11px" color="#94a3b8" fontStyle="italic">
+                                <Text fontSize="13px" color="var(--hx-muted)" fontStyle="italic">
                                   No medicines or tests recorded
                                 </Text>
                               )}
@@ -598,7 +598,7 @@ const OPDPrescriptions = () => {
                                 variant="outline"
                                 bg="#eff6ff"
                                 borderColor="#bfdbfe"
-                                fontSize="12px"
+                                fontSize="13px"
                                 h="30px"
                                 px="12px"
                                 onClick={() => handleOpenSlip(rx)}
@@ -624,7 +624,7 @@ const OPDPrescriptions = () => {
                   wrap="wrap"
                   gap="12px"
                 >
-                  <Text fontSize="12px" color="#969696">
+                  <Text fontSize="13px" color="var(--hx-muted)">
                     Showing {(page - 1) * limit + 1} to{' '}
                     {Math.min(page * limit, pagination.total || filteredPrescriptions.length)} of{' '}
                     {pagination.total || filteredPrescriptions.length} prescriptions
@@ -636,14 +636,14 @@ const OPDPrescriptions = () => {
                       leftIcon={<FiChevronLeft />}
                       onClick={() => setPage((p) => Math.max(1, p - 1))}
                       isDisabled={page <= 1}
-                      fontSize="12px"
+                      fontSize="13px"
                       h="30px"
                       bg="white"
                       border="1px solid #cbd5e1"
                     >
                       Previous
                     </Button>
-                    <Text fontSize="12px" fontWeight="600" color="#161616" px="6px">
+                    <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)" px="6px">
                       Page {page} of {pagination.pages || 1}
                     </Text>
                     <Button
@@ -651,7 +651,7 @@ const OPDPrescriptions = () => {
                       rightIcon={<FiChevronRight />}
                       onClick={() => setPage((p) => Math.min(pagination.pages || 1, p + 1))}
                       isDisabled={page >= (pagination.pages || 1)}
-                      fontSize="12px"
+                      fontSize="13px"
                       h="30px"
                       bg="white"
                       border="1px solid #cbd5e1"

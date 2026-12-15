@@ -32,7 +32,7 @@ const formatDateTime = (dateString) => {
 };
 
 const getAvatarColor = (name) => {
-  if (!name) return '#969696';
+  if (!name) return '#6B6B75';
   const colors = ['#111111', '#166534', '#4A3FD1', '#0891b2', '#4f46e5', '#db2777'];
   let hash = 0;
   for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
@@ -207,7 +207,7 @@ const OPDConsultationPage = () => {
       <Flex justify="center" align="center" minH="100vh" bg="#F1F1F1">
         <VStack spacing={4}>
           <Spinner size="xl" color="#111111" thickness="4px" />
-          <Text color="#969696" fontSize="12px">Verifying credentials...</Text>
+          <Text color="var(--hx-muted)" fontSize="13px">Verifying credentials...</Text>
         </VStack>
       </Flex>
     );
@@ -217,8 +217,8 @@ const OPDConsultationPage = () => {
     return (
       <Flex justify="center" align="center" minH="100vh" bg="#F1F1F1">
         <Alert status="warning" borderRadius="8px" maxW="md" border="1px solid #fef3c7" bg="#fffbeb">
-          <AlertIcon color="#d97706" />
-          <Text fontSize="12.5px" color="#5f6b7a">Please log in to access consultations</Text>
+          <AlertIcon color="#92400E" />
+          <Text fontSize="14px" color="var(--hx-ink-2)">Please log in to access consultations</Text>
         </Alert>
       </Flex>
     );
@@ -247,10 +247,10 @@ const OPDConsultationPage = () => {
                   OPD Consultation Queue
                 </Heading>
                 <Flex bg="#F0EEFE" borderRadius="6px" px="8px" py="2px" align="center" h="20px">
-                  <Text fontSize="11px" fontWeight="600" color="#111111">{visits.length}</Text>
+                  <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">{visits.length}</Text>
                 </Flex>
               </Flex>
-              <Text fontSize="12px" color="#969696">Welcome back, Dr. {doctorName}. Manage your pending consultations below.</Text>
+              <Text fontSize="13px" color="var(--hx-muted)">Welcome back, Dr. {doctorName}. Manage your pending consultations below.</Text>
             </Box>
             <Button 
               variant="outline" 
@@ -258,7 +258,7 @@ const OPDConsultationPage = () => {
               h="32px" 
               px="14px" 
               borderRadius="6px" 
-              fontSize="12px" 
+              fontSize="13px" 
               fontWeight="500" 
               borderColor="#111111" 
               color="#111111"
@@ -273,24 +273,24 @@ const OPDConsultationPage = () => {
 
           {/* Search Bar */}
           <Flex gap="12px" align="center" bg="white" border="1px solid #EFEFEF" borderRadius="8px" px="14px" py="10px">
-            <Text fontSize="12px" color="#b0b8c4">⌕</Text>
+            <Text fontSize="13px" color="var(--hx-placeholder)">⌕</Text>
             <Input
               placeholder="Search by Name, UMR, Visit ID, or Complaint..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               variant="unstyled"
-              fontSize="12.5px"
+              fontSize="14px"
               color="#161616"
               _placeholder={{ color: "#b0b8c4" }}
               flex="1"
             />
             {searchTerm && (
-              <Box as="button" w="16px" h="16px" borderRadius="4px" bg="#EFEFEF" color="#969696" fontSize="10px" fontWeight="700" display="flex" alignItems="center" justifyContent="center" cursor="pointer" border="none" onClick={() => setSearchTerm("")} _hover={{ bg: "#d0d5dd" }}>
+              <Box as="button" w="16px" h="16px" borderRadius="4px" bg="var(--hx-line-soft)" color="var(--hx-muted)" fontSize="13px" fontWeight="700" display="flex" alignItems="center" justifyContent="center" cursor="pointer" border="none" onClick={() => setSearchTerm("")} _hover={{ bg: "var(--hx-line)" }}>
                 ×
               </Box>
             )}
             <Box w="1px" h="20px" bg="#EFEFEF" />
-            <Text fontSize="11px" color="#969696" whiteSpace="nowrap">{filteredVisits.length} of {visits.length}</Text>
+            <Text fontSize="13px" color="var(--hx-muted)" whiteSpace="nowrap">{filteredVisits.length} of {visits.length}</Text>
           </Flex>
         </Container>
       </Box>
@@ -311,7 +311,7 @@ const OPDConsultationPage = () => {
                 </HStack>
                 
                 <HStack spacing="8px">
-                  <Text fontSize="11px" color="#969696" fontWeight="500">Sort by:</Text>
+                  <Text fontSize="13px" color="var(--hx-muted)" fontWeight="500">Sort by:</Text>
                   <SortButton active={sortBy === 'queue'} onClick={() => setSortBy('queue')}>Queue #</SortButton>
                   <SortButton active={sortBy === 'time'} onClick={() => setSortBy('time')}>Time</SortButton>
                   <SortButton active={sortBy === 'name'} onClick={() => setSortBy('name')}>Name</SortButton>
@@ -324,9 +324,9 @@ const OPDConsultationPage = () => {
           {/* Error State */}
           {error && (
             <Alert status="error" borderRadius="8px" bg="#fff5f5" border="1px solid #fed7d7">
-              <AlertIcon color="#dc2626" />
-              <Text fontSize="12.5px" color="#5f6b7a">{error}</Text>
-              <Button ml="auto" size="sm" h="28px" px="12px" variant="outline" borderColor="#dc2626" color="#dc2626" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#fef2f2" }} onClick={refreshData}>Retry</Button>
+              <AlertIcon color="#B91C1C" />
+              <Text fontSize="14px" color="var(--hx-ink-2)">{error}</Text>
+              <Button ml="auto" size="sm" h="28px" px="12px" variant="outline" borderColor="var(--hx-danger)" color="var(--hx-danger)" borderRadius="6px" fontSize="13px" fontWeight="500" _hover={{ bg: "var(--hx-danger-soft)" }} onClick={refreshData}>Retry</Button>
             </Alert>
           )}
 
@@ -366,14 +366,14 @@ const OPDConsultationPage = () => {
               <Text fontSize="13px" fontWeight="500" color="#5f6b7a" mb="4px">
                 {searchTerm ? 'No patients match your search' : 'No patients in queue'}
               </Text>
-              <Text fontSize="11px" color="#b0b8c4" maxW="300px" textAlign="center">
+              <Text fontSize="13px" color="var(--hx-placeholder)" maxW="300px" textAlign="center">
                 {searchTerm
                   ? `No results for "${searchTerm}". Try a different name, UMR, or Visit ID.`
                   : 'Patients assigned to you will appear here once they are checked in.'
                 }
               </Text>
               {searchTerm && (
-                <Button mt="16px" size="sm" h="32px" px="14px" variant="outline" borderColor="#111111" color="#111111" borderRadius="6px" fontSize="12px" fontWeight="500" _hover={{ bg: "#f5f7fa" }} onClick={() => setSearchTerm('')}>
+                <Button mt="16px" size="sm" h="32px" px="14px" variant="outline" borderColor="var(--hx-accent)" color="var(--hx-ink)" borderRadius="6px" fontSize="13px" fontWeight="500" _hover={{ bg: "var(--hx-surface-2)" }} onClick={() => setSearchTerm('')}>
                   Clear Search
                 </Button>
               )}
@@ -389,8 +389,8 @@ const OPDConsultationPage = () => {
 const MiniStat = ({ icon, label, value, color }) => (
   <HStack spacing="8px" bg="white" px="12px" py="8px" borderRadius="6px" border="1px solid #EFEFEF" flexShrink="0">
     <Icon as={icon} size={12} color={color} />
-    <Text fontSize="10px" color="#969696" fontWeight="600" textTransform="uppercase">{label}</Text>
-    <Text fontSize="12px" color={color} fontWeight="700">{value}</Text>
+    <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">{label}</Text>
+    <Text fontSize="13px" color={color} fontWeight="700">{value}</Text>
   </HStack>
 );
 
@@ -406,7 +406,7 @@ const SortButton = ({ children, active, onClick }) => (
     borderColor={active ? '#111111' : '#EFEFEF'}
     borderRadius="6px"
     fontWeight="500"
-    fontSize="11px"
+    fontSize="13px"
     _hover={active ? { bg: '#262629' } : { bg: '#f8f9fb' }}
     onClick={onClick}
   >
@@ -451,12 +451,12 @@ const VisitCard = ({ item, index }) => {
               flexShrink="0"
               minW="44px"
             >
-              <Text fontSize="11px" fontWeight="700" letterSpacing="0.02em">
+              <Text fontSize="13px" fontWeight="700">
                 D-{String(item.doctor_queue_no).padStart(2, '0')}
               </Text>
             </Flex>
           ) : (
-            <Text fontSize="11px" fontWeight="600" color="#b0b8c4" w="28px" flexShrink="0">#{index + 1}</Text>
+            <Text fontSize="13px" fontWeight="600" color="var(--hx-placeholder)" w="28px" flexShrink="0">#{index + 1}</Text>
           )}
           
           <Avatar
@@ -465,13 +465,13 @@ const VisitCard = ({ item, index }) => {
             color="white"
             size="sm"
             fontWeight="700"
-            fontSize="12px"
+            fontSize="13px"
             flexShrink="0"
           />
 
           <Box flex="1" minW={0}>
             <Flex align="center" gap="8px" mb="4px" flexWrap="wrap">
-              <Text fontSize="12.5px" fontWeight="600" color="#161616" noOfLines={1}>
+              <Text fontSize="14px" fontWeight="600" color="var(--hx-ink)" noOfLines={1}>
                 {patientName}
               </Text>
               <Flex 
@@ -481,7 +481,7 @@ const VisitCard = ({ item, index }) => {
                 py="2px" 
                 align="center"
               >
-                <Text fontSize="10px" fontWeight="600" color={item.visit_type === 'new' ? '#111111' : '#4A3FD1'}>
+                <Text fontSize="13px" fontWeight="600" color={item.visit_type === 'new' ? 'var(--hx-ink)' : 'var(--hx-accent-ink)'}>
                   {item.visit_type?.toUpperCase() || 'NEW'}
                 </Text>
               </Flex>
@@ -492,7 +492,7 @@ const VisitCard = ({ item, index }) => {
                 py="2px" 
                 align="center"
               >
-                <Text fontSize="10px" fontWeight="600" color="#166534">
+                <Text fontSize="13px" fontWeight="600" color="var(--hxp-green-ink)">
                   UMR: {item.umr_no || 'N/A'}
                 </Text>
               </Flex>
@@ -504,14 +504,14 @@ const VisitCard = ({ item, index }) => {
                   py="2px"
                   align="center"
                 >
-                  <Text fontSize="10px" fontWeight="600" color={item.flow_mode === 'direct_to_doctor' ? '#4A3FD1' : '#166534'}>
+                  <Text fontSize="13px" fontWeight="600" color={item.flow_mode === 'direct_to_doctor' ? 'var(--hx-accent-ink)' : 'var(--hxp-green-ink)'}>
                     {item.flow_mode === 'direct_to_doctor' ? 'Direct to Doctor' : 'Nurse Triage Done'}
                   </Text>
                 </Flex>
               )}
             </Flex>
 
-            <HStack spacing="6px" fontSize="11px" color="#969696" flexWrap="wrap">
+            <HStack spacing="6px" fontSize="13px" color="var(--hx-muted)" flexWrap="wrap">
               <Text fontWeight="500">ID: {item.visit_id}</Text>
               <Text color="#d0d5dd">•</Text>
               <Text>{item.age || '—'} yrs, {item.gender || '—'}</Text>
@@ -519,8 +519,8 @@ const VisitCard = ({ item, index }) => {
               <Text>{item.department_name || 'General'}</Text>
             </HStack>
 
-            <Text fontSize="11.5px" color="#5f6b7a" mt="6px" noOfLines={1}>
-              <Text as="span" fontWeight="600" color="#969696">CC: </Text>
+            <Text fontSize="13px" color="var(--hx-ink-2)" mt="6px" noOfLines={1}>
+              <Text as="span" fontWeight="600" color="#6B6B75">CC: </Text>
               {item.cheif_complaint || 'No complaint recorded'}
             </Text>
           </Box>
@@ -529,14 +529,14 @@ const VisitCard = ({ item, index }) => {
           <VStack spacing="4px" align="flex-end" flexShrink="0">
             <HStack spacing="4px">
               <Icon as={FiClock} size={10} color="#b0b8c4" />
-              <Text fontSize="11px" color="#969696" fontWeight="500" whiteSpace="nowrap">
+              <Text fontSize="13px" color="var(--hx-muted)" fontWeight="500" whiteSpace="nowrap">
                 {formatTime(item.created_at)}
               </Text>
             </HStack>
             {hasNotes && (
               <HStack spacing="4px">
                 <Icon as={FaNotesMedical} size={10} color="#111111" />
-                <Text fontSize="10px" color="#111111" fontWeight="600">
+                <Text fontSize="13px" color="var(--hx-ink)" fontWeight="600">
                   {item.nurse_notes.length} Note{item.nurse_notes.length > 1 ? 's' : ''}
                 </Text>
               </HStack>
@@ -571,15 +571,15 @@ const VisitCard = ({ item, index }) => {
 
               {item.pre_diagnosis && (
                 <Box mb="12px">
-                  <Text fontSize="10px" color="#969696" textTransform="uppercase" letterSpacing="0.06em" mb="4px" fontWeight="600">Pre-Diagnosis</Text>
-                  <Text fontSize="12px" color="#161616" bg="white" p="8px" borderRadius="6px" border="1px solid #EFEFEF">{item.pre_diagnosis}</Text>
+                  <Text fontSize="13px" color="var(--hx-muted)" mb="4px" fontWeight="600">Pre-Diagnosis</Text>
+                  <Text fontSize="13px" color="var(--hx-ink)" bg="white" p="8px" borderRadius="6px" border="1px solid var(--hx-line-soft)">{item.pre_diagnosis}</Text>
                 </Box>
               )}
 
               {item.diagnosis && (
                 <Box mb="12px">
-                  <Text fontSize="10px" color="#969696" textTransform="uppercase" letterSpacing="0.06em" mb="4px" fontWeight="600">Diagnosis</Text>
-                  <Text fontSize="12px" color="#161616" bg="white" p="8px" borderRadius="6px" border="1px solid #EFEFEF">{item.diagnosis}</Text>
+                  <Text fontSize="13px" color="var(--hx-muted)" mb="4px" fontWeight="600">Diagnosis</Text>
+                  <Text fontSize="13px" color="var(--hx-ink)" bg="white" p="8px" borderRadius="6px" border="1px solid var(--hx-line-soft)">{item.diagnosis}</Text>
                 </Box>
               )}
 
@@ -593,14 +593,14 @@ const VisitCard = ({ item, index }) => {
                 >
                   <Flex align="center" gap="8px" mb="8px">
                     <Icon as={FaNotesMedical} size={12} color="#111111" />
-                    <Text fontSize="10px" fontWeight="600" color="#111111" textTransform="uppercase" letterSpacing="0.06em">
+                    <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                       Latest Nurse Note
                     </Text>
-                    <Text fontSize="10px" color="#b0b8c4" ml="auto">
+                    <Text fontSize="13px" color="var(--hx-placeholder)" ml="auto">
                       {formatDateTime(latestNote.timestamp)}
                     </Text>
                   </Flex>
-                  <Text fontSize="12px" color="#5f6b7a" lineHeight="1.4">
+                  <Text fontSize="13px" color="var(--hx-ink-2)" lineHeight="1.4">
                     {latestNote.text}
                   </Text>
                 </Box>
@@ -608,15 +608,15 @@ const VisitCard = ({ item, index }) => {
 
               {hasNotes && item.nurse_notes.length > 1 && (
                 <Box mb="16px">
-                  <Text fontSize="10px" color="#969696" textTransform="uppercase" letterSpacing="0.06em" mb="8px" fontWeight="600">
+                  <Text fontSize="13px" color="var(--hx-muted)" mb="8px" fontWeight="600">
                     Previous Notes ({item.nurse_notes.length - 1})
                   </Text>
                   <VStack align="stretch" spacing="8px" maxH="140px" overflowY="auto" pr="4px">
                     {item.nurse_notes.slice(0, -1).map((note, i) => (
                       <HStack key={i} spacing="8px" bg="white" p="8px" borderRadius="6px" border="1px solid #EFEFEF" align="start">
                         <Box w="4px" h="4px" borderRadius="50%" bg="#b0b8c4" flexShrink="0" mt="4px" />
-                        <Text fontSize="11.5px" color="#5f6b7a" flex="1" noOfLines={2}>{note.text}</Text>
-                        <Text fontSize="10px" color="#b0b8c4" flexShrink="0" whiteSpace="nowrap">
+                        <Text fontSize="13px" color="var(--hx-ink-2)" flex="1" noOfLines={2}>{note.text}</Text>
+                        <Text fontSize="13px" color="var(--hx-placeholder)" flexShrink="0" whiteSpace="nowrap">
                           {formatDateTime(note.timestamp)}
                         </Text>
                       </HStack>
@@ -634,7 +634,7 @@ const VisitCard = ({ item, index }) => {
                   borderColor="#EFEFEF"
                   color="#5f6b7a"
                   borderRadius="6px"
-                  fontSize="12px"
+                  fontSize="13px"
                   fontWeight="500"
                   _hover={{ bg: '#f8f9fb' }}
                   leftIcon={<Icon as={FiFileText} size={12} />}
@@ -649,7 +649,7 @@ const VisitCard = ({ item, index }) => {
                   bg="#111111"
                   color="white"
                   borderRadius="6px"
-                  fontSize="12px"
+                  fontSize="13px"
                   fontWeight="500"
                   _hover={{ bg: '#262629' }}
                   leftIcon={<Icon as={FaStethoscope} size={12} />}
@@ -669,10 +669,10 @@ const VisitCard = ({ item, index }) => {
 // --- Info Block ---
 const InfoBlock = ({ label, value }) => (
   <Box>
-    <Text fontSize="10px" color="#969696" fontWeight="600" textTransform="uppercase" letterSpacing="0.06em" mb="4px">
+    <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600" mb="4px">
       {label}
     </Text>
-    <Text fontSize="12px" color="#161616" fontWeight="500">
+    <Text fontSize="13px" color="var(--hx-ink)" fontWeight="500">
       {value}
     </Text>
   </Box>

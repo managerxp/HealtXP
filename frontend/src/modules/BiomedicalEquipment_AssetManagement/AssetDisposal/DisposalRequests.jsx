@@ -664,7 +664,7 @@ const DisposalRequests = () => {
                               <Text fontWeight="medium" fontSize="sm">
                                 {row.asset_code}
                               </Text>
-                              <Text fontSize="xs" color="gray.500" noOfLines={1}>
+                              <Text fontSize="sm" color="gray.500" noOfLines={1}>
                                 {row.asset_name}
                               </Text>
                             </VStack>
@@ -672,7 +672,7 @@ const DisposalRequests = () => {
                           <Td>
                             <VStack align="start" spacing={0}>
                               <Text fontSize="sm">{row.model || "-"}</Text>
-                              <Text fontSize="xs" color="gray.500">
+                              <Text fontSize="sm" color="gray.500">
                                 {row.serial_number || "No Serial"}
                               </Text>
                             </VStack>
@@ -693,7 +693,7 @@ const DisposalRequests = () => {
                             <Badge 
                               colorScheme={config.color || "gray"}
                               variant={config.variant || "subtle"}
-                              fontSize="xs"
+                              fontSize="sm"
                               px={3}
                               py={1}
                               borderRadius="full"
@@ -716,7 +716,7 @@ const DisposalRequests = () => {
                                 colorScheme="blue"
                                 borderRadius="lg"
                                 _hover={{
-                                  transform: "translateY(-1px)",
+                                  
                                   boxShadow: "sm",
                                 }}
                                 transition="all 0.2s"
@@ -885,7 +885,7 @@ const DisposalRequests = () => {
           size="xl" 
           scrollBehavior="inside"
         >
-          <ModalOverlay backdropFilter="blur(2px)" />
+          <ModalOverlay />
           <ModalContent borderRadius="xl" maxH="90vh">
             <ModalHeader borderBottom="1px" borderColor={borderColor}>
               <Flex align="center" gap={3}>
@@ -918,19 +918,19 @@ const DisposalRequests = () => {
                     </Heading>
                     <Grid templateColumns={{ base: "1fr", md: "repeat(2, 1fr)" }} gap={4}>
                       <GridItem>
-                        <Text fontSize="xs" color="gray.500" mb={1}>Asset Code</Text>
+                        <Text fontSize="sm" color="gray.500" mb={1}>Asset Code</Text>
                         <Text fontWeight="medium">{selectedRequest.asset_code}</Text>
                       </GridItem>
                       <GridItem>
-                        <Text fontSize="xs" color="gray.500" mb={1}>Asset Name</Text>
+                        <Text fontSize="sm" color="gray.500" mb={1}>Asset Name</Text>
                         <Text fontWeight="medium">{selectedRequest.asset_name}</Text>
                       </GridItem>
                       <GridItem>
-                        <Text fontSize="xs" color="gray.500" mb={1}>Model</Text>
+                        <Text fontSize="sm" color="gray.500" mb={1}>Model</Text>
                         <Text>{selectedRequest.model || "-"}</Text>
                       </GridItem>
                       <GridItem>
-                        <Text fontSize="xs" color="gray.500" mb={1}>Serial Number</Text>
+                        <Text fontSize="sm" color="gray.500" mb={1}>Serial Number</Text>
                         <Text>{selectedRequest.serial_number || "-"}</Text>
                       </GridItem>
                     </Grid>
@@ -948,7 +948,7 @@ const DisposalRequests = () => {
                         <Flex align="center" gap={2} mb={2}>
                           <Icon as={FaTags} color="blue.500" />
                           <VStack align="start" spacing={0}>
-                            <Text fontSize="xs" color="gray.500">Disposal Type</Text>
+                            <Text fontSize="sm" color="gray.500">Disposal Type</Text>
                             <Text fontWeight="medium">{selectedRequest.disposal_type}</Text>
                           </VStack>
                         </Flex>
@@ -957,7 +957,7 @@ const DisposalRequests = () => {
                         <Flex align="center" gap={2} mb={2}>
                           <Icon as={FaCalendarAlt} color="blue.500" />
                           <VStack align="start" spacing={0}>
-                            <Text fontSize="xs" color="gray.500">Requested On</Text>
+                            <Text fontSize="sm" color="gray.500">Requested On</Text>
                             <Text fontWeight="medium">
                               {formatDateOnly(selectedRequest.request_date)}
                             </Text>
@@ -968,7 +968,7 @@ const DisposalRequests = () => {
                         <Flex align="center" gap={2} mb={2}>
                           <Icon as={FaCalendarAlt} color="blue.500" />
                           <VStack align="start" spacing={0}>
-                            <Text fontSize="xs" color="gray.500">Proposed Disposal Date</Text>
+                            <Text fontSize="sm" color="gray.500">Proposed Disposal Date</Text>
                             <Text fontWeight="medium">
                               {formatDateOnly(selectedRequest.proposed_disposal_date)}
                             </Text>
@@ -979,7 +979,7 @@ const DisposalRequests = () => {
                         <Flex align="center" gap={2} mb={2}>
                           <Icon as={FaDollarSign} color="blue.500" />
                           <VStack align="start" spacing={0}>
-                            <Text fontSize="xs" color="gray.500">Scrap Value</Text>
+                            <Text fontSize="sm" color="gray.500">Scrap Value</Text>
                             <Text fontWeight="medium">₹{selectedRequest.scrap_value || "0.00"}</Text>
                           </VStack>
                         </Flex>
@@ -989,7 +989,7 @@ const DisposalRequests = () => {
                           <Flex align="center" gap={2} mb={2}>
                             <Icon as={FaCalendarAlt} color="blue.500" />
                             <VStack align="start" spacing={0}>
-                              <Text fontSize="xs" color="gray.500">Approval Date</Text>
+                              <Text fontSize="sm" color="gray.500">Approval Date</Text>
                               <Text fontWeight="medium">
                                 {formatDateOnly(selectedRequest.approval_date)}
                               </Text>

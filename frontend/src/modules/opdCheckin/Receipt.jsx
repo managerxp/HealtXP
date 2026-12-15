@@ -110,7 +110,7 @@ const OPDReceipt = ({ data, onClose }) => {
               </Text>
             ) : null}
             {queue_stage && (
-              <Text fontSize="xs" color="gray.500">
+              <Text fontSize="sm" color="gray.500">
                 Stage: {queue_stage === 'nurse_queue' ? 'Nurse Vitals & Exam' : 'Doctor Consultation'}
               </Text>
             )}
@@ -137,30 +137,30 @@ const OPDReceipt = ({ data, onClose }) => {
             <Box flex="1">
               <SimpleGrid columns={3} spacing={4} mb={2}>
                 <Box>
-                  <Text fontSize="xs" fontWeight="bold" color="gray.600">Name</Text>
+                  <Text fontSize="sm" fontWeight="bold" color="gray.600">Name</Text>
                   <Text fontSize="md" fontWeight="600">{patient_name || 'N/A'}</Text>
                 </Box>
                 <Box>
-                  <Text fontSize="xs" fontWeight="bold" color="gray.600">UMR No.</Text>
+                  <Text fontSize="sm" fontWeight="bold" color="gray.600">UMR No.</Text>
                   <Text fontSize="md" fontWeight="600">{umr_no || 'N/A'}</Text>
                 </Box>
                 <Box>
-                  <Text fontSize="xs" fontWeight="bold" color="gray.600">Visit ID</Text>
+                  <Text fontSize="sm" fontWeight="bold" color="gray.600">Visit ID</Text>
                   <Text fontSize="md" fontWeight="600">{visit_id || 'N/A'}</Text>
                 </Box>
               </SimpleGrid>
 
               <SimpleGrid columns={3} spacing={4}>
                 <Box>
-                  <Text fontSize="xs" fontWeight="bold" color="gray.600">Age</Text>
+                  <Text fontSize="sm" fontWeight="bold" color="gray.600">Age</Text>
                   <Text fontSize="md" fontWeight="600">{age || 'N/A'}</Text>
                 </Box>
                 <Box>
-                  <Text fontSize="xs" fontWeight="bold" color="gray.600">Gender</Text>
+                  <Text fontSize="sm" fontWeight="bold" color="gray.600">Gender</Text>
                   <Text fontSize="md" fontWeight="600">{gender || 'N/A'}</Text>
                 </Box>
                 <Box>
-                  <Text fontSize="xs" fontWeight="bold" color="gray.600">Department</Text>
+                  <Text fontSize="sm" fontWeight="bold" color="gray.600">Department</Text>
                   <Text fontSize="md" fontWeight="600">{department || 'N/A'}</Text>
                 </Box>
               </SimpleGrid>
@@ -175,7 +175,7 @@ const OPDReceipt = ({ data, onClose }) => {
                   level="H"
                   includeMargin={true}
                 />
-                <Text fontSize="xs" color="gray.500" mt={1}>
+                <Text fontSize="sm" color="gray.500" mt={1}>
                   {qr_code_value}
                 </Text>
               </Box>
@@ -192,11 +192,11 @@ const OPDReceipt = ({ data, onClose }) => {
 
         {/* Footer - Minimal with Sequence Number */}
         <Box mt={4} pt={2} borderTop="1px solid" borderColor="gray.300">
-          <Text fontSize="xs" textAlign="center" color="gray.500">
+          <Text fontSize="sm" textAlign="center" color="gray.500">
             This is a computer generated receipt. No signature required.
           </Text>
           {seq_number && (
-            <Text fontSize="xs" textAlign="center" color="gray.500" mt={1}>
+            <Text fontSize="sm" textAlign="center" color="gray.500" mt={1}>
               Sequence: {seq_number} | Visit: {visit_id}
             </Text>
           )}

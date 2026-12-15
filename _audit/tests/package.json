@@ -1,0 +1,7 @@
+{
+  "name": "healthxp-ui-checks",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test ui-flow.test.mjs" },
+  "devDependencies": { "playwright-core": "^1.66.0" }
+}

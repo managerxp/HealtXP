@@ -37,7 +37,7 @@ export function EmpContactInfo() {
 
   const inputStyle = {
     h: "34px",
-    fontSize: "12.5px",
+    fontSize: "14px",
     color: "#161616",
     borderColor: "#EFEFEF",
     borderRadius: "6px",
@@ -47,7 +47,7 @@ export function EmpContactInfo() {
   };
 
   const labelStyle = {
-    fontSize: "11.5px",
+    fontSize: "13px",
     fontWeight: "500",
     color: "#5f6b7a",
     mb: "4px",
@@ -72,7 +72,7 @@ export function EmpContactInfo() {
               placeholder="e.g. +91 98765 43210"
               {...inputStyle}
             />
-            <FormErrorMessage fontSize="11px">
+            <FormErrorMessage fontSize="13px">
               {errors.phoneNumber}
             </FormErrorMessage>
           </FormControl>
@@ -88,7 +88,7 @@ export function EmpContactInfo() {
               placeholder="e.g. employee@hospital.org"
               {...inputStyle}
             />
-            <FormErrorMessage fontSize="11px">
+            <FormErrorMessage fontSize="13px">
               {errors.emailId}
             </FormErrorMessage>
           </FormControl>
@@ -100,7 +100,7 @@ export function EmpContactInfo() {
               name="emergencyContactName"
               value={formData.emergencyContactName}
               onChange={handleInputChange}
-              placeholder="e.g. Jane Smith"
+              placeholder="e.g. Anita Varghese"
               {...inputStyle}
             />
           </FormControl>
@@ -116,7 +116,7 @@ export function EmpContactInfo() {
               placeholder="e.g. +91 98765 43211"
               {...inputStyle}
             />
-            <FormErrorMessage fontSize="11px">
+            <FormErrorMessage fontSize="13px">
               {errors.emergencyContactNo}
             </FormErrorMessage>
           </FormControl>
@@ -182,9 +182,9 @@ export function EmpContactInfo() {
           h="32px"
           px="14px"
           borderRadius="6px"
-          fontSize="12px"
+          fontSize="13px"
           fontWeight="500"
-          leftIcon={<FaArrowLeft fontSize="10px" />}
+          leftIcon={<FaArrowLeft fontSize="13px" />}
           _hover={{ bg: "#f5f7fa" }}
           transition="background 0.1s"
         >
@@ -192,7 +192,7 @@ export function EmpContactInfo() {
         </Button>
 
         {showGeneralError && (
-          <Text fontSize="11px" color="#dc2626" fontWeight="500">
+          <Text fontSize="13px" color="var(--hx-danger)" fontWeight="500">
             ⚠️ Please fill in all required contact fields
           </Text>
         )}
@@ -204,9 +204,9 @@ export function EmpContactInfo() {
           h="32px"
           px="16px"
           borderRadius="6px"
-          fontSize="12px"
+          fontSize="13px"
           fontWeight="500"
-          rightIcon={<FaArrowRight fontSize="10px" />}
+          rightIcon={<FaArrowRight fontSize="13px" />}
           _hover={{ bg: "#262629" }}
           _active={{ bg: "#111111" }}
           transition="background 0.1s"

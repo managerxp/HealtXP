@@ -1,0 +1,48 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: "Plus Jakarta Sans", sans-serif; background: #F5F7FA; color: #102A43; width: 1400px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 28px; }
+  .card { background: #fff; border: 1px solid #E3E8EF; border-radius: 18px; overflow: hidden; }
+  .lock { display: flex; align-items: center; gap: 16px; padding: 34px 30px; }
+  .wm { font-size: 36px; letter-spacing: -0.02em; font-weight: 600; } .wm b { font-weight: 800; color: #155EEF; }
+  .strip { display: grid; grid-template-columns: 1fr auto; align-items: center; background: #102A43; padding: 18px 30px; gap: 16px; }
+  .strip .lock { padding: 0; } .strip .wm { color: #fff; font-size: 26px; } .strip .wm b { color: #7FA8FF; }
+  .fav { display: flex; gap: 10px; align-items: center; }
+  .fav span { width: 40px; height: 40px; border-radius: 10px; background: #fff; display: grid; place-items: center; }
+  .tag { padding: 16px 30px 20px; font-size: 15px; color: #5B6B7C; line-height: 1.5; }
+  .tag strong { display: block; color: #102A43; font-size: 18px; margin-bottom: 2px; }
+</style></head><body>
+<div class="grid" id="g"></div>
+<script>
+const B = "#155EEF", T = "#12B8A6", N = "#102A43", W = "#FFFFFF";
+// rounded rect with per-corner radii
+const rr = (x, y, w, h, tl, tr, br, bl) => `M${x+tl} ${y}H${x+w-tr}A${tr} ${tr} 0 0 1 ${x+w} ${y+tr}V${y+h-br}A${br} ${br} 0 0 1 ${x+w-br} ${y+h}H${x+bl}A${bl} ${bl} 0 0 1 ${x} ${y+h-bl}V${y+tl}A${tl} ${tl} 0 0 1 ${x+tl} ${y}Z`;
+const plusHole = (cx, cy, arm, len) => { const a = arm/2, l = len/2; return `M${cx-a} ${cy-l}H${cx+a}V${cy-a}H${cx+l}V${cy+a}H${cx+a}V${cy+l}H${cx-a}V${cy+a}H${cx-l}V${cy-a}H${cx-a}Z`; };
+
+const marks = [
+  { name: "Care quadrants", text: "Four leaf-shaped quarters form a circle; the channels between them make the cross. One quarter in teal: the patient at the centre of care.",
+    svg: (c) => `<path fill="${c.a}" d="${rr(4,4,26,26,26,3,9,3)}"/><path fill="${c.b}" d="${rr(34,4,26,26,3,26,3,9)}"/><path fill="${c.a}" d="${rr(34,34,26,26,9,3,26,3)}"/><path fill="${c.a}" d="${rr(4,34,26,26,3,9,3,26)}"/>` },
+  { name: "Trust shield", text: "A shield with a cross cut through it and a teal core: patient data kept safe, care at the centre. Feels enterprise and secure.",
+    svg: (c) => `<path fill="${c.a}" fill-rule="evenodd" d="M32 3L55 10.5V29C55 44.5 45.5 55 32 61C18.5 55 9 44.5 9 29V10.5Z ${plusHole(32,30,9,30)}"/><rect x="27.5" y="25.5" width="9" height="9" fill="${c.b}"/>` },
+  { name: "Connected nodes", text: "A cross built as a network: four departments linked to one central record. Healthcare and connected systems in one shape.",
+    svg: (c) => `<g fill="${c.a}"><rect x="29" y="10" width="6" height="44"/><rect x="10" y="29" width="44" height="6"/><circle cx="32" cy="8" r="6.5"/><circle cx="32" cy="56" r="6.5"/><circle cx="8" cy="32" r="6.5"/><circle cx="56" cy="32" r="6.5"/></g><circle cx="32" cy="32" r="10" fill="${c.b}"/><circle cx="32" cy="32" r="4" fill="${c.bg}"/>` },
+  { name: "Continuous care", text: "Two arcs circle a solid cross: care that keeps going, from admission to discharge, around one patient.",
+    svg: (c) => `<path d="M45.5 8.6A27 27 0 1 1 18.5 8.6" fill="none" stroke="${c.a}" stroke-width="6" stroke-linecap="round"/><path d="M26.4 5.6A27 27 0 0 1 37.6 5.6" fill="none" stroke="${c.b}" stroke-width="6" stroke-linecap="round"/><path fill="${c.a}" d="${plusHole(32,33,10,26)}"/>` },
+  { name: "Capsule cross", text: "Two capsules cross to form the plus, overlapping in navy: medicine and technology meeting. Soft, friendly, still serious.",
+    svg: (c) => `<rect x="22.5" y="3" width="19" height="58" rx="9.5" fill="${c.a}"/><rect x="3" y="22.5" width="58" height="19" rx="9.5" fill="${c.b}"/><rect x="22.5" y="22.5" width="19" height="19" fill="${c.o}"/>` },
+  { name: "Hex framework", text: "A hexagon, the shape of structure and systems, with a cross cut through it and one teal facet. Built for infrastructure.",
+    svg: (c) => `<path fill="${c.a}" fill-rule="evenodd" d="M32 3L57.1 17.5V46.5L32 61L6.9 46.5V17.5Z ${plusHole(32,32,9,30)}"/><path fill="${c.b}" d="M32 3L57.1 17.5L45.6 24.1L32 16.3Z" transform="translate(0 0)"/>` },
+];
+const full = { a: B, b: T, o: N, bg: W }, onDark = { a: "#4D86FF", b: "#3DD6C4", o: W, bg: N }, mono = { a: N, b: N, o: W, bg: W };
+const svg = (m, c, s) => `<svg width="${s}" height="${s}" viewBox="0 0 64 64">${m.svg(c)}</svg>`;
+document.getElementById("g").innerHTML = marks.map((m, i) => `
+  <div class="card">
+    <div class="lock">${svg(m, full, 58)}<div class="wm">Health<b>XP</b></div></div>
+    <div class="strip"><div class="lock">${svg(m, onDark, 40)}<div class="wm">Health<b>XP</b></div></div>
+      <div class="fav"><span>${svg(m, full, 22)}</span><span>${svg(m, mono, 22)}</span></div></div>
+    <div class="tag"><strong>${i + 9}. ${m.name}</strong>${m.text}</div>
+  </div>`).join("");
+</script>
+</body></html>

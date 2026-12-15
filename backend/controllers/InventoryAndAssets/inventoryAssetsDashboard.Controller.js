@@ -359,7 +359,7 @@ export const getRecentMovementsFeed = async (req, res) => {
         m.movement_type,
         m.reason,
         (b.bed_id IS NOT NULL) AS is_bed,
-        COALESCE(m.moved_on, NOW()) AS created_at,
+        COALESCE(m.created_at, NOW()) AS created_at,
         a.asset_code,
         a.serial_number,
         im.item_name,
@@ -374,8 +374,8 @@ export const getRecentMovementsFeed = async (req, res) => {
         b.bed_number,
         TRIM(CONCAT(COALESCE(e.first_name, ''), ' ', COALESCE(e.last_name, ''))) AS moved_by_name
       FROM asset_movement m
-      LEFT JOIN assets a ON a.asset_id = m.asset_id
-      LEFT JOIN item_master im ON im.item_id = a.item_id
+      LEFT JOIN asset_master a ON a.asset_id = m.asset_id
+      LEFT JOIN items_master im ON im.item_id = a.asset_item_id
       LEFT JOIN buildings fb ON fb.building_id = m.from_building_id
       LEFT JOIN rooms fr ON fr.room_id = m.from_room_id
       LEFT JOIN buildings tb ON tb.building_id = m.to_building_id
@@ -385,7 +385,7 @@ export const getRecentMovementsFeed = async (req, res) => {
       LEFT JOIN beds b ON (b.asset_id = m.asset_id AND (b.asset_location_id = m.to_location_id OR b.asset_location_id = m.from_location_id))
       LEFT JOIN employees e ON e.employee_id = m.moved_by
       WHERE (m.hospital_id = $1 OR (m.hospital_id IS NULL AND a.hospital_id = $1))
-      ORDER BY COALESCE(m.moved_on, NOW()) DESC, m.movement_id DESC
+      ORDER BY COALESCE(m.created_at, NOW()) DESC, m.movement_id DESC
       LIMIT $2;
     `;
     const result = await pool.query(query, [parsedHospitalId, limit]);

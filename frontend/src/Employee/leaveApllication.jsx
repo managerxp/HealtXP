@@ -450,7 +450,7 @@ const EmployeeLeaves = () => {
                         name="start_date"
                         value={formData.start_date}
                         onChange={handleInputChange}
-                        min={new Date().toISOString().split("T")[0]}
+                        min={new Date().toLocaleDateString("en-CA")}
                       />
                     </FormControl>
 
@@ -463,7 +463,7 @@ const EmployeeLeaves = () => {
                         onChange={handleInputChange}
                         min={
                           formData.start_date ||
-                          new Date().toISOString().split("T")[0]
+                          new Date().toLocaleDateString("en-CA")
                         }
                       />
                     </FormControl>

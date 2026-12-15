@@ -208,7 +208,7 @@ import PreviousWorkLocations from "../../components/PreviousWorkLocations/Previo
 //                   value={form.code}
 //                   onChange={(e) => set("code", e.target.value.toUpperCase())}
 //                 />
-//                 <Text fontSize="xs" color="gray.400" mt={1}>
+//                 <Text fontSize="sm" color="gray.400" mt={1}>
 //                   Optional short identifier used in reports
 //                 </Text>
 //               </FormControl>
@@ -224,7 +224,7 @@ import PreviousWorkLocations from "../../components/PreviousWorkLocations/Previo
 //                   <Text fontSize="sm" fontWeight="medium">
 //                     Active
 //                   </Text>
-//                   <Text fontSize="xs" color="gray.500">
+//                   <Text fontSize="sm" color="gray.500">
 //                     Inactive departments won't appear in dropdowns
 //                   </Text>
 //                 </Box>
@@ -355,7 +355,7 @@ function InstrumentTab() {
           borderRadius="full"
           px={3}
         >
-          {r.is_set ? "📦 Set / Tray" : "🔧 Single"}
+          {r.is_set ? "Set / Tray" : "Single"}
         </Badge>
       ),
     },
@@ -442,17 +442,17 @@ function InstrumentTab() {
       <Flex gap={4} mb={4} flexWrap="wrap">
         <HStack spacing={2}>
           <Badge colorScheme="blue" borderRadius="full" px={2}>
-            🔧 Single
+            Single
           </Badge>
-          <Text fontSize="xs" color="gray.500">
+          <Text fontSize="sm" color="gray.500">
             One instrument (forceps, scalpel, etc.)
           </Text>
         </HStack>
         <HStack spacing={2}>
           <Badge colorScheme="purple" borderRadius="full" px={2}>
-            📦 Set / Tray
+            Set / Tray
           </Badge>
-          <Text fontSize="xs" color="gray.500">
+          <Text fontSize="sm" color="gray.500">
             Multiple instruments packed together as one unit
           </Text>
         </HStack>
@@ -513,11 +513,11 @@ function InstrumentTab() {
                     <HStack mb={1}>
                       <Text fontWeight="bold" fontSize="sm">
                         {form.is_set
-                          ? "📦 This is a Set / Tray"
-                          : "🔧 This is a Single Instrument"}
+                          ? "This is a Set / Tray"
+                          : "This is a Single Instrument"}
                       </Text>
                     </HStack>
-                    <Text fontSize="xs" color="gray.500">
+                    <Text fontSize="sm" color="gray.500">
                       {form.is_set
                         ? "A set contains multiple instruments packed together (e.g. Minor OT Tray = 14 pieces)"
                         : "A single instrument is tracked individually (e.g. one forceps)"}
@@ -592,14 +592,14 @@ function InstrumentTab() {
                       borderColor="purple.100"
                     >
                       <Text
-                        fontSize="xs"
+                        fontSize="sm"
                         color="purple.700"
                         fontWeight="bold"
                         mb={1}
                       >
-                        💡 What does this mean?
+                        What does this mean?
                       </Text>
-                      <Text fontSize="xs" color="gray.600">
+                      <Text fontSize="sm" color="gray.600">
                         "{form.name || "This set"}" will be expected to contain{" "}
                         <Text as="span" fontWeight="bold" color="purple.600">
                           {form.set_composition_count} individual instruments
@@ -617,9 +617,9 @@ function InstrumentTab() {
 
                     {/* Example reference */}
                     <Box mt={2} p={2} bg="purple.100" borderRadius="md">
-                      <Text fontSize="xs" color="purple.700">
-                        📌 Examples: Minor OT Tray = 14 pcs · Major OT Tray = 32
-                        pcs · Suture Set = 8 pcs · Laparoscopy Set = 20 pcs
+                      <Text fontSize="sm" color="purple.700">
+                        Examples: Minor OT Tray = 14 pcs, Major OT Tray = 32
+                        pcs, Suture Set = 8 pcs, Laparoscopy Set = 20 pcs
                       </Text>
                     </Box>
                   </FormControl>
@@ -668,9 +668,9 @@ function InstrumentTab() {
                   </NumberInputStepper>
                 </NumberInput>
 
-                <Text fontSize="xs" color="gray.400" mt={1}>
-                  Typical: Metal instruments = 180 days · Optics/Endoscopes = 60
-                  days · Heat-sensitive = 90 days
+                <Text fontSize="sm" color="gray.400" mt={1}>
+                  Typical: Metal instruments = 180 days, Optics/Endoscopes = 60
+                  days, Heat-sensitive = 90 days
                 </Text>
               </FormControl>
 
@@ -686,7 +686,7 @@ function InstrumentTab() {
                   <Text fontSize="sm" fontWeight="medium">
                     Active
                   </Text>
-                  <Text fontSize="xs" color="gray.500">
+                  <Text fontSize="sm" color="gray.500">
                     Inactive items won't appear in Phase 1 collection
                   </Text>
                 </Box>
@@ -943,10 +943,10 @@ function SterilizerTab() {
             <Text fontSize="lg" mb={1}>
               {m.icon}
             </Text>
-            <Text fontSize="xs" fontWeight="bold" color="gray.700">
+            <Text fontSize="sm" fontWeight="bold" color="gray.700">
               {m.value}
             </Text>
-            <Text fontSize="xs" color="gray.500" mt={1}>
+            <Text fontSize="sm" color="gray.500" mt={1}>
               {m.desc}
             </Text>
           </Box>
@@ -1012,7 +1012,7 @@ function SterilizerTab() {
                       <Text fontSize="sm" fontWeight="bold">
                         {m.label}
                       </Text>
-                      <Text fontSize="xs" color="gray.500" mt={1}>
+                      <Text fontSize="sm" color="gray.500" mt={1}>
                         {m.desc}
                       </Text>
                     </Box>
@@ -1065,7 +1065,7 @@ function SterilizerTab() {
                   <Text fontSize="sm" fontWeight="medium">
                     Active
                   </Text>
-                  <Text fontSize="xs" color="gray.500">
+                  <Text fontSize="sm" color="gray.500">
                     Inactive sterilizers won't appear in Phase 3
                   </Text>
                 </Box>
@@ -1172,7 +1172,7 @@ export default function MasterData() {
       <Tabs colorScheme="medical" variant="enclosed">
         <TabList mb={5}>
           {/* <Tab fontWeight="semibold">🏢 Departments</Tab> */}
-          <Tab fontWeight="semibold">🔧 Instruments & Sets</Tab>
+          <Tab fontWeight="semibold">Instruments & Sets</Tab>
           <Tab fontWeight="semibold">♨️ Sterilizers</Tab>
         </TabList>
         <TabPanels>

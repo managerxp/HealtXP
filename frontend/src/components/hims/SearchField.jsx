@@ -11,7 +11,7 @@ export default function SearchField({
 }) {
   return (
     <label className="hxp-search-box" style={{ width, ...style }}>
-      <Search size={17} color="#969696" strokeWidth={2} style={{ flexShrink: 0 }} />
+      <Search size={17} color="#6B6B75" strokeWidth={2} style={{ flexShrink: 0 }} />
       <input
         type="search"
         className="hxp-search-bare"

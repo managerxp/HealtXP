@@ -160,7 +160,7 @@ const HouseKeepingAllocation = () => {
             id: assignments.length + 1,
             staff: selectedStaff,
             ward: wards.find(w => w.id === selectedWard),
-            date: new Date().toISOString().split('T')[0],
+            date: new Date().toLocaleDateString("en-CA"),
             shift: 'General'
         };
 

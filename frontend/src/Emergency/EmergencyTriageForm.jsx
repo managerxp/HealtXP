@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../utils/apiOrigin';
 import React, { useState, useEffect } from 'react';
 import {
   Box,
@@ -263,7 +264,7 @@ const EmergencyTriageForm = () => {
 
   const fetchDepartments = async () => {
     try {
-      const response = await fetch('http://localhost:6100/api/departments');
+      const response = await fetch(`${API_ORIGIN}/api/departments`);
       if (response.ok) {
         const data = await response.json();
         if (data.departments) {
@@ -277,7 +278,7 @@ const EmergencyTriageForm = () => {
 
   const fetchDoctorsByDepartment = async (department) => {
     try {
-      const response = await fetch('http://localhost:6100/api/employees/doctors/all');
+      const response = await fetch(`${API_ORIGIN}/api/employees/doctors/all`);
       if (response.ok) {
         const data = await response.json();
         if (data.doctors) {
@@ -508,7 +509,7 @@ const EmergencyTriageForm = () => {
     console.log('Submitting data:', cleanedData);
     
     try {
-      const response = await fetch('http://localhost:6100/api/emergency-triage/create', {
+      const response = await fetch(`${API_ORIGIN}/api/emergency-triage/create`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -1034,7 +1035,7 @@ const EmergencyTriageForm = () => {
                           <Text fontSize="sm" color="gray.700">
                             {getSeverityDescription(formData.nursing_notes?.severity_level)}
                           </Text>
-                          <Text fontSize="xs" color="gray.500" mt={1}>
+                          <Text fontSize="sm" color="gray.500" mt={1}>
                             Response Time: {esiLevels.find(l => l.level === formData.nursing_notes?.severity_level)?.time}
                           </Text>
                         </Box>
@@ -1050,12 +1051,12 @@ const EmergencyTriageForm = () => {
                         <SimpleGrid columns={5} spacing={2}>
                           {esiLevels.map(level => (
                             <Box key={level.level} textAlign="center" p={3} bg={`${level.color}.50`} borderRadius="md" border="1px solid" borderColor={`${level.color}.200`}>
-                              <Badge colorScheme={level.color} mb={2} fontSize="xs" px={2} py={1}>
+                              <Badge colorScheme={level.color} mb={2} fontSize="sm" px={2} py={1}>
                                 {level.level}
                               </Badge>
                               <Text fontSize="sm" fontWeight="600" color="gray.800" mb={1}>{level.name}</Text>
-                              <Text fontSize="xs" color="gray.600" noOfLines={2}>{level.description}</Text>
-                              <Text fontSize="xs" color="gray.700" fontWeight="500" mt={1}>{level.time}</Text>
+                              <Text fontSize="sm" color="gray.600" noOfLines={2}>{level.description}</Text>
+                              <Text fontSize="sm" color="gray.700" fontWeight="500" mt={1}>{level.time}</Text>
                             </Box>
                           ))}
                         </SimpleGrid>
@@ -1143,7 +1144,7 @@ const EmergencyTriageForm = () => {
                                       <Box>
                                         <Text fontWeight="500">{doctor.doctor_name}</Text>
                                         <Text fontSize="sm" color="gray.600">
-                                          {doctor.department} • {doctor.specialization}
+                                          {doctor.department}, {doctor.specialization}
                                         </Text>
                                       </Box>
                                       {viewMode === 'create' && (
@@ -1179,7 +1180,7 @@ const EmergencyTriageForm = () => {
                                     <>
                                       <Text fontWeight="500">{item.doctor_name}</Text>
                                       <Text fontSize="sm" color="gray.600">
-                                        {item.department} • Employee ID: {item.emp_id || 'N/A'}
+                                        {item.department}, Employee ID: {item.emp_id || 'N/A'}
                                       </Text>
                                     </>
                                   ) : (
@@ -1190,8 +1191,8 @@ const EmergencyTriageForm = () => {
                                       </Text>
                                     </>
                                   )}
-                                  <Text fontSize="xs" color="gray.500" mt={1}>
-                                    Priority: {item.priority} • Notes: {item.notes || 'None'}
+                                  <Text fontSize="sm" color="gray.500" mt={1}>
+                                    Priority: {item.priority}, Notes: {item.notes || 'None'}
                                   </Text>
                                 </Box>
                               </CardBody>

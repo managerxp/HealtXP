@@ -21,7 +21,7 @@ export const myTheme = createTheme({
     },
     text: {
       primary: "#161616",
-      secondary: "#969696",
+      secondary: "#6B6B75",
     },
     divider: "#E5E5E5",
   },

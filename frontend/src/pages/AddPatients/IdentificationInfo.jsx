@@ -110,7 +110,7 @@ function IdentificationInfo() {
   };
 
   const labelStyle = {
-    fontSize: "12px",
+    fontSize: "13px",
     fontWeight: "500",
     color: "#5f6b7a",
     mb: "4px",
@@ -131,7 +131,7 @@ function IdentificationInfo() {
 
         <SimpleGrid columns={{ base: 1, md: 2, xl: 3 }} spacing="14px">
           {/* Government ID */}
-          <FormControl isInvalid={!!errors.GovernmentID} isRequired>
+          <FormControl isInvalid={!!errors.GovernmentID}>
             <FormLabel sx={labelStyle}>
               Government ID (Aadhaar / National ID)
             </FormLabel>
@@ -142,7 +142,7 @@ function IdentificationInfo() {
               placeholder="e.g. 12-digit Aadhaar / Unique ID"
               {...inputStyle}
             />
-            <FormErrorMessage fontSize="11px">
+            <FormErrorMessage fontSize="13px">
               {errors.GovernmentID}
             </FormErrorMessage>
           </FormControl>
@@ -200,7 +200,7 @@ function IdentificationInfo() {
               <Text fontSize="13px" fontWeight="600" color="#161616">
                 Government Health Scheme
               </Text>
-              <Text fontSize="11px" color="#7f8c9b">
+              <Text fontSize="13px" color="var(--hx-muted)">
                 Is this patient eligible for government or subsidized healthcare schemes (e.g. PMJAY, CGHS)?
               </Text>
             </Box>
@@ -227,10 +227,10 @@ function IdentificationInfo() {
           >
             <HStack spacing={6}>
               <Radio value="no" colorScheme="blue" size="sm">
-                <Text fontSize="12px" color="#161616">No Scheme</Text>
+                <Text fontSize="13px" color="var(--hx-ink)">No Scheme</Text>
               </Radio>
               <Radio value="yes" colorScheme="blue" size="sm">
-                <Text fontSize="12px" color="#161616">Yes, Has Health Scheme</Text>
+                <Text fontSize="13px" color="var(--hx-ink)">Yes, Has Health Scheme</Text>
               </Radio>
             </HStack>
           </RadioGroup>
@@ -248,10 +248,10 @@ function IdentificationInfo() {
               <HStack spacing="8px">
                 <Icon as={FaCheckCircle} color="#27ae60" fontSize="14px" />
                 <Box>
-                  <Text fontSize="12px" fontWeight="600" color="#161616">
+                  <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">
                     {formData.scheme_id?.label || "Scheme Linked"}
                   </Text>
-                  <Text fontSize="11px" color="#7f8c9b">
+                  <Text fontSize="13px" color="var(--hx-muted)">
                     Validity: {formData.valid_from || "—"} to {formData.valid_to || "—"}
                   </Text>
                 </Box>
@@ -287,9 +287,9 @@ function IdentificationInfo() {
           h="32px"
           px="14px"
           borderRadius="6px"
-          fontSize="12px"
+          fontSize="13px"
           fontWeight="500"
-          leftIcon={<FaArrowLeft fontSize="10px" />}
+          leftIcon={<FaArrowLeft fontSize="13px" />}
           _hover={{ bg: "#f5f7fa" }}
           transition="background 0.1s"
         >
@@ -297,7 +297,7 @@ function IdentificationInfo() {
         </Button>
 
         {showGeneralError && (
-          <Text fontSize="11px" color="#dc2626" fontWeight="500">
+          <Text fontSize="13px" color="var(--hx-danger)" fontWeight="500">
             ⚠️ Please fill in all required identification fields
           </Text>
         )}
@@ -309,9 +309,9 @@ function IdentificationInfo() {
           h="32px"
           px="16px"
           borderRadius="6px"
-          fontSize="12px"
+          fontSize="13px"
           fontWeight="500"
-          rightIcon={<FaArrowRight fontSize="10px" />}
+          rightIcon={<FaArrowRight fontSize="13px" />}
           _hover={{ bg: "#262629" }}
           _active={{ bg: "#111111" }}
           transition="background 0.1s"
@@ -335,7 +335,7 @@ function IdentificationInfo() {
       >
         <ModalOverlay bg="blackAlpha.200" />
         <ModalContent
-          borderRadius="10px"
+          borderRadius="8px"
           boxShadow="0 8px 32px rgba(0,0,0,0.12)"
           border="1px solid #e8ecf1"
         >
@@ -371,14 +371,14 @@ function IdentificationInfo() {
                     }),
                     menu: (base) => ({
                       ...base,
-                      fontSize: "12px",
+                      fontSize: "13px",
                       zIndex: 9999,
                     }),
                   }}
                 />
               </FormControl>
 
-              <Grid templateColumns="1fr 1fr" gap="10px">
+              <Grid templateColumns={{ base: "1fr", md: "1fr 1fr" }} gap="10px">
                 <FormControl isRequired>
                   <FormLabel sx={labelStyle}>Valid From</FormLabel>
                   <Input
@@ -445,7 +445,7 @@ function IdentificationInfo() {
                   {...inputStyle}
                 />
                 {scheme_Document && (
-                  <Text fontSize="11px" color="#27ae60" mt="4px" fontWeight="500">
+                  <Text fontSize="13px" color="var(--hxp-green-ink)" mt="4px" fontWeight="500">
                     ✓ Attached: {scheme_Document.name}
                   </Text>
                 )}
@@ -464,7 +464,7 @@ function IdentificationInfo() {
               size="sm"
               h="30px"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               fontWeight="500"
               mr={2}
               onClick={() => {
@@ -483,7 +483,7 @@ function IdentificationInfo() {
               size="sm"
               h="30px"
               borderRadius="6px"
-              fontSize="12px"
+              fontSize="13px"
               fontWeight="500"
               _hover={{ bg: "#262629" }}
               isDisabled={!formData.scheme_id}
