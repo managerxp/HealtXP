@@ -1,3 +1,4 @@
+import { useMode } from "./utils/appMode";
 import { lazy, Suspense } from "react";
 import {
   BrowserRouter as Router,
@@ -11,7 +12,9 @@ import theme from "./theme/theme";
 
 import Login from "./pages/Login";
 const LandingPage = lazy(() => import("./pages/LandingPage"));
-const Dashboard = lazy(() => import("./pages/Dashboard"));
+const FullDashboard = lazy(() => import("./pages/Dashboard"));
+const ClinicHome = lazy(() => import("./pages/ClinicHome"));
+const Dashboard = () => (useMode()[0] === "clinic" ? <ClinicHome /> : <FullDashboard />);
 import Layout from "./components/ui/Layout/Layout";
 import AdminLayout from "./components/ui/Layout/AdminLayout";
 import ProtectedRoute from "./components/ui/Auth/ProtectedRoute";

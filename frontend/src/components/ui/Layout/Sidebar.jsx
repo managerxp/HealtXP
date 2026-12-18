@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useAuth } from "../../../context/AuthContext";
 import WorkspaceShell from "./WorkspaceShell";
+import { clinicModules, useMode } from "../../../utils/appMode";
 
 const BaseUrl = import.meta.env.VITE_API_URL;
 
@@ -9,6 +10,7 @@ export default function HospitalWorkspace({ children }) {
   const { user, employeeId, isAuthenticated } = useAuth();
   const [accessibleTabCodes, setAccessibleTabCodes] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [mode] = useMode();
   const roleTokens = String(user?.role || "")
     .toLowerCase()
     .split(",")
@@ -470,7 +472,7 @@ export default function HospitalWorkspace({ children }) {
     }, []);
   };
 
-  const modules = filterItems(menuItems)
+  const allModules = filterItems(menuItems)
     .map(item => ({
       label: item.label,
       section: item.section,
@@ -478,6 +480,7 @@ export default function HospitalWorkspace({ children }) {
       items: item.children || [item],
     }))
     .filter(module => module.items.length > 0);
+  const modules = mode === "clinic" ? clinicModules(allModules) : allModules;
 
   return <WorkspaceShell modules={modules} home="/dashboard">{children}</WorkspaceShell>;
 }
