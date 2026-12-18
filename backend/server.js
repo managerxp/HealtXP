@@ -5,6 +5,7 @@ import dotenv from "dotenv";
 import path from "path";
 import session from "express-session";
 import { sendDueReminders } from "./services/appointmentNotify.js";
+import aiRouter from "./routes/ai.js";
 import cron from "node-cron";
 import passport from "./services/googleAuth.js";
 import { requireLogin } from "./middleware/authMiddleware.js";
@@ -704,6 +705,7 @@ app.use('/api/assets-inventory-dashboard', inventoryAssetsDashboardRouter);
 
 // Finance & Accounting Module
 app.use('/api/finance', accountingRouter);
+app.use('/api/ai', aiRouter);
 
 // Error handling middleware
 app.use((err, req, res, next) => {

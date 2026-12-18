@@ -1,5 +1,6 @@
 import { API_ORIGIN } from '../../utils/apiOrigin';
 import React, { useState, useEffect, useMemo } from 'react';
+import ExplainDraft from './ExplainDraft';
 import {
   Box,
   Container,
@@ -1581,6 +1582,7 @@ Note: Laboratory results should always be interpreted in the context of the pati
 
                               {isExpanded && (
                                 <>
+                                  <ExplainDraft resultId={result.result_id} />
                                   {result.qr_code_url && (
                                     <Box mt={2}>
                                       <Text fontSize="sm" fontWeight="semibold" mb={2} color="gray.700">
