@@ -9,6 +9,7 @@ const LABELS = {
   bill_receipt: ["Bill receipt", "A WhatsApp receipt with the amount and bill number after a payment."],
   missed_appointment: ["Missed appointment note", "A WhatsApp note to a patient who did not come to a booked appointment, asking them to book a new time."],
   discharge_ready: ["Discharge summary ready", "A WhatsApp note with the patient portal link after a discharge summary is saved."],
+  refill_reminder: ["Refill reminder", "A WhatsApp note a few days before a long course of medicine runs out."],
 };
 const RESULT = {
   sent: "Sent",
