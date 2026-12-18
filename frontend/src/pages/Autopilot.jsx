@@ -1,0 +1,118 @@
+import { useCallback, useEffect, useState } from "react";
+import { api } from "../utils/api";
+
+// Hospital admin: switch automatic jobs on or off, choose preview or live, and see what they did.
+const LABELS = {
+  all: ["Autopilot for this hospital", "The master switch. Nothing runs by itself while this is off."],
+  appointment_reminder: ["Appointment reminder", "A WhatsApp message to the patient about a day before their appointment."],
+};
+const RESULT = {
+  sent: "Sent",
+  would_send: "Would have sent (preview only)",
+  skipped: "Skipped: no WhatsApp consent or no number",
+  failed: "Failed, will try again",
+};
+const when = (d) => new Date(d).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+const th = { textAlign: "left", fontSize: 12, color: "var(--hx-ink-2)", fontWeight: 600, padding: "8px 10px", borderBottom: "1px solid #E4E4E8" };
+const td = { fontSize: 13, padding: "9px 10px", borderBottom: "1px solid #F0F0F3" };
+const card = { border: "1px solid #E4E4E8", borderRadius: 10, padding: "14px 16px", marginBottom: 12, background: "var(--hx-surface, #fff)" };
+
+function Setting({ item, onSave }) {
+  const [form, setForm] = useState(item);
+  const [saved, setSaved] = useState(false);
+  const set = (patch) => { setForm({ ...form, ...patch }); setSaved(false); };
+  const isAll = item.job === "all";
+  const [title, hint] = LABELS[item.job] ?? [item.job, ""];
+  return (
+    <div style={card}>
+      <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
+        <div>
+          <strong style={{ fontSize: 15 }}>{title}</strong>
+          <div style={{ fontSize: 13, color: "var(--hx-ink-2)", marginTop: 2 }}>{hint}</div>
+        </div>
+        <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 14 }}>
+          <input type="checkbox" checked={form.enabled} onChange={(e) => set({ enabled: e.target.checked })} style={{ width: 20, height: 20 }} />
+          {form.enabled ? "On" : "Off"}
+        </label>
+      </div>
+      <div style={{ display: "flex", gap: 16, flexWrap: "wrap", marginTop: 12, alignItems: "end" }}>
+        <label style={{ fontSize: 13 }}>Mode<br />
+          <select value={form.mode} onChange={(e) => set({ mode: e.target.value })} style={{ padding: 6 }}>
+            <option value="preview">Preview: only note what would be sent</option>
+            <option value="live">Live: send real messages</option>
+          </select>
+        </label>
+        {!isAll && (
+          <>
+            <label style={{ fontSize: 13 }}>No messages from<br />
+              <input type="time" value={form.quiet_from} onChange={(e) => set({ quiet_from: e.target.value })} style={{ padding: 6 }} />
+            </label>
+            <label style={{ fontSize: 13 }}>until<br />
+              <input type="time" value={form.quiet_to} onChange={(e) => set({ quiet_to: e.target.value })} style={{ padding: 6 }} />
+            </label>
+          </>
+        )}
+        <button type="button" onClick={async () => { await onSave(form); setSaved(true); }} style={{ padding: "8px 16px", fontWeight: 600 }}>Save</button>
+        {saved && <span role="status" style={{ fontSize: 13 }}>Saved</span>}
+      </div>
+      {form.enabled && form.mode === "live" && <p style={{ fontSize: 12, margin: "10px 0 0", color: "#8A4B00" }}>Live: patients who agreed to WhatsApp will get real messages.</p>}
+    </div>
+  );
+}
+
+export default function Autopilot() {
+  const [settings, setSettings] = useState(null);
+  const [log, setLog] = useState([]);
+  const [error, setError] = useState("");
+
+  const load = useCallback(async () => {
+    try {
+      const [s, l] = await Promise.all([api.get("/autopilot"), api.get("/autopilot/log")]);
+      setSettings(s.data);
+      setLog(l.data);
+    } catch {
+      setError("Only a hospital admin can open this page.");
+    }
+  }, []);
+  useEffect(() => { load(); }, [load]);
+
+  const save = async (form) => {
+    try {
+      await api.put(`/autopilot/${form.job}`, { enabled: form.enabled, mode: form.mode, quiet_from: form.quiet_from, quiet_to: form.quiet_to });
+      setError("");
+      load();
+    } catch {
+      setError("Could not save. Check the times and try again.");
+    }
+  };
+
+  return (
+    <div style={{ padding: "8px 4px 40px", maxWidth: 900 }}>
+      <h1 style={{ fontSize: 24, fontWeight: 800, margin: "0 0 4px" }}>Autopilot</h1>
+      <p style={{ margin: "0 0 20px", fontSize: 14, color: "var(--hx-ink-2)" }}>
+        Routine messages that go out by themselves. Start in Preview to see what would be sent, then switch to Live. Only patients who agreed to WhatsApp are messaged.
+      </p>
+      {error && <p role="alert" style={{ color: "#B00020" }}>{error}</p>}
+      {settings?.map((item) => <Setting key={`${item.job}-${item.enabled}-${item.mode}-${item.quiet_from}-${item.quiet_to}`} item={item} onSave={save} />)}
+
+      <h2 style={{ fontSize: 18, fontWeight: 700, margin: "28px 0 8px" }}>What Autopilot did</h2>
+      {log.length === 0 ? <p style={{ fontSize: 14 }}>Nothing yet.</p> : (
+        <div style={{ overflowX: "auto" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", minWidth: 520 }}>
+            <thead><tr><th style={th}>When</th><th style={th}>Job</th><th style={th}>Record</th><th style={th}>Result</th></tr></thead>
+            <tbody>
+              {log.map((l, i) => (
+                <tr key={i}>
+                  <td style={td}>{when(l.created_at)}</td>
+                  <td style={td}>{LABELS[l.job]?.[0] ?? l.job}</td>
+                  <td style={td}>{l.entity} #{l.entity_id}</td>
+                  <td style={td}>{RESULT[l.action] ?? l.action}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}

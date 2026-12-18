@@ -114,6 +114,17 @@ test("the user manual opens from the side bar", async () => {
   await tab.close();
 });
 
+test("Autopilot opens from the side bar and shows its switches and log", async () => {
+  await page.goto(`${APP}/dashboard`);
+  await page.getByRole("link", { name: "Autopilot" }).first().click();
+  await page.getByRole("heading", { name: "Autopilot", exact: true }).waitFor({ timeout: 15000 });
+  await page.getByText("Autopilot for this hospital").waitFor();
+  await page.getByText("Appointment reminder").first().waitFor();
+  await page.getByRole("heading", { name: "What Autopilot did" }).waitFor();
+  assert.equal(new URL(page.url()).pathname, "/autopilot");
+  await page.screenshot({ path: "autopilot.tmp.png" });
+});
+
 test("sign out returns to sign-in and locks the app", async () => {
   await page.goto(`${APP}/dashboard`);
   await page.getByRole("button", { name: /log ?out|sign ?out/i }).first().click();

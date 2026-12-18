@@ -56,6 +56,12 @@ const STATEMENTS = [
   // reports go to WhatsApp only for patients who said yes at registration
   ...columns('communication', ['whatsapp_opt_in BOOLEAN NOT NULL DEFAULT FALSE']),
   ...columns('appointments', ['reminder_sent_at TIMESTAMPTZ']),
+  // Autopilot: which automatic jobs each hospital turned on, and a record of everything they did. Job "all" is the master switch.
+  table('autopilot_settings', 'setting_id', `job VARCHAR(40) NOT NULL, enabled BOOLEAN NOT NULL DEFAULT FALSE,
+    mode VARCHAR(10) NOT NULL DEFAULT 'preview', quiet_from TIME NOT NULL DEFAULT '21:00', quiet_to TIME NOT NULL DEFAULT '08:00'`),
+  'CREATE UNIQUE INDEX IF NOT EXISTS autopilot_settings_job ON autopilot_settings (hospital_id, job)',
+  table('automation_log', 'log_id', `job VARCHAR(40) NOT NULL, entity VARCHAR(40), entity_id INTEGER, action VARCHAR(12) NOT NULL, detail TEXT`),
+  'CREATE INDEX IF NOT EXISTS automation_log_job ON automation_log (hospital_id, job, created_at DESC)',
   ...columns('casesheets', ['history_of_present_illness TEXT', 'past_medical_history TEXT', 'medications TEXT', 'allergies TEXT',
     'nursing_notes JSONB', 'medical_notes TEXT']),
   ...columns('opd_visits', ['case_sheet_id INTEGER REFERENCES casesheets(casesheet_id) ON DELETE SET NULL', 'visit_status VARCHAR(30)']),

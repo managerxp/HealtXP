@@ -10,6 +10,7 @@ import { env, resetDb, startServer, api, adminToken } from "./harness.mjs";
 let server, wa, token;
 const sent = [], ids = {};
 const call = (method, url, body) => api(method, url, { token, body });
+const staff = (method, url, body) => api(method, url, { token: ids.staffToken, body });
 const db = async (sql, args) => {
   const c = new pg.Client({ connectionString: Object.assign(new URL(env.DATABASE_URL), { pathname: "/xp1_test" }).href });
   await c.connect();
@@ -38,6 +39,7 @@ before(async () => {
     ids[k] = p.data.patient_id ?? p.data.data?.patient_id ?? p.data.patient?.patient_id;
   }
   await db("update communication set whatsapp_opt_in = true where phone_number = '9000000111'");
+  ids.staffToken = (await api("POST", "/api/auth/login", { body: { email: "wa.admin@example.test", password: "E2e-Passw0rd!" } })).data.token;
 }, { timeout: 600000 });
 after(() => { server?.stop(); wa?.close(); });
 
@@ -69,7 +71,7 @@ test("cancelling messages the patient", async () => {
   assert.equal(params(sent[1]).element_name, "appt_cancelled");
 });
 
-test("the 24-hour reminder goes once, to opted-in patients, for a slot about a day away", async () => {
+test("the 24-hour reminder follows Autopilot: off, preview, quiet hours, then live and only once", async () => {
   const slot = (await db("insert into doctor_slots (employee_id, slot_date, slot_start_time, slot_end_time, slot_no, status) values ($1,(now() + interval '23 hours 30 minutes')::date,(now() + interval '23 hours 30 minutes')::time,'23:59',9,'Available') returning slot_id", [ids.doctor]))[0].slot_id;
   const r = await call("POST", "/api/appointments", { emp_id: ids.doctor, patient_id: ids.yes, slot_id: slot, hospital_id: ids.hospital, date: new Date(Date.now() + 23.5 * 3600e3).toISOString().slice(0, 10) });
   assert.equal(r.status, 201, JSON.stringify(r.data).slice(0, 200));
@@ -78,10 +80,29 @@ test("the 24-hour reminder goes once, to opted-in patients, for a slot about a d
     cwd: new URL("../..", import.meta.url), // a separate process: loading the database module there would keep this run open
     env: { ...process.env, ...env, DATABASE_URL: Object.assign(new URL(env.DATABASE_URL), { pathname: "/xp1_test" }).href, WHATSAPP_API_URL: "http://localhost:6197/send", WHATSAPP_PRODUCT_TOKEN: "t", WHATSAPP_FROM_NUMBER: "910000000000", WHATSAPP_APPT_REMINDER_TEMPLATE: "appt_reminder" },
   });
-  await remind();
-  await waited(4);
+  const settle = () => new Promise((r) => setTimeout(r, 800));
+  const hhmm = (hours) => new Date(Date.now() + hours * 3600e3).toTimeString().slice(0, 5);
+  const setAutopilot = async (job, enabled, mode, quiet = ["00:00", "00:00"]) =>
+    assert.equal((await staff("PUT", `/api/autopilot/${job}`, { enabled, mode, quiet_from: quiet[0], quiet_to: quiet[1] })).status, 200);
+  const logs = async () => (await staff("GET", "/api/autopilot/log")).data;
+
+  await remind(); await settle();
+  assert.equal(sent.length, 3, "Autopilot is off, nothing may go out");
+
+  await setAutopilot("all", true, "live");
+  await setAutopilot("appointment_reminder", true, "preview");
+  await remind(); await remind(); await settle();
+  assert.equal(sent.length, 3, "preview sends nothing");
+  assert.equal((await logs()).filter((l) => l.action === "would_send").length, 1, "preview says so once");
+
+  await setAutopilot("appointment_reminder", true, "live", [hhmm(-1), hhmm(1)]);
+  await remind(); await settle();
+  assert.equal(sent.length, 3, "quiet hours hold it back");
+
+  await setAutopilot("appointment_reminder", true, "live");
+  await remind(); await waited(4);
   assert.equal(params(sent[3]).element_name, "appt_reminder");
-  await remind();
-  await new Promise((r) => setTimeout(r, 1000));
-  assert.equal(sent.length, 4);
+  await remind(); await settle();
+  assert.equal(sent.length, 4, "never twice");
+  assert.equal((await logs()).filter((l) => l.action === "sent").length, 1);
 });

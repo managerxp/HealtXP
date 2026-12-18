@@ -422,6 +422,7 @@ const PatientLogin = lazy(() => import("./pages/PatientLogin.jsx"));
 const PatientPortal = lazy(() => import("./pages/PatientPortal.jsx"));
 const PrivacyNotice = lazy(() => import("./pages/PrivacyNotice.jsx"));
 const PrivacyAdmin = lazy(() => import("./pages/PrivacyAdmin.jsx"));
+const Autopilot = lazy(() => import("./pages/Autopilot.jsx"));
 
 function App() {
   return (
@@ -435,6 +436,7 @@ function App() {
             <Route path="/patient-portal" element={<PatientPortal />} />
             <Route path="/privacy" element={<PrivacyNotice />} />
             <Route path="/privacy-requests" element={<ProtectedRoute><Layout><PrivacyAdmin /></Layout></ProtectedRoute>} />
+            <Route path="/autopilot" element={<ProtectedRoute><Layout><Autopilot /></Layout></ProtectedRoute>} />
             <Route path="/" element={<LandingPage />} />
             <Route
               path="/dashboard"

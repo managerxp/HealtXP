@@ -33,6 +33,7 @@ const ADMIN_ONLY = [
   [['POST'], /^\/plans\/subscribe\/?$/],
   [['DELETE'], /^\/patients\/\d+\/?$/],
   [['GET', 'POST', 'PUT', 'PATCH', 'DELETE'], /^\/privacy\/admin(\/|$)/],
+  [['GET', 'POST', 'PUT', 'PATCH', 'DELETE'], /^\/autopilot(\/|$)/],
 ];
 
 const matches = (rules, req) => rules.some(([methods, path]) => methods.includes(req.method) && path.test(req.path));
