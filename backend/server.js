@@ -6,6 +6,7 @@ import path from "path";
 import session from "express-session";
 import { sendDueReminders } from "./services/appointmentNotify.js";
 import { sendFollowUpReminders } from "./services/followUpNotify.js";
+import { sendBillReceipts } from "./services/billReceiptNotify.js";
 import autopilotRouter from "./routes/autopilot.js";
 import aiRouter from "./routes/ai.js";
 import cron from "node-cron";
@@ -726,6 +727,7 @@ app.listen(PORT, () => {
   });
   cron.schedule("*/15 * * * *", sendDueReminders);
   cron.schedule("*/15 * * * *", sendFollowUpReminders);
+  cron.schedule("*/15 * * * *", sendBillReceipts);
   setTimeout(() => {
     checkAndSendExpiringSubscriptionEmails();
   }, 15000);

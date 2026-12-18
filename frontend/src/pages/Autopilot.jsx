@@ -6,6 +6,7 @@ const LABELS = {
   all: ["Autopilot for this hospital", "The master switch. Nothing runs by itself while this is off."],
   appointment_reminder: ["Appointment reminder", "A WhatsApp message to the patient about a day before their appointment."],
   followup_reminder: ["Follow-up reminder", "A WhatsApp message the day before the follow-up date set when the patient was discharged."],
+  bill_receipt: ["Bill receipt", "A WhatsApp receipt with the amount and bill number after a payment."],
 };
 const RESULT = {
   sent: "Sent",
