@@ -8,6 +8,7 @@ const LABELS = {
   followup_reminder: ["Follow-up reminder", "A WhatsApp message the day before the follow-up date set when the patient was discharged."],
   bill_receipt: ["Bill receipt", "A WhatsApp receipt with the amount and bill number after a payment."],
   missed_appointment: ["Missed appointment note", "A WhatsApp note to a patient who did not come to a booked appointment, asking them to book a new time."],
+  discharge_ready: ["Discharge summary ready", "A WhatsApp note with the patient portal link after a discharge summary is saved."],
 };
 const RESULT = {
   sent: "Sent",

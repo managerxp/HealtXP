@@ -8,6 +8,7 @@ import { sendDueReminders } from "./services/appointmentNotify.js";
 import { sendFollowUpReminders } from "./services/followUpNotify.js";
 import { sendBillReceipts } from "./services/billReceiptNotify.js";
 import { sendMissedAppointmentNotes } from "./services/missedAppointmentNotify.js";
+import { sendDischargeNotes } from "./services/dischargeNotify.js";
 import autopilotRouter from "./routes/autopilot.js";
 import aiRouter from "./routes/ai.js";
 import cron from "node-cron";
@@ -730,6 +731,7 @@ app.listen(PORT, () => {
   cron.schedule("*/15 * * * *", sendFollowUpReminders);
   cron.schedule("*/15 * * * *", sendBillReceipts);
   cron.schedule("*/15 * * * *", sendMissedAppointmentNotes);
+  cron.schedule("*/15 * * * *", sendDischargeNotes);
   setTimeout(() => {
     checkAndSendExpiringSubscriptionEmails();
   }, 15000);

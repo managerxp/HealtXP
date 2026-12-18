@@ -5,6 +5,8 @@ import "./PatientPortal.css";
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:6100/api";
 const read = () => { try { return JSON.parse(sessionStorage.getItem("patientSession")); } catch { return null; } };
+// the clinic stores some of these as text, some as lists or objects: show whatever is there as plain lines
+const lines = (v) => (v == null || v === "" ? [] : Array.isArray(v) ? v.flatMap(lines) : typeof v === "object" ? Object.values(v).flatMap(lines) : [String(v)]);
 const day = (d) => (d ? new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "");
 
 // Your rights over your own details: download them, ask for a correction, ask for erasure.
@@ -82,6 +84,7 @@ export default function PatientPortal() {
   const [tab, setTab] = useState("reports");
   const [reports, setReports] = useState(null);
   const [appointments, setAppointments] = useState(null);
+  const [summaries, setSummaries] = useState(null);
   const [hospitalName, setHospitalName] = useState("");
   const [error, setError] = useState("");
 
@@ -97,10 +100,11 @@ export default function PatientPortal() {
 
   useEffect(() => {
     if (!session) return;
-    setReports(null); setAppointments(null); setError("");
+    setReports(null); setAppointments(null); setSummaries(null); setError("");
     const expired = (e) => (e.response?.status === 401 ? signOut() : setError("Could not load your records. Please try again."));
     http("/portal/reports").then((r) => setReports(r.data.reports)).catch(expired);
     http("/portal/appointments").then((r) => setAppointments(r.data.appointments)).catch(expired);
+    http("/portal/discharge-summaries").then((r) => setSummaries(r.data.summaries)).catch(expired);
     axios.get(`${API}/auth/hospital/${session.hospital}`).then((r) => setHospitalName(r.data.name)).catch(() => {});
   }, [session, http, signOut]);
 
@@ -145,7 +149,7 @@ export default function PatientPortal() {
         </div>
 
         <div className="pp-tabs" role="tablist">
-          {[["reports", "Lab reports"], ["appointments", "Appointments"], ["data", "My data"]].map(([k, label]) => (
+          {[["reports", "Lab reports"], ["appointments", "Appointments"], ["discharge", "Discharge summaries"], ["data", "My data"]].map(([k, label]) => (
             <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}>{label}</button>
           ))}
         </div>
@@ -159,6 +163,25 @@ export default function PatientPortal() {
                 {r.has_file && <button className="pp-open" onClick={() => openReport(r.report_id)}>View PDF</button>}
               </li>
             ))}
+          </ul>
+        ))}
+
+        {tab === "discharge" && (loading(summaries) ? <p className="pp-empty">Loading…</p> : !summaries?.length ? <p className="pp-empty">No discharge summaries yet. They appear here after a hospital stay.</p> : (
+          <ul className="pp-list">
+            {summaries.map((d) => {
+              const rows = [
+                ["Diagnosis", lines(d.final_diagnosis_text)], ["Procedures", lines(d.procedures_performed?.length ? d.procedures_performed : d.procedures_done)],
+                ["Treatment", lines(d.treatment_summary)], ["Medicines", lines(d.medications_prescribed)], ["Condition when you left", lines(d.condition_at_discharge)],
+                ["Advice", lines(d.advice_on_discharge)],
+                ["Follow-up", [...(d.follow_up_required && d.follow_up_date ? [`Please visit on ${day(d.follow_up_date)}`] : []), ...lines(d.follow_up_instructions)]],
+              ].filter(([, v]) => v.length);
+              return (
+                <li key={d.summary_id} className="pp-item" style={{ display: "block" }}>
+                  <div><strong>Discharged {day(d.discharge_date)}</strong>{d.length_of_stay_days ? <span>{d.length_of_stay_days} day stay</span> : null}</div>
+                  {rows.map(([title, v]) => <p key={title} style={{ margin: "10px 0 0", fontSize: 14 }}><strong>{title}</strong><br />{v.join(", ")}</p>)}
+                </li>
+              );
+            })}
           </ul>
         ))}
 

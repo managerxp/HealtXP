@@ -37,6 +37,19 @@ router.get("/appointments", safe(async (req, res) => {
   res.json({ success: true, appointments: rows });
 }));
 
+// the patient's own discharge summaries: what happened, the medicines and the advice. No staff names or internal ids.
+router.get("/discharge-summaries", safe(async (req, res) => {
+  const { rows } = await pool.query(
+    `SELECT summary_id, discharge_date, discharge_type, length_of_stay_days, condition_at_discharge, final_diagnosis_text,
+            procedures_done, procedures_performed, treatment_summary, medications_prescribed, advice_on_discharge,
+            follow_up_required, follow_up_date, follow_up_instructions
+       FROM discharge_summaries WHERE patient_id = $1 AND hospital_id = $2
+      ORDER BY discharge_date DESC LIMIT 50`,
+    [me(req), req.user.hospital_id],
+  );
+  res.json({ success: true, summaries: rows });
+}));
+
 router.get("/reports/:id/file", safe(async (req, res) => {
   const { rows } = await pool.query(
     `SELECT r.report_file_url FROM lab_test_reports r

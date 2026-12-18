@@ -97,6 +97,21 @@ test("PO-04b appointments list loads", async () => {
   assert.deepEqual(r.data.appointments, []);
 });
 
+test("PO-04c the patient sees only their own discharge summaries", async () => {
+  for (const [who, note] of [["asha", "Asha advice"], ["ravi", "Ravi advice"]]) {
+    const cs = (await sql("SELECT casesheet_id FROM casesheets WHERE patient_id = $1", [id[who]])).rows[0].casesheet_id;
+    const c = new pg.Client({ connectionString: Object.assign(new URL(env.DATABASE_URL), { pathname: "/xp1_test" }).href });
+    await c.connect();
+    await c.query("SET session_replication_role = replica"); // no admission row needed for this check
+    await c.query("INSERT INTO discharge_summaries (hospital_id, patient_id, casesheet_id, admission_id, advice_on_discharge) VALUES ($1,$2,$3,1,$4)", [id.a, id[who], cs, note]);
+    await c.end();
+  }
+  const r = await api("GET", "/api/portal/discharge-summaries", { token: t.asha });
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  assert.deepEqual(r.data.summaries.map((x) => x.advice_on_discharge), ["Asha advice"]);
+  assert.equal((await api("GET", "/api/portal/discharge-summaries")).status, 401);
+});
+
 test("PO-05 another patient's report cannot be opened", async () => {
   const other = await api("GET", `/api/portal/reports/${id.raviReport}/file`, { token: t.asha });
   assert.equal(other.status, 404);
