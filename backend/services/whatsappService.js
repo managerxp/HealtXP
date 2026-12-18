@@ -491,8 +491,12 @@ export const sendAppointmentCancelledTemplate = async ({
     }
 };
 // ---- Plain template messages (login code, report ready) ----
-export const whatsappReady = () =>
+// Two ways to send: the older gateway (WHATSAPP_API_URL + PRODUCT_TOKEN + FROM_NUMBER), or Meta's own Cloud API
+// (WHATSAPP_TOKEN + WHATSAPP_PHONE_ID). The gateway wins if both are set, so nothing changes where it is already in use.
+const gatewayReady = () =>
     Boolean(process.env.WHATSAPP_API_URL && process.env.WHATSAPP_PRODUCT_TOKEN && process.env.WHATSAPP_FROM_NUMBER);
+const metaReady = () => Boolean(process.env.WHATSAPP_TOKEN && process.env.WHATSAPP_PHONE_ID);
+export const whatsappReady = () => gatewayReady() || metaReady();
 
 // 10 digit Indian numbers get the 91 prefix; anything longer is taken as already international
 export const toWhatsAppNumber = (phone) => {
@@ -501,7 +505,29 @@ export const toWhatsAppNumber = (phone) => {
 };
 
 // Templates must be approved by WhatsApp first; name them in .env (see deploy/backend.env.example).
-export const sendTemplateText = async ({ to, template, params = [] }) => {
+// buttons: one value per dynamic-link button, in order (Meta path only); it fills the {{1}} at the end of the button address
+export const sendTemplateText = async ({ to, template, params = [], buttons = [] }) => {
+    if (!gatewayReady() && metaReady()) {
+        const base = process.env.WHATSAPP_GRAPH_URL || "https://graph.facebook.com"; // the override is for tests
+        const res = await axios.post(
+            `${base}/${process.env.WHATSAPP_API_VERSION || "v21.0"}/${process.env.WHATSAPP_PHONE_ID}/messages`,
+            {
+                messaging_product: "whatsapp",
+                to: toWhatsAppNumber(to),
+                type: "template",
+                template: {
+                    name: template,
+                    language: { code: process.env.WHATSAPP_TEMPLATE_LANG || "en" },
+                    components: [
+                        ...(params.length ? [{ type: "body", parameters: params.map((text) => ({ type: "text", text: String(text) })) }] : []),
+                        ...buttons.map((text, index) => ({ type: "button", sub_type: "url", index: String(index), parameters: [{ type: "text", text: String(text) }] })),
+                    ],
+                },
+            },
+            { headers: { Authorization: `Bearer ${process.env.WHATSAPP_TOKEN}`, "Content-Type": "application/json" }, timeout: 15000 },
+        );
+        return res.data;
+    }
     const payload = {
         messages: {
             authentication: { producttoken: process.env.WHATSAPP_PRODUCT_TOKEN },

@@ -11,6 +11,7 @@ import { sendMissedAppointmentNotes } from "./services/missedAppointmentNotify.j
 import { sendDischargeNotes } from "./services/dischargeNotify.js";
 import { sendRefillReminders } from "./services/refillNotify.js";
 import autopilotRouter from "./routes/autopilot.js";
+import portalLinkRouter from "./routes/portalLink.js";
 import aiRouter from "./routes/ai.js";
 import cron from "node-cron";
 import passport from "./services/googleAuth.js";
@@ -713,6 +714,7 @@ app.use('/api/assets-inventory-dashboard', inventoryAssetsDashboardRouter);
 app.use('/api/finance', accountingRouter);
 app.use('/api/ai', aiRouter);
 app.use('/api/autopilot', autopilotRouter);
+app.use('/api/portal-link', portalLinkRouter);
 
 // Error handling middleware
 app.use((err, req, res, next) => {

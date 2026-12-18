@@ -21,9 +21,9 @@ const db = async (sql, args, replica) => {
 const staff = (method, path, body) => api(method, path, { token: staffToken, body });
 const settle = () => new Promise((r) => setTimeout(r, 800));
 const hhmm = (hours) => new Date(Date.now() + hours * 3600e3).toTimeString().slice(0, 5);
-const run = (portal = "https://portal.example.test/") => promisify(execFile)(process.execPath, ["-e", 'import("./services/dischargeNotify.js").then((m) => m.sendDischargeNotes()).then(() => process.exit(0))'], {
+const run = () => promisify(execFile)(process.execPath, ["-e", 'import("./services/dischargeNotify.js").then((m) => m.sendDischargeNotes()).then(() => process.exit(0))'], {
   cwd: new URL("../..", import.meta.url), // a separate process: loading the database module there would keep this run open
-  env: { ...process.env, ...env, DATABASE_URL: url, WHATSAPP_API_URL: "http://localhost:6192/send", WHATSAPP_PRODUCT_TOKEN: "t", WHATSAPP_FROM_NUMBER: "910000000000", WHATSAPP_DISCHARGE_TEMPLATE: "discharge_ready", PORTAL_URL: portal },
+  env: { ...process.env, ...env, DATABASE_URL: url, WHATSAPP_API_URL: "http://localhost:6192/send", WHATSAPP_PRODUCT_TOKEN: "t", WHATSAPP_FROM_NUMBER: "910000000000", WHATSAPP_DISCHARGE_TEMPLATE: "discharge_ready" },
 });
 const setAutopilot = async (job, enabled, mode, quiet = ["00:00", "00:00"]) =>
   assert.equal((await staff("PUT", `/api/autopilot/${job}`, { enabled, mode, quiet_from: quiet[0], quiet_to: quiet[1] })).status, 200);
@@ -52,7 +52,7 @@ before(async () => {
 }, { timeout: 600000 });
 after(() => { server?.stop(); wa?.close(); });
 
-test("discharge-ready note follows Autopilot, goes once, to opted-in patients, with the portal link", async () => {
+test("discharge-ready note follows Autopilot, goes once, to opted-in patients", async () => {
   const fresh = (await discharge(ids.yes))[0].summary_id;
   await discharge(ids.no);                                  // did not opt in
   await discharge(ids.yes, "now() - interval '3 days'");    // too old
@@ -70,15 +70,12 @@ test("discharge-ready note follows Autopilot, goes once, to opted-in patients, w
   await run(); await settle();
   assert.equal(sent.length, 0, "quiet hours hold it back");
 
-  await run(""); await settle();
-  assert.equal(sent.length, 0, "no portal address, no message with a broken link");
-
   await setAutopilot("discharge_ready", true, "live");
   await run(); await settle();
   assert.equal(sent.length, 1);
   const t = sent[0].messages.msg[0].richContent.conversation[0].template.whatsapp;
   assert.equal(t.element_name, "discharge_ready");
-  assert.deepEqual(t.components[0].parameters.map((p) => p.text), ["yes", "Ds Hospital", `https://portal.example.test/patient-login?h=${hospital}`]);
+  assert.deepEqual(t.components[0].parameters.map((p) => p.text), ["yes", "Ds Hospital"]);
   assert.match(sent[0].messages.msg[0].to[0].number, /^919000000811$/);
   await run(); await settle();
   assert.equal(sent.length, 1, "never twice");

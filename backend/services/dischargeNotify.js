@@ -1,5 +1,6 @@
 // WhatsApp note that a discharge summary is ready, under Autopilot (job "discharge_ready"). Looks at summaries saved in the last 24 hours.
-// Needs an approved template in WHATSAPP_DISCHARGE_TEMPLATE and PORTAL_URL; variables in order: first name, hospital, patient portal link.
+// Needs an approved template in WHATSAPP_DISCHARGE_TEMPLATE (healthxp_discharge_ready_v2): body variables first name and hospital,
+// plus a "View summary" button whose link ends in the hospital number, so the web address itself lives in the template.
 // automation_log is the sent-once memory: editing a summary later does not send again.
 import pool from "../config/database.js";
 import { sendTemplateText, whatsappReady } from "./whatsappService.js";
@@ -9,7 +10,7 @@ const job = "discharge_ready";
 
 export const sendDischargeNotes = async (send = sendTemplateText, now = new Date()) => {
   const template = process.env.WHATSAPP_DISCHARGE_TEMPLATE;
-  if (!template || !whatsappReady() || !process.env.PORTAL_URL) return;
+  if (!template || !whatsappReady()) return;
   try {
     // only patients who said yes to WhatsApp at registration
     const { rows } = await pool.query(
@@ -24,8 +25,7 @@ export const sendDischargeNotes = async (send = sendTemplateText, now = new Date
     );
     await runAutopilotJob(job, rows.map((r) => ({ ...r, entity: "discharge_summary" })), async (r) => {
       try {
-        const link = `${process.env.PORTAL_URL.replace(/\/$/, "")}/patient-login?h=${r.hospital_id}`;
-        await send({ to: r.phone_number, template, params: [r.first_name, r.hospital_name, link] });
+        await send({ to: r.phone_number, template, params: [r.first_name, r.hospital_name], buttons: [String(r.hospital_id)] });
         return "sent";
       } catch (e) {
         console.error("Discharge WhatsApp not sent:", e.response?.data || e.message);

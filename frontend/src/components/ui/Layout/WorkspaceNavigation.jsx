@@ -20,6 +20,7 @@ import {
   HelpCircle,
   BookOpen,
   Zap,
+  Link2,
   PanelLeftClose,
   PanelLeftOpen,
   Home,
@@ -361,6 +362,12 @@ export default function WorkspaceNavigation({ modules, home }) {
               <Settings size={18} strokeWidth={1.8} />
               <span className="ws-rail-tooltip">Settings & Masters</span>
             </button>
+          )}
+          {isHospitalAdmin && (
+            <Link className="ws-rail-item" to="/patient-portal-link" title="Patient portal link" aria-label="Patient portal link">
+              <Link2 size={18} strokeWidth={1.8} />
+              <span className="ws-rail-tooltip">Patient portal link</span>
+            </Link>
           )}
           {isHospitalAdmin && (
             <Link className="ws-rail-item" to="/autopilot" title="Autopilot" aria-label="Autopilot">

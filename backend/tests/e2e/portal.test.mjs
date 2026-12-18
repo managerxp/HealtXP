@@ -133,3 +133,11 @@ test("PO-08 hospital name is public, for the login page", async () => {
   const r = await api("GET", `/api/auth/hospital/${id.a}`);
   assert.equal(r.data.name, "Portal a");
 });
+
+test("PO-09 staff get their own hospital's public portal link; no login, no link", async () => {
+  const r = await api("GET", "/api/portal-link", { token: t.a });
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  assert.equal(r.data.hospital_id, id.a);
+  assert.match(r.data.url, new RegExp(`/patient-login\\?h=${id.a}$`));
+  assert.equal((await api("GET", "/api/portal-link")).status, 401);
+});
