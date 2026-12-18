@@ -2,7 +2,7 @@
 // and its own switch are on. mode "preview" records what it would do and sends nothing. Quiet hours hold messages back.
 import pool from "../config/database.js";
 
-export const JOBS = ["appointment_reminder"];
+export const JOBS = ["appointment_reminder", "followup_reminder"];
 
 export const autopilotRule = async (hospitalId, job) => {
   const { rows } = await pool.query(
@@ -24,3 +24,18 @@ export const inQuietHours = (hhmm, from, to) => {
 
 export const logAction = (hospitalId, job, entity, entityId, action, detail = null) =>
   pool.query("INSERT INTO automation_log (hospital_id, job, entity, entity_id, action, detail) VALUES ($1,$2,$3,$4,$5,$6)", [hospitalId, job, entity, entityId, action, detail]);
+
+// Runs one job over its candidate rows ({ hospital_id, id, entity }) under each hospital's Autopilot rules.
+// act(row) does the work and answers "sent", "skipped" or "failed"; preview only notes what would happen, once per record.
+export const runAutopilotJob = async (job, rows, act, now = new Date()) => {
+  for (const row of rows) {
+    const rule = await autopilotRule(row.hospital_id, job);
+    if (!rule || inQuietHours(now.toTimeString().slice(0, 5), rule.quietFrom, rule.quietTo)) continue;
+    if (!rule.live) {
+      const seen = await pool.query("SELECT 1 FROM automation_log WHERE job = $1 AND entity_id = $2 AND action = 'would_send' LIMIT 1", [job, row.id]);
+      if (!seen.rowCount) await logAction(row.hospital_id, job, row.entity, row.id, "would_send");
+      continue;
+    }
+    await logAction(row.hospital_id, job, row.entity, row.id, await act(row));
+  }
+};

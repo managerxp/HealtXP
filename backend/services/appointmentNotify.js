@@ -3,7 +3,7 @@
 // Template variables, in order: patient first name, hospital name, doctor name, date, time.
 import pool from "../config/database.js";
 import { sendTemplateText, whatsappReady } from "./whatsappService.js";
-import { autopilotRule, inQuietHours, logAction } from "./autopilot.js";
+import { runAutopilotJob } from "./autopilot.js";
 
 const TEMPLATES = { confirmed: "WHATSAPP_APPT_CONFIRM_TEMPLATE", cancelled: "WHATSAPP_APPT_CANCEL_TEMPLATE", reminder: "WHATSAPP_APPT_REMINDER_TEMPLATE" };
 
@@ -51,19 +51,12 @@ export const sendDueReminders = async (send = sendTemplateText, now = new Date()
           AND (a.appointment_date + s.slot_start_time) > NOW() + INTERVAL '20 hours'
           AND (a.appointment_date + s.slot_start_time) <= NOW() + INTERVAL '24 hours'`,
     );
-    for (const { appointment_id: id, hospital_id: hospital } of rows) {
-      const rule = await autopilotRule(hospital, job);
-      if (!rule || inQuietHours(now.toTimeString().slice(0, 5), rule.quietFrom, rule.quietTo)) continue;
-      if (!rule.live) { // preview: say so once, send nothing
-        const seen = await pool.query("SELECT 1 FROM automation_log WHERE job = $1 AND entity_id = $2 AND action = 'would_send' LIMIT 1", [job, id]);
-        if (!seen.rowCount) await logAction(hospital, job, "appointment", id, "would_send");
-        continue;
-      }
+    await runAutopilotJob(job, rows.map((r) => ({ hospital_id: r.hospital_id, id: r.appointment_id, entity: "appointment" })), async ({ id }) => {
       await pool.query("UPDATE appointments SET reminder_sent_at = NOW() WHERE appointment_id = $1", [id]);
       const result = await notifyAppointment("reminder", id, send);
       if (result === "failed") await pool.query("UPDATE appointments SET reminder_sent_at = NULL WHERE appointment_id = $1", [id]);
-      await logAction(hospital, job, "appointment", id, result);
-    }
+      return result;
+    }, now);
   } catch (e) {
     console.error("Appointment reminders failed:", e.message);
   }
