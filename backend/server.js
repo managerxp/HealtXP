@@ -10,6 +10,7 @@ import { sendDischargeNotes } from "./services/dischargeNotify.js";
 import { sendRefillReminders } from "./services/refillNotify.js";
 import autopilotRouter from "./routes/autopilot.js";
 import automationRouter, { RUNNERS } from "./routes/automation.js";
+import whatsappInboundRouter from "./routes/whatsappInbound.js";
 import portalLinkRouter from "./routes/portalLink.js";
 import aiRouter from "./routes/ai.js";
 import cron from "node-cron";
@@ -236,6 +237,7 @@ app.use(
   }),
 );
 
+app.use("/api/whatsapp/webhook", whatsappInboundRouter); // before the JSON parser: the signature needs the raw body
 app.use(express.json());
 
 // behind nginx: take the visitor's address and https from its headers (login limits use the address)
@@ -735,6 +737,7 @@ app.listen(PORT, () => {
   cron.schedule("*/15 * * * *", sendBillReceipts);
   cron.schedule("*/15 * * * *", sendMissedAppointmentNotes);
   cron.schedule("*/15 * * * *", sendDischargeNotes);
+  if (!process.env.AUTOMATION_KEY) cron.schedule("*/15 * * * *", () => RUNNERS.prescription_ready());
   cron.schedule("*/15 * * * *", sendRefillReminders);
   setTimeout(() => {
     checkAndSendExpiringSubscriptionEmails();

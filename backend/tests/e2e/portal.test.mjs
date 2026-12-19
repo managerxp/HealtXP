@@ -97,6 +97,18 @@ test("PO-04b appointments list loads", async () => {
   assert.deepEqual(r.data.appointments, []);
 });
 
+test("PO-04d the patient sees only their own prescriptions", async () => {
+  const emp = (await sql("SELECT employee_id FROM employees WHERE hospital_id = $1 LIMIT 1", [id.a])).rows[0].employee_id;
+  for (const who of ["asha", "ravi"]) {
+    await sql("INSERT INTO opd_visits (visit_id, patient_id, hospital_id) VALUES ($1,$2,$3)", [`ZZ-V-${who}`, id[who], id.a]);
+    await sql("INSERT INTO prescriptions (prescription_id, hospital_id, visit_id, prescribed_by, medicine, instructions) VALUES ($1,$2,$3,$4,$5,'Rest')", [`ZZ-RX-${who}`, id.a, `ZZ-V-${who}`, emp, JSON.stringify([{ drug_name: `Med-${who}`, dosage: "500mg" }])]);
+  }
+  const r = await api("GET", "/api/portal/prescriptions", { token: t.asha });
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  assert.deepEqual(r.data.prescriptions.map((x) => x.prescription_id), ["ZZ-RX-asha"]);
+  assert.equal(r.data.prescriptions[0].medicine[0].drug_name, "Med-asha");
+});
+
 test("PO-04c the patient sees only their own discharge summaries", async () => {
   for (const [who, note] of [["asha", "Asha advice"], ["ravi", "Ravi advice"]]) {
     const cs = (await sql("SELECT casesheet_id FROM casesheets WHERE patient_id = $1", [id[who]])).rows[0].casesheet_id;

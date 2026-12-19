@@ -85,6 +85,7 @@ export default function PatientPortal() {
   const [reports, setReports] = useState(null);
   const [appointments, setAppointments] = useState(null);
   const [summaries, setSummaries] = useState(null);
+  const [prescriptions, setPrescriptions] = useState(null);
   const [hospitalName, setHospitalName] = useState("");
   const [error, setError] = useState("");
 
@@ -104,6 +105,7 @@ export default function PatientPortal() {
     const expired = (e) => (e.response?.status === 401 ? signOut() : setError("Could not load your records. Please try again."));
     http("/portal/reports").then((r) => setReports(r.data.reports)).catch(expired);
     http("/portal/appointments").then((r) => setAppointments(r.data.appointments)).catch(expired);
+    http("/portal/prescriptions").then((r) => setPrescriptions(r.data.prescriptions)).catch(expired);
     http("/portal/discharge-summaries").then((r) => setSummaries(r.data.summaries)).catch(expired);
     axios.get(`${API}/auth/hospital/${session.hospital}`).then((r) => setHospitalName(r.data.name)).catch(() => {});
   }, [session, http, signOut]);
@@ -149,7 +151,7 @@ export default function PatientPortal() {
         </div>
 
         <div className="pp-tabs" role="tablist">
-          {[["reports", "Lab reports"], ["appointments", "Appointments"], ["discharge", "Discharge summaries"], ["data", "My data"]].map(([k, label]) => (
+          {[["reports", "Lab reports"], ["appointments", "Appointments"], ["prescriptions", "Prescriptions"], ["discharge", "Discharge summaries"], ["data", "My data"]].map(([k, label]) => (
             <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}>{label}</button>
           ))}
         </div>
@@ -161,6 +163,20 @@ export default function PatientPortal() {
               <li key={r.report_id} className="pp-item">
                 <div><strong>{r.test_type ? `${r.test_type[0].toUpperCase()}${r.test_type.slice(1)} report` : "Report"}</strong><span>{day(r.reported_at)}</span></div>
                 {r.has_file && <button className="pp-open" onClick={() => openReport(r.report_id)}>View PDF</button>}
+              </li>
+            ))}
+          </ul>
+        ))}
+
+        {tab === "prescriptions" && (loading(prescriptions) ? <p className="pp-empty">Loading…</p> : !prescriptions?.length ? <p className="pp-empty">No prescriptions yet. They appear here after a doctor's visit.</p> : (
+          <ul className="pp-list">
+            {prescriptions.map((p) => (
+              <li key={p.prescription_id} className="pp-item" style={{ display: "block" }}>
+                <div><strong>{day(p.prescription_date)}</strong>{p.doctor ? <span>Dr {p.doctor}</span> : null}</div>
+                {(Array.isArray(p.medicine) ? p.medicine : []).map((m, i) => (
+                  <p key={i} style={{ margin: "10px 0 0", fontSize: 14 }}><strong>{m.drug_name}</strong> {m.dosage}<br />{[m.frequency, m.duration && `${m.duration} days`, m.food_timing].filter(Boolean).join(" · ")}</p>
+                ))}
+                {p.instructions ? <p style={{ margin: "10px 0 0", fontSize: 14 }}><strong>Advice</strong><br />{p.instructions}</p> : null}
               </li>
             ))}
           </ul>

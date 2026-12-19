@@ -68,7 +68,7 @@ async function check(req, res, next) {
     if (PROFILE_SWITCH.test(req.path)) {
       return target && (await sameFamily(me, target)) ? next() : deny(res);
     }
-    if (req.method === 'GET' && /^\/portal\/(appointments|my-data|requests|discharge-summaries|reports(\/\d+\/file)?)\/?$/.test(req.path)) return next();
+    if (req.method === 'GET' && /^\/portal\/(appointments|my-data|requests|discharge-summaries|prescriptions|reports(\/\d+\/file)?)\/?$/.test(req.path)) return next();
     if (req.method === 'POST' && /^\/portal\/requests\/?$/.test(req.path)) return next();
     const own = req.path.match(/^\/(?:patients|appointments\/patient|prescriptions\/patient)\/(\d+)(\/profiles)?\/?$/);
     return req.method === 'GET' && Number(own?.[1]) === me ? next() : deny(res);

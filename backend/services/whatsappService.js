@@ -553,3 +553,14 @@ export const sendTemplateText = async ({ to, template, params = [], buttons = []
     };
     return (await axios.post(process.env.WHATSAPP_API_URL, payload, { headers: { "Content-Type": "application/json" } })).data;
 };
+
+// A plain reply, allowed by WhatsApp only within 24 hours of the patient's own message (so only used to answer one). Meta path only.
+export const sendFreeText = async ({ to, text }) => {
+    if (!metaReady()) return null;
+    const base = process.env.WHATSAPP_GRAPH_URL || "https://graph.facebook.com";
+    return (await axios.post(
+        `${base}/${process.env.WHATSAPP_API_VERSION || "v21.0"}/${process.env.WHATSAPP_PHONE_ID}/messages`,
+        { messaging_product: "whatsapp", to: toWhatsAppNumber(to), type: "text", text: { body: text } },
+        { headers: { Authorization: `Bearer ${process.env.WHATSAPP_TOKEN}`, "Content-Type": "application/json" }, timeout: 15000 },
+    )).data;
+};

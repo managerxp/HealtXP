@@ -4,8 +4,9 @@ import express from "express";
 import { timingSafeEqual } from "node:crypto";
 import { sendDueReminders, sendHourReminders } from "../services/appointmentNotify.js";
 import { sendFollowUpReminders } from "../services/followUpNotify.js";
+import { sendPrescriptionNotes } from "../services/prescriptionNotify.js";
 
-export const RUNNERS = { appointment_reminder: sendDueReminders, appointment_reminder_1h: sendHourReminders, followup_reminder: sendFollowUpReminders };
+export const RUNNERS = { appointment_reminder: sendDueReminders, appointment_reminder_1h: sendHourReminders, followup_reminder: sendFollowUpReminders, prescription_ready: sendPrescriptionNotes };
 const router = express.Router();
 
 router.post("/run/:job", async (req, res) => {

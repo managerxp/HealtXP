@@ -49,7 +49,7 @@ sudo journalctl -u healthxp -f      # first start creates every table (a few min
 sudo cp /opt/healthxp/deploy/nginx.conf /etc/nginx/sites-available/healthxp   # edit server_name
 sudo ln -s /etc/nginx/sites-available/healthxp /etc/nginx/sites-enabled/ && sudo rm /etc/nginx/sites-enabled/default
 sudo nginx -t && sudo systemctl reload nginx
-sudo certbot --nginx -d healthxp.managerxp.com                 # HTTPS, and it renews itself
+sudo certbot --nginx -d health.managerxp.com                 # HTTPS, and it renews itself
 ```
 
 Open `https://example.com`, sign in with the ADMIN_EMAIL account, create your first hospital.

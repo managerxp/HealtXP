@@ -7,6 +7,7 @@ const LABELS = {
   appointment_reminder: ["Appointment reminder", "A WhatsApp message to the patient about a day before their appointment."],
   appointment_reminder_1h: ["Appointment reminder, 1 hour before", "A second WhatsApp message to the patient about an hour before their appointment."],
   followup_reminder: ["Follow-up reminder", "A WhatsApp message the day before the follow-up date set when the patient was discharged."],
+  prescription_ready: ["Prescription ready", "A WhatsApp note with the patient portal link shortly after the doctor saves a prescription."],
   bill_receipt: ["Bill receipt", "A WhatsApp receipt with the amount and bill number after a payment."],
   missed_appointment: ["Missed appointment note", "A WhatsApp note to a patient who did not come to a booked appointment, asking them to book a new time."],
   discharge_ready: ["Discharge summary ready", "A WhatsApp note with the patient portal link after a discharge summary is saved."],
@@ -17,6 +18,8 @@ const RESULT = {
   would_send: "Would have sent (preview only)",
   skipped: "Skipped: no WhatsApp consent or no number",
   failed: "Failed, will try again",
+  confirmed: "Patient confirmed the appointment (reply)",
+  reschedule: "Patient asked to reschedule: please contact them",
 };
 const when = (d) => new Date(d).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 const th = { textAlign: "left", fontSize: 12, color: "var(--hx-ink-2)", fontWeight: 600, padding: "8px 10px", borderBottom: "1px solid #E4E4E8" };

@@ -37,6 +37,20 @@ router.get("/appointments", safe(async (req, res) => {
   res.json({ success: true, appointments: rows });
 }));
 
+// the patient's own prescriptions from clinic visits: the medicines and the doctor's advice. No staff ids.
+router.get("/prescriptions", safe(async (req, res) => {
+  const { rows } = await pool.query(
+    `SELECT rx.prescription_id, rx.prescription_date, rx.medicine, rx.instructions, TRIM(CONCAT_WS(' ', e.first_name, e.last_name)) AS doctor
+       FROM prescriptions rx
+       JOIN opd_visits v ON v.visit_id = rx.visit_id
+       LEFT JOIN employees e ON e.employee_id = rx.prescribed_by
+      WHERE v.patient_id = $1 AND rx.hospital_id = $2
+      ORDER BY rx.prescription_date DESC LIMIT 50`,
+    [me(req), req.user.hospital_id],
+  );
+  res.json({ success: true, prescriptions: rows });
+}));
+
 // the patient's own discharge summaries: what happened, the medicines and the advice. No staff names or internal ids.
 router.get("/discharge-summaries", safe(async (req, res) => {
   const { rows } = await pool.query(

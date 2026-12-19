@@ -98,6 +98,32 @@
         520,
         440
       ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.HEALTHXP_URL }}/api/automation/run/prescription_ready",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-automation-key",
+              "value": "={{ $env.AUTOMATION_KEY }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "http-4",
+      "name": "Prescription ready",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        580
+      ]
     }
   ],
   "connections": {
@@ -116,6 +142,11 @@
           },
           {
             "node": "Follow-up reminder",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Prescription ready",
             "type": "main",
             "index": 0
           }
