@@ -27,7 +27,7 @@ const count = (key) => {
 setInterval(() => hits.forEach((v, k) => v.until < Date.now() && hits.delete(k)), WINDOW).unref();
 
 export const limitLogins = (req, res, next) => {
-  if (req.method !== 'POST' || !/(login|otp|password)/i.test(req.path)) return next();
+  if (req.method !== 'POST' || !/(login|otp|password|clinics)/i.test(req.path)) return next();
   const who = String(req.body?.email ?? req.body?.phone ?? req.body?.mobile ?? req.body?.identifier ?? '').toLowerCase();
   const account = count(`${req.ip}|${who}`);
   const address = count(req.ip);

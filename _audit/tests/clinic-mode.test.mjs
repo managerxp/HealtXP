@@ -75,6 +75,16 @@ test("every page in the Clinic menu opens without an error screen", async () => 
   assert.deepEqual(bad, []);
 });
 
+test("My clinics opens from the account menu and asks for the password", async () => {
+  await page.goto(`${APP}/dashboard`);
+  await page.getByRole("button", { name: /^Account menu for/ }).click();
+  await page.getByRole("menuitem", { name: "My clinics" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByText("Enter your password to see every clinic you work at.").waitFor();
+  await dialog.getByPlaceholder("Your password").waitFor();
+  await page.keyboard.press("Escape");
+});
+
 test("Hospital button brings the full menu back", async () => {
   await page.goto(`${APP}/dashboard`);
   await page.getByRole("button", { name: "Hospital", exact: true }).click();

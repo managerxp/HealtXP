@@ -11,6 +11,7 @@ import { sendRefillReminders } from "./services/refillNotify.js";
 import autopilotRouter from "./routes/autopilot.js";
 import automationRouter, { RUNNERS } from "./routes/automation.js";
 import whatsappInboundRouter from "./routes/whatsappInbound.js";
+import clinicsRouter from "./routes/clinics.js";
 import portalLinkRouter from "./routes/portalLink.js";
 import aiRouter from "./routes/ai.js";
 import cron from "node-cron";
@@ -716,6 +717,7 @@ app.use('/api/finance', accountingRouter);
 app.use('/api/ai', aiRouter);
 app.use('/api/autopilot', autopilotRouter);
 app.use('/api/automation', automationRouter);
+app.use('/api/clinics', clinicsRouter);
 app.use('/api/portal-link', portalLinkRouter);
 
 // Error handling middleware

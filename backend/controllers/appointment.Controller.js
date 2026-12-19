@@ -1,3 +1,5 @@
+import { tenant } from "../config/tenant.js";
+import { bookedElsewhere } from "../services/doctorClash.js";
 import { notifyAppointment } from "../services/appointmentNotify.js";
 import pool from "../config/database.js";
 
@@ -122,12 +124,20 @@ export const getAppointmentById = async (req, res) => {
 
 // Create new appointment
 export const createAppointment = async (req, res) => {
+  const db = await pool.connect();
   try {
-    await pool.query("BEGIN");
+    await db.query("BEGIN");
     const { emp_id, patient_id, slot_id, notes, hospital_id, date, services } = req.body;
 
+    // The same doctor may work at another clinic: never book them in two places at once (checked before the slot is taken)
+    const want = (await db.query("SELECT TO_CHAR(slot_date, 'YYYY-MM-DD') AS d, slot_start_time AS s, slot_end_time AS e FROM doctor_slots WHERE slot_id = $1", [slot_id])).rows[0];
+    if (want && await tenant.exit(() => bookedElsewhere(pool, { empId: emp_id, hospitalId: hospital_id, date: want.d, start: want.s, end: want.e }))) {
+      await db.query("ROLLBACK");
+      return res.status(409).json({ success: false, message: "This doctor is already booked at another clinic at that time. Please choose another time." });
+    }
+
     // Layer 1 — Atomic conditional lock.
-    const lockResult = await pool.query(
+    const lockResult = await db.query(
       `UPDATE doctor_slots
        SET status = 'Booked', reserved_until = NULL, reserved_by = NULL
        WHERE slot_id = $1
@@ -141,7 +151,7 @@ export const createAppointment = async (req, res) => {
     );
 
     if (lockResult.rowCount === 0) {
-      await pool.query("ROLLBACK");
+      await db.query("ROLLBACK");
       return res.status(409).json({
         success: false,
         message: "This slot was just booked by someone else. Please select another time.",
@@ -172,7 +182,7 @@ export const createAppointment = async (req, res) => {
     // Doctor queue number: use slot_no or compute next sequence for doctor on that date
     let doctorQueueNo = lockResult.rows[0].slot_no;
     if (!doctorQueueNo) {
-      const docQueueResult = await pool.query(
+      const docQueueResult = await db.query(
         `SELECT COALESCE(MAX(doctor_queue_no), 0) + 1 AS next_doc_queue
          FROM appointments
          WHERE hospital_id = $1
@@ -184,7 +194,7 @@ export const createAppointment = async (req, res) => {
     }
 
     // Overall queue number for that hospital on that date
-    const queueResult = await pool.query(
+    const queueResult = await db.query(
       `SELECT COALESCE(MAX(overall_queue_no), 0) + 1 AS next_queue
        FROM appointments
        WHERE hospital_id = $1
@@ -194,7 +204,7 @@ export const createAppointment = async (req, res) => {
     const overallQueueNo = queueResult.rows[0].next_queue;
 
     // Insert appointment with doctor_queue_no and overallQueueNo
-    const insertResult = await pool.query(
+    const insertResult = await db.query(
       `INSERT INTO appointments (emp_id, patient_id, slot_id, notes, hospital_id, appointment_date,
        overall_queue_no, doctor_queue_no)
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
@@ -206,7 +216,7 @@ export const createAppointment = async (req, res) => {
     const datePart = appointmentDate.replace(/-/g, "");
     const bookingNumber = `APT-${datePart}-${String(appointmentId).padStart(5, "0")}`;
 
-    const result = await pool.query(
+    const result = await db.query(
       `UPDATE appointments SET booking_number = $1 WHERE appointment_id = $2 RETURNING *`,
       [bookingNumber, appointmentId],
     );
@@ -223,7 +233,7 @@ export const createAppointment = async (req, res) => {
       const dateStr = `${year}${month}${day}`;
 
       // Get the sequence number for today
-      const sequenceResult = await pool.query(
+      const sequenceResult = await db.query(
         `SELECT COUNT(*) + 1 AS next_seq
          FROM billing_invoice
          WHERE DATE(invoice_date) = CURRENT_DATE AND hospital_id = $1`,
@@ -233,7 +243,7 @@ export const createAppointment = async (req, res) => {
       const invoiceNumber = `INV-${dateStr}-${sequenceNo}`;
 
       // Get patient UMR number if available
-      const patientInfo = await pool.query(
+      const patientInfo = await db.query(
         `SELECT umr_no FROM patients WHERE patient_id = $1`,
         [patient_id]
       );
@@ -244,7 +254,7 @@ export const createAppointment = async (req, res) => {
       const serviceItems = [];
 
       for (const service of services) {
-        const serviceDetails = await pool.query(
+        const serviceDetails = await db.query(
           `SELECT service_name, price FROM service_item_mapping WHERE service_id = $1`,
           [service.service_id]
         );
@@ -267,7 +277,7 @@ export const createAppointment = async (req, res) => {
 
       if (serviceItems.length > 0) {
         // Create invoice
-        const invoiceResult = await pool.query(
+        const invoiceResult = await db.query(
           `INSERT INTO billing_invoice 
            (patient_id, hospital_id, visits_id, umr_number, invoice_number, 
             invoice_date, total_amount, final_amount, is_paid, created_by, created_at)
@@ -291,7 +301,7 @@ export const createAppointment = async (req, res) => {
 
         // Insert invoice items
         for (const item of serviceItems) {
-          await pool.query(
+          await db.query(
             `INSERT INTO billing_invoice_items 
              (invoice_id, service_id, service_name, quantity, unit_price, total_price)
              VALUES ($1, $2, $3, $4, $5, $6)`,
@@ -307,7 +317,7 @@ export const createAppointment = async (req, res) => {
         }
 
         // Create payment record
-        await pool.query(
+        await db.query(
           `INSERT INTO billing_payments 
            (invoice_id, patient_id, visits_id, umr_no, hospital_id, 
             amount, payment_mode, is_clear, received_at)
@@ -335,7 +345,7 @@ export const createAppointment = async (req, res) => {
       }
     }
 
-    await pool.query("COMMIT");
+    await db.query("COMMIT");
     notifyAppointment("confirmed", appointmentId); // after the booking is saved; not awaited
 
     res.status(201).json({
@@ -347,13 +357,15 @@ export const createAppointment = async (req, res) => {
       },
     });
   } catch (error) {
-    await pool.query("ROLLBACK");
+    await db.query("ROLLBACK");
     console.error("Error creating appointment:", error);
     res.status(500).json({
       success: false,
       message: "Error creating appointment",
       error: error.message,
     });
+  } finally {
+    db.release();
   }
 };
 
