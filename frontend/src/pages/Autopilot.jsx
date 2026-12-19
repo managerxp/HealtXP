@@ -5,6 +5,7 @@ import { api } from "../utils/api";
 const LABELS = {
   all: ["Autopilot for this hospital", "The master switch. Nothing runs by itself while this is off."],
   appointment_reminder: ["Appointment reminder", "A WhatsApp message to the patient about a day before their appointment."],
+  appointment_reminder_1h: ["Appointment reminder, 1 hour before", "A second WhatsApp message to the patient about an hour before their appointment."],
   followup_reminder: ["Follow-up reminder", "A WhatsApp message the day before the follow-up date set when the patient was discharged."],
   bill_receipt: ["Bill receipt", "A WhatsApp receipt with the amount and bill number after a payment."],
   missed_appointment: ["Missed appointment note", "A WhatsApp note to a patient who did not come to a booked appointment, asking them to book a new time."],

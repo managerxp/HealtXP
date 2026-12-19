@@ -48,6 +48,7 @@ const PUBLIC_ENDPOINTS = [
   ['POST', /^\/patients\/public-register\/?$/],      // patient self-registration
   ['GET', /^\/feedback\/(?!report\/?$)[^/]+\/?$/],   // feedback link sent to a patient
   ['POST', /^\/feedback\/submit\/?$/],
+  ['POST', /^\/automation\/run\/[a-z0-9_]+\/?$/],  // n8n; the route checks AUTOMATION_KEY itself
 ];
 
 export const requireLogin = (req, res, next) => {

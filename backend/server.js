@@ -4,13 +4,12 @@ import cors from "cors";
 import dotenv from "dotenv";
 import path from "path";
 import session from "express-session";
-import { sendDueReminders } from "./services/appointmentNotify.js";
-import { sendFollowUpReminders } from "./services/followUpNotify.js";
 import { sendBillReceipts } from "./services/billReceiptNotify.js";
 import { sendMissedAppointmentNotes } from "./services/missedAppointmentNotify.js";
 import { sendDischargeNotes } from "./services/dischargeNotify.js";
 import { sendRefillReminders } from "./services/refillNotify.js";
 import autopilotRouter from "./routes/autopilot.js";
+import automationRouter, { RUNNERS } from "./routes/automation.js";
 import portalLinkRouter from "./routes/portalLink.js";
 import aiRouter from "./routes/ai.js";
 import cron from "node-cron";
@@ -714,6 +713,7 @@ app.use('/api/assets-inventory-dashboard', inventoryAssetsDashboardRouter);
 app.use('/api/finance', accountingRouter);
 app.use('/api/ai', aiRouter);
 app.use('/api/autopilot', autopilotRouter);
+app.use('/api/automation', automationRouter);
 app.use('/api/portal-link', portalLinkRouter);
 
 // Error handling middleware
@@ -730,8 +730,8 @@ app.listen(PORT, () => {
   cron.schedule("0 */6 * * *", () => {
     checkAndSendExpiringSubscriptionEmails();
   });
-  cron.schedule("*/15 * * * *", sendDueReminders);
-  cron.schedule("*/15 * * * *", sendFollowUpReminders);
+  // with AUTOMATION_KEY set, n8n runs the reminder jobs (POST /api/automation/run/<job>); the app's own timer stays off for them
+  if (!process.env.AUTOMATION_KEY) for (const run of Object.values(RUNNERS)) cron.schedule("*/15 * * * *", () => run());
   cron.schedule("*/15 * * * *", sendBillReceipts);
   cron.schedule("*/15 * * * *", sendMissedAppointmentNotes);
   cron.schedule("*/15 * * * *", sendDischargeNotes);

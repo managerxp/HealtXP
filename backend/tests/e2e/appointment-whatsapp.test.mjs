@@ -27,7 +27,7 @@ before(async () => {
     req.on("end", () => { sent.push(JSON.parse(body)); res.end("{}"); });
   }).listen(6197);
   await resetDb();
-  server = await startServer({ extraEnv: { WHATSAPP_API_URL: "http://localhost:6197/send", WHATSAPP_PRODUCT_TOKEN: "t", WHATSAPP_FROM_NUMBER: "910000000000", WHATSAPP_APPT_CONFIRM_TEMPLATE: "appt_confirmed", WHATSAPP_APPT_CANCEL_TEMPLATE: "appt_cancelled", WHATSAPP_APPT_REMINDER_TEMPLATE: "appt_reminder" } });
+  server = await startServer({ extraEnv: { WHATSAPP_API_URL: "http://localhost:6197/send", WHATSAPP_PRODUCT_TOKEN: "t", WHATSAPP_FROM_NUMBER: "910000000000", WHATSAPP_APPT_CONFIRM_TEMPLATE: "appt_confirmed", WHATSAPP_APPT_CANCEL_TEMPLATE: "appt_cancelled", WHATSAPP_APPT_REMINDER_TEMPLATE: "appt_reminder", WHATSAPP_APPT_REMINDER_1H_TEMPLATE: "appt_reminder_1h", AUTOMATION_KEY: "n8n-test-key-0123456789" } });
   token = await adminToken();
   const h = await call("POST", "/api/hospital-info", { country_id: 1, hospital_name: "Wa Hospital", email: "wa.admin@example.test", password: "E2e-Passw0rd!", contact_number: "9000000001", admin_first_name: "A", admin_last_name: "B", address: "1 Road" });
   ids.hospital = h.data.data.hospital.id;
@@ -105,4 +105,24 @@ test("the 24-hour reminder follows Autopilot: off, preview, quiet hours, then li
   await remind(); await settle();
   assert.equal(sent.length, 4, "never twice");
   assert.equal((await logs()).filter((l) => l.action === "sent").length, 1);
+});
+
+test("n8n can run the 1-hour reminder: key needed, Autopilot obeyed, sent only once", async () => {
+  const slot = (await db("insert into doctor_slots (employee_id, slot_date, slot_start_time, slot_end_time, slot_no, status) values ($1,(now() + interval '1 hour')::date,(now() + interval '1 hour')::time,'23:59',10,'Available') returning slot_id", [ids.doctor]))[0].slot_id;
+  const today = (await db("select (now() + interval '1 hour')::date::text as d"))[0].d;
+  assert.equal((await call("POST", "/api/appointments", { emp_id: ids.doctor, patient_id: ids.yes, slot_id: slot, hospital_id: ids.hospital, date: today })).status, 201);
+  const run = (job, key = "n8n-test-key-0123456789") => fetch(`http://localhost:6199/api/automation/run/${job}`, { method: "POST", headers: key ? { "x-automation-key": key } : {} });
+  const count = () => sent.filter((m) => params(m).element_name === "appt_reminder_1h").length;
+  assert.equal((await run("appointment_reminder_1h", "")).status, 401, "no key");
+  assert.equal((await run("appointment_reminder_1h", "wrong-key-wrong-key-1")).status, 401, "wrong key");
+  assert.equal((await run("nothing")).status, 404);
+  assert.equal((await run("appointment_reminder_1h")).status, 200);
+  assert.equal(count(), 0, "its own Autopilot switch is off");
+  assert.equal((await staff("PUT", "/api/autopilot/appointment_reminder_1h", { enabled: true, mode: "live", quiet_from: "00:00", quiet_to: "00:00" })).status, 200);
+  assert.equal((await run("appointment_reminder_1h")).status, 200);
+  await new Promise((r) => setTimeout(r, 1000));
+  assert.equal(count(), 1);
+  await run("appointment_reminder_1h");
+  await new Promise((r) => setTimeout(r, 800));
+  assert.equal(count(), 1, "never twice");
 });
