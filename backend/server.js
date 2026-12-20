@@ -24,6 +24,7 @@ import { auditAccess } from "./middleware/auditAccess.js";
 import privacyRoutes from "./routes/privacy.js";
 import printRoutes from "./routes/print.js";
 import { checkAndSendExpiringSubscriptionEmails } from "./controllers/common/plan.Controller.js";
+import { databaseReady } from "./config/database.js";
 
 dotenv.config();
 
@@ -727,21 +728,28 @@ app.use((err, req, res, next) => {
 });
 
 // Start server
-app.listen(PORT, () => {
-  console.log(`✅ Server is running on port ${PORT}`);
-  console.log("✅ Allowed Origins:", allowedOrigins);
+databaseReady
+  .then(() => {
+    app.listen(PORT, () => {
+      console.log(`✅ Server is running on port ${PORT}`);
+      console.log("✅ Allowed Origins:", allowedOrigins);
 
-  cron.schedule("0 */6 * * *", () => {
-    checkAndSendExpiringSubscriptionEmails();
+      cron.schedule("0 */6 * * *", () => {
+        checkAndSendExpiringSubscriptionEmails();
+      });
+      // with AUTOMATION_KEY set, n8n runs the reminder jobs (POST /api/automation/run/<job>); the app's own timer stays off for them
+      if (!process.env.AUTOMATION_KEY) for (const run of Object.values(RUNNERS)) cron.schedule("*/15 * * * *", () => run());
+      cron.schedule("*/15 * * * *", sendBillReceipts);
+      cron.schedule("*/15 * * * *", sendMissedAppointmentNotes);
+      cron.schedule("*/15 * * * *", sendDischargeNotes);
+      if (!process.env.AUTOMATION_KEY) cron.schedule("*/15 * * * *", () => RUNNERS.prescription_ready());
+      cron.schedule("*/15 * * * *", sendRefillReminders);
+      setTimeout(() => {
+        checkAndSendExpiringSubscriptionEmails();
+      }, 15000);
+    });
+  })
+  .catch((err) => {
+    console.error("❌ Database initialization failed. Server not started:", err.message);
+    process.exit(1);
   });
-  // with AUTOMATION_KEY set, n8n runs the reminder jobs (POST /api/automation/run/<job>); the app's own timer stays off for them
-  if (!process.env.AUTOMATION_KEY) for (const run of Object.values(RUNNERS)) cron.schedule("*/15 * * * *", () => run());
-  cron.schedule("*/15 * * * *", sendBillReceipts);
-  cron.schedule("*/15 * * * *", sendMissedAppointmentNotes);
-  cron.schedule("*/15 * * * *", sendDischargeNotes);
-  if (!process.env.AUTOMATION_KEY) cron.schedule("*/15 * * * *", () => RUNNERS.prescription_ready());
-  cron.schedule("*/15 * * * *", sendRefillReminders);
-  setTimeout(() => {
-    checkAndSendExpiringSubscriptionEmails();
-  }, 15000);
-});

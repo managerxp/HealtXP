@@ -6536,7 +6536,7 @@ async function insertSpecializationsIfEmpty() {
 }
 
 // Initialize
-(async () => {
+export const databaseReady = (async () => {
   console.log("🚀 Starting database initialization...");
 
   // A database still recovering after a restart can take minutes: wait for it instead of quitting.
