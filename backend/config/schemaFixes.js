@@ -66,6 +66,18 @@ const STATEMENTS = [
   table('clinic_whatsapp', 'id', `whatsapp_account_id TEXT, phone_number_id TEXT NOT NULL, display_phone TEXT, access_token TEXT NOT NULL`),
   'CREATE UNIQUE INDEX IF NOT EXISTS clinic_whatsapp_hospital ON clinic_whatsapp (hospital_id)',
   'CREATE UNIQUE INDEX IF NOT EXISTS clinic_whatsapp_number ON clinic_whatsapp (phone_number_id)',
+  // every WhatsApp message to or from a patient, for the Inbox screen; phone is digits with country code
+  table('whatsapp_messages', 'message_id', `phone VARCHAR(20) NOT NULL, direction VARCHAR(3) NOT NULL, body TEXT, wa_message_id TEXT, read_at TIMESTAMPTZ`),
+  'CREATE INDEX IF NOT EXISTS whatsapp_messages_chat ON whatsapp_messages (hospital_id, phone, message_id)',
+  'CREATE UNIQUE INDEX IF NOT EXISTS whatsapp_messages_wa ON whatsapp_messages (hospital_id, wa_message_id) WHERE wa_message_id IS NOT NULL',
+  ...columns('whatsapp_messages', ["status VARCHAR(10)"]), // sent, delivered, read or failed (outgoing only)
+  // who looks after a chat
+  table('whatsapp_chats', 'chat_id', `phone VARCHAR(20) NOT NULL, assigned_to INTEGER REFERENCES employees(employee_id) ON DELETE SET NULL`),
+  'CREATE UNIQUE INDEX IF NOT EXISTS whatsapp_chats_phone ON whatsapp_chats (hospital_id, phone)',
+  table('whatsapp_quick_replies', 'reply_id', `title VARCHAR(60) NOT NULL, body TEXT NOT NULL`),
+  // staff-only notes on a chat (never sent to the patient)
+  table('whatsapp_notes', 'note_id', `phone VARCHAR(20) NOT NULL, author_id INTEGER REFERENCES employees(employee_id) ON DELETE SET NULL, body TEXT NOT NULL`),
+  'CREATE INDEX IF NOT EXISTS whatsapp_notes_chat ON whatsapp_notes (hospital_id, phone, note_id)',
   ...columns('casesheets', ['history_of_present_illness TEXT', 'past_medical_history TEXT', 'medications TEXT', 'allergies TEXT',
     'nursing_notes JSONB', 'medical_notes TEXT']),
   ...columns('opd_visits', ['case_sheet_id INTEGER REFERENCES casesheets(casesheet_id) ON DELETE SET NULL', 'visit_status VARCHAR(30)']),

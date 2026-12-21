@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { clinicCredentials } from './clinicWhatsapp.js';
+import { recordMessage } from './whatsappInbox.js';
 
 export const sendWhatsAppTemplate = async ({ to, namespace, element_name, language, parameters }) => {
     const payload = {
@@ -532,6 +533,7 @@ export const sendTemplateText = async ({ to, template, params = [], buttons = []
             },
             { headers: { Authorization: `Bearer ${meta.token}`, "Content-Type": "application/json" }, timeout: 15000 },
         );
+        await recordMessage({ hospitalId, phone: toWhatsAppNumber(to), direction: 'out', body: `[Template ${template}] ${params.join(' | ')}`, waId: res.data?.messages?.[0]?.id });
         return res.data;
     }
     const payload = {
@@ -565,9 +567,22 @@ export const sendFreeText = async ({ to, text, hospitalId }) => {
     const meta = await metaCreds(hospitalId, false);
     if (!meta) return null;
     const base = process.env.WHATSAPP_GRAPH_URL || "https://graph.facebook.com";
-    return (await axios.post(
+    const res = await axios.post(
         `${base}/${process.env.WHATSAPP_API_VERSION || "v21.0"}/${meta.phoneId}/messages`,
         { messaging_product: "whatsapp", to: toWhatsAppNumber(to), type: "text", text: { body: text } },
         { headers: { Authorization: `Bearer ${meta.token}`, "Content-Type": "application/json" }, timeout: 15000 },
-    )).data;
+    );
+    await recordMessage({ hospitalId, phone: toWhatsAppNumber(to), direction: 'out', body: text, waId: res.data?.messages?.[0]?.id });
+    return res.data;
+};
+
+// What Meta says about the number a clinic sends from (its own, or the server's). Throws Meta's error if the call fails.
+export const phoneHealth = async (hospitalId) => {
+    const meta = await metaCreds(hospitalId, false);
+    if (!meta) return null;
+    const base = process.env.WHATSAPP_GRAPH_URL || "https://graph.facebook.com";
+    return (await axios.get(`${base}/${process.env.WHATSAPP_API_VERSION || "v21.0"}/${meta.phoneId}`, {
+        params: { fields: "display_phone_number,verified_name,quality_rating,status,name_status,messaging_limit_tier" },
+        headers: { Authorization: `Bearer ${meta.token}` }, timeout: 15000,
+    })).data;
 };

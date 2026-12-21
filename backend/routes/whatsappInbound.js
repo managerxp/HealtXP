@@ -7,6 +7,7 @@ import pool from "../config/database.js";
 import { logAction } from "../services/autopilot.js";
 import { sendFreeText } from "../services/whatsappService.js";
 import { clinicForNumber } from "../services/clinicWhatsapp.js";
+import { hospitalForPhone, recordMessage, recordStatus } from "../services/whatsappInbox.js";
 
 const router = express.Router();
 const CONFIRM = /^(1|yes|y|ok|okay|confirm|confirmed|haan|ha|han)$/i;
@@ -54,7 +55,10 @@ router.post("/", express.raw({ type: "*/*", limit: "1mb" }), async (req, res) =>
     const data = JSON.parse(body.toString("utf8"));
     for (const { value } of data.entry?.flatMap((e) => e.changes ?? []) ?? []) {
       const clinic = await clinicForNumber(value?.metadata?.phone_number_id); // null: the server's own number
+      for (const st of value?.statuses ?? []) await recordStatus(st.id, st.status);
       for (const m of value?.messages ?? []) {
+        const text = m.text?.body ?? m.button?.text ?? m.interactive?.button_reply?.title ?? m.interactive?.list_reply?.title ?? `[${m.type ?? "message"}]`;
+        await recordMessage({ hospitalId: clinic ?? (await hospitalForPhone(m.from).catch(() => null)), phone: m.from, direction: "in", body: text, waId: m.id });
         await handleReply(m.from, m.text?.body ?? m.button?.text ?? m.button?.payload ?? m.interactive?.button_reply?.title, m.id, undefined, clinic);
       }
     }

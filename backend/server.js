@@ -12,6 +12,8 @@ import autopilotRouter from "./routes/autopilot.js";
 import automationRouter, { RUNNERS } from "./routes/automation.js";
 import whatsappInboundRouter from "./routes/whatsappInbound.js";
 import clinicsRouter from "./routes/clinics.js";
+import whatsappInboxRouter from "./routes/whatsappInbox.js";
+import { forgetOldChats } from "./services/whatsappInbox.js";
 import portalLinkRouter from "./routes/portalLink.js";
 import aiRouter from "./routes/ai.js";
 import cron from "node-cron";
@@ -718,6 +720,7 @@ app.use('/api/ai', aiRouter);
 app.use('/api/autopilot', autopilotRouter);
 app.use('/api/automation', automationRouter);
 app.use('/api/clinics', clinicsRouter);
+app.use('/api/whatsapp-inbox', whatsappInboxRouter);
 app.use('/api/portal-link', portalLinkRouter);
 
 // Error handling middleware
@@ -741,6 +744,7 @@ app.listen(PORT, () => {
   cron.schedule("*/15 * * * *", sendDischargeNotes);
   if (!process.env.AUTOMATION_KEY) cron.schedule("*/15 * * * *", () => RUNNERS.prescription_ready());
   cron.schedule("*/15 * * * *", sendRefillReminders);
+  cron.schedule("30 3 * * *", () => forgetOldChats().catch((e) => console.error("Old chats not removed:", e.message)));
   setTimeout(() => {
     checkAndSendExpiringSubscriptionEmails();
   }, 15000);

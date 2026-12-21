@@ -41,10 +41,12 @@ import {
   Wallet,
   Wrench,
   X,
+  MessageCircle,
 } from "lucide-react";
 import WorkspaceAccountMenu from "./WorkspaceAccountMenu";
 import ModeSwitch from "../ModeSwitch";
 import { useAuth } from "../../../context/AuthContext";
+import { api } from "../../../utils/api";
 import healthxpLogo from "../../../assets/logo/healthxp-mark-light.svg";
 
 const API_BASE =
@@ -137,6 +139,13 @@ export default function WorkspaceNavigation({ modules, home }) {
   const [subState, setSubState] = useState(null);
 
   const opened = modules.find((module) => module.label === openModule);
+
+  // unread WhatsApp chats, checked whenever the page changes
+  const [unreadChats, setUnreadChats] = useState(0);
+  useEffect(() => {
+    if (isSuperAdmin || !user?.hospital_id) return;
+    api.get("/whatsapp-inbox/unread").then((r) => setUnreadChats(r.data.unread)).catch(() => {});
+  }, [isSuperAdmin, user?.hospital_id, pathname]);
 
   useEffect(() => {
     setOpenModule(null);
@@ -368,6 +377,13 @@ export default function WorkspaceNavigation({ modules, home }) {
             <Link className="ws-rail-item" to="/patient-portal-link" title="Patient portal link" aria-label="Patient portal link">
               <Link2 size={18} strokeWidth={1.8} />
               <span className="ws-rail-tooltip">Patient portal link</span>
+            </Link>
+          )}
+          {!isSuperAdmin && user?.hospital_id && (
+            <Link className="ws-rail-item" to="/whatsapp-inbox" title="WhatsApp inbox" aria-label={`WhatsApp inbox${unreadChats ? `, ${unreadChats} unread` : ""}`}>
+              <MessageCircle size={18} strokeWidth={1.8} />
+              {unreadChats > 0 && <span style={{ marginLeft: 4, background: "#0F766E", color: "#fff", borderRadius: 10, padding: "0 6px", fontSize: 11, fontWeight: 700 }}>{unreadChats}</span>}
+              <span className="ws-rail-tooltip">WhatsApp inbox</span>
             </Link>
           )}
           {isHospitalAdmin && (
