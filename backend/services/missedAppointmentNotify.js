@@ -30,7 +30,7 @@ export const sendMissedAppointmentNotes = async (send = sendTemplateText, now = 
     await runAutopilotJob(job, rows.map((r) => ({ ...r, entity: "appointment" })), async (r) => {
       try {
         const date = new Date(r.appointment_date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
-        await send({ to: r.phone_number, template, params: [r.first_name, r.hospital_name, date] });
+        await send({ to: r.phone_number, template, params: [r.first_name, r.hospital_name, date], hospitalId: r.hospital_id });
         return "sent";
       } catch (e) {
         console.error("Missed appointment WhatsApp not sent:", e.response?.data || e.message);

@@ -28,7 +28,7 @@ export const sendBillReceipts = async (send = sendTemplateText, now = new Date()
     await runAutopilotJob(job, rows.map((r) => ({ ...r, entity: "payment" })), async (r) => {
       try {
         const money = `${!r.currency || r.currency === "INR" ? "Rs" : r.currency} ${Number(r.amount).toLocaleString("en-IN", { maximumFractionDigits: 2 })}`;
-        await send({ to: r.phone_number, template, params: [r.first_name, money, r.hospital_name, r.invoice_number] });
+        await send({ to: r.phone_number, template, params: [r.first_name, money, r.hospital_name, r.invoice_number], hospitalId: r.hospital_id });
         return "sent";
       } catch (e) {
         console.error("Bill receipt WhatsApp not sent:", e.response?.data || e.message);

@@ -25,7 +25,7 @@ export const sendDischargeNotes = async (send = sendTemplateText, now = new Date
     );
     await runAutopilotJob(job, rows.map((r) => ({ ...r, entity: "discharge_summary" })), async (r) => {
       try {
-        await send({ to: r.phone_number, template, params: [r.first_name, r.hospital_name], buttons: [String(r.hospital_id)] });
+        await send({ to: r.phone_number, template, params: [r.first_name, r.hospital_name], buttons: [String(r.hospital_id)], hospitalId: r.hospital_id });
         return "sent";
       } catch (e) {
         console.error("Discharge WhatsApp not sent:", e.response?.data || e.message);

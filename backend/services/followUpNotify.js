@@ -25,7 +25,7 @@ export const sendFollowUpReminders = async (send = sendTemplateText, now = new D
     await runAutopilotJob(job, rows.map((r) => ({ ...r, entity: "discharge_summary" })), async (r) => {
       try {
         const date = new Date(r.follow_up_date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
-        await send({ to: r.phone_number, template, params: [r.first_name, r.hospital_name, date] });
+        await send({ to: r.phone_number, template, params: [r.first_name, r.hospital_name, date], hospitalId: r.hospital_id });
         return "sent";
       } catch (e) {
         console.error("Follow-up WhatsApp not sent:", e.response?.data || e.message);

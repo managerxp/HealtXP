@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { clinicCredentials } from './clinicWhatsapp.js';
 
 export const sendWhatsAppTemplate = async ({ to, namespace, element_name, language, parameters }) => {
     const payload = {
@@ -506,11 +507,16 @@ export const toWhatsAppNumber = (phone) => {
 
 // Templates must be approved by WhatsApp first; name them in .env (see deploy/backend.env.example).
 // buttons: one value per dynamic-link button, in order (Meta path only); it fills the {{1}} at the end of the button address
-export const sendTemplateText = async ({ to, template, params = [], buttons = [] }) => {
-    if (!gatewayReady() && metaReady()) {
+// hospitalId (optional): a clinic with its own connected number sends from it; everyone else uses the server's number
+const metaCreds = async (hospitalId, viaGateway) =>
+    (await clinicCredentials(hospitalId)) ?? (!viaGateway && metaReady() ? { phoneId: process.env.WHATSAPP_PHONE_ID, token: process.env.WHATSAPP_TOKEN } : null);
+
+export const sendTemplateText = async ({ to, template, params = [], buttons = [], hospitalId }) => {
+    const meta = await metaCreds(hospitalId, gatewayReady());
+    if (meta) {
         const base = process.env.WHATSAPP_GRAPH_URL || "https://graph.facebook.com"; // the override is for tests
         const res = await axios.post(
-            `${base}/${process.env.WHATSAPP_API_VERSION || "v21.0"}/${process.env.WHATSAPP_PHONE_ID}/messages`,
+            `${base}/${process.env.WHATSAPP_API_VERSION || "v21.0"}/${meta.phoneId}/messages`,
             {
                 messaging_product: "whatsapp",
                 to: toWhatsAppNumber(to),
@@ -524,7 +530,7 @@ export const sendTemplateText = async ({ to, template, params = [], buttons = []
                     ],
                 },
             },
-            { headers: { Authorization: `Bearer ${process.env.WHATSAPP_TOKEN}`, "Content-Type": "application/json" }, timeout: 15000 },
+            { headers: { Authorization: `Bearer ${meta.token}`, "Content-Type": "application/json" }, timeout: 15000 },
         );
         return res.data;
     }
@@ -555,12 +561,13 @@ export const sendTemplateText = async ({ to, template, params = [], buttons = []
 };
 
 // A plain reply, allowed by WhatsApp only within 24 hours of the patient's own message (so only used to answer one). Meta path only.
-export const sendFreeText = async ({ to, text }) => {
-    if (!metaReady()) return null;
+export const sendFreeText = async ({ to, text, hospitalId }) => {
+    const meta = await metaCreds(hospitalId, false);
+    if (!meta) return null;
     const base = process.env.WHATSAPP_GRAPH_URL || "https://graph.facebook.com";
     return (await axios.post(
-        `${base}/${process.env.WHATSAPP_API_VERSION || "v21.0"}/${process.env.WHATSAPP_PHONE_ID}/messages`,
+        `${base}/${process.env.WHATSAPP_API_VERSION || "v21.0"}/${meta.phoneId}/messages`,
         { messaging_product: "whatsapp", to: toWhatsAppNumber(to), type: "text", text: { body: text } },
-        { headers: { Authorization: `Bearer ${process.env.WHATSAPP_TOKEN}`, "Content-Type": "application/json" }, timeout: 15000 },
+        { headers: { Authorization: `Bearer ${meta.token}`, "Content-Type": "application/json" }, timeout: 15000 },
     )).data;
 };

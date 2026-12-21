@@ -6,12 +6,14 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import pool from "../config/database.js";
 import { logAction } from "../services/autopilot.js";
 import { sendFreeText } from "../services/whatsappService.js";
+import { clinicForNumber } from "../services/clinicWhatsapp.js";
 
 const router = express.Router();
 const CONFIRM = /^(1|yes|y|ok|okay|confirm|confirmed|haan|ha|han)$/i;
 const RESCHEDULE = /^(2|no|reschedule|change|cancel)$/i;
 
-export const handleReply = async (from, text, messageId, send = sendFreeText) => {
+// hospitalId: set when the patient wrote to a clinic's own number, so only that clinic's appointments are touched
+export const handleReply = async (from, text, messageId, send = sendFreeText, hospitalId = null) => {
   const t = String(text ?? "").trim().replace(/[.!]+$/, "");
   const kind = CONFIRM.test(t) ? "confirmed" : RESCHEDULE.test(t) ? "reschedule" : null;
   if (!kind) return null;
@@ -23,14 +25,15 @@ export const handleReply = async (from, text, messageId, send = sendFreeText) =>
        LEFT JOIN doctor_slots s ON s.slot_id = a.slot_id
       WHERE RIGHT(REGEXP_REPLACE(c.phone_number, '\\D', '', 'g'), 10) = RIGHT($1, 10)
         AND a.appointment_date >= CURRENT_DATE AND a.status NOT IN ('cancelled', 'rescheduled')
+        AND ($2::int IS NULL OR a.hospital_id = $2)
       ORDER BY a.appointment_date, s.slot_start_time LIMIT 1`,
-    [String(from).replace(/\D/g, "")],
+    [String(from).replace(/\D/g, ""), hospitalId],
   );
   const a = rows[0];
   if (!a) return null;
   await logAction(a.hospital_id, "patient_reply", "appointment", a.appointment_id, kind, messageId);
   const date = new Date(a.appointment_date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
-  await send({ to: from, text: kind === "confirmed" ? `Thank you. Your appointment on ${date} is confirmed.` : "No problem. The clinic will contact you to choose a new time." }).catch((e) => console.error("Reply not sent:", e.response?.data || e.message));
+  await send({ to: from, hospitalId: a.hospital_id, text: kind === "confirmed" ? `Thank you. Your appointment on ${date} is confirmed.` : "No problem. The clinic will contact you to choose a new time." }).catch((e) => console.error("Reply not sent:", e.response?.data || e.message));
   return kind;
 };
 
@@ -49,8 +52,11 @@ router.post("/", express.raw({ type: "*/*", limit: "1mb" }), async (req, res) =>
   if (!secret || got.length !== want.length || !timingSafeEqual(Buffer.from(got), Buffer.from(want))) return res.sendStatus(401);
   try {
     const data = JSON.parse(body.toString("utf8"));
-    for (const m of data.entry?.flatMap((e) => e.changes ?? []).flatMap((c) => c.value?.messages ?? []) ?? []) {
-      await handleReply(m.from, m.text?.body ?? m.button?.text ?? m.button?.payload ?? m.interactive?.button_reply?.title, m.id);
+    for (const { value } of data.entry?.flatMap((e) => e.changes ?? []) ?? []) {
+      const clinic = await clinicForNumber(value?.metadata?.phone_number_id); // null: the server's own number
+      for (const m of value?.messages ?? []) {
+        await handleReply(m.from, m.text?.body ?? m.button?.text ?? m.button?.payload ?? m.interactive?.button_reply?.title, m.id, undefined, clinic);
+      }
     }
   } catch (e) {
     console.error("WhatsApp reply not handled:", e.message);

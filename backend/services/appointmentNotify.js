@@ -14,7 +14,7 @@ export const notifyAppointment = async (kind, appointmentId, send = sendTemplate
     if (!template || !whatsappReady()) return "skipped";
     // only patients who said yes to WhatsApp at registration
     const { rows } = await pool.query(
-      `SELECT p.first_name, c.phone_number, h.hospital_name,
+      `SELECT a.hospital_id, p.first_name, c.phone_number, h.hospital_name,
               TRIM(CONCAT_WS(' ', e.first_name, e.last_name)) AS doctor,
               a.appointment_date, s.slot_start_time
          FROM appointments a
@@ -30,7 +30,7 @@ export const notifyAppointment = async (kind, appointmentId, send = sendTemplate
     if (!r?.phone_number) return "skipped";
     const date = new Date(r.appointment_date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
     const time = r.slot_start_time ? String(r.slot_start_time).slice(0, 5) : "your slot";
-    await send({ to: r.phone_number, template, params: [r.first_name, r.hospital_name, r.doctor ? `Dr ${r.doctor}` : "the doctor", date, time] });
+    await send({ to: r.phone_number, template, params: [r.first_name, r.hospital_name, r.doctor ? `Dr ${r.doctor}` : "the doctor", date, time], hospitalId: r.hospital_id });
     return "sent";
   } catch (e) {
     console.error("Appointment WhatsApp not sent:", e.response?.data || e.message);

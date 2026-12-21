@@ -17,7 +17,7 @@ export const notifyReportReady = async (caseSheetId, hospitalId) => {
     );
     if (!rows[0]?.phone_number) return;
     const link = `${process.env.PORTAL_URL.replace(/\/$/, "")}/patient-login?h=${hospitalId}`;
-    await sendTemplateText({ to: rows[0].phone_number, template, params: [rows[0].first_name, rows[0].hospital_name, link] });
+    await sendTemplateText({ to: rows[0].phone_number, template, params: [rows[0].first_name, rows[0].hospital_name, link], hospitalId });
   } catch (e) {
     console.error("Report WhatsApp not sent:", e.response?.data || e.message);
   }

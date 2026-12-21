@@ -32,7 +32,7 @@ export const sendRefillReminders = async (send = sendTemplateText, now = new Dat
     await runAutopilotJob(job, rows.map((r) => ({ ...r, entity: "patient" })), async (r) => {
       try {
         const date = new Date(r.ends).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
-        await send({ to: r.phone_number, template, params: [r.first_name, r.hospital_name, date] });
+        await send({ to: r.phone_number, template, params: [r.first_name, r.hospital_name, date], hospitalId: r.hospital_id });
         return "sent";
       } catch (e) {
         console.error("Refill reminder WhatsApp not sent:", e.response?.data || e.message);
