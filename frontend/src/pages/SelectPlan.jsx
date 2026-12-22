@@ -244,7 +244,7 @@ export default function SelectPlan() {
                 HealthXP Subscription
               </Text>
               <Text fontSize="12px" color="#6B6B75">
-                {hospitalName ? `Hospital: ${hospitalName}` : "Select your workspace plan"}
+                {hospitalName ? `${user?.facility_type === "clinic" ? "Clinic" : "Hospital"}: ${hospitalName}` : "Select your workspace plan"}
               </Text>
             </Box>
           </HStack>
@@ -306,7 +306,7 @@ export default function SelectPlan() {
                 )}
               </HStack>
               <Text fontSize={{ base: "22px", md: "28px" }} fontWeight="700" letterSpacing="-0.03em">
-                Choose a subscription plan to activate your hospital workspace
+                Choose a subscription plan to activate your {user?.facility_type === "clinic" ? "clinic" : "hospital"} workspace
               </Text>
               <Text fontSize="13.5px" color="rgba(255,255,255,0.72)" mt="6px">
                 {canUseFreeTrial

@@ -54,6 +54,27 @@ test("a staff record that only shares the email does not open the other clinic",
   await sql("UPDATE communication SET password = $1 WHERE contact_id = $2", [hash, other]);
 });
 
+test("an administrator adds branches under different names; each is its own clinic with the same login", async () => {
+  const add = (name) => api("POST", "/api/clinics/branches", { token: tok.a, body: { branch_name: name, city: "Hyderabad" } });
+  assert.equal((await add("x")).status, 400, "a name is needed");
+  assert.equal((await add("clinic a")).status, 409, "same name as a clinic you already have");
+  const one = await add("Clinic A - Jubilee Hills");
+  assert.equal(one.status, 201, JSON.stringify(one.data));
+  { const two = await add("Clinic A - Banjara Hills"); assert.equal(two.status, 201, JSON.stringify(two.data)); }
+  assert.equal((await add("Clinic A - Banjara Hills")).status, 409, "two branches cannot share a name");
+
+  const mine = (await api("POST", "/api/clinics/mine", { token: tok.a, body: { password } })).data.clinics;
+  assert.deepEqual(mine.map((c) => [c.hospital_name, c.is_branch]), [["Clinic A", false], ["Clinic A - Banjara Hills", true], ["Clinic A - Jubilee Hills", true], ["Clinic B", false]]);
+
+  // the same email and password opens the branch, which starts empty (its own patients) and is a clinic of the same kind
+  const login = (await api("POST", "/api/auth/login", { body: { email, password, hospital_id: one.data.hospital_id } })).data;
+  assert.ok(login.token, JSON.stringify(login));
+  assert.equal(login.user.hospital_id, one.data.hospital_id);
+  const patients = await api("GET", `/api/patients?hospital_id=${one.data.hospital_id}`, { token: login.token });
+  assert.equal(patients.status, 200);
+  assert.ok(!JSON.stringify(patients.data).includes("Pata"), "the branch must not see Clinic A's patients");
+});
+
 test("the same doctor cannot be booked at two clinics at the same time", async () => {
   // the doctors of A and B are one person: same email
   const mailOf = async (h) => (await sql("SELECT contact_id FROM employees WHERE employee_id = $1", [id["emp" + h]])).rows[0].contact_id;

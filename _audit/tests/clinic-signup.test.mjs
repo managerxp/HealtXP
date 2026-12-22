@@ -21,6 +21,8 @@ const signIn = async () => {
   await page.fill('input[type="email"] >> nth=0', email);
   await page.fill('input[type="password"] >> nth=0', password);
   await page.keyboard.press("Enter");
+  const pick = page.locator("select").filter({ hasText: "Choose your clinic or branch" }); // the clinic now has branches: same email, so choose the main clinic
+  if (await pick.waitFor({ timeout: 4000 }).then(() => true, () => false)) { await pick.selectOption({ label: "Test Clinic E2E" }); await page.keyboard.press("Enter"); }
   await page.waitForURL(/\/(dashboard|select-plan)/, { timeout: 30000 });
   if (page.url().includes("select-plan")) await page.getByRole("button", { name: /Start 14-Day Free Trial/ }).click(); // a clinic that has not picked a plan yet
   await page.waitForURL("**/dashboard", { timeout: 30000 });

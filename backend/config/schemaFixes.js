@@ -66,6 +66,8 @@ const STATEMENTS = [
   ...columns('hospital_info', ["facility_type VARCHAR(10) NOT NULL DEFAULT 'hospital'"]),
   // the date the doctor asks the patient to come back (WhatsApp reminder the day before)
   ...columns('prescriptions', ['follow_up_date DATE']),
+  // a branch points at the clinic it was added from
+  ...columns('hospital_info', ['parent_hospital_id INTEGER REFERENCES hospital_info(hospital_id) ON DELETE SET NULL']),
   // a clinic's own WhatsApp number; the token is stored encrypted (services/clinicWhatsapp.js)
   table('clinic_whatsapp', 'id', `whatsapp_account_id TEXT, phone_number_id TEXT NOT NULL, display_phone TEXT, access_token TEXT NOT NULL`),
   'CREATE UNIQUE INDEX IF NOT EXISTS clinic_whatsapp_hospital ON clinic_whatsapp (hospital_id)',

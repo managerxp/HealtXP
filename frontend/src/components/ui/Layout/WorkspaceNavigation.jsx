@@ -245,7 +245,7 @@ export default function WorkspaceNavigation({ modules, home }) {
         id: "sub-missing",
         tone: "warning",
         title: "No active subscription",
-        detail: "Please choose a plan to keep your hospital workspace active.",
+        detail: `Please choose a plan to keep your ${user?.facility_type === "clinic" ? "clinic" : "hospital"} workspace active.`,
         actionLabel: "Select Plan",
         actionPath: "/select-plan",
       });

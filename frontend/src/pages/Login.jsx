@@ -168,7 +168,7 @@ const Login = () => {
       if (result.hospitals) {
         setHospitals(result.hospitals);
         setHospitalId("");
-        setError("This email is used at more than one hospital. Choose yours, then sign in again.");
+        setError("This email is used at more than one clinic, branch or hospital. Choose one, then sign in again.");
       } else if (result.success) {
         toast({
           title: "Login Successful",
@@ -605,7 +605,7 @@ const Login = () => {
                     {registeredInfo.hospital_name} is ready
                   </h2>
                   <p style={{ margin: "0 0 18px", fontSize: "13px", color: "#6F6F7B" }}>
-                    Your hospital workspace and administrator account have been created. Sign in now to manage patients, OPD, IPD, lab, pharmacy, and billing.
+                    Your {regForm.facility_type === "clinic" ? "clinic" : "hospital"} workspace and administrator account have been created. Sign in now to manage patients, appointments, prescriptions, pharmacy, and billing.
                   </p>
 
                   <div
@@ -1520,7 +1520,7 @@ const Login = () => {
 
                     {hospitals.length > 0 && (
                       <div style={{ display: "grid", gap: "6px" }}>
-                        <label htmlFor="login-hospital" style={{ fontSize: "12px", fontWeight: 600 }}>Hospital</label>
+                        <label htmlFor="login-hospital" style={{ fontSize: "12px", fontWeight: 600 }}>Clinic or branch</label>
                         <select
                           id="login-hospital"
                           required
@@ -1528,7 +1528,7 @@ const Login = () => {
                           onChange={(e) => setHospitalId(e.target.value)}
                           style={{ height: "44px", borderRadius: "12px", border: "1px solid #D9D9E0", padding: "0 12px", background: "transparent", color: "inherit" }}
                         >
-                          <option value="">Choose your hospital</option>
+                          <option value="">Choose your clinic or branch</option>
                           {hospitals.map((h) => <option key={h.hospital_id} value={h.hospital_id}>{h.hospital_name}</option>)}
                         </select>
                       </div>

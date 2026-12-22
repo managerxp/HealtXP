@@ -358,7 +358,7 @@ export default function MyPlan() {
                     No Active Subscription
                   </Text>
                   <Text fontSize="13px" color="rgba(255,255,255,0.72)" mt="4px">
-                    Choose a subscription plan below to activate your hospital workspace.
+                    Choose a subscription plan below to activate your {user?.facility_type === "clinic" ? "clinic" : "hospital"} workspace.
                   </Text>
                 </Box>
               </Flex>
