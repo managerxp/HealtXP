@@ -48,6 +48,11 @@ export default function WorkspaceAccountMenu({ compact = false }) {
           </MenuItem>
         )}
         {isHospitalAdmin && (
+          <MenuItem as={Link} to="/branch-overview" borderRadius="10px" icon={<Building2 size={16} />}>
+            Branch overview
+          </MenuItem>
+        )}
+        {isHospitalAdmin && (
           <MenuItem as={Link} to="/patient-portal-link" borderRadius="10px" icon={<Link2 size={16} />}>
             Patient portal link
           </MenuItem>

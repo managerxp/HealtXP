@@ -52,3 +52,12 @@ export const recordStatus = async (waId, status) => {
     console.error("WhatsApp status not saved:", e.message);
   }
 };
+
+// One row per message sent (template or reply), kept for the super admin's usage screen. Never throws.
+export const recordUsage = async ({ hospitalId, kind, template = null, ok = true }) => {
+  try {
+    await (await db()).query("INSERT INTO whatsapp_usage (hospital_id, kind, template, ok) VALUES ($1,$2,$3,$4)", [hospitalId ?? null, kind, template, ok]);
+  } catch (e) {
+    console.error("WhatsApp usage not saved:", e.message);
+  }
+};

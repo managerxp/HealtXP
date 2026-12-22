@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { clinicCredentials } from './clinicWhatsapp.js';
-import { recordMessage } from './whatsappInbox.js';
+import { recordMessage, recordUsage } from './whatsappInbox.js';
 
 export const sendWhatsAppTemplate = async ({ to, namespace, element_name, language, parameters }) => {
     const payload = {
@@ -512,7 +512,7 @@ export const toWhatsAppNumber = (phone) => {
 const metaCreds = async (hospitalId, viaGateway) =>
     (await clinicCredentials(hospitalId)) ?? (!viaGateway && metaReady() ? { phoneId: process.env.WHATSAPP_PHONE_ID, token: process.env.WHATSAPP_TOKEN } : null);
 
-export const sendTemplateText = async ({ to, template, params = [], buttons = [], hospitalId }) => {
+const deliverTemplate = async ({ to, template, params = [], buttons = [], hospitalId }) => {
     const meta = await metaCreds(hospitalId, gatewayReady());
     if (meta) {
         const base = process.env.WHATSAPP_GRAPH_URL || "https://graph.facebook.com"; // the override is for tests
@@ -562,6 +562,18 @@ export const sendTemplateText = async ({ to, template, params = [], buttons = []
     return (await axios.post(process.env.WHATSAPP_API_URL, payload, { headers: { "Content-Type": "application/json" } })).data;
 };
 
+// every send is counted per clinic (hospitalId empty = the platform itself, e.g. login codes), failures too
+export const sendTemplateText = async (args) => {
+    try {
+        const res = await deliverTemplate(args);
+        await recordUsage({ hospitalId: args.hospitalId, kind: "template", template: args.template });
+        return res;
+    } catch (e) {
+        await recordUsage({ hospitalId: args.hospitalId, kind: "template", template: args.template, ok: false });
+        throw e;
+    }
+};
+
 // A plain reply, allowed by WhatsApp only within 24 hours of the patient's own message (so only used to answer one). Meta path only.
 export const sendFreeText = async ({ to, text, hospitalId }) => {
     const meta = await metaCreds(hospitalId, false);
@@ -573,6 +585,7 @@ export const sendFreeText = async ({ to, text, hospitalId }) => {
         { headers: { Authorization: `Bearer ${meta.token}`, "Content-Type": "application/json" }, timeout: 15000 },
     );
     await recordMessage({ hospitalId, phone: toWhatsAppNumber(to), direction: 'out', body: text, waId: res.data?.messages?.[0]?.id });
+    await recordUsage({ hospitalId, kind: "reply" });
     return res.data;
 };
 

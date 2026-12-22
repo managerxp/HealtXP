@@ -39,7 +39,7 @@ test("my clinics lists both clinics for the right password and refuses a wrong o
   const ok = await api("POST", "/api/clinics/mine", { token: tok.a, body: { password } });
   assert.equal(ok.status, 200, JSON.stringify(ok.data));
   assert.deepEqual(ok.data.clinics.map((c) => [c.hospital_name, c.current]), [["Clinic A", true], ["Clinic B", false]]);
-  assert.deepEqual(Object.keys(ok.data.clinics[1].today), ["appointments", "visits", "collected"]);
+  assert.deepEqual(Object.keys(ok.data.clinics[1].today), ["appointments", "visits", "collected", "month_collected"]);
   assert.equal((await api("POST", "/api/clinics/mine", { token: tok.a, body: { password: "nope" } })).status, 401);
   assert.equal((await api("POST", "/api/clinics/mine", { body: { password } })).status, 401, "needs a login");
 });

@@ -73,6 +73,19 @@ for (const [name, path] of [["home", "/dashboard"], ["new patient", "/add-patien
   });
 }
 
+test("branch overview shows every branch side by side with a total", async () => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${APP}/dashboard`);
+  await page.getByRole("button", { name: /^Account menu for/ }).click();
+  await page.getByRole("menuitem", { name: "Branch overview" }).click();
+  await page.waitForURL("**/branch-overview");
+  await page.getByLabel(/Enter your password/).fill(password);
+  await page.getByRole("button", { name: "Show branches" }).click();
+  await page.getByText("All together").waitFor();
+  assert.ok(await page.getByText("Test Clinic E2E").first().isVisible());
+  assert.ok(await page.getByText("(branch)").count() >= 1, "branches are listed");
+});
+
 test("add a branch with a different name from My clinics, then open it with the same login", async () => {
   await page.setViewportSize({ width: 1440, height: 900 });
   const branch = `Test Clinic - Branch ${Date.now().toString().slice(-6)}`;

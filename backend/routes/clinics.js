@@ -29,6 +29,7 @@ const today = async (hospitalId) => {
     appointments: await one("SELECT COUNT(*) AS n FROM appointments WHERE hospital_id = $1 AND appointment_date = CURRENT_DATE AND status NOT IN ('cancelled', 'rescheduled')"),
     visits: await one("SELECT COUNT(*) AS n FROM opd_visits WHERE hospital_id = $1 AND visit_date::date = CURRENT_DATE"),
     collected: await one("SELECT COALESCE(SUM(total_amount), 0) AS n FROM billing_invoice WHERE hospital_id = $1 AND is_paid AND invoice_date::date = CURRENT_DATE"),
+    month_collected: await one("SELECT COALESCE(SUM(total_amount), 0) AS n FROM billing_invoice WHERE hospital_id = $1 AND is_paid AND date_trunc('month', invoice_date) = date_trunc('month', CURRENT_DATE)"),
   };
 };
 

@@ -12,6 +12,7 @@ import autopilotRouter from "./routes/autopilot.js";
 import automationRouter, { RUNNERS } from "./routes/automation.js";
 import whatsappInboundRouter from "./routes/whatsappInbound.js";
 import clinicsRouter from "./routes/clinics.js";
+import usageRouter from "./routes/usage.js";
 import whatsappInboxRouter from "./routes/whatsappInbox.js";
 import { forgetOldChats } from "./services/whatsappInbox.js";
 import portalLinkRouter from "./routes/portalLink.js";
@@ -720,6 +721,7 @@ app.use('/api/ai', aiRouter);
 app.use('/api/autopilot', autopilotRouter);
 app.use('/api/automation', automationRouter);
 app.use('/api/clinics', clinicsRouter);
+app.use('/api/usage', usageRouter);
 app.use('/api/whatsapp-inbox', whatsappInboxRouter);
 app.use('/api/portal-link', portalLinkRouter);
 

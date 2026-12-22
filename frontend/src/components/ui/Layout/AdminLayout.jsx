@@ -10,6 +10,9 @@ const modules = [
   { label: "Plans", items: [
     { label: "Subscription plans", path: "/admin-plans" },
   ] },
+  { label: "Usage", items: [
+    { label: "WhatsApp usage", path: "/admin-usage" },
+  ] },
   { label: "Configuration", items: [
     { label: "Countries & currencies", path: "/country-currency" },
     { label: "Print templates", path: "/customization/print-templates" },

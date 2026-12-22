@@ -399,6 +399,7 @@ const HRReportsPage = lazy(() => import("./modules/HRModule/Reports/HRReportsPag
 const LeaveReportPage = lazy(() => import("./modules/HRModule/Reports/LeaveReportPage.jsx"));
 const AdminPage = lazy(() => import("./pages/AdminDashboard.jsx"));
 const AdminPlans = lazy(() => import("./pages/AdminPlans.jsx"));
+const AdminUsage = lazy(() => import("./pages/AdminUsage.jsx"));
 const SelectPlan = lazy(() => import("./pages/SelectPlan.jsx"));
 const MyPlan = lazy(() => import("./pages/MyPlan.jsx"));
 const LeaveTypeManagement = lazy(() => import("./modules/HRModule/Leave/LeaveTypeManagement.jsx"));
@@ -427,6 +428,7 @@ const PrivacyNotice = lazy(() => import("./pages/PrivacyNotice.jsx"));
 const PrivacyAdmin = lazy(() => import("./pages/PrivacyAdmin.jsx"));
 const Autopilot = lazy(() => import("./pages/Autopilot.jsx"));
 const WhatsAppInbox = lazy(() => import("./pages/WhatsAppInbox.jsx"));
+const BranchOverview = lazy(() => import("./pages/BranchOverview.jsx"));
 const PatientPortalLink = lazy(() => import("./pages/PatientPortalLink.jsx"));
 
 function App() {
@@ -443,6 +445,7 @@ function App() {
             <Route path="/privacy-requests" element={<ProtectedRoute><Layout><PrivacyAdmin /></Layout></ProtectedRoute>} />
             <Route path="/autopilot" element={<ProtectedRoute><Layout><Autopilot /></Layout></ProtectedRoute>} />
             <Route path="/whatsapp-inbox" element={<ProtectedRoute><Layout><WhatsAppInbox /></Layout></ProtectedRoute>} />
+            <Route path="/branch-overview" element={<ProtectedRoute><Layout><BranchOverview /></Layout></ProtectedRoute>} />
             <Route path="/patient-portal-link" element={<ProtectedRoute><Layout><PatientPortalLink /></Layout></ProtectedRoute>} />
             <Route path="/" element={<LandingPage />} />
             <Route
@@ -4262,6 +4265,15 @@ function App() {
               element={
                 <ProtectedRoute superAdminOnly>
                     <AdminPage/>
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/admin-usage"
+              element={
+                <ProtectedRoute superAdminOnly>
+                    <AdminUsage />
                 </ProtectedRoute>
               }
             />

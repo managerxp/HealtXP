@@ -78,6 +78,9 @@ const STATEMENTS = [
   'CREATE UNIQUE INDEX IF NOT EXISTS whatsapp_messages_wa ON whatsapp_messages (hospital_id, wa_message_id) WHERE wa_message_id IS NOT NULL',
   ...columns('whatsapp_messages', ["status VARCHAR(10)"]), // sent, delivered, read or failed (outgoing only)
   // who looks after a chat
+  // one row per WhatsApp message the server sends (kept for good, unlike the chat copies), so the super admin can see usage per clinic
+  table('whatsapp_usage', 'usage_id', `kind VARCHAR(10) NOT NULL, template TEXT, ok BOOLEAN NOT NULL DEFAULT TRUE`),
+  'CREATE INDEX IF NOT EXISTS whatsapp_usage_clinic ON whatsapp_usage (hospital_id, created_at)',
   table('whatsapp_chats', 'chat_id', `phone VARCHAR(20) NOT NULL, assigned_to INTEGER REFERENCES employees(employee_id) ON DELETE SET NULL`),
   'CREATE UNIQUE INDEX IF NOT EXISTS whatsapp_chats_phone ON whatsapp_chats (hospital_id, phone)',
   table('whatsapp_quick_replies', 'reply_id', `title VARCHAR(60) NOT NULL, body TEXT NOT NULL`),
