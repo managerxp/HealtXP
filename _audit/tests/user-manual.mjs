@@ -2,6 +2,7 @@
 // Run with the backend (6100) and built frontend (5174) up:  node user-manual.mjs
 import { chromium } from "playwright-core";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { env } from "../../backend/tests/e2e/harness.mjs"; // for the super admin sign-in only; nothing is printed
 
 const APP = "http://localhost:5174", API = "http://localhost:6100";
 const OUT = new URL("../../docs/user-manual/", import.meta.url);
@@ -9,10 +10,11 @@ mkdirSync(new URL("img/", OUT), { recursive: true });
 const [email, password] = readFileSync(new URL("../../backend/tests/e2e/results/dev-login.txt", import.meta.url), "utf8").trim().split(/\r?\n/);
 const login = await fetch(`${API}/api/auth/login`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password }) }).then((r) => r.json());
 
+const adminLogin = await fetch(`${API}/api/auth/login`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: env.ADMIN_EMAIL.trim(), password: env.ADMIN_PASSWORD.trim() }) }).then((r) => r.json());
 const browser = await chromium.launch({ channel: "msedge", headless: true });
-async function open(signedIn) {
+async function open(signedIn, token = login.token) {
   const ctx = await browser.newContext({ viewport: { width: 1366, height: 800 } });
-  await ctx.addInitScript((t) => { try { if (t) localStorage.setItem("token", t); localStorage.setItem("hx_nav", "expanded"); } catch {} }, signedIn ? login.token : null);
+  await ctx.addInitScript((t) => { try { if (t) localStorage.setItem("token", t); localStorage.setItem("hx_nav", "expanded"); } catch {} }, signedIn ? token : null);
   await ctx.route(`${API}/**`, (r) => (["GET", "OPTIONS"].includes(r.request().method()) ? r.continue() : r.abort()));
   return ctx.newPage();
 }
@@ -30,7 +32,8 @@ async function shot(page, file, path, act) {
   } catch (e) { missed.push(`${file}: ${e.message.split("\n")[0]}`); return null; }
 }
 
-const guest = await open(false), user = await open(true);
+const guest = await open(false), user = await open(true), root = await open(true, adminLogin.token);
+await user.route(/\/clinics\/mine/, (r) => r.continue()); // reading only: the list of your clinics
 const chapters = [];
 const chapter = (title, who, intro) => chapters.push({ title, who, intro, steps: [] });
 const step = async (page, file, path, title, lines, act) => chapters.at(-1).steps.push({ title, lines, img: await shot(page, file, path, act) });
@@ -40,7 +43,7 @@ await step(guest, "01-signin", "/login", "Sign in", ["Open HealthXP and choose S
 await step(user, "02-home", "/dashboard", "Your dashboard", ["The left bar lists every module by name.", "The large cards are the daily jobs: register a patient, book an appointment, open the patient list.", "Press Ctrl K (or click the search box) to jump to any page."]);
 await step(user, "03-minimise", "/dashboard", "Make the side bar smaller", ["Press Minimise at the bottom of the side bar to keep only the icons. Press it again to bring the names back.", "Dark mode / Light mode is just below it. Both choices are remembered on this computer."], (p) => p.getByRole("button", { name: "Minimise sidebar" }).click());
 await user.getByRole("button", { name: "Expand sidebar" }).click().catch(() => {});
-await step(user, "04-clinic", "/dashboard", "Clinic mode and Hospital mode", ["Press Clinic at the top of the screen for a short menu and a home page of 8 big steps in the order a clinic works: New patient, Book appointment, Check-in and token, Waiting list, Doctor sees patient, Prescription, Bill and payment, Medicines.", "Press Hospital to get every module back: inpatients, finance, staff, stores and setup.", "The choice is remembered on this computer. Use Clinic for a small clinic, Hospital for a full hospital."], (p) => p.getByRole("button", { name: "Clinic", exact: true }).click());
+await step(user, "04-clinic", "/dashboard", "Clinic mode and Hospital mode", ["Press Clinic at the top of the screen for a short menu and a home page of 9 big steps in the order a clinic works: New patient, Book appointment, Check-in and token, Waiting list, Vitals, Doctor sees patient, Prescription, Bill and payment, Medicines.", "A new clinic chooses Clinic or Hospital when it signs up, and then sees only its own menu. The super admin can change this later.", "Press Hospital to get every module back: inpatients, finance, staff, stores and setup.", "The choice is remembered on this computer. Use Clinic for a small clinic, Hospital for a full hospital."], (p) => p.getByRole("button", { name: "Clinic", exact: true }).click());
 await user.getByRole("button", { name: "Hospital", exact: true }).click().catch(() => {});
 
 chapter("1. Register a patient", "Front desk", "Do this once, the first time a patient visits. The patient gets a UMR number that follows them everywhere.");
@@ -57,7 +60,7 @@ await step(user, "21-checkin", "/opd-checkin", "OPD check-in", ["Find the patien
 
 chapter("3. Vitals, consultation and prescription", "Nurse and doctor", "The nurse records vitals; the doctor sees them during the consultation.");
 await step(user, "30-vitals", "/opd-vitals", "Record vitals (nurse)", ["Pick the waiting patient and enter the vitals your hospital uses.", "Save; the doctor sees exactly what was recorded."]);
-await step(user, "31-consult", "/opd-consultation", "Consult (doctor)", ["Open the patient from your queue.", "Write complaints and diagnosis, add medicines with dose, days and food timing, and add lab tests.", "Lab tests the lab offers become lab orders automatically; priced tests go onto the visit's bill."]);
+await step(user, "31-consult", "/opd-consultation", "Consult (doctor)", ["Open the patient from your queue.", "Write complaints and diagnosis, add medicines with dose, days and food timing, and add lab tests.", "Lab tests the lab offers become lab orders automatically; priced tests go onto the visit's bill.", "Fill Come back on to set the next visit. The patient gets a WhatsApp reminder the day before (once WhatsApp is set up and Autopilot is on)."]);
 
 chapter("4. Laboratory", "Lab staff", "The tube label is linked to the patient when the sample is collected, not when the label is printed.");
 await step(user, "40-labels", "/lab-labels", "Print tube labels", ["Create labels by container type and print them. Each has its own number, a QR code and a barcode.", "Stick the label along the length of the tube, so the barcode lines go around it.", "A printed label belongs to no patient yet."]);
@@ -101,6 +104,23 @@ chapter("Patient portal", "Patients", "Patients see their own lab reports and ap
 await step(guest, "D0-portal-login", "/patient-login?h=1", "Patient sign-in", ["Give the patient your hospital's portal link: the address ends in /patient-login?h= followed by your hospital number. Without it the page asks for the link.", "Type the mobile number given at registration and choose WhatsApp or SMS.", "Press Send code, then type the 6-digit code and press Sign in.", "A wrong number or code is refused, so nobody sees another patient's records."], (p) => p.locator("#pp-phone").fill("98765 43210"));
 chapter("Patient feedback", "Front desk, administrator", "Patients rate their visit from a link; staff read the answers.");
 await step(user, "D1-feedback", "/feedback-dashboard", "Read the feedback", ["After a visit the patient is sent a personal feedback link (WhatsApp, once it is set up for your hospital).", "The patient opens it, answers and submits. A link can be used once.", "Open Feedback here to read the answers and spot problems early."]);
+chapter("Several clinics and branches", "Owner or administrator", "One person can run many clinics or branches with the same email and password.");
+await step(user, "E0-branches", "/dashboard", "See your clinics and add a branch", ["Open the account menu (your name, top right) and choose My clinics.", "Type your password again and press Show my clinics: every clinic and branch you belong to is listed, and you can open any of them.", "Administrators press + Add a branch, type a different name (and a city if you like) and press Add branch.", "Branches use your same email and password. At sign-in, choose the clinic or branch from the list."], async (p) => {
+  await p.getByRole("button", { name: /^Account menu for/ }).click();
+  await p.getByRole("menuitem", { name: "My clinics" }).click();
+  await p.getByRole("dialog").getByPlaceholder("Your password").fill(password);
+  await p.getByRole("dialog").getByRole("button", { name: "Show my clinics" }).click();
+  await p.getByRole("dialog").getByRole("button", { name: "+ Add a branch" }).waitFor({ timeout: 20000 });
+});
+await step(user, "E1-overview", "/branch-overview", "Branch overview", ["Open the account menu and choose Branch overview (administrators only).", "Type your password and press Show branches.", "Each clinic or branch shows today's appointments and visits, money collected today and this month, with an All together row at the bottom.", "Press Open on a row to switch into that branch."], async (p) => {
+  await p.getByLabel(/Enter your password/).fill(password);
+  await p.getByRole("button", { name: "Show branches" }).click();
+  await p.getByText("All together").waitFor({ timeout: 20000 });
+});
+chapter("WhatsApp inbox", "Front desk", "Read and answer the patients' WhatsApp messages without leaving HealthXP.");
+await step(user, "E2-inbox", "/whatsapp-inbox", "Answer patients", ["Open WhatsApp inbox. Each chat shows the last message and how many are unread.", "A patient who writes to you can be answered with a normal message for 24 hours. After that, only approved reminders can be sent.", "Use quick replies for common answers, add an internal note only your staff see, and assign a chat to a colleague.", "Ticks show whether your message was sent, delivered or read."]);
+chapter("Super admin: WhatsApp usage", "Platform owner (super admin)", "See how many WhatsApp messages each clinic and hospital used, and what they cost.");
+await step(root, "E3-usage", "/admin-usage", "Usage per clinic", ["Sign in as super admin and open Usage, then WhatsApp usage in the side menu.", "Pick a month. The table shows reminders sent, chat replies, messages not delivered, the total and the estimated charge for every clinic, branch and hospital.", "WhatsApp's real price depends on the country and message kind, so type your latest price per message in the box above the table to match your bill.", "Counting started when this screen was added: earlier months show zero."]);
 chapter("Sign out", "Everyone", "Always sign out on a shared computer.");
 await step(user, "60-signout", "/dashboard", "Sign out", ["Press Sign out at the bottom of the side bar."]);
 await browser.close();
