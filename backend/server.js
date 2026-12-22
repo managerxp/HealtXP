@@ -8,6 +8,7 @@ import { sendBillReceipts } from "./services/billReceiptNotify.js";
 import { sendMissedAppointmentNotes } from "./services/missedAppointmentNotify.js";
 import { sendDischargeNotes } from "./services/dischargeNotify.js";
 import { sendRefillReminders } from "./services/refillNotify.js";
+import { sendMedicineReminders } from "./services/medicineReminderNotify.js";
 import autopilotRouter from "./routes/autopilot.js";
 import automationRouter, { RUNNERS } from "./routes/automation.js";
 import whatsappInboundRouter from "./routes/whatsappInbound.js";
@@ -746,6 +747,7 @@ app.listen(PORT, () => {
   cron.schedule("*/15 * * * *", sendDischargeNotes);
   if (!process.env.AUTOMATION_KEY) cron.schedule("*/15 * * * *", () => RUNNERS.prescription_ready());
   cron.schedule("*/15 * * * *", sendRefillReminders);
+  cron.schedule("*/15 * * * *", sendMedicineReminders);
   cron.schedule("30 3 * * *", () => forgetOldChats().catch((e) => console.error("Old chats not removed:", e.message)));
   setTimeout(() => {
     checkAndSendExpiringSubscriptionEmails();

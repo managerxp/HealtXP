@@ -17,7 +17,7 @@ export const sendRefillReminders = async (send = sendTemplateText, now = new Dat
     const { rows } = await pool.query(
       `SELECT p.patient_id AS id, p.hospital_id, p.first_name, c.phone_number, h.hospital_name, x.ends
          FROM (SELECT pr.hospital_id, pr.umr_no, pr.prescription_date,
-                      pr.prescription_date::date + (SELECT MAX(CASE WHEN m->>'no_of_days' ~ '^\\d{1,3}$' THEN (m->>'no_of_days')::int END)
+                      pr.prescription_date::date + (SELECT MAX(CASE WHEN COALESCE(m->>'no_of_days', m->>'duration') ~ '^\\d{1,3}$' THEN COALESCE(m->>'no_of_days', m->>'duration')::int END)
                                                       FROM jsonb_array_elements(CASE WHEN jsonb_typeof(pr.medicine) = 'array' THEN pr.medicine ELSE '[]'::jsonb END) m) AS ends
                  FROM prescriptions pr) x
          JOIN patients p ON p.hospital_id = x.hospital_id AND p.umr_no = x.umr_no

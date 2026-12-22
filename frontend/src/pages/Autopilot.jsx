@@ -12,6 +12,8 @@ const LABELS = {
   missed_appointment: ["Missed appointment note", "A WhatsApp note to a patient who did not come to a booked appointment, asking them to book a new time."],
   discharge_ready: ["Discharge summary ready", "A WhatsApp note with the patient portal link after a discharge summary is saved."],
   refill_reminder: ["Refill reminder", "A WhatsApp note a few days before a long course of medicine runs out."],
+  medicine_reminder: ["Tablet reminders", "WhatsApp messages at 8 am, 1 pm and 8 pm listing the medicines to take at that time, with the next visit date. Taken from the doctor's prescription. Each message is a charged WhatsApp message, so a patient on three-times-a-day medicine costs three a day. A patient can reply STOP."],
+  medicine_reply: ["Medicine question replies", "When a patient writes \"do you have paracetamol?\", the reply says if your pharmacy has it and the price. Stock and price only, no medical advice."],
 };
 const RESULT = {
   sent: "Sent",
@@ -20,6 +22,7 @@ const RESULT = {
   failed: "Failed, will try again",
   confirmed: "Patient confirmed the appointment (reply)",
   reschedule: "Patient asked to reschedule: please contact them",
+  opt_out: "Patient asked to stop tablet reminders",
 };
 const when = (d) => new Date(d).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 const th = { textAlign: "left", fontSize: 12, color: "var(--hx-ink-2)", fontWeight: 600, padding: "8px 10px", borderBottom: "1px solid #E4E4E8" };

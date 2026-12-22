@@ -6,6 +6,8 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import pool from "../config/database.js";
 import { logAction } from "../services/autopilot.js";
 import { sendFreeText } from "../services/whatsappService.js";
+import { handleStop } from "../services/medicineReminderNotify.js";
+import { handleMedicineQuestion } from "../services/medicineReply.js";
 import { clinicForNumber } from "../services/clinicWhatsapp.js";
 import { hospitalForPhone, recordMessage, recordStatus } from "../services/whatsappInbox.js";
 
@@ -59,7 +61,8 @@ router.post("/", express.raw({ type: "*/*", limit: "1mb" }), async (req, res) =>
       for (const m of value?.messages ?? []) {
         const text = m.text?.body ?? m.button?.text ?? m.interactive?.button_reply?.title ?? m.interactive?.list_reply?.title ?? `[${m.type ?? "message"}]`;
         await recordMessage({ hospitalId: clinic ?? (await hospitalForPhone(m.from).catch(() => null)), phone: m.from, direction: "in", body: text, waId: m.id });
-        await handleReply(m.from, m.text?.body ?? m.button?.text ?? m.button?.payload ?? m.interactive?.button_reply?.title, m.id, undefined, clinic);
+        const said = m.text?.body ?? m.button?.text ?? m.button?.payload ?? m.interactive?.button_reply?.title;
+        if (!(await handleReply(m.from, said, m.id, undefined, clinic)) && !(await handleStop(m.from, said, undefined, clinic))) await handleMedicineQuestion(m.from, said, m.id, undefined, clinic);
       }
     }
   } catch (e) {

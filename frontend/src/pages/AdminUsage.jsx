@@ -1,7 +1,7 @@
 import { API_ORIGIN } from '../utils/apiOrigin';
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Box, HStack, Input, SimpleGrid, Text, useToast } from "@chakra-ui/react";
-import { MessageCircle, RefreshCw, Send, TriangleAlert } from "lucide-react";
+import { Download, MessageCircle, RefreshCw, Send, TriangleAlert } from "lucide-react";
 import AdminLayout from "../components/ui/Layout/AdminLayout";
 import { DataTable, MetricCard, PageHeader, SurfacePanel } from "../components/hims";
 
@@ -40,6 +40,17 @@ export default function AdminUsage() {
   const sum = useMemo(() => clinics.reduce((t, c) => ({ sent: t.sent + c.templates + c.replies, failed: t.failed + c.failed }), { sent: 0, failed: 0 }), [clinics]);
   const platformSent = data?.platform?.sent ?? 0;
 
+  // a spreadsheet for billing: one row per clinic for the month on screen, at the price typed above
+  const downloadCsv = () => {
+    const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const kind = (c) => (c.facility_type === "clinic" ? (c.parent_hospital_id ? "Branch" : "Clinic") : "Hospital");
+    const lines = [["Clinic or hospital", "Type", "Reminders and notes", "Chat replies", "Not delivered", "Total this month", `Estimated charge (price ${price})`, "All time"],
+      ...clinics.map((c) => [c.hospital_name, kind(c), c.templates, c.replies, c.failed, c.templates + c.replies, ((c.templates + c.replies) * price).toFixed(2), c.all_time])];
+    const url = URL.createObjectURL(new Blob(["\uFEFF" + lines.map((l) => l.map(q).join(",")).join("\r\n")], { type: "text/csv" }));
+    Object.assign(document.createElement("a"), { href: url, download: `whatsapp-usage-${month}.csv` }).click();
+    URL.revokeObjectURL(url);
+  };
+
   const columns = [
     { key: "hospital_name", label: "Clinic or hospital", render: (c) => (
       <Box>
@@ -66,6 +77,9 @@ export default function AdminUsage() {
         actions={
           <HStack spacing={2} wrap="wrap">
             <Input type="month" size="sm" w="auto" borderRadius="999px" value={month} max={thisMonth()} onChange={(e) => e.target.value && setMonth(e.target.value)} aria-label="Month" />
+            <button type="button" className="hxp-pill-btn is-secondary is-sm" disabled={loading || !clinics.length} onClick={downloadCsv}>
+              <Download size={15} /><span>Download CSV</span>
+            </button>
             <button type="button" className="hxp-pill-btn is-secondary is-sm" disabled={loading} onClick={load}>
               <RefreshCw size={15} /><span>{loading ? "Refreshing" : "Refresh"}</span>
             </button>
