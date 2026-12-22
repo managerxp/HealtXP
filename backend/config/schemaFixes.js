@@ -62,6 +62,10 @@ const STATEMENTS = [
   'CREATE UNIQUE INDEX IF NOT EXISTS autopilot_settings_job ON autopilot_settings (hospital_id, job)',
   table('automation_log', 'log_id', `job VARCHAR(40) NOT NULL, entity VARCHAR(40), entity_id INTEGER, action VARCHAR(12) NOT NULL, detail TEXT`),
   'CREATE INDEX IF NOT EXISTS automation_log_job ON automation_log (hospital_id, job, created_at DESC)',
+  // chosen at sign-up: a clinic gets the short menu, a hospital the full one
+  ...columns('hospital_info', ["facility_type VARCHAR(10) NOT NULL DEFAULT 'hospital'"]),
+  // the date the doctor asks the patient to come back (WhatsApp reminder the day before)
+  ...columns('prescriptions', ['follow_up_date DATE']),
   // a clinic's own WhatsApp number; the token is stored encrypted (services/clinicWhatsapp.js)
   table('clinic_whatsapp', 'id', `whatsapp_account_id TEXT, phone_number_id TEXT NOT NULL, display_phone TEXT, access_token TEXT NOT NULL`),
   'CREATE UNIQUE INDEX IF NOT EXISTS clinic_whatsapp_hospital ON clinic_whatsapp (hospital_id)',

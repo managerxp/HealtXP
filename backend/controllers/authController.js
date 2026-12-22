@@ -106,6 +106,7 @@ export const login = async (req, res) => {
         h.hospital_name,
         h.hospital_code,
         h.logo_url,
+        h.facility_type,
         h.is_active as hospital_active,
         h.address,
         c.country_name,
@@ -181,6 +182,7 @@ export const login = async (req, res) => {
         hospital_name: hospital.hospital_name,
         hospital_code: hospital.hospital_code,
         hospital_logo: hospital.logo_url,
+        facility_type: hospital.facility_type,
         hospital_address: hospital.address,
 
         // Country and Currency details
@@ -213,6 +215,7 @@ export const login = async (req, res) => {
         hospital_name: hospital.hospital_name,
         hospital_code: hospital.hospital_code,
         hospital_logo: hospital.logo_url,
+        facility_type: hospital.facility_type,
         hospital_address: hospital.address,
 
 
@@ -274,6 +277,7 @@ export const verifyToken = async (req, res) => {
         hospital_name: decoded.hospital_name,
         hospital_code: decoded.hospital_code,
         hospital_logo: decoded.hospital_logo,
+        facility_type: decoded.facility_type,
         hospital_address: decoded.hospital_address,
 
         // Country and Currency details

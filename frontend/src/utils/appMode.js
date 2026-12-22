@@ -4,6 +4,14 @@ import { useEffect, useState } from "react";
 const KEY = "hx_mode";
 export const getMode = () => (localStorage.getItem(KEY) === "clinic" ? "clinic" : "hospital");
 
+// A clinic account always sees the short menu; at login a hospital account starts on the full one.
+export const applyFacility = (user, atLogin = false) => {
+  const want = user?.facility_type === "clinic" ? "clinic" : atLogin ? "hospital" : null;
+  if (!want || getMode() === want) return;
+  try { localStorage.setItem(KEY, want); } catch { /* private mode */ }
+  window.dispatchEvent(new Event("hx-mode"));
+};
+
 export function useMode() {
   const [mode, setMode] = useState(getMode);
   useEffect(() => {

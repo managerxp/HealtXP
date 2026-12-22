@@ -102,21 +102,28 @@ test("the side bar shows the signed-in hospital's name", async () => {
   await page.locator(`.ws-rail-brand[title="${name}"]`).waitFor({ timeout: 15000 });
 });
 
-test("the user manual opens from the side bar", async () => {
+// Autopilot, the user manual, the portal link and sign out live in the account menu (top right)
+const accountItem = async (name) => {
+  await page.getByRole("button", { name: /Account menu/ }).click();
+  return page.getByRole("menuitem", { name });
+};
+
+test("the user manual opens from the account menu", async () => {
   await page.goto(`${APP}/dashboard`);
-  const link = page.getByRole("link", { name: "User manual" });
-  assert.match(await link.getAttribute("href"), /\/uploads\/manual\/index\.html$/);
+  const link = await accountItem("User manual");
+  const href = await link.getAttribute("href"); // the menu closes after the click
+  assert.match(href, /\/uploads\/manual\/index\.html$/);
   const [tab] = await Promise.all([page.context().waitForEvent("page"), link.click()]);
   await tab.waitForLoadState();
   assert.match(await tab.title(), /user manual/i);
   assert.ok(await tab.locator("img").count() > 40);
-  assert.equal((await fetch(await link.getAttribute("href"))).status, 401); // no login, no manual
+  assert.equal((await fetch(href)).status, 401); // no login, no manual
   await tab.close();
 });
 
-test("Autopilot opens from the side bar and shows its switches and log", async () => {
+test("Autopilot opens from the account menu and shows its switches and log", async () => {
   await page.goto(`${APP}/dashboard`);
-  await page.getByRole("link", { name: "Autopilot" }).first().click();
+  await (await accountItem("Autopilot")).click();
   await page.getByRole("heading", { name: "Autopilot", exact: true }).waitFor({ timeout: 15000 });
   await page.getByText("Autopilot for this hospital").waitFor();
   await page.getByText("Appointment reminder").first().waitFor();
@@ -127,7 +134,7 @@ test("Autopilot opens from the side bar and shows its switches and log", async (
 
 test("sign out returns to sign-in and locks the app", async () => {
   await page.goto(`${APP}/dashboard`);
-  await page.getByRole("button", { name: /log ?out|sign ?out/i }).first().click();
+  await (await accountItem(/log ?out|sign ?out/i)).click();
   await page.waitForURL(/\/(login)?$/, { timeout: 15000 });
   await page.goto(`${APP}/dashboard`);
   await page.waitForURL((u) => ["/", "/login"].includes(u.pathname), { timeout: 15000 });

@@ -84,3 +84,19 @@ test("follow-up reminder follows Autopilot: off, preview, quiet hours, then live
   assert.equal(done.length, 1);
   assert.equal(done[0].entity_id, yes);
 });
+
+test("a clinic visit's \"come back on\" date on the prescription is reminded the day before, once", async () => {
+  const tomorrow = new Date(Date.now() + 86400e3).toISOString().slice(0, 10);
+  // the prescription saves the date
+  await db("insert into opd_visits (visit_id, hospital_id, patient_id) values ('V-FU-1',$1,$2)", [hospital, ids.yes], true);
+  const emp = (await db("select employee_id from employees where hospital_id = $1 limit 1", [hospital]))[0].employee_id;
+  const saved = await api("POST", "/api/prescriptions", { token: staffToken, body: { hospital_id: hospital, visit_id: "V-FU-1", prescribed_by: emp, medicine: [{ drug_name: "Paracetamol" }], follow_up_date: tomorrow } });
+  assert.equal(saved.status, 201, JSON.stringify(saved.data).slice(0, 300));
+  assert.equal((await db("select follow_up_date::text d from prescriptions where visit_id = 'V-FU-1'"))[0].d, tomorrow);
+  const before = sent.length;
+  await remind(); await settle();
+  assert.equal(sent.length, before + 1, "one reminder for the clinic visit");
+  assert.match(sent.at(-1).messages.msg[0].to[0].number, /^919000000511$/);
+  await remind(); await settle();
+  assert.equal(sent.length, before + 1, "never twice");
+});

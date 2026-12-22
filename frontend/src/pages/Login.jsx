@@ -25,6 +25,7 @@ const API_BASE = import.meta.env.VITE_API_URL || `${API_ORIGIN}/api`;
 
 const initialHospitalForm = {
   // Stage 1: Hospital details
+  facility_type: "hospital",
   hospital_name: "",
   country_id: "",
   contact_number: "",
@@ -395,6 +396,7 @@ const Login = () => {
       const formData = new FormData();
       formData.append("country_id", regForm.country_id);
       formData.append("hospital_name", regForm.hospital_name.trim());
+      formData.append("facility_type", regForm.facility_type);
       formData.append(
         "address",
         JSON.stringify({
@@ -680,7 +682,7 @@ const Login = () => {
                   </h2>
                   <p style={{ margin: "0 0 11px", fontSize: "12px", color: "#6B6B75" }}>
                     {registerStep === 1
-                      ? "Step 1 of 2: Hospital profile, address, and currency."
+                      ? "Step 1 of 2: Clinic or hospital, profile, address, and currency."
                       : "Step 2 of 2: Primary administrator login account."}
                   </p>
 
@@ -703,15 +705,30 @@ const Login = () => {
 
                   {registerStep === 1 ? (
                     <form onSubmit={handleNextStage} style={{ display: "grid", gap: "9px" }}>
+                      <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
+                        <legend className="hxp-auth-label">We are a *</legend>
+                        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
+                          {[
+                            ["clinic", "Clinic", "Patients visit and go home the same day. Short, simple menu."],
+                            ["hospital", "Hospital", "Also admits patients: wards, ICU, surgery, emergency. Full menu."],
+                          ].map(([value, title, hint]) => (
+                            <label key={value} style={{ display: "block", cursor: "pointer", padding: "8px 10px", borderRadius: "10px", border: regForm.facility_type === value ? "2px solid #111111" : "1px solid #D4D4DA", background: regForm.facility_type === value ? "#F4F4F6" : "#FFFFFF" }}>
+                              <input type="radio" name="facility_type" value={value} checked={regForm.facility_type === value} onChange={() => updateRegField("facility_type", value)} style={{ marginRight: "6px" }} />
+                              <b style={{ fontSize: "13px" }}>{title}</b>
+                              <span style={{ display: "block", fontSize: "11.5px", color: "#6B6B75", marginTop: "2px" }}>{hint}</span>
+                            </label>
+                          ))}
+                        </div>
+                      </fieldset>
                       <div className="hxp-auth-row-135">
                         <div>
                           <label className="hxp-auth-label" htmlFor="reg-hosp-name">
-                            Hospital Name *
+                            Clinic or hospital name *
                           </label>
                           <input
                             id="reg-hosp-name"
                             className="hxp-auth-input"
-                            placeholder="e.g., Sunrise Hospital"
+                            placeholder="e.g., Sunrise Clinic"
                             value={regForm.hospital_name}
                             onChange={(e) => updateRegField("hospital_name", e.target.value)}
                             required

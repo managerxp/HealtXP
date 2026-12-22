@@ -24,6 +24,7 @@ export const createPrescription = async (req, res) => {
       preferred_excersise,
       instructions
     } = req.body;
+    const follow_up_date = /^\d{4}-\d{2}-\d{2}$/.test(req.body.follow_up_date) ? req.body.follow_up_date : null;
 
     // Validate required fields
     if (!hospital_id) {
@@ -130,10 +131,11 @@ export const createPrescription = async (req, res) => {
         preferred_diet,
         preferred_excersise,
         instructions,
+        follow_up_date,
         prescription_date,
         created_at
       ) VALUES (
-        $1, $2, $3, $4, $5, $6, $7::jsonb, $8::jsonb, $9::jsonb, $10::jsonb, $11, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+        $1, $2, $3, $4, $5, $6, $7::jsonb, $8::jsonb, $9::jsonb, $10::jsonb, $11, $12, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
       ) RETURNING *
     `;
 
@@ -148,7 +150,8 @@ export const createPrescription = async (req, res) => {
       formatJSON(medicine),
       formatJSON(preferred_diet),
       formatJSON(preferred_excersise),
-      instructions || null
+      instructions || null,
+      follow_up_date
     ];
 
     const result = await client.query(query, values);
@@ -373,6 +376,7 @@ export const getPrescriptions = async (req, res) => {
         p.preferred_diet,
         p.preferred_excersise,
         p.instructions,
+        p.follow_up_date::text AS follow_up_date,
         p.prescription_date,
         p.created_at,
         pat.consult_doctor_id,
@@ -486,6 +490,7 @@ export const getPrescriptionsByPatientId = async (req, res) => {
         p.preferred_diet,
         p.preferred_excersise,
         p.instructions,
+        p.follow_up_date::text AS follow_up_date,
         p.prescription_date,
         p.created_at,
         pat.consult_doctor_id,
@@ -596,6 +601,7 @@ export const getPrescriptionById = async (req, res) => {
         p.preferred_diet,
         p.preferred_excersise,
         p.instructions,
+        p.follow_up_date::text AS follow_up_date,
         p.prescription_date,
         p.created_at,
         pat.consult_doctor_id,

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { CalendarPlus, ClipboardList, FileText, Hourglass, Pill, Receipt, Stethoscope, UserPlus } from "lucide-react";
+import { CalendarPlus, ClipboardList, FileText, HeartPulse, Hourglass, Pill, Receipt, Stethoscope, UserPlus } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 
 // The day's work in the order it happens at a clinic.
@@ -8,10 +8,11 @@ const STEPS = [
   { to: "/appointments", icon: CalendarPlus, title: "2. Book appointment", text: "Pick a doctor, date and time slot" },
   { to: "/opd-checkin", icon: ClipboardList, title: "3. Check-in and token", text: "Patient arrives: give a token number" },
   { to: "/active-visits", icon: Hourglass, title: "4. Waiting list", text: "Who is waiting, who is with the doctor" },
-  { to: "/opd-consultation", icon: Stethoscope, title: "5. Doctor sees patient", text: "Examine, diagnose, advise" },
-  { to: "/opd-prescriptions", icon: FileText, title: "6. Prescription", text: "Write and print the prescription" },
-  { to: "/billing", icon: Receipt, title: "7. Bill and payment", text: "Cash, UPI or card, with receipt" },
-  { to: "/pharmacy/dispense", icon: Pill, title: "8. Medicines", text: "Give medicines from the pharmacy" },
+  { to: "/opd-casesheets", icon: HeartPulse, title: "5. Vitals", text: "Nurse notes weight, pulse, BP and temperature" },
+  { to: "/opd-consultation", icon: Stethoscope, title: "6. Doctor sees patient", text: "Examine, diagnose, advise" },
+  { to: "/opd-prescriptions", icon: FileText, title: "7. Prescription", text: "Write and print the prescription" },
+  { to: "/billing", icon: Receipt, title: "8. Bill and payment", text: "Cash, UPI or card, with receipt" },
+  { to: "/pharmacy/dispense", icon: Pill, title: "9. Medicines", text: "Give medicines from the pharmacy" },
 ];
 
 export default function ClinicHome() {

@@ -55,7 +55,8 @@ const OPDStartExaminationPage = () => {
     ],
     preferred_diet: "",
     preferred_excersise: "",
-    instructions: ""
+    instructions: "",
+    follow_up_date: ""
   });
 
   const [savedPrescription, setSavedPrescription] = useState(null);
@@ -367,7 +368,8 @@ const OPDStartExaminationPage = () => {
           medicine: meds,
           preferred_diet: dietStr,
           preferred_excersise: exerciseStr,
-          instructions: latest.instructions || ""
+          instructions: latest.instructions || "",
+          follow_up_date: latest.follow_up_date ? String(latest.follow_up_date).slice(0, 10) : ""
         });
       }
     } catch (error) {
@@ -461,7 +463,8 @@ const OPDStartExaminationPage = () => {
           medicine: validMedicines,
           preferred_diet: prescriptionData.preferred_diet?.trim() ? prescriptionData.preferred_diet.split(',').map(s => s.trim()) : null,
           preferred_excersise: prescriptionData.preferred_excersise?.trim() ? prescriptionData.preferred_excersise.split(',').map(s => s.trim()) : null,
-          instructions: prescriptionData.instructions?.trim() || null
+          instructions: prescriptionData.instructions?.trim() || null,
+          follow_up_date: prescriptionData.follow_up_date || null
         };
         const rxRes = await fetch(`${BaseUrl}/prescriptions`, {
           method: "POST",
@@ -560,7 +563,8 @@ const OPDStartExaminationPage = () => {
       medicine: prescriptionData.medicine.filter(m => m.drug_name && m.drug_name.trim()),
       preferred_diet: prescriptionData.preferred_diet?.trim() ? prescriptionData.preferred_diet.split(',').map(s => s.trim()) : null,
       preferred_excersise: prescriptionData.preferred_excersise?.trim() ? prescriptionData.preferred_excersise.split(',').map(s => s.trim()) : null,
-      instructions: prescriptionData.instructions
+      instructions: prescriptionData.instructions,
+      follow_up_date: prescriptionData.follow_up_date
     };
   };
 
@@ -1188,6 +1192,11 @@ const OPDStartExaminationPage = () => {
                       <FormControl>
                         <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="4px">General Advice & Follow-up</FormLabel>
                         <Textarea value={prescriptionData.instructions} onChange={(e) => setPrescriptionData(prev => ({ ...prev, instructions: e.target.value }))} placeholder="e.g. Drink plenty of warm fluids. Review in OPD after 5 days..." rows={2} fontSize="13px" borderRadius="6px" bg="white" border="1px solid var(--hx-line-soft)" _focus={{ borderColor: "var(--hx-accent)" }} />
+                      </FormControl>
+
+                      <FormControl maxW="260px">
+                        <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="4px">Come back on (optional, patient gets a WhatsApp reminder the day before)</FormLabel>
+                        <Input size="sm" type="date" min={new Date().toISOString().slice(0, 10)} value={prescriptionData.follow_up_date || ""} onChange={(e) => setPrescriptionData(prev => ({ ...prev, follow_up_date: e.target.value }))} />
                       </FormControl>
 
                       {/* Removed the Prescription Action Buttons from here */}

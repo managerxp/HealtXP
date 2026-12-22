@@ -1,4 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
+import { applyFacility } from '../utils/appMode';
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { login as loginAPI, verifyToken, logout as logoutAPI } from '../utils/auth';
 
@@ -30,6 +31,7 @@ export const AuthProvider = ({ children }) => {
         // console.log('Auth check user data:', userData);
         
         setUser(userData.user);
+        applyFacility(userData.user);
         // Extract employee ID from various possible field names
         const empId = userData.user?.employee_id || 
                      userData.user?.id || 
@@ -57,6 +59,7 @@ export const AuthProvider = ({ children }) => {
 
       localStorage.setItem('token', token);
       setUser(user);
+      applyFacility(user, true);
       
       // Extract employee ID from various possible field names
       const empId = user?.employee_id || 

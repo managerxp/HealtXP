@@ -71,6 +71,7 @@ import { FaBuildingColumns } from "react-icons/fa6";
 const API_BASE = import.meta.env.VITE_API_URL || ((import.meta.env.VITE_API_BASE_URL || API_ORIGIN) + '/api');
 
 const initialForm = {
+    facility_type: 'hospital',
     country_id: '',
     hospital_name: '',
     hospital_code: '',
@@ -83,6 +84,7 @@ const initialForm = {
 };
 
 const initialEditForm = {
+    facility_type: 'hospital',
     hospital_id: '',
     country_id: '',
     hospital_name: '',
@@ -258,6 +260,7 @@ const HospitalInfo = () => {
             // Hospital fields
             formData.append('country_id', form.country_id);
             formData.append('hospital_name', form.hospital_name);
+            formData.append('facility_type', form.facility_type);
             formData.append('hospital_code', form.hospital_code || '');
             formData.append('address', form.address);
             formData.append('contact_number', form.contact_number);
@@ -308,6 +311,7 @@ const HospitalInfo = () => {
         setEditingHospital(hospital);
         setEditForm({
             hospital_id: hospital.hospital_id,
+            facility_type: hospital.facility_type || 'hospital',
             country_id: hospital.country_id || '',
             hospital_name: hospital.hospital_name || '',
             hospital_code: hospital.hospital_code || '',
@@ -336,6 +340,7 @@ const HospitalInfo = () => {
             const formData = new FormData();
             formData.append('country_id', editForm.country_id);
             formData.append('hospital_name', editForm.hospital_name);
+            formData.append('facility_type', editForm.facility_type);
             formData.append('hospital_code', editForm.hospital_code || '');
             formData.append('address', editForm.address);
             formData.append('contact_number', editForm.contact_number);
@@ -650,6 +655,13 @@ const HospitalInfo = () => {
                                         <Heading size="sm" mb={4} color="gray.500" fontWeight="bold">Hospital details</Heading>
                                         <SimpleGrid columns={{ base: 1, md: 2 }} spacing={4}>
                                             <FormControl isRequired>
+                                                <FormLabel fontWeight="semibold" fontSize="sm">Type</FormLabel>
+                                                <Select name="facility_type" value={form.facility_type} onChange={handleInputChange} size="md" borderRadius="md">
+                                                    <option value="hospital">Hospital: wards, ICU, surgery, emergency (full menu)</option>
+                                                    <option value="clinic">Clinic: outpatient only (short menu)</option>
+                                                </Select>
+                                            </FormControl>
+                                            <FormControl isRequired>
                                                 <FormLabel fontWeight="semibold" fontSize="sm">Hospital Name</FormLabel>
                                                 <Input name="hospital_name" value={form.hospital_name} onChange={handleInputChange} placeholder="e.g., City Care Hospital" size="md" borderRadius="md" />
                                                 <FormHelperText fontSize="sm">This will also become the admin's first name</FormHelperText>
@@ -760,6 +772,13 @@ const HospitalInfo = () => {
                                 <Box>
                                     <Heading size="sm" mb={4} color="gray.500">Hospital Details</Heading>
                                     <VStack spacing={4} bg={subtleBg} p={6} borderRadius="xl" borderWidth="1px" borderColor={borderColor}>
+                                        <FormControl isRequired>
+                                            <FormLabel fontWeight="semibold" fontSize="sm">Type</FormLabel>
+                                            <Select name="facility_type" value={editForm.facility_type} onChange={handleEditInputChange} size="lg" borderRadius="xl">
+                                                <option value="hospital">Hospital (full menu)</option>
+                                                <option value="clinic">Clinic (short menu)</option>
+                                            </Select>
+                                        </FormControl>
                                         <FormControl isRequired>
                                             <FormLabel fontWeight="semibold" fontSize="sm">Hospital Name</FormLabel>
                                             <Input name="hospital_name" value={editForm.hospital_name} onChange={handleEditInputChange} size="lg" borderRadius="xl" />

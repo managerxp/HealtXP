@@ -22,7 +22,8 @@ export const createHospital = async (req, res) => {
       admin_specialization,
       admin_qualification,
       admin_department,
-      admin_experience_years
+      admin_experience_years,
+      facility_type
     } = req.body;
 
     // Validate required fields
@@ -74,8 +75,8 @@ export const createHospital = async (req, res) => {
 
     // 1. Create Hospital FIRST to get hospital_id
     const hospitalQuery = `
-      INSERT INTO hospital_info (country_id, hospital_name, address, contact_number, email, logo_url, is_active, date_created, date_updated)
-      VALUES ($1, $2, $3, $4, $5, $6, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+      INSERT INTO hospital_info (country_id, hospital_name, address, contact_number, email, logo_url, facility_type, is_active, date_created, date_updated)
+      VALUES ($1, $2, $3, $4, $5, $6, $7, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
       RETURNING hospital_id, hospital_name, email, contact_number;
     `;
 
@@ -85,7 +86,8 @@ export const createHospital = async (req, res) => {
       addressData.address_line1 || address || null, 
       contact_number, 
       email, 
-      logo_url
+      logo_url,
+      facility_type === 'clinic' ? 'clinic' : 'hospital'
     ]);
     const hospitalId = hospitalResult.rows[0].hospital_id;
 
@@ -321,6 +323,7 @@ export const getAllHospitals = async (req, res) => {
         h.contact_number,
         h.email,
         h.logo_url,
+        h.facility_type,
         h.is_active,
         h.date_created,
         h.date_updated,
@@ -408,6 +411,7 @@ export const updateHospital = async (req, res) => {
   try {
     const { hospital_id } = req.params;
     const { country_id, hospital_name, hospital_code, address, contact_number, email, drug_license_no } = req.body;
+    const facility_type = ['clinic', 'hospital'].includes(req.body.facility_type) ? req.body.facility_type : null; // anything else keeps the current type
 
     // Get current hospital to preserve logo if not uploading new one
     const currentHospital = await pool.query(
@@ -439,6 +443,7 @@ export const updateHospital = async (req, res) => {
         email = COALESCE($7, email),
         logo_url = $8,
         drug_license_no = COALESCE($9, drug_license_no),
+        facility_type = COALESCE($10, facility_type),
         date_updated = CURRENT_TIMESTAMP
       WHERE hospital_id = $1
       RETURNING *;
@@ -453,7 +458,8 @@ export const updateHospital = async (req, res) => {
       contact_number, 
       email, 
       logo_url,
-      drug_license_no
+      drug_license_no,
+      facility_type
     ]);
 
     res.status(200).json({

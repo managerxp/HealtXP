@@ -1,11 +1,15 @@
 import { Menu, MenuButton, MenuItem, MenuList, useDisclosure } from "@chakra-ui/react";
-import { Building2, ChevronDown, CircleUserRound, LogOut } from "lucide-react";
+import { BookOpen, Building2, ChevronDown, CircleUserRound, Link2, LogOut, Zap } from "lucide-react";
+import { Link } from "react-router-dom";
+import { API_ORIGIN } from "../../../utils/apiOrigin";
 import { useAuth } from "../../../context/AuthContext";
 import MyClinics from "../MyClinics";
 
 export default function WorkspaceAccountMenu({ compact = false }) {
   const { user, logout } = useAuth();
   const clinics = useDisclosure();
+  const roles = String(user?.role || "").toLowerCase().split(",").map((r) => r.trim());
+  const isHospitalAdmin = !roles.includes("super admin") && (user?.is_admin === true || roles.includes("admin"));
   const name = user?.name || user?.role || "Administrator";
   const initials = name
     .split(/\s+/)
@@ -43,6 +47,19 @@ export default function WorkspaceAccountMenu({ compact = false }) {
             My clinics
           </MenuItem>
         )}
+        {isHospitalAdmin && (
+          <MenuItem as={Link} to="/patient-portal-link" borderRadius="10px" icon={<Link2 size={16} />}>
+            Patient portal link
+          </MenuItem>
+        )}
+        {isHospitalAdmin && (
+          <MenuItem as={Link} to="/autopilot" borderRadius="10px" icon={<Zap size={16} />}>
+            Autopilot
+          </MenuItem>
+        )}
+        <MenuItem as="a" href={`${API_ORIGIN}/uploads/manual/index.html`} target="_blank" rel="noopener" borderRadius="10px" icon={<BookOpen size={16} />}>
+          User manual
+        </MenuItem>
         <MenuItem borderRadius="10px" icon={<LogOut size={16} />} onClick={logout}>
           Sign out
         </MenuItem>

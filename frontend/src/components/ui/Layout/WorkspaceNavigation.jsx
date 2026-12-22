@@ -18,15 +18,11 @@ import {
   FlaskConical,
   HeartPulse,
   HelpCircle,
-  BookOpen,
-  Zap,
-  Link2,
   PanelLeftClose,
   PanelLeftOpen,
   Home,
   Landmark,
   LifeBuoy,
-  LogOut,
   Pill,
   Printer,
   Search,
@@ -101,7 +97,7 @@ function moduleForPath(modules, pathname, navigationParent) {
 export default function WorkspaceNavigation({ modules, home }) {
   const { pathname, state } = useLocation();
   const navigate = useNavigate();
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const searchInputRef = useRef(null);
   const notifContainerRef = useRef(null);
 
@@ -312,6 +308,13 @@ export default function WorkspaceNavigation({ modules, home }) {
         </Link>
 
         <nav className="ws-rail-items" aria-label="Modules">
+          {!isSuperAdmin && user?.hospital_id && (
+            <Link className="ws-rail-item" to="/whatsapp-inbox" title="WhatsApp inbox" aria-label={`WhatsApp inbox${unreadChats ? `, ${unreadChats} unread` : ""}`}>
+              <MessageCircle size={18} strokeWidth={1.8} />
+              {unreadChats > 0 && <span style={{ marginLeft: 4, background: "#0F766E", color: "#fff", borderRadius: 10, padding: "0 6px", fontSize: 11, fontWeight: 700 }}>{unreadChats}</span>}
+              <span className="ws-rail-tooltip">WhatsApp inbox</span>
+            </Link>
+          )}
           {modules.map((module) => {
             const Icon = moduleIcons[module.label] || BriefcaseBusiness;
             const selected = module === activeModule;
@@ -360,7 +363,6 @@ export default function WorkspaceNavigation({ modules, home }) {
             {expanded ? <PanelLeftClose size={18} strokeWidth={1.8} /> : <PanelLeftOpen size={18} strokeWidth={1.8} />}
             <span className="ws-rail-tooltip">{expanded ? "Minimise" : "Expand"}</span>
           </button>
-          <ThemeToggle className="ws-rail-item" showLabel />
           {settingsModule && (
             <button
               type="button"
@@ -373,36 +375,6 @@ export default function WorkspaceNavigation({ modules, home }) {
               <span className="ws-rail-tooltip">Settings & Masters</span>
             </button>
           )}
-          {isHospitalAdmin && (
-            <Link className="ws-rail-item" to="/patient-portal-link" title="Patient portal link" aria-label="Patient portal link">
-              <Link2 size={18} strokeWidth={1.8} />
-              <span className="ws-rail-tooltip">Patient portal link</span>
-            </Link>
-          )}
-          {!isSuperAdmin && user?.hospital_id && (
-            <Link className="ws-rail-item" to="/whatsapp-inbox" title="WhatsApp inbox" aria-label={`WhatsApp inbox${unreadChats ? `, ${unreadChats} unread` : ""}`}>
-              <MessageCircle size={18} strokeWidth={1.8} />
-              {unreadChats > 0 && <span style={{ marginLeft: 4, background: "#0F766E", color: "#fff", borderRadius: 10, padding: "0 6px", fontSize: 11, fontWeight: 700 }}>{unreadChats}</span>}
-              <span className="ws-rail-tooltip">WhatsApp inbox</span>
-            </Link>
-          )}
-          {isHospitalAdmin && (
-            <Link className="ws-rail-item" to="/autopilot" title="Autopilot" aria-label="Autopilot">
-              <Zap size={18} strokeWidth={1.8} />
-              <span className="ws-rail-tooltip">Autopilot</span>
-            </Link>
-          )}
-          <a
-            className="ws-rail-item"
-            href={`${API_ORIGIN}/uploads/manual/index.html`}
-            target="_blank"
-            rel="noopener"
-            title="User manual"
-            aria-label="User manual"
-          >
-            <BookOpen size={18} strokeWidth={1.8} />
-            <span className="ws-rail-tooltip">User manual</span>
-          </a>
           <button
             type="button"
             className="ws-rail-item"
@@ -412,16 +384,6 @@ export default function WorkspaceNavigation({ modules, home }) {
           >
             <HelpCircle size={18} strokeWidth={1.8} />
             <span className="ws-rail-tooltip">Help & Shortcuts</span>
-          </button>
-          <button
-            type="button"
-            className="ws-rail-item"
-            title="Sign out"
-            aria-label="Sign out"
-            onClick={logout}
-          >
-            <LogOut size={18} strokeWidth={1.8} />
-            <span className="ws-rail-tooltip">Sign out</span>
           </button>
         </div>
       </aside>
@@ -559,6 +521,7 @@ export default function WorkspaceNavigation({ modules, home }) {
 
         <div className="ws-topbar-actions">
           <ModeSwitch />
+          <ThemeToggle className="ws-bell-btn" />
           <div className="ws-bell-wrap" ref={notifContainerRef}>
             <button
               type="button"
