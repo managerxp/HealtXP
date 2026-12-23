@@ -22,13 +22,19 @@ const db = async (sql, args, replica) => {
 const staff = (method, path, body) => api(method, path, { token: staffToken, body });
 const settle = () => new Promise((r) => setTimeout(r, 600));
 const childEnv = { ...process.env, ...env, DATABASE_URL: url, WHATSAPP_API_URL: "http://localhost:6196/send", WHATSAPP_PRODUCT_TOKEN: "t", WHATSAPP_FROM_NUMBER: "910000000000", WHATSAPP_MEDICINE_REMINDER_TEMPLATE: "medicine_reminder", WHATSAPP_TOKEN: "", WHATSAPP_PHONE_ID: "" };
-const run = (code) => promisify(execFile)(process.execPath, ["-e", code], { cwd: new URL("../..", import.meta.url), env: childEnv });
+const run = (code, extra = {}) => promisify(execFile)(process.execPath, ["-e", code], { cwd: new URL("../..", import.meta.url), env: { ...childEnv, ...extra } });
 // the time of day is passed in, so the test does not wait for 8 o'clock
 const remind = (h, m) => run(`import("./services/medicineReminderNotify.js").then((x) => { const t = new Date(); t.setHours(${h}, ${m}, 0, 0); return x.sendMedicineReminders(undefined, t); }).then(() => process.exit(0))`);
 const stop = (phone) => run(`import("./services/medicineReminderNotify.js").then((x) => x.handleStop("${phone}", "STOP", async (m) => console.log("REPLY " + m.text), ${hospital})).then(() => process.exit(0))`);
 // what the patient is answered, one line per answer
 const ask = async (text, id, from = "919000000611") => {
   const { stdout } = await run(`import("./services/medicineReply.js").then((x) => x.handleMedicineQuestion("${from}", ${JSON.stringify(text)}, "${id}", async (m) => console.log("REPLY " + JSON.stringify(m.text)), ${hospital})).then(() => process.exit(0))`);
+  return stdout.split("\n").filter((l) => l.startsWith("REPLY ")).map((l) => JSON.parse(l.slice(6)));
+};
+// a photo: the download and the AI reading are faked (names = what the AI "read"; null = AI not set up)
+const photo = async (id, names) => {
+  const code = `import("./services/medicineReply.js").then((x) => x.handleMedicinePhoto("919000000611", "media1", "${id}", async (m) => console.log("REPLY " + JSON.stringify(m.text)), ${hospital}, async () => ${JSON.stringify(names ?? [])}, async () => "data:image/png;base64,AA==")).then(() => process.exit(0))`;
+  const { stdout } = await run(code, names ? { AI_BASE_URL: "http://x", AI_MODEL: "x" } : {});
   return stdout.split("\n").filter((l) => l.startsWith("REPLY ")).map((l) => JSON.parse(l.slice(6)));
 };
 const setAutopilot = async (job, enabled, mode) =>
@@ -72,6 +78,16 @@ test("MR-01 a medicine question is answered with stock and price, only under Aut
   assert.deepEqual(await ask("do you have paracetamol?", "m6", "919000009999"), ["Yes, we have Paracetamol 500. Price: ₹3 each."], "a new customer is answered too: stock and price are not private");
 });
 
+test("MR-03 a photo: the medicines read from it are checked against stock", async () => {
+  const [reply] = await photo("p1", ["Paracetamol", "Cetirizine", "Unobtainium"]);
+  assert.match(reply, /We read these from your photo/);
+  assert.match(reply, /Yes, we have Paracetamol 500\. Price: ₹3 each/);
+  assert.match(reply, /Cetirizine 10 is out of stock/);
+  assert.match(reply, /could not find "unobtainium"/);
+  assert.deepEqual(await photo("p1", ["Paracetamol"]), [], "a retried photo is answered once");
+  assert.match((await photo("p2", null))[0], /type the medicine name/, "without an AI server the patient is asked to type it");
+});
+
 test("MR-02 tablet reminders: right medicines at the right time, once, with the next visit, until STOP", async () => {
   const visit = new Date(Date.now() + 3 * 86400e3).toISOString().slice(0, 10);
   for (const who of ["yes", "no"]) {
@@ -100,4 +116,10 @@ test("MR-02 tablet reminders: right medicines at the right time, once, with the 
 
   await stop("9000000611"); await remind(20, 5); await settle();
   assert.equal(sent.length, 2, "after STOP the night reminder is not sent");
+});
+
+test("MR-04 medicine names are found in scanned text, even with a one-letter slip", async () => {
+  const { namesIn } = await import("../../services/ocr.js");
+  assert.deepEqual(namesIn("PARACETAMOL TABLETS IP 500 mg\nCetirizlne 10mg", ["Paracetamol 500", "Cetirizine 10", "Amoxicillin 250"]), ["paracetamol", "cetirizine"]);
+  assert.deepEqual(namesIn("Take after food", ["Paracetamol 500"]), []);
 });

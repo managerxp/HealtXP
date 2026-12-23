@@ -1,7 +1,9 @@
 // A patient writes "do you have paracetamol?": the reply says whether this clinic's pharmacy has it and the price (never the quantity).
 // Under Autopilot (job "medicine_reply"); in preview it only notes what it would answer. It never gives medical advice: stock and price only.
 import pool from "../config/database.js";
-import { sendFreeText } from "./whatsappService.js";
+import { sendFreeText, downloadMedia } from "./whatsappService.js";
+import { askAI, aiReady } from "./ai.js";
+import { readText, namesIn } from "./ocr.js";
 import { hospitalForPhone } from "./whatsappInbox.js";
 import { autopilotRule, logAction } from "./autopilot.js";
 
@@ -41,5 +43,39 @@ export const handleMedicineQuestion = async (from, text, messageId, send = sendF
   await logAction(hospital, job, "patient", null, "sent", messageId);
   await send({ to: from, hospitalId: hospital, text: answerFor(words, await findMedicines(hospital, words)) })
     .catch((e) => console.error("Reply not sent:", e.response?.data || e.message));
+  return true;
+};
+
+// A photo of a prescription, strip or box: printed text is read on this server (OCR) and matched to this clinic's medicine list.
+// Only when that finds nothing and an AI server is set up (AI_BASE_URL) is the photo sent there, e.g. for handwriting. Photos are never saved.
+export const readMedicinesFromPhoto = async (image, hospitalId) => {
+  const items = (await pool.query("SELECT item_name FROM item_master WHERE hospital_id = $1", [hospitalId])).rows.map((r) => r.item_name);
+  const found = namesIn(await readText(image).catch((e) => (console.error("OCR failed:", e.message), "")), items);
+  if (found.length || !aiReady()) return found;
+  const { text } = await askAI({
+    system: "You read medicine names from photos of prescriptions, strips and boxes. Answer with a JSON array of up to 5 medicine names (brand or generic, no doses) and nothing else. If there are none, answer [].",
+    prompt: "Which medicines are in this photo?", images: [image], maxTokens: 200 });
+  const list = JSON.parse(text.match(/\[[\s\S]*\]/)?.[0] ?? "[]");
+  return list.filter((n) => typeof n === "string").map((n) => n.trim()).filter(Boolean).slice(0, 5);
+};
+
+export const handleMedicinePhoto = async (from, mediaId, messageId, send = sendFreeText, hospitalId = null, read = readMedicinesFromPhoto, fetchImage = downloadMedia) => {
+  const hospital = hospitalId ?? (await hospitalForPhone(from).catch(() => null));
+  if (!hospital || !mediaId) return false;
+  const rule = await autopilotRule(hospital, job);
+  if (!rule) return false;
+  if ((await pool.query("SELECT 1 FROM automation_log WHERE job = $1 AND detail = $2", [job, messageId])).rowCount) return false;
+  if (!rule.live) { await logAction(hospital, job, "patient", null, "would_send", messageId); return false; }
+  await logAction(hospital, job, "patient", null, "sent", messageId);
+  let text = "Thank you for the photo. Please type the medicine name and we will check if we have it.";
+  try {
+    const names = await read(await fetchImage(mediaId, hospital), hospital);
+    if (names.length) {
+      const lines = [];
+      for (const n of names) { const w = drugWords("do you have " + n); lines.push(w.length ? answerFor(w, await findMedicines(hospital, w)) : `${n}: please type the name so we can check.`); }
+      text = "We read these from your photo:\n" + lines.join("\n") + "\nPlease check the names are right.";
+    }
+  } catch (e) { console.error("Photo not read:", e.message); }
+  await send({ to: from, hospitalId: hospital, text }).catch((e) => console.error("Reply not sent:", e.response?.data || e.message));
   return true;
 };

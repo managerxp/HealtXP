@@ -589,6 +589,17 @@ export const sendFreeText = async ({ to, text, hospitalId }) => {
     return res.data;
 };
 
+// A photo a patient sent, as a data URL (never saved). Meta path only; null when the clinic has no Meta sender. Photos over 5 MB are refused.
+export const downloadMedia = async (mediaId, hospitalId) => {
+    const meta = await metaCreds(hospitalId, false);
+    if (!meta) return null;
+    const base = process.env.WHATSAPP_GRAPH_URL || "https://graph.facebook.com";
+    const auth = { headers: { Authorization: `Bearer ${meta.token}` }, timeout: 20000 };
+    const info = await axios.get(`${base}/${process.env.WHATSAPP_API_VERSION || "v21.0"}/${mediaId}`, auth);
+    const img = await axios.get(info.data.url, { ...auth, responseType: "arraybuffer", maxContentLength: 5 * 1024 * 1024 });
+    return `data:${info.data.mime_type || "image/jpeg"};base64,${Buffer.from(img.data).toString("base64")}`;
+};
+
 // What Meta says about the number a clinic sends from (its own, or the server's). Throws Meta's error if the call fails.
 export const phoneHealth = async (hospitalId) => {
     const meta = await metaCreds(hospitalId, false);

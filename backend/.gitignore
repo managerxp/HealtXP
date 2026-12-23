@@ -41,3 +41,5 @@ Thumbs.db
 .env.local
 .env.development.local
 uploads/
+
+ocr-data/
