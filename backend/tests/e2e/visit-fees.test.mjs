@@ -33,6 +33,7 @@ const open = (path, body) => fetch(`${BASE}${path}`, body ? { method: "POST", he
 
 test("FE-01 the registration fee is asked once, is on the bill, and the receipt prints it with the card slip number", async () => {
   assert.equal(await fee(), 100, "a new patient pays the registration fee");
+  assert.equal((await api("GET", `/api/checkins/registration-fee?hospital_id=${id.h}`, { token: id.token })).data.registration_fee, 100, "the clinic setting");
   const r = await api("POST", "/api/checkins/opd", { token: id.token, body: { hospital_id: id.h, patient_id: id.patient, employee_id: id.emp, department_name: "General", chief_complaint: "Fever", total_amount: 500, is_paid: true, payment_mode: "card", payment_reference: "APP4821",
     invoice_items: [{ service_name: "Registration fee", quantity: 1, unit_price: 100 }, { service_name: "Consultation", quantity: 1, unit_price: 400 }] } });
   assert.equal(r.status, 201, JSON.stringify(r.data));

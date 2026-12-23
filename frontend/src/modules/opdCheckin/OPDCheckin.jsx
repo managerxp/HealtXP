@@ -3,6 +3,7 @@ import {
   Box,
   Button,
   Flex,
+  Input,
   Modal,
   ModalBody,
   ModalCloseButton,
@@ -51,6 +52,8 @@ const PatientCheckInPage = () => {
   const [activeVisitsLoading, setActiveVisitsLoading] = useState(false);
   const [opFlowConfig, setOpFlowConfig] = useState(null);
   const [registrationFee, setRegistrationFee] = useState(0);
+  const [feeSetting, setFeeSetting] = useState("");
+  const [savingFee, setSavingFee] = useState(false);
   const [opFlowLoading, setOpFlowLoading] = useState(false);
   const [savingFlowTarget, setSavingFlowTarget] = useState(null);
 
@@ -613,6 +616,21 @@ const PatientCheckInPage = () => {
     }
   };
 
+  var saveRegistrationFee = async function () {
+    setSavingFee(true);
+    try {
+      var form = new FormData();
+      form.append("registration_fee", feeSetting === "" ? "0" : feeSetting);
+      var res = await fetch(BaseURL + "/hospital-info/" + hospital_id, { method: "PUT", body: form });
+      if (!res.ok) throw new Error((await res.json().catch(function () { return {}; })).message || "Could not save");
+      toast({ title: "Registration fee saved", status: "success", duration: 3000, isClosable: true });
+    } catch (e) {
+      toast({ title: e.message, status: "error", duration: 4000, isClosable: true });
+    } finally {
+      setSavingFee(false);
+    }
+  };
+
   var pendingCheckIns = getPendingCheckIns();
 
   return (
@@ -661,6 +679,7 @@ const PatientCheckInPage = () => {
             _hover={{ bg: "#F5F5F7", borderColor: "#111111" }}
             onClick={function () {
               fetchOpFlowConfig();
+              fetch(BaseURL + "/checkins/registration-fee?hospital_id=" + hospital_id).then(function (r) { return r.json(); }).then(function (d) { setFeeSetting(String(d.registration_fee ?? 0)); }).catch(function () {});
               onFlowOpen();
             }}
           >
@@ -851,6 +870,15 @@ const PatientCheckInPage = () => {
           </ModalHeader>
           <ModalCloseButton top="16px" right="16px" borderRadius="full" />
           <ModalBody py="20px">
+            <Box mb="18px" pb="16px" borderBottom="1px solid #EFEFEF">
+              <Text fontSize="14px" fontWeight="700" color="#161616">First-visit (registration) fee</Text>
+              <Text fontSize="13px" color="var(--hx-muted)" mb="8px">Added to the bill only the first time a patient visits. Leave 0 for no fee.</Text>
+              <Flex gap="8px" align="center">
+                <Text fontSize="14px">₹</Text>
+                <Input type="number" min="0" w="140px" aria-label="Registration fee" value={feeSetting} onChange={function (e) { setFeeSetting(e.target.value); }} />
+                <Button size="sm" isLoading={savingFee} onClick={saveRegistrationFee}>Save fee</Button>
+              </Flex>
+            </Box>
             {opFlowLoading && !opFlowConfig ? (
               <Flex py="40px" justify="center" align="center" gap="10px">
                 <Spinner size="sm" color="#111111" />
