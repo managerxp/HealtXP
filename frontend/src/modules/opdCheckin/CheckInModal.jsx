@@ -31,6 +31,7 @@ const PaymentModal = ({
   onClose,
   onPaymentSubmit,
   totalAmount,
+  lines = [],
   isLoading,
 }) => {
   const [paymentMode, setPaymentMode] = useState("cash");
@@ -38,9 +39,11 @@ const PaymentModal = ({
   const [currency, setCurrency] = useState("INR");
   const [splitRows, setSplitRows] = useState(null);
   const splitOk = splitIsValid(splitRows, totalAmount);
+  const onMachine = paymentMode === "card" && !splitRows; // paid on the card machine: its slip number ties the bill to the machine
+  const referenceOk = !onMachine || paymentReference.trim().length > 0;
 
   const handleSubmit = () => {
-    if (!splitOk) return;
+    if (!splitOk || !referenceOk) return;
     onPaymentSubmit({
       ...(splitRows ? { payments: splitPayload(splitRows) } : {}),
       payment_mode: paymentMode,
@@ -65,12 +68,20 @@ const PaymentModal = ({
               w="100%"
             >
               <Text fontSize="14px" color="var(--hxp-green-ink)" fontWeight="600">
-                Consultation Fee
+                {lines.length > 1 ? "Total to pay" : "Consultation Fee"}
               </Text>
               <Text fontSize="18px" fontWeight="700" color="#161616">
                 ₹{Number(totalAmount || 0).toFixed(2)}
               </Text>
             </Flex>
+
+            {lines.length > 1 && (
+              <Box w="100%" px="4px">
+                {lines.map((l) => (
+                  <Flex key={l.label} justify="space-between" fontSize="14px"><Text>{l.label}</Text><Text>₹{Number(l.amount).toFixed(2)}</Text></Flex>
+                ))}
+              </Box>
+            )}
 
             <FormControl isRequired>
               <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-ink-2)">
@@ -87,14 +98,19 @@ const PaymentModal = ({
               <SplitPayment total={totalAmount} mode={paymentMode} value={splitRows} onChange={setSplitRows} />
             </FormControl>
 
-            <FormControl>
+            <FormControl isRequired={onMachine}>
               <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-ink-2)">
-                Reference (Optional)
+                {onMachine ? "Card machine slip number" : "Reference (Optional)"}
               </FormLabel>
+              {onMachine && (
+                <Text fontSize="13px" color="var(--hx-ink-2)" mb="6px">
+                  Type ₹{Number(totalAmount || 0).toFixed(2)} on the card machine. When it approves, enter the approval code or slip number it prints.
+                </Text>
+              )}
               <Input
                 value={paymentReference}
                 onChange={(e) => setPaymentReference(e.target.value)}
-                placeholder="Transaction ID, Ref No..."
+                placeholder={onMachine ? "Approval code on the slip" : "Transaction ID, Ref No..."}
               />
             </FormControl>
 
@@ -127,7 +143,7 @@ const PaymentModal = ({
             color="white"
             _hover={{ bg: "#262629" }}
             onClick={handleSubmit}
-            isDisabled={isLoading || !splitOk}
+            isDisabled={isLoading || !splitOk || !referenceOk}
           >
             {isLoading ? "Processing..." : "Confirm Payment & Check In"}
           </Button>
@@ -150,6 +166,7 @@ const CheckInModal = ({
   setCheckInNotes,
   consultationPrices = {},
   opFlowConfig = null,
+  registrationFee = 0,
 }) => {
   const [chiefComplaint, setChiefComplaint] = useState("");
   const [departmentName, setDepartmentName] = useState("");
@@ -309,8 +326,15 @@ const CheckInModal = ({
     submitCheckIn(payment);
   };
 
+  const regFee = Number(registrationFee) > 0 ? Number(registrationFee) : 0;
+  const total = (Number(selectedDoctorPrice) || 0) + regFee;
+  const feeLines = [
+    ...(regFee ? [{ label: "First-visit (registration) fee", amount: regFee }] : []),
+    ...(selectedDoctorPrice > 0 ? [{ label: "Consultation", amount: Number(selectedDoctorPrice) }] : []),
+  ];
+
   const handleCheckInClick = () => {
-    if (selectedDoctorPrice && selectedDoctorPrice > 0) {
+    if (total > 0) {
       setShowPaymentModal(true);
     } else {
       submitCheckIn(null);
@@ -333,6 +357,7 @@ const CheckInModal = ({
       employee_id: employeeId ? parseInt(employeeId, 10) : null,
       notes: notes || "",
       consultation_price: selectedDoctorPrice,
+      registration_fee: regFee,
       service_id: selectedServiceId,
       service_name: `Consultation - ${doctorName}`,
       payment_mode: payment?.payment_mode || null,
@@ -511,10 +536,13 @@ const CheckInModal = ({
                       </Text>
                     </Box>
                   </Flex>
-                  {selectedDoctorPrice ? (
-                    <Text fontSize="15px" fontWeight="700" color="#161616">
-                      Fee: ₹{selectedDoctorPrice}
-                    </Text>
+                  {total > 0 ? (
+                    <Box textAlign="right">
+                      {feeLines.length > 1 && feeLines.map((l) => <Text key={l.label} fontSize="13px" color="var(--hx-ink-2)">{l.label}: ₹{l.amount}</Text>)}
+                      <Text fontSize="15px" fontWeight="700" color="#161616">
+                        Fee: ₹{total}
+                      </Text>
+                    </Box>
                   ) : null}
                 </Flex>
               )}
@@ -760,7 +788,7 @@ const CheckInModal = ({
               isLoading={checkingIn}
               isDisabled={!isFormValid() || checkingIn}
             >
-              {selectedDoctorPrice && selectedDoctorPrice > 0
+              {total > 0
                 ? "Proceed to Payment & Check In"
                 : "Create Check-in"}
             </Button>
@@ -772,7 +800,8 @@ const CheckInModal = ({
         isOpen={showPaymentModal}
         onClose={() => setShowPaymentModal(false)}
         onPaymentSubmit={handlePaymentSubmit}
-        totalAmount={selectedDoctorPrice || 0}
+        totalAmount={total}
+        lines={feeLines}
         isLoading={checkingIn}
       />
     </>

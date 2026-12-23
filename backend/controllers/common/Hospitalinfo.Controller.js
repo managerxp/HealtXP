@@ -324,6 +324,7 @@ export const getAllHospitals = async (req, res) => {
         h.email,
         h.logo_url,
         h.facility_type,
+        h.registration_fee,
         h.is_active,
         h.date_created,
         h.date_updated,
@@ -412,6 +413,8 @@ export const updateHospital = async (req, res) => {
     const { hospital_id } = req.params;
     const { country_id, hospital_name, hospital_code, address, contact_number, email, drug_license_no } = req.body;
     const facility_type = ['clinic', 'hospital'].includes(req.body.facility_type) ? req.body.facility_type : null; // anything else keeps the current type
+    const fee = Number(req.body.registration_fee);
+    const registration_fee = req.body.registration_fee !== undefined && req.body.registration_fee !== '' && fee >= 0 && fee < 1e7 ? fee : null; // first-visit fee; empty keeps the current one
 
     // Get current hospital to preserve logo if not uploading new one
     const currentHospital = await pool.query(
@@ -444,6 +447,7 @@ export const updateHospital = async (req, res) => {
         logo_url = $8,
         drug_license_no = COALESCE($9, drug_license_no),
         facility_type = COALESCE($10, facility_type),
+        registration_fee = COALESCE($11, registration_fee),
         date_updated = CURRENT_TIMESTAMP
       WHERE hospital_id = $1
       RETURNING *;
@@ -459,7 +463,8 @@ export const updateHospital = async (req, res) => {
       email, 
       logo_url,
       drug_license_no,
-      facility_type
+      facility_type,
+      registration_fee
     ]);
 
     res.status(200).json({

@@ -318,6 +318,7 @@ const HospitalInfo = () => {
             address: hospital.address || '',
             contact_number: hospital.contact_number || '',
             email: hospital.email || '',
+            registration_fee: hospital.registration_fee ?? '0',
             logo: null,
         });
         onEditOpen();
@@ -345,6 +346,7 @@ const HospitalInfo = () => {
             formData.append('address', editForm.address);
             formData.append('contact_number', editForm.contact_number);
             formData.append('email', editForm.email);
+            formData.append('registration_fee', editForm.registration_fee ?? '');
             if (editForm.logo) formData.append('logo', editForm.logo);
 
             const res = await fetch(`${API_BASE}/hospital-info/${editForm.hospital_id}`, { 
@@ -782,6 +784,11 @@ const HospitalInfo = () => {
                                         <FormControl isRequired>
                                             <FormLabel fontWeight="semibold" fontSize="sm">Hospital Name</FormLabel>
                                             <Input name="hospital_name" value={editForm.hospital_name} onChange={handleEditInputChange} size="lg" borderRadius="xl" />
+                                        </FormControl>
+                                        <FormControl>
+                                            <FormLabel fontWeight="semibold" fontSize="sm">First-visit (registration) fee, ₹</FormLabel>
+                                            <Input name="registration_fee" type="number" min="0" value={editForm.registration_fee} onChange={handleEditInputChange} size="lg" borderRadius="xl" />
+                                            <FormHelperText fontSize="sm">Added to the bill only the first time a patient visits. Leave 0 for no fee.</FormHelperText>
                                         </FormControl>
                                         <FormControl>
                                             <FormLabel fontWeight="semibold" fontSize="sm">Hospital Code</FormLabel>

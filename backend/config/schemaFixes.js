@@ -63,7 +63,7 @@ const STATEMENTS = [
   table('automation_log', 'log_id', `job VARCHAR(40) NOT NULL, entity VARCHAR(40), entity_id INTEGER, action VARCHAR(12) NOT NULL, detail TEXT`),
   'CREATE INDEX IF NOT EXISTS automation_log_job ON automation_log (hospital_id, job, created_at DESC)',
   // chosen at sign-up: a clinic gets the short menu, a hospital the full one
-  ...columns('hospital_info', ["facility_type VARCHAR(10) NOT NULL DEFAULT 'hospital'"]),
+  ...columns('hospital_info', ["facility_type VARCHAR(10) NOT NULL DEFAULT 'hospital'", "registration_fee NUMERIC(10,2) NOT NULL DEFAULT 0"]),
   // the date the doctor asks the patient to come back (WhatsApp reminder the day before)
   ...columns('prescriptions', ['follow_up_date DATE']),
   // a branch points at the clinic it was added from

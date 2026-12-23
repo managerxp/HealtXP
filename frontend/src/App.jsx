@@ -430,6 +430,8 @@ const Autopilot = lazy(() => import("./pages/Autopilot.jsx"));
 const WhatsAppInbox = lazy(() => import("./pages/WhatsAppInbox.jsx"));
 const BranchOverview = lazy(() => import("./pages/BranchOverview.jsx"));
 const PatientPortalLink = lazy(() => import("./pages/PatientPortalLink.jsx"));
+const QueueStatus = lazy(() => import("./pages/QueueStatus.jsx"));
+const CounterQr = lazy(() => import("./pages/CounterQr.jsx"));
 
 function App() {
   return (
@@ -446,6 +448,9 @@ function App() {
             <Route path="/autopilot" element={<ProtectedRoute><Layout><Autopilot /></Layout></ProtectedRoute>} />
             <Route path="/whatsapp-inbox" element={<ProtectedRoute><Layout><WhatsAppInbox /></Layout></ProtectedRoute>} />
             <Route path="/branch-overview" element={<ProtectedRoute><Layout><BranchOverview /></Layout></ProtectedRoute>} />
+            <Route path="/queue" element={<QueueStatus />} />
+            <Route path="/queue/:visitId" element={<QueueStatus />} />
+            <Route path="/counter-qr" element={<ProtectedRoute><Layout><CounterQr /></Layout></ProtectedRoute>} />
             <Route path="/patient-portal-link" element={<ProtectedRoute><Layout><PatientPortalLink /></Layout></ProtectedRoute>} />
             <Route path="/" element={<LandingPage />} />
             <Route

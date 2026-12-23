@@ -50,6 +50,7 @@ const PatientCheckInPage = () => {
   const [activeVisits, setActiveVisits] = useState([]);
   const [activeVisitsLoading, setActiveVisitsLoading] = useState(false);
   const [opFlowConfig, setOpFlowConfig] = useState(null);
+  const [registrationFee, setRegistrationFee] = useState(0);
   const [opFlowLoading, setOpFlowLoading] = useState(false);
   const [savingFlowTarget, setSavingFlowTarget] = useState(null);
 
@@ -61,6 +62,16 @@ const PatientCheckInPage = () => {
   } = useDisclosure();
   const toast = useToast();
   const hospital_id = user ? user.hospital_id : null;
+
+  // first-visit fee for the patient being checked in (0 when they have visited this clinic before)
+  useEffect(() => {
+    setRegistrationFee(0);
+    if (!isOpen || !selectedPatient?.patient_id || !hospital_id) return;
+    fetch(BaseURL + "/checkins/fees/" + selectedPatient.patient_id + "?hospital_id=" + hospital_id)
+      .then((r) => r.json())
+      .then((d) => setRegistrationFee(Number(d.registration_fee) || 0))
+      .catch(() => {});
+  }, [isOpen, selectedPatient?.patient_id, hospital_id]);
 
   var fetchOpFlowConfig = useCallback(async function () {
     if (!hospital_id) return;
@@ -418,6 +429,10 @@ const PatientCheckInPage = () => {
         : "Unknown Doctor";
 
       var invoice_items = [];
+      var regFee = Number(checkInData.registration_fee) || 0;
+      if (regFee > 0) {
+        invoice_items.push({ service_name: "First-visit (registration) fee", quantity: 1, unit_price: regFee });
+      }
       if (checkInData.consultation_price && checkInData.service_id) {
         invoice_items.push({
           service_id: checkInData.service_id,
@@ -434,7 +449,7 @@ const PatientCheckInPage = () => {
         department_name: checkInData.department_name || (selectedDoctor && selectedDoctor.department) || null,
         employee_id: checkInData.employee_id || null,
         notes: checkInData.notes || "",
-        total_amount: checkInData.consultation_price || 0,
+        total_amount: (checkInData.consultation_price || 0) + regFee,
         is_paid: !!checkInData.payment_mode,
         payment_mode: checkInData.payment_mode || null,
         payments: checkInData.payments,
@@ -533,7 +548,9 @@ const PatientCheckInPage = () => {
         doctor_name: resolvedDoctorName,
         department: checkInData.department_name || (selectedDoctor && selectedDoctor.department) || "General",
         chief_complaint: checkInData.chief_complaint,
-        total_amount: checkInData.consultation_price || 0,
+        total_amount: (checkInData.consultation_price || 0) + regFee,
+        charges: invoice_items.map(function (i) { return { label: i.service_name, amount: i.unit_price * i.quantity }; }),
+        payment_reference: checkInData.payment_reference || (checkInData.payments || []).map(function (p) { return p.reference; }).filter(Boolean).join(", "),
         payment_mode: checkInData.payments ? checkInData.payments.map(function (p) { return p.mode; }).join(" + ") : (checkInData.payment_mode || "cash"),
         invoice_number: resData.invoice?.number || resData.invoice_number || "N/A",
         qr_code_value: qrCodeVal,
@@ -627,6 +644,9 @@ const PatientCheckInPage = () => {
 
         {/* Inline stats + OP Flow Settings */}
         <Flex gap="12px" align="center" flexWrap="wrap">
+          <Button as="a" href="/counter-qr" size="sm" h="34px" px="14px" borderRadius="999px" bg="#FFFFFF" border="1px solid #E5E5E5" color="#161616" fontSize="13px" fontWeight="600" _hover={{ bg: "#F5F5F7", borderColor: "#111111" }}>
+            Counter QR
+          </Button>
           <Button
             size="sm"
             h="34px"
@@ -814,6 +834,7 @@ const PatientCheckInPage = () => {
         setCheckInNotes={setCheckInNotes}
         consultationPrices={consultationPrices}
         opFlowConfig={opFlowConfig}
+        registrationFee={registrationFee}
       />
 
       {/* Hospital & Per-Doctor OP Flow Configuration Modal */}

@@ -33,6 +33,7 @@ dotenv.config();
 
 import authRoutes from "./routes/auth.js";
 import portalRoutes from "./routes/portal.js";
+import publicQueueRouter from "./routes/publicQueue.js";
 import patientRoutes from "./routes/patients.js";
 import employeesRouter from "./routes/employees.js";
 import rolesRouter from "./routes/roles.Routes.js";
@@ -280,6 +281,7 @@ app.use("/api", requireLogin, rememberForFiles, safeSortParams, authorize, audit
 // Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/portal", portalRoutes);
+app.use("/api/public-queue", publicQueueRouter);
 app.use("/api/privacy", privacyRoutes);
 app.use("/api/print", printRoutes);
 app.use("/api/dashboard", dashboardRouter);

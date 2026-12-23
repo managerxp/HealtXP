@@ -48,6 +48,8 @@ const PUBLIC_ENDPOINTS = [
   ['POST', /^\/patients\/public-register\/?$/],      // patient self-registration
   ['GET', /^\/feedback\/(?!report\/?$)[^/]+\/?$/],   // feedback link sent to a patient
   ['POST', /^\/feedback\/submit\/?$/],
+  ['GET', /^\/public-queue\/[^/]+\/?$/],    // token QR on the slip
+  ['POST', /^\/public-queue\/lookup\/?$/],   // token QR at the counter
   ['POST', /^\/automation\/run\/[a-z0-9_]+\/?$/],  // n8n; the route checks AUTOMATION_KEY itself
 ];
 
