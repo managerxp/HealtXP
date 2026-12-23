@@ -57,6 +57,13 @@ await step(user, "12-patients", "/patients", "Find a registered patient", ["Open
 chapter("2. Book an appointment or check in", "Front desk", "Book ahead with a doctor, or check in a walk-in patient for today.");
 await step(user, "20-appointments", "/appointments", "Appointments", ["Search, filter by status or date, and see every booking.", "To book, choose the patient, the doctor, then a free time slot. A slot can be booked only once."]);
 await step(user, "21-checkin", "/opd-checkin", "OPD check-in", ["Find the patient, pick the doctor and write the main complaint.", "Saving creates today's visit and a token for the queue."]);
+const hid = JSON.parse(Buffer.from(login.token.split(".")[1], "base64url").toString()).hospital_id;
+await step(user, "22-first-visit-fee", "/opd-checkin", "First-visit fee and card payment", ["A patient's first visit adds the first-visit (registration) fee to the bill next to the consultation fee. Later visits do not charge it again.", "The administrator sets the amount for the clinic: press the OP Flow button at the top, then First-visit (registration) fee, then Save fee.", "Paying by card? Charge the total on the card machine, then type the slip or approval number from the machine into Card machine slip number. Check-in stays locked until it is typed.", "The printed receipt lists every charge and shows how it was paid, with the slip number."], async (p) => {
+  await p.getByRole("button", { name: /OP Flow/ }).click();
+  await p.getByText("First-visit (registration) fee").first().waitFor({ timeout: 20000 });
+});
+await step(user, "23-counter-qr", "/counter-qr", "Counter QR poster", ["Press Counter QR on the check-in screen and print the page. Put it in front of the counter.", "Patients scan it with their phone, type their mobile number and see their token and where they are in the queue. No login is needed.", "Every printed receipt also carries its own QR code for the same page."]);
+await step(guest, "24-token-page", "/queue?h=" + hid, "What the patient sees", ["The patient types the mobile number given at the counter and presses Show my token.", "The page then shows today's token, the doctor and the stage, for example Nurse first or Doctor next. The patient's name is not shown."]);
 
 chapter("3. Vitals, consultation and prescription", "Nurse and doctor", "The nurse records vitals; the doctor sees them during the consultation.");
 await step(user, "30-vitals", "/opd-vitals", "Record vitals (nurse)", ["Pick the waiting patient and enter the vitals your hospital uses.", "Save; the doctor sees exactly what was recorded."]);
