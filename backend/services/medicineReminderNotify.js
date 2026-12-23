@@ -67,7 +67,7 @@ export const sendMedicineReminders = async (send = sendTemplateText, now = new D
     await runAutopilotJob(job, due, async (r) => {
       try {
         const visit = r.visit ? `Your next visit is on ${dayText(r.visit)}.` : "Please visit the clinic again if you do not feel better.";
-        await send({ to: r.phone_number, template, params: [r.first_name, r.hospital_name, slot.name, r.meds.join("; "), visit], hospitalId: r.hospital_id });
+        await send({ to: r.phone_number, template, params: [r.first_name, r.hospital_name, slot.name, r.meds.join(" \u2022 "), visit], hospitalId: r.hospital_id });
         return "sent";
       } catch (e) {
         console.error("Medicine reminder WhatsApp not sent:", e.response?.data || e.message);
