@@ -94,6 +94,7 @@ export default function HospitalWorkspace({ children }) {
         { tab_code: "9.6", path: "/ipd/nursing-rounds", label: "Daily Nursing Rounds" },
         { tab_code: "9.7", path: "/ipd/discharge-summary", label: "Discharge Summary" },
         { tab_code: "9.8", path: "/ipd/clearance", label: "Discharge Clearance" },
+        { tab_code: "9.9", path: "/ot", label: "Operation Theatre" },
       ],
     },
     // {

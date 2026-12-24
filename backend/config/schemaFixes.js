@@ -121,6 +121,21 @@ const STATEMENTS = [
   `INSERT INTO tab_master (hospital_id, section_id, tab_name, tab_code, tab_routes, is_active)
    SELECT (SELECT MIN(hospital_id) FROM hospital_info), (SELECT section_id FROM sidebar_sections WHERE section_code = 'LAB'), 'Lab - Radiology', '18.11', '/radiology', TRUE
     WHERE EXISTS (SELECT 1 FROM tab_master) AND EXISTS (SELECT 1 FROM hospital_info) ON CONFLICT (tab_code) DO NOTHING`,
+  // operation theatre
+  table('ot_theatres', 'theatre_id', "name VARCHAR(100) NOT NULL, status VARCHAR(20) DEFAULT 'Active'"),
+  table('ot_cases', 'case_id', `patient_id INTEGER NOT NULL REFERENCES patients(patient_id) ON DELETE CASCADE, theatre_id INTEGER REFERENCES ot_theatres(theatre_id),
+    procedure_name VARCHAR(250) NOT NULL, diagnosis TEXT, site_side VARCHAR(50), priority VARCHAR(20) DEFAULT 'Elective', status VARCHAR(20) DEFAULT 'Scheduled',
+    scheduled_start TIMESTAMPTZ, scheduled_end TIMESTAMPTZ, started_at TIMESTAMPTZ, ended_at TIMESTAMPTZ,
+    surgeon_id INTEGER REFERENCES employees(employee_id), assistant_id INTEGER REFERENCES employees(employee_id),
+    anaesthetist_id INTEGER REFERENCES employees(employee_id), scrub_nurse_id INTEGER REFERENCES employees(employee_id),
+    consent_surgery BOOLEAN DEFAULT FALSE, consent_anaesthesia BOOLEAN DEFAULT FALSE, consent_note TEXT, preop JSONB, who JSONB,
+    anaesthesia_type VARCHAR(50), anaesthesia_notes TEXT, findings TEXT, procedure_done TEXT, blood_loss_ml INTEGER, complications TEXT, postop_instructions TEXT,
+    swab_count_ok BOOLEAN, instrument_count_ok BOOLEAN, signed_by INTEGER REFERENCES employees(employee_id), signed_at TIMESTAMPTZ, created_by INTEGER`),
+  'CREATE INDEX IF NOT EXISTS ot_cases_start ON ot_cases (hospital_id, scheduled_start)',
+  table('ot_implants', 'implant_id', "case_id INTEGER NOT NULL REFERENCES ot_cases(case_id) ON DELETE CASCADE, name VARCHAR(200) NOT NULL, manufacturer VARCHAR(150), size VARCHAR(80), batch_no VARCHAR(100), serial_no VARCHAR(100), quantity INTEGER DEFAULT 1, expiry_date DATE"),
+  `INSERT INTO tab_master (hospital_id, section_id, tab_name, tab_code, tab_routes, is_active)
+   SELECT (SELECT MIN(hospital_id) FROM hospital_info), (SELECT section_id FROM sidebar_sections WHERE section_code = 'IPD'), 'IPD - Operation Theatre', '9.9', '/ot', TRUE
+    WHERE EXISTS (SELECT 1 FROM tab_master) AND EXISTS (SELECT 1 FROM hospital_info) ON CONFLICT (tab_code) DO NOTHING`,
   // age is shown on queues, slips and receipts but was only filled when someone typed it: derive it from the date of birth
   `CREATE OR REPLACE FUNCTION patients_set_age() RETURNS trigger AS $$
    BEGIN

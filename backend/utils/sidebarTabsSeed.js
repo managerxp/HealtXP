@@ -52,6 +52,7 @@ export const SIDEBAR_TABS = [
 
   // IPD
   { name: "IPD", code: "9", route: "/ipd/dashboard", section_code: "IPD" },
+  { name: "IPD - Operation Theatre", code: "9.9", route: "/ot", section_code: "IPD" },
   { name: "IPD - Dashboard", code: "9.1", route: "/ipd/dashboard", section_code: "IPD" },
   { name: "IPD - Admit Patient", code: "9.2", route: "/ipd/admission", section_code: "IPD" },
   { name: "IPD - Admitted Patients", code: "9.3", route: "/ipd/patients", section_code: "IPD" },
