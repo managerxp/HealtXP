@@ -1,5 +1,7 @@
-import { useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
+
+const DicomViewer = lazy(() => import("./DicomViewer.jsx"));
 
 // Radiology desk: scans and X-rays doctors have ordered -> add pictures -> write the report -> sign it -> print.
 const API = import.meta.env.VITE_API_URL;
@@ -9,6 +11,7 @@ const TABS = [["", "All"], ["ordered", "Waiting"], ["in_progress", "In progress"
 const MODALITY = { xray: "X-Ray", "x-ray": "X-Ray", ct_scan: "CT scan", mri: "MRI", ultrasound: "Ultrasound", ecg: "ECG" };
 const kind = (t) => MODALITY[String(t).toLowerCase()] ?? t;
 const isPdf = (u) => /\.pdf$/i.test(u);
+const isDicom = (u) => /\.dcm$/i.test(u);
 const btn = { padding: "8px 14px", borderRadius: 8, fontWeight: 600, fontSize: 14, border: "1px solid var(--hx-line, #d4d4d8)", background: "var(--hx-surface, #fff)", color: "inherit", cursor: "pointer" };
 const primary = { ...btn, background: "#111", color: "#fff", border: "1px solid #111" };
 const field = { width: "100%", padding: 10, borderRadius: 8, border: "1px solid var(--hx-line, #d4d4d8)", font: "inherit", background: "var(--hx-surface, #fff)", color: "inherit" };
@@ -63,7 +66,9 @@ function Study({ id, onBack, onChanged }) {
 
   return (
     <div style={{ maxWidth: 980, margin: "0 auto", padding: "20px 16px" }}>
-      {view && <Viewer url={view} onClose={() => setView(null)} />}
+      {view && (isDicom(view)
+        ? <Suspense fallback={null}><DicomViewer url={view} patientName={o.patient_name} onClose={() => setView(null)} /></Suspense>
+        : <Viewer url={view} onClose={() => setView(null)} />)}
       <div className="no-print">
         <button style={btn} onClick={onBack}>Back to list</button>
         <h1 style={{ fontSize: 24, fontWeight: 800, margin: "14px 0 2px" }}>{kind(o.test_type)}: {o.test_name}</h1>
@@ -73,15 +78,17 @@ function Study({ id, onBack, onChanged }) {
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "flex-start" }}>
           {o.images.map((im) => (
             <div key={im.file_url} style={{ width: 130 }}>
-              {isPdf(im.file_url)
+              {isDicom(im.file_url)
+                ? <button style={{ ...btn, display: "grid", placeItems: "center", width: 130, height: 100, background: "#000", color: "#fff" }} onClick={() => setView(im.file_url)} aria-label="Open DICOM viewer">DICOM scan</button>
+                : isPdf(im.file_url)
                 ? <a href={FILES + im.file_url} target="_blank" rel="noreferrer" style={{ ...btn, display: "grid", placeItems: "center", height: 100, textDecoration: "none" }}>PDF file</a>
                 : <button style={{ padding: 0, border: "1px solid var(--hx-line, #d4d4d8)", borderRadius: 8, overflow: "hidden", background: "#000", cursor: "zoom-in", width: 130, height: 100 }} onClick={() => setView(im.file_url)} aria-label="Open image viewer"><img src={FILES + im.file_url} alt="Scan" style={{ width: "100%", height: "100%", objectFit: "cover" }} /></button>}
               {!signed && im.image_id && <button style={{ ...btn, width: "100%", marginTop: 4, padding: 4, fontSize: 12 }} onClick={() => send(`/radiology/images/${im.image_id}`, { method: "DELETE" }, "Picture removed")}>Remove</button>}
             </div>
           ))}
-          {!signed && <label style={{ ...btn, display: "grid", placeItems: "center", width: 130, height: 100, borderStyle: "dashed", textAlign: "center" }}>+ Add pictures<input type="file" accept="image/*,application/pdf" multiple hidden onChange={addFiles} /></label>}
+          {!signed && <label style={{ ...btn, display: "grid", placeItems: "center", width: 130, height: 100, borderStyle: "dashed", textAlign: "center" }}>+ Add pictures<input type="file" accept="image/*,application/pdf,.dcm" multiple hidden onChange={addFiles} /></label>}
         </div>
-        {!o.images.length && <p style={{ color: "var(--hx-ink-2)", fontSize: 14 }}>No pictures yet. Add the scan pictures (JPG, PNG) or a PDF from the machine.</p>}
+        {!o.images.length && <p style={{ color: "var(--hx-ink-2)", fontSize: 14 }}>No pictures yet. Add the scan pictures (JPG, PNG, DICOM .dcm) or a PDF from the machine.</p>}
 
         <h2 style={{ fontSize: 16, margin: "20px 0 6px" }}>Findings</h2>
         <textarea rows={7} style={field} value={findings} disabled={signed} onChange={(e) => setFindings(e.target.value)} placeholder="What the pictures show" />

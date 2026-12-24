@@ -2,6 +2,7 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import pg from "pg";
+import { makeDicom } from "./dicom.mjs";
 import { env, resetDb, startServer, api, adminToken, BASE } from "./harness.mjs";
 
 let server;
@@ -73,4 +74,21 @@ test("RD-02 only the same clinic can open the orders and the pictures", async ()
   assert.equal((await fetch(`${BASE}${A.url}`)).status, 401, "nobody signed out");
   assert.equal((await call(B.token, "GET", `/api/radiology/${A.xray}`)).status, 404, "another clinic cannot read the order");
   assert.equal((await call(B.token, "GET", "/api/radiology/worklist")).data.data.length, 1, "B sees only its own");
+});
+
+test("RD-03 a DICOM file can be attached and only that clinic opens it; other file types are refused", async () => {
+  const dcm = makeDicom();
+  assert.equal(dcm.subarray(128, 132).toString(), "DICM");
+  const form = new FormData();
+  form.append("images", new Blob([dcm], { type: "application/octet-stream" }), "scan.dcm");
+  assert.equal((await call(B.token, "POST", `/api/radiology/${B.xray}/images`, form)).status, 201);
+  const url = (await call(B.token, "GET", `/api/radiology/${B.xray}`)).data.data.images[0].file_url;
+  assert.ok(url.endsWith(".dcm"), url);
+  const got = await fetch(`${BASE}${url}`, { headers: { Authorization: `Bearer ${B.token}` } });
+  assert.equal(got.status, 200);
+  assert.equal((await got.arrayBuffer()).byteLength, dcm.length, "bytes are stored unchanged");
+  assert.equal((await call(A.token, "GET", url)).status, 404, "another clinic cannot open it");
+  const bad = new FormData();
+  bad.append("images", new Blob(["MZ"], { type: "application/x-msdownload" }), "virus.exe");
+  assert.equal((await call(B.token, "POST", `/api/radiology/${B.xray}/images`, bad)).status, 400, "other file types are refused");
 });

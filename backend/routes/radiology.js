@@ -13,7 +13,7 @@ const upload = multer({
     destination: "uploads/radiology/",
     filename: (req, file, cb) => cb(null, `rad-${Date.now()}-${Math.round(Math.random() * 1e9)}${path.extname(file.originalname).toLowerCase()}`),
   }),
-  fileFilter: (req, file, cb) => cb(null, /^image\/|^application\/pdf$/.test(file.mimetype)),
+  fileFilter: (req, file, cb) => cb(null, /^image\/|^application\/pdf$/.test(file.mimetype) || path.extname(file.originalname).toLowerCase() === ".dcm"),
   limits: { fileSize: 25 * 1024 * 1024 },
 });
 fs.mkdirSync("uploads/radiology", { recursive: true });
