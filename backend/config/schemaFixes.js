@@ -113,6 +113,14 @@ const STATEMENTS = [
   'CREATE INDEX IF NOT EXISTS privacy_audit_entity ON privacy_audit_log (hospital_id, entity, entity_id, created_at DESC)',
   table('data_requests', 'request_id', `${patient}, request_type VARCHAR(20) NOT NULL, details TEXT, status VARCHAR(20) DEFAULT 'open',
     resolution_note TEXT, resolved_by INTEGER, resolved_at TIMESTAMPTZ`),
+  // radiology: report text on the existing order, and the scan images (a PDF or picture each)
+  ...columns('investigation_orders', ['findings TEXT', 'impression TEXT', 'reported_by INTEGER REFERENCES employees(employee_id)', 'reported_at TIMESTAMPTZ']),
+  table('radiology_images', 'image_id', 'order_id INTEGER NOT NULL REFERENCES investigation_orders(order_id) ON DELETE CASCADE, file_url VARCHAR(500) NOT NULL, caption VARCHAR(200)'),
+  'CREATE INDEX IF NOT EXISTS radiology_images_order ON radiology_images (order_id)',
+  // the new menu entry for hospitals whose menu list was filled in before it existed
+  `INSERT INTO tab_master (hospital_id, section_id, tab_name, tab_code, tab_routes, is_active)
+   SELECT (SELECT MIN(hospital_id) FROM hospital_info), (SELECT section_id FROM sidebar_sections WHERE section_code = 'LAB'), 'Lab - Radiology', '18.11', '/radiology', TRUE
+    WHERE EXISTS (SELECT 1 FROM tab_master) AND EXISTS (SELECT 1 FROM hospital_info) ON CONFLICT (tab_code) DO NOTHING`,
   // age is shown on queues, slips and receipts but was only filled when someone typed it: derive it from the date of birth
   `CREATE OR REPLACE FUNCTION patients_set_age() RETURNS trigger AS $$
    BEGIN

@@ -145,6 +145,7 @@ export default function HospitalWorkspace({ children }) {
           label: "Verify Interpretation",
         },
         { tab_code: "18.6", path: "/lab-reports", label: "Reports" },
+        { tab_code: "18.11", path: "/radiology", label: "Radiology" },
       ],
     },
     {

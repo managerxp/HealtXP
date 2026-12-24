@@ -34,6 +34,7 @@ dotenv.config();
 import authRoutes from "./routes/auth.js";
 import portalRoutes from "./routes/portal.js";
 import publicQueueRouter from "./routes/publicQueue.js";
+import radiologyRouter from "./routes/radiology.js";
 import patientRoutes from "./routes/patients.js";
 import employeesRouter from "./routes/employees.js";
 import rolesRouter from "./routes/roles.Routes.js";
@@ -358,6 +359,7 @@ app.use("/api/bed-allocations", bedAllocationsRouter);
 
 // Investigation routes
 app.use("/api/investigations", investigationRouter);
+app.use("/api/radiology", radiologyRouter);
 
 //work_locations
 app.use("/api/work-locations", workLocationRouter);

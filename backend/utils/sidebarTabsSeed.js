@@ -73,6 +73,7 @@ export const SIDEBAR_TABS = [
   { name: "Lab - Test Category", code: "18.8", route: "/lab-test-category", section_code: "LAB" },
   { name: "Lab - LOINC Codes", code: "18.9", route: "/lonic-codes", section_code: "LAB" },
   { name: "Lab - Labels", code: "18.10", route: "/lab-labels", section_code: "LAB" },
+  { name: "Lab - Radiology", code: "18.11", route: "/radiology", section_code: "LAB" },
 
   // Billing
   { name: "Billing", code: "23", route: "/billing-dashboard", section_code: "BILLING" },
