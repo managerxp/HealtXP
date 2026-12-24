@@ -9,7 +9,7 @@ import {
 import { FiEdit2, FiPlus } from "react-icons/fi";
 import { api } from "../../../utils/api";
 
-const empty = { employee_id: "", basic: "", hra: "", allowances: "", deductions: "", effective_from: "" };
+const empty = { employee_id: "", basic: "", hra: "", allowances: "", deductions: "", effective_from: "", pf_applicable: true, esi_applicable: true, uan: "", esi_no: "", pan: "", fee_share_pct: "" };
 
 export default function SalaryStructurePage() {
   const toast = useToast();
@@ -48,6 +48,8 @@ export default function SalaryStructurePage() {
       allowances:    s.allowances,
       deductions:    s.deductions,
       effective_from:s.effective_from?.split("T")[0] || "",
+      pf_applicable: s.pf_applicable !== false, esi_applicable: s.esi_applicable !== false,
+      uan: s.uan || "", esi_no: s.esi_no || "", pan: s.pan || "", fee_share_pct: s.fee_share_pct ?? "",
     });
     onOpen();
   };
@@ -214,6 +216,16 @@ export default function SalaryStructurePage() {
                   onChange={e => setForm(f => ({ ...f, effective_from: e.target.value }))}
                 />
               </FormControl>
+
+              <SimpleGrid columns={2} spacing={3}>
+                <FormControl><FormLabel fontSize="sm">Share of consultation fees (%) for doctors</FormLabel>
+                  <NumberInput size="sm" min={0} max={100} value={form.fee_share_pct} onChange={v => setForm(f => ({ ...f, fee_share_pct: v }))}><NumberInputField placeholder="0" /></NumberInput></FormControl>
+                <FormControl><FormLabel fontSize="sm">PAN</FormLabel><Input size="sm" maxLength={10} textTransform="uppercase" value={form.pan} onChange={e => setForm(f => ({ ...f, pan: e.target.value.toUpperCase() }))} /></FormControl>
+                <FormControl><FormLabel fontSize="sm">PF number (UAN)</FormLabel><Input size="sm" value={form.uan} onChange={e => setForm(f => ({ ...f, uan: e.target.value }))} /></FormControl>
+                <FormControl><FormLabel fontSize="sm">ESI number</FormLabel><Input size="sm" value={form.esi_no} onChange={e => setForm(f => ({ ...f, esi_no: e.target.value }))} /></FormControl>
+                <FormControl display="flex" alignItems="center"><input type="checkbox" id="pf-a" checked={form.pf_applicable} onChange={e => setForm(f => ({ ...f, pf_applicable: e.target.checked }))} /><FormLabel htmlFor="pf-a" ml={2} mb={0} fontSize="sm">Takes part in PF</FormLabel></FormControl>
+                <FormControl display="flex" alignItems="center"><input type="checkbox" id="esi-a" checked={form.esi_applicable} onChange={e => setForm(f => ({ ...f, esi_applicable: e.target.checked }))} /><FormLabel htmlFor="esi-a" ml={2} mb={0} fontSize="sm">Takes part in ESI</FormLabel></FormControl>
+              </SimpleGrid>
 
               <Box bg="blue.50" p={3} borderRadius="md">
                 <HStack justify="space-between">

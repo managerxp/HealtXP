@@ -1,4 +1,6 @@
 import ThemeToggle from "../components/ui/ThemeToggle";
+import { DIAL } from "../utils/dialCodes";
+import CountryCodePicker from "../components/CountryCodePicker";
 import { API_ORIGIN } from "../utils/apiOrigin";
 import React, { useEffect, useMemo, useState } from "react";
 import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
@@ -139,6 +141,31 @@ const Login = () => {
     };
   }, [isRegisterMode, countries.length]);
 
+  // the number is typed without the country code; the code comes from the selected country
+  const fullPhone = (n) => {
+    const t = n.trim();
+    const code = DIAL[selectedCountry?.country_code];
+    return t.startsWith("+") || !code ? t : `+${code} ${t.replace(/^0+/, "")}`;
+  };
+  // address suggestions while typing the street (free OpenStreetMap lookup through our server)
+  const [addrHits, setAddrHits] = useState([]);
+  const [addrOpen, setAddrOpen] = useState(false);
+  useEffect(() => {
+    const q = regForm.address_line1.trim();
+    if (!isRegisterMode || q.length < 4) { setAddrHits([]); return; }
+    const code = selectedCountry?.country_code || "";
+    const t = setTimeout(() => {
+      fetch(`${API_BASE}/address-search?q=${encodeURIComponent(q)}&country=${code}`)
+        .then((r) => (r.ok ? r.json() : []))
+        .then((rows) => setAddrHits(Array.isArray(rows) ? rows : []))
+        .catch(() => setAddrHits([]));
+    }, 500);
+    return () => clearTimeout(t);
+  }, [regForm.address_line1, regForm.country_id, isRegisterMode]); // eslint-disable-line react-hooks/exhaustive-deps
+  const pickAddress = (a) => {
+    setRegForm((f) => ({ ...f, address_line1: a.line1 || f.address_line1, city: a.city || f.city, state: a.state || f.state, postal_code: a.postcode || f.postal_code }));
+    setAddrHits([]); setAddrOpen(false);
+  };
   const selectedCountry = useMemo(
     () =>
       countries.find((c) => String(c.country_id) === String(regForm.country_id)) ||
@@ -407,7 +434,7 @@ const Login = () => {
           country: selectedCountry?.country_name || null,
         })
       );
-      formData.append("contact_number", regForm.contact_number.trim());
+      formData.append("contact_number", fullPhone(regForm.contact_number));
       formData.append("email", regForm.email.trim());
       formData.append("password", regForm.password);
       formData.append("admin_first_name", regForm.admin_first_name.trim());
@@ -418,7 +445,7 @@ const Login = () => {
       );
       formData.append(
         "admin_phone_number",
-        regForm.admin_phone_number.trim() || regForm.contact_number.trim()
+        regForm.admin_phone_number.trim() || fullPhone(regForm.contact_number)
       );
       if (regForm.logo) {
         formData.append("logo", regForm.logo);
@@ -720,7 +747,7 @@ const Login = () => {
                           ))}
                         </div>
                       </fieldset>
-                      <div className="hxp-auth-row-135">
+                      <div className="hxp-auth-row-135" style={{ gridTemplateColumns: "1fr" }}>
                         <div>
                           <label className="hxp-auth-label" htmlFor="reg-hosp-name">
                             Clinic or hospital name *
@@ -739,15 +766,18 @@ const Login = () => {
                           <label className="hxp-auth-label" htmlFor="reg-phone">
                             Contact Number *
                           </label>
-                          <input
-                            id="reg-phone"
-                            type="tel"
-                            className="hxp-auth-input"
-                            placeholder="+91 9876543210"
-                            value={regForm.contact_number}
-                            onChange={(e) => updateRegField("contact_number", e.target.value)}
-                            required
-                          />
+                          <div className="hxp-phone-row">
+                            <CountryCodePicker countries={countries} value={regForm.country_id} onChange={(v) => updateRegField("country_id", v)} disabled={loadingCountries} />
+                            <input
+                              id="reg-phone"
+                              type="tel"
+                              className="hxp-auth-input"
+                              placeholder="98765 43210"
+                              value={regForm.contact_number}
+                              onChange={(e) => updateRegField("contact_number", e.target.value)}
+                              required
+                            />
+                          </div>
                         </div>
                       </div>
 
@@ -814,7 +844,7 @@ const Login = () => {
                         </div>
                       </div>
 
-                      <div>
+                      <div style={{ position: "relative" }}>
                         <label className="hxp-auth-label" htmlFor="reg-address">
                           Street Address *
                         </label>
@@ -823,9 +853,18 @@ const Login = () => {
                           className="hxp-auth-input"
                           placeholder="Building, Road, Area"
                           value={regForm.address_line1}
-                          onChange={(e) => updateRegField("address_line1", e.target.value)}
+                          onChange={(e) => { updateRegField("address_line1", e.target.value); setAddrOpen(true); }}
+                          onBlur={() => setTimeout(() => setAddrOpen(false), 150)}
+                          autoComplete="off"
                           required
                         />
+                        {addrOpen && addrHits.length > 0 && (
+                          <ul className="hxp-addr-list" role="listbox">
+                            {addrHits.map((a, i) => (
+                              <li key={i} role="option" className="hxp-addr-item" onMouseDown={() => pickAddress(a)}>{a.label}</li>
+                            ))}
+                          </ul>
+                        )}
                       </div>
 
                       <div className="hxp-auth-row-3">

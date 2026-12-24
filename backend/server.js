@@ -138,6 +138,7 @@ import discountRouter from "./routes/discounts/discounts.Routes.js";
 import assetDisposalRouter from "./routes/BiomedicalEquipment_AssetManagement/AssetDisposal/assetdisposal.Routes.js";
 import PatientEncounterRouter from "./routes/PatientEncounter.Routes.js";
 import CountryCurrencyRouter from "./routes/common/CountyCurrency.Routes.js";
+import addressSearchRouter from "./routes/addressSearch.js";
 import HospitalInfoRouter from "./routes/common/Hospitalinfo.Routes.js";
 import PlanRouter from "./routes/common/plan.Routes.js";
 import therapyRouter from "./routes/eventbased/Therapy.Routes.js";
@@ -526,6 +527,7 @@ app.use("/api/patient-encounters", PatientEncounterRouter);
 
 //coutry currency routes
 app.use("/api/country-currencies", CountryCurrencyRouter);
+app.use("/api/address-search", addressSearchRouter);
 
 //hospital info routes
 app.use("/api/hospital-info", HospitalInfoRouter);

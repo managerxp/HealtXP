@@ -339,6 +339,8 @@ function Employees() {
       <Flex
         justify="space-between"
         align="center"
+        wrap="wrap"
+        gap="10px"
         mb="20px"
         pb="16px"
         borderBottom="1px solid #EFEFEF"
@@ -396,6 +398,7 @@ function Employees() {
         mb="16px"
         gap="12px"
         align="center"
+        wrap="wrap"
         bg="white"
         border="1px solid #EFEFEF"
         borderRadius="8px"
@@ -414,6 +417,7 @@ function Employees() {
           color="#161616"
           _placeholder={{ color: "#b0b8c4" }}
           flex="1"
+          minW="140px"
         />
 
         {searchTerm && (

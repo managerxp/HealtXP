@@ -16,7 +16,7 @@ import { useAuth } from "../../../context/AuthContext";
 function Brand() {
   const { user } = useAuth();
   const name = user?.hospital_name || "HealthXP";
-  return <><img src={user?.hospital_logo || logo} alt={name} onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = logo; }}/>{name}</>;
+  return <><img src={user?.hospital_logo || logo} alt={name} onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = logo; }}/><span className="ws-brand-name">{name}</span></>;
 }
 
 function MobileNavigation({ modules, active, current, home }) {

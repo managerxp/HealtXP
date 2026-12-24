@@ -1242,7 +1242,7 @@ const ComprehensiveDashboard = () => {
             <h3 style={{ margin: 0, fontSize: "13.5px", fontWeight: 700, color: "#161616" }}>
               Schedule & visits
             </h3>
-            <Link to="/appointments" style={{ fontSize: "12px", fontWeight: 600, color: "#4A3FD1" }}>
+            <Link to="/appointments" style={{ fontSize: "12px", fontWeight: 600, color: "#4A3FD1", padding: "10px 0 10px 10px" }}>
               View all
             </Link>
           </div>

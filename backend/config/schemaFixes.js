@@ -136,6 +136,12 @@ const STATEMENTS = [
   `INSERT INTO tab_master (hospital_id, section_id, tab_name, tab_code, tab_routes, is_active)
    SELECT (SELECT MIN(hospital_id) FROM hospital_info), (SELECT section_id FROM sidebar_sections WHERE section_code = 'IPD'), 'IPD - Operation Theatre', '9.9', '/ot', TRUE
     WHERE EXISTS (SELECT 1 FROM tab_master) AND EXISTS (SELECT 1 FROM hospital_info) ON CONFLICT (tab_code) DO NOTHING`,
+  // payroll: statutory settings per clinic, per-employee flags and numbers, and the new pay lines
+  table('payroll_settings', 'settings_id', 'pf_enabled BOOLEAN DEFAULT FALSE, pf_employee_pct NUMERIC(5,2) DEFAULT 12, pf_employer_pct NUMERIC(5,2) DEFAULT 12, pf_wage_ceiling NUMERIC(10,2) DEFAULT 15000, esi_enabled BOOLEAN DEFAULT FALSE, esi_employee_pct NUMERIC(5,2) DEFAULT 0.75, esi_employer_pct NUMERIC(5,2) DEFAULT 3.25, esi_wage_ceiling NUMERIC(10,2) DEFAULT 21000, pt_slabs JSONB DEFAULT \'[]\''),
+  'CREATE UNIQUE INDEX IF NOT EXISTS payroll_settings_hospital ON payroll_settings (hospital_id)',
+  ...columns('salary_structure', ['pf_applicable BOOLEAN DEFAULT TRUE', 'esi_applicable BOOLEAN DEFAULT TRUE', 'uan VARCHAR(20)', 'esi_no VARCHAR(20)', 'pan VARCHAR(10)', 'fee_share_pct NUMERIC(5,2) DEFAULT 0']),
+  ...columns('payroll', ['pf_wage NUMERIC(12,2) DEFAULT 0', 'pf_employee NUMERIC(12,2) DEFAULT 0', 'pf_employer NUMERIC(12,2) DEFAULT 0', 'esi_employee NUMERIC(12,2) DEFAULT 0', 'esi_employer NUMERIC(12,2) DEFAULT 0',
+    'professional_tax NUMERIC(12,2) DEFAULT 0', 'fee_share_base NUMERIC(12,2) DEFAULT 0', 'fee_share_amount NUMERIC(12,2) DEFAULT 0', 'paid_days NUMERIC(5,1) DEFAULT 0']),
   // age is shown on queues, slips and receipts but was only filled when someone typed it: derive it from the date of birth
   `CREATE OR REPLACE FUNCTION patients_set_age() RETURNS trigger AS $$
    BEGIN

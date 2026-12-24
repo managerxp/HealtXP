@@ -13,6 +13,7 @@ import {
   getHRStats,
   getDepartmentHeadcount,
   getMonthlyLeaveReport,
+  getPayrollSettings, savePayrollSettings, getStatutorySummary, downloadBankFile,
 } from "../../controllers/HR/payrollController.js";
 import { authenticateToken, requireAdmin } from "../../middleware/authMiddleware.js";
 
@@ -27,6 +28,10 @@ router.post("/salary-structure",             authenticateToken, requireAdmin, up
 router.post("/generate",          authenticateToken, requireAdmin, generatePayroll);
 router.get("/",                   authenticateToken, requireAdmin, getPayrollByMonth);
 router.get("/my-payslips",        authenticateToken,              getMyPayslips);
+router.get("/settings",             authenticateToken, requireAdmin, getPayrollSettings);
+router.put("/settings",             authenticateToken, requireAdmin, savePayrollSettings);
+router.get("/statutory",            authenticateToken, requireAdmin, getStatutorySummary);
+router.get("/bank-file",            authenticateToken, requireAdmin, downloadBankFile);
 router.patch("/:payroll_id/paid", authenticateToken, requireAdmin, markAsPaid);
 
 // Leave balance — admin manages, employee reads own via /leaves/my-balance

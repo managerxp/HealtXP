@@ -43,6 +43,7 @@ export const optionalAuthenticateToken = (req, res, next) => {
 const PUBLIC_ENDPOINTS = [
   ['*', /^\/auth\/(?!(select|switch)-profile)/],
   ['GET', /^\/health\/?$/],
+  ['GET', /^\/address-search\/?$/],   // sign-up form address suggestions
   ['GET', /^\/country-currencies(\/active)?\/?$/],   // sign-up form
   ['POST', /^\/hospital-info\/?$/],                  // hospital sign-up
   ['POST', /^\/patients\/public-register\/?$/],      // patient self-registration

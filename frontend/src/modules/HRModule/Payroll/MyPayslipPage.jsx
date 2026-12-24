@@ -157,16 +157,18 @@ export default function MyPayslipPage() {
                         <Td>Deductions</Td>
                         <Td isNumeric color="red.500">₹{Number(selected.deductions).toLocaleString("en-IN")}</Td>
                       </Tr>
-                      <Tr>
-                        <Td>HRA</Td>
-                        <Td isNumeric>₹{Number(selected.hra).toLocaleString("en-IN")}</Td>
-                        <Td></Td><Td></Td>
-                      </Tr>
-                      <Tr>
-                        <Td>Allowances</Td>
-                        <Td isNumeric>₹{Number(selected.allowances).toLocaleString("en-IN")}</Td>
-                        <Td></Td><Td></Td>
-                      </Tr>
+                      {[
+                        ["HRA", selected.hra, "Provident fund (PF)", selected.pf_employee],
+                        ["Allowances", selected.allowances, "ESI", selected.esi_employee],
+                        ["Share of consultation fees", selected.fee_share_amount, "Professional tax", selected.professional_tax],
+                      ].map(([a, av, b, bv]) => (
+                        <Tr key={a}>
+                          <Td>{a}</Td>
+                          <Td isNumeric>₹{Number(av || 0).toLocaleString("en-IN")}</Td>
+                          <Td>{b}</Td>
+                          <Td isNumeric color="red.500">₹{Number(bv || 0).toLocaleString("en-IN")}</Td>
+                        </Tr>
+                      ))}
                       <Tr bg="blue.50">
                         <Td fontWeight="bold">Gross Salary</Td>
                         <Td isNumeric fontWeight="bold">₹{Number(selected.gross_salary).toLocaleString("en-IN")}</Td>
