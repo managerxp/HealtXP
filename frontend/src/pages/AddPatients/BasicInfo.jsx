@@ -417,6 +417,7 @@ function BasicInfo() {
             <FormLabel sx={labelStyle}>First Name</FormLabel>
             <Input
               name="FirstName"
+              isReadOnly={!!formData.abhaLocked}
               value={formData.FirstName}
               onChange={handleInputChange}
               placeholder="e.g. Rohan"
@@ -429,6 +430,7 @@ function BasicInfo() {
             <FormLabel sx={labelStyle}>Last Name</FormLabel>
             <Input
               name="LastName"
+              isReadOnly={!!formData.abhaLocked}
               value={formData.LastName}
               onChange={handleInputChange}
               placeholder="e.g. Pillai"
@@ -442,6 +444,7 @@ function BasicInfo() {
             <Input
               type="date"
               name="DateOfBirth"
+              isReadOnly={!!formData.abhaLocked}
               value={formData.DateOfBirth}
               onChange={handleDateChange}
               {...inputStyle}
@@ -466,6 +469,7 @@ function BasicInfo() {
             <FormLabel sx={labelStyle}>Gender</FormLabel>
             <Select
               name="Gender"
+              isDisabled={!!formData.abhaLocked}
               value={formData.Gender}
               onChange={handleInputChange}
               placeholder="Select gender"

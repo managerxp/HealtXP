@@ -139,6 +139,10 @@ const STATEMENTS = [
   // payroll: statutory settings per clinic, per-employee flags and numbers, and the new pay lines
   table('payroll_settings', 'settings_id', 'pf_enabled BOOLEAN DEFAULT FALSE, pf_employee_pct NUMERIC(5,2) DEFAULT 12, pf_employer_pct NUMERIC(5,2) DEFAULT 12, pf_wage_ceiling NUMERIC(10,2) DEFAULT 15000, esi_enabled BOOLEAN DEFAULT FALSE, esi_employee_pct NUMERIC(5,2) DEFAULT 0.75, esi_employer_pct NUMERIC(5,2) DEFAULT 3.25, esi_wage_ceiling NUMERIC(10,2) DEFAULT 21000, pt_slabs JSONB DEFAULT \'[]\''),
   'CREATE UNIQUE INDEX IF NOT EXISTS payroll_settings_hospital ON payroll_settings (hospital_id)',
+  ...columns('hospital_info', ['abdm_hip_id VARCHAR(40)']),
+  ...columns('patients', ['abha_address VARCHAR(100)']),
+  table('abdm_queue', 'queue_id', "patient_id INTEGER NOT NULL REFERENCES patients(patient_id) ON DELETE CASCADE, counter_id VARCHAR(20) NOT NULL, token_number INTEGER NOT NULL, abha_address VARCHAR(100), status VARCHAR(10) DEFAULT 'open', expires_at TIMESTAMP"),
+  table('abha_consent', 'consent_id', "employee_id INTEGER, worker_name VARCHAR(200), beneficiary_name VARCHAR(255), abha_number VARCHAR(20), version VARCHAR(10)"),
   ...columns('salary_structure', ['pf_applicable BOOLEAN DEFAULT TRUE', 'esi_applicable BOOLEAN DEFAULT TRUE', 'uan VARCHAR(20)', 'esi_no VARCHAR(20)', 'pan VARCHAR(10)', 'fee_share_pct NUMERIC(5,2) DEFAULT 0']),
   ...columns('payroll', ['pf_wage NUMERIC(12,2) DEFAULT 0', 'pf_employee NUMERIC(12,2) DEFAULT 0', 'pf_employer NUMERIC(12,2) DEFAULT 0', 'esi_employee NUMERIC(12,2) DEFAULT 0', 'esi_employer NUMERIC(12,2) DEFAULT 0',
     'professional_tax NUMERIC(12,2) DEFAULT 0', 'fee_share_base NUMERIC(12,2) DEFAULT 0', 'fee_share_amount NUMERIC(12,2) DEFAULT 0', 'paid_days NUMERIC(5,1) DEFAULT 0']),

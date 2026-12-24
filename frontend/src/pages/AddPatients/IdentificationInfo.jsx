@@ -174,9 +174,12 @@ function IdentificationInfo() {
           <AbhaModal
             isOpen={abhaOpen}
             onClose={() => setAbhaOpen(false)}
-            mobile={formData.PhoneNumber || formData.phone || ""}
+            formData={formData}
             onDone={(p) => {
-              setFormData((prev) => ({ ...prev, ABHAID: p.abhaNumber }));
+                            // name, birth date and gender come from Aadhaar and replace what was typed (they are then read only); the rest only fills blanks
+              const fromAadhaar = ["FirstName", "LastName", "DateOfBirth", "Gender", "Age"];
+              const fill = Object.fromEntries(Object.entries(p.formFill || {}).filter(([k, v]) => v && (fromAadhaar.includes(k) || !formData[k])));
+              setFormData((prev) => ({ ...prev, ...fill, ABHAID: p.abhaNumber, abhaLocked: !!p.formFill?.FirstName }));
               setAbhaInfo(p);
               toast({ title: "ABHA added: " + p.abhaNumber, status: "success", duration: 4000 });
             }}

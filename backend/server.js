@@ -139,7 +139,7 @@ import assetDisposalRouter from "./routes/BiomedicalEquipment_AssetManagement/As
 import PatientEncounterRouter from "./routes/PatientEncounter.Routes.js";
 import CountryCurrencyRouter from "./routes/common/CountyCurrency.Routes.js";
 import addressSearchRouter from "./routes/addressSearch.js";
-import abdmRouter from "./routes/abdm.js";
+import abdmRouter, { shareRouter as abdmShareRouter } from "./routes/abdm.js";
 import HospitalInfoRouter from "./routes/common/Hospitalinfo.Routes.js";
 import PlanRouter from "./routes/common/plan.Routes.js";
 import therapyRouter from "./routes/eventbased/Therapy.Routes.js";
@@ -247,6 +247,7 @@ app.use(
   }),
 );
 
+app.use(abdmShareRouter); // ABDM posts the scanned profile here, no login
 app.use("/api/whatsapp/webhook", whatsappInboundRouter); // before the JSON parser: the signature needs the raw body
 app.use(express.json());
 

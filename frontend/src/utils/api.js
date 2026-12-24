@@ -1611,8 +1611,20 @@ export const inventoryAssetsDashboardAPI = {
 
 
 export const abdmAPI = {
-  createOtp: (aadhaar) => api.post("/abdm/create/otp", { aadhaar }),
+  consent: (beneficiaryName, agreed) => api.post("/abdm/consent", { beneficiaryName, agreed }),
+  createOtp: (d) => api.post("/abdm/create/otp", d),
   createConfirm: (d) => api.post("/abdm/create/confirm", d),
-  verifyOtp: (abhaNumber, via) => api.post("/abdm/verify/otp", { abhaNumber, via }),
-  verifyConfirm: (d) => api.post("/abdm/verify/confirm", d),
+  mobileOtp: (txnId, mobile) => api.post("/abdm/mobile/otp", { txnId, mobile }),
+  mobileConfirm: (txnId, otp) => api.post("/abdm/mobile/confirm", { txnId, otp }),
+  suggestions: (txnId) => api.get("/abdm/address/suggestions", { params: { txnId } }),
+  createAddress: (txnId, abhaAddress) => api.post("/abdm/address/create", { txnId, abhaAddress }),
+  profile: (txnId) => api.get("/abdm/profile", { params: { txnId } }),
+  match: (d) => api.post("/abdm/match", d),
+  link: (patientId, abhaNumber) => api.post("/abdm/link", { patientId, abhaNumber }),
+  findSearch: (mobile) => api.post("/abdm/find/search", { mobile }),
+  loginOtp: (d) => api.post("/abdm/login/otp", d),
+  loginConfirm: (d) => api.post("/abdm/login/confirm", d),
+  loginSelect: (txnId, abhaNumber) => api.post("/abdm/login/select", { txnId, abhaNumber }),
+  mobileUpdateOtp: (txnId, mobile) => api.post("/abdm/mobile-update/otp", { txnId, mobile }),
+  mobileUpdateConfirm: (txnId, otp) => api.post("/abdm/mobile-update/confirm", { txnId, otp }),
 };

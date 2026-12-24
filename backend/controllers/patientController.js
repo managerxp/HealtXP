@@ -122,6 +122,14 @@ export const getOPDReceipt = async (req, res) => {
   }
 };
 
+// one ABHA number can be tagged to one patient only (ABDM M1 test case); returns the patient holding it, if any
+const abhaTakenBy = async (client, hospitalId, abha, exceptId = 0) => {
+  const n = String(abha || "").replace(/\D/g, "");
+  if (n.length < 14) return null;
+  const r = await client.query("SELECT patient_id, umr_no FROM patients WHERE hospital_id = $1 AND patient_id <> $2 AND regexp_replace(coalesce(abha_id,''), '\\D', '', 'g') = $3 LIMIT 1", [hospitalId, exceptId, n]);
+  return r.rows[0] || null;
+};
+
 export const createPatient = async (req, res) => {
   const client = await pool.connect();
 
@@ -317,6 +325,12 @@ export const createPatient = async (req, res) => {
         );
         contactId = communicationResult.rows[0].contact_id;
       }
+    }
+
+    const abhaOwner = await abhaTakenBy(client, hospital_id, ABHAID);
+    if (abhaOwner) {
+      await client.query("ROLLBACK");
+      return res.status(409).json({ message: `This ABHA number is already linked to patient ${abhaOwner.umr_no || abhaOwner.patient_id}. Open that patient instead of registering again.` });
     }
 
     let umr_no = await generateUMR();
@@ -643,6 +657,12 @@ export const updatePatient = async (req, res) => {
         ContactType || "Primary",
         contactId,
       ]);
+    }
+
+    const abhaOwner = await abhaTakenBy(client, req.user?.hospital_id ?? req.body.hospital_id, ABHAID, parseInt(id));
+    if (abhaOwner) {
+      await client.query("ROLLBACK");
+      return res.status(409).json({ message: `This ABHA number is already linked to patient ${abhaOwner.umr_no || abhaOwner.patient_id}.` });
     }
 
     const updatedRel = Relationship || AltRelationship || null;
