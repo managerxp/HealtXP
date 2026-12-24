@@ -37,6 +37,7 @@ import {
 import { validateIdentificationInfo } from "../../utils/validation";
 import { schemeMasterAPI } from "../../utils/api";
 import ReactSelect from "react-select";
+import AbhaModal from "./AbhaModal";
 
 function IdentificationInfo() {
   const toast = useToast();
@@ -54,6 +55,8 @@ function IdentificationInfo() {
   );
   const [openSchemeModal, setOpenSchemeModal] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [abhaOpen, setAbhaOpen] = useState(false);
+  const [abhaInfo, setAbhaInfo] = useState(null);
   const [schemes, setSchemes] = useState([]);
   const navigate = useNavigate();
 
@@ -159,7 +162,25 @@ function IdentificationInfo() {
               placeholder="e.g. 14-digit ABHA Number"
               {...inputStyle}
             />
+            <Button size="sm" mt="6px" variant="outline" onClick={() => setAbhaOpen(true)}>
+              Create / verify ABHA
+            </Button>
+            {abhaInfo && (
+              <Text fontSize="12px" color="green.600" mt="4px">
+                Verified: {abhaInfo.name}{abhaInfo.abhaAddress ? " (" + abhaInfo.abhaAddress + ")" : ""}
+              </Text>
+            )}
           </FormControl>
+          <AbhaModal
+            isOpen={abhaOpen}
+            onClose={() => setAbhaOpen(false)}
+            mobile={formData.PhoneNumber || formData.phone || ""}
+            onDone={(p) => {
+              setFormData((prev) => ({ ...prev, ABHAID: p.abhaNumber }));
+              setAbhaInfo(p);
+              toast({ title: "ABHA added: " + p.abhaNumber, status: "success", duration: 4000 });
+            }}
+          />
 
           {/* Insurance ID */}
           <FormControl>

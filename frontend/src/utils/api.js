@@ -1609,3 +1609,10 @@ export const inventoryAssetsDashboardAPI = {
 
 
 
+
+export const abdmAPI = {
+  createOtp: (aadhaar) => api.post("/abdm/create/otp", { aadhaar }),
+  createConfirm: (d) => api.post("/abdm/create/confirm", d),
+  verifyOtp: (abhaNumber, via) => api.post("/abdm/verify/otp", { abhaNumber, via }),
+  verifyConfirm: (d) => api.post("/abdm/verify/confirm", d),
+};
