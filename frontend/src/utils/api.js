@@ -1347,6 +1347,14 @@ export const ClaimAPI = {
   // Dropdown data
   getPatientsforClaims: () => api.get("/claims/patients"),
   getPreAuthsByPatient: (patientId) => api.get(`/claims/preauths/${patientId}`),
+
+  // Claim from the bill, the insurer's answers, payments, history
+  claimableAdmissions: () => api.get("/claims/claimable-admissions"),
+  previewFromAdmission: (admissionId) => api.get(`/claims/from-admission/${admissionId}`),
+  createFromAdmission: (admissionId, data) => api.post(`/claims/from-admission/${admissionId}`, data),
+  transition: (id, data) => api.post(`/claims/${id}/transition`, data),
+  recordPayment: (id, data) => api.post(`/claims/${id}/payment`, data),
+  history: (id) => api.get(`/claims/${id}/history`),
 };
 
 export const InsuranceReportsAPI = {

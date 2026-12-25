@@ -155,6 +155,9 @@ const STATEMENTS = [
   table('abdm_consents', 'abdm_consent_id', "consent_id VARCHAR(80) NOT NULL, status VARCHAR(20), patient_address VARCHAR(100), detail JSONB"),
   'CREATE UNIQUE INDEX IF NOT EXISTS abdm_consents_cid ON abdm_consents (consent_id)',
   table('abdm_transfers', 'transfer_id', "transaction_id VARCHAR(80), consent_id VARCHAR(80), status VARCHAR(20), detail JSONB"),
+  // insurance claims: what the insurer said at each step, and the bill the claim was made from
+  ...columns('claim_tracking', ['rejection_reason TEXT', 'patient_share NUMERIC(12,2) DEFAULT 0', 'invoice_ids JSONB', 'resubmitted_count INTEGER DEFAULT 0', 'submitted_at TIMESTAMPTZ', 'settled_at TIMESTAMPTZ']),
+  table('claim_events', 'event_id', "claim_id INTEGER NOT NULL, action VARCHAR(30), from_status VARCHAR(30), to_status VARCHAR(30), amount NUMERIC(12,2), note TEXT, by_user INTEGER"),
   // M3: we ask for another hospital's records. A request can give several artefacts (one per hospital); each is fetched on its own.
   table('abdm_consent_requests', 'request_row_id', "patient_id INTEGER, abha_address VARCHAR(100), purpose VARCHAR(20), hi_types JSONB, date_from TIMESTAMPTZ, date_to TIMESTAMPTZ, erase_at TIMESTAMPTZ, status VARCHAR(20) DEFAULT 'REQUESTED', abdm_request_id VARCHAR(80), message TEXT, requested_by VARCHAR(120), status_at TIMESTAMPTZ DEFAULT NOW()"),
   table('abdm_artefacts', 'artefact_row_id', "consent_id VARCHAR(80) NOT NULL, abdm_request_id VARCHAR(80), status VARCHAR(20), detail JSONB, erase_at TIMESTAMPTZ, status_at TIMESTAMPTZ DEFAULT NOW()"),
