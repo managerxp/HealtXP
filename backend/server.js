@@ -185,6 +185,7 @@ import { publicWaiting, staffWaiting } from "./routes/waitingRoom.js";
 import twoStepRouter from "./routes/twoStep.js";
 import backupsRouter from "./routes/backups.js";
 import { startNightlyBackups } from "./services/backup.js";
+import safetyLogsRouter from "./routes/safetyLogs.js";
 import claimRouter from "./routes/Insurance_Management/ClaimManagement/Claim.Routes.js";
 import accountsRouter from "./routes/BillingModule/accounts.Routes.js";
 import dashboardRouter from "./routes/dashboard.Routes.js";
@@ -652,6 +653,7 @@ app.use("/api/preauth-approval", preAuthApprovalRouter);
 app.use("/api/preauth-enhancement", PreAuthEnhancementRouter);
 
 app.use("/api/claims", claimRouter);
+app.use("/api/safety-logs", safetyLogsRouter);
 app.use("/api/backups", backupsRouter);
 app.use("/api/two-step", twoStepRouter);
 app.use("/api/public-waiting", publicWaiting);

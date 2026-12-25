@@ -155,6 +155,9 @@ const STATEMENTS = [
   table('abdm_consents', 'abdm_consent_id', "consent_id VARCHAR(80) NOT NULL, status VARCHAR(20), patient_address VARCHAR(100), detail JSONB"),
   'CREATE UNIQUE INDEX IF NOT EXISTS abdm_consents_cid ON abdm_consents (consent_id)',
   table('abdm_transfers', 'transfer_id', "transaction_id VARCHAR(80), consent_id VARCHAR(80), status VARCHAR(20), detail JSONB"),
+  // NABH-style safety registers (entries are never edited or deleted, only closed)
+  table('safety_logs', 'log_id', "kind VARCHAR(30) NOT NULL, happened_at TIMESTAMPTZ NOT NULL, location VARCHAR(120), summary VARCHAR(300) NOT NULL, severity VARCHAR(30), details JSONB, status VARCHAR(10) DEFAULT 'open', action_taken TEXT, reported_by INTEGER, reported_by_name VARCHAR(120), closed_by_name VARCHAR(120), closed_at TIMESTAMPTZ"),
+  "CREATE INDEX IF NOT EXISTS safety_logs_idx ON safety_logs (hospital_id, kind, happened_at DESC)",
   // two-step login (authenticator app)
   ...columns('employees', ['totp_secret VARCHAR(64)', 'totp_enabled BOOLEAN DEFAULT FALSE', 'totp_recovery JSONB']),
   // waiting-room TV: when a token was last called
