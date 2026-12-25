@@ -155,6 +155,11 @@ const STATEMENTS = [
   table('abdm_consents', 'abdm_consent_id', "consent_id VARCHAR(80) NOT NULL, status VARCHAR(20), patient_address VARCHAR(100), detail JSONB"),
   'CREATE UNIQUE INDEX IF NOT EXISTS abdm_consents_cid ON abdm_consents (consent_id)',
   table('abdm_transfers', 'transfer_id', "transaction_id VARCHAR(80), consent_id VARCHAR(80), status VARCHAR(20), detail JSONB"),
+  // ophthalmology: eye records and images
+  table('eye_records', 'record_id', "patient_id INTEGER NOT NULL, kind VARCHAR(20) NOT NULL, recorded_at TIMESTAMPTZ NOT NULL, details JSONB DEFAULT '{}', notes TEXT, recorded_by INTEGER, recorded_by_name VARCHAR(120)"),
+  'CREATE INDEX IF NOT EXISTS eye_records_idx ON eye_records (hospital_id, patient_id, kind, recorded_at DESC)',
+  table('eye_images', 'image_id', 'patient_id INTEGER NOT NULL, eye VARCHAR(5) NOT NULL, image_type VARCHAR(20) NOT NULL, mime VARCHAR(20) NOT NULL, data BYTEA NOT NULL, taken_at TIMESTAMPTZ DEFAULT NOW(), notes VARCHAR(300), recorded_by INTEGER, recorded_by_name VARCHAR(120)'),
+  'CREATE INDEX IF NOT EXISTS eye_images_idx ON eye_images (hospital_id, patient_id)',
   // psychiatry: questionnaires, mental status exam, risk checklist, therapy notes, medicines
   table('psychiatry_records', 'record_id', "patient_id INTEGER NOT NULL, kind VARCHAR(20) NOT NULL, recorded_at TIMESTAMPTZ NOT NULL, score INTEGER, details JSONB DEFAULT '{}', notes TEXT, recorded_by INTEGER, recorded_by_name VARCHAR(120)"),
   'CREATE INDEX IF NOT EXISTS psychiatry_records_idx ON psychiatry_records (hospital_id, patient_id, kind, recorded_at DESC)',

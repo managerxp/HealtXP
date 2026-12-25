@@ -82,6 +82,7 @@ export default function HospitalWorkspace({ children }) {
         { tab_code: "8.8", path: "/waiting-room-control", label: "Waiting Room TV" },
         { tab_code: "8.9", path: "/diabetes", label: "Diabetes Care" },
         { tab_code: "8.10", path: "/psychiatry", label: "Psychiatry Care" },
+        { tab_code: "8.11", path: "/eye", label: "Eye Care" },
       ],
     },
     {
