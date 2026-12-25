@@ -349,9 +349,11 @@ export const sendOtp = async (req, res) => {
     await storeOtp(hospital_id, phone, otp);
 
     let sent = "sms";
-    if (channel === "whatsapp" && whatsappReady() && process.env.WHATSAPP_OTP_TEMPLATE) {
+    if (channel === "whatsapp" && whatsappReady()) {
       try {
-        await sendTemplateText({ to: phone, template: process.env.WHATSAPP_OTP_TEMPLATE, params: [otp] });
+        // One shared number serves every hospital, so the message names the hospital. Template name is built in; .env can override it.
+        const name = (await pool.query("SELECT hospital_name FROM hospital_info WHERE hospital_id = $1", [hospital_id])).rows[0]?.hospital_name || "HealthXP";
+        await sendTemplateText({ to: phone, template: process.env.WHATSAPP_OTP_TEMPLATE || "healthxp_login_code_v2", params: [name, otp] });
         sent = "whatsapp";
       } catch (e) {
         console.error("WhatsApp code failed, using SMS:", e.response?.data || e.message);

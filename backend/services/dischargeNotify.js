@@ -9,7 +9,7 @@ import { runAutopilotJob } from "./autopilot.js";
 const job = "discharge_ready";
 
 export const sendDischargeNotes = async (send = sendTemplateText, now = new Date()) => {
-  const template = process.env.WHATSAPP_DISCHARGE_TEMPLATE;
+  const template = process.env.WHATSAPP_DISCHARGE_TEMPLATE || "healthxp_discharge_ready_v3";
   if (!template || !whatsappReady()) return;
   try {
     // only patients who said yes to WhatsApp at registration

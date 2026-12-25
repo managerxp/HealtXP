@@ -9,7 +9,7 @@ import { runAutopilotJob } from "./autopilot.js";
 const job = "prescription_ready";
 
 export const sendPrescriptionNotes = async (send = sendTemplateText, now = new Date()) => {
-  const template = process.env.WHATSAPP_PRESCRIPTION_TEMPLATE;
+  const template = process.env.WHATSAPP_PRESCRIPTION_TEMPLATE || "healthxp_prescription_ready_v1";
   if (!template || !whatsappReady()) return;
   try {
     // only patients who said yes to WhatsApp at registration

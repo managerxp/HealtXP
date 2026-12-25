@@ -8,7 +8,7 @@ import { runAutopilotJob } from "./autopilot.js";
 const job = "followup_reminder";
 
 export const sendFollowUpReminders = async (send = sendTemplateText, now = new Date()) => {
-  const template = process.env.WHATSAPP_FOLLOWUP_TEMPLATE;
+  const template = process.env.WHATSAPP_FOLLOWUP_TEMPLATE || "healthxp_followup_reminder_v2";
   if (!template || !whatsappReady()) return;
   try {
     // only patients who said yes to WhatsApp at registration

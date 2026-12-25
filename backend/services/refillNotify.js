@@ -10,7 +10,7 @@ import { runAutopilotJob } from "./autopilot.js";
 const job = "refill_reminder";
 
 export const sendRefillReminders = async (send = sendTemplateText, now = new Date()) => {
-  const template = process.env.WHATSAPP_REFILL_TEMPLATE;
+  const template = process.env.WHATSAPP_REFILL_TEMPLATE || "healthxp_refill_reminder_v2";
   if (!template || !whatsappReady()) return;
   try {
     // only patients who said yes to WhatsApp at registration

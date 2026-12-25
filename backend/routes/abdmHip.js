@@ -18,9 +18,10 @@ const GW = () => (live() ? "https://apis.abdm.gov.in" : "https://dev.abdm.gov.in
 const TYPES = ["OPConsultation", "DiagnosticReport", "Invoice", "DischargeSummary"]; // record types we can write
 // the OTP goes out as a WhatsApp template (the clinic's login-code template unless ABDM_LINK_OTP_TEMPLATE names another); tests swap the sender
 let sendOtp = async ({ to, otp, hospitalId }) => {
-  const template = process.env.ABDM_LINK_OTP_TEMPLATE || process.env.WHATSAPP_OTP_TEMPLATE;
+  const template = process.env.ABDM_LINK_OTP_TEMPLATE || process.env.WHATSAPP_OTP_TEMPLATE || "healthxp_login_code_v2";
   if (!whatsappReady() || !template) throw new Error("WhatsApp is not set up for sending codes");
-  await sendTemplateText({ to, template, params: [otp], hospitalId });
+  const name = (await pool.query("SELECT hospital_name FROM hospital_info WHERE hospital_id=$1", [hospitalId])).rows[0]?.hospital_name || "HealthXP";
+  await sendTemplateText({ to, template, params: [name, otp], hospitalId });
 };
 export const setOtpSender = (fn) => { sendOtp = fn; };
 const hashOtp = (txn, otp) => crypto.createHash("sha256").update(`${txn}:${otp}`).digest("hex");

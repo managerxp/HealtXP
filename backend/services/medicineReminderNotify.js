@@ -29,7 +29,7 @@ const dayText = (d) => new Date(d).toLocaleDateString("en-IN", { day: "numeric",
 const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 export const sendMedicineReminders = async (send = sendTemplateText, now = new Date()) => {
-  const template = process.env.WHATSAPP_MEDICINE_REMINDER_TEMPLATE;
+  const template = process.env.WHATSAPP_MEDICINE_REMINDER_TEMPLATE || "healthxp_medicine_reminder_v1";
   const slot = slotNow(now);
   if (!template || !slot || !whatsappReady()) return;
   const today = ymd(now);

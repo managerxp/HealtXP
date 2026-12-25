@@ -9,7 +9,7 @@ import { runAutopilotJob } from "./autopilot.js";
 const job = "missed_appointment";
 
 export const sendMissedAppointmentNotes = async (send = sendTemplateText, now = new Date()) => {
-  const template = process.env.WHATSAPP_MISSED_APPT_TEMPLATE;
+  const template = process.env.WHATSAPP_MISSED_APPT_TEMPLATE || "healthxp_missed_appointment_v2";
   if (!template || !whatsappReady()) return;
   try {
     // only patients who said yes to WhatsApp at registration

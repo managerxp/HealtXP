@@ -8,7 +8,7 @@ import { runAutopilotJob } from "./autopilot.js";
 const job = "bill_receipt";
 
 export const sendBillReceipts = async (send = sendTemplateText, now = new Date()) => {
-  const template = process.env.WHATSAPP_BILL_RECEIPT_TEMPLATE;
+  const template = process.env.WHATSAPP_BILL_RECEIPT_TEMPLATE || "healthxp_bill_receipt_v2";
   if (!template || !whatsappReady()) return;
   try {
     // only patients who said yes to WhatsApp at registration
