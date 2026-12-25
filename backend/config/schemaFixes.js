@@ -155,6 +155,9 @@ const STATEMENTS = [
   table('abdm_consents', 'abdm_consent_id', "consent_id VARCHAR(80) NOT NULL, status VARCHAR(20), patient_address VARCHAR(100), detail JSONB"),
   'CREATE UNIQUE INDEX IF NOT EXISTS abdm_consents_cid ON abdm_consents (consent_id)',
   table('abdm_transfers', 'transfer_id', "transaction_id VARCHAR(80), consent_id VARCHAR(80), status VARCHAR(20), detail JSONB"),
+  // psychiatry: questionnaires, mental status exam, risk checklist, therapy notes, medicines
+  table('psychiatry_records', 'record_id', "patient_id INTEGER NOT NULL, kind VARCHAR(20) NOT NULL, recorded_at TIMESTAMPTZ NOT NULL, score INTEGER, details JSONB DEFAULT '{}', notes TEXT, recorded_by INTEGER, recorded_by_name VARCHAR(120)"),
+  'CREATE INDEX IF NOT EXISTS psychiatry_records_idx ON psychiatry_records (hospital_id, patient_id, kind, recorded_at DESC)',
   // diabetes care: sugar log, HbA1c, insulin, foot exams, yearly checks
   table('diabetes_records', 'record_id', "patient_id INTEGER NOT NULL, kind VARCHAR(20) NOT NULL, recorded_at TIMESTAMPTZ NOT NULL, value NUMERIC(7,2), context VARCHAR(20), details JSONB DEFAULT '{}', notes TEXT, recorded_by INTEGER, recorded_by_name VARCHAR(120)"),
   'CREATE INDEX IF NOT EXISTS diabetes_records_idx ON diabetes_records (hospital_id, patient_id, kind, recorded_at DESC)',
