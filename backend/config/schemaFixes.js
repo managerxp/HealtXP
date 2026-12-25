@@ -155,6 +155,10 @@ const STATEMENTS = [
   table('abdm_consents', 'abdm_consent_id', "consent_id VARCHAR(80) NOT NULL, status VARCHAR(20), patient_address VARCHAR(100), detail JSONB"),
   'CREATE UNIQUE INDEX IF NOT EXISTS abdm_consents_cid ON abdm_consents (consent_id)',
   table('abdm_transfers', 'transfer_id', "transaction_id VARCHAR(80), consent_id VARCHAR(80), status VARCHAR(20), detail JSONB"),
+  // form builder: forms a hospital designs, and the entries filled in
+  table('custom_forms', 'form_id', "name VARCHAR(100) NOT NULL, description VARCHAR(300), fields JSONB DEFAULT '[]', status VARCHAR(10) DEFAULT 'draft', version INTEGER DEFAULT 1, created_by_name VARCHAR(120)"),
+  table('custom_form_entries', 'entry_id', "form_id INTEGER NOT NULL, patient_id INTEGER NOT NULL, form_name VARCHAR(100), version INTEGER, fields JSONB NOT NULL, answers JSONB NOT NULL, filled_by_name VARCHAR(120), filled_by_user INTEGER, filled_at TIMESTAMPTZ DEFAULT NOW()"),
+  'CREATE INDEX IF NOT EXISTS custom_form_entries_idx ON custom_form_entries (hospital_id, patient_id, filled_at DESC)',
   // referral tracker: referrals out to another department or hospital, followed to an outcome
   table('referral_tracker', 'referral_id', "patient_id INTEGER NOT NULL, kind VARCHAR(10) NOT NULL, urgency VARCHAR(10) DEFAULT 'routine', to_department VARCHAR(100), to_doctor VARCHAR(100), to_facility VARCHAR(150), reason VARCHAR(500) NOT NULL, clinical_summary TEXT, status VARCHAR(12) DEFAULT 'requested', history JSONB DEFAULT '[]', outcome TEXT, referred_by_name VARCHAR(120), referred_by_user INTEGER"),
   'CREATE INDEX IF NOT EXISTS referral_tracker_idx ON referral_tracker (hospital_id, status, created_at DESC)',
