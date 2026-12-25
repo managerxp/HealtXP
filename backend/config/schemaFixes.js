@@ -155,6 +155,10 @@ const STATEMENTS = [
   table('abdm_consents', 'abdm_consent_id', "consent_id VARCHAR(80) NOT NULL, status VARCHAR(20), patient_address VARCHAR(100), detail JSONB"),
   'CREATE UNIQUE INDEX IF NOT EXISTS abdm_consents_cid ON abdm_consents (consent_id)',
   table('abdm_transfers', 'transfer_id', "transaction_id VARCHAR(80), consent_id VARCHAR(80), status VARCHAR(20), detail JSONB"),
+  // queue extras: priority patients, counter a token is called to, minutes per patient
+  ...columns('opd_visits', ["queue_priority VARCHAR(10) DEFAULT 'normal'", 'priority_reason VARCHAR(100)', 'called_counter VARCHAR(30)']),
+  table('queue_settings', 'setting_id', "minutes INTEGER DEFAULT 10, counters JSONB DEFAULT '[]'"),
+  'CREATE UNIQUE INDEX IF NOT EXISTS queue_settings_hospital ON queue_settings (hospital_id)',
   // form builder: forms a hospital designs, and the entries filled in
   table('custom_forms', 'form_id', "name VARCHAR(100) NOT NULL, description VARCHAR(300), fields JSONB DEFAULT '[]', status VARCHAR(10) DEFAULT 'draft', version INTEGER DEFAULT 1, created_by_name VARCHAR(120)"),
   table('custom_form_entries', 'entry_id', "form_id INTEGER NOT NULL, patient_id INTEGER NOT NULL, form_name VARCHAR(100), version INTEGER, fields JSONB NOT NULL, answers JSONB NOT NULL, filled_by_name VARCHAR(120), filled_by_user INTEGER, filled_at TIMESTAMPTZ DEFAULT NOW()"),

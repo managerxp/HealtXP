@@ -59,7 +59,7 @@ export default function WaitingRoomDisplay() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(0, 1fr))", gap: "2vw" }}>
             {d.waiting.map((g) => (
               <div key={g.name} style={{ background: "#12384c", borderRadius: 12, padding: "2vh 1.5vw", minWidth: 0 }}>
-                <div style={{ fontSize: "3vh", marginBottom: "1vh", overflowWrap: "anywhere" }}>{g.name} <span style={{ opacity: 0.6 }}>({g.count})</span></div>
+                <div style={{ fontSize: "3vh", marginBottom: "1vh", overflowWrap: "anywhere" }}>{g.name} <span style={{ opacity: 0.6 }}>({g.count})</span>{g.waitMinutes > 0 && <span style={{ fontSize: "2.2vh", opacity: 0.7, marginLeft: "1vw" }}>about {g.waitMinutes} min wait</span>}</div>
                 <div style={{ fontSize: "5vh", fontWeight: 700, display: "flex", flexWrap: "wrap", gap: "1vh 1.5vw" }}>
                   {g.tokens.map((t) => <span key={t}>{t}</span>)}{g.count > g.tokens.length && <span style={{ opacity: 0.6 }}>…</span>}
                 </div>
