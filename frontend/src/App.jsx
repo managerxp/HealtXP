@@ -433,6 +433,7 @@ const BranchOverview = lazy(() => import("./pages/BranchOverview.jsx"));
 const PatientPortalLink = lazy(() => import("./pages/PatientPortalLink.jsx"));
 const WaitingRoomDisplay = lazy(() => import("./pages/WaitingRoomDisplay.jsx"));
 const WaitingRoomControl = lazy(() => import("./modules/OPD/WaitingRoomControl.jsx"));
+const PurchaseSettings = lazy(() => import("./pages/PurchaseSettings.jsx"));
 const CustomForms = lazy(() => import("./pages/CustomForms.jsx"));
 const ReferralTracker = lazy(() => import("./pages/ReferralTracker.jsx"));
 const NursingStation = lazy(() => import("./pages/NursingStation.jsx"));
@@ -464,6 +465,7 @@ function App() {
             <Route path="/pay/:token" element={<PayOnline />} />
             <Route path="/patient-portal" element={<PatientPortal />} />
             <Route path="/privacy" element={<PrivacyNotice />} />
+            <Route path="/purchase/settings" element={<ProtectedRoute><Layout><PurchaseSettings /></Layout></ProtectedRoute>} />
             <Route path="/custom-forms" element={<ProtectedRoute><Layout><CustomForms /></Layout></ProtectedRoute>} />
             <Route path="/custom-forms/:mode/:id" element={<ProtectedRoute><Layout><CustomForms /></Layout></ProtectedRoute>} />
             <Route path="/custom-forms/:mode/:id/:patientId" element={<ProtectedRoute><Layout><CustomForms /></Layout></ProtectedRoute>} />

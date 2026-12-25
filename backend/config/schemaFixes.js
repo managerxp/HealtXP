@@ -155,6 +155,11 @@ const STATEMENTS = [
   table('abdm_consents', 'abdm_consent_id', "consent_id VARCHAR(80) NOT NULL, status VARCHAR(20), patient_address VARCHAR(100), detail JSONB"),
   'CREATE UNIQUE INDEX IF NOT EXISTS abdm_consents_cid ON abdm_consents (consent_id)',
   table('abdm_transfers', 'transfer_id', "transaction_id VARCHAR(80), consent_id VARCHAR(80), status VARCHAR(20), detail JSONB"),
+  // purchase approvals: who made and who approved, and each hospital's approval limit
+  ...columns('purchase_requisition', ['created_by_user INTEGER', 'approved_by_user INTEGER']),
+  ...columns('purchase_order', ['created_by_user INTEGER', 'approved_by_user INTEGER']),
+  table('purchase_settings', 'setting_id', 'po_limit NUMERIC(14,2) DEFAULT 50000, allow_self_approval BOOLEAN DEFAULT FALSE'),
+  'CREATE UNIQUE INDEX IF NOT EXISTS purchase_settings_hospital ON purchase_settings (hospital_id)',
   // queue extras: priority patients, counter a token is called to, minutes per patient
   ...columns('opd_visits', ["queue_priority VARCHAR(10) DEFAULT 'normal'", 'priority_reason VARCHAR(100)', 'called_counter VARCHAR(30)']),
   table('queue_settings', 'setting_id', "minutes INTEGER DEFAULT 10, counters JSONB DEFAULT '[]'"),

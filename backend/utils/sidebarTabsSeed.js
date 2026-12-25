@@ -166,6 +166,11 @@ export const SIDEBAR_TABS = [
   { name: "Inventory - Stock & Inventory", code: "10.1.5", route: "/inventory/stock", section_code: "INVENTORY" },
   { name: "Inventory - Assets", code: "10.1.6", route: "/inventory/assets", section_code: "INVENTORY" },
   { name: "Inventory - Asset Movement", code: "10.1.7", route: "/inventory/assets/movement", section_code: "INVENTORY" },
+  { name: "Inventory - Purchase Requisitions", code: "10.1.9", route: "/purchase/requisition-list", section_code: "INVENTORY" },
+  { name: "Inventory - Requisition Approval", code: "10.1.10", route: "/purchase/requisition-approval", section_code: "INVENTORY" },
+  { name: "Inventory - Purchase Orders", code: "10.1.11", route: "/purchase/po-list", section_code: "INVENTORY" },
+  { name: "Inventory - Order Approval", code: "10.1.12", route: "/purchase/po-approval", section_code: "INVENTORY" },
+  { name: "Inventory - Purchase Settings", code: "10.1.13", route: "/purchase/settings", section_code: "INVENTORY" },
   { name: "Inventory - Store Transfers", code: "10.1.8", route: "/inventory/non-asset-transfers", section_code: "INVENTORY" },
 
   // Pharmacy

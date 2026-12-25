@@ -377,6 +377,11 @@ export default function HospitalWorkspace({ children }) {
           path: "/inventory/non-asset-transfers",
           label: "Store Transfers",
         },
+        { tab_code: "10.1.9", path: "/purchase/requisition-list", label: "Purchase Requisitions" },
+        { tab_code: "10.1.10", path: "/purchase/requisition-approval", label: "Requisition Approval" },
+        { tab_code: "10.1.11", path: "/purchase/po-list", label: "Purchase Orders" },
+        { tab_code: "10.1.12", path: "/purchase/po-approval", label: "Order Approval" },
+        { tab_code: "10.1.13", path: "/purchase/settings", label: "Purchase Settings" },
       ],
     },
     {
