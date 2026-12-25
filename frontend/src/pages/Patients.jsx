@@ -41,6 +41,7 @@ import { patientAPI } from "../utils/api";
 import { useAuth } from "../context/AuthContext";
 import { useWorkspacePage } from "../context/WorkspacePages";
 import EditFormModal from "../components/ui/EditFormModal/EditFormModal";
+import AbdmPatientPanel from "./AbdmPatientPanel";
 import {
   FeatureCard,
   MetricCard,
@@ -217,6 +218,7 @@ export default function Patients() {
   const currentPage = Math.min(page, lastPage);
   const start = (currentPage - 1) * pageSize;
 
+  const [abdm, setAbdm] = useState(null);
   const close = () => {
     request.current++;
     setMode("");
@@ -451,6 +453,9 @@ export default function Patients() {
                               >
                                 Edit patient
                               </MenuItem>
+                              <MenuItem onClick={() => setAbdm(p)}>
+                                ABDM records
+                              </MenuItem>
                               <MenuItem
                                 icon={<Trash2 size={15} />}
                                 color="red.600"
@@ -594,6 +599,7 @@ export default function Patients() {
           Opening patient record…
         </p>
       )}
+      {abdm && <AbdmPatientPanel patient={abdm} onClose={() => setAbdm(null)} />}
       {mode === "view" && record && (
         <Details
           patient={record}

@@ -443,4 +443,5 @@ router.post("/share/queue/:id/close", staff(async (req, res, h) => {
   res.json({ ok: true });
 }));
 
+export { live, authed, fail };
 export default router;

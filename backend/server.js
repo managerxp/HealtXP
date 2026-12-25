@@ -140,6 +140,9 @@ import PatientEncounterRouter from "./routes/PatientEncounter.Routes.js";
 import CountryCurrencyRouter from "./routes/common/CountyCurrency.Routes.js";
 import addressSearchRouter from "./routes/addressSearch.js";
 import abdmRouter, { shareRouter as abdmShareRouter } from "./routes/abdm.js";
+import { dataCallbacks as abdmDataCallbacks } from "./routes/abdmData.js";
+import { hipCallbacks as abdmHipCallbacks, hipStaff as abdmHipStaff } from "./routes/abdmHip.js";
+import { hiuCallbacks as abdmHiuCallbacks, hiuStaff as abdmHiuStaff } from "./routes/abdmHiu.js";
 import HospitalInfoRouter from "./routes/common/Hospitalinfo.Routes.js";
 import PlanRouter from "./routes/common/plan.Routes.js";
 import therapyRouter from "./routes/eventbased/Therapy.Routes.js";
@@ -247,7 +250,10 @@ app.use(
   }),
 );
 
-app.use(abdmShareRouter); // ABDM posts the scanned profile here, no login
+app.use(abdmShareRouter);
+app.use(abdmHipCallbacks);
+app.use(abdmHiuCallbacks); // ABDM M3 callbacks and the records push, no login
+app.use(abdmDataCallbacks); // ABDM M2 callbacks, no login // ABDM posts the scanned profile here, no login
 app.use("/api/whatsapp/webhook", whatsappInboundRouter); // before the JSON parser: the signature needs the raw body
 app.use(express.json());
 
@@ -530,6 +536,8 @@ app.use("/api/patient-encounters", PatientEncounterRouter);
 //coutry currency routes
 app.use("/api/country-currencies", CountryCurrencyRouter);
 app.use("/api/address-search", addressSearchRouter);
+app.use("/api/abdm/hip", abdmHipStaff);
+app.use("/api/abdm/hiu", abdmHiuStaff);
 app.use("/api/abdm", abdmRouter);
 
 //hospital info routes

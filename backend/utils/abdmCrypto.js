@@ -39,7 +39,7 @@ export function encryptForRequester(plain, requester) {
 export function decryptFromProvider(data, provider, mine) {
   const { key, iv } = session(mine.privateKey, provider.dhPublicKey, mine.nonce, provider.nonce);
   const raw = Buffer.from(data, "base64");
-  const d = crypto.createDecipheriv("aes-256-gcm", key, iv);
+  const d = crypto.createDecipheriv("aes-256-gcm", key, iv, { authTagLength: 16 });
   d.setAuthTag(raw.subarray(-16));
   return Buffer.concat([d.update(raw.subarray(0, -16)), d.final()]).toString("utf8");
 }

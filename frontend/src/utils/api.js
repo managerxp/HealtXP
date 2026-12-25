@@ -1627,4 +1627,15 @@ export const abdmAPI = {
   loginSelect: (txnId, abhaNumber) => api.post("/abdm/login/select", { txnId, abhaNumber }),
   mobileUpdateOtp: (txnId, mobile) => api.post("/abdm/mobile-update/otp", { txnId, mobile }),
   mobileUpdateConfirm: (txnId, otp) => api.post("/abdm/mobile-update/confirm", { txnId, otp }),
+  // M2: make a patient's visits findable by other hospitals
+  careContexts: (patientId) => api.get(`/abdm/hip/care-contexts/${patientId}`),
+  linkVisits: (patientId) => api.post(`/abdm/hip/link/${patientId}`, {}),
+  checkRecord: (careContextId) => api.get(`/abdm/hip/bundle/${careContextId}`),
+  // M3: ask other hospitals for a patient's records
+  hiuReady: () => api.get("/abdm/hiu/ready"),
+  askRecords: (d) => api.post("/abdm/hiu/request", d),
+  recordRequests: (patientId) => api.get(`/abdm/hiu/requests/${patientId}`),
+  refreshRequest: (id) => api.post(`/abdm/hiu/refresh/${id}`, {}),
+  receivedRecords: (patientId) => api.get(`/abdm/hiu/records/${patientId}`),
+  receivedRecord: (id) => api.get(`/abdm/hiu/record/${id}`),
 };
