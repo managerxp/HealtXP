@@ -776,10 +776,7 @@ const HospitalInfo = () => {
                                     <VStack spacing={4} bg={subtleBg} p={6} borderRadius="xl" borderWidth="1px" borderColor={borderColor}>
                                         <FormControl isRequired>
                                             <FormLabel fontWeight="semibold" fontSize="sm">Type</FormLabel>
-                                            <Select name="facility_type" value={editForm.facility_type} onChange={handleEditInputChange} size="lg" borderRadius="xl">
-                                                <option value="hospital">Hospital (full menu)</option>
-                                                <option value="clinic">Clinic (short menu)</option>
-                                            </Select>
+                                            <Input value={editForm.facility_type === "clinic" ? "Clinic (short menu)" : "Hospital (full menu)"} isReadOnly size="lg" borderRadius="xl" title="Fixed when the account was created" />
                                         </FormControl>
                                         <FormControl isRequired>
                                             <FormLabel fontWeight="semibold" fontSize="sm">Hospital Name</FormLabel>

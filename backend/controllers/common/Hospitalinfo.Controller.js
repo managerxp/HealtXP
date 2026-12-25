@@ -412,7 +412,7 @@ export const updateHospital = async (req, res) => {
   try {
     const { hospital_id } = req.params;
     const { country_id, hospital_name, hospital_code, address, contact_number, email, drug_license_no } = req.body;
-    const facility_type = ['clinic', 'hospital'].includes(req.body.facility_type) ? req.body.facility_type : null; // anything else keeps the current type
+    const facility_type = null; // clinic or hospital is chosen once at sign-up and never changes
     const fee = Number(req.body.registration_fee);
     const registration_fee = req.body.registration_fee !== undefined && req.body.registration_fee !== '' && fee >= 0 && fee < 1e7 ? fee : null; // first-visit fee; empty keeps the current one
 

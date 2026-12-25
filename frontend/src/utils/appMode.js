@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 
-// "clinic" = a short menu for a small clinic; "hospital" = everything. Remembered per browser.
+// "clinic" = a short menu for a small clinic; "hospital" = everything. The account decides it at sign-up; nobody switches.
 const KEY = "hx_mode";
 export const getMode = () => (localStorage.getItem(KEY) === "clinic" ? "clinic" : "hospital");
 
-// A clinic account always sees the short menu; at login a hospital account starts on the full one.
-export const applyFacility = (user, atLogin = false) => {
-  const want = user?.facility_type === "clinic" ? "clinic" : atLogin ? "hospital" : null;
-  if (!want || getMode() === want) return;
+// The mode always follows the logged-in account's type.
+export const applyFacility = (user) => {
+  if (!user) return;
+  const want = user.facility_type === "clinic" ? "clinic" : "hospital";
+  if (getMode() === want) return;
   try { localStorage.setItem(KEY, want); } catch { /* private mode */ }
   window.dispatchEvent(new Event("hx-mode"));
 };
@@ -19,11 +20,7 @@ export function useMode() {
     window.addEventListener("hx-mode", sync);
     return () => window.removeEventListener("hx-mode", sync);
   }, []);
-  const change = (next) => {
-    try { localStorage.setItem(KEY, next); } catch { /* private mode */ }
-    window.dispatchEvent(new Event("hx-mode"));
-  };
-  return [mode, change];
+  return [mode];
 }
 
 // Pages a clinic needs, by module. `true` = the whole module; a list = only those pages.

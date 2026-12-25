@@ -80,14 +80,28 @@ test("CF-06 the nurse records vitals for the visit and the doctor can read them"
   assert.equal(Number(v.heart_rate), 72);
 });
 
-test("CF-07 the platform owner can change a clinic into a hospital and back; the list shows the type", async () => {
+test("CF-07 clinic or hospital is fixed at sign-up: nobody can change it, not even the platform owner", async () => {
   const root = await adminToken();
   const type = async () => (await api("GET", "/api/hospital-info", { token: root })).data.data.find((h) => h.hospital_id === id.h).facility_type;
   assert.equal(await type(), "clinic");
-  assert.equal((await api("PUT", `/api/hospital-info/${id.h}`, { token: root, body: { facility_type: "hospital" } })).status, 200);
-  assert.equal(await type(), "hospital");
-  assert.equal((await api("PUT", `/api/hospital-info/${id.h}`, { token: root, body: { facility_type: "nonsense" } })).status, 200); // unknown value changes nothing
-  assert.equal(await type(), "hospital");
-  await api("PUT", `/api/hospital-info/${id.h}`, { token: root, body: { facility_type: "clinic" } });
-  assert.equal(await type(), "clinic");
+  for (const v of ["hospital", "nonsense"]) assert.equal((await api("PUT", `/api/hospital-info/${id.h}`, { token: root, body: { facility_type: v, hospital_name: "Clinic Flow" } })).status, 200);
+  assert.equal(await type(), "clinic", "an edit never changes the type");
+  const row = (await api("GET", "/api/hospital-info", { token: root })).data.data.find((h) => h.hospital_id === id.h); assert.equal(row.hospital_name, "Clinic Flow", "other edits still work");
+});
+
+test("CF-08 the clinic home numbers match what the day's work produced", async () => {
+  const s = (await call("GET", "/api/clinic-summary")).data.data;
+  const n = async (q) => (await sql(q, [id.h])).rows[0].n;
+  assert.equal(s.registeredToday, await n("SELECT COUNT(*)::int n FROM patients WHERE hospital_id = $1"));
+  assert.equal(s.visitsToday, await n("SELECT COUNT(*)::int n FROM opd_visits WHERE hospital_id = $1 AND DATE(visit_date) = CURRENT_DATE"));
+  assert.equal(s.waitingNurse + s.waitingDoctor + s.seenToday <= s.visitsToday, true);
+  assert.ok(s.registeredToday >= 2 && s.visitsToday >= 2, JSON.stringify(s));
+  assert.equal(s.collectedToday, Number((await sql("SELECT COALESCE(SUM(amount),0) n FROM billing_payments WHERE hospital_id = $1", [id.h])).rows[0].n)); assert.ok(s.collectedToday > 0);
+  for (const range of ["today", "7", "30", "month", "year"]) { const r = (await call("GET", `/api/clinic-summary?range=${range}`)).data.data.bi; assert.equal(r.range, range); assert.equal(r.totals.visits, s.visitsToday, range); assert.equal(r.totals.income, s.collectedToday, range); assert.ok(Array.isArray(r.byDoctor) && Array.isArray(r.incomeByMode) && Array.isArray(r.byAge) && r.byDay.length >= 1, range); }
+  assert.equal((await call("GET", "/api/clinic-summary?range=bogus")).data.data.bi.range, "30", "unknown range falls back");
+  assert.equal(s.last7Days.length, 7); assert.equal(s.last7Days[6].visits, s.visitsToday);
+  const other = await api("POST", "/api/hospital-info", { token: await adminToken(), body: { country_id: 1, hospital_name: "Other Hospital", email: "other-h@example.test", password, admin_first_name: "o", admin_last_name: "Admin", facility_type: "hospital" } });
+  const tok = (await api("POST", "/api/auth/login", { body: { email: "other-h@example.test", password } })).data.token;
+  const o = (await api("GET", "/api/clinic-summary", { token: tok })).data.data; assert.deepEqual([o.registeredToday, o.visitsToday, o.collectedToday, o.unpaidInvoices], [0, 0, 0, 0], "another hospital sees only its own numbers");
+  assert.equal(other.status, 201); assert.equal((await api("GET", "/api/clinic-summary")).status, 401);
 });

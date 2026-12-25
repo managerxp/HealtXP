@@ -59,7 +59,7 @@ export const AuthProvider = ({ children }) => {
 
       localStorage.setItem('token', token);
       setUser(user);
-      applyFacility(user, true);
+      applyFacility(user);
       
       // Extract employee ID from various possible field names
       const empId = user?.employee_id || 

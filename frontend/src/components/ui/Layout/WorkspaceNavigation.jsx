@@ -40,7 +40,6 @@ import {
   MessageCircle,
 } from "lucide-react";
 import WorkspaceAccountMenu from "./WorkspaceAccountMenu";
-import ModeSwitch from "../ModeSwitch";
 import { useAuth } from "../../../context/AuthContext";
 import { api } from "../../../utils/api";
 import healthxpLogo from "../../../assets/logo/healthxp-mark-light.svg";
@@ -520,7 +519,6 @@ export default function WorkspaceNavigation({ modules, home }) {
         </div>
 
         <div className="ws-topbar-actions">
-          <ModeSwitch />
           <ThemeToggle className="ws-bell-btn" />
           <div className="ws-bell-wrap" ref={notifContainerRef}>
             <button

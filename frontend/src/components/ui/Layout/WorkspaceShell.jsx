@@ -9,7 +9,6 @@ import ThemeToggle from "../ThemeToggle";
 import { unbuiltPages } from "./unbuiltPages";
 import WorkspaceAccountMenu from "./WorkspaceAccountMenu";
 import WorkspaceNavigation from "./WorkspaceNavigation";
-import ModeSwitch from "../ModeSwitch";
 import { useAuth } from "../../../context/AuthContext";
 
 // The hospital's own logo and name; HealthXP when it has none.
@@ -39,7 +38,7 @@ function MobileNavigation({ modules, active, current, home }) {
       <button className="ws-menu-trigger" ref={trigger} aria-label="Open navigation" aria-haspopup="dialog" aria-expanded={open}
         onClick={() => {setExpanded(active?.label); setOpen(true);}}><Hamburger size={23}/></button>
       <Link className="ws-brand" to={home} aria-label="Home"><Brand/></Link>
-      <span style={{ display: "flex", gap: 8, alignItems: "center" }}><ModeSwitch /><ThemeToggle /><WorkspaceAccountMenu compact /></span>
+      <span style={{ display: "flex", gap: 8, alignItems: "center" }}><ThemeToggle /><WorkspaceAccountMenu compact /></span>
     </header>
     <Drawer isOpen={open} placement="left" onClose={() => setOpen(false)} finalFocusRef={trigger}>
       <DrawerOverlay/>
