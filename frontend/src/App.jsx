@@ -422,6 +422,7 @@ const BooksAndLedgers = lazy(() => import("./modules/FinanceAccounting/BooksAndL
 const PayablesAndReceivables = lazy(() => import("./modules/FinanceAccounting/PayablesAndReceivables.jsx"));
 const FinancialReports = lazy(() => import("./modules/FinanceAccounting/FinancialReports.jsx"));
 
+const PayOnline = lazy(() => import("./pages/PayOnline.jsx"));
 const PatientLogin = lazy(() => import("./pages/PatientLogin.jsx"));
 const PatientPortal = lazy(() => import("./pages/PatientPortal.jsx"));
 const PrivacyNotice = lazy(() => import("./pages/PrivacyNotice.jsx"));
@@ -444,6 +445,7 @@ function App() {
           <Routes>
             <Route path="/login" element={<Login />} />
             <Route path="/patient-login" element={<PatientLogin />} />
+            <Route path="/pay/:token" element={<PayOnline />} />
             <Route path="/patient-portal" element={<PatientPortal />} />
             <Route path="/privacy" element={<PrivacyNotice />} />
             <Route path="/privacy-requests" element={<ProtectedRoute><Layout><PrivacyAdmin /></Layout></ProtectedRoute>} />

@@ -155,6 +155,9 @@ const STATEMENTS = [
   table('abdm_consents', 'abdm_consent_id', "consent_id VARCHAR(80) NOT NULL, status VARCHAR(20), patient_address VARCHAR(100), detail JSONB"),
   'CREATE UNIQUE INDEX IF NOT EXISTS abdm_consents_cid ON abdm_consents (consent_id)',
   table('abdm_transfers', 'transfer_id', "transaction_id VARCHAR(80), consent_id VARCHAR(80), status VARCHAR(20), detail JSONB"),
+  // pay a bill online: one row per payment link
+  table('online_payments', 'online_payment_id', "invoice_id INTEGER NOT NULL, token VARCHAR(60) UNIQUE NOT NULL, amount NUMERIC(12,2) NOT NULL, gateway VARCHAR(20) DEFAULT 'razorpay', gateway_order_id VARCHAR(60), gateway_payment_id VARCHAR(60), status VARCHAR(25) DEFAULT 'created', paid_at TIMESTAMPTZ, note TEXT, created_by INTEGER"),
+  "CREATE INDEX IF NOT EXISTS online_payments_order_idx ON online_payments (gateway_order_id)",
   // insurance claims: what the insurer said at each step, and the bill the claim was made from
   ...columns('claim_tracking', ['rejection_reason TEXT', 'patient_share NUMERIC(12,2) DEFAULT 0', 'invoice_ids JSONB', 'resubmitted_count INTEGER DEFAULT 0', 'submitted_at TIMESTAMPTZ', 'settled_at TIMESTAMPTZ']),
   table('claim_events', 'event_id', "claim_id INTEGER NOT NULL, action VARCHAR(30), from_status VARCHAR(30), to_status VARCHAR(30), amount NUMERIC(12,2), note TEXT, by_user INTEGER"),

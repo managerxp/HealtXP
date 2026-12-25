@@ -16,6 +16,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useReactToPrint } from 'react-to-print';
 import DocumentPrintModal from '../Customization/DocumentPrintModal';
+import PayLinkButton from './PayLinkButton';
 import SplitPayment, { splitIsValid, splitPayload } from '../../components/hims/SplitPayment';
 import NewBill from './NewBill';
 import { autoPrintReceipt } from '../../utils/printing';
@@ -745,6 +746,7 @@ const UnpaidInvoicesPage = () => {
                 >
                   Print Custom Invoice
                 </Button>
+                {!selectedInvoice?.is_paid && selectedInvoice && <PayLinkButton invoice={selectedInvoice} />}
                 <Button leftIcon={<FiDownload size={12} />} variant="outline" borderColor="var(--hxp-green-ink)" color="var(--hxp-green-ink)" onClick={handleDownloadPDF} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="13px" isDisabled={!selectedInvoice} _hover={{ bg: "var(--hx-success-soft)" }}>
                   Download PDF
                 </Button>

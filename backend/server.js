@@ -180,6 +180,7 @@ import PreAuthQueryRouter from "./routes/Insurance_Management/PreAuthorization/P
 import preAuthApprovalRouter from "./routes/Insurance_Management/PreAuthorization/PreAuthApproval.Routes.js";
 import PreAuthEnhancementRouter from "./routes/Insurance_Management/PreAuthorization/PreAuthEnhancement.Routes.js";
 import drugCheckRouter from "./routes/drugCheck.js";
+import { staff as onlinePayStaff, publicPay as onlinePayPublic } from "./routes/onlinePay.js";
 import claimRouter from "./routes/Insurance_Management/ClaimManagement/Claim.Routes.js";
 import accountsRouter from "./routes/BillingModule/accounts.Routes.js";
 import dashboardRouter from "./routes/dashboard.Routes.js";
@@ -256,6 +257,7 @@ app.use(abdmHipCallbacks);
 app.use(abdmHiuCallbacks); // ABDM M3 callbacks and the records push, no login
 app.use(abdmDataCallbacks); // ABDM M2 callbacks, no login // ABDM posts the scanned profile here, no login
 app.use("/api/whatsapp/webhook", whatsappInboundRouter); // before the JSON parser: the signature needs the raw body
+app.use("/api/pay", onlinePayPublic); // pay-by-link page and the Razorpay webhook, no login (the link token is the key)
 app.use(express.json());
 
 // behind nginx: take the visitor's address and https from its headers (login limits use the address)
@@ -646,6 +648,7 @@ app.use("/api/preauth-approval", preAuthApprovalRouter);
 app.use("/api/preauth-enhancement", PreAuthEnhancementRouter);
 
 app.use("/api/claims", claimRouter);
+app.use("/api/online-pay", onlinePayStaff);
 app.use("/api/drug-check", drugCheckRouter);
 
 //acconunts routes
