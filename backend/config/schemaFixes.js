@@ -155,6 +155,17 @@ const STATEMENTS = [
   table('abdm_consents', 'abdm_consent_id', "consent_id VARCHAR(80) NOT NULL, status VARCHAR(20), patient_address VARCHAR(100), detail JSONB"),
   'CREATE UNIQUE INDEX IF NOT EXISTS abdm_consents_cid ON abdm_consents (consent_id)',
   table('abdm_transfers', 'transfer_id', "transaction_id VARCHAR(80), consent_id VARCHAR(80), status VARCHAR(20), detail JSONB"),
+  // nursing: vitals extras, medicine orders and doses, care plans
+  'ALTER TABLE ipd_vitals ADD COLUMN IF NOT EXISTS consciousness VARCHAR(20)',
+  'ALTER TABLE ipd_vitals ADD COLUMN IF NOT EXISTS on_oxygen BOOLEAN DEFAULT FALSE',
+  'ALTER TABLE ipd_vitals ADD COLUMN IF NOT EXISTS recorded_by_name VARCHAR(120)',
+  'ALTER TABLE ipd_vitals ADD COLUMN IF NOT EXISTS recorded_by_user INTEGER',
+  table('nursing_orders', 'order_id', "admission_id INTEGER NOT NULL, patient_id INTEGER NOT NULL, medicine VARCHAR(120) NOT NULL, dose VARCHAR(60) NOT NULL, route VARCHAR(20), prn BOOLEAN DEFAULT FALSE, times JSONB DEFAULT '[]', start_date DATE NOT NULL, end_date DATE, instructions VARCHAR(300), status VARCHAR(10) DEFAULT 'active', ordered_by_name VARCHAR(120), stopped_by_name VARCHAR(120), stopped_at TIMESTAMPTZ"),
+  'CREATE INDEX IF NOT EXISTS nursing_orders_idx ON nursing_orders (hospital_id, admission_id, status)',
+  table('nursing_doses', 'dose_id', 'order_id INTEGER NOT NULL, admission_id INTEGER NOT NULL, scheduled_at TIMESTAMPTZ NOT NULL, status VARCHAR(20) NOT NULL, given_at TIMESTAMPTZ, reason VARCHAR(200), by_name VARCHAR(120), by_id INTEGER'),
+  'CREATE UNIQUE INDEX IF NOT EXISTS nursing_doses_once ON nursing_doses (order_id, scheduled_at)',
+  table('nursing_care_plans', 'plan_id', "admission_id INTEGER NOT NULL, patient_id INTEGER NOT NULL, problem VARCHAR(200) NOT NULL, goal VARCHAR(300) NOT NULL, interventions TEXT NOT NULL, target_date DATE, status VARCHAR(10) DEFAULT 'active', evaluation VARCHAR(500), created_by_name VARCHAR(120), reviewed_by_name VARCHAR(120), reviewed_at TIMESTAMPTZ"),
+  'CREATE INDEX IF NOT EXISTS nursing_care_plans_idx ON nursing_care_plans (hospital_id, admission_id)',
   // lab flags: critical limits and critical-value alerts
   table('lab_critical_limits', 'limit_id', 'name VARCHAR(100) NOT NULL, low NUMERIC, high NUMERIC, unit VARCHAR(20)'),
   'CREATE UNIQUE INDEX IF NOT EXISTS lab_critical_limits_name ON lab_critical_limits (hospital_id, lower(name))',
