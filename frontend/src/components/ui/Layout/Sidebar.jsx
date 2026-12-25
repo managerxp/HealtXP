@@ -79,6 +79,7 @@ export default function HospitalWorkspace({ children }) {
         { tab_code: "8.3", path: "/opd-consultation", label: "Examine" },
         { tab_code: "8.4", path: "/lab-reports", label: "Lab Reports" },
         { tab_code: "8.5", path: "/opd-prescriptions", label: "Prescriptions" },
+        { tab_code: "8.8", path: "/waiting-room-control", label: "Waiting Room TV" },
       ],
     },
     {

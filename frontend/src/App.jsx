@@ -431,6 +431,8 @@ const Autopilot = lazy(() => import("./pages/Autopilot.jsx"));
 const WhatsAppInbox = lazy(() => import("./pages/WhatsAppInbox.jsx"));
 const BranchOverview = lazy(() => import("./pages/BranchOverview.jsx"));
 const PatientPortalLink = lazy(() => import("./pages/PatientPortalLink.jsx"));
+const WaitingRoomDisplay = lazy(() => import("./pages/WaitingRoomDisplay.jsx"));
+const WaitingRoomControl = lazy(() => import("./modules/OPD/WaitingRoomControl.jsx"));
 const QueueStatus = lazy(() => import("./pages/QueueStatus.jsx"));
 const CounterQr = lazy(() => import("./pages/CounterQr.jsx"));
 const Radiology = lazy(() => import("./pages/Radiology.jsx"));
@@ -453,6 +455,7 @@ function App() {
             <Route path="/whatsapp-inbox" element={<ProtectedRoute><Layout><WhatsAppInbox /></Layout></ProtectedRoute>} />
             <Route path="/branch-overview" element={<ProtectedRoute><Layout><BranchOverview /></Layout></ProtectedRoute>} />
             <Route path="/queue" element={<QueueStatus />} />
+            <Route path="/waiting-room" element={<WaitingRoomDisplay />} />
             <Route path="/queue/:visitId" element={<QueueStatus />} />
             <Route path="/ot" element={<ProtectedRoute><Layout><OperationTheatre /></Layout></ProtectedRoute>} />
             <Route path="/radiology" element={<ProtectedRoute><Layout><Radiology /></Layout></ProtectedRoute>} />
@@ -4416,6 +4419,16 @@ function App() {
               }
             />
 
+            <Route
+              path="/waiting-room-control"
+              element={
+                <ProtectedRoute>
+                  <Layout>
+                    <WaitingRoomControl />
+                  </Layout>
+                </ProtectedRoute>
+              }
+            />
             <Route
               path="/active-visits"
               element={

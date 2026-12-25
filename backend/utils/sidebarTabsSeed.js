@@ -49,6 +49,7 @@ export const SIDEBAR_TABS = [
   { name: "OPD - Prescriptions", code: "8.5", route: "/opd-prescriptions", section_code: "OPD" },
   { name: "OPD - Monitoring", code: "8.6", route: "/monitoring-dashboard", section_code: "OPD" },
   { name: "OPD - Active Visits", code: "8.7", route: "/active-visits", section_code: "OPD" },
+  { name: "OPD - Waiting Room TV", code: "8.8", route: "/waiting-room-control", section_code: "OPD" },
 
   // IPD
   { name: "IPD", code: "9", route: "/ipd/dashboard", section_code: "IPD" },

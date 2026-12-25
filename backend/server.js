@@ -181,6 +181,7 @@ import preAuthApprovalRouter from "./routes/Insurance_Management/PreAuthorizatio
 import PreAuthEnhancementRouter from "./routes/Insurance_Management/PreAuthorization/PreAuthEnhancement.Routes.js";
 import drugCheckRouter from "./routes/drugCheck.js";
 import { staff as onlinePayStaff, publicPay as onlinePayPublic } from "./routes/onlinePay.js";
+import { publicWaiting, staffWaiting } from "./routes/waitingRoom.js";
 import claimRouter from "./routes/Insurance_Management/ClaimManagement/Claim.Routes.js";
 import accountsRouter from "./routes/BillingModule/accounts.Routes.js";
 import dashboardRouter from "./routes/dashboard.Routes.js";
@@ -648,6 +649,8 @@ app.use("/api/preauth-approval", preAuthApprovalRouter);
 app.use("/api/preauth-enhancement", PreAuthEnhancementRouter);
 
 app.use("/api/claims", claimRouter);
+app.use("/api/public-waiting", publicWaiting);
+app.use("/api/waiting-room", staffWaiting);
 app.use("/api/online-pay", onlinePayStaff);
 app.use("/api/drug-check", drugCheckRouter);
 
