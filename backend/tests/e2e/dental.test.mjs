@@ -2,7 +2,8 @@
 import test, { after } from "node:test";
 import assert from "node:assert/strict";
 import jwt from "jsonwebtoken";
-import { isTooth, validateTooth, validateItem, canMove, totals, validateVisit, PERMANENT, MILK } from "../../utils/dental.js";
+import { isTooth, validateTooth, validateItem, canMove, totals, validateVisit, billable, itemLabel, PERMANENT, MILK } from "../../utils/dental.js";
+import pg from "pg";
 import { env, resetDb, startServer, api, adminToken } from "./harness.mjs";
 
 test("DN-01 rules", () => {
@@ -16,11 +17,15 @@ test("DN-01 rules", () => {
   const today = new Date("2026-12-25T10:00:00Z");
   assert.match(validateVisit({ visit_date: "2026-12-30", complaint: "x" }, today).error, /future/); assert.match(validateVisit({ visit_date: "2026-12-20" }, today).error, /Write something/); assert.match(validateVisit({ visit_date: "2026-12-20", complaint: "Pain", next_visit_on: "2026-12-10" }, today).error, /next visit/);
   assert.deepEqual(validateVisit({ visit_date: "2026-12-20", done_item_ids: [2, "2"] }, today).value.ids, [2]);
+  assert.match(billable([]).error, /at least one/); assert.match(billable([{ procedure: "Filling", status: "planned", cost: 5 }]).error, /Only accepted or done/); assert.match(billable([{ procedure: "Filling", status: "done", cost: 5, invoice_id: 1 }]).error, /already on an invoice/); assert.match(billable([{ procedure: "Filling", status: "done", cost: 0 }]).error, /no cost/);
+  assert.equal(billable([{ status: "done", cost: "500" }, { status: "accepted", cost: 250 }]).total, 750); assert.equal(itemLabel({ procedure: "Root canal", tooth: 36 }), "Dental: Root canal (tooth 36)"); assert.equal(itemLabel({ procedure: "Whitening" }), "Dental: Whitening");
 });
 
 await resetDb();
 const server = await startServer();
 after(() => server.stop());
+const dbUrl = Object.assign(new URL(env.DATABASE_URL), { pathname: "/xp1_test" }).href;
+const sql = async (q, v) => { const c = new pg.Client({ connectionString: dbUrl }); await c.connect(); try { await c.query("set session_replication_role = replica"); return await c.query(q, v); } finally { await c.end(); } };
 const pw = "E2e-Passw0rd!";
 async function clinic(name, email) {
   const made = await api("POST", "/api/hospital-info", { token: await adminToken(), body: { country_id: 1, hospital_name: name, email, password: pw, admin_first_name: "De", admin_last_name: "Ntal" } });
@@ -55,4 +60,20 @@ test("DN-02 server: chart, plan, visit completes plan and updates chart", async 
   assert.equal((await call("POST", `/patient/${A.patient}/visits`, { visit_date: "2026-12-02", done_item_ids: [rct] })).status, 409, "already done");
   assert.equal((await st(fill, "planned")).status, 200, "a declined item can be offered again");
   await call("PUT", `/patient/${A.patient}/teeth`, { tooth: 46, condition: "extracted" }); assert.equal((await add({ procedure: "Implant", tooth: 46, cost: 30000 })).status, 201);
+});
+
+test("DN-03 server: billing makes one invoice, once", async () => {
+  const P = A.patient, add = (b) => call("POST", `/patient/${P}/plan`, b), inv = (ids, tok = A.token) => call("POST", `/patient/${P}/invoice`, { item_ids: ids }, tok);
+  const crown = (await add({ procedure: "Crown", tooth: 21, cost: 9000 })).data.data.item_id, whiten = (await add({ procedure: "Whitening", cost: 4000 })).data.data.item_id, free = (await add({ procedure: "Sealant", tooth: 16 })).data.data.item_id;
+  const acc = (id) => call("PUT", `/plan/${id}/status`, { status: "accepted" });
+  assert.equal((await inv([])).status, 409); assert.equal((await inv([crown])).status, 409, "offered, not accepted");
+  await acc(crown); await acc(whiten); await acc(free);
+  assert.equal((await inv([free])).status, 409, "no cost"); assert.equal((await inv([crown], B.token)).status, 404, "other clinic"); assert.equal((await inv([crown], clerk)).status, 403);
+  const r = await inv([crown, whiten]); assert.equal(r.status, 201, JSON.stringify(r.data)); assert.equal(r.data.data.total, 13000); assert.match(r.data.data.invoice_number, /^INV-\d{6}-D\d{4}$/);
+  const row = (await sql("SELECT total_amount, final_amount, is_paid, patient_id FROM billing_invoice WHERE id = $1", [r.data.data.invoice_id])).rows[0]; assert.deepEqual([Number(row.total_amount), Number(row.final_amount), row.is_paid, row.patient_id], [13000, 13000, false, P]);
+  assert.equal((await sql("SELECT COUNT(*)::int AS n FROM billing_invoice_items WHERE invoice_id = $1", [r.data.data.invoice_id])).rows[0].n, 2);
+  assert.equal((await inv([crown])).status, 409, "billed once"); assert.equal((await call("PUT", `/plan/${crown}/status`, { status: "declined" })).status, 409, "billed item is locked");
+  const shown = (await call("GET", `/patient/${P}`)).data.data.plan.find((p) => p.item_id === crown); assert.equal(shown.invoice_number, r.data.data.invoice_number); assert.equal(shown.is_paid, false);
+  const r2 = await inv([free].filter(() => false).concat([(await add({ procedure: "Filling", tooth: 22, cost: 700 })).data.data.item_id])); assert.equal(r2.status, 409, "that new one is only offered");
+  assert.equal((await sql("SELECT COUNT(*)::int AS n FROM service_item_mapping WHERE service_type = 'Dental' AND service_name = 'Dental: Whitening'")).rows[0].n, 1, "service row made once");
 });

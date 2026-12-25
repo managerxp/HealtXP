@@ -158,7 +158,8 @@ const STATEMENTS = [
   // dental
   table('dental_teeth', 'row_id', 'patient_id INTEGER NOT NULL, tooth INTEGER NOT NULL, condition VARCHAR(12) NOT NULL, note VARCHAR(200), updated_by INTEGER'),
   'CREATE UNIQUE INDEX IF NOT EXISTS dental_teeth_one ON dental_teeth (hospital_id, patient_id, tooth)',
-  table('dental_plan_items', 'item_id', "patient_id INTEGER NOT NULL, tooth INTEGER, procedure VARCHAR(40) NOT NULL, cost NUMERIC(10,2) DEFAULT 0, status VARCHAR(10) DEFAULT 'planned', note VARCHAR(200), done_on DATE, visit_id INTEGER, created_by INTEGER"),
+  table('dental_plan_items', 'item_id', "patient_id INTEGER NOT NULL, tooth INTEGER, procedure VARCHAR(40) NOT NULL, cost NUMERIC(10,2) DEFAULT 0, invoice_id INTEGER, status VARCHAR(10) DEFAULT 'planned', note VARCHAR(200), done_on DATE, visit_id INTEGER, created_by INTEGER"),
+  ...columns('dental_plan_items', ['invoice_id INTEGER']), // added after first release: existing clinics need the alter
   table('dental_visits', 'visit_id', 'patient_id INTEGER NOT NULL, visit_date DATE NOT NULL, complaint VARCHAR(300), findings TEXT, procedure_notes TEXT, next_visit_on DATE, created_by INTEGER'),
   // appraisals
   table('appraisal_cycles', 'cycle_id', "name VARCHAR(80) NOT NULL, period_start DATE NOT NULL, period_end DATE NOT NULL, criteria JSONB NOT NULL, status VARCHAR(8) DEFAULT 'open'"),

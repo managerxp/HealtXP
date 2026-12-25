@@ -43,3 +43,14 @@ export function validateVisit(b, today = new Date()) {
   if (next && (isNaN(next) || next.toISOString().slice(0, 10) < day)) return { error: "The next visit cannot be before this visit." };
   return { value: { day, complaint: complaint || null, findings: findings || null, notes: notes || null, ids, next: next ? next.toISOString().slice(0, 10) : null } };
 }
+// which plan items can go on a bill: accepted or done, priced, not billed before
+export function billable(items) {
+  if (!items.length) return { error: "Choose at least one procedure to bill." };
+  for (const i of items) {
+    if (!["accepted", "done"].includes(i.status)) return { error: `${i.procedure} is ${i.status}. Only accepted or done procedures can be billed.` };
+    if (i.invoice_id) return { error: `${i.procedure} is already on an invoice.` };
+    if (!(Number(i.cost) > 0)) return { error: `${i.procedure} has no cost. Set a cost first.` };
+  }
+  return { total: items.reduce((a, i) => a + Number(i.cost), 0) };
+}
+export const itemLabel = (i) => `Dental: ${i.procedure}${i.tooth ? ` (tooth ${i.tooth})` : ""}`.slice(0, 150);
