@@ -155,6 +155,9 @@ const STATEMENTS = [
   table('abdm_consents', 'abdm_consent_id', "consent_id VARCHAR(80) NOT NULL, status VARCHAR(20), patient_address VARCHAR(100), detail JSONB"),
   'CREATE UNIQUE INDEX IF NOT EXISTS abdm_consents_cid ON abdm_consents (consent_id)',
   table('abdm_transfers', 'transfer_id', "transaction_id VARCHAR(80), consent_id VARCHAR(80), status VARCHAR(20), detail JSONB"),
+  // paediatrics: growth, vaccines, newborn unit
+  table('paeds_records', 'record_id', "patient_id INTEGER NOT NULL, kind VARCHAR(20) NOT NULL, recorded_at TIMESTAMPTZ NOT NULL, details JSONB DEFAULT '{}', notes TEXT, recorded_by INTEGER, recorded_by_name VARCHAR(120)"),
+  'CREATE INDEX IF NOT EXISTS paeds_records_idx ON paeds_records (hospital_id, patient_id, kind, recorded_at DESC)',
   // OB-GYN: pregnancies and their visits
   table('ob_pregnancies', 'pregnancy_id', "patient_id INTEGER NOT NULL, lmp DATE NOT NULL, edd DATE NOT NULL, edd_source VARCHAR(20), gravida INTEGER, para INTEGER, abortions INTEGER, living INTEGER, previous_csection BOOLEAN DEFAULT FALSE, blood_group VARCHAR(4), status VARCHAR(20) DEFAULT 'active', notes TEXT, created_by_name VARCHAR(120)"),
   'CREATE INDEX IF NOT EXISTS ob_pregnancies_idx ON ob_pregnancies (hospital_id, patient_id, status)',
