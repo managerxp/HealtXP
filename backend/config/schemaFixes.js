@@ -155,6 +155,9 @@ const STATEMENTS = [
   table('abdm_consents', 'abdm_consent_id', "consent_id VARCHAR(80) NOT NULL, status VARCHAR(20), patient_address VARCHAR(100), detail JSONB"),
   'CREATE UNIQUE INDEX IF NOT EXISTS abdm_consents_cid ON abdm_consents (consent_id)',
   table('abdm_transfers', 'transfer_id', "transaction_id VARCHAR(80), consent_id VARCHAR(80), status VARCHAR(20), detail JSONB"),
+  // referral tracker: referrals out to another department or hospital, followed to an outcome
+  table('referral_tracker', 'referral_id', "patient_id INTEGER NOT NULL, kind VARCHAR(10) NOT NULL, urgency VARCHAR(10) DEFAULT 'routine', to_department VARCHAR(100), to_doctor VARCHAR(100), to_facility VARCHAR(150), reason VARCHAR(500) NOT NULL, clinical_summary TEXT, status VARCHAR(12) DEFAULT 'requested', history JSONB DEFAULT '[]', outcome TEXT, referred_by_name VARCHAR(120), referred_by_user INTEGER"),
+  'CREATE INDEX IF NOT EXISTS referral_tracker_idx ON referral_tracker (hospital_id, status, created_at DESC)',
   // nursing: vitals extras, medicine orders and doses, care plans
   'ALTER TABLE ipd_vitals ADD COLUMN IF NOT EXISTS consciousness VARCHAR(20)',
   'ALTER TABLE ipd_vitals ADD COLUMN IF NOT EXISTS on_oxygen BOOLEAN DEFAULT FALSE',

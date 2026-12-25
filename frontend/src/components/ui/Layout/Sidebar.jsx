@@ -86,6 +86,7 @@ export default function HospitalWorkspace({ children }) {
         { tab_code: "8.12", path: "/pregnancy", label: "Pregnancy Care" },
         { tab_code: "8.13", path: "/child-health", label: "Child Health" },
         { tab_code: "8.14", path: "/nursing", label: "Nursing Station" },
+        { tab_code: "8.15", path: "/referral-tracker", label: "Referral Tracker" },
       ],
     },
     {
