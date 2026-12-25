@@ -107,7 +107,9 @@ router.post("/import-patients", upload.single("file"), wrap(async (req, res) => 
     try {
       await client.query("BEGIN");
       const a = (await client.query("INSERT INTO address (hospital_id, address_line1, city, address_type) VALUES ($1,$2,$3,'Home') RETURNING address_id", [h, c.address, c.city])).rows[0].address_id;
-      const k = (await client.query("INSERT INTO communication (hospital_id, phone_number, email_id, contact_type, is_active) VALUES ($1,$2,$3,'Primary',TRUE) RETURNING contact_id", [h, c.phone, c.email])).rows[0].contact_id;
+      // family members share one phone number, and a phone is stored once per hospital: reuse it
+      let k = c.phone ? (await client.query("SELECT contact_id FROM communication WHERE hospital_id=$1 AND phone_number=$2 LIMIT 1", [h, c.phone])).rows[0]?.contact_id : null;
+      k ??= (await client.query("INSERT INTO communication (hospital_id, phone_number, email_id, contact_type, is_active) VALUES ($1,$2,$3,'Primary',TRUE) RETURNING contact_id", [h, c.phone, c.email])).rows[0].contact_id;
       await client.query(`INSERT INTO patients (hospital_id, umr_no, first_name, last_name, date_of_birth, age, gender, blood_group, allergies, address_id, contact_id, legacy_id, is_main_profile, relationship)
         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,TRUE,'self')`, [h, await generateUMR(), c.first, c.last, c.dob, c.age, c.gender, c.blood, c.allergies, a, k, c.oldId]);
       await client.query("COMMIT"); done++;

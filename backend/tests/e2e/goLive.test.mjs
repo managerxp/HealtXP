@@ -50,6 +50,10 @@ test("preview finds problems line by line and saves nothing; the real import sav
   const again = await imp(csv); assert.equal(again.data.imported, 0); assert.equal(again.data.skipped, 4, "the 3 saved ones plus the repeated old_id");
   assert.equal((await api("GET", "/api/go-live/checklist", { token })).data.items.find((i) => i.key === "patients").done, true);
 });
+test("family members who share one phone number are all imported", async () => {
+  const r = await imp(H + "Latha,Nair,female,,40,9555500001,,,,,,\nArun,Nair,male,,12,9555500001,,,,,,\n");
+  assert.equal(r.data.imported, 2, JSON.stringify(r.data)); assert.equal(r.data.failedCount, 0);
+});
 test("a file with the wrong columns is refused", async () => {
   assert.match((await imp("name,mobile\nA,1\n")).data.message, /column names/);
 });
