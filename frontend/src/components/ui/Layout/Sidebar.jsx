@@ -382,6 +382,7 @@ export default function HospitalWorkspace({ children }) {
         { tab_code: "10.1.11", path: "/purchase/po-list", label: "Purchase Orders" },
         { tab_code: "10.1.12", path: "/purchase/po-approval", label: "Order Approval" },
         { tab_code: "10.1.13", path: "/purchase/settings", label: "Purchase Settings" },
+        { tab_code: "10.1.14", path: "/depreciation", label: "Asset Depreciation" },
       ],
     },
     {

@@ -171,6 +171,7 @@ export const SIDEBAR_TABS = [
   { name: "Inventory - Purchase Orders", code: "10.1.11", route: "/purchase/po-list", section_code: "INVENTORY" },
   { name: "Inventory - Order Approval", code: "10.1.12", route: "/purchase/po-approval", section_code: "INVENTORY" },
   { name: "Inventory - Purchase Settings", code: "10.1.13", route: "/purchase/settings", section_code: "INVENTORY" },
+  { name: "Inventory - Asset Depreciation", code: "10.1.14", route: "/depreciation", section_code: "INVENTORY" },
   { name: "Inventory - Store Transfers", code: "10.1.8", route: "/inventory/non-asset-transfers", section_code: "INVENTORY" },
 
   // Pharmacy

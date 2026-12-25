@@ -155,6 +155,10 @@ const STATEMENTS = [
   table('abdm_consents', 'abdm_consent_id', "consent_id VARCHAR(80) NOT NULL, status VARCHAR(20), patient_address VARCHAR(100), detail JSONB"),
   'CREATE UNIQUE INDEX IF NOT EXISTS abdm_consents_cid ON abdm_consents (consent_id)',
   table('abdm_transfers', 'transfer_id', "transaction_id VARCHAR(80), consent_id VARCHAR(80), status VARCHAR(20), detail JSONB"),
+  // asset depreciation: hospital defaults, and optional terms on each asset
+  table('depreciation_settings', 'setting_id', "method VARCHAR(4) DEFAULT 'SLM', life_years INTEGER DEFAULT 10, salvage_pct NUMERIC(5,2) DEFAULT 5"),
+  'CREATE UNIQUE INDEX IF NOT EXISTS depreciation_settings_hospital ON depreciation_settings (hospital_id)',
+  ...columns('asset_master', ['dep_method VARCHAR(4)', 'dep_life_years INTEGER', 'dep_salvage_pct NUMERIC(5,2)', 'dep_start_date DATE']),
   // purchase approvals: who made and who approved, and each hospital's approval limit
   ...columns('purchase_requisition', ['created_by_user INTEGER', 'approved_by_user INTEGER']),
   ...columns('purchase_order', ['created_by_user INTEGER', 'approved_by_user INTEGER']),
