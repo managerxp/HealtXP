@@ -155,6 +155,10 @@ const STATEMENTS = [
   table('abdm_consents', 'abdm_consent_id', "consent_id VARCHAR(80) NOT NULL, status VARCHAR(20), patient_address VARCHAR(100), detail JSONB"),
   'CREATE UNIQUE INDEX IF NOT EXISTS abdm_consents_cid ON abdm_consents (consent_id)',
   table('abdm_transfers', 'transfer_id', "transaction_id VARCHAR(80), consent_id VARCHAR(80), status VARCHAR(20), detail JSONB"),
+  // radiology flags: normal / abnormal / critical on the report, and the log of critical findings told to a doctor
+  ...columns('investigation_orders', ['rad_flag VARCHAR(10)', 'rad_flag_finding VARCHAR(200)']),
+  table('radiology_critical_alerts', 'alert_id', 'order_id INTEGER NOT NULL, patient_id INTEGER NOT NULL, finding VARCHAR(200) NOT NULL, flagged_by_name VARCHAR(120), flagged_at TIMESTAMPTZ DEFAULT NOW(), informed_to VARCHAR(150), method VARCHAR(12), note VARCHAR(500), informed_by_name VARCHAR(120), informed_by_user INTEGER, informed_at TIMESTAMPTZ'),
+  'CREATE UNIQUE INDEX IF NOT EXISTS radiology_critical_order ON radiology_critical_alerts (order_id)',
   // asset depreciation: hospital defaults, and optional terms on each asset
   table('depreciation_settings', 'setting_id', "method VARCHAR(4) DEFAULT 'SLM', life_years INTEGER DEFAULT 10, salvage_pct NUMERIC(5,2) DEFAULT 5"),
   'CREATE UNIQUE INDEX IF NOT EXISTS depreciation_settings_hospital ON depreciation_settings (hospital_id)',

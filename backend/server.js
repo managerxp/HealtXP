@@ -186,6 +186,7 @@ import twoStepRouter from "./routes/twoStep.js";
 import backupsRouter from "./routes/backups.js";
 import { startNightlyBackups } from "./services/backup.js";
 import safetyLogsRouter from "./routes/safetyLogs.js";
+import radiologyFlagsRouter from "./routes/radiologyFlags.js";
 import purchaseAnalyticsRouter from "./routes/purchaseAnalytics.js";
 import depreciationRouter from "./routes/depreciation.js";
 import { prRouter, poRouter } from "./routes/purchaseWorkflow.js";
@@ -392,6 +393,7 @@ app.use("/api/bed-allocations", bedAllocationsRouter);
 // Investigation routes
 app.use("/api/investigations", investigationRouter);
 app.use("/api/radiology", radiologyRouter);
+app.use("/api/radiology-flags", radiologyFlagsRouter);
 app.use("/api/ot", otRouter);
 
 //work_locations

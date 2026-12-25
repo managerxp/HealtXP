@@ -5,6 +5,7 @@ import multer from "multer";
 import path from "node:path";
 import fs from "node:fs";
 import pool from "../config/database.js";
+import { validateFlag } from "../utils/radFlags.js";
 
 const router = express.Router();
 const safe = (fn) => (req, res, next) => fn(req, res).catch(next);
@@ -20,7 +21,7 @@ fs.mkdirSync("uploads/radiology", { recursive: true });
 
 const ORDER = `
   SELECT io.order_id, io.test_type, io.test_name, io.priority, io.status, io.created_at, io.completed_at, io.findings, io.impression,
-         io.reported_at, io.result_file_url, io.patient_id, io.umr_no,
+         io.reported_at, io.result_file_url, io.patient_id, io.umr_no, io.rad_flag, io.rad_flag_finding,
          TRIM(CONCAT_WS(' ', p.first_name, p.last_name)) AS patient_name, p.age, p.gender,
          TRIM(CONCAT_WS(' ', e.first_name, e.last_name)) AS ordered_by_name,
          TRIM(CONCAT_WS(' ', r.first_name, r.last_name)) AS reported_by_name,
@@ -76,13 +77,21 @@ router.put("/:id/report", safe(async (req, res) => {
   const findings = String(req.body.findings ?? "").trim(), impression = String(req.body.impression ?? "").trim();
   const final = req.body.final === true;
   if (final && !impression) return res.status(400).json({ message: "Write the impression before signing" });
+  const f = validateFlag(req.body, impression, findings);
+  if (f.error) return res.status(400).json({ message: f.error });
+  if (final) await pool.query("UPDATE investigation_orders SET rad_flag = $2, rad_flag_finding = $3 WHERE order_id = $1", [req.params.id, f.value.flag, f.value.finding]);
   await pool.query(
     final
       ? `UPDATE investigation_orders SET findings = $2, impression = $3, status = 'completed', reported_by = $4, reported_at = NOW(), completed_at = NOW(),
            result_file_url = COALESCE(result_file_url, (SELECT file_url FROM radiology_images WHERE order_id = $1 ORDER BY image_id LIMIT 1)), updated_at = NOW() WHERE order_id = $1`
       : `UPDATE investigation_orders SET findings = $2, impression = $3, status = CASE WHEN status = 'ordered' THEN 'in_progress' ELSE status END, updated_at = NOW() WHERE order_id = $1`,
     final ? [req.params.id, findings, impression, req.user.id] : [req.params.id, findings, impression]);
-  res.json({ message: final ? "Report signed" : "Draft saved" });
+  // a critical finding opens an alert until someone records who the doctor was told
+  if (final && f.value.flag === "critical") {
+    const o = (await pool.query("SELECT hospital_id, patient_id FROM investigation_orders WHERE order_id = $1", [req.params.id])).rows[0];
+    await pool.query("INSERT INTO radiology_critical_alerts (hospital_id, order_id, patient_id, finding, flagged_by_name) VALUES ($1,$2,$3,$4,$5) ON CONFLICT (order_id) DO NOTHING", [o.hospital_id, req.params.id, o.patient_id, f.value.finding, req.user.name ?? null]);
+  }
+  res.json({ message: final ? "Report signed" : "Draft saved", flag: final ? f.value.flag : undefined });
 }));
 
 export default router;

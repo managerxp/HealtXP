@@ -10,6 +10,8 @@ const STATUS = { ordered: "Waiting", in_progress: "In progress", completed: "Sig
 const TABS = [["", "All"], ["ordered", "Waiting"], ["in_progress", "In progress"], ["completed", "Signed"]];
 const MODALITY = { xray: "X-Ray", "x-ray": "X-Ray", ct_scan: "CT scan", mri: "MRI", ultrasound: "Ultrasound", ecg: "ECG" };
 const kind = (t) => MODALITY[String(t).toLowerCase()] ?? t;
+const FLAG = { normal: ["Normal", "#15803d"], abnormal: ["Abnormal", "#b45309"], critical: ["CRITICAL", "#b91c1c"] };
+const Flag = ({ v }) => (v && FLAG[v] ? <span style={{ background: FLAG[v][1], color: "#fff", borderRadius: 6, padding: "2px 8px", fontSize: 12, fontWeight: 700 }}>{FLAG[v][0]}</span> : null);
 const isPdf = (u) => /\.pdf$/i.test(u);
 const isDicom = (u) => /\.dcm$/i.test(u);
 const btn = { padding: "8px 14px", borderRadius: 8, fontWeight: 600, fontSize: 14, border: "1px solid var(--hx-line, #d4d4d8)", background: "var(--hx-surface, #fff)", color: "inherit", cursor: "pointer" };
@@ -40,11 +42,17 @@ function Study({ id, onBack, onChanged }) {
   const { user } = useAuth();
   const [o, setO] = useState(null), [findings, setFindings] = useState(""), [impression, setImpression] = useState("");
   const [msg, setMsg] = useState(""), [view, setView] = useState(null), [busy, setBusy] = useState(false);
+  const [flag, setFlag] = useState(""), [crit, setCrit] = useState(""), [sug, setSug] = useState(null);
   const load = useCallback(async () => {
     const d = (await (await fetch(`${API}/radiology/${id}`)).json()).data;
-    setO(d); setFindings(d.findings ?? ""); setImpression(d.impression ?? "");
+    setO(d); setFindings(d.findings ?? ""); setImpression(d.impression ?? ""); setFlag(d.rad_flag ?? ""); setCrit(d.rad_flag_finding ?? "");
   }, [id]);
   useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    if (!impression.trim() || o?.status === "completed") return setSug(null);
+    const t = setTimeout(async () => { try { setSug((await (await fetch(`${API}/radiology-flags/suggest`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ impression, findings }) })).json()).data); } catch { setSug(null); } }, 500);
+    return () => clearTimeout(t);
+  }, [impression, findings, o?.status]);
   if (!o) return <p style={{ padding: 24 }}>Loading...</p>;
   const signed = o.status === "completed";
   const send = async (url, opts, ok) => {
@@ -61,7 +69,7 @@ function Study({ id, onBack, onChanged }) {
     e.target.value = "";
     if ([...form.keys()].length) send(`/radiology/${id}/images`, { method: "POST", body: form }, "Pictures added");
   };
-  const save = (final) => send(`/radiology/${id}/report`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ findings, impression, final }) }, final ? "Report signed" : "Draft saved");
+  const save = (final) => send(`/radiology/${id}/report`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ findings, impression, final, flag: flag || undefined, critical_finding: flag === "critical" ? crit : undefined }) }, final ? "Report signed" : "Draft saved");
   const sign = () => window.confirm("Sign this report? It cannot be changed after signing.") && save(true);
 
   return (
@@ -94,9 +102,16 @@ function Study({ id, onBack, onChanged }) {
         <textarea rows={7} style={field} value={findings} disabled={signed} onChange={(e) => setFindings(e.target.value)} placeholder="What the pictures show" />
         <h2 style={{ fontSize: 16, margin: "14px 0 6px" }}>Impression</h2>
         <textarea rows={3} style={field} value={impression} disabled={signed} onChange={(e) => setImpression(e.target.value)} placeholder="The short conclusion the doctor will read first" />
+        <h2 style={{ fontSize: 16, margin: "14px 0 6px" }}>Result flag {signed && <Flag v={o.rad_flag} />}</h2>
+        {!signed && <>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{Object.entries(FLAG).map(([k, [l, c]]) => <button key={k} type="button" aria-pressed={flag === k} style={flag === k ? { ...btn, background: c, color: "#fff", border: `1px solid ${c}` } : btn} onClick={() => setFlag(k)}>{l}</button>)}</div>
+          {sug && sug.flag !== "normal" && sug.flag !== flag && <p style={{ fontSize: 13, margin: "6px 0 0", color: "#b45309" }}>The report mentions {sug.matched.join(", ")}. Consider marking it <b>{FLAG[sug.flag][0].toLowerCase()}</b>. <button type="button" style={{ ...btn, padding: "2px 8px", fontSize: 12 }} onClick={() => { setFlag(sug.flag); if (sug.flag === "critical" && !crit) setCrit(sug.matched[0][0].toUpperCase() + sug.matched[0].slice(1)); }}>Use it</button></p>}
+          {flag === "critical" && <><input style={{ ...field, marginTop: 8 }} value={crit} onChange={(e) => setCrit(e.target.value)} placeholder="Name the critical finding, for example pneumothorax" aria-label="Critical finding" /><p style={{ fontSize: 13, margin: "4px 0 0" }}>A critical report opens an alert until someone records which doctor was told. See Radiology alerts.</p></>}
+        </>}
+        {signed && o.rad_flag === "critical" && <p style={{ margin: 0 }}><b>Critical finding:</b> {o.rad_flag_finding}</p>}
         <div style={{ display: "flex", gap: 10, marginTop: 14, alignItems: "center", flexWrap: "wrap" }}>
           {!signed && <button style={btn} disabled={busy} onClick={() => save(false)}>Save draft</button>}
-          {!signed && <button style={primary} disabled={busy || !impression.trim()} onClick={sign}>Sign and finish</button>}
+          {!signed && <button style={primary} disabled={busy || !impression.trim() || !flag || (flag === "critical" && crit.trim().length < 3)} onClick={sign}>Sign and finish</button>}
           {signed && <button style={primary} onClick={() => window.print()}>Print report</button>}
           <span role="status" style={{ fontSize: 14 }}>{msg}</span>
         </div>
@@ -109,6 +124,7 @@ function Study({ id, onBack, onChanged }) {
         <p>Patient: <b>{o.patient_name}</b>, {o.age ?? "?"} y, {o.gender ?? ""} - UMR {o.umr_no || o.patient_id}<br />Ordered by: {o.ordered_by_name} - Date: {new Date(o.created_at).toLocaleDateString()}</p>
         <h4>Findings</h4><p style={{ whiteSpace: "pre-wrap" }}>{o.findings}</p>
         <h4>Impression</h4><p style={{ whiteSpace: "pre-wrap" }}><b>{o.impression}</b></p>
+        {o.rad_flag && o.rad_flag !== "normal" && <p><b>Flag: {FLAG[o.rad_flag][0]}</b>{o.rad_flag_finding ? ` - ${o.rad_flag_finding}` : ""}</p>}
         <p style={{ marginTop: 30 }}>Reported by: {o.reported_by_name}{o.reported_at ? `, ${new Date(o.reported_at).toLocaleString()}` : ""}</p>
       </div>
       <style>{`@media print { .radiology-print { display: block !important; position: static !important; width: auto !important; color: #111; font-size: 14px; } }`}</style>
@@ -143,7 +159,7 @@ export default function Radiology() {
                 <td style={{ padding: 8 }}>{new Date(r.created_at).toLocaleDateString()}</td>
                 <td style={{ padding: 8, fontWeight: r.priority === "routine" ? 400 : 700, color: r.priority === "stat" ? "#b91c1c" : "inherit" }}>{r.priority}</td>
                 <td style={{ padding: 8 }}>{r.image_count}</td>
-                <td style={{ padding: 8 }}>{STATUS[r.status] ?? r.status}</td>
+                <td style={{ padding: 8 }}>{STATUS[r.status] ?? r.status} <Flag v={r.rad_flag} /></td>
                 <td style={{ padding: 8 }}><button style={r.status === "completed" ? btn : primary} onClick={() => setOpen(r.order_id)}>{r.status === "completed" ? "View" : "Report"}</button></td>
               </tr>))}</tbody>
           </table>
