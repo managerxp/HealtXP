@@ -155,6 +155,10 @@ const STATEMENTS = [
   table('abdm_consents', 'abdm_consent_id', "consent_id VARCHAR(80) NOT NULL, status VARCHAR(20), patient_address VARCHAR(100), detail JSONB"),
   'CREATE UNIQUE INDEX IF NOT EXISTS abdm_consents_cid ON abdm_consents (consent_id)',
   table('abdm_transfers', 'transfer_id', "transaction_id VARCHAR(80), consent_id VARCHAR(80), status VARCHAR(20), detail JSONB"),
+  // appraisals
+  table('appraisal_cycles', 'cycle_id', "name VARCHAR(80) NOT NULL, period_start DATE NOT NULL, period_end DATE NOT NULL, criteria JSONB NOT NULL, status VARCHAR(8) DEFAULT 'open'"),
+  table('appraisals', 'appraisal_id', "cycle_id INTEGER NOT NULL, employee_id INTEGER NOT NULL, reviewer_id INTEGER NOT NULL, status VARCHAR(10) DEFAULT 'assigned', goals JSONB DEFAULT '[]', self_ratings JSONB, self_comment TEXT, mgr_ratings JSONB, mgr_comment TEXT, score NUMERIC(3,2), grade VARCHAR(30), submitted_at TIMESTAMPTZ, reviewed_at TIMESTAMPTZ, finalized_at TIMESTAMPTZ, acknowledged_at TIMESTAMPTZ, employee_reply TEXT"),
+  'CREATE UNIQUE INDEX IF NOT EXISTS appraisals_once ON appraisals (cycle_id, employee_id)',
   // staff meals
   table('staff_meal_settings', 'settings_id', "prices JSONB NOT NULL DEFAULT '{}', monthly_cap NUMERIC(10,2)"),
   'CREATE UNIQUE INDEX IF NOT EXISTS staff_meal_settings_h ON staff_meal_settings (hospital_id)',
