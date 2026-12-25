@@ -1,7 +1,7 @@
 // Staff side of the DPDP features. Everything under /admin needs a hospital admin (see middleware/authz.js).
 import express from "express";
 import pool from "../config/database.js";
-import { NOTICE_VERSION, PURPOSES } from "../services/privacy.js";
+import { NOTICE_VERSION, PURPOSES, patientExport } from "../services/privacy.js";
 
 const router = express.Router();
 const safe = (fn) => (req, res, next) => fn(req, res).catch(next);
@@ -46,18 +46,34 @@ router.put("/admin/requests/:id", safe(async (req, res) => {
   res.json({ success: true, request: rows[0] });
 }));
 
+// who opened what: filter by patient, by staff member or key (actor_id), by dates; ?format=csv downloads it for a breach review or an audit
+const csvCell = (v) => { const t = v instanceof Date ? v.toISOString() : String(v ?? ""); return /^[=+\-@]/.test(t) || /[",\n]/.test(t) ? `"${(/^[=+\-@]/.test(t) ? "'" + t : t).replace(/"/g, '""')}"` : t; };
 router.get("/admin/access-log", safe(async (req, res) => {
-  const limit = Math.min(parseInt(req.query.limit) || 100, 500);
+  const csv = req.query.format === "csv", limit = Math.min(parseInt(req.query.limit) || (csv ? 5000 : 100), csv ? 5000 : 500);
   const patient = req.query.patient_id ? String(parseInt(req.query.patient_id) || 0) : null;
+  const actor = req.query.actor_id ? parseInt(req.query.actor_id) || 0 : null;
+  const day = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || "")) ? v : null);
   const { rows } = await pool.query(
-    `SELECT l.log_id, l.created_at, l.actor_id, l.actor_role, l.action, l.path, l.entity, l.entity_id, l.status,
+    `SELECT l.log_id, l.created_at, l.actor_id, l.actor_role, l.action, l.path, l.entity, l.entity_id, l.status, l.ip,
             CONCAT(e.first_name, ' ', e.last_name) AS actor_name
-       FROM privacy_audit_log l LEFT JOIN employees e ON e.employee_id = l.actor_id AND l.actor_role <> 'patient'
-      WHERE ($1::text IS NULL OR l.entity_id = $1)
-      ORDER BY l.created_at DESC LIMIT $2`,
-    [patient, limit],
+       FROM privacy_audit_log l LEFT JOIN employees e ON e.employee_id = l.actor_id AND l.actor_role NOT IN ('patient') AND l.actor_role NOT LIKE 'fhir:%'
+      WHERE ($1::text IS NULL OR l.entity_id = $1) AND ($2::int IS NULL OR (l.actor_id = $2 AND l.actor_role NOT LIKE 'fhir:%'))
+        AND ($3::date IS NULL OR l.created_at >= $3::date) AND ($4::date IS NULL OR l.created_at < $4::date + 1)
+      ORDER BY l.created_at DESC LIMIT $5`,
+    [patient, actor, day(req.query.from), day(req.query.to), limit],
   );
-  res.json({ success: true, log: rows });
+  if (!csv) return res.json({ success: true, log: rows });
+  const cols = ["created_at", "actor_name", "actor_role", "actor_id", "action", "path", "entity", "entity_id", "status", "ip"];
+  res.type("text/csv").setHeader("Content-Disposition", 'attachment; filename="access-log.csv"');
+  res.send([cols.join(","), ...rows.map((r) => cols.map((c) => csvCell(r[c])).join(","))].join("\r\n"));
+}));
+
+// a patient's data as one file, for an admin answering an access request (the patient has the same file from the portal)
+router.get("/admin/patients/:id/export", safe(async (req, res) => {
+  const data = await patientExport(parseInt(req.params.id) || 0, req.user.hospital_id);
+  if (!data) return res.status(404).json({ success: false, message: "Patient not found" });
+  res.setHeader("Content-Disposition", `attachment; filename="patient-${parseInt(req.params.id)}-data.json"`);
+  res.json(data);
 }));
 
 export default router;

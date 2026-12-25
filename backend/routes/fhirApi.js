@@ -42,9 +42,16 @@ fhir.get("/metadata", wrap(async (req, res) => send(res, capability(baseOf(req))
 fhir.use((req, res, next) => (async () => {
   const key = (req.headers.authorization || "").replace(/^Bearer\s+/i, "").trim();
   if (!key) return fail(res, 401, "login", "Send your access key as: Authorization: Bearer <key>");
-  const k = (await pool.query("UPDATE fhir_keys SET last_used_at=NOW() WHERE key_hash=$1 AND revoked_at IS NULL RETURNING hospital_id", [sha(key)])).rows[0];
+  const k = (await pool.query("UPDATE fhir_keys SET last_used_at=NOW() WHERE key_hash=$1 AND revoked_at IS NULL RETURNING hospital_id, key_id", [sha(key)])).rows[0];
   if (!k) return fail(res, 401, "login", "The access key is not valid.");
   req.hospital = k.hospital_id;
+  // every read through a key is written to the same access log staff use (DPDP: who saw a patient's data, including other systems)
+  const first = req.path.split("/")[1] || "", who = req.query.patient || req.query.subject || (first === "Patient" ? req.path.split("/")[2] : null);
+  res.on("finish", () => {
+    if (req.path === "/metadata" || res.statusCode >= 500) return;
+    pool.query("INSERT INTO privacy_audit_log (hospital_id, actor_id, actor_role, action, path, entity, entity_id, status, ip) VALUES ($1,NULL,$2,$3,$4,$5,$6,$7,$8)",
+      [k.hospital_id, `fhir:${k.key_id}`, req.method, req.originalUrl.split("?")[0].slice(0, 300), first.toLowerCase(), who ? String(idOf(who) || "") || null : null, res.statusCode, req.ip]).catch(() => {});
+  });
   tenant.run(k.hospital_id, next);
 })().catch((e) => { console.error("FHIR:", e.message); fail(res, 500, "exception", "Something went wrong."); }));
 

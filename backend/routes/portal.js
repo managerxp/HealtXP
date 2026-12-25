@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import pool from "../config/database.js";
+import { patientExport } from "../services/privacy.js";
 
 const router = express.Router();
 const uploads = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../uploads");
@@ -80,21 +81,8 @@ router.get("/reports/:id/file", safe(async (req, res) => {
 
 // everything we hold about the signed-in patient, as one download (DPDP right of access)
 router.get("/my-data", safe(async (req, res) => {
-  const q = (sql) => pool.query(sql, [me(req), req.user.hospital_id]).then((r) => r.rows);
-  const profile = await q(`SELECT p.*, a.address_line1, a.address_line2, a.landmark, a.city, a.district, a.state, a.postal_code, a.country,
-      c.phone_number, c.email_id, c.emergency_contact_name, c.emergency_contact_no, c.guardian_name, c.guardian_contact_no, c.whatsapp_opt_in
-    FROM patients p LEFT JOIN address a ON a.address_id = p.address_id LEFT JOIN communication c ON c.contact_id = p.contact_id
-    WHERE p.patient_id = $1 AND p.hospital_id = $2`);
-  const [visits, appointments, reports, consents, requests] = await Promise.all([
-    q("SELECT visit_id, visit_date, visit_type, cheif_complaint FROM opd_visits WHERE patient_id = $1 AND hospital_id = $2 ORDER BY visit_date DESC"),
-    q("SELECT appointment_id, appointment_date, status FROM appointments WHERE patient_id = $1 AND hospital_id = $2 ORDER BY appointment_date DESC"),
-    q("SELECT r.report_id, r.reported_at FROM lab_test_reports r JOIN casesheets cs ON cs.casesheet_id = r.case_sheet_id WHERE cs.patient_id = $1 AND r.hospital_id = $2"),
-    q("SELECT purpose, granted, notice_version, given_by, created_at FROM consent_records WHERE patient_id = $1 AND hospital_id = $2 ORDER BY created_at"),
-    q("SELECT request_type, status, created_at FROM data_requests WHERE patient_id = $1 AND hospital_id = $2 ORDER BY created_at DESC"),
-  ]);
-  const { password, ...person } = profile[0] || {};
   res.setHeader("Content-Disposition", 'attachment; filename="my-health-data.json"');
-  res.json({ exported_at: new Date().toISOString(), profile: person, opd_visits: visits, appointments, lab_reports: reports, consents, requests });
+  res.json(await patientExport(me(req), req.user.hospital_id));
 }));
 
 router.get("/requests", safe(async (req, res) => {

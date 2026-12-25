@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import axios from "axios";
 import "./PatientPortal.css";
+import useIdle from "../utils/useIdle";
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:6100/api";
 const read = () => { try { return JSON.parse(sessionStorage.getItem("patientSession")); } catch { return null; } };
@@ -99,6 +100,8 @@ export default function PatientPortal() {
     sessionStorage.removeItem("patientSession");
     navigate(`/patient-login?h=${h ?? ""}`, { replace: true });
   }, [navigate, session]);
+
+  useIdle(signOut, 10, !!session); // a phone left open on a table: sign the patient out after 10 minutes
 
   useEffect(() => {
     if (!session) return;

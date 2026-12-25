@@ -1,6 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import { applyFacility } from '../utils/appMode';
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import useIdle from '../utils/useIdle';
 import { login as loginAPI, verifyToken, logout as logoutAPI } from '../utils/auth';
 
 const AuthContext = createContext();
@@ -90,6 +91,11 @@ export const AuthProvider = ({ children }) => {
     setEmployeeId(null);
     setIsAuthenticated(false);
   };
+
+  // staff left a screen open: sign out after 30 minutes without a touch (VITE_IDLE_MINUTES changes it, 0 turns it off)
+  const idleMinutes = Number(import.meta.env.VITE_IDLE_MINUTES ?? 30);
+  const signOutIdle = useCallback(() => { logout(); window.location.assign('/login?reason=idle'); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useIdle(signOutIdle, idleMinutes, isAuthenticated);
 
   const updateEmployeeId = (id) => {
     setEmployeeId(id);

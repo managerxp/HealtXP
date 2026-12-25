@@ -52,7 +52,7 @@ const Login = () => {
   const [hospitals, setHospitals] = useState([]); // set when one email belongs to several hospitals
   const [hospitalId, setHospitalId] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(() => (new URLSearchParams(window.location.search).get("reason") === "idle" ? "You were signed out because the screen was left idle. Please sign in again." : ""));
   const [needsCode, setNeedsCode] = useState(false);
   const [code, setCode] = useState("");
 
