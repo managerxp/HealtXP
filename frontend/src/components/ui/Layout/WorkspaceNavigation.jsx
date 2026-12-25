@@ -32,6 +32,8 @@ import {
   SlidersHorizontal,
   Sparkles,
   Stethoscope,
+  ChevronDown,
+  PanelTop,
   Scissors,
   Users,
   Utensils,
@@ -82,6 +84,22 @@ const moduleIcons = {
   "Patient Services": ClipboardList,
   "Equipment & Facility": Wrench,
 };
+
+// the top menu: which side-rail modules sit under which top item (anything not listed lands in "More")
+const TOP_GROUPS = [
+  ["Overview", ["Dashboard"]],
+  ["Patients", ["Patients", "Patient Registration"]],
+  ["OPD", ["OPD"]],
+  ["IPD", ["IPD"]],
+  ["Surgery & OT", ["Surgery & OT"]],
+  ["Diagnostics", ["Lab"]],
+  ["Pharmacy", ["Pharmacy"]],
+  ["Inventory & Assets", ["Inventory Master", "Inventory", "CSSD"]],
+  ["HR", ["HR"]],
+  ["Doctor Shifts", ["Doctor Shifts"]],
+  ["Finance", ["Billing", "Services", "Finance & Accounting"]],
+  ["Master Data", ["Master Data", "Hospital", "Print Customization", "My Plan"]],
+];
 
 const hasChildren = (module) => module.hasChildren ?? module.items.length > 1;
 
@@ -296,6 +314,203 @@ export default function WorkspaceNavigation({ modules, home }) {
     setOpenModule((current) => (current === module.label ? null : module.label));
   };
 
+  // top menu (default) or the side rail, remembered per browser
+  const [menuTop, setMenuTop] = useState(() => localStorage.getItem("hx_menu") !== "side");
+  const toggleMenuStyle = () => setMenuTop((v) => { localStorage.setItem("hx_menu", v ? "side" : "top"); return !v; });
+  const [openTop, setOpenTop] = useState(null);
+  const topNavRef = useRef(null);
+  useEffect(() => setOpenTop(null), [pathname]);
+  useEffect(() => {
+    if (!openTop) return;
+    const out = (e) => { if (topNavRef.current && !topNavRef.current.contains(e.target)) setOpenTop(null); };
+    document.addEventListener("mousedown", out);
+    return () => document.removeEventListener("mousedown", out);
+  }, [openTop]);
+  const topGroups = useMemo(() => {
+    const used = new Set();
+    const groups = TOP_GROUPS.map(([label, labels]) => {
+      const ms = labels.map((l) => modules.find((m) => m.label === l)).filter(Boolean);
+      ms.forEach((m) => used.add(m));
+      return { label, modules: ms };
+    }).filter((g) => g.modules.length);
+    const rest = modules.filter((m) => !used.has(m));
+    return rest.length ? [...groups, { label: "More", modules: rest }] : groups;
+  }, [modules]);
+
+  const topNav = (
+    <nav className="ws-topnav" aria-label="Main menu" ref={topNavRef} onMouseLeave={() => setOpenTop(null)}>
+      {topGroups.map((g, gi) => {
+        const direct = g.modules.length === 1 && !hasChildren(g.modules[0]);
+        const isActive = g.modules.includes(activeModule);
+        if (direct) {
+          return <Link key={g.label} className={`ws-topnav-item${isActive ? " is-active" : ""}`} to={g.modules[0].items[0].path} state={{ navigationParent: g.modules[0].label }}>{g.label}</Link>;
+        }
+        const open = openTop === g.label;
+        return (
+          <div key={g.label} className={`ws-topnav-slot${gi >= topGroups.length / 2 ? " is-right" : ""}`} onMouseEnter={() => setOpenTop(g.label)}>
+            <button type="button" className={`ws-topnav-item${isActive ? " is-active" : ""}${open ? " is-open" : ""}`} aria-expanded={open} aria-haspopup="true"
+              onClick={() => setOpenTop(open ? null : g.label)}>{g.label}<ChevronDown size={14} strokeWidth={2.2} /></button>
+            {open && (
+              <div className={`ws-mega${g.modules.length > 1 ? " is-multi" : ""}`} role="menu" aria-label={`${g.label} pages`}>
+                {g.modules.map((m) => (
+                  <div key={m.label} className="ws-mega-col">
+                    {g.modules.length > 1 && hasChildren(m) && <h3>{m.label}</h3>}
+                    <ul>
+                      {m.items.map((item) => {
+                        const selected = item.path === pathname;
+                        return <li key={item.path}><Link role="menuitem" className={selected ? "is-active" : ""} to={item.path} state={{ navigationParent: m.label }} aria-current={selected ? "page" : undefined}>{item.label}</Link></li>;
+                      })}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </nav>
+  );
+
+  const topbar = (
+      <header className={`ws-topbar${menuTop ? " ws-topbar--top" : ""}`}>
+        <div className="ws-topbar-left">
+          {menuTop && (
+            <Link className="ws-top-brand" to={home} aria-label={`${user?.hospital_name || "HealthXP"} home`}>
+              <img src={user?.hospital_logo || healthxpLogo} alt="" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = healthxpLogo; }} />
+              <span>{user?.hospital_name || "HealthXP"}</span>
+            </Link>
+          )}
+          <div className="ws-global-search">
+            <Search size={17} color="#6B6B75" strokeWidth={2} />
+            <input
+              ref={searchInputRef}
+              type="search"
+              placeholder="Search pages, modules, clinical workflows..."
+              aria-label="Global workspace search"
+              value={searchTerm}
+              onFocus={() => setSearchFocused(true)}
+              onBlur={() => setTimeout(() => setSearchFocused(false), 180)}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+            <span className="ws-search-kbd">{/Mac|iP(hone|ad)/.test(navigator.platform) ? "⌘K" : "Ctrl K"}</span>
+
+            {searchFocused && searchTerm.trim() !== "" && (
+              <div className="ws-search-dropdown" role="listbox">
+                {searchResults.length > 0 ? (
+                  searchResults.map((item) => (
+                    <button
+                      key={`${item.moduleLabel}-${item.path}`}
+                      type="button"
+                      className="ws-search-result"
+                      onMouseDown={(e) => {
+                        e.preventDefault();
+                        navigate(item.path, {
+                          state: { navigationParent: item.moduleLabel },
+                        });
+                        setSearchTerm("");
+                        setSearchFocused(false);
+                      }}
+                    >
+                      <strong>{item.label}</strong>
+                      <span>{item.moduleLabel}</span>
+                    </button>
+                  ))
+                ) : (
+                  <div className="ws-search-empty">No matching pages found</div>
+                )}
+              </div>
+            )}
+          </div>
+
+          {activeModule && pathname !== home && (
+            <div className="ws-topbar-crumb" aria-label="Current location">
+              <span>{activeModule.label}</span>
+              {activePage && (
+                <>
+                  <i>/</i>
+                  <strong>{activePage.label}</strong>
+                </>
+              )}
+            </div>
+          )}
+        </div>
+
+        <div className="ws-topbar-actions">
+          <button type="button" className="ws-bell-btn" onClick={toggleMenuStyle} title={menuTop ? "Switch to the side menu" : "Switch to the top menu"} aria-label={menuTop ? "Switch to the side menu" : "Switch to the top menu"}>{menuTop ? <PanelLeftOpen size={18} strokeWidth={1.9} /> : <PanelTop size={18} strokeWidth={1.9} />}</button>
+          <ThemeToggle className="ws-bell-btn" />
+          <div className="ws-bell-wrap" ref={notifContainerRef}>
+            <button
+              type="button"
+              className="ws-bell-btn"
+              aria-label="Notifications"
+              aria-expanded={showNotifications}
+              title="Notifications"
+              onClick={() => setShowNotifications((prev) => !prev)}
+            >
+              <Bell size={18} strokeWidth={1.9} />
+              {urgentAlertCount > 0 && (
+                <span className="ws-bell-badge" aria-label={`${urgentAlertCount} subscription alert`}>
+                  {urgentAlertCount}
+                </span>
+              )}
+            </button>
+
+            {showNotifications && (
+              <div className="ws-notif-popover" role="dialog" aria-label="Notifications">
+                <div className="ws-notif-header">
+                  <strong>Notifications</strong>
+                  {isHospitalAdmin && urgentAlertCount > 0 && (
+                    <span className="ws-notif-count">{urgentAlertCount} Alert</span>
+                  )}
+                </div>
+
+                {adminNotifications.length > 0 ? (
+                  <div className="ws-notif-list">
+                    {adminNotifications.map((item) => (
+                      <div
+                        key={item.id}
+                        className={`ws-notif-item ${item.tone === "warning" ? "is-warning" : "is-info"}`}
+                      >
+                        <div className="ws-notif-icon">
+                          {item.tone === "warning" ? (
+                            <ShieldAlert size={16} />
+                          ) : (
+                            <Clock size={16} />
+                          )}
+                        </div>
+                        <div className="ws-notif-body">
+                          <strong>{item.title}</strong>
+                          <p>{item.detail}</p>
+                          <button
+                            type="button"
+                            className="ws-notif-action"
+                            onClick={() => {
+                              setShowNotifications(false);
+                              navigate(item.actionPath);
+                            }}
+                          >
+                            {item.actionLabel} →
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="ws-notif-empty">
+                    <Sparkles size={18} color="#6B6B75" />
+                    <p>No new notifications right now.</p>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+          <WorkspaceAccountMenu />
+        </div>
+      </header>
+  );
+
+  if (menuTop) return <div className="ws-topwrap">{topbar}{topNav}</div>;
+
   return (
     <>
       <aside className={`ws-rail${expanded ? " is-expanded" : ""}`} aria-label="Workspace navigation">
@@ -465,134 +680,7 @@ export default function WorkspaceNavigation({ modules, home }) {
         </section>
       )}
 
-      <header className="ws-topbar">
-        <div className="ws-topbar-left">
-          <div className="ws-global-search">
-            <Search size={17} color="#6B6B75" strokeWidth={2} />
-            <input
-              ref={searchInputRef}
-              type="search"
-              placeholder="Search pages, modules, clinical workflows..."
-              aria-label="Global workspace search"
-              value={searchTerm}
-              onFocus={() => setSearchFocused(true)}
-              onBlur={() => setTimeout(() => setSearchFocused(false), 180)}
-              onChange={(e) => setSearchTerm(e.target.value)}
-            />
-            <span className="ws-search-kbd">{/Mac|iP(hone|ad)/.test(navigator.platform) ? "⌘K" : "Ctrl K"}</span>
-
-            {searchFocused && searchTerm.trim() !== "" && (
-              <div className="ws-search-dropdown" role="listbox">
-                {searchResults.length > 0 ? (
-                  searchResults.map((item) => (
-                    <button
-                      key={`${item.moduleLabel}-${item.path}`}
-                      type="button"
-                      className="ws-search-result"
-                      onMouseDown={(e) => {
-                        e.preventDefault();
-                        navigate(item.path, {
-                          state: { navigationParent: item.moduleLabel },
-                        });
-                        setSearchTerm("");
-                        setSearchFocused(false);
-                      }}
-                    >
-                      <strong>{item.label}</strong>
-                      <span>{item.moduleLabel}</span>
-                    </button>
-                  ))
-                ) : (
-                  <div className="ws-search-empty">No matching pages found</div>
-                )}
-              </div>
-            )}
-          </div>
-
-          {activeModule && pathname !== home && (
-            <div className="ws-topbar-crumb" aria-label="Current location">
-              <span>{activeModule.label}</span>
-              {activePage && (
-                <>
-                  <i>/</i>
-                  <strong>{activePage.label}</strong>
-                </>
-              )}
-            </div>
-          )}
-        </div>
-
-        <div className="ws-topbar-actions">
-          <ThemeToggle className="ws-bell-btn" />
-          <div className="ws-bell-wrap" ref={notifContainerRef}>
-            <button
-              type="button"
-              className="ws-bell-btn"
-              aria-label="Notifications"
-              aria-expanded={showNotifications}
-              title="Notifications"
-              onClick={() => setShowNotifications((prev) => !prev)}
-            >
-              <Bell size={18} strokeWidth={1.9} />
-              {urgentAlertCount > 0 && (
-                <span className="ws-bell-badge" aria-label={`${urgentAlertCount} subscription alert`}>
-                  {urgentAlertCount}
-                </span>
-              )}
-            </button>
-
-            {showNotifications && (
-              <div className="ws-notif-popover" role="dialog" aria-label="Notifications">
-                <div className="ws-notif-header">
-                  <strong>Notifications</strong>
-                  {isHospitalAdmin && urgentAlertCount > 0 && (
-                    <span className="ws-notif-count">{urgentAlertCount} Alert</span>
-                  )}
-                </div>
-
-                {adminNotifications.length > 0 ? (
-                  <div className="ws-notif-list">
-                    {adminNotifications.map((item) => (
-                      <div
-                        key={item.id}
-                        className={`ws-notif-item ${item.tone === "warning" ? "is-warning" : "is-info"}`}
-                      >
-                        <div className="ws-notif-icon">
-                          {item.tone === "warning" ? (
-                            <ShieldAlert size={16} />
-                          ) : (
-                            <Clock size={16} />
-                          )}
-                        </div>
-                        <div className="ws-notif-body">
-                          <strong>{item.title}</strong>
-                          <p>{item.detail}</p>
-                          <button
-                            type="button"
-                            className="ws-notif-action"
-                            onClick={() => {
-                              setShowNotifications(false);
-                              navigate(item.actionPath);
-                            }}
-                          >
-                            {item.actionLabel} →
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="ws-notif-empty">
-                    <Sparkles size={18} color="#6B6B75" />
-                    <p>No new notifications right now.</p>
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-          <WorkspaceAccountMenu />
-        </div>
-      </header>
+      {topbar}
     </>
   );
 }
