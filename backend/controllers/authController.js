@@ -1,4 +1,5 @@
 import bcryptjs from "bcryptjs";
+import { checkSecondStep } from "../routes/twoStep.js";
 import jwt from "jsonwebtoken";
 import pool from "../config/database.js";
 import { getHospitalSubscriptionState } from "./common/plan.Controller.js";
@@ -98,6 +99,10 @@ export const login = async (req, res) => {
         message: "Your account is inactive. Please contact administrator."
       });
     }
+
+    // Two-step login: only accounts that turned it on are asked for the code
+    const second = await checkSecondStep(user, req.body.code);
+    if (second) return res.status(401).json({ message: second, needs_code: true });
 
     // Fetch hospital details with country and currency
     const hospitalQuery = `

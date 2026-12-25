@@ -155,6 +155,8 @@ const STATEMENTS = [
   table('abdm_consents', 'abdm_consent_id', "consent_id VARCHAR(80) NOT NULL, status VARCHAR(20), patient_address VARCHAR(100), detail JSONB"),
   'CREATE UNIQUE INDEX IF NOT EXISTS abdm_consents_cid ON abdm_consents (consent_id)',
   table('abdm_transfers', 'transfer_id', "transaction_id VARCHAR(80), consent_id VARCHAR(80), status VARCHAR(20), detail JSONB"),
+  // two-step login (authenticator app)
+  ...columns('employees', ['totp_secret VARCHAR(64)', 'totp_enabled BOOLEAN DEFAULT FALSE', 'totp_recovery JSONB']),
   // waiting-room TV: when a token was last called
   ...columns('opd_visits', ['called_at TIMESTAMPTZ']),
   // pay a bill online: one row per payment link

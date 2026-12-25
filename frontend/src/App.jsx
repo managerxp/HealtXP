@@ -433,6 +433,7 @@ const BranchOverview = lazy(() => import("./pages/BranchOverview.jsx"));
 const PatientPortalLink = lazy(() => import("./pages/PatientPortalLink.jsx"));
 const WaitingRoomDisplay = lazy(() => import("./pages/WaitingRoomDisplay.jsx"));
 const WaitingRoomControl = lazy(() => import("./modules/OPD/WaitingRoomControl.jsx"));
+const Security = lazy(() => import("./pages/Security.jsx"));
 const QueueStatus = lazy(() => import("./pages/QueueStatus.jsx"));
 const CounterQr = lazy(() => import("./pages/CounterQr.jsx"));
 const Radiology = lazy(() => import("./pages/Radiology.jsx"));
@@ -450,6 +451,7 @@ function App() {
             <Route path="/pay/:token" element={<PayOnline />} />
             <Route path="/patient-portal" element={<PatientPortal />} />
             <Route path="/privacy" element={<PrivacyNotice />} />
+            <Route path="/security" element={<ProtectedRoute><Layout><Security /></Layout></ProtectedRoute>} />
             <Route path="/privacy-requests" element={<ProtectedRoute><Layout><PrivacyAdmin /></Layout></ProtectedRoute>} />
             <Route path="/autopilot" element={<ProtectedRoute><Layout><Autopilot /></Layout></ProtectedRoute>} />
             <Route path="/whatsapp-inbox" element={<ProtectedRoute><Layout><WhatsAppInbox /></Layout></ProtectedRoute>} />

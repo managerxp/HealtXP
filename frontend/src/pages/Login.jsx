@@ -53,6 +53,8 @@ const Login = () => {
   const [hospitalId, setHospitalId] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
+  const [needsCode, setNeedsCode] = useState(false);
+  const [code, setCode] = useState("");
 
   const [searchParams] = useSearchParams();
 
@@ -191,7 +193,8 @@ const Login = () => {
     setError("");
 
     try {
-      const result = await login(email, password, hospitalId || undefined);
+      const result = await login(email, password, hospitalId || undefined, code || undefined);
+      if (result.needsCode) setNeedsCode(true);
       if (result.hospitals) {
         setHospitals(result.hospitals);
         setHospitalId("");
@@ -1556,6 +1559,12 @@ const Login = () => {
                         />
                       </div>
                     </div>
+                    {needsCode && (
+                      <div className="hxp-field" style={{ marginTop: 12 }}>
+                        <label htmlFor="login-code">Code from your authenticator app</label>
+                        <input id="login-code" className="hxp-input" style={{ height: 44, width: "100%", padding: "0 12px" }} autoComplete="one-time-code" inputMode="text" autoFocus placeholder="6-digit code, or a recovery code" value={code} onChange={(e) => setCode(e.target.value)} />
+                      </div>
+                    )}
 
                     {hospitals.length > 0 && (
                       <div style={{ display: "grid", gap: "6px" }}>

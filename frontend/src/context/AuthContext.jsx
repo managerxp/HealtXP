@@ -51,9 +51,9 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const login = async (email, password, hospitalId) => {
+  const login = async (email, password, hospitalId, code) => {
     try {
-      const response = await loginAPI(email, password, hospitalId);
+      const response = await loginAPI(email, password, hospitalId, code);
       const { token, user } = response;
   //  console.log('Login response:', response);
 
@@ -78,7 +78,8 @@ export const AuthProvider = ({ children }) => {
       return {
         success: false,
         error: error.response?.data?.message || 'Login failed',
-        hospitals: error.response?.data?.needs_hospital ? error.response.data.hospitals : undefined
+        hospitals: error.response?.data?.needs_hospital ? error.response.data.hospitals : undefined,
+        needsCode: !!error.response?.data?.needs_code
       };
     }
   };

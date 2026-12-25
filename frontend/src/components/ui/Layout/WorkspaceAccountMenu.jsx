@@ -1,5 +1,5 @@
 import { Menu, MenuButton, MenuItem, MenuList, useDisclosure } from "@chakra-ui/react";
-import { BookOpen, Building2, ChevronDown, CircleUserRound, Link2, LogOut, Zap } from "lucide-react";
+import { BookOpen, Building2, ChevronDown, CircleUserRound, Link2, LogOut, ShieldCheck, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 import { API_ORIGIN } from "../../../utils/apiOrigin";
 import { useAuth } from "../../../context/AuthContext";
@@ -62,6 +62,9 @@ export default function WorkspaceAccountMenu({ compact = false }) {
             Autopilot
           </MenuItem>
         )}
+        <MenuItem as={Link} to="/security" borderRadius="10px" icon={<ShieldCheck size={16} />}>
+          Two-step login
+        </MenuItem>
         <MenuItem as="a" href={`${API_ORIGIN}/uploads/manual/index.html`} target="_blank" rel="noopener" borderRadius="10px" icon={<BookOpen size={16} />}>
           User manual
         </MenuItem>
