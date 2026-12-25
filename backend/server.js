@@ -186,6 +186,8 @@ import twoStepRouter from "./routes/twoStep.js";
 import backupsRouter from "./routes/backups.js";
 import { startNightlyBackups } from "./services/backup.js";
 import safetyLogsRouter from "./routes/safetyLogs.js";
+import teleconsultRouter from "./routes/teleconsult.js";
+import portalTeleRouter from "./routes/portalTele.js";
 import radiologyFlagsRouter from "./routes/radiologyFlags.js";
 import purchaseAnalyticsRouter from "./routes/purchaseAnalytics.js";
 import depreciationRouter from "./routes/depreciation.js";
@@ -315,6 +317,8 @@ app.use("/api", requireLogin, rememberForFiles, safeSortParams, authorize, audit
 // Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/portal", portalRoutes);
+app.use("/api/portal", portalTeleRouter);
+app.use("/api/video-visits", teleconsultRouter);
 app.use("/api/public-queue", publicQueueRouter);
 app.use("/api/privacy", privacyRoutes);
 app.use("/api/print", printRoutes);

@@ -155,6 +155,9 @@ const STATEMENTS = [
   table('abdm_consents', 'abdm_consent_id', "consent_id VARCHAR(80) NOT NULL, status VARCHAR(20), patient_address VARCHAR(100), detail JSONB"),
   'CREATE UNIQUE INDEX IF NOT EXISTS abdm_consents_cid ON abdm_consents (consent_id)',
   table('abdm_transfers', 'transfer_id', "transaction_id VARCHAR(80), consent_id VARCHAR(80), status VARCHAR(20), detail JSONB"),
+  // video visits and refill requests
+  table('video_visits', 'visit_id', "patient_id INTEGER NOT NULL, doctor_id INTEGER NOT NULL, scheduled_at TIMESTAMPTZ NOT NULL, status VARCHAR(12) DEFAULT 'scheduled', reason VARCHAR(300), room VARCHAR(80) NOT NULL, consent_at TIMESTAMPTZ, patient_joined_at TIMESTAMPTZ, doctor_joined_at TIMESTAMPTZ, created_by INTEGER"),
+  table('refill_requests', 'request_id', "patient_id INTEGER NOT NULL, prescription_id VARCHAR(50) NOT NULL, note VARCHAR(500), status VARCHAR(10) DEFAULT 'pending', reason VARCHAR(300), new_prescription_id VARCHAR(50), decided_by INTEGER, decided_at TIMESTAMPTZ"),
   // radiology flags: normal / abnormal / critical on the report, and the log of critical findings told to a doctor
   ...columns('investigation_orders', ['rad_flag VARCHAR(10)', 'rad_flag_finding VARCHAR(200)']),
   table('radiology_critical_alerts', 'alert_id', 'order_id INTEGER NOT NULL, patient_id INTEGER NOT NULL, finding VARCHAR(200) NOT NULL, flagged_by_name VARCHAR(120), flagged_at TIMESTAMPTZ DEFAULT NOW(), informed_to VARCHAR(150), method VARCHAR(12), note VARCHAR(500), informed_by_name VARCHAR(120), informed_by_user INTEGER, informed_at TIMESTAMPTZ'),

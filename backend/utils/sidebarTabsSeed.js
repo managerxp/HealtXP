@@ -58,6 +58,7 @@ export const SIDEBAR_TABS = [
   { name: "OPD - Nursing Station", code: "8.14", route: "/nursing", section_code: "OPD" },
   { name: "OPD - Referral Tracker", code: "8.15", route: "/referral-tracker", section_code: "OPD" },
   { name: "OPD - Custom Forms", code: "8.16", route: "/custom-forms", section_code: "OPD" },
+  { name: "OPD - Video Visits", code: "8.17", route: "/video-visits", section_code: "OPD" },
 
   // IPD
   { name: "IPD", code: "9", route: "/ipd/dashboard", section_code: "IPD" },

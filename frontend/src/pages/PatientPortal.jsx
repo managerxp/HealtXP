@@ -86,6 +86,7 @@ export default function PatientPortal() {
   const [appointments, setAppointments] = useState(null);
   const [summaries, setSummaries] = useState(null);
   const [prescriptions, setPrescriptions] = useState(null);
+  const [visits, setVisits] = useState(null), [refills, setRefills] = useState([]), [agree, setAgree] = useState({}), [note, setNote] = useState("");
   const [hospitalName, setHospitalName] = useState("");
   const [error, setError] = useState("");
 
@@ -105,6 +106,8 @@ export default function PatientPortal() {
     const expired = (e) => (e.response?.status === 401 ? signOut() : setError("Could not load your records. Please try again."));
     http("/portal/reports").then((r) => setReports(r.data.reports)).catch(expired);
     http("/portal/appointments").then((r) => setAppointments(r.data.appointments)).catch(expired);
+    http("/portal/video-visits").then((r) => setVisits(r.data.visits)).catch(() => setVisits([]));
+    http("/portal/refills").then((r) => setRefills(r.data.requests)).catch(() => {});
     http("/portal/prescriptions").then((r) => setPrescriptions(r.data.prescriptions)).catch(expired);
     http("/portal/discharge-summaries").then((r) => setSummaries(r.data.summaries)).catch(expired);
     axios.get(`${API}/auth/hospital/${session.hospital}`).then((r) => setHospitalName(r.data.name)).catch(() => {});
@@ -130,6 +133,9 @@ export default function PatientPortal() {
   };
 
   const profiles = session.profiles || [];
+  const joinVisit = async (v) => { try { const r = await http(`/portal/video-visits/${v.visit_id}/join`, { method: "POST", data: { consent: true } }); window.open(r.data.link, "_blank", "noopener"); } catch (e) { setNote(e.response?.data?.message || "Could not join"); } };
+  const askRefill = async (id) => { try { await http("/portal/refills", { method: "POST", data: { prescription_id: id } }); setNote("Refill requested. Your doctor will reply here."); setRefills((await http("/portal/refills")).data.requests); } catch (e) { setNote(e.response?.data?.message || "Could not send the request"); } };
+  const refillOf = (id) => refills.find((r) => r.prescription_id === id);
   const loading = (list) => list === null && !error;
   return (
     <main className="pp-page">
@@ -151,7 +157,7 @@ export default function PatientPortal() {
         </div>
 
         <div className="pp-tabs" role="tablist">
-          {[["reports", "Lab reports"], ["appointments", "Appointments"], ["prescriptions", "Prescriptions"], ["discharge", "Discharge summaries"], ["data", "My data"]].map(([k, label]) => (
+          {[["reports", "Lab reports"], ["appointments", "Appointments"], ["video", "Video visits"], ["prescriptions", "Prescriptions"], ["discharge", "Discharge summaries"], ["data", "My data"]].map(([k, label]) => (
             <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}>{label}</button>
           ))}
         </div>
@@ -177,6 +183,7 @@ export default function PatientPortal() {
                   <p key={i} style={{ margin: "10px 0 0", fontSize: 14 }}><strong>{m.drug_name}</strong> {m.dosage}<br />{[m.frequency, m.duration && `${m.duration} days`, m.food_timing].filter(Boolean).join(" · ")}</p>
                 ))}
                 {p.instructions ? <p style={{ margin: "10px 0 0", fontSize: 14 }}><strong>Advice</strong><br />{p.instructions}</p> : null}
+                {(() => { const r = refillOf(p.prescription_id); return r?.status === "pending" ? <p style={{ margin: "10px 0 0", fontSize: 14 }}>Refill requested, waiting for your doctor.</p> : <><button type="button" className="pp-btn" style={{ marginTop: 10 }} onClick={() => askRefill(p.prescription_id)}>Request refill</button>{r?.status === "declined" ? <p style={{ margin: "6px 0 0", fontSize: 13 }}>Last request declined: {r.reason}</p> : null}</>; })()}
               </li>
             ))}
           </ul>
@@ -202,6 +209,19 @@ export default function PatientPortal() {
         ))}
 
         {tab === "data" && <MyData http={http} />}
+
+        {note ? <p role="status" style={{ margin: "0 0 10px", fontSize: 14 }}>{note}</p> : null}
+        {tab === "video" && (loading(visits) ? <p className="pp-empty">Loading…</p> : !visits?.length ? <p className="pp-empty">No video visits booked. Your clinic will book one when a doctor offers it.</p> : (
+          <ul className="pp-list">
+            {visits.map((v) => (
+              <li key={v.visit_id} className="pp-item" style={{ display: "block" }}>
+                <div><strong>Dr {v.doctor}</strong><span>{new Date(v.scheduled_at).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span></div>
+                {v.reason ? <p style={{ margin: "6px 0 0", fontSize: 14 }}>{v.reason}</p> : null}
+                {v.status === "scheduled" ? (v.window === "open" ? <div style={{ marginTop: 10 }}><label style={{ fontSize: 14 }}><input type="checkbox" checked={!!agree[v.visit_id]} onChange={(e) => setAgree({ ...agree, [v.visit_id]: e.target.checked })} /> I agree to a video consultation with my doctor.</label><br /><button type="button" className="pp-btn" disabled={!agree[v.visit_id]} style={{ marginTop: 8 }} onClick={() => joinVisit(v)}>Join video visit</button></div> : <p style={{ margin: "8px 0 0", fontSize: 14 }}>{v.window === "not_yet" ? "The Join button appears 10 minutes before your visit." : "This visit time has passed."}</p>) : <p style={{ margin: "8px 0 0", fontSize: 14, textTransform: "capitalize" }}>{v.status.replace("_", " ")}</p>}
+              </li>
+            ))}
+          </ul>
+        ))}
 
         {tab === "appointments" && (loading(appointments) ? <p className="pp-empty">Loading…</p> : !appointments?.length ? <p className="pp-empty">No appointments found.</p> : (
           <ul className="pp-list">
