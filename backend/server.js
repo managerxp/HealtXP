@@ -179,6 +179,7 @@ import qrRouter from "./routes/qrScan/qrScan.Routes.js";
 import PreAuthQueryRouter from "./routes/Insurance_Management/PreAuthorization/PreAuthQuery.Routes.js";
 import preAuthApprovalRouter from "./routes/Insurance_Management/PreAuthorization/PreAuthApproval.Routes.js";
 import PreAuthEnhancementRouter from "./routes/Insurance_Management/PreAuthorization/PreAuthEnhancement.Routes.js";
+import drugCheckRouter from "./routes/drugCheck.js";
 import claimRouter from "./routes/Insurance_Management/ClaimManagement/Claim.Routes.js";
 import accountsRouter from "./routes/BillingModule/accounts.Routes.js";
 import dashboardRouter from "./routes/dashboard.Routes.js";
@@ -645,6 +646,7 @@ app.use("/api/preauth-approval", preAuthApprovalRouter);
 app.use("/api/preauth-enhancement", PreAuthEnhancementRouter);
 
 app.use("/api/claims", claimRouter);
+app.use("/api/drug-check", drugCheckRouter);
 
 //acconunts routes
 app.use("/api/accounts", accountsRouter);
