@@ -53,6 +53,7 @@ export const SIDEBAR_TABS = [
   { name: "OPD - Diabetes Care", code: "8.9", route: "/diabetes", section_code: "OPD" },
   { name: "OPD - Psychiatry Care", code: "8.10", route: "/psychiatry", section_code: "OPD" },
   { name: "OPD - Eye Care", code: "8.11", route: "/eye", section_code: "OPD" },
+  { name: "OPD - Pregnancy Care", code: "8.12", route: "/pregnancy", section_code: "OPD" },
 
   // IPD
   { name: "IPD", code: "9", route: "/ipd/dashboard", section_code: "IPD" },
