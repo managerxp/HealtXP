@@ -155,6 +155,11 @@ const STATEMENTS = [
   table('abdm_consents', 'abdm_consent_id', "consent_id VARCHAR(80) NOT NULL, status VARCHAR(20), patient_address VARCHAR(100), detail JSONB"),
   'CREATE UNIQUE INDEX IF NOT EXISTS abdm_consents_cid ON abdm_consents (consent_id)',
   table('abdm_transfers', 'transfer_id', "transaction_id VARCHAR(80), consent_id VARCHAR(80), status VARCHAR(20), detail JSONB"),
+  // dental
+  table('dental_teeth', 'row_id', 'patient_id INTEGER NOT NULL, tooth INTEGER NOT NULL, condition VARCHAR(12) NOT NULL, note VARCHAR(200), updated_by INTEGER'),
+  'CREATE UNIQUE INDEX IF NOT EXISTS dental_teeth_one ON dental_teeth (hospital_id, patient_id, tooth)',
+  table('dental_plan_items', 'item_id', "patient_id INTEGER NOT NULL, tooth INTEGER, procedure VARCHAR(40) NOT NULL, cost NUMERIC(10,2) DEFAULT 0, status VARCHAR(10) DEFAULT 'planned', note VARCHAR(200), done_on DATE, visit_id INTEGER, created_by INTEGER"),
+  table('dental_visits', 'visit_id', 'patient_id INTEGER NOT NULL, visit_date DATE NOT NULL, complaint VARCHAR(300), findings TEXT, procedure_notes TEXT, next_visit_on DATE, created_by INTEGER'),
   // appraisals
   table('appraisal_cycles', 'cycle_id', "name VARCHAR(80) NOT NULL, period_start DATE NOT NULL, period_end DATE NOT NULL, criteria JSONB NOT NULL, status VARCHAR(8) DEFAULT 'open'"),
   table('appraisals', 'appraisal_id', "cycle_id INTEGER NOT NULL, employee_id INTEGER NOT NULL, reviewer_id INTEGER NOT NULL, status VARCHAR(10) DEFAULT 'assigned', goals JSONB DEFAULT '[]', self_ratings JSONB, self_comment TEXT, mgr_ratings JSONB, mgr_comment TEXT, score NUMERIC(3,2), grade VARCHAR(30), submitted_at TIMESTAMPTZ, reviewed_at TIMESTAMPTZ, finalized_at TIMESTAMPTZ, acknowledged_at TIMESTAMPTZ, employee_reply TEXT"),

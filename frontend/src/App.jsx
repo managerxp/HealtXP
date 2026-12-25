@@ -437,6 +437,7 @@ const PurchaseAnalytics = lazy(() => import("./pages/PurchaseAnalytics.jsx"));
 const AssetDepreciation = lazy(() => import("./pages/AssetDepreciation.jsx"));
 const PurchaseSettings = lazy(() => import("./pages/PurchaseSettings.jsx"));
 const CustomForms = lazy(() => import("./pages/CustomForms.jsx"));
+const DentalCare = lazy(() => import("./pages/DentalCare.jsx"));
 const Appraisals = lazy(() => import("./pages/Appraisals.jsx"));
 const StaffMeals = lazy(() => import("./pages/StaffMeals.jsx"));
 const IvfCare = lazy(() => import("./pages/IvfCare.jsx"));
@@ -480,6 +481,7 @@ function App() {
             <Route path="/custom-forms" element={<ProtectedRoute><Layout><CustomForms /></Layout></ProtectedRoute>} />
             <Route path="/custom-forms/:mode/:id" element={<ProtectedRoute><Layout><CustomForms /></Layout></ProtectedRoute>} />
             <Route path="/custom-forms/:mode/:id/:patientId" element={<ProtectedRoute><Layout><CustomForms /></Layout></ProtectedRoute>} />
+            <Route path="/dental" element={<ProtectedRoute><Layout><DentalCare /></Layout></ProtectedRoute>} />
             <Route path="/appraisals" element={<ProtectedRoute><Layout><Appraisals /></Layout></ProtectedRoute>} />
             <Route path="/staff-meals" element={<ProtectedRoute><Layout><StaffMeals /></Layout></ProtectedRoute>} />
             <Route path="/ivf" element={<ProtectedRoute><Layout><IvfCare /></Layout></ProtectedRoute>} />
