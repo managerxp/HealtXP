@@ -437,6 +437,8 @@ const PurchaseAnalytics = lazy(() => import("./pages/PurchaseAnalytics.jsx"));
 const AssetDepreciation = lazy(() => import("./pages/AssetDepreciation.jsx"));
 const PurchaseSettings = lazy(() => import("./pages/PurchaseSettings.jsx"));
 const CustomForms = lazy(() => import("./pages/CustomForms.jsx"));
+const Optical = lazy(() => import("./pages/Optical.jsx"));
+const Ayurveda = lazy(() => import("./pages/Ayurveda.jsx"));
 const VideoVisits = lazy(() => import("./pages/VideoVisits.jsx"));
 const ReferralTracker = lazy(() => import("./pages/ReferralTracker.jsx"));
 const NursingStation = lazy(() => import("./pages/NursingStation.jsx"));
@@ -475,6 +477,8 @@ function App() {
             <Route path="/custom-forms" element={<ProtectedRoute><Layout><CustomForms /></Layout></ProtectedRoute>} />
             <Route path="/custom-forms/:mode/:id" element={<ProtectedRoute><Layout><CustomForms /></Layout></ProtectedRoute>} />
             <Route path="/custom-forms/:mode/:id/:patientId" element={<ProtectedRoute><Layout><CustomForms /></Layout></ProtectedRoute>} />
+            <Route path="/optical" element={<ProtectedRoute><Layout><Optical /></Layout></ProtectedRoute>} />
+            <Route path="/ayurveda" element={<ProtectedRoute><Layout><Ayurveda /></Layout></ProtectedRoute>} />
             <Route path="/video-visits" element={<ProtectedRoute><Layout><VideoVisits /></Layout></ProtectedRoute>} />
             <Route path="/referral-tracker" element={<ProtectedRoute><Layout><ReferralTracker /></Layout></ProtectedRoute>} />
             <Route path="/referral-tracker/:id" element={<ProtectedRoute><Layout><ReferralTracker /></Layout></ProtectedRoute>} />

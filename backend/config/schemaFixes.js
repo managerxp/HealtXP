@@ -155,6 +155,15 @@ const STATEMENTS = [
   table('abdm_consents', 'abdm_consent_id', "consent_id VARCHAR(80) NOT NULL, status VARCHAR(20), patient_address VARCHAR(100), detail JSONB"),
   'CREATE UNIQUE INDEX IF NOT EXISTS abdm_consents_cid ON abdm_consents (consent_id)',
   table('abdm_transfers', 'transfer_id', "transaction_id VARCHAR(80), consent_id VARCHAR(80), status VARCHAR(20), detail JSONB"),
+  // optical shop
+  table('optical_prescriptions', 'rx_id', 'patient_id INTEGER NOT NULL, rx JSONB NOT NULL, issued_on DATE DEFAULT CURRENT_DATE, issued_by INTEGER'),
+  table('optical_frames', 'frame_id', 'sku VARCHAR(40) NOT NULL, brand VARCHAR(60) NOT NULL, model VARCHAR(60), colour VARCHAR(40), price NUMERIC(10,2) DEFAULT 0, qty INTEGER DEFAULT 0'),
+  'CREATE UNIQUE INDEX IF NOT EXISTS optical_frames_sku ON optical_frames (hospital_id, sku)',
+  table('optical_orders', 'order_id', "patient_id INTEGER NOT NULL, prescription_id INTEGER, frame_id INTEGER, lens_type VARCHAR(80) NOT NULL, frame_price NUMERIC(10,2) DEFAULT 0, lens_price NUMERIC(10,2) DEFAULT 0, advance NUMERIC(10,2) DEFAULT 0, paid_later NUMERIC(10,2) DEFAULT 0, status VARCHAR(12) DEFAULT 'ordered', ready_at TIMESTAMPTZ, delivered_at TIMESTAMPTZ, created_by INTEGER"),
+  // ayurveda pharmacy
+  table('ayur_formulations', 'formulation_id', "name VARCHAR(120) NOT NULL, kind VARCHAR(20) DEFAULT 'other', source VARCHAR(120), ingredients JSONB NOT NULL, base_output NUMERIC, output_unit VARCHAR(12), instructions TEXT"),
+  table('ayur_herbs', 'herb_id', "name VARCHAR(80) NOT NULL, unit VARCHAR(8) DEFAULT 'g', qty NUMERIC(12,3) DEFAULT 0, reorder_level NUMERIC(12,3) DEFAULT 0"),
+  table('ayur_batches', 'batch_id', "formulation_id INTEGER NOT NULL, batch_no VARCHAR(30) NOT NULL, times NUMERIC NOT NULL, used JSONB, status VARCHAR(10) DEFAULT 'prepared', qc JSONB, output_qty NUMERIC, prepared_by INTEGER, qc_by INTEGER, qc_at TIMESTAMPTZ"),
   // video visits and refill requests
   table('video_visits', 'visit_id', "patient_id INTEGER NOT NULL, doctor_id INTEGER NOT NULL, scheduled_at TIMESTAMPTZ NOT NULL, status VARCHAR(12) DEFAULT 'scheduled', reason VARCHAR(300), room VARCHAR(80) NOT NULL, consent_at TIMESTAMPTZ, patient_joined_at TIMESTAMPTZ, doctor_joined_at TIMESTAMPTZ, created_by INTEGER"),
   table('refill_requests', 'request_id', "patient_id INTEGER NOT NULL, prescription_id VARCHAR(50) NOT NULL, note VARCHAR(500), status VARCHAR(10) DEFAULT 'pending', reason VARCHAR(300), new_prescription_id VARCHAR(50), decided_by INTEGER, decided_at TIMESTAMPTZ"),

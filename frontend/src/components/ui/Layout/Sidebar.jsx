@@ -89,6 +89,8 @@ export default function HospitalWorkspace({ children }) {
         { tab_code: "8.15", path: "/referral-tracker", label: "Referral Tracker" },
         { tab_code: "8.16", path: "/custom-forms", label: "Custom Forms" },
         { tab_code: "8.17", path: "/video-visits", label: "Video Visits" },
+        { tab_code: "8.18", path: "/optical", label: "Optical Shop" },
+        { tab_code: "8.19", path: "/ayurveda", label: "Ayurveda Pharmacy" },
       ],
     },
     {
