@@ -433,6 +433,7 @@ const BranchOverview = lazy(() => import("./pages/BranchOverview.jsx"));
 const PatientPortalLink = lazy(() => import("./pages/PatientPortalLink.jsx"));
 const WaitingRoomDisplay = lazy(() => import("./pages/WaitingRoomDisplay.jsx"));
 const WaitingRoomControl = lazy(() => import("./modules/OPD/WaitingRoomControl.jsx"));
+const DiabetesCare = lazy(() => import("./pages/DiabetesCare.jsx"));
 const TdsForm16 = lazy(() => import("./pages/TdsForm16.jsx"));
 const GoLive = lazy(() => import("./pages/GoLive.jsx"));
 const SafetyRegisters = lazy(() => import("./pages/SafetyRegisters.jsx"));
@@ -455,6 +456,8 @@ function App() {
             <Route path="/pay/:token" element={<PayOnline />} />
             <Route path="/patient-portal" element={<PatientPortal />} />
             <Route path="/privacy" element={<PrivacyNotice />} />
+            <Route path="/diabetes" element={<ProtectedRoute><Layout><DiabetesCare /></Layout></ProtectedRoute>} />
+            <Route path="/diabetes/:patientId" element={<ProtectedRoute><Layout><DiabetesCare /></Layout></ProtectedRoute>} />
             <Route path="/tds" element={<ProtectedRoute><Layout><TdsForm16 /></Layout></ProtectedRoute>} />
             <Route path="/go-live" element={<ProtectedRoute><Layout><GoLive /></Layout></ProtectedRoute>} />
             <Route path="/safety-registers" element={<ProtectedRoute><Layout><SafetyRegisters /></Layout></ProtectedRoute>} />
