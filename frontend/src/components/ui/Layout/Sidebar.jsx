@@ -96,6 +96,7 @@ export default function HospitalWorkspace({ children }) {
         { tab_code: "8.22", path: "/appraisals", label: "Appraisals" },
         { tab_code: "8.23", path: "/dental", label: "Dental" },
         { tab_code: "8.24", path: "/fhir-keys", label: "Connect other systems" },
+        { tab_code: "8.25", path: "/hl7", label: "HL7 messages" },
       ],
     },
     {

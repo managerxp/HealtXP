@@ -164,6 +164,13 @@ const STATEMENTS = [
   // FHIR API access keys (only a hash of the key is kept)
   table('fhir_keys', 'key_id', 'name VARCHAR(80) NOT NULL, key_hash VARCHAR(64) NOT NULL, key_hint VARCHAR(8), revoked_at TIMESTAMPTZ, last_used_at TIMESTAMPTZ'),
   'CREATE UNIQUE INDEX IF NOT EXISTS fhir_keys_hash ON fhir_keys (key_hash)',
+  // HL7 v2: our facility name, where to send, what was sent, and a log
+  table('hl7_settings', 'settings_id', 'facility VARCHAR(40), out_host VARCHAR(120), out_port INTEGER, enabled_at TIMESTAMPTZ'),
+  'CREATE UNIQUE INDEX IF NOT EXISTS hl7_settings_h ON hl7_settings (hospital_id)',
+  'CREATE UNIQUE INDEX IF NOT EXISTS hl7_settings_facility ON hl7_settings (facility) WHERE facility IS NOT NULL',
+  table('hl7_sent', 'sent_id', 'kind VARCHAR(4) NOT NULL, entity_id VARCHAR(40) NOT NULL'),
+  'CREATE UNIQUE INDEX IF NOT EXISTS hl7_sent_once ON hl7_sent (hospital_id, kind, entity_id)',
+  table('hl7_log', 'log_id', 'direction VARCHAR(3) NOT NULL, message_type VARCHAR(12), control_id VARCHAR(40), status VARCHAR(10), detail TEXT'),
   // appraisals
   table('appraisal_cycles', 'cycle_id', "name VARCHAR(80) NOT NULL, period_start DATE NOT NULL, period_end DATE NOT NULL, criteria JSONB NOT NULL, status VARCHAR(8) DEFAULT 'open'"),
   table('appraisals', 'appraisal_id', "cycle_id INTEGER NOT NULL, employee_id INTEGER NOT NULL, reviewer_id INTEGER NOT NULL, status VARCHAR(10) DEFAULT 'assigned', goals JSONB DEFAULT '[]', self_ratings JSONB, self_comment TEXT, mgr_ratings JSONB, mgr_comment TEXT, score NUMERIC(3,2), grade VARCHAR(30), submitted_at TIMESTAMPTZ, reviewed_at TIMESTAMPTZ, finalized_at TIMESTAMPTZ, acknowledged_at TIMESTAMPTZ, employee_reply TEXT"),

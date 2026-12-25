@@ -142,6 +142,8 @@ import addressSearchRouter from "./routes/addressSearch.js";
 import abdmRouter, { shareRouter as abdmShareRouter } from "./routes/abdm.js";
 import { dataCallbacks as abdmDataCallbacks } from "./routes/abdmData.js";
 import fhirApi, { keysRouter as fhirKeysRouter } from "./routes/fhirApi.js";
+import hl7Router from "./routes/hl7.js";
+import { startListener as startHl7Listener, startSync as startHl7Sync } from "./services/hl7.js";
 import { hipCallbacks as abdmHipCallbacks, hipStaff as abdmHipStaff } from "./routes/abdmHip.js";
 import { hiuCallbacks as abdmHiuCallbacks, hiuStaff as abdmHiuStaff } from "./routes/abdmHiu.js";
 import HospitalInfoRouter from "./routes/common/Hospitalinfo.Routes.js";
@@ -335,6 +337,7 @@ app.use("/api/appraisals", appraisalsRouter);
 app.use("/api/dental", dentalRouter);
 app.use("/api/clinic-summary", clinicSummaryRouter);
 app.use("/api/fhir-keys", fhirKeysRouter);
+app.use("/api/hl7", hl7Router);
 app.use("/api/ayurveda", ayurvedaRouter);
 app.use("/api/public-queue", publicQueueRouter);
 app.use("/api/privacy", privacyRoutes);
@@ -821,6 +824,8 @@ app.use((err, req, res, next) => {
 // Start server
 app.listen(PORT, () => {
   console.log(`✅ Server is running on port ${PORT}`);
+  if (process.env.HL7_PORT) startHl7Listener(Number(process.env.HL7_PORT)); // HL7 lab results in; off unless a port is set
+  startHl7Sync(); // HL7 patients, admissions and lab orders out, to hospitals that set an address
   startNightlyBackups();
   console.log("✅ Allowed Origins:", allowedOrigins);
 
