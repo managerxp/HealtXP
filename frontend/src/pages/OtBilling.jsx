@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { Fragment, useCallback, useEffect, useState } from "react";
 import { call, btn, primary, field, h2, th, td, tableWrap, fmt, inr, Label, Msg, Empty, Chip, useDo } from "./otKit.jsx";
 
 // OT billing reconciliation: each finished case, what it should cost (theatre hours + equipment), and whether it has been billed.
@@ -38,9 +38,9 @@ export default function OtBilling() {
         <div><Label htmlFor="rb-t">To</Label><input id="rb-t" type="date" style={field} value={f.to} onChange={(e) => setF({ ...f, to: e.target.value })} /></div></div>
       {d?.totals && <p style={{ margin: "12px 0" }}>Still to bill: <b>{inr(d.totals.not_billed)}</b> · Billed: <b>{inr(d.totals.billed)}</b></p>}
       {!d ? <Empty>Loading…</Empty> : !d.data?.length ? <Empty>No finished operations in this period.</Empty> : <div style={tableWrap}><table style={{ borderCollapse: "collapse", width: "100%" }}><thead><tr>{["Finished", "Patient", "Operation", "Should bill", "Billed", "Status", ""].map((x) => <th key={x} style={th}>{x}</th>)}</tr></thead><tbody>
-        {d.data.map((r) => <>
-          <tr key={r.case_id}><td style={td}>{fmt(r.ended_at)}</td><td style={td}><b>{r.patient_name}</b><br />{r.umr_no}</td><td style={td}>{r.procedure_name}<br />{r.theatre_name}</td><td style={td}>{inr(r.should_bill)}</td><td style={td}>{r.invoice_number ? `${r.invoice_number} · ${inr(r.billed)}${r.is_paid ? " (paid)" : ""}` : ""}</td><td style={td}><Chip tone={TONE[r.state]}>{r.state}</Chip></td><td style={td}><button style={btn} onClick={() => setOpen(open === r.case_id ? null : r.case_id)}>{open === r.case_id ? "Close" : "Details"}</button></td></tr>
-          {open === r.case_id && <tr key={`${r.case_id}d`}><td colSpan={7} style={td}><Case c={r} equipment={eq} reload={load} /></td></tr>}</>)}</tbody></table></div>}
+        {d.data.map((r) => <Fragment key={r.case_id}>
+          <tr><td style={td}>{fmt(r.ended_at)}</td><td style={td}><b>{r.patient_name}</b><br />{r.umr_no}</td><td style={td}>{r.procedure_name}<br />{r.theatre_name}</td><td style={td}>{inr(r.should_bill)}</td><td style={td}>{r.invoice_number ? `${r.invoice_number} · ${inr(r.billed)}${r.is_paid ? " (paid)" : ""}` : ""}</td><td style={td}><Chip tone={TONE[r.state]}>{r.state}</Chip></td><td style={td}><button style={btn} onClick={() => setOpen(open === r.case_id ? null : r.case_id)}>{open === r.case_id ? "Close" : "Details"}</button></td></tr>
+          {open === r.case_id && <tr><td colSpan={7} style={td}><Case c={r} equipment={eq} reload={load} /></td></tr>}</Fragment>)}</tbody></table></div>}
     </div>
   );
 }
