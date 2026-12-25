@@ -161,6 +161,9 @@ const STATEMENTS = [
   table('dental_plan_items', 'item_id', "patient_id INTEGER NOT NULL, tooth INTEGER, procedure VARCHAR(40) NOT NULL, cost NUMERIC(10,2) DEFAULT 0, invoice_id INTEGER, status VARCHAR(10) DEFAULT 'planned', note VARCHAR(200), done_on DATE, visit_id INTEGER, created_by INTEGER"),
   ...columns('dental_plan_items', ['invoice_id INTEGER']), // added after first release: existing clinics need the alter
   table('dental_visits', 'visit_id', 'patient_id INTEGER NOT NULL, visit_date DATE NOT NULL, complaint VARCHAR(300), findings TEXT, procedure_notes TEXT, next_visit_on DATE, created_by INTEGER'),
+  // FHIR API access keys (only a hash of the key is kept)
+  table('fhir_keys', 'key_id', 'name VARCHAR(80) NOT NULL, key_hash VARCHAR(64) NOT NULL, key_hint VARCHAR(8), revoked_at TIMESTAMPTZ, last_used_at TIMESTAMPTZ'),
+  'CREATE UNIQUE INDEX IF NOT EXISTS fhir_keys_hash ON fhir_keys (key_hash)',
   // appraisals
   table('appraisal_cycles', 'cycle_id', "name VARCHAR(80) NOT NULL, period_start DATE NOT NULL, period_end DATE NOT NULL, criteria JSONB NOT NULL, status VARCHAR(8) DEFAULT 'open'"),
   table('appraisals', 'appraisal_id', "cycle_id INTEGER NOT NULL, employee_id INTEGER NOT NULL, reviewer_id INTEGER NOT NULL, status VARCHAR(10) DEFAULT 'assigned', goals JSONB DEFAULT '[]', self_ratings JSONB, self_comment TEXT, mgr_ratings JSONB, mgr_comment TEXT, score NUMERIC(3,2), grade VARCHAR(30), submitted_at TIMESTAMPTZ, reviewed_at TIMESTAMPTZ, finalized_at TIMESTAMPTZ, acknowledged_at TIMESTAMPTZ, employee_reply TEXT"),

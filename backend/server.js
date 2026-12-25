@@ -141,6 +141,7 @@ import CountryCurrencyRouter from "./routes/common/CountyCurrency.Routes.js";
 import addressSearchRouter from "./routes/addressSearch.js";
 import abdmRouter, { shareRouter as abdmShareRouter } from "./routes/abdm.js";
 import { dataCallbacks as abdmDataCallbacks } from "./routes/abdmData.js";
+import fhirApi, { keysRouter as fhirKeysRouter } from "./routes/fhirApi.js";
 import { hipCallbacks as abdmHipCallbacks, hipStaff as abdmHipStaff } from "./routes/abdmHip.js";
 import { hiuCallbacks as abdmHiuCallbacks, hiuStaff as abdmHiuStaff } from "./routes/abdmHiu.js";
 import HospitalInfoRouter from "./routes/common/Hospitalinfo.Routes.js";
@@ -284,6 +285,7 @@ app.use(
 app.use(abdmShareRouter);
 app.use(abdmHipCallbacks);
 app.use(abdmHiuCallbacks); // ABDM M3 callbacks and the records push, no login
+app.use("/fhir", fhirApi); // read-only FHIR API, its own access keys, no login
 app.use(abdmDataCallbacks); // ABDM M2 callbacks, no login // ABDM posts the scanned profile here, no login
 app.use("/api/whatsapp/webhook", whatsappInboundRouter); // before the JSON parser: the signature needs the raw body
 app.use("/api/pay", onlinePayPublic); // pay-by-link page and the Razorpay webhook, no login (the link token is the key)
@@ -332,6 +334,7 @@ app.use("/api/staff-meals", staffMealsRouter);
 app.use("/api/appraisals", appraisalsRouter);
 app.use("/api/dental", dentalRouter);
 app.use("/api/clinic-summary", clinicSummaryRouter);
+app.use("/api/fhir-keys", fhirKeysRouter);
 app.use("/api/ayurveda", ayurvedaRouter);
 app.use("/api/public-queue", publicQueueRouter);
 app.use("/api/privacy", privacyRoutes);

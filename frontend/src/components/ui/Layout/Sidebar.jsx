@@ -95,6 +95,7 @@ export default function HospitalWorkspace({ children }) {
         { tab_code: "8.21", path: "/staff-meals", label: "Staff Meals" },
         { tab_code: "8.22", path: "/appraisals", label: "Appraisals" },
         { tab_code: "8.23", path: "/dental", label: "Dental" },
+        { tab_code: "8.24", path: "/fhir-keys", label: "Connect other systems" },
       ],
     },
     {

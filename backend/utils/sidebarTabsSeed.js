@@ -65,6 +65,7 @@ export const SIDEBAR_TABS = [
   { name: "OPD - Staff Meals", code: "8.21", route: "/staff-meals", section_code: "OPD" },
   { name: "OPD - Appraisals", code: "8.22", route: "/appraisals", section_code: "OPD" },
   { name: "OPD - Dental", code: "8.23", route: "/dental", section_code: "OPD" },
+  { name: "OPD - Connect other systems", code: "8.24", route: "/fhir-keys", section_code: "OPD" },
 
   // IPD
   { name: "IPD", code: "9", route: "/ipd/dashboard", section_code: "IPD" },
