@@ -471,7 +471,7 @@ const LabResultEntryPage = () => {
                                               </Flex>
                                               <Progress value={(parseFloat(currentValue) / parseFloat(applicableRange.range.max)) * 100} colorScheme={rangeColor} size="xs" borderRadius="full" bg="#EFEFEF" />
                                               <Text fontSize="13px" color={flatColors.color} mt="4px">
-                                                {resultData[param.name]?.result === 'abnormal' ? '⚠️ Outside normal range' : resultData[param.name]?.result === 'normal' ? '✓ Within normal range' : ''}
+                                                {resultData[param.name]?.result === 'abnormal' ? (parseFloat(currentValue) > parseFloat(applicableRange.range.max) ? '⚠️ High: above normal range' : '⚠️ Low: below normal range') : resultData[param.name]?.result === 'normal' ? '✓ Within normal range' : ''}
                                               </Text>
                                             </Box>
                                           )}

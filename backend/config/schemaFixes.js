@@ -155,6 +155,11 @@ const STATEMENTS = [
   table('abdm_consents', 'abdm_consent_id', "consent_id VARCHAR(80) NOT NULL, status VARCHAR(20), patient_address VARCHAR(100), detail JSONB"),
   'CREATE UNIQUE INDEX IF NOT EXISTS abdm_consents_cid ON abdm_consents (consent_id)',
   table('abdm_transfers', 'transfer_id', "transaction_id VARCHAR(80), consent_id VARCHAR(80), status VARCHAR(20), detail JSONB"),
+  // lab flags: critical limits and critical-value alerts
+  table('lab_critical_limits', 'limit_id', 'name VARCHAR(100) NOT NULL, low NUMERIC, high NUMERIC, unit VARCHAR(20)'),
+  'CREATE UNIQUE INDEX IF NOT EXISTS lab_critical_limits_name ON lab_critical_limits (hospital_id, lower(name))',
+  table('lab_critical_alerts', 'alert_id', 'result_id INTEGER NOT NULL, patient_id INTEGER NOT NULL, test_name VARCHAR(255), param VARCHAR(100) NOT NULL, value VARCHAR(40), direction VARCHAR(5), unit VARCHAR(20), acknowledged_at TIMESTAMPTZ, acknowledged_by VARCHAR(120), informed_to VARCHAR(120), note VARCHAR(300)'),
+  'CREATE UNIQUE INDEX IF NOT EXISTS lab_critical_alerts_once ON lab_critical_alerts (result_id, param)',
   // paediatrics: growth, vaccines, newborn unit
   table('paeds_records', 'record_id', "patient_id INTEGER NOT NULL, kind VARCHAR(20) NOT NULL, recorded_at TIMESTAMPTZ NOT NULL, details JSONB DEFAULT '{}', notes TEXT, recorded_by INTEGER, recorded_by_name VARCHAR(120)"),
   'CREATE INDEX IF NOT EXISTS paeds_records_idx ON paeds_records (hospital_id, patient_id, kind, recorded_at DESC)',

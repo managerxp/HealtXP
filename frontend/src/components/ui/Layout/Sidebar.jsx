@@ -153,6 +153,7 @@ export default function HospitalWorkspace({ children }) {
         },
         { tab_code: "18.6", path: "/lab-reports", label: "Reports" },
         { tab_code: "18.11", path: "/radiology", label: "Radiology" },
+        { tab_code: "18.12", path: "/lab-alerts", label: "Lab Alerts" },
       ],
     },
     {
