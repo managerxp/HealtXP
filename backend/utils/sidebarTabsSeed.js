@@ -31,6 +31,7 @@ export const SIDEBAR_SECTIONS = [
   { section_name: "Feedback", section_code: "FEEDBACK", display_order: 29 },
   { section_name: "Doctor Shifts", section_code: "DOCTOR_SHIFTS", display_order: 30 },
   { section_name: "Finance & Accounting", section_code: "FINANCE", display_order: 31 },
+  { section_name: "Surgery & OT", section_code: "SURGERY", display_order: 32 },
 ];
 
 // Complete sidebar tabs aligned with frontend/src/components/ui/Layout/Sidebar.jsx
@@ -79,6 +80,15 @@ export const SIDEBAR_TABS = [
   { name: "CSSD - Issue to Wards", code: "25.7", route: "/cssd-issue", section_code: "CSSD" },
   { name: "CSSD - Recalls & Audit", code: "25.8", route: "/cssd-audit", section_code: "CSSD" },
   { name: "CSSD - Instruments & Sterilizers", code: "25.9", route: "/cssd-masters", section_code: "CSSD" },
+
+  // Surgery & OT
+  { name: "Surgery & OT", code: "41", route: "/ot-dashboard", section_code: "SURGERY" },
+  { name: "Surgery - OT Dashboard", code: "41.1", route: "/ot-dashboard", section_code: "SURGERY" },
+  { name: "Surgery - Orders", code: "41.2", route: "/surgery-orders", section_code: "SURGERY" },
+  { name: "Surgery - Theatre Diary", code: "41.3", route: "/ot", section_code: "SURGERY" },
+  { name: "Surgery - Recovery", code: "41.4", route: "/ot-recovery", section_code: "SURGERY" },
+  { name: "Surgery - OT Rates & Equipment", code: "41.5", route: "/ot-resources", section_code: "SURGERY" },
+  { name: "Surgery - OT Billing", code: "41.6", route: "/ot-billing", section_code: "SURGERY" },
 
   // IPD
   { name: "IPD", code: "9", route: "/ipd/dashboard", section_code: "IPD" },

@@ -115,6 +115,19 @@ export default function HospitalWorkspace({ children }) {
         { tab_code: "9.9", path: "/ot", label: "Operation Theatre" },
       ],
     },
+    {
+      tab_code: "41",
+      label: "Surgery & OT",
+      section: "care",
+      children: [
+        { tab_code: "41.1", path: "/ot-dashboard", label: "OT Dashboard & Analytics" },
+        { tab_code: "41.2", path: "/surgery-orders", label: "Surgery Orders" },
+        { tab_code: "41.3", path: "/ot", label: "Theatre Diary & Operation Note" },
+        { tab_code: "41.4", path: "/ot-recovery", label: "Post-Operative Recovery" },
+        { tab_code: "41.5", path: "/ot-resources", label: "OT Rates & Equipment" },
+        { tab_code: "41.6", path: "/ot-billing", label: "OT Billing Reconciliation" },
+      ],
+    },
     // {
     //   tab_code: "20",
     //   label: "EMR",

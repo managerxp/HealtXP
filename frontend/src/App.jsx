@@ -464,6 +464,11 @@ const CounterQr = lazy(() => import("./pages/CounterQr.jsx"));
 const RadiologyAlerts = lazy(() => import("./pages/RadiologyAlerts.jsx"));
 const Radiology = lazy(() => import("./pages/Radiology.jsx"));
 const OperationTheatre = lazy(() => import("./pages/OperationTheatre.jsx"));
+const SurgeryOrders = lazy(() => import("./pages/SurgeryOrders.jsx"));
+const OtRecovery = lazy(() => import("./pages/OtRecovery.jsx"));
+const OtResources = lazy(() => import("./pages/OtResources.jsx"));
+const OtBilling = lazy(() => import("./pages/OtBilling.jsx"));
+const OtDashboard = lazy(() => import("./pages/OtDashboard.jsx"));
 
 function App() {
   return (
@@ -520,6 +525,11 @@ function App() {
             <Route path="/waiting-room" element={<WaitingRoomDisplay />} />
             <Route path="/queue/:visitId" element={<QueueStatus />} />
             <Route path="/ot" element={<ProtectedRoute><Layout><OperationTheatre /></Layout></ProtectedRoute>} />
+            <Route path="/surgery-orders" element={<ProtectedRoute><Layout><SurgeryOrders /></Layout></ProtectedRoute>} />
+            <Route path="/ot-recovery" element={<ProtectedRoute><Layout><OtRecovery /></Layout></ProtectedRoute>} />
+            <Route path="/ot-resources" element={<ProtectedRoute><Layout><OtResources /></Layout></ProtectedRoute>} />
+            <Route path="/ot-billing" element={<ProtectedRoute><Layout><OtBilling /></Layout></ProtectedRoute>} />
+            <Route path="/ot-dashboard" element={<ProtectedRoute><Layout><OtDashboard /></Layout></ProtectedRoute>} />
             <Route path="/radiology-alerts" element={<ProtectedRoute><Layout><RadiologyAlerts /></Layout></ProtectedRoute>} />
             <Route path="/radiology" element={<ProtectedRoute><Layout><Radiology /></Layout></ProtectedRoute>} />
             <Route path="/counter-qr" element={<ProtectedRoute><Layout><CounterQr /></Layout></ProtectedRoute>} />

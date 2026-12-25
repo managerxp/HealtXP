@@ -27,7 +27,7 @@ const EDITABLE = ["theatre_id", "scheduled_start", "scheduled_end", "procedure_n
   "findings", "procedure_done", "blood_loss_ml", "complications", "postop_instructions", "swab_count_ok", "instrument_count_ok"];
 const JSONS = new Set(["preop"]);
 
-async function clash(c, id) {
+export async function clash(c, id) {
   if (!c.scheduled_start || !c.scheduled_end || new Date(c.scheduled_end) <= new Date(c.scheduled_start)) return "End time must be after the start time";
   const { rows } = await pool.query(
     `SELECT (theatre_id = $3) AS theatre, (surgeon_id = $4) AS surgeon FROM ot_cases

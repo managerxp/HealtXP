@@ -15,3 +15,7 @@ The module already existed (receipt, inspection and packing, sterilization cycle
 | OT | Rental pricing, equipment management, post-operative recovery, billing reconciliation, OT dashboard and analytics | Not built. Theatre list only. The biomedical equipment module is not linked to OT |
 | Patient portal | Book an appointment, vitals and charts, radiology and DICOM, billing, profile and settings | Lab reports, appointments (list only), video visits, prescriptions, discharge summaries, my data |
 | Look and feel | Top menu bar with a panel under each item, F2 menu key, underlined shortcut letters | Left menu |
+
+## Surgery and OT: built (branch surgery-ot)
+Surgery orders with a worked-out status, anaesthesia fitness (ASA, airway, decision), pre-surgery vitals, printable consent, booking into the theatre diary (blocked until fit, except emergencies), recovery room with Aldrete scoring, OT rates and equipment with service dates, billing reconciliation with invoice creation, and an OT dashboard with analytics.
+Not built: a separate screen for intra-operative notes (the existing Theatre Diary page already holds the checklists, operation note and implants).

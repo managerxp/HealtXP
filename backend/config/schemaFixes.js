@@ -136,6 +136,17 @@ const STATEMENTS = [
   `INSERT INTO tab_master (hospital_id, section_id, tab_name, tab_code, tab_routes, is_active)
    SELECT (SELECT MIN(hospital_id) FROM hospital_info), (SELECT section_id FROM sidebar_sections WHERE section_code = 'IPD'), 'IPD - Operation Theatre', '9.9', '/ot', TRUE
     WHERE EXISTS (SELECT 1 FROM tab_master) AND EXISTS (SELECT 1 FROM hospital_info) ON CONFLICT (tab_code) DO NOTHING`,
+  // surgery orders, pre-anaesthetic fitness, pre-surgery vitals, recovery, OT equipment and theatre rates
+  table('surgery_orders', 'order_id', "patient_id INTEGER NOT NULL REFERENCES patients(patient_id) ON DELETE CASCADE, procedure_name VARCHAR(250) NOT NULL, diagnosis TEXT, site_side VARCHAR(50), priority VARCHAR(12) DEFAULT 'Elective', planned_date DATE, est_duration_min INTEGER, needs TEXT, notes TEXT, consent_risks TEXT, case_id INTEGER, cancelled_at TIMESTAMPTZ, cancel_reason TEXT, ordered_by INTEGER"),
+  table('anaesthesia_fitness', 'fitness_id', "order_id INTEGER NOT NULL REFERENCES surgery_orders(order_id) ON DELETE CASCADE, asa_grade INTEGER NOT NULL, mallampati INTEGER, comorbidities TEXT, medications TEXT, fasting_from TIMESTAMPTZ, decision VARCHAR(25) NOT NULL, conditions TEXT, assessed_by INTEGER, assessed_at TIMESTAMPTZ DEFAULT NOW()"),
+  'CREATE UNIQUE INDEX IF NOT EXISTS anaesthesia_fitness_once ON anaesthesia_fitness (order_id)',
+  table('surgery_vitals', 'vital_id', 'order_id INTEGER NOT NULL REFERENCES surgery_orders(order_id) ON DELETE CASCADE, bp_sys INTEGER, bp_dia INTEGER, pulse INTEGER, spo2 NUMERIC(4,1), temp NUMERIC(4,1), weight NUMERIC(5,1), resp_rate INTEGER, notes TEXT, recorded_by INTEGER'),
+  ...columns('ot_theatres', ['rate_per_hour NUMERIC(10,2) DEFAULT 0']),
+  ...columns('ot_cases', ['invoice_id INTEGER']),
+  table('ot_equipment', 'equipment_id', "name VARCHAR(150) NOT NULL, category VARCHAR(80), theatre_id INTEGER, status VARCHAR(15) DEFAULT 'Available', rate_per_hour NUMERIC(10,2) DEFAULT 0, last_service DATE, next_service DATE"),
+  table('ot_equipment_use', 'use_id', 'case_id INTEGER NOT NULL REFERENCES ot_cases(case_id) ON DELETE CASCADE, equipment_id INTEGER NOT NULL REFERENCES ot_equipment(equipment_id), hours NUMERIC(5,2) NOT NULL, rate NUMERIC(10,2) NOT NULL DEFAULT 0'),
+  table('ot_recovery', 'recovery_id', "case_id INTEGER NOT NULL REFERENCES ot_cases(case_id) ON DELETE CASCADE, bay VARCHAR(20), arrived_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), scores JSONB NOT NULL DEFAULT '[]', discharged_at TIMESTAMPTZ, discharged_to VARCHAR(12), override_reason TEXT, notes TEXT, recorded_by INTEGER"),
+  'CREATE UNIQUE INDEX IF NOT EXISTS ot_recovery_once ON ot_recovery (case_id)',
   // payroll: statutory settings per clinic, per-employee flags and numbers, and the new pay lines
   table('payroll_settings', 'settings_id', 'pf_enabled BOOLEAN DEFAULT FALSE, pf_employee_pct NUMERIC(5,2) DEFAULT 12, pf_employer_pct NUMERIC(5,2) DEFAULT 12, pf_wage_ceiling NUMERIC(10,2) DEFAULT 15000, esi_enabled BOOLEAN DEFAULT FALSE, esi_employee_pct NUMERIC(5,2) DEFAULT 0.75, esi_employer_pct NUMERIC(5,2) DEFAULT 3.25, esi_wage_ceiling NUMERIC(10,2) DEFAULT 21000, pt_slabs JSONB DEFAULT \'[]\''),
   'CREATE UNIQUE INDEX IF NOT EXISTS payroll_settings_hospital ON payroll_settings (hospital_id)',
