@@ -183,6 +183,8 @@ import drugCheckRouter from "./routes/drugCheck.js";
 import { staff as onlinePayStaff, publicPay as onlinePayPublic } from "./routes/onlinePay.js";
 import { publicWaiting, staffWaiting } from "./routes/waitingRoom.js";
 import twoStepRouter from "./routes/twoStep.js";
+import backupsRouter from "./routes/backups.js";
+import { startNightlyBackups } from "./services/backup.js";
 import claimRouter from "./routes/Insurance_Management/ClaimManagement/Claim.Routes.js";
 import accountsRouter from "./routes/BillingModule/accounts.Routes.js";
 import dashboardRouter from "./routes/dashboard.Routes.js";
@@ -650,6 +652,7 @@ app.use("/api/preauth-approval", preAuthApprovalRouter);
 app.use("/api/preauth-enhancement", PreAuthEnhancementRouter);
 
 app.use("/api/claims", claimRouter);
+app.use("/api/backups", backupsRouter);
 app.use("/api/two-step", twoStepRouter);
 app.use("/api/public-waiting", publicWaiting);
 app.use("/api/waiting-room", staffWaiting);
@@ -764,6 +767,7 @@ app.use((err, req, res, next) => {
 // Start server
 app.listen(PORT, () => {
   console.log(`✅ Server is running on port ${PORT}`);
+  startNightlyBackups();
   console.log("✅ Allowed Origins:", allowedOrigins);
 
   cron.schedule("0 */6 * * *", () => {

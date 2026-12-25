@@ -43,3 +43,6 @@ Thumbs.db
 uploads/
 
 ocr-data/
+
+# database backups (contain every clinic's data)
+backups/

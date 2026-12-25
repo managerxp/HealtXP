@@ -1,5 +1,5 @@
 import { Menu, MenuButton, MenuItem, MenuList, useDisclosure } from "@chakra-ui/react";
-import { BookOpen, Building2, ChevronDown, CircleUserRound, Link2, LogOut, ShieldCheck, Zap } from "lucide-react";
+import { BookOpen, Building2, ChevronDown, CircleUserRound, DatabaseBackup, Link2, LogOut, ShieldCheck, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 import { API_ORIGIN } from "../../../utils/apiOrigin";
 import { useAuth } from "../../../context/AuthContext";
@@ -60,6 +60,11 @@ export default function WorkspaceAccountMenu({ compact = false }) {
         {isHospitalAdmin && (
           <MenuItem as={Link} to="/autopilot" borderRadius="10px" icon={<Zap size={16} />}>
             Autopilot
+          </MenuItem>
+        )}
+        {!user?.hospital_id && (
+          <MenuItem as={Link} to="/backups" borderRadius="10px" icon={<DatabaseBackup size={16} />}>
+            Backups
           </MenuItem>
         )}
         <MenuItem as={Link} to="/security" borderRadius="10px" icon={<ShieldCheck size={16} />}>
