@@ -155,6 +155,12 @@ const STATEMENTS = [
   table('abdm_consents', 'abdm_consent_id', "consent_id VARCHAR(80) NOT NULL, status VARCHAR(20), patient_address VARCHAR(100), detail JSONB"),
   'CREATE UNIQUE INDEX IF NOT EXISTS abdm_consents_cid ON abdm_consents (consent_id)',
   table('abdm_transfers', 'transfer_id', "transaction_id VARCHAR(80), consent_id VARCHAR(80), status VARCHAR(20), detail JSONB"),
+  // IVF
+  table('ivf_cycles', 'cycle_id', "patient_id INTEGER NOT NULL, cycle_type VARCHAR(20) NOT NULL, status VARCHAR(10) DEFAULT 'active', started_on DATE NOT NULL, partner_name VARCHAR(120), protocol VARCHAR(120), created_by INTEGER"),
+  table('ivf_events', 'event_id', "cycle_id INTEGER NOT NULL, kind VARCHAR(12) NOT NULL, details JSONB NOT NULL, recorded_by INTEGER, recorded_at TIMESTAMPTZ DEFAULT NOW()"),
+  table('ivf_embryos', 'embryo_id', "cycle_id INTEGER NOT NULL, patient_id INTEGER NOT NULL, label VARCHAR(30) NOT NULL, day INTEGER NOT NULL, grade VARCHAR(6), status VARCHAR(12) DEFAULT 'culture', tank VARCHAR(20), canister VARCHAR(20), straw VARCHAR(20), position VARCHAR(20), frozen_on DATE, thawed_on DATE, transferred_cycle_id INTEGER, transferred_on DATE"),
+  "CREATE UNIQUE INDEX IF NOT EXISTS ivf_embryo_slot ON ivf_embryos (hospital_id, tank, canister, straw, position) WHERE status = 'frozen'",
+  table('ivf_log', 'log_id', "cycle_id INTEGER NOT NULL, embryo_id INTEGER, action VARCHAR(12) NOT NULL, by_user INTEGER, by_name VARCHAR(120), witness_id INTEGER, witness_name VARCHAR(120), details JSONB, at TIMESTAMPTZ DEFAULT NOW()"),
   // optical shop
   table('optical_prescriptions', 'rx_id', 'patient_id INTEGER NOT NULL, rx JSONB NOT NULL, issued_on DATE DEFAULT CURRENT_DATE, issued_by INTEGER'),
   table('optical_frames', 'frame_id', 'sku VARCHAR(40) NOT NULL, brand VARCHAR(60) NOT NULL, model VARCHAR(60), colour VARCHAR(40), price NUMERIC(10,2) DEFAULT 0, qty INTEGER DEFAULT 0'),
