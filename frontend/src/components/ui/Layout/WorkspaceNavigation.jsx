@@ -36,6 +36,7 @@ import {
   Utensils,
   Wallet,
   Wrench,
+  ShieldCheck,
   X,
   MessageCircle,
 } from "lucide-react";
@@ -70,6 +71,7 @@ const moduleIcons = {
   "Print Customization": Printer,
   "Inventory Master": Boxes,
   Pharmacy: Pill,
+  CSSD: ShieldCheck,
   "Doctor Shifts": CalendarDays,
   "Blood Bank": Droplets,
   Emergency: Activity,

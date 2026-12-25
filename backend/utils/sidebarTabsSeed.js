@@ -68,6 +68,18 @@ export const SIDEBAR_TABS = [
   { name: "OPD - Connect other systems", code: "8.24", route: "/fhir-keys", section_code: "OPD" },
   { name: "OPD - HL7 messages", code: "8.25", route: "/hl7", section_code: "OPD" },
 
+  // CSSD (sterile supply)
+  { name: "CSSD", code: "25", route: "/cssd-dashboard", section_code: "CSSD" },
+  { name: "CSSD - Dashboard", code: "25.1", route: "/cssd-dashboard", section_code: "CSSD" },
+  { name: "CSSD - Collection", code: "25.2", route: "/cssd-collection", section_code: "CSSD" },
+  { name: "CSSD - Inspection & Packing", code: "25.3", route: "/cssd-inspection", section_code: "CSSD" },
+  { name: "CSSD - Sterilization", code: "25.4", route: "/cssd-sterilization", section_code: "CSSD" },
+  { name: "CSSD - Validation", code: "25.5", route: "/cssd-validation", section_code: "CSSD" },
+  { name: "CSSD - Sterile Stock", code: "25.6", route: "/cssd-storage", section_code: "CSSD" },
+  { name: "CSSD - Issue to Wards", code: "25.7", route: "/cssd-issue", section_code: "CSSD" },
+  { name: "CSSD - Recalls & Audit", code: "25.8", route: "/cssd-audit", section_code: "CSSD" },
+  { name: "CSSD - Instruments & Sterilizers", code: "25.9", route: "/cssd-masters", section_code: "CSSD" },
+
   // IPD
   { name: "IPD", code: "9", route: "/ipd/dashboard", section_code: "IPD" },
   { name: "IPD - Operation Theatre", code: "9.9", route: "/ot", section_code: "IPD" },

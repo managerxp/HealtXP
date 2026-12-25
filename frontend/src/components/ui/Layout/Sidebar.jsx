@@ -412,6 +412,23 @@ export default function HospitalWorkspace({ children }) {
     },
 
     {
+      tab_code: "25",
+      label: "CSSD",
+      section: "supply",
+      children: [
+        { tab_code: "25.1", path: "/cssd-dashboard", label: "Dashboard" },
+        { tab_code: "25.2", path: "/cssd-collection", label: "Collection" },
+        { tab_code: "25.3", path: "/cssd-inspection", label: "Inspection & Packing" },
+        { tab_code: "25.4", path: "/cssd-sterilization", label: "Sterilization" },
+        { tab_code: "25.5", path: "/cssd-validation", label: "Validation" },
+        { tab_code: "25.6", path: "/cssd-storage", label: "Sterile Stock" },
+        { tab_code: "25.7", path: "/cssd-issue", label: "Issue to Wards" },
+        { tab_code: "25.8", path: "/cssd-audit", label: "Recalls & Audit" },
+        { tab_code: "25.9", path: "/cssd-masters", label: "Instruments & Sterilizers" },
+      ],
+    },
+
+    {
       tab_code: "4",
       label: "HR",
       section: "staff",
