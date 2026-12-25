@@ -92,6 +92,7 @@ export default function HospitalWorkspace({ children }) {
         { tab_code: "8.18", path: "/optical", label: "Optical Shop" },
         { tab_code: "8.19", path: "/ayurveda", label: "Ayurveda Pharmacy" },
         { tab_code: "8.20", path: "/ivf", label: "IVF and Fertility" },
+        { tab_code: "8.21", path: "/staff-meals", label: "Staff Meals" },
       ],
     },
     {

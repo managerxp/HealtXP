@@ -155,6 +155,12 @@ const STATEMENTS = [
   table('abdm_consents', 'abdm_consent_id', "consent_id VARCHAR(80) NOT NULL, status VARCHAR(20), patient_address VARCHAR(100), detail JSONB"),
   'CREATE UNIQUE INDEX IF NOT EXISTS abdm_consents_cid ON abdm_consents (consent_id)',
   table('abdm_transfers', 'transfer_id', "transaction_id VARCHAR(80), consent_id VARCHAR(80), status VARCHAR(20), detail JSONB"),
+  // staff meals
+  table('staff_meal_settings', 'settings_id', "prices JSONB NOT NULL DEFAULT '{}', monthly_cap NUMERIC(10,2)"),
+  'CREATE UNIQUE INDEX IF NOT EXISTS staff_meal_settings_h ON staff_meal_settings (hospital_id)',
+  table('staff_meals', 'meal_id', 'employee_id INTEGER NOT NULL, meal_date DATE NOT NULL, meal_type VARCHAR(12) NOT NULL, unit_price NUMERIC(10,2) NOT NULL, waived BOOLEAN DEFAULT FALSE, recorded_by INTEGER'),
+  'CREATE UNIQUE INDEX IF NOT EXISTS staff_meals_once ON staff_meals (employee_id, meal_date, meal_type)',
+  ...columns('payroll', ['meal_deduction NUMERIC(12,2) DEFAULT 0']),
   // IVF
   table('ivf_cycles', 'cycle_id', "patient_id INTEGER NOT NULL, cycle_type VARCHAR(20) NOT NULL, status VARCHAR(10) DEFAULT 'active', started_on DATE NOT NULL, partner_name VARCHAR(120), protocol VARCHAR(120), created_by INTEGER"),
   table('ivf_events', 'event_id', "cycle_id INTEGER NOT NULL, kind VARCHAR(12) NOT NULL, details JSONB NOT NULL, recorded_by INTEGER, recorded_at TIMESTAMPTZ DEFAULT NOW()"),

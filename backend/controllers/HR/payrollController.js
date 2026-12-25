@@ -1,6 +1,7 @@
 import pool from "../../config/database.js";
 import { calcPay, DEFAULTS } from "../../services/payrollCalc.js";
 import { monthTds, fyStartYear } from "../../services/tds.js";
+import { summarize } from "../../utils/staffMeals.js";
 
 // ── Salary Structure ───────────────────────────────────────────────────────
 export const getSalaryStructure = async (req, res) => {
@@ -140,21 +141,26 @@ export const generatePayroll = async (req, res) => {
         p.tds = monthTds({ priorGross: Number(prior.g), priorTds: Number(prior.t), gross: p.gross_salary, month: Number(month) });
         p.net_salary = Math.max(0, Math.round((p.net_salary - p.tds) * 100) / 100);
       }
+      // staff meals eaten this month are taken from the pay (after any monthly limit)
+      const mealRows = (await client.query("SELECT employee_id, meal_type, unit_price, waived FROM staff_meals WHERE employee_id = $1 AND meal_date >= $2::date AND meal_date < ($2::date + INTERVAL '1 month')", [emp.employee_id, first])).rows;
+      const mealCap = (await client.query("SELECT monthly_cap FROM staff_meal_settings LIMIT 1")).rows[0]?.monthly_cap;
+      p.meal_deduction = summarize(mealRows, mealCap == null ? null : Number(mealCap))[0]?.deduction ?? 0;
+      p.net_salary = Math.max(0, Math.round((p.net_salary - p.meal_deduction) * 100) / 100);
       const row = await client.query(
         `INSERT INTO payroll
            (employee_id, month, year, basic, hra, allowances, deductions, gross_salary, net_salary, working_days, present_days, paid_days,
-            pf_wage, pf_employee, pf_employer, esi_employee, esi_employer, professional_tax, fee_share_base, fee_share_amount, tds, status)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,ROUND($11::numeric),$11::numeric,$12,$13,$14,$15,$16,$17,$18,$19,$20,'processed')
+            pf_wage, pf_employee, pf_employer, esi_employee, esi_employer, professional_tax, fee_share_base, fee_share_amount, tds, meal_deduction, status)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,ROUND($11::numeric),$11::numeric,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,'processed')
          ON CONFLICT (employee_id, month, year)
          -- never overwrite a 'paid' record
          DO UPDATE SET basic=$4, hra=$5, allowances=$6, deductions=$7, gross_salary=$8, net_salary=$9, working_days=$10, present_days=ROUND($11::numeric), paid_days=$11::numeric,
-                       pf_wage=$12, pf_employee=$13, pf_employer=$14, esi_employee=$15, esi_employer=$16, professional_tax=$17, fee_share_base=$18, fee_share_amount=$19, tds=$20,
+                       pf_wage=$12, pf_employee=$13, pf_employer=$14, esi_employee=$15, esi_employer=$16, professional_tax=$17, fee_share_base=$18, fee_share_amount=$19, tds=$20, meal_deduction=$21,
                        status = CASE WHEN payroll.status = 'paid' THEN 'paid' ELSE 'processed' END,
                        generated_at = CURRENT_TIMESTAMP
          WHERE payroll.status <> 'paid'
          RETURNING *`,
         [emp.employee_id, month, year, p.basic, p.hra, p.allowances, p.deductions, p.gross_salary, p.net_salary, workingDays, paidDays,
-          p.pf_wage, p.pf_employee, p.pf_employer, p.esi_employee, p.esi_employer, p.professional_tax, p.fee_share_base, p.fee_share_amount, p.tds]
+          p.pf_wage, p.pf_employee, p.pf_employer, p.esi_employee, p.esi_employer, p.professional_tax, p.fee_share_base, p.fee_share_amount, p.tds, p.meal_deduction]
       );
       if (row.rows[0]) generated.push(row.rows[0]);
     }
@@ -349,7 +355,7 @@ export const getMonthlyLeaveReport = async (req, res) => {
          COALESCE(p.basic, 0)               AS basic,
          COALESCE(p.hra, 0)                 AS hra,
          COALESCE(p.allowances, 0)          AS allowances,
-         COALESCE(p.deductions, 0)          AS deductions,
+         COALESCE(p.deductions, 0)          AS deductions, COALESCE(p.meal_deduction, 0) AS meal_deduction,
          COALESCE(p.status, 'not_generated') AS payroll_status,
          COALESCE(SUM(CASE WHEN l.leave_type='sick'     AND l.status='approved' THEN (l.end_date - l.start_date + 1) ELSE 0 END), 0) AS sl_days,
          COALESCE(SUM(CASE WHEN l.leave_type='earned'   AND l.status='approved' THEN (l.end_date - l.start_date + 1) ELSE 0 END), 0) AS el_days,

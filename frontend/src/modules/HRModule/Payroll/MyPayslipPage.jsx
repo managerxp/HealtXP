@@ -161,10 +161,11 @@ export default function MyPayslipPage() {
                         ["HRA", selected.hra, "Provident fund (PF)", selected.pf_employee],
                         ["Allowances", selected.allowances, "ESI", selected.esi_employee],
                         ["Share of consultation fees", selected.fee_share_amount, "Professional tax", selected.professional_tax],
+                        ["", 0, "Staff meals", selected.meal_deduction],
                       ].map(([a, av, b, bv]) => (
                         <Tr key={a}>
                           <Td>{a}</Td>
-                          <Td isNumeric>₹{Number(av || 0).toLocaleString("en-IN")}</Td>
+                          <Td isNumeric>{a ? `₹${Number(av || 0).toLocaleString("en-IN")}` : ""}</Td>
                           <Td>{b}</Td>
                           <Td isNumeric color="red.500">₹{Number(bv || 0).toLocaleString("en-IN")}</Td>
                         </Tr>

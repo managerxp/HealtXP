@@ -62,6 +62,7 @@ export const SIDEBAR_TABS = [
   { name: "OPD - Optical Shop", code: "8.18", route: "/optical", section_code: "OPD" },
   { name: "OPD - Ayurveda Pharmacy", code: "8.19", route: "/ayurveda", section_code: "OPD" },
   { name: "OPD - IVF and Fertility", code: "8.20", route: "/ivf", section_code: "OPD" },
+  { name: "OPD - Staff Meals", code: "8.21", route: "/staff-meals", section_code: "OPD" },
 
   // IPD
   { name: "IPD", code: "9", route: "/ipd/dashboard", section_code: "IPD" },
