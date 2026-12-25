@@ -155,6 +155,9 @@ const STATEMENTS = [
   table('abdm_consents', 'abdm_consent_id', "consent_id VARCHAR(80) NOT NULL, status VARCHAR(20), patient_address VARCHAR(100), detail JSONB"),
   'CREATE UNIQUE INDEX IF NOT EXISTS abdm_consents_cid ON abdm_consents (consent_id)',
   table('abdm_transfers', 'transfer_id', "transaction_id VARCHAR(80), consent_id VARCHAR(80), status VARCHAR(20), detail JSONB"),
+  // income tax on salary (TDS)
+  ...columns('payroll', ['tds NUMERIC(12,2) DEFAULT 0']),
+  ...columns('payroll_settings', ['tds_enabled BOOLEAN DEFAULT FALSE', 'tan VARCHAR(10)', 'employer_pan VARCHAR(10)']),
   // go-live: the patient's number in the old system
   ...columns('patients', ['legacy_id VARCHAR(50)']),
   // NABH-style safety registers (entries are never edited or deleted, only closed)

@@ -186,6 +186,7 @@ import twoStepRouter from "./routes/twoStep.js";
 import backupsRouter from "./routes/backups.js";
 import { startNightlyBackups } from "./services/backup.js";
 import safetyLogsRouter from "./routes/safetyLogs.js";
+import tdsRouter from "./routes/tds.js";
 import goLiveRouter from "./routes/goLive.js";
 import claimRouter from "./routes/Insurance_Management/ClaimManagement/Claim.Routes.js";
 import accountsRouter from "./routes/BillingModule/accounts.Routes.js";
@@ -655,6 +656,7 @@ app.use("/api/preauth-enhancement", PreAuthEnhancementRouter);
 
 app.use("/api/claims", claimRouter);
 app.use("/api/go-live", goLiveRouter);
+app.use("/api/tds", tdsRouter);
 app.use("/api/safety-logs", safetyLogsRouter);
 app.use("/api/backups", backupsRouter);
 app.use("/api/two-step", twoStepRouter);

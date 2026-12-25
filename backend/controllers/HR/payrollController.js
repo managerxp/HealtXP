@@ -1,5 +1,6 @@
 import pool from "../../config/database.js";
 import { calcPay, DEFAULTS } from "../../services/payrollCalc.js";
+import { monthTds, fyStartYear } from "../../services/tds.js";
 
 // ── Salary Structure ───────────────────────────────────────────────────────
 export const getSalaryStructure = async (req, res) => {
@@ -129,21 +130,31 @@ export const generatePayroll = async (req, res) => {
       }
 
       const p = calcPay({ structure: emp, settings, paidDays, workingDays, feeBase });
+      // income tax on salary: the year's tax on projected pay, less what earlier months already took
+      p.tds = 0;
+      if (settings.tds_enabled) {
+        const fyKey = fyStartYear(Number(month), Number(year)) * 12 + 4, nowKey = Number(year) * 12 + Number(month);
+        const prior = (await client.query(
+          `SELECT COALESCE(SUM(gross_salary),0) AS g, COALESCE(SUM(tds),0) AS t FROM payroll WHERE employee_id=$1 AND (year*12+month) >= $2 AND (year*12+month) < $3`,
+          [emp.employee_id, fyKey, nowKey])).rows[0];
+        p.tds = monthTds({ priorGross: Number(prior.g), priorTds: Number(prior.t), gross: p.gross_salary, month: Number(month) });
+        p.net_salary = Math.max(0, Math.round((p.net_salary - p.tds) * 100) / 100);
+      }
       const row = await client.query(
         `INSERT INTO payroll
            (employee_id, month, year, basic, hra, allowances, deductions, gross_salary, net_salary, working_days, present_days, paid_days,
-            pf_wage, pf_employee, pf_employer, esi_employee, esi_employer, professional_tax, fee_share_base, fee_share_amount, status)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,ROUND($11::numeric),$11::numeric,$12,$13,$14,$15,$16,$17,$18,$19,'processed')
+            pf_wage, pf_employee, pf_employer, esi_employee, esi_employer, professional_tax, fee_share_base, fee_share_amount, tds, status)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,ROUND($11::numeric),$11::numeric,$12,$13,$14,$15,$16,$17,$18,$19,$20,'processed')
          ON CONFLICT (employee_id, month, year)
          -- never overwrite a 'paid' record
          DO UPDATE SET basic=$4, hra=$5, allowances=$6, deductions=$7, gross_salary=$8, net_salary=$9, working_days=$10, present_days=ROUND($11::numeric), paid_days=$11::numeric,
-                       pf_wage=$12, pf_employee=$13, pf_employer=$14, esi_employee=$15, esi_employer=$16, professional_tax=$17, fee_share_base=$18, fee_share_amount=$19,
+                       pf_wage=$12, pf_employee=$13, pf_employer=$14, esi_employee=$15, esi_employer=$16, professional_tax=$17, fee_share_base=$18, fee_share_amount=$19, tds=$20,
                        status = CASE WHEN payroll.status = 'paid' THEN 'paid' ELSE 'processed' END,
                        generated_at = CURRENT_TIMESTAMP
          WHERE payroll.status <> 'paid'
          RETURNING *`,
         [emp.employee_id, month, year, p.basic, p.hra, p.allowances, p.deductions, p.gross_salary, p.net_salary, workingDays, paidDays,
-          p.pf_wage, p.pf_employee, p.pf_employer, p.esi_employee, p.esi_employer, p.professional_tax, p.fee_share_base, p.fee_share_amount]
+          p.pf_wage, p.pf_employee, p.pf_employer, p.esi_employee, p.esi_employer, p.professional_tax, p.fee_share_base, p.fee_share_amount, p.tds]
       );
       if (row.rows[0]) generated.push(row.rows[0]);
     }
