@@ -1,7 +1,7 @@
 // Specialty part of the consultation: who the doctor is, which specialization screen applies, and the data saved on the visit.
 import express from "express";
 import pool from "../config/database.js";
-import { keyFor, hasPanel, validateSpecialty } from "../utils/specialty.js";
+import { keyFor, hasPanel, canAccess, validateSpecialty } from "../utils/specialty.js";
 
 const router = express.Router();
 const wrap = (fn) => (req, res) => fn(req, res).catch((e) => { console.error("CONSULT:", e.message); res.status(500).json({ success: false, message: "Something went wrong." }); });
@@ -20,11 +20,11 @@ async function doctorOf(visitId, h, userId) {
   return (await pool.query("SELECT employee_id, first_name, last_name, designation, specialization FROM employees WHERE employee_id = $1 AND hospital_id = $2", [userId, h])).rows[0] || null;
 }
 
-const specialtiesOf = async (doc, h) => {
+const specialtiesOf = async (doc, h, user) => {
   if (!doc) return [];
   const extra = (await pool.query("SELECT specialization FROM doctor_specializations WHERE employee_id = $1 AND hospital_id = $2 ORDER BY is_primary DESC, id", [doc.employee_id, h])).rows.map((r) => r.specialization);
   const names = [...new Set([doc.specialization, ...extra].filter(Boolean))];
-  return names.map((name) => ({ name, key: keyFor(name), panel: hasPanel(keyFor(name)) }));
+  return names.map((name) => ({ name, key: keyFor(name), panel: hasPanel(keyFor(name)) && canAccess(keyFor(name), user) }));
 };
 
 // what a finalised specialty record adds to the patient's own specialty history
@@ -32,7 +32,15 @@ const rec = (t, extra) => ({ h, patient_id, user }, kind, vals) => pool.query(
   `INSERT INTO ${t} (hospital_id, patient_id, kind, recorded_at, ${extra ? "value, context, " : ""}details, notes, recorded_by, recorded_by_name) VALUES ($1,$2,$3,NOW(),${extra ? "$4,$5," : ""}$${extra ? 6 : 4},$${extra ? 7 : 5},$${extra ? 8 : 6},$${extra ? 9 : 7})`,
   [h, patient_id, kind, ...vals.slice(0, extra ? 2 : 0), JSON.stringify(vals.at(-2)), vals.at(-1), user.id ?? null, user.name ?? null]);
 const addPaeds = rec("paeds_records"), addDiabetes = rec("diabetes_records", true);
+const addPsych = async ({ h, patient_id, user }, kind, score, details, note) => pool.query(
+  "INSERT INTO psychiatry_records (hospital_id, patient_id, kind, recorded_at, score, details, notes, recorded_by, recorded_by_name) VALUES ($1,$2,$3,NOW(),$4,$5,$6,$7,$8)",
+  [h, patient_id, kind, score, JSON.stringify(details), note, user.id ?? null, user.name ?? null]);
 const ON_FINAL = {
+  psychiatry: async (c) => {
+    const note = `From consultation ${c.vid}`;
+    for (const k of ["phq9", "gad7"]) if (c.data[k]) await addPsych(c, k, c.data[k].score, { answers: c.data[k].answers, severity: c.data[k].severity, ...(k === "phq9" ? { item9: c.data[k].answers[8] } : {}) }, note);
+    for (const k of ["mse", "risk"]) if (c.data[k]) await addPsych(c, k, null, c.data[k], note);
+  },
   paediatrics: (c) => c.data.growth && addPaeds(c, "growth", [c.data.growth, `From consultation ${c.vid}`]),
   diabetology: async (c) => {
     const note = `From consultation ${c.vid}`;
@@ -45,10 +53,12 @@ router.get("/context/:visit_id", wrap(async (req, res) => {
   const h = req.user.hospital_id, vid = req.params.visit_id;
   if (!(await pool.query("SELECT 1 FROM opd_visits WHERE visit_id = $1 AND hospital_id = $2", [vid, h])).rowCount) return bad(res, "Visit not found.", 404);
   const doc = await doctorOf(vid, h, req.user.id);
-  const specialties = await specialtiesOf(doc, h);
+  const specialties = await specialtiesOf(doc, h, req.user);
   res.json({ success: true, doctor: doc && { id: doc.employee_id, name: `${doc.first_name} ${doc.last_name}`.trim(), designation: doc.designation },
     specialties, active: specialties.find((s) => s.panel) || null, fallback: "general" });
 }));
+
+router.use("/:visit_id/specialty/:key", (req, res, next) => (canAccess(req.params.key, req.user) ? next() : bad(res, "You do not have access to this record.", 403)));
 
 router.get("/:visit_id/specialty/:key", wrap(async (req, res) => {
   const row = (await pool.query("SELECT data, status, template_version, updated_at FROM consultation_specialty_data WHERE visit_id = $1 AND hospital_id = $2 AND specialization_key = $3",

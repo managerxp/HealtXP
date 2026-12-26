@@ -3,7 +3,7 @@ import test, { after } from "node:test";
 import assert from "node:assert/strict";
 import pg from "pg";
 import { env, resetDb, startServer, api, adminToken } from "./harness.mjs";
-import { keyFor, validateSpecialty } from "../../utils/specialty.js";
+import { keyFor, validateSpecialty, canAccess } from "../../utils/specialty.js";
 
 await resetDb();
 const server = await startServer();
@@ -74,4 +74,26 @@ test("SC-03 diabetology: rules and finalised readings reach the diabetes record"
   await visit(A, "V-SC-3");
   assert.equal((await C(A, "PUT", "/V-SC-3/specialty/paediatrics", { status: "final", data: { growth: { weight: 10 } } })).status, 200);
   assert.equal((await sql("SELECT 1 FROM paeds_records WHERE patient_id=$1 AND kind='growth' AND details->>'weight'='10'", [A.patient_id])).rows.length, 1);
+});
+
+test("SC-04 psychiatry: partial scales refused, complete ones scored, level kept, nurses locked out", async () => {
+  assert.equal(keyFor("Psychiatrist"), "psychiatry");
+  assert.equal(canAccess("psychiatry", { role: "nurse" }), false); assert.equal(canAccess("psychiatry", { role: "Doctor" }), true); assert.equal(canAccess("paediatrics", { role: "nurse" }), true);
+  assert.ok(validateSpecialty("psychiatry", { phq9: [1, 2, 3] }).error);
+  assert.ok(validateSpecialty("psychiatry", { risk: { suicidal_ideation: "active" } }).error);
+  await visit(A, "V-SC-4");
+  const url = "/V-SC-4/specialty/psychiatry", phq = [2, 2, 2, 2, 2, 2, 2, 2, 1];
+  const risk = { suicidal_ideation: "active", plan: "yes", intent: "no", means_access: "no", previous_attempt: "no", homicidal_ideation: "no", substance_use: "no", hopelessness: "yes", support: "limited" };
+  const x = await C(A, "PUT", url, { status: "final", data: { phq9: phq, gad7: ["", "", "", "", "", "", ""], risk, notes: "Review in 1 week" } });
+  assert.equal(x.status, 200, JSON.stringify(x.data));
+  const r = await sql("SELECT kind, score, details FROM psychiatry_records WHERE patient_id=$1 ORDER BY kind", [A.patient_id]);
+  assert.deepEqual(r.rows.map((y) => y.kind), ["phq9", "risk"]);
+  assert.equal(Number(r.rows[0].score), 17); assert.equal(r.rows[0].details.severity, "moderately severe"); assert.equal(r.rows[0].details.item9, 1);
+  assert.equal(r.rows[1].details.level, "high");
+  // a draft that comes back as { answers, score } can be saved again without losing the scale
+  await visit(A, "V-SC-5");
+  await C(A, "PUT", "/V-SC-5/specialty/psychiatry", { data: { phq9: phq } });
+  const back = (await C(A, "GET", "/V-SC-5/specialty/psychiatry")).data.data.data;
+  assert.equal((await C(A, "PUT", "/V-SC-5/specialty/psychiatry", { data: back })).status, 200);
+  assert.equal((await C(A, "GET", "/V-SC-5/specialty/psychiatry")).data.data.data.phq9.score, 17);
 });

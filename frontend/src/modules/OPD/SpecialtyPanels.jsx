@@ -1,6 +1,6 @@
 // Specialty tab of the consultation. Add a specialty by adding one entry to PANELS (key from backend/utils/specialty.js).
 import React, { useEffect, useState } from "react";
-import { Alert, AlertIcon, Badge, Box, Button, FormControl, FormLabel, HStack, Input, Select, SimpleGrid, Text, Textarea, useToast } from "@chakra-ui/react";
+import { Accordion, AccordionButton, AccordionItem, AccordionPanel, Alert, AlertIcon, Badge, Box, Button, FormControl, FormLabel, HStack, Input, Select, SimpleGrid, Spinner, Text, Textarea, useToast } from "@chakra-ui/react";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ReferenceLine, ResponsiveContainer, CartesianGrid } from "recharts";
 import { api } from "../../utils/api";
 
@@ -93,7 +93,53 @@ function Diabetology({ visitId, patientId }) {
   );
 }
 
-export const PANELS = { paediatrics: Paediatrics, diabetology: Diabetology };
+// PHQ-9, GAD-7, mental status exam and risk checklist. Every part is optional; a started part must be complete (checked on the server).
+function Psychiatry({ visitId, patientId }) {
+  const { f, setF, locked, busy, save } = useRecord("psychiatry", visitId, { phq9: [], gad7: [], mse: {}, risk: {}, notes: "" });
+  const [forms, setForms] = useState(null), [p, setP] = useState(null);
+  useEffect(() => { api.get("/psychiatry/forms").then((r) => setForms(r.data)).catch(() => {}); api.get(`/psychiatry/patient/${patientId}`).then((r) => setP(r.data)).catch(() => {}); }, [patientId]);
+  if (!forms) return <Spinner size="sm" />;
+  const label = (k) => k.replaceAll("_", " ");
+  const ans = (o, k) => (Array.isArray(o[k]) ? o[k] : o[k]?.answers || []); // a saved draft comes back as { answers, score, severity }
+  const setAns = (k, i, v) => setF((o) => { const a = [...ans(o, k)]; a[i] = v; return { ...o, [k]: a }; });
+  const setIn = (k, key, v) => setF((o) => ({ ...o, [k]: { ...o[k], [key]: v } }));
+  const done = (k) => ans(f, k).filter((x) => x !== "" && x != null).length;
+  const sel = (value, opts, on, ph) => <Select size="sm" isDisabled={locked} value={value ?? ""} placeholder={ph || "choose"} onChange={(e) => on(e.target.value)}>{opts.map((o) => <option key={o}>{o}</option>)}</Select>;
+  return (
+    <Box>
+      {p?.summary?.alerts?.map((a) => <Alert key={a} status="warning" mb={2} borderRadius="md" fontSize="sm"><AlertIcon />{a}</Alert>)}
+      {p?.summary && <HStack spacing={2} mb={3} flexWrap="wrap">
+        <Badge>PHQ-9 {p.summary.phq9 ? `${p.summary.phq9.score} (${p.summary.phq9.severity}${p.summary.phq9.trend ? `, ${p.summary.phq9.trend}` : ""})` : "none"}</Badge>
+        <Badge>GAD-7 {p.summary.gad7 ? `${p.summary.gad7.score} (${p.summary.gad7.severity})` : "none"}</Badge>
+        {p.summary.risk && <Badge colorScheme={p.summary.risk.level === "high" ? "red" : p.summary.risk.level === "moderate" ? "orange" : "green"}>Risk {p.summary.risk.level}</Badge>}
+        {p.summary.medicines.length > 0 && <Badge>On: {p.summary.medicines.map((m) => m.name).join(", ")}</Badge>}
+      </HStack>}
+      <Accordion allowMultiple mb={3}>
+        {["phq9", "gad7"].map((k) => (
+          <AccordionItem key={k}><AccordionButton><Text flex="1" textAlign="left" fontSize="sm" fontWeight="600">{forms.scales[k].label}</Text><Badge>{done(k)}/{forms.scales[k].items.length}</Badge></AccordionButton>
+            <AccordionPanel><Text fontSize="xs" color="gray.500" mb={2}>{forms.scales[k].intro}</Text>
+              {forms.scales[k].items.map((it, i) => (
+                <HStack key={i} mb={1} align="center"><Text flex="1" fontSize="sm">{i + 1}. {it}</Text>
+                  <Select size="sm" w="190px" isDisabled={locked} value={ans(f, k)[i] ?? ""} onChange={(e) => setAns(k, i, e.target.value === "" ? "" : Number(e.target.value))}><option value="">not asked</option>{forms.answers.map((a, n) => <option key={n} value={n}>{a}</option>)}</Select></HStack>))}
+            </AccordionPanel></AccordionItem>))}
+        <AccordionItem><AccordionButton><Text flex="1" textAlign="left" fontSize="sm" fontWeight="600">Mental status exam</Text></AccordionButton>
+          <AccordionPanel><SimpleGrid columns={{ base: 1, md: 3 }} spacing={2}>
+            {Object.entries(forms.mse).map(([k, opts]) => <FormControl key={k}><FormLabel fontSize="xs" mb={0}>{label(k)}</FormLabel>{sel(f.mse?.[k], opts, (v) => setIn("mse", k, v))}</FormControl>)}
+            <FormControl><FormLabel fontSize="xs" mb={0}>mood (patient's words)</FormLabel><Input size="sm" isDisabled={locked} value={f.mse?.mood || ""} onChange={(e) => setIn("mse", "mood", e.target.value)} /></FormControl>
+          </SimpleGrid></AccordionPanel></AccordionItem>
+        <AccordionItem><AccordionButton><Text flex="1" textAlign="left" fontSize="sm" fontWeight="600">Risk checklist</Text></AccordionButton>
+          <AccordionPanel><SimpleGrid columns={{ base: 1, md: 3 }} spacing={2}>
+            {Object.entries(forms.risk).map(([k, opts]) => <FormControl key={k}><FormLabel fontSize="xs" mb={0}>{label(k)}</FormLabel>{sel(f.risk?.[k], opts, (v) => setIn("risk", k, v))}</FormControl>)}
+            <FormControl><FormLabel fontSize="xs" mb={0}>protective factors</FormLabel><Input size="sm" isDisabled={locked} value={f.risk?.protective || ""} onChange={(e) => setIn("risk", "protective", e.target.value)} /></FormControl>
+          </SimpleGrid></AccordionPanel></AccordionItem>
+      </Accordion>
+      <FormControl mb={3}><FormLabel fontSize="sm" mb={1}>Psychiatry notes</FormLabel><Textarea size="sm" rows={2} isDisabled={locked} value={f.notes} onChange={(e) => setF((o) => ({ ...o, notes: e.target.value }))} /></FormControl>
+      <Footer locked={locked} busy={busy} save={save} what="scales, exam and risk check" />
+    </Box>
+  );
+}
+
+export const PANELS = { paediatrics: Paediatrics, diabetology: Diabetology, psychiatry: Psychiatry };
 
 // who the doctor is and which specialty screen applies to this visit
 export function useSpecialtyContext(visitId) {
