@@ -2,7 +2,7 @@
 const iso = (d) => d.toISOString().slice(0, 10);
 export function rangeOf(q, now = new Date()) {
   const ok = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s ?? "") && !isNaN(new Date(s));
-  const to = ok(q?.to) ? q.to : iso(now);
+  const to = ok(q?.to) ? q.to : now.toLocaleDateString("en-CA"); // the local day, not the UTC one
   const d = new Date(to + "T00:00:00Z"); d.setUTCMonth(d.getUTCMonth() - 11, 1);
   const from = ok(q?.from) ? q.from : iso(d);
   if (from > to) return { error: "The start date is after the end date." };

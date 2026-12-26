@@ -26,7 +26,7 @@ test("PA-01 access log: filter by patient, staff and date; CSV; admins only", as
   assert.equal((await log(A, `?patient_id=${A.pid}`)).every((l) => String(l.entity_id) === String(A.pid)), true);
   assert.equal((await log(A, `?patient_id=999999`)).length, 0);
   assert.ok((await log(A, `?actor_id=${mine.actor_id}`)).length >= 1); assert.equal((await log(A, `?actor_id=424242`)).length, 0);
-  const today = new Date().toISOString().slice(0, 10);
+  const today = new Date().toLocaleDateString("en-CA");
   assert.ok((await log(A, `?from=${today}&to=${today}`)).length >= 1); assert.equal((await log(A, `?to=2020-01-01`)).length, 0);
   assert.equal((await log(A, `?from=not-a-date`)).length, all.length, "a bad date is ignored, not an error");
   assert.equal((await log(B)).some((l) => String(l.entity_id) === String(A.pid) && l.hospital_id === A.h), false);

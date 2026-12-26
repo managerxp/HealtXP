@@ -53,7 +53,7 @@ before(async () => {
 after(() => { server?.stop(); wa?.close(); });
 
 test("follow-up reminder follows Autopilot: off, preview, quiet hours, then live and only once, to opted-in patients only", async () => {
-  const tomorrow = new Date(Date.now() + 86400e3).toISOString().slice(0, 10);
+  const tomorrow = new Date(Date.now() + 86400e3).toLocaleDateString("en-CA");
   const yes = (await discharge(ids.yes, tomorrow))[0].summary_id;
   await discharge(ids.no, tomorrow);
   await discharge(ids.yes, "2030-01-01"); // not due tomorrow
@@ -86,7 +86,7 @@ test("follow-up reminder follows Autopilot: off, preview, quiet hours, then live
 });
 
 test("a clinic visit's \"come back on\" date on the prescription is reminded the day before, once", async () => {
-  const tomorrow = new Date(Date.now() + 86400e3).toISOString().slice(0, 10);
+  const tomorrow = new Date(Date.now() + 86400e3).toLocaleDateString("en-CA");
   // the prescription saves the date
   await db("insert into opd_visits (visit_id, hospital_id, patient_id) values ('V-FU-1',$1,$2)", [hospital, ids.yes], true);
   const emp = (await db("select employee_id from employees where hospital_id = $1 limit 1", [hospital]))[0].employee_id;

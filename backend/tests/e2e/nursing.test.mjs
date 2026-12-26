@@ -76,7 +76,7 @@ test("NS-03 server: vitals score, medicine round, doses, care plans, access", as
   assert.equal((await api("GET", "/api/nursing/ward", { token: B.token })).data.data.length, 0);
 
   const order = (body, token = nurse) => api("POST", `/api/nursing/admission/${adm}/orders`, { token, body });
-  const earlier = `${String(new Date(Date.now() + 330 * 60000 - 3 * 3600e3).getUTCHours()).padStart(2, "0")}:00`; // three hours ago, local
+  const earlier = `${String(Math.max(0, new Date(Date.now() + 330 * 60000).getUTCHours() - 3)).padStart(2, "0")}:00`; // three hours ago, local
   const o1 = await order({ medicine: "Penicillin V", dose: "250 mg", route: "oral", times: [earlier, "23:59"], start_date: today });
   assert.equal(o1.status, 201, JSON.stringify(o1.data)); assert.match(o1.data.warning, /Allergy/);
   assert.equal((await order({ medicine: "X", dose: "1", route: "oral", times: ["bad"], start_date: today })).status, 400);
