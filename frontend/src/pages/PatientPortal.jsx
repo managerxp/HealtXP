@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import axios from "axios";
+import { BedDouble, CalendarDays, CalendarPlus, FileText, HeartPulse, House, LogOut, Pill, ShieldCheck, Users, Video, Wallet } from "lucide-react";
 import "./PatientPortal.css";
 import useIdle from "../utils/useIdle";
 import { BookTab, BillsTab, FamilyTab, VitalsTab } from "./PortalBooking";
@@ -10,6 +11,58 @@ const read = () => { try { return JSON.parse(sessionStorage.getItem("patientSess
 // the clinic stores some of these as text, some as lists or objects: show whatever is there as plain lines
 const lines = (v) => (v == null || v === "" ? [] : Array.isArray(v) ? v.flatMap(lines) : typeof v === "object" ? Object.values(v).flatMap(lines) : [String(v)]);
 const day = (d) => (d ? new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "");
+
+const NAV = [["home", "Overview", House], ["book", "Book a visit", CalendarPlus], ["appointments", "Appointments", CalendarDays], ["reports", "Lab reports", FileText],
+  ["prescriptions", "Prescriptions", Pill], ["discharge", "Discharge summaries", BedDouble], ["vitals", "My readings", HeartPulse], ["bills", "Bills", Wallet],
+  ["video", "Video visits", Video], ["family", "Family", Users], ["data", "My data", ShieldCheck]];
+
+// The first screen: the next visit, how many records there are, the newest ones, and the patient's own details.
+function Overview({ person, appointments, reports, prescriptions, summaries, go }) {
+  const next = (appointments || []).filter((a) => a.upcoming && ["scheduled", "confirmed"].includes(a.status))
+    .sort((a, b) => new Date(a.appointment_date) - new Date(b.appointment_date))[0];
+  const count = (list) => (list === null ? "…" : list.length);
+  const records = [
+    ...(reports || []).map((r) => ({ key: `r${r.report_id}`, at: r.reported_at, title: "Lab report", tab: "reports", Icon: FileText })),
+    ...(prescriptions || []).map((p) => ({ key: `p${p.prescription_id}`, at: p.prescription_date, title: p.doctor ? `Prescription from Dr ${p.doctor}` : "Prescription", tab: "prescriptions", Icon: Pill })),
+    ...(summaries || []).map((d) => ({ key: `d${d.summary_id}`, at: d.discharge_date, title: "Discharge summary", tab: "discharge", Icon: BedDouble })),
+    ...(appointments || []).filter((a) => !a.upcoming).map((a) => ({ key: `a${a.appointment_id}`, at: a.appointment_date, title: `Visit with Dr ${a.doctor}`, tab: "appointments", Icon: CalendarDays })),
+  ].sort((a, b) => new Date(b.at) - new Date(a.at)).slice(0, 6);
+  const details = [["Mobile", person.phone], ["Email", person.email], ["Date of birth", day(person.date_of_birth)], ["Age", person.age], ["Gender", person.gender], ["Blood group", person.blood_group], ["Patient number", person.umr_no]];
+  return (
+    <>
+      <div className="pt-next">
+        <div>
+          <span>Next visit</span>
+          <strong>{appointments === null ? "Loading…" : next ? `Dr ${next.doctor}` : "Nothing booked"}</strong>
+          {next && <span>{day(next.appointment_date)}{next.start_time ? ` at ${String(next.start_time).slice(0, 5)}` : ""}</span>}
+        </div>
+        <button className="pp-open" onClick={() => go(next ? "appointments" : "book")}>{next ? "See details" : "Book a visit"}</button>
+      </div>
+      <div className="pt-counts">
+        {[["appointments", "Appointments", appointments, CalendarDays], ["reports", "Lab reports", reports, FileText], ["prescriptions", "Prescriptions", prescriptions, Pill], ["discharge", "Discharge summaries", summaries, BedDouble]].map(([tab, label, list, Icon]) => (
+          <button key={tab} onClick={() => go(tab)}><Icon size={18} aria-hidden="true" /><b>{count(list)}</b><span>{label}</span></button>
+        ))}
+      </div>
+      <div className="pt-two">
+        <section className="pt-box">
+          <h3>Recent records</h3>
+          {!records.length ? <p className="pp-empty">Your visits, reports and prescriptions appear here.</p> : (
+            <ul className="pp-list">
+              {records.map(({ key, at, title, tab, Icon }) => (
+                <li key={key}><button className="pt-record" onClick={() => go(tab)}><Icon size={16} aria-hidden="true" /><span>{title}</span><time>{day(at)}</time></button></li>
+              ))}
+            </ul>
+          )}
+        </section>
+        <section className="pt-box">
+          <h3>My details</h3>
+          <dl>{details.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value || "Not recorded"}</dd></div>)}</dl>
+          <button className="pp-link" onClick={() => go("data")}>Something wrong? Ask for a correction</button>
+        </section>
+      </div>
+    </>
+  );
+}
 
 // Your rights over your own details: download them, ask for a correction, ask for erasure.
 const STATUS = { open: "Received", in_progress: "Being looked at", done: "Done", rejected: "Not possible" };
@@ -83,7 +136,7 @@ function MyData({ http }) {
 export default function PatientPortal() {
   const navigate = useNavigate();
   const [session, setSession] = useState(read);
-  const [tab, setTab] = useState(() => (sessionStorage.getItem("patientWants") ? "book" : "reports"));
+  const [tab, setTab] = useState(() => (sessionStorage.getItem("patientWants") ? "book" : "home"));
   const [moving, setMoving] = useState(null), [changed, setChanged] = useState(0);
   const [reports, setReports] = useState(null);
   const [appointments, setAppointments] = useState(null);
@@ -91,7 +144,7 @@ export default function PatientPortal() {
   const [summaries, setSummaries] = useState(null);
   const [prescriptions, setPrescriptions] = useState(null);
   const [visits, setVisits] = useState(null), [refills, setRefills] = useState([]), [agree, setAgree] = useState({}), [note, setNote] = useState("");
-  const [hospitalName, setHospitalName] = useState("");
+  const [hospitalName, setHospitalName] = useState(""), [logo, setLogo] = useState("");
   const [error, setError] = useState("");
 
   const http = useCallback(
@@ -116,7 +169,7 @@ export default function PatientPortal() {
     http("/portal/refills").then((r) => setRefills(r.data.requests)).catch(() => {});
     http("/portal/prescriptions").then((r) => setPrescriptions(r.data.prescriptions)).catch(expired);
     http("/portal/discharge-summaries").then((r) => setSummaries(r.data.summaries)).catch(expired);
-    axios.get(`${API}/auth/hospital/${session.hospital}`).then((r) => setHospitalName(r.data.name)).catch(() => {});
+    axios.get(`${API}/auth/hospital/${session.hospital}`).then((r) => { setHospitalName(r.data.name); setLogo(r.data.logo || ""); }).catch(() => {});
   }, [session, http, signOut, changed]);
 
   if (!session) return <Navigate to="/patient-login" replace />;
@@ -152,31 +205,44 @@ export default function PatientPortal() {
   const askRefill = async (id) => { try { await http("/portal/refills", { method: "POST", data: { prescription_id: id } }); setNote("Refill requested. Your doctor will reply here."); setRefills((await http("/portal/refills")).data.requests); } catch (e) { setNote(e.response?.data?.message || "Could not send the request"); } };
   const refillOf = (id) => refills.find((r) => r.prescription_id === id);
   const loading = (list) => list === null && !error;
+  // on a phone the menu sits above the record, so bring the record into view
+  const go = (k) => { setTab(k); setMoving(null); setNote(""); if (window.innerWidth <= 760) document.querySelector(".pt-main")?.scrollIntoView(); };
+  const me = profiles.find((p) => p.patient_id === session.user.id) || {};
+  const name = me.name || session.user.name || `${session.user.first_name} ${session.user.last_name}`;
+  // phone and email come with the sign-in; the rest with the chosen profile
+  const person = { ...me, phone: session.user.phone_number, email: session.user.email, umr_no: me.umr_no || session.user.umr_no };
   return (
-    <main className="pp-page">
-      <div className="pp-card pp-wide">
-        <div className="pp-row">
+    <main className="pp-page pt-page">
+      <aside className="pt-side">
+        <div className="pt-hospital">
+          {logo ? <img src={logo.startsWith("/") ? `${new URL(API).origin}${logo}` : logo} alt="" /> : <i aria-hidden="true">{(hospitalName || "H")[0]}</i>}
+          <strong>{hospitalName || "Patient portal"}</strong>
+        </div>
+        <div className="pt-patient">
+          <i aria-hidden="true">{name.split(" ").map((w) => w[0]).slice(0, 2).join("")}</i>
           <div>
-            <p className="pp-eyebrow">{hospitalName || "Patient portal"}</p>
-            <h1 className="pp-title">{session.user.name || `${session.user.first_name} ${session.user.last_name}`}</h1>
-            {session.user.umr_no && <p className="pp-sub" style={{ margin: 0 }}>UMR {session.user.umr_no}</p>}
-          </div>
-          <div className="pp-row">
-            {profiles.length > 1 && (
-              <select className="pp-select" aria-label="Whose records" value={session.user.id} onChange={(e) => switchTo(e.target.value)}>
-                {profiles.map((p) => <option key={p.patient_id} value={p.patient_id}>{p.name}{p.relationship && p.relationship !== "self" ? ` (${p.relationship})` : ""}</option>)}
-              </select>
-            )}
-            <button className="pp-open" onClick={signOut}>Sign out</button>
+            <strong>{name}</strong>
+            <span>{[person.umr_no && `UMR ${person.umr_no}`, person.age && `${person.age} yrs`, person.gender, person.blood_group].filter(Boolean).join(" · ")}</span>
           </div>
         </div>
-
-        <div className="pp-tabs" role="tablist">
-          {[["book", "Book a visit"], ["appointments", "Appointments"], ["reports", "Lab reports"], ["vitals", "My readings"], ["bills", "Bills"], ["family", "Family"], ["video", "Video visits"], ["prescriptions", "Prescriptions"], ["discharge", "Discharge summaries"], ["data", "My data"]].map(([k, label]) => (
-            <button key={k} role="tab" aria-selected={tab === k} onClick={() => { setTab(k); setMoving(null); setNote(""); }}>{label}</button>
+        {profiles.length > 1 && (
+          <select className="pp-select" aria-label="Whose records" value={session.user.id} onChange={(e) => switchTo(e.target.value)}>
+            {profiles.map((p) => <option key={p.patient_id} value={p.patient_id}>{p.name}{p.relationship && p.relationship !== "self" ? ` (${p.relationship})` : ""}</option>)}
+          </select>
+        )}
+        <nav aria-label="My records">
+          {NAV.map(([k, label, Icon]) => (
+            <button key={k} aria-current={tab === k ? "page" : undefined} onClick={() => go(k)}><Icon size={18} aria-hidden="true" />{label}</button>
           ))}
-        </div>
+        </nav>
+        <button className="pt-out" onClick={signOut}><LogOut size={18} aria-hidden="true" />Sign out</button>
+      </aside>
+
+      <div className="pp-card pt-main">
+        <h1 className="pp-title">{NAV.find(([k]) => k === tab)?.[1]}</h1>
         {error && <div className="pp-error" role="alert">{error}</div>}
+
+        {tab === "home" && <Overview person={person} appointments={appointments} reports={reports} prescriptions={prescriptions} summaries={summaries} go={go} />}
 
         {tab === "reports" && (loading(reports) ? <p className="pp-empty">Loading…</p> : !reports?.length ? <p className="pp-empty">No reports yet. They appear here as soon as the lab finishes them.</p> : (
           <ul className="pp-list">
