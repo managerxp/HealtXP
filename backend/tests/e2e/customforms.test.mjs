@@ -2,6 +2,7 @@
 import test, { after } from "node:test";
 import assert from "node:assert/strict";
 import jwt from "jsonwebtoken";
+import { TEMPLATES } from "../../utils/customFormTemplates.js";
 import { validateDesign, validateAnswers, canPublish } from "../../utils/customForms.js";
 import { env, resetDb, startServer, api, adminToken, BASE } from "./harness.mjs";
 
@@ -91,4 +92,15 @@ test("CF-03 server: design, publish, fill, versions, access", async () => {
   assert.equal((await api("PATCH", `/api/custom-forms/${fid}/status`, { token: A.token, body: { status: "archived" } })).status, 200);
   assert.equal((await fill(nurse, good)).status, 404, "archived forms cannot be filled");
   assert.equal((await api("DELETE", `/api/custom-forms/${fid}`, { token: A.token })).status, 200, "no entries left, can delete");
+});
+
+test("CF-04 templates: every template is a valid form, copied as a draft by an admin only", async () => {
+  for (const [k, t] of Object.entries(TEMPLATES)) { const v = validateDesign(t); assert.ok(!v.error, `${k}: ${v.error}`); assert.ok(canPublish(v.value.fields), k); }
+  const list = (await api("GET", "/api/custom-forms/templates", { token: nurse })).data.data; assert.equal(list.length, Object.keys(TEMPLATES).length);
+  assert.equal((await api("POST", "/api/custom-forms/templates/history-cardiology", { token: nurse })).status, 403);
+  assert.equal((await api("POST", "/api/custom-forms/templates/nope", { token: A.token })).status, 404);
+  const c = await api("POST", "/api/custom-forms/templates/history-cardiology", { token: A.token }); assert.equal(c.status, 201);
+  const mine = (await api("GET", "/api/custom-forms", { token: A.token })).data.data.find((f) => f.form_id === c.data.data.form_id);
+  assert.equal(mine.status, "draft"); assert.equal(mine.name, "Cardiology history");
+  assert.equal((await api("GET", "/api/custom-forms", { token: B.token })).data.data.length, 0, "other hospital sees nothing");
 });

@@ -24,8 +24,9 @@ function Field({ f, value, onChange }) {
 }
 
 function List() {
-  const [rows, setRows] = useState(null), [admin, setAdmin] = useState(false), [q, setQ] = useState(""), [pts, setPts] = useState([]), [patient, setPatient] = useState(null), nav = useNavigate(), toast = useToast();
+  const [rows, setRows] = useState(null), [tpls, setTpls] = useState([]), [admin, setAdmin] = useState(false), [q, setQ] = useState(""), [pts, setPts] = useState([]), [patient, setPatient] = useState(null), nav = useNavigate(), toast = useToast();
   const load = useCallback(() => api.get("/custom-forms").then((r) => setRows(r.data.data)).catch(() => setRows([])), []);
+  useEffect(() => { api.get("/custom-forms/templates").then((r) => setTpls(r.data.data)).catch(() => {}); }, []);
   useEffect(() => { load(); try { setAdmin(/admin/i.test(JSON.parse(atob(localStorage.getItem("token").split(".")[1])).role || "")); } catch { /* not decodable */ } }, [load]);
   useEffect(() => { if (q.trim().length < 3) return setPts([]); const t = setTimeout(() => api.get("/diabetes/patients", { params: { q } }).then((r) => setPts(r.data.data)), 300); return () => clearTimeout(t); }, [q]);
   const act = async (fn) => { try { await fn(); load(); } catch (e) { toast({ status: "error", title: errText(e, "Could not do that") }); } };
@@ -35,6 +36,10 @@ function List() {
       <Box borderWidth="1px" borderRadius="md" p={3} bg="white" mb={4}><Text fontWeight="600" mb={1}>1. Patient</Text>
         {patient ? <HStack><Text>{patient.first_name} {patient.last_name} <Text as="span" fontSize="xs" color="gray.500">{patient.umr_no}</Text></Text><Button size="xs" variant="link" onClick={() => setPatient(null)}>Change</Button><Button size="xs" variant="outline" onClick={() => nav(`/custom-forms/patient/${patient.patient_id}`)}>Forms already filled</Button></HStack>
           : <><Input size="sm" placeholder="Search patient (name, number or phone)" value={q} onChange={(e) => setQ(e.target.value)} />{pts.map((p) => <Button key={p.patient_id} mt={1} size="sm" variant="outline" w="100%" justifyContent="space-between" onClick={() => setPatient(p)}><span>{p.first_name} {p.last_name}</span><Text fontSize="xs" color="gray.500">{p.umr_no}</Text></Button>)}</>}</Box>
+      {admin && tpls.length > 0 && <Box borderWidth="1px" borderRadius="md" p={3} bg="white" mb={4}><Text fontWeight="600" mb={1}>Start from a template</Text>
+        <Text fontSize="xs" color="gray.600" mb={2}>Ready-made starting points. Each is copied as a draft: open it, change the questions with your doctors, then publish.</Text>
+        <VStack align="stretch" spacing={1}>{tpls.map((t) => <HStack key={t.key} justify="space-between"><Box><Text fontSize="sm">{t.name} <Text as="span" fontSize="xs" color="gray.500">{t.questions} questions</Text></Text><Text fontSize="xs" color="gray.500">{t.description}</Text></Box>
+          <Button size="xs" variant="outline" onClick={async () => { try { const r = await api.post(`/custom-forms/templates/${t.key}`); nav(`/custom-forms/design/${r.data.data.form_id}`); } catch (e) { toast({ status: "error", title: errText(e, "Could not copy") }); } }}>Use</Button></HStack>)}</VStack></Box>}
       <Text fontWeight="600" mb={1}>2. Form</Text>
       {!rows ? <Text>Loading…</Text> : <Table size="sm" bg="white"><Thead><Tr><Th>Form</Th><Th>Questions</Th>{admin && <Th>Status</Th>}<Th /></Tr></Thead>
         <Tbody>{rows.map((f) => <Tr key={f.form_id}><Td>{f.name}{f.description && <Text fontSize="xs" color="gray.500">{f.description}</Text>}</Td><Td>{f.field_count}</Td>

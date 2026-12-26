@@ -2,6 +2,7 @@
 import express from "express";
 import pool from "../config/database.js";
 import { validateDesign, validateAnswers, canPublish } from "../utils/customForms.js";
+import { templateDesign, templateList } from "../utils/customFormTemplates.js";
 
 const router = express.Router();
 const wrap = (fn) => (req, res) => fn(req, res).catch((e) => { console.error("CUSTOMFORMS:", e.message); res.status(500).json({ success: false, message: "Something went wrong." }); });
@@ -30,6 +31,15 @@ router.delete("/entry/:id", wrap(async (req, res) => {
   if (!e) return bad(res, "Entry not found.", 404);
   if (!isAdmin(req.user) && e.filled_by_user !== req.user.id) return bad(res, "Only the person who filled it, or an admin, can remove it.", 403);
   await pool.query("DELETE FROM custom_form_entries WHERE entry_id = $1", [Number(req.params.id)]); res.json({ success: true });
+}));
+
+router.get("/templates", (req, res) => res.json({ success: true, data: templateList() }));
+// copies a template as a draft; nothing is published until an admin has looked at it
+router.post("/templates/:key", adminOnly, wrap(async (req, res) => {
+  const t = templateDesign(req.params.key); if (!t) return bad(res, "Template not found.", 404);
+  const v = validateDesign(t); if (v.error) return bad(res, v.error);
+  const row = (await pool.query("INSERT INTO custom_forms (hospital_id, name, description, fields, created_by_name) VALUES ($1,$2,$3,$4,$5) RETURNING form_id", [req.user.hospital_id, v.value.name, v.value.description, JSON.stringify(v.value.fields), req.user.name ?? null])).rows[0];
+  res.status(201).json({ success: true, data: row });
 }));
 
 router.get("/:id", wrap(async (req, res) => {
