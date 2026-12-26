@@ -351,12 +351,12 @@ export const sendOtp = async (req, res) => {
     // same answer for unknown numbers, so the form cannot be used to find out who is a patient
     if (mode === "login" && !found) return res.status(200).json(reply);
 
-    if (!sendAllowed(`${hospital_id}|${digits.slice(-10)}`)) {
+    const test = testCodeFor(digits); // sends nothing, so it needs no wait between codes
+    if (!test && !sendAllowed(`${hospital_id}|${digits.slice(-10)}`)) {
       return res.status(429).json({ success: false, message: "Please wait a minute before asking for another code." });
     }
 
     const phone = found?.phone_number ?? PhoneNumber;
-    const test = testCodeFor(digits);
     const otp = test ?? generateOtp();
     await storeOtp(hospital_id, phone, otp);
     if (test) return res.status(200).json({ ...reply, channel: "whatsapp" });

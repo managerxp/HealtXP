@@ -171,6 +171,7 @@ test("the test number signs in with the fixed code, nothing is sent, and other n
   await api("POST", "/api/patients", { token: t.a, body: { hospital_id: id.a, FirstName: "Tess", LastName: "Test", Gender: "Female", DateOfBirth: "1990-01-01", PhoneNumber: "9000000077" } });
   const before = codes.length;
   assert.equal((await ask("a", "9000000077")).status, 200);
+  assert.equal((await ask("a", "9000000077")).status, 200, "no wait for the test number");
   assert.equal(codes.length, before, "no message");
   const ok = await api("POST", "/api/auth/verify-otp", { body: { PhoneNumber: "9000000077", mode: "login", hospital_id: id.a, otp: "135790" } });
   assert.equal(ok.status, 200, JSON.stringify(ok.data));
