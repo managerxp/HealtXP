@@ -20,6 +20,7 @@ import {
 import { useAuth } from "../../context/AuthContext";
 import ConsultationSlip from "./ConsultationSlip";
 import { PANELS, useSpecialtyContext } from "./SpecialtyPanels";
+import { api } from "../../utils/api";
 
 const BaseUrl = import.meta.env.VITE_API_URL;
 
@@ -30,6 +31,7 @@ const OPDStartExaminationPage = () => {
   const navigate = useNavigate();
   const toast = useToast();
   const specialty = useSpecialtyContext(visit_id);
+  const [slipSections, setSlipSections] = useState([]);
   const SpecialtyPanel = specialty?.active ? PANELS[specialty.active.key] : null;
 
   const [visitData, setVisitData] = useState(null);
@@ -64,6 +66,7 @@ const OPDStartExaminationPage = () => {
 
   const [savedPrescription, setSavedPrescription] = useState(null);
   const [showConsultationSlip, setShowConsultationSlip] = useState(false);
+  useEffect(() => { if (showConsultationSlip) api.get(`/consultation/${visit_id}/summary`).then((r) => setSlipSections(r.data.sections || [])).catch(() => setSlipSections([])); }, [showConsultationSlip, visit_id]);
 
   // ICD-11 states
   const [icdCategories, setIcdCategories] = useState([]);
@@ -1396,6 +1399,7 @@ const OPDStartExaminationPage = () => {
             <ConsultationSlip 
               visitData={visitData} 
               prescriptionData={getPrescriptionForSlip()} 
+              specialtySections={slipSections}
               onClose={() => {
                 setShowConsultationSlip(false);
                 navigate("/opd-consultation");

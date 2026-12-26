@@ -618,6 +618,16 @@ const DocumentPrintRenderer = forwardRef(({
             </Box>
           )}
 
+          {/* Specialty findings recorded in the consultation (paediatric growth, eye exam, dental findings and so on) */}
+          {(data.specialty_sections || []).map((sec) => (
+            <Box key={sec.key} mb={3} fontSize="11px">
+              <Text fontSize="11px" fontWeight="bold" textTransform="uppercase" borderBottom="1px solid #000" mb={1}>
+                {sec.title}{sec.status === 'draft' ? ' (draft)' : ''}
+              </Text>
+              {sec.lines.map((l, i) => <Text key={i}>{l}</Text>)}
+            </Box>
+          ))}
+
           {/* Ordered Lab Investigations (Tabular Structure) */}
           {investigations && investigations.length > 0 && (
             <Box mb={3.5}>

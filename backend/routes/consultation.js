@@ -4,7 +4,7 @@ import pool from "../config/database.js";
 import { validateEntry as validateEye } from "../utils/eye.js";
 import { validateEntry as validateOb } from "../utils/ob.js";
 import { validateItem, validateVisit, PROCEDURES as DENTAL_PROCEDURES } from "../utils/dental.js";
-import { keyFor, hasPanel, canAccess, validateSpecialty } from "../utils/specialty.js";
+import { keyFor, hasPanel, canAccess, validateSpecialty, summaryLines, TITLES } from "../utils/specialty.js";
 
 const router = express.Router();
 const wrap = (fn) => (req, res) => fn(req, res).catch((e) => { console.error("CONSULT:", e.message); res.status(500).json({ success: false, message: "Something went wrong." }); });
@@ -102,6 +102,12 @@ router.get("/context/:visit_id", wrap(async (req, res) => {
   const specialties = await specialtiesOf(doc, h, req.user);
   res.json({ success: true, doctor: doc && { id: doc.employee_id, name: `${doc.first_name} ${doc.last_name}`.trim(), designation: doc.designation },
     specialties, active: specialties.find((s) => s.panel) || null, fallback: "general" });
+}));
+
+// what goes on the printed slip: every specialty record of the visit this user may see, as short lines
+router.get("/:visit_id/summary", wrap(async (req, res) => {
+  const rows = (await pool.query("SELECT specialization_key, data, status FROM consultation_specialty_data WHERE visit_id = $1 AND hospital_id = $2 ORDER BY id", [req.params.visit_id, req.user.hospital_id])).rows;
+  res.json({ success: true, sections: rows.filter((r) => canAccess(r.specialization_key, req.user)).map((r) => ({ key: r.specialization_key, title: TITLES[r.specialization_key] || r.specialization_key, status: r.status, lines: summaryLines(r.specialization_key, r.data) })).filter((x) => x.lines.length) });
 }));
 
 router.use("/:visit_id/specialty/:key", (req, res, next) => (canAccess(req.params.key, req.user) ? next() : bad(res, "You do not have access to this record.", 403)));

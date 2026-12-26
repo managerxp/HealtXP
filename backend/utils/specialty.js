@@ -94,3 +94,26 @@ const ROLE_RULE = { psychiatry: /^(admin|doctor|psychiatrist|consultant)/ };
 export const canAccess = (key, user) => !ROLE_RULE[key] || String(user?.role).toLowerCase().split(",").some((r) => ROLE_RULE[key].test(r.trim()));
 export const hasPanel = (key) => key in VALIDATORS;
 export const validateSpecialty = (key, data) => (VALIDATORS[key] ? VALIDATORS[key](data) : { error: "No consultation panel for this specialization yet." });
+
+// What a finished specialty record adds to the printed prescription: short lines, never anything that is not for the patient's copy
+// (psychiatry prints the scale scores only: no risk checklist, mental status exam or private notes).
+export const TITLES = { paediatrics: "Paediatric findings", diabetology: "Diabetes findings", psychiatry: "Mental health scores", ophthalmology: "Eye findings", obgyn: "Obstetric / gynaecology findings", dental: "Dental findings" };
+const j = (...p) => p.filter((x) => x !== "" && x != null && x !== false).join(", ");
+const line = (label, v) => (v ? `${label}: ${v}` : null);
+const SUMMARY = {
+  paediatrics: (d) => [line("Growth", j(d.growth?.weight != null && `weight ${d.growth.weight} kg`, d.growth?.height != null && `height ${d.growth.height} cm`, d.growth?.head != null && `head ${d.growth.head} cm`)),
+    line("Development concerns", PAEDS_AREAS.filter((a) => d.development?.[a] === "concern").map((a) => a.replace("_", " ")).join(", ")), line("Feeding", d.feeding), line("Notes", d.notes)],
+  diabetology: (d) => [d.glucose && `Blood sugar: ${d.glucose.value} mg/dL (${String(d.glucose.context).replace("_", " ")})`, d.hba1c != null && `HbA1c: ${d.hba1c}%`, line("Notes", d.notes)],
+  psychiatry: (d) => [d.phq9 && `PHQ-9: ${d.phq9.score} (${d.phq9.severity})`, d.gad7 && `GAD-7: ${d.gad7.score} (${d.gad7.severity})`],
+  ophthalmology: (d) => {
+    const eye = (e) => { const x = d.acuity?.[e]; return x && j(x.glasses || x.pinhole || x.unaided, x.iop && `pressure ${x.iop}`); };
+    const abnormal = (e) => Object.entries(d.slitlamp?.[e] || {}).filter(([k, v]) => EYE_EXAM[k] && v && v !== EYE_EXAM[k][0]).map(([k, v]) => `${k.replace("_", " ")} ${v}`).join(", ");
+    return [d.acuity && `Vision: right ${eye("right")}; left ${eye("left")}`, line("Exam, right", abnormal("right")), line("Exam, left", abnormal("left")),
+      d.followup && `Eye follow-up: ${d.followup.due_date}, ${d.followup.reason}`, line("Notes", d.notes)];
+  },
+  obgyn: (d) => { const v = d.visit; return [v && `Antenatal visit: ${j(`BP ${v.bp_sys}/${v.bp_dia}`, v.weight && `weight ${v.weight} kg`, v.fundal_height && `fundal height ${v.fundal_height} cm`, v.fhr && `baby's heart rate ${v.fhr}`, v.hb && `Hb ${v.hb}`,
+    v.presentation && v.presentation !== "not assessed" && `position ${v.presentation}`, v.urine_protein && v.urine_protein !== "nil" && `urine protein ${v.urine_protein}`, v.movements === "reduced" && "movements reduced", v.oedema && "swelling")}`, line("Notes", d.notes)]; },
+  dental: (d) => [line("Complaint", d.complaint), line("Findings", d.findings), d.teeth?.length && `Teeth: ${d.teeth.map((t) => `${t.tooth} ${t.condition.replace("_", " ")}`).join(", ")}`,
+    d.plan?.length && `Treatment advised: ${d.plan.map((x) => `${x.procedure}${x.tooth ? ` (tooth ${x.tooth})` : ""}`).join(", ")}`, line("Procedure notes", d.procedure_notes), line("Next visit", d.next_visit_on)],
+};
+export const summaryLines = (key, data) => (SUMMARY[key]?.(data || {}) || []).filter(Boolean);

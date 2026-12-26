@@ -17,7 +17,7 @@ import DocumentPrintRenderer from '../Customization/DocumentPrintRenderer';
 
 const BaseUrl = import.meta.env.VITE_API_URL || `${API_ORIGIN}/api`;
 
-const ConsultationSlip = ({ visitData, prescriptionData, onClose }) => {
+const ConsultationSlip = ({ visitData, prescriptionData, specialtySections = [], onClose }) => {
   const { user } = useAuth();
   const hospitalId = user?.hospital_id || 1;
   const navigate = useNavigate();
@@ -201,6 +201,7 @@ const ConsultationSlip = ({ visitData, prescriptionData, onClose }) => {
       department: doctorSpecialization,
       signature_url: doctorSignature,
     },
+    specialty_sections: specialtySections,
     chief_complaints: chiefComplaint !== 'N/A' ? chiefComplaint : '',
     diagnosis: diagnosis !== 'N/A' ? diagnosis : '',
     vitals: {

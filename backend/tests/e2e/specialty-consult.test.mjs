@@ -3,7 +3,7 @@ import test, { after } from "node:test";
 import assert from "node:assert/strict";
 import pg from "pg";
 import { env, resetDb, startServer, api, adminToken } from "./harness.mjs";
-import { keyFor, validateSpecialty, canAccess } from "../../utils/specialty.js";
+import { keyFor, validateSpecialty, canAccess, summaryLines } from "../../utils/specialty.js";
 
 await resetDb();
 const server = await startServer();
@@ -153,4 +153,23 @@ test("SC-07 dental: chart, plan and visit note from one consultation, with the c
   assert.equal((await q("SELECT condition FROM dental_teeth WHERE patient_id=$1 AND tooth=26"))[0].condition, "caries");
   assert.deepEqual((await q("SELECT procedure, status FROM dental_plan_items WHERE patient_id=$1 ORDER BY item_id")).map((r) => [r.procedure, r.status]), [["Root canal", "done"], ["Filling", "planned"]]);
   assert.equal((await q("SELECT complaint FROM dental_visits WHERE patient_id=$1"))[0].complaint, "Pain upper right");
+});
+
+test("SC-08 printed slip lines: short, readable, and psychiatry shows scores only", async () => {
+  const L = (k, d) => summaryLines(k, validateSpecialty(k, d).data);
+  assert.deepEqual(L("paediatrics", { growth: { weight: 14.2, height: 96 }, development: { language: "concern", social: "on track" }, feeding: "Breast and solids" }),
+    ["Growth: weight 14.2 kg, height 96 cm", "Development concerns: language", "Feeding: Breast and solids"]);
+  assert.deepEqual(L("diabetology", { glucose: { value: 142, context: "post_meal" }, hba1c: 7.4 }), ["Blood sugar: 142 mg/dL (post meal)", "HbA1c: 7.4%"]);
+  const risk = { suicidal_ideation: "none", plan: "no", intent: "no", means_access: "no", previous_attempt: "no", homicidal_ideation: "no", substance_use: "no", hopelessness: "no", support: "good" };
+  const psy = L("psychiatry", { phq9: [1, 1, 1, 1, 1, 1, 1, 1, 1], risk, notes: "private" });
+  assert.deepEqual(psy, ["PHQ-9: 9 (mild)"]);
+  const eye = L("ophthalmology", { acuity: { right: { unaided: "6/18", pinhole: "6/9", iop: "24" }, left: { unaided: "6/6" } } });
+  assert.equal(eye[0], "Vision: right 6/9, pressure 24; left 6/6");
+  assert.deepEqual(L("obgyn", { visit: { bp_sys: 150, bp_dia: 95, urine_protein: "+", oedema: true } }), ["Antenatal visit: BP 150/95, urine protein +, swelling"]);
+  assert.deepEqual(L("general", {}), []);
+  await visit(A, "V-SC-9");
+  await C(A, "PUT", "/V-SC-9/specialty/diabetology", { data: { hba1c: 8.1 } });
+  const r = await C(A, "GET", "/V-SC-9/summary");
+  assert.deepEqual(r.data.sections.map((x) => [x.title, x.status, x.lines]), [["Diabetes findings", "draft", ["HbA1c: 8.1%"]]]);
+  assert.deepEqual((await C(B, "GET", "/V-SC-9/summary")).data.sections, []);
 });
