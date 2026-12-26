@@ -227,7 +227,49 @@ function ObGyn({ visitId, patientId }) {
   );
 }
 
-export const PANELS = { paediatrics: Paediatrics, diabetology: Diabetology, psychiatry: Psychiatry, ophthalmology: Ophthalmology, obgyn: ObGyn };
+// Today's dental visit: chart changes, treatment advised and the visit note. The full chart, plan approval and billing stay on the Dental page.
+function Dental({ visitId, patientId }) {
+  const { f, setF, locked, busy, save } = useRecord("dental", visitId, { complaint: "", findings: "", procedure_notes: "", next_visit_on: "", teeth: [], plan: [], done_item_ids: [] });
+  const [opt, setOpt] = useState(null), [d, setD] = useState(null);
+  useEffect(() => { api.get("/dental/options").then((r) => setOpt(r.data)).catch(() => {}); api.get(`/dental/patient/${patientId}`).then((r) => setD(r.data.data)).catch(() => {}); }, [patientId]);
+  if (!opt) return <Spinner size="sm" />;
+  const accepted = (d?.plan || []).filter((p) => p.status === "accepted"), counts = {};
+  (d?.teeth || []).forEach((t) => { if (t.condition !== "healthy") counts[t.condition] = (counts[t.condition] || 0) + 1; });
+  const nice = (c) => c.replaceAll("_", " ");
+  const field = (k, label, props = {}) => <FormControl><FormLabel fontSize="xs" mb={0}>{label}</FormLabel><Input size="sm" isDisabled={locked} value={f[k] ?? ""} onChange={(e) => setF((o) => ({ ...o, [k]: e.target.value }))} {...props} /></FormControl>;
+  const rowsOf = (k, blank, render) => (
+    <Box mb={3}>
+      {(f[k] || []).map((r, i) => <HStack key={i} mb={1} align="end">{render(r, (kk, v) => setF((o) => ({ ...o, [k]: o[k].map((x, j) => (j === i ? { ...x, [kk]: v } : x)) })))}
+        {!locked && <Button size="xs" variant="ghost" onClick={() => setF((o) => ({ ...o, [k]: o[k].filter((_, j) => j !== i) }))}>Remove</Button>}</HStack>)}
+      {!locked && <Button size="xs" variant="outline" onClick={() => setF((o) => ({ ...o, [k]: [...(o[k] || []), blank] }))}>Add</Button>}
+    </Box>
+  );
+  const tick = (id) => setF((o) => ({ ...o, done_item_ids: o.done_item_ids?.includes(id) ? o.done_item_ids.filter((x) => x !== id) : [...(o.done_item_ids || []), id] }));
+  return (
+    <Box>
+      {d && <HStack spacing={2} mb={3} flexWrap="wrap">
+        {Object.entries(counts).map(([c, n]) => <Badge key={c} colorScheme={["caries", "fractured", "mobile"].includes(c) ? "red" : "gray"}>{n} {nice(c)}</Badge>)}
+        {!Object.keys(counts).length && <Badge>Chart: nothing recorded</Badge>}
+        {d.totals.toDo > 0 && <Badge colorScheme="blue">To do: {accepted.length} procedure{accepted.length > 1 ? "s" : ""}, Rs {d.totals.toDo}</Badge>}
+      </HStack>}
+      <SimpleGrid columns={{ base: 1, md: 2 }} spacing={2} mb={3}>{field("complaint", "Complaint")}{field("findings", "Findings")}</SimpleGrid>
+      {accepted.length > 0 && <Box mb={3}><Text fontSize="sm" fontWeight="600" mb={1}>Procedures done today (updates the chart)</Text>
+        {accepted.map((p) => <Checkbox key={p.item_id} display="flex" isDisabled={locked} isChecked={f.done_item_ids?.includes(p.item_id)} onChange={() => tick(p.item_id)}>{p.procedure}{p.tooth ? `, tooth ${p.tooth}` : ""}</Checkbox>)}</Box>}
+      <Text fontSize="sm" fontWeight="600" mb={1}>Tooth findings</Text>
+      {rowsOf("teeth", { tooth: "", condition: "caries" }, (r, set) => <><FormControl w="90px"><FormLabel fontSize="xs" mb={0}>Tooth</FormLabel><Input size="sm" isDisabled={locked} value={r.tooth} onChange={(e) => set("tooth", e.target.value)} /></FormControl>
+        <FormControl><FormLabel fontSize="xs" mb={0}>Condition</FormLabel><Select size="sm" isDisabled={locked} value={r.condition} onChange={(e) => set("condition", e.target.value)}>{opt.conditions.map((c) => <option key={c} value={c}>{nice(c)}</option>)}</Select></FormControl></>)}
+      <Text fontSize="sm" fontWeight="600" mb={1}>Treatment advised</Text>
+      {rowsOf("plan", { procedure: "Filling", tooth: "", cost: "" }, (r, set) => <><FormControl><FormLabel fontSize="xs" mb={0}>Procedure</FormLabel><Select size="sm" isDisabled={locked} value={r.procedure} onChange={(e) => set("procedure", e.target.value)}>{opt.procedures.map((p) => <option key={p.name}>{p.name}</option>)}</Select></FormControl>
+        <FormControl w="90px"><FormLabel fontSize="xs" mb={0}>Tooth</FormLabel><Input size="sm" isDisabled={locked} value={r.tooth ?? ""} onChange={(e) => set("tooth", e.target.value)} /></FormControl>
+        <FormControl w="110px"><FormLabel fontSize="xs" mb={0}>Cost</FormLabel><Input size="sm" type="number" isDisabled={locked} value={r.cost ?? ""} onChange={(e) => set("cost", e.target.value)} /></FormControl></>)}
+      <SimpleGrid columns={{ base: 1, md: 2 }} spacing={2} mb={3}>{field("procedure_notes", "Procedure notes")}{field("next_visit_on", "Next visit", { type: "date" })}</SimpleGrid>
+      <Text fontSize="xs" color="gray.500" mb={3}>Patient approval of the plan, the full tooth chart and billing: <a href="/dental" target="_blank" rel="noreferrer" style={{ textDecoration: "underline" }}>open Dental</a>.</Text>
+      <Footer locked={locked} busy={busy} save={save} what="chart changes, advised treatment and visit note" />
+    </Box>
+  );
+}
+
+export const PANELS = { paediatrics: Paediatrics, diabetology: Diabetology, psychiatry: Psychiatry, ophthalmology: Ophthalmology, obgyn: ObGyn, dental: Dental };
 
 // who the doctor is and which specialty screen applies to this visit
 export function useSpecialtyContext(visitId) {

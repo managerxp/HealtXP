@@ -3,6 +3,7 @@ import express from "express";
 import pool from "../config/database.js";
 import { validateEntry as validateEye } from "../utils/eye.js";
 import { validateEntry as validateOb } from "../utils/ob.js";
+import { validateItem, validateVisit, PROCEDURES as DENTAL_PROCEDURES } from "../utils/dental.js";
 import { keyFor, hasPanel, canAccess, validateSpecialty } from "../utils/specialty.js";
 
 const router = express.Router();
@@ -42,10 +43,35 @@ const addEye = ({ h, patient_id, user }, kind, details, note) => pool.query(
   [h, patient_id, kind, JSON.stringify(details), note, user.id ?? null, user.name ?? null]);
 const activePregnancy = async (h, patient_id) => (await pool.query("SELECT pregnancy_id FROM ob_pregnancies WHERE patient_id = $1 AND hospital_id = $2 AND status = 'active' ORDER BY lmp DESC LIMIT 1", [patient_id, h])).rows[0];
 // refusals that need the database, checked before anything is saved
+const dentalCond = async (h, patient_id) => new Map((await pool.query("SELECT tooth, condition FROM dental_teeth WHERE hospital_id = $1 AND patient_id = $2", [h, patient_id])).rows.map((r) => [r.tooth, r.condition]));
+const setTooth = (h, patient, tooth, condition, note, by) => pool.query(`INSERT INTO dental_teeth (hospital_id, patient_id, tooth, condition, note, updated_by) VALUES ($1,$2,$3,$4,$5,$6)
+  ON CONFLICT (hospital_id, patient_id, tooth) DO UPDATE SET condition = EXCLUDED.condition, note = COALESCE(EXCLUDED.note, dental_teeth.note), updated_by = EXCLUDED.updated_by, updated_at = NOW()`, [h, patient, tooth, condition, note, by ?? null]);
+const hasVisit = (d) => d.complaint || d.findings || d.procedure_notes || d.done_item_ids.length;
 const CHECK = {
+  dental: async ({ h, patient_id, data }) => {
+    if (data.done_item_ids.length && (await pool.query("SELECT 1 FROM dental_plan_items WHERE item_id = ANY($1) AND hospital_id = $2 AND patient_id = $3 AND status = 'accepted'", [data.done_item_ids, h, patient_id])).rowCount !== data.done_item_ids.length)
+      return "Only accepted procedures of this patient can be marked done.";
+    const chart = await dentalCond(h, patient_id); for (const t of data.teeth) chart.set(t.tooth, t.condition);
+    for (const r of data.plan) { const v = validateItem(r, chart.get(r.tooth) ?? null); if (v.error) return v.error; }
+    return null;
+  },
   obgyn: async ({ h, patient_id, data }) => (data.visit && !(await activePregnancy(h, patient_id)) ? "This patient has no active pregnancy. Start one on the Pregnancy Care page first." : null),
 };
 const ON_FINAL = {
+  dental: async (c) => {
+    const { h, patient_id, user, data: d } = c;
+    for (const t of d.teeth) await setTooth(h, patient_id, t.tooth, t.condition, t.note, user.id);
+    for (const x of d.plan) await pool.query("INSERT INTO dental_plan_items (hospital_id, patient_id, tooth, procedure, cost, note, created_by) VALUES ($1,$2,$3,$4,$5,$6,$7)", [h, patient_id, x.tooth, x.procedure, x.cost, x.note, user.id ?? null]);
+    if (!hasVisit(d) && !d.next_visit_on) return;
+    const v = validateVisit({ complaint: d.complaint, findings: d.findings, procedure_notes: d.procedure_notes, done_item_ids: d.done_item_ids, next_visit_on: d.next_visit_on || null });
+    if (v.error) return;
+    const x = v.value, r = await pool.query("INSERT INTO dental_visits (hospital_id, patient_id, visit_date, complaint, findings, procedure_notes, next_visit_on, created_by) VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING visit_id", [h, patient_id, x.day, x.complaint, x.findings, x.notes, x.next, user.id ?? null]);
+    const items = x.ids.length ? (await pool.query("SELECT item_id, tooth, procedure FROM dental_plan_items WHERE item_id = ANY($1) AND hospital_id = $2 AND patient_id = $3", [x.ids, h, patient_id])).rows : [];
+    for (const it of items) {
+      await pool.query("UPDATE dental_plan_items SET status = 'done', done_on = $2::date, visit_id = $3, updated_at = NOW() WHERE item_id = $1", [it.item_id, x.day, r.rows[0].visit_id]);
+      const result = DENTAL_PROCEDURES[it.procedure]?.result; if (it.tooth && result) await setTooth(h, patient_id, it.tooth, result, null, user.id);
+    }
+  },
   obgyn: async (c) => {
     if (!c.data.visit) return;
     const g = await activePregnancy(c.h, c.patient_id), d = validateOb("visit", { details: c.data.visit }).details;

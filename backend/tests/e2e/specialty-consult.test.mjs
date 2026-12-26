@@ -130,3 +130,27 @@ test("SC-06 obgyn: antenatal visit needs an active pregnancy and reaches the pre
   const r = await sql("SELECT kind, details FROM ob_records WHERE patient_id=$1", [A.patient_id]);
   assert.equal(r.rows.length, 1); assert.equal(r.rows[0].details.bp_sys, 150); assert.equal(r.rows[0].details.urine_protein, "+");
 });
+
+test("SC-07 dental: chart, plan and visit note from one consultation, with the chart rules", async () => {
+  assert.equal(keyFor("Dentistry"), "dental");
+  assert.ok(validateSpecialty("dental", { teeth: [{ tooth: 99, condition: "caries" }] }).error);
+  assert.ok(validateSpecialty("dental", { plan: [{ procedure: "Filling", cost: 500 }] }).error, "filling needs a tooth");
+  assert.ok(validateSpecialty("dental", { next_visit_on: "2027-01-01" }).error, "a visit date alone says nothing");
+  assert.equal(validateSpecialty("dental", { complaint: "x", teeth: [{ tooth: "", condition: "caries" }], plan: [{ procedure: "Filling", tooth: "", cost: "" }] }).data.teeth.length, 0, "untouched rows are ignored");
+  await visit(A, "V-SC-8");
+  const url = "/V-SC-8/specialty/dental", P = A.patient_id;
+  // a plan item accepted earlier and one the dentist now advises; tooth 36 is already extracted so a filling there is refused
+  await sql("INSERT INTO dental_teeth (hospital_id, patient_id, tooth, condition) SELECT hospital_id, patient_id, 36, 'extracted' FROM patients WHERE patient_id=$1", [P]);
+  await sql("INSERT INTO dental_plan_items (hospital_id, patient_id, tooth, procedure, cost, status) SELECT hospital_id, patient_id, 16, 'Root canal', 4000, 'accepted' FROM patients WHERE patient_id=$1", [P]);
+  const item = (await sql("SELECT item_id FROM dental_plan_items WHERE patient_id=$1", [P])).rows[0].item_id;
+  assert.equal((await C(A, "PUT", url, { data: { plan: [{ tooth: 36, procedure: "Filling", cost: 800 }] } })).status, 409);
+  assert.equal((await C(A, "PUT", url, { data: { done_item_ids: [item + 999], complaint: "pain" } })).status, 409);
+  const body = { complaint: "Pain upper right", findings: "Deep caries 16", teeth: [{ tooth: 26, condition: "caries" }], plan: [{ tooth: 26, procedure: "Filling", cost: 800 }], done_item_ids: [item], next_visit_on: "2027-03-01" };
+  const x = await C(A, "PUT", url, { status: "final", data: body });
+  assert.equal(x.status, 200, JSON.stringify(x.data));
+  const q = async (t) => (await sql(t, [P])).rows;
+  assert.equal((await q("SELECT condition FROM dental_teeth WHERE patient_id=$1 AND tooth=16"))[0].condition, "root_canal", "done procedure updated the chart");
+  assert.equal((await q("SELECT condition FROM dental_teeth WHERE patient_id=$1 AND tooth=26"))[0].condition, "caries");
+  assert.deepEqual((await q("SELECT procedure, status FROM dental_plan_items WHERE patient_id=$1 ORDER BY item_id")).map((r) => [r.procedure, r.status]), [["Root canal", "done"], ["Filling", "planned"]]);
+  assert.equal((await q("SELECT complaint FROM dental_visits WHERE patient_id=$1"))[0].complaint, "Pain upper right");
+});

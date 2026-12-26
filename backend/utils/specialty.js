@@ -5,6 +5,7 @@ import { validateEntry as validateDiabetes } from "./diabetes.js";
 import { validateEntry as validatePsych } from "./psychiatry.js";
 import { validateEntry as validateEye, EXAM as EYE_EXAM } from "./eye.js";
 import { validateEntry as validateOb } from "./ob.js";
+import { validateTooth, validateItem, validateVisit, PROCEDURES as DENTAL_PROCEDURES } from "./dental.js";
 
 const KEYS = [[/paed|pedi|child|neonat/i, "paediatrics"], [/diabet|endocrin/i, "diabetology"], [/psychiat|mental/i, "psychiatry"],
   [/ophthal|eye/i, "ophthalmology"], [/obstet|gyn|^ob/i, "obgyn"], [/dent/i, "dental"], [/cardio/i, "cardiology"], [/neuro/i, "neurology"],
@@ -71,6 +72,19 @@ const VALIDATORS = {
     if (keys.some((k) => v[k] !== "" && v[k] != null && v[k] !== "not assessed") || v.oedema) {
       out.visit = { ...Object.fromEntries(keys.map((k) => [k, String(v[k] ?? "").trim().slice(0, 20)])), oedema: !!v.oedema };
       const r = validateOb("visit", { details: out.visit }); if (r.error) return r;
+    }
+    return { data: out };
+  },
+  // dental: tooth chart changes, treatment advised and today's visit note. The route checks them against the patient's chart before saving.
+  dental(d = {}) {
+    const txt = (v, n) => String(v ?? "").trim().slice(0, n);
+    const out = { complaint: txt(d.complaint, 300), findings: txt(d.findings, 1000), procedure_notes: txt(d.procedure_notes, 1000), next_visit_on: txt(d.next_visit_on, 10), teeth: [], plan: [], done_item_ids: [] };
+    const empty = (x) => x === "" || x == null; // a row added but left untouched (its dropdown still shows a default) is ignored
+    for (const r of (d.teeth || []).filter((r) => !empty(r?.tooth))) { const v = validateTooth(r); if (v.error) return v; out.teeth.push(v.value); }
+    for (const r of (d.plan || []).filter((r) => !(empty(r?.tooth) && empty(r?.cost) && !DENTAL_PROCEDURES[r?.procedure]?.wholeMouth))) { const v = validateItem(r); if (v.error) return v; out.plan.push(v.value); }
+    out.done_item_ids = [...new Set((d.done_item_ids || []).map(Number).filter(Boolean))];
+    if (out.complaint || out.findings || out.procedure_notes || out.done_item_ids.length || out.next_visit_on) {
+      const v = validateVisit({ complaint: out.complaint, findings: out.findings, procedure_notes: out.procedure_notes, done_item_ids: out.done_item_ids, next_visit_on: out.next_visit_on || null }); if (v.error) return v;
     }
     return { data: out };
   },
