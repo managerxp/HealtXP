@@ -41,3 +41,16 @@
 .pp-card button:active:not(:disabled) {
   transform: translateY(1px);
 }
+
+/* Patient sign-in */
+.pl-page { place-content: center; justify-items: center; gap: 16px; background: radial-gradient(60% 50% at 15% 10%, color-mix(in srgb, var(--hxp-lavender) 35%, transparent), transparent), radial-gradient(50% 45% at 90% 90%, rgba(165, 232, 155, .35), transparent), var(--hxp-canvas); }
+.pl-card { max-width: 420px; padding: 36px 32px 28px; text-align: center; box-shadow: 0 20px 50px rgba(20, 16, 50, .10); }
+.pl-card .pp-label { text-align: left; }
+.pl-brand { display: grid; justify-items: center; gap: 10px; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--hxp-border-soft); }
+.pl-logo { width: 88px; height: 88px; border-radius: 22px; object-fit: contain; background: #fff; border: 1px solid var(--hxp-border-soft); padding: 8px; }
+.pl-initial { display: grid; place-items: center; font-size: 38px; font-weight: 700; color: #161616; background: var(--hxp-lavender); border: 0; }
+.pl-name { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.pl-chip { font-size: 12px; font-weight: 600; color: var(--hxp-lavender-ink); border: 1px solid var(--hxp-border-soft); border-radius: 999px; padding: 3px 12px; }
+.pl-features { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pl-features li { display: grid; justify-items: center; gap: 6px; padding: 12px 4px; border-radius: 12px; background: var(--hxp-surface-subtle); font-size: 12px; font-weight: 600; color: var(--hxp-ink-secondary); }
+.pl-foot { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; margin: 0; font-size: 12px; color: var(--hxp-ink-secondary); text-align: center; }
