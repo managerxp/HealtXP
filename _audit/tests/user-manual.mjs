@@ -40,11 +40,8 @@ const step = async (page, file, path, title, lines, act) => chapters.at(-1).step
 
 chapter("Getting started", "Everyone", "How to sign in and find your way around.");
 await step(guest, "01-signin", "/login", "Sign in", ["Open HealthXP and choose Sign In.", "Type your work email and password, then press Sign in to workspace.", "Forgot your password? Use the link above the password box."]);
-await step(user, "02-home", "/dashboard", "Your dashboard", ["The left bar lists every module by name.", "The large cards are the daily jobs: register a patient, book an appointment, open the patient list.", "Press Ctrl K (or click the search box) to jump to any page."]);
-await step(user, "03-minimise", "/dashboard", "Make the side bar smaller", ["Press Minimise at the bottom of the side bar to keep only the icons. Press it again to bring the names back.", "Dark mode / Light mode is just below it. Both choices are remembered on this computer."], (p) => p.getByRole("button", { name: "Minimise sidebar" }).click());
-await user.getByRole("button", { name: "Expand sidebar" }).click().catch(() => {});
-await step(user, "04-clinic", "/dashboard", "Clinic mode and Hospital mode", ["Press Clinic at the top of the screen for a short menu and a home page of 9 big steps in the order a clinic works: New patient, Book appointment, Check-in and token, Waiting list, Vitals, Doctor sees patient, Prescription, Bill and payment, Medicines.", "A new clinic chooses Clinic or Hospital when it signs up, and then sees only its own menu. The super admin can change this later.", "Press Hospital to get every module back: inpatients, finance, staff, stores and setup.", "The choice is remembered on this computer. Use Clinic for a small clinic, Hospital for a full hospital."], (p) => p.getByRole("button", { name: "Clinic", exact: true }).click());
-await user.getByRole("button", { name: "Hospital", exact: true }).click().catch(() => {});
+await step(user, "02-home", "/dashboard", "Your dashboard", ["The menu along the top lists every part of HealthXP. Point at a name to see its pages.", "The large cards are the daily jobs: register a patient, book an appointment, open the patient list.", "Press Ctrl K (or click the search box) to jump to any page.", "Prefer the menu on the left? Press the side menu button at the top right. The same button brings the top menu back."]);
+await step(user, "03-account", "/dashboard", "Your account menu", ["Press your name at the top right.", "Here are My clinics, the User manual and Sign out.", "Whether you see the Clinic menu (short) or the Hospital menu (full) is chosen when the clinic signs up. The HealthXP team can change it."], (p) => p.getByRole("button", { name: /^Account menu for/ }).click());
 
 chapter("1. Register a patient", "Front desk", "Do this once, the first time a patient visits. The patient gets a UMR number that follows them everywhere.");
 await step(user, "10-register", "/add-patient/basic", "Basic details", ["Choose Primary Profile, or Family Member if they belong to someone already registered.", "Fill name, date of birth, gender and phone. Fields are saved as you move to the next step."], async (p) => {
@@ -68,6 +65,16 @@ await step(guest, "24-token-page", "/queue?h=" + hid, "What the patient sees", [
 chapter("3. Vitals, consultation and prescription", "Nurse and doctor", "The nurse records vitals; the doctor sees them during the consultation.");
 await step(user, "30-vitals", "/opd-vitals", "Record vitals (nurse)", ["Pick the waiting patient and enter the vitals your hospital uses.", "Save; the doctor sees exactly what was recorded."]);
 await step(user, "31-consult", "/opd-consultation", "Consult (doctor)", ["Open the patient from your queue.", "Write complaints and diagnosis, add medicines with dose, days and food timing, and add lab tests.", "Lab tests the lab offers become lab orders automatically; priced tests go onto the visit's bill.", "Fill Come back on to set the next visit. The patient gets a WhatsApp reminder the day before (once WhatsApp is set up and Autopilot is on)."]);
+
+chapter("Dental", "Dentist, front desk", "Tooth chart, treatment plan, quotation, consent and chair calendar. Open OPD, then Dental.");
+await step(user, "D5-dental", "/dental", "Find the patient", ["Type 3 letters of the name or phone and tap the patient.", "The tooth chart opens. Tap a tooth to record its condition. Tooth numbers follow the FDI system; press Show milk teeth for a child."], async (p) => {
+  const box = p.getByPlaceholder("Find the patient: type 3 letters of the name or phone");
+  await box.fill(process.env.DENTAL_PATIENT || "tes");
+  await p.waitForTimeout(2500);
+  await box.locator("xpath=following-sibling::div[1]/div[1]").click();
+  await p.getByText("Tooth chart", { exact: true }).waitFor({ timeout: 20000 });
+});
+await step(user, "D6-chairs", "/dental", "Chair calendar, plan and consent", ["Add your chairs once on Chair calendar, then give each appointment a chair.", "On the patient record, add procedures with their cost to the treatment plan. Tick the ones the patient is considering to make a quotation they can be given.", "Press Take consent before a procedure; the patient signs on the screen. A signed consent cannot be changed or deleted.", "Record each sitting, mark the procedure done in a visit note, and bill accepted or done procedures. Each is billed once."], (p) => p.getByRole("button", { name: "Chair calendar" }).click());
 
 chapter("4. Laboratory", "Lab staff", "The tube label is linked to the patient when the sample is collected, not when the label is printed.");
 await step(user, "40-labels", "/lab-labels", "Print tube labels", ["Create labels by container type and print them. Each has its own number, a QR code and a barcode.", "Stick the label along the length of the tube, so the barcode lines go around it.", "A printed label belongs to no patient yet."]);
@@ -109,6 +116,8 @@ await step(user, "C0-drug", "/drug-master", "Add a medicine", ["Open Drug Master
 });
 chapter("Patient portal", "Patients", "Patients see their own lab reports and appointments on their phone. Staff only need to tell them the address.");
 await step(guest, "D0-portal-login", "/patient-login?h=1", "Patient sign-in", ["Give the patient your hospital's portal link: the address ends in /patient-login?h= followed by your hospital number. Without it the page asks for the link.", "Type the mobile number given at registration and choose WhatsApp or SMS.", "Press Send code, then type the 6-digit code and press Sign in.", "A wrong number or code is refused, so nobody sees another patient's records."], (p) => p.locator("#pp-phone").fill("98765 43210"));
+await step(user, "D2-booking", "/patient-portal-link", "Switch on online booking", ["Open Patient portal link. Tick Take bookings online.", "This publishes a page with your doctors, specialities, consultation fees and open times. Patients book there, and can move or cancel a booking.", "Set each doctor's fee and time slots first. No booking is offered on a clinic holiday.", "Copy the link, or print the code for the reception desk."]);
+await step(user, "D3-payments", "/patient-portal-link", "How patients pay", ["Pay at the hospital is always offered.", "To take money from a patient's phone, fill in Razorpay keys, a UPI ID or your bank's payment page, then press Save. The money goes to your own account.", "Razorpay payments are marked paid by themselves. For UPI or bank payments the front desk checks the money arrived and marks it paid.", "A cancelled paid booking is listed here; the administrator approves each refund."], (p) => p.getByText("How patients pay").scrollIntoViewIfNeeded());
 chapter("Patient feedback", "Front desk, administrator", "Patients rate their visit from a link; staff read the answers.");
 await step(user, "D1-feedback", "/feedback-dashboard", "Read the feedback", ["After a visit the patient is sent a personal feedback link (WhatsApp, once it is set up for your hospital).", "The patient opens it, answers and submits. A link can be used once.", "Open Feedback here to read the answers and spot problems early."]);
 chapter("Several clinics and branches", "Owner or administrator", "One person can run many clinics or branches with the same email and password.");
@@ -148,8 +157,12 @@ await step(user, "P4-bank", "/payroll", "Bank file and payslips", ["Press Bank f
 chapter("Registering a new hospital or clinic", "Owner", "The first sign-up form for a new clinic or hospital.");
 await step(guest, "S1-signup", "/login?mode=signup", "Hospital details", ["Choose Clinic (short menu) or Hospital (full menu).", "Pick the country code beside the contact number. The flag list is searchable, and picking a country also sets the country and currency below it.", "Type the street. Address suggestions appear: press one to fill the city, state and postal code, then correct anything that is wrong."]);
 
+chapter("Plans and opening day", "Owner or administrator", "Choose a plan by the number of doctors, and get ready for the first day.");
+await step(user, "S2-plan", "/my-plan", "Choose a plan", ["Open My Plan. A new account has a 14 day free trial.", "Type how many doctors you have, then press Request this plan. Only doctors are counted; nurses and reception are free. Prices are before GST.", "The HealthXP team switches the plan on once payment is received. At the doctor limit, ask for more seats before adding another doctor."]);
+await step(user, "S3-golive", "/go-live", "Go-live kit", ["Open Go-live. Work through the setup checklist until it is green.", "Set each doctor's consultation fee and the first-visit fee, then press Save fees.", "Bring in old patients: download the template, fill it, press Check the file, then import.", "Print the first-day guide for each team."]);
+
 chapter("Sign out", "Everyone", "Always sign out on a shared computer.");
-await step(user, "60-signout", "/dashboard", "Sign out", ["Press Sign out at the bottom of the side bar."]);
+await step(user, "60-signout", "/dashboard", "Sign out", ["Press your name at the top right, then Sign out."], (p) => p.getByRole("button", { name: /^Account menu for/ }).click());
 await browser.close();
 chapters.slice(1).forEach((c, i) => { c.title = `${i + 1}. ${c.title.replace(/^\d+\. /, "")}`; });
 
