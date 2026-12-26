@@ -25,6 +25,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
+import SeatPicker, { useSeats, plansFor, isSeatPlan, seatPrice, rupees, period } from "../components/SeatPicker";
 import { useAuth } from "../context/AuthContext";
 import { DataTable, PageHeader, StatusBadge, SurfacePanel } from "../components/hims";
 
@@ -52,6 +53,8 @@ export default function MyPlan() {
   const [loading, setLoading] = useState(true);
   const [activatingPlanId, setActivatingPlanId] = useState(null);
 
+  const { info, seats, setSeats, load: loadSeats } = useSeats(API_BASE, hospitalId);
+
   const loadMyPlan = useCallback(async () => {
     if (!hospitalId) {
       setLoading(false);
@@ -59,6 +62,7 @@ export default function MyPlan() {
     }
     try {
       setLoading(true);
+      await loadSeats();
       const [subRes, plansRes] = await Promise.all([
         fetch(`${API_BASE}/plans/subscription/${hospitalId}`),
         fetch(`${API_BASE}/plans/active?hospital_id=${hospitalId}`),
@@ -83,7 +87,7 @@ export default function MyPlan() {
     } finally {
       setLoading(false);
     }
-  }, [hospitalId, toast]);
+  }, [hospitalId, toast, loadSeats]);
 
   useEffect(() => {
     if (isHospitalAdmin) {
@@ -131,6 +135,7 @@ export default function MyPlan() {
         body: JSON.stringify({
           hospital_id: hospitalId,
           plan_id: plan.plan_id,
+          ...(isSeatPlan(plan) && { seats }),
         }),
       });
       const data = await res.json();
@@ -138,7 +143,13 @@ export default function MyPlan() {
         throw new Error(data.message || "Could not update subscription");
       }
 
-      toast({
+      toast(data.requested ? {
+        title: "Request sent",
+        description: `${rupees(data.data.amount)} plus GST. ${data.message}`,
+        status: "info",
+        duration: 6000,
+        isClosable: true,
+      } : {
         title: `${plan.plan_name} Activated`,
         description: `Your hospital is now on the ${plan.plan_name} plan (${plan.duration_days} days).`,
         status: "success",
@@ -146,7 +157,7 @@ export default function MyPlan() {
         isClosable: true,
       });
 
-      await refreshUser();
+      if (!data.requested) await refreshUser();
       await loadMyPlan();
     } catch (error) {
       toast({
@@ -367,8 +378,9 @@ export default function MyPlan() {
 
           {/* Upgrade / Available Plans */}
           <SurfacePanel title="Available Plans & Upgrades">
-            <SimpleGrid columns={{ base: 1, md: Math.min(3, Math.max(1, plans.length)) }} spacing="16px">
-              {plans.map((plan) => {
+            <SeatPicker info={info} seats={seats} setSeats={setSeats} />
+            <SimpleGrid columns={{ base: 1, md: Math.min(3, Math.max(1, plansFor(plans, info).length)) }} spacing="16px">
+              {plansFor(plans, info).map((plan) => {
                 const isCurrent = activeSub?.plan_id === plan.plan_id;
                 const trialBlocked = Boolean(plan.is_free_trial) && !canUseFreeTrial;
                 const features = Array.isArray(plan.features) ? plan.features : [];
@@ -422,12 +434,10 @@ export default function MyPlan() {
 
                       <Flex align="baseline" gap="5px" my="14px">
                         <Text fontSize="28px" fontWeight="800" color="#161616">
-                          {Number(plan.price) === 0
-                            ? "Free"
-                            : `${plan.currency || "INR"} ${Number(plan.price).toLocaleString()}`}
+                          {Number(plan.price) === 0 ? "Free" : rupees(seatPrice(plan, seats))}
                         </Text>
                         <Text fontSize="14px" color="var(--hx-muted)">
-                          / {plan.duration_days} days
+                          {period(plan)}
                         </Text>
                       </Flex>
 
@@ -449,7 +459,7 @@ export default function MyPlan() {
                       w="100%"
                       h="40px"
                       borderRadius="999px"
-                      isDisabled={trialBlocked || isCurrent}
+                      isDisabled={trialBlocked || (isCurrent && !isSeatPlan(plan))}
                       isLoading={activatingPlanId === plan.plan_id}
                       bg={isCurrent ? "#EAF9E7" : "#111111"}
                       color={isCurrent ? "#166534" : "#FFFFFF"}
@@ -457,10 +467,10 @@ export default function MyPlan() {
                       onClick={() => handleSwitchPlan(plan)}
                     >
                       {isCurrent
-                        ? "Active Plan"
+                        ? !isSeatPlan(plan) ? "Active Plan" : seats > activeSub.doctor_seats ? "Add doctors" : "Renew"
                         : trialBlocked
                           ? "Free Trial Claimed"
-                          : `Switch to ${plan.plan_name}`}
+                          : isSeatPlan(plan) ? "Request this plan" : `Switch to ${plan.plan_name}`}
                     </Button>
                   </Box>
                 );

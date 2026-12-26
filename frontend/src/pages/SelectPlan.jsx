@@ -26,6 +26,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
+import SeatPicker, { useSeats, plansFor, isSeatPlan, seatPrice, rupees, period } from "../components/SeatPicker";
 import { useAuth } from "../context/AuthContext";
 import healthxpLogo from "../assets/logo/healthxp-mark-light.svg";
 
@@ -53,6 +54,8 @@ export default function SelectPlan() {
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
 
+  const { info, seats, setSeats, load: loadSeats } = useSeats(API_BASE, targetHospitalId);
+
   const loadPlansAndEligibility = useCallback(async () => {
     if (!targetHospitalId) {
       setLoading(false);
@@ -67,7 +70,7 @@ export default function SelectPlan() {
       const plansData = await plansRes.json();
       const subData = await subRes.json();
 
-      const loadedPlans = plansData?.success ? plansData.data || [] : [];
+      const loadedPlans = plansFor(plansData?.success ? plansData.data || [] : [], await loadSeats());
       const subInfo = subData?.success ? subData.data : plansData?.eligibility || null;
 
       setPlans(loadedPlans);
@@ -108,7 +111,7 @@ export default function SelectPlan() {
     } finally {
       setLoading(false);
     }
-  }, [targetHospitalId, paramHospId, toast]);
+  }, [targetHospitalId, paramHospId, toast, loadSeats]);
 
   useEffect(() => {
     loadPlansAndEligibility();
@@ -162,12 +165,19 @@ export default function SelectPlan() {
         body: JSON.stringify({
           hospital_id: targetHospitalId,
           plan_id: selectedPlan.plan_id,
+          ...(isSeatPlan(selectedPlan) && { seats }),
         }),
       });
       const data = await res.json();
 
       if (!res.ok || !data.success) {
         throw new Error(data.message || "Failed to activate plan");
+      }
+
+      if (data.requested) {
+        toast({ title: "Request sent", description: `${rupees(data.data.amount)} plus GST. ${data.message}`, status: "info", duration: 6000, isClosable: true });
+        await loadSeats();
+        return;
       }
 
       toast({
@@ -344,6 +354,7 @@ export default function SelectPlan() {
           </Alert>
         ) : (
           <>
+            <SeatPicker info={info} seats={seats} setSeats={setSeats} />
             <SimpleGrid columns={{ base: 1, md: Math.min(3, plans.length) }} spacing="18px" mb="24px">
               {plans.map((plan) => {
                 const isTrial = Boolean(plan.is_free_trial);
@@ -412,12 +423,10 @@ export default function SelectPlan() {
 
                       <Flex align="baseline" gap="6px" my="18px">
                         <Text fontSize="32px" fontWeight="800" color="#161616" letterSpacing="-0.03em">
-                          {Number(plan.price) === 0
-                            ? "Free"
-                            : `${plan.currency || "INR"} ${Number(plan.price).toLocaleString()}`}
+                          {Number(plan.price) === 0 ? "Free" : rupees(seatPrice(plan, seats))}
                         </Text>
                         <Text fontSize="13px" color="#6B6B75" fontWeight="600">
-                          / {plan.duration_days} days
+                          {period(plan)}
                         </Text>
                       </Flex>
 
@@ -516,7 +525,9 @@ export default function SelectPlan() {
               >
                 {selectedPlan?.is_free_trial
                   ? `Start ${selectedPlan.duration_days}-Day Free Trial`
-                  : selectedPlan
+                  : isSeatPlan(selectedPlan) && !isSuperAdmin
+                    ? "Request this plan"
+                    : selectedPlan
                     ? `Activate ${selectedPlan.plan_name}`
                     : "Activate Plan"}
               </Button>

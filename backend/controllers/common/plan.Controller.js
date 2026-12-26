@@ -1,5 +1,7 @@
 import pool from "../../config/database.js";
-import { seedFreeTrialPlanIfEmpty } from "../../utils/plansSeed.js";
+import { seedFreeTrialPlanIfEmpty, seedDoctorPlans } from "../../utils/plansSeed.js";
+import { quote, activeDoctors, seatPlan } from "../../utils/seats.js";
+import { isSuperAdmin } from "../../middleware/authz.js";
 import {
   sendPlanActivatedEmail,
   sendPlanExpiringEmail,
@@ -233,6 +235,7 @@ export const getHospitalSubscriptionState = async (db, hospitalId) => {
 export const getAllPlans = async (req, res) => {
   try {
     await seedFreeTrialPlanIfEmpty(pool);
+    await seedDoctorPlans(pool);
 
     const result = await pool.query(`
       SELECT
@@ -265,6 +268,7 @@ export const getAllPlans = async (req, res) => {
 export const getActivePlans = async (req, res) => {
   try {
     await seedFreeTrialPlanIfEmpty(pool);
+    await seedDoctorPlans(pool);
 
     const hospId = req.query.hospital_id ? parseInt(req.query.hospital_id, 10) : null;
 
@@ -449,7 +453,8 @@ export const updatePlan = async (req, res) => {
            max_users = $8,
            features = $9::jsonb,
            is_active = COALESCE($10, is_active),
-           updated_at = CURRENT_TIMESTAMP
+           updated_at = CURRENT_TIMESTAMP,
+           extra_doctor_price = COALESCE($12, extra_doctor_price)
        WHERE plan_id = $11
        RETURNING *`,
       [
@@ -464,6 +469,7 @@ export const updatePlan = async (req, res) => {
         JSON.stringify(parsedFeatures),
         typeof is_active === "boolean" ? is_active : null,
         plan_id,
+        Number(req.body.extra_doctor_price) > 0 ? Number(req.body.extra_doctor_price) : null,
       ]
     );
 
@@ -685,6 +691,33 @@ export const subscribeHospitalToPlan = async (req, res) => {
       }
     }
 
+    // what it costs for this number of doctors
+    if (plan.facility) {
+      const type = (await client.query("SELECT facility_type FROM hospital_info WHERE hospital_id = $1", [hospId])).rows[0]?.facility_type === "clinic" ? "clinic" : "hospital";
+      if (type !== plan.facility) {
+        await client.query("ROLLBACK");
+        return res.status(400).json({ success: false, message: `This plan is for a ${plan.facility}.` });
+      }
+    }
+    const active = (await client.query(
+      `SELECT * FROM hospital_subscriptions WHERE hospital_id = $1 AND status = 'active' AND ends_at > CURRENT_TIMESTAMP ORDER BY ends_at DESC LIMIT 1`, [hospId])).rows[0];
+    const q = quote(plan, req.body.seats ?? active?.doctor_seats ?? plan.included_doctors, await activeDoctors(client, hospId), active);
+    if (q.error) {
+      await client.query("ROLLBACK");
+      return res.status(400).json({ success: false, message: q.error });
+    }
+
+    // Money is collected outside the app for now, so a clinic only asks for a paid plan; the super admin switches it on.
+    if (seatPlan(plan) && !isSuperAdmin(req.user)) {
+      await client.query("DELETE FROM hospital_subscriptions WHERE hospital_id = $1 AND status = 'requested'", [hospId]);
+      await client.query(
+        `INSERT INTO hospital_subscriptions (hospital_id, plan_id, plan_name, status, starts_at, ends_at, amount_paid, doctor_seats)
+         VALUES ($1,$2,$3,'requested',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP,$4,$5)`, [hospId, plan.plan_id, plan.plan_name, q.amount, q.seats]);
+      await client.query("COMMIT");
+      return res.status(202).json({ success: true, requested: true, message: "Request sent. Your plan starts once payment is confirmed.", data: { amount: q.amount, seats: q.seats } });
+    }
+    await client.query("DELETE FROM hospital_subscriptions WHERE hospital_id = $1 AND status = 'requested'", [hospId]);
+
     // Deactivate/replace any previous active subscription so only one is active at a time
     await client.query(
       `UPDATE hospital_subscriptions
@@ -697,14 +730,15 @@ export const subscribeHospitalToPlan = async (req, res) => {
     const subInsert = await client.query(
       `INSERT INTO hospital_subscriptions (
         hospital_id, plan_id, plan_name, is_free_trial, status,
-        starts_at, ends_at, amount_paid, created_at, updated_at
+        starts_at, ends_at, amount_paid, created_at, updated_at, doctor_seats
       ) VALUES (
         $1, $2, $3, $4, 'active',
         CURRENT_TIMESTAMP,
-        CURRENT_TIMESTAMP + ($5 || ' days')::interval,
+        COALESCE($7::timestamp, CURRENT_TIMESTAMP) + ($5 || ' days')::interval,
         $6,
         CURRENT_TIMESTAMP,
-        CURRENT_TIMESTAMP
+        CURRENT_TIMESTAMP,
+        $8
       )
       RETURNING *`,
       [
@@ -712,8 +746,10 @@ export const subscribeHospitalToPlan = async (req, res) => {
         plan.plan_id,
         plan.plan_name,
         Boolean(plan.is_free_trial),
-        durationDays,
-        Boolean(plan.is_free_trial) ? 0 : plan.price || 0,
+        q.kind === "add" ? 0 : durationDays,
+        plan.is_free_trial ? 0 : q.amount,
+        q.kind === "new" ? null : active.ends_at,
+        q.seats,
       ]
     );
 
@@ -795,6 +831,7 @@ export const getAllSubscriptions = async (req, res) => {
       JOIN plans p ON p.plan_id = hs.plan_id
       ORDER BY hs.created_at DESC, hs.subscription_id DESC
     `);
+    for (const row of result.rows) if (row.doctor_seats != null) row.active_doctors = await activeDoctors(pool, row.hospital_id);
 
     return res.status(200).json({
       success: true,
@@ -808,5 +845,21 @@ export const getAllSubscriptions = async (req, res) => {
       message: "Failed to fetch subscriptions",
       error: error.message,
     });
+  }
+};
+
+// How many doctors the signed-in hospital has, what it pays for, and any request waiting.
+export const getSeats = async (req, res) => {
+  const id = req.user?.hospital_id || (req.user && isSuperAdmin(req.user) && Number(req.query.hospital_id));
+  if (!id) return res.status(400).json({ success: false, message: "Sign in as a hospital user" });
+  try {
+    const rows = (await pool.query(
+      `SELECT plan_id, plan_name, status, ends_at, doctor_seats, amount_paid::float AS amount FROM hospital_subscriptions
+        WHERE hospital_id = $1 AND (status = 'requested' OR (status = 'active' AND ends_at > CURRENT_TIMESTAMP)) ORDER BY ends_at DESC`, [id])).rows;
+    const facility = (await pool.query("SELECT facility_type FROM hospital_info WHERE hospital_id = $1", [id])).rows[0]?.facility_type === "clinic" ? "clinic" : "hospital";
+    res.json({ success: true, data: { facility, doctors: await activeDoctors(pool, id), active: rows.find((r) => r.status === "active") || null, requested: rows.find((r) => r.status === "requested") || null } });
+  } catch (error) {
+    console.error("Error reading seats:", error);
+    res.status(500).json({ success: false, message: "Failed to read the plan" });
   }
 };

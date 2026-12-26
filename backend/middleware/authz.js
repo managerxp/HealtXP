@@ -8,7 +8,7 @@ import { tenant } from '../config/tenant.js';
 import { recordUploads } from './fileAccess.js';
 
 const deny = (res, message = 'You do not have access to this') => res.status(403).json({ message });
-const isSuperAdmin = (u) => !u.hospital_id && !!u.role && u.role === process.env.ADMIN_ROLE;
+export const isSuperAdmin = (u) => !u.hospital_id && !!u.role && u.role === process.env.ADMIN_ROLE;
 const isStaff = (u) => !!u.hospital_id && !!u.role && u.role !== 'patient';
 const isHospitalAdmin = (u) => isStaff(u) && u.role.toLowerCase() === 'admin';
 const patientIdOf = (u) => Number(u.patientId ?? u.id);

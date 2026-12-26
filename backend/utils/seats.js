@@ -1,0 +1,34 @@
+// Per-doctor plans: what a number of doctors costs, and whether another doctor fits. Prices are before GST.
+export const DOCTOR_ROLES = ["doctor", "consultant doctor", "visiting doctor"];
+export const isDoctor = (role) => String(role ?? "").toLowerCase().split(",").some((r) => DOCTOR_ROLES.includes(r.trim()));
+const round = (n) => Math.round(n * 100) / 100;
+
+// a plan without included_doctors is a flat price (older plans and the free trial): no seat limit
+export const seatPlan = (plan) => plan?.included_doctors != null;
+export const price = (plan, seats) => round(Number(plan.price) + (seatPlan(plan) ? Math.max(0, seats - plan.included_doctors) * Number(plan.extra_doctor_price || 0) : 0));
+
+// What to charge. Adding doctors to the running plan costs only the days left; anything else is a fresh period.
+export function quote(plan, seats, doctors, active, now = Date.now()) {
+  if (!seatPlan(plan)) return { seats: null, amount: round(Number(plan.price)), kind: "new" };
+  const n = Number(seats), least = Math.max(plan.included_doctors, doctors, 1);
+  if (!Number.isInteger(n) || n < least || n > 500) return { error: `Choose at least ${least} doctor${least > 1 ? "s" : ""}.` };
+  const same = active && active.plan_id === plan.plan_id && active.doctor_seats != null;
+  if (!same) return { seats: n, amount: price(plan, n), kind: "new" };
+  const left = Math.max(0, new Date(active.ends_at).getTime() - now) / 864e5;
+  if (n > active.doctor_seats) return { seats: n, amount: round((price(plan, n) - price(plan, active.doctor_seats)) * Math.min(1, left / plan.duration_days)), kind: "add" };
+  if (n < active.doctor_seats && left > 7) return { error: "Fewer doctors can be chosen when the plan is due for renewal." };
+  return { seats: n, amount: price(plan, n), kind: "renew" };
+}
+
+export const activeDoctors = async (db, hospitalId, exceptEmployee = 0) => (await db.query(
+  `SELECT COUNT(*)::int AS n FROM employees WHERE hospital_id = $1 AND is_active IS NOT FALSE AND employee_id <> $3
+      AND EXISTS (SELECT 1 FROM unnest(string_to_array(LOWER(role), ',')) r WHERE TRIM(r) = ANY($2::text[]))`, [hospitalId, DOCTOR_ROLES, exceptEmployee])).rows[0].n;
+
+// The message to show if one more doctor does not fit, else null. Call inside the transaction that saves the doctor.
+export async function seatProblem(db, hospitalId, exceptEmployee = 0) {
+  await db.query("SELECT 1 FROM hospital_info WHERE hospital_id = $1 FOR UPDATE", [hospitalId]); // two saves must not share the last seat
+  const sub = (await db.query("SELECT doctor_seats FROM hospital_subscriptions WHERE hospital_id = $1 AND status = 'active' AND ends_at > CURRENT_TIMESTAMP ORDER BY ends_at DESC LIMIT 1", [hospitalId])).rows[0];
+  if (sub?.doctor_seats == null) return null;
+  const used = await activeDoctors(db, hospitalId, exceptEmployee);
+  return used < sub.doctor_seats ? null : `Your plan covers ${sub.doctor_seats} doctor${sub.doctor_seats > 1 ? "s" : ""} and all are in use. Add a doctor seat under My Plan, then save again.`;
+}

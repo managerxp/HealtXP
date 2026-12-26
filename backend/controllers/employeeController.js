@@ -1,3 +1,4 @@
+import { isDoctor, seatProblem } from "../utils/seats.js";
 import fs from "fs";
 import pool from "../config/database.js";
 import path from "path";
@@ -71,6 +72,14 @@ export const createEmployee = async (req, res) => {
         success: false,
         message: "Hospital ID is required",
       });
+    }
+
+    if (isDoctor(role)) {
+      const full = await seatProblem(client, hospital_id);
+      if (full) {
+        await client.query("ROLLBACK");
+        return res.status(409).json({ success: false, message: full, seat_limit: true });
+      }
     }
 
     // Handle image and signature upload
@@ -494,13 +503,23 @@ export const updateEmployee = async (req, res) => {
 
     // Check if employee exists and get current address and contact IDs
     const existingEmployee = await client.query(
-      'SELECT "photo_url", "signature_url", "address_id", "contact_id" FROM employees WHERE "employee_id" = $1',
+      'SELECT "photo_url", "signature_url", "address_id", "contact_id", role, is_active, hospital_id FROM employees WHERE "employee_id" = $1',
       [id],
     );
 
     if (existingEmployee.rows.length === 0) {
       await client.query("ROLLBACK");
       return res.status(404).json({ message: "Employee not found" });
+    }
+
+    // changing someone into a doctor takes a seat; editing a doctor who already has one never does
+    const before = existingEmployee.rows[0];
+    if (isDoctor(role) && !isDoctor(before.role) && before.is_active !== false) {
+      const full = await seatProblem(client, before.hospital_id, Number(id));
+      if (full) {
+        await client.query("ROLLBACK");
+        return res.status(409).json({ success: false, message: full, seat_limit: true });
+      }
     }
 
     const currentAddressId = existingEmployee.rows[0].address_id;

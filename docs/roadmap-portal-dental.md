@@ -66,6 +66,8 @@ Enterprise, proposed terms (confirm each before promising it to a customer):
 
 Note: the service today runs on one server, so do not promise more than 99.5% until there is a standby server and monitoring.
 
+Status: built. Six plans are added at the prices above (Enterprise stays by hand). A clinic or hospital asks for one, and the super admin activates it under Subscription Plans once paid. Not built: taking the payment inside the app, and GST on an invoice.
+
 ## Phase 6: payments and later
 - Pay the consultation fee while booking, refunds on cancel.
 

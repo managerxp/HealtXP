@@ -156,6 +156,8 @@ export default function AdminPlans() {
       plan_code: plan.plan_code || "",
       description: plan.description || "",
       price: String(plan.price ?? 0),
+      included_doctors: plan.included_doctors,
+      extra_doctor_price: String(plan.extra_doctor_price ?? ""),
       currency: plan.currency || "INR",
       duration_days: String(plan.duration_days || 30),
       is_free_trial: Boolean(plan.is_free_trial),
@@ -208,6 +210,7 @@ export default function AdminPlans() {
           plan_code: form.plan_code.trim() || undefined,
           description: form.description.trim() || null,
           price: form.is_free_trial ? 0 : parseFloat(form.price || 0),
+          extra_doctor_price: form.extra_doctor_price,
           currency: form.currency || "INR",
           duration_days: duration,
           is_free_trial: form.is_free_trial,
@@ -302,6 +305,23 @@ export default function AdminPlans() {
     }
   };
 
+  // money is collected outside the app: switching on a requested plan says it has been paid
+  const activateRequest = async (s) => {
+    try {
+      const res = await fetch(`${API_BASE}/plans/subscribe`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ hospital_id: s.hospital_id, plan_id: s.plan_id, seats: s.doctor_seats }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.message || "Could not activate");
+      toast({ title: data.message, status: "success", duration: 4000, isClosable: true });
+      loadData();
+    } catch (error) {
+      toast({ title: "Activation failed", description: error.message, status: "error", duration: 5000, isClosable: true });
+    }
+  };
+
   const subscriptionColumns = [
     {
       key: "hospital_name",
@@ -330,6 +350,9 @@ export default function AdminPlans() {
               Trial
             </Badge>
           )}
+          {s.doctor_seats && (
+            <Text fontSize="13px" color="var(--hx-muted)">{s.active_doctors} doctors, {s.doctor_seats} paid</Text>
+          )}
         </HStack>
       ),
     },
@@ -357,10 +380,17 @@ export default function AdminPlans() {
       render: (s) => {
         const st = s.effective_status || s.status;
         return (
-          <StatusBadge
-            label={st.charAt(0).toUpperCase() + st.slice(1)}
-            tone={st === "active" ? "success" : st === "expired" ? "danger" : "neutral"}
-          />
+          <HStack spacing={2}>
+            <StatusBadge
+              label={st.charAt(0).toUpperCase() + st.slice(1)}
+              tone={st === "active" ? "success" : st === "expired" ? "danger" : "neutral"}
+            />
+            {st === "requested" && (
+              <Button size="sm" onClick={() => activateRequest(s)}>
+                Activate, ₹{Number(s.amount_paid).toLocaleString("en-IN")} + GST paid
+              </Button>
+            )}
+          </HStack>
         );
       },
     },
@@ -639,6 +669,16 @@ export default function AdminPlans() {
                     borderRadius="12px"
                   />
                 </FormControl>
+
+                {form.included_doctors != null && (
+                  <FormControl>
+                    <FormLabel fontSize="13px" fontWeight="600">
+                      Price per extra doctor (above {form.included_doctors})
+                    </FormLabel>
+                    <Input type="number" min={0} borderRadius="12px" value={form.extra_doctor_price}
+                      onChange={(e) => setForm({ ...form, extra_doctor_price: e.target.value })} />
+                  </FormControl>
+                )}
 
                 <FormControl>
                   <FormLabel fontSize="13px" fontWeight="600">

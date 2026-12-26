@@ -178,6 +178,9 @@ const STATEMENTS = [
   table('dental_sittings', 'sitting_id', 'patient_id INTEGER NOT NULL, item_id INTEGER NOT NULL, sitting_date DATE NOT NULL, note VARCHAR(500), created_by INTEGER'),
   table('dental_quotes', 'quote_id', 'patient_id INTEGER NOT NULL, items JSONB NOT NULL, total NUMERIC(10,2) NOT NULL, valid_until DATE, accepted_at TIMESTAMPTZ, created_by INTEGER'),
   table('dental_consents', 'consent_id', 'patient_id INTEGER NOT NULL, item_id INTEGER, procedure VARCHAR(40), consent_text TEXT NOT NULL, signed_name VARCHAR(120) NOT NULL, relation VARCHAR(30) NOT NULL, signature TEXT NOT NULL, created_by INTEGER'),
+  // per-doctor plans: an empty value means a flat plan with no seat limit, so existing subscribers keep theirs
+  ...columns('plans', ['facility VARCHAR(10)', 'included_doctors INTEGER', 'extra_doctor_price NUMERIC(10,2)']),
+  ...columns('hospital_subscriptions', ['doctor_seats INTEGER']),
   table('dental_visits', 'visit_id', 'patient_id INTEGER NOT NULL, visit_date DATE NOT NULL, complaint VARCHAR(300), findings TEXT, procedure_notes TEXT, next_visit_on DATE, created_by INTEGER'),
   // FHIR API access keys (only a hash of the key is kept)
   table('fhir_keys', 'key_id', 'name VARCHAR(80) NOT NULL, key_hash VARCHAR(64) NOT NULL, key_hint VARCHAR(8), revoked_at TIMESTAMPTZ, last_used_at TIMESTAMPTZ'),
