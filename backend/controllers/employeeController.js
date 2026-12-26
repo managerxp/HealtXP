@@ -5,6 +5,15 @@ import bcrypt from "bcryptjs";
 import crypto from "crypto";
 import { sendWelcomeUserEmail } from "../services/mailerService.js";
 
+// extra specializations arrive as "A,B"; the main one stays in employees.specialization
+async function syncSpecializations(client, employeeId, extra) {
+  if (extra === undefined) return;
+  await client.query("DELETE FROM doctor_specializations WHERE employee_id = $1", [employeeId]);
+  const names = [...new Set(String(extra || "").split(",").map((x) => x.trim()).filter(Boolean))];
+  for (const n of names)
+    await client.query("INSERT INTO doctor_specializations (hospital_id, employee_id, specialization) SELECT hospital_id, employee_id, $2 FROM employees WHERE employee_id = $1", [employeeId, n.slice(0, 100)]);
+}
+
 export const createEmployee = async (req, res) => {
   const client = await pool.connect();
 
@@ -220,6 +229,7 @@ export const createEmployee = async (req, res) => {
       await client.query(bankDetailsQuery, bankDetailsValues);
     }
 
+    await syncSpecializations(client, employeeId, req.body.additional_specializations);
     await client.query("COMMIT");
 
     // Fetch complete employee data with joins
@@ -693,6 +703,7 @@ export const updateEmployee = async (req, res) => {
       ]);
     }
 
+    await syncSpecializations(client, id, req.body.additional_specializations);
     await client.query("COMMIT");
 
     // Fetch updated employee data

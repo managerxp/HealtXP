@@ -19,6 +19,7 @@ import {
 } from "react-icons/fa";
 import { useAuth } from "../../context/AuthContext";
 import ConsultationSlip from "./ConsultationSlip";
+import { PANELS, useSpecialtyContext } from "./SpecialtyPanels";
 
 const BaseUrl = import.meta.env.VITE_API_URL;
 
@@ -28,6 +29,8 @@ const OPDStartExaminationPage = () => {
   const hospitalId = user?.hospital_id;
   const navigate = useNavigate();
   const toast = useToast();
+  const specialty = useSpecialtyContext(visit_id);
+  const SpecialtyPanel = specialty?.active ? PANELS[specialty.active.key] : null;
 
   const [visitData, setVisitData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -557,7 +560,7 @@ const OPDStartExaminationPage = () => {
       prescription_id: `RX-${visit_id}`,
       prescription_date: new Date().toISOString(),
       prescribed_by_name: user?.name || visitData?.doctor_name,
-      doctor_specialization: visitData?.department || "General Medicine",
+      doctor_specialization: specialty?.specialties?.[0]?.name || visitData?.department || "General Medicine",
       examinations: prescriptionData.examinations,
       investigations: validInvestigations,
       medicine: prescriptionData.medicine.filter(m => m.drug_name && m.drug_name.trim()),
@@ -609,6 +612,11 @@ const OPDStartExaminationPage = () => {
                 <Badge bg="var(--hx-success-soft)" color="var(--hxp-green-ink)" borderRadius="full" px="10px" py="2px" fontSize="13px" fontWeight="600">
                   Visit #{visit_id}
                 </Badge>
+                {specialty?.doctor && (
+                  <Badge bg="var(--hx-accent-soft)" color="var(--hx-accent-ink)" borderRadius="full" px="10px" py="2px" fontSize="13px" fontWeight="600">
+                    Dr. {specialty.doctor.name}{specialty.specialties.length ? ` · ${specialty.specialties.map((x) => x.name).join(", ")}` : " · General Medicine"}
+                  </Badge>
+                )}
               </HStack>
               <HStack spacing="8px" fontSize="14px" color="var(--hx-muted)" fontWeight="500">
                 <Text>{visitData.age || "N/A"} yrs</Text>
@@ -685,6 +693,7 @@ const OPDStartExaminationPage = () => {
                     {totalRxItems > 0 && <Badge bg="var(--hx-success-soft)" color="var(--hxp-green-ink)" borderRadius="full" px="7px" py="1px" ml="6px" fontSize="13px">{totalRxItems}</Badge>}
                   </Tab>
                   <Tab _selected={{ color: "var(--hx-ink)", fontWeight: "700" }} color="var(--hx-muted)" fontWeight="600" fontSize="14px" py="10px">Decision</Tab>
+                  {SpecialtyPanel && <Tab _selected={{ color: "var(--hx-ink)", fontWeight: "700" }} color="var(--hx-muted)" fontWeight="600" fontSize="14px" py="10px">{specialty.active.name}</Tab>}
                 </TabList>
 
                 <TabPanels p="16px">
@@ -1222,6 +1231,7 @@ const OPDStartExaminationPage = () => {
                       )}
                     </FormControl>
                   </TabPanel>
+                  {SpecialtyPanel && <TabPanel px={0} py={1}><SpecialtyPanel visitId={visit_id} patientId={visitData.patient_id} /></TabPanel>}
                 </TabPanels>
               </Tabs>
             </Box>

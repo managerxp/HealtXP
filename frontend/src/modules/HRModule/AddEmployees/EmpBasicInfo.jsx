@@ -17,6 +17,7 @@ import {
   HStack,
   Icon,
   useDisclosure,
+  Checkbox,
 } from "@chakra-ui/react";
 import { useEmployeeForm } from "../../../context/EmployeeFormContext";
 import MultiSelect from "../../../components/ui/MultiSelect/MultiSelect";
@@ -311,6 +312,24 @@ export function EmpBasicInfo() {
               ))}
             </Select>
           </FormControl>
+
+          {/* Other specializations (the consultation screen offers a panel for each) */}
+          {specializations.length > 1 && (
+            <FormControl>
+              <FormLabel sx={labelStyle}>Also practises</FormLabel>
+              <Flex wrap="wrap" gap={3}>
+                {specializations.filter((n) => n !== formData.specialization).map((n) => {
+                  const picked = String(formData.additional_specializations || "").split(",").filter(Boolean);
+                  return (
+                    <Checkbox key={n} size="sm" isChecked={picked.includes(n)}
+                      onChange={(e) => setFormData((prev) => ({ ...prev, additional_specializations: (e.target.checked ? [...picked, n] : picked.filter((x) => x !== n)).join(",") }))}>
+                      {n}
+                    </Checkbox>
+                  );
+                })}
+              </Flex>
+            </FormControl>
+          )}
 
           {/* Experience */}
           <FormControl isInvalid={!!errors.experienceYears} isRequired>

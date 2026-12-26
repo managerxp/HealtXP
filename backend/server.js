@@ -37,6 +37,7 @@ import publicQueueRouter from "./routes/publicQueue.js";
 import radiologyRouter from "./routes/radiology.js";
 import otRouter from "./routes/ot.js";
 import surgeryRouter from "./routes/surgery.js";
+import consultationRouter from "./routes/consultation.js";
 import patientRoutes from "./routes/patients.js";
 import employeesRouter from "./routes/employees.js";
 import rolesRouter from "./routes/roles.Routes.js";
@@ -421,6 +422,7 @@ app.use("/api/radiology", radiologyRouter);
 app.use("/api/radiology-flags", radiologyFlagsRouter);
 app.use("/api/ot", otRouter);
 app.use("/api/surgery", surgeryRouter);
+app.use("/api/consultation", consultationRouter);
 
 //work_locations
 app.use("/api/work-locations", workLocationRouter);

@@ -1,0 +1,64 @@
+// Specialty part of the consultation: who the doctor is, which specialization screen applies, and the data saved on the visit.
+import express from "express";
+import pool from "../config/database.js";
+import { keyFor, hasPanel, validateSpecialty } from "../utils/specialty.js";
+
+const router = express.Router();
+const wrap = (fn) => (req, res) => fn(req, res).catch((e) => { console.error("CONSULT:", e.message); res.status(500).json({ success: false, message: "Something went wrong." }); });
+const bad = (res, message, code = 400) => res.status(code).json({ success: false, message });
+const roles = (u) => String(u?.role).toLowerCase().split(",").map((r) => r.trim());
+router.use((req, res, next) => (req.user?.hospital_id && !roles(req.user).includes("patient") ? next() : bad(res, "Staff only.", 403)));
+
+// the doctor of a visit: the consulting doctor on today's appointment, else whoever is signed in
+async function doctorOf(visitId, h, userId) {
+  const r = (await pool.query(
+    `SELECT e.employee_id, e.first_name, e.last_name, e.designation, e.specialization FROM opd_visits v
+       LEFT JOIN appointments a ON a.patient_id = v.patient_id AND a.appointment_date::date = v.visit_date::date
+       LEFT JOIN employees e ON e.employee_id = a.emp_id
+      WHERE v.visit_id = $1 AND v.hospital_id = $2 ORDER BY a.appointment_id DESC LIMIT 1`, [visitId, h])).rows[0];
+  if (r?.employee_id) return r;
+  return (await pool.query("SELECT employee_id, first_name, last_name, designation, specialization FROM employees WHERE employee_id = $1 AND hospital_id = $2", [userId, h])).rows[0] || null;
+}
+
+const specialtiesOf = async (doc, h) => {
+  if (!doc) return [];
+  const extra = (await pool.query("SELECT specialization FROM doctor_specializations WHERE employee_id = $1 AND hospital_id = $2 ORDER BY is_primary DESC, id", [doc.employee_id, h])).rows.map((r) => r.specialization);
+  const names = [...new Set([doc.specialization, ...extra].filter(Boolean))];
+  return names.map((name) => ({ name, key: keyFor(name), panel: hasPanel(keyFor(name)) }));
+};
+
+router.get("/context/:visit_id", wrap(async (req, res) => {
+  const h = req.user.hospital_id, vid = req.params.visit_id;
+  if (!(await pool.query("SELECT 1 FROM opd_visits WHERE visit_id = $1 AND hospital_id = $2", [vid, h])).rowCount) return bad(res, "Visit not found.", 404);
+  const doc = await doctorOf(vid, h, req.user.id);
+  const specialties = await specialtiesOf(doc, h);
+  res.json({ success: true, doctor: doc && { id: doc.employee_id, name: `${doc.first_name} ${doc.last_name}`.trim(), designation: doc.designation },
+    specialties, active: specialties.find((s) => s.panel) || null, fallback: "general" });
+}));
+
+router.get("/:visit_id/specialty/:key", wrap(async (req, res) => {
+  const row = (await pool.query("SELECT data, status, template_version, updated_at FROM consultation_specialty_data WHERE visit_id = $1 AND hospital_id = $2 AND specialization_key = $3",
+    [req.params.visit_id, req.user.hospital_id, req.params.key])).rows[0];
+  res.json({ success: true, data: row || null });
+}));
+
+router.put("/:visit_id/specialty/:key", wrap(async (req, res) => {
+  const h = req.user.hospital_id, { visit_id: vid, key } = req.params, status = req.body?.status === "final" ? "final" : "draft";
+  const visit = (await pool.query("SELECT patient_id FROM opd_visits WHERE visit_id = $1 AND hospital_id = $2", [vid, h])).rows[0];
+  if (!visit) return bad(res, "Visit not found.", 404);
+  const v = validateSpecialty(key, req.body?.data); if (v.error) return bad(res, v.error);
+  const old = (await pool.query("SELECT status FROM consultation_specialty_data WHERE visit_id = $1 AND hospital_id = $2 AND specialization_key = $3", [vid, h, key])).rows[0];
+  if (old?.status === "final") return bad(res, "This record is final and cannot be changed.", 409);
+  await pool.query(
+    `INSERT INTO consultation_specialty_data (hospital_id, visit_id, patient_id, specialization_key, template_key, template_version, data, status, recorded_by)
+     VALUES ($1,$2,$3,$4,$4,1,$5,$6,$7)
+     ON CONFLICT (hospital_id, visit_id, specialization_key) DO UPDATE SET data = $5, status = $6, recorded_by = $7, updated_at = NOW()`,
+    [h, vid, visit.patient_id, key, JSON.stringify(v.data), status, req.user.id]);
+  // a final paediatric visit also adds its growth reading to the child's growth history
+  if (status === "final" && key === "paediatrics" && v.data.growth)
+    await pool.query("INSERT INTO paeds_records (hospital_id, patient_id, kind, recorded_at, details, notes, recorded_by, recorded_by_name) VALUES ($1,$2,'growth',NOW(),$3,$4,$5,$6)",
+      [h, visit.patient_id, JSON.stringify(v.data.growth), `From consultation ${vid}`, req.user.id, req.user.name || null]);
+  res.json({ success: true, status });
+}));
+
+export default router;
