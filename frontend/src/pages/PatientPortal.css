@@ -95,5 +95,7 @@ body:has(.pt-page) { background: var(--hxp-canvas); }
 @media (max-width: 760px) {
   .pt-page { grid-template-columns: minmax(0, 1fr); padding: 12px; }
   .pt-side { position: static; }
-  .pt-side nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pt-side nav { display: flex; overflow-x: auto; gap: 6px; padding-bottom: 6px; }
+  .pt-side nav button { flex: none; white-space: nowrap; min-height: 40px; }
 }
+.pt-main a { color: var(--hxp-lavender-ink); text-decoration: underline; }
