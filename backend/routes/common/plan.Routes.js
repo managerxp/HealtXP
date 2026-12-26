@@ -10,6 +10,7 @@ import {
   subscribeHospitalToPlan,
   getAllSubscriptions,
   getSeats,
+  getMyFeatures,
 } from "../../controllers/common/plan.Controller.js";
 
 const PlanRouter = express.Router();
@@ -17,6 +18,7 @@ const PlanRouter = express.Router();
 PlanRouter.get("/", getAllPlans);
 PlanRouter.get("/active", getActivePlans);
 PlanRouter.get("/seats", getSeats);
+PlanRouter.get("/my-features", getMyFeatures);
 PlanRouter.get("/subscriptions", getAllSubscriptions);
 PlanRouter.get("/subscription/:hospital_id", getHospitalSubscription);
 PlanRouter.post("/subscribe", subscribeHospitalToPlan);

@@ -1,5 +1,6 @@
 import pool from "../../config/database.js";
 import { seedFreeTrialPlanIfEmpty, seedDoctorPlans } from "../../utils/plansSeed.js";
+import { FEATURE_KEYS, excludedFor, hiddenPages } from "../../utils/features.js";
 import { quote, activeDoctors, seatPlan } from "../../utils/seats.js";
 import { isSuperAdmin } from "../../middleware/authz.js";
 import {
@@ -376,7 +377,7 @@ export const createPlan = async (req, res) => {
     return res.status(201).json({
       success: true,
       message: "Plan created successfully",
-      data: result.rows[0],
+      data: (await saveLimits(result.rows[0].plan_id, req.body)) || result.rows[0],
     });
   } catch (error) {
     console.error("Error creating plan:", error);
@@ -391,6 +392,29 @@ export const createPlan = async (req, res) => {
       message: "Failed to create plan",
       error: error.message,
     });
+  }
+};
+
+// what a plan allows: only the fields that were sent are changed
+async function saveLimits(planId, body) {
+  const set = [], values = [planId];
+  const put = (column, value, cast = "") => { values.push(value); set.push(`${column} = $${values.length}${cast}`); };
+  const whole = (v) => (Number.isInteger(Number(v)) && Number(v) > 0 ? Number(v) : null);
+  if (Array.isArray(body.excluded_features)) put("excluded_features", JSON.stringify(body.excluded_features.filter((k) => FEATURE_KEYS.includes(k))), "::jsonb");
+  if (body.max_departments !== undefined) put("max_departments", whole(body.max_departments));
+  if (body.included_doctors !== undefined) put("included_doctors", whole(body.included_doctors));
+  if (["clinic", "hospital", ""].includes(body.facility)) put("facility", body.facility || null);
+  if (!set.length) return null;
+  return (await pool.query(`UPDATE plans SET ${set.join(", ")} WHERE plan_id = $1 RETURNING *`, values)).rows[0];
+}
+
+export const getMyFeatures = async (req, res) => {
+  try {
+    const excluded = req.user?.hospital_id ? await excludedFor(req.user.hospital_id) : [];
+    res.json({ success: true, excluded, hiddenPages: hiddenPages(excluded) });
+  } catch (error) {
+    console.error("Error reading plan features:", error.message);
+    res.status(500).json({ success: false, message: "Failed to read the plan" });
   }
 };
 
@@ -483,7 +507,7 @@ export const updatePlan = async (req, res) => {
     return res.status(200).json({
       success: true,
       message: "Plan updated successfully",
-      data: result.rows[0],
+      data: (await saveLimits(result.rows[0].plan_id, req.body)) || result.rows[0],
     });
   } catch (error) {
     console.error("Error updating plan:", error);

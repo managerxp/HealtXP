@@ -6,6 +6,7 @@ import multer from 'multer';
 import pool from '../config/database.js';
 import { tenant } from '../config/tenant.js';
 import { recordUploads } from './fileAccess.js';
+import { FEATURES, excludedFor, closedBy } from '../utils/features.js';
 
 const deny = (res, message = 'You do not have access to this') => res.status(403).json({ message });
 export const isSuperAdmin = (u) => !u.hospital_id && !!u.role && u.role === process.env.ADMIN_ROLE;
@@ -88,6 +89,10 @@ async function check(req, res, next) {
   if (matches(ADMIN_ONLY, req) && !isHospitalAdmin(user) && !editingSelf) return deny(res, 'Admin access required');
 
   if (otherHospital(user, req.query, req.body)) return deny(res);
+  if (FEATURES.some((f) => f.api.includes(req.path.split('/')[1]))) {
+    const locked = closedBy(req.path, await excludedFor(user.hospital_id));
+    if (locked) return res.status(403).json({ message: `${locked.label} is not part of your plan. See My Plan to upgrade.`, feature_locked: true });
+  }
   const ids = [[PROFILE_SWITCH.test(req.path) && target, OWNED[0][1]]];
   for (const [path, sql] of OWNED) {
     const id = req.path.match(path)?.[1];

@@ -18,6 +18,7 @@ import {
   ModalOverlay,
   Select,
   SimpleGrid,
+  Checkbox,
   Spinner,
   Switch,
   Text,
@@ -146,6 +147,11 @@ export default function AdminPlans() {
     onOpen();
   };
 
+  const [allFeatures, setAllFeatures] = useState([]);
+
+  useEffect(() => { fetch(`${API_BASE}/public-plans`).then((r) => r.json()).then((d) => setAllFeatures(d.features || [])).catch(() => {}); }, []);
+
+
   const openEditModal = (plan) => {
     setEditingPlan(plan);
     const featureLines = Array.isArray(plan.features)
@@ -157,6 +163,9 @@ export default function AdminPlans() {
       description: plan.description || "",
       price: String(plan.price ?? 0),
       included_doctors: plan.included_doctors,
+      max_departments: plan.max_departments ?? "",
+      facility: plan.facility || "",
+      excluded_features: plan.excluded_features || [],
       extra_doctor_price: String(plan.extra_doctor_price ?? ""),
       currency: plan.currency || "INR",
       duration_days: String(plan.duration_days || 30),
@@ -211,6 +220,10 @@ export default function AdminPlans() {
           description: form.description.trim() || null,
           price: form.is_free_trial ? 0 : parseFloat(form.price || 0),
           extra_doctor_price: form.extra_doctor_price,
+          included_doctors: form.included_doctors ?? "",
+          max_departments: form.max_departments ?? "",
+          facility: form.facility || "",
+          excluded_features: form.excluded_features || [],
           currency: form.currency || "INR",
           duration_days: duration,
           is_free_trial: form.is_free_trial,
@@ -670,7 +683,26 @@ export default function AdminPlans() {
                   />
                 </FormControl>
 
-                {form.included_doctors != null && (
+                <FormControl>
+                  <FormLabel fontSize="13px" fontWeight="600">For</FormLabel>
+                  <Select borderRadius="12px" value={form.facility || ""} onChange={(e) => setForm({ ...form, facility: e.target.value })}>
+                    <option value="">Clinics and hospitals</option>
+                    <option value="clinic">Clinics</option>
+                    <option value="hospital">Hospitals</option>
+                  </Select>
+                </FormControl>
+
+                <FormControl>
+                  <FormLabel fontSize="13px" fontWeight="600">Doctors included (empty: any number)</FormLabel>
+                  <Input type="number" min={1} borderRadius="12px" value={form.included_doctors ?? ""} onChange={(e) => setForm({ ...form, included_doctors: e.target.value })} />
+                </FormControl>
+
+                <FormControl>
+                  <FormLabel fontSize="13px" fontWeight="600">Most departments (empty: any number)</FormLabel>
+                  <Input type="number" min={1} borderRadius="12px" value={form.max_departments ?? ""} onChange={(e) => setForm({ ...form, max_departments: e.target.value })} />
+                </FormControl>
+
+                {form.included_doctors != null && form.included_doctors !== "" && (
                   <FormControl>
                     <FormLabel fontSize="13px" fontWeight="600">
                       Price per extra doctor (above {form.included_doctors})
@@ -726,6 +758,23 @@ export default function AdminPlans() {
                   }
                   borderRadius="12px"
                 />
+              </FormControl>
+
+              <FormControl as="fieldset">
+                <FormLabel as="legend" fontSize="13px" fontWeight="600">
+                  Parts of the product this plan includes
+                </FormLabel>
+                <SimpleGrid columns={{ base: 1, md: 2 }} spacing={1}>
+                  {allFeatures.map((f) => {
+                    const out = form.excluded_features || [];
+                    return (
+                      <Checkbox key={f.key} size="sm" isChecked={!out.includes(f.key)}
+                        onChange={(e) => setForm({ ...form, excluded_features: e.target.checked ? out.filter((k) => k !== f.key) : [...out, f.key] })}>
+                        {f.label}
+                      </Checkbox>
+                    );
+                  })}
+                </SimpleGrid>
               </FormControl>
 
               <FormControl>

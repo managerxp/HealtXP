@@ -57,6 +57,12 @@ export const addDepartment = async (req, res) => {
       });
     }
 
+    const limit = (await pool.query(`SELECT p.max_departments, (SELECT COUNT(*)::int FROM departments d WHERE d.hospital_id = $1 AND d.is_active = true) AS have
+      FROM hospital_subscriptions s JOIN plans p ON p.plan_id = s.plan_id WHERE s.hospital_id = $1 AND s.status = 'active' AND s.ends_at > CURRENT_TIMESTAMP ORDER BY s.ends_at DESC, s.subscription_id DESC LIMIT 1`, [hospital_id])).rows[0];
+    if (limit?.max_departments && limit.have >= limit.max_departments) {
+      return res.status(409).json({ message: `Your plan allows ${limit.max_departments} departments. See My Plan to upgrade.`, department_limit: true });
+    }
+
     // Insert new department
     const query = `
       INSERT INTO departments (department, hospital_id) 

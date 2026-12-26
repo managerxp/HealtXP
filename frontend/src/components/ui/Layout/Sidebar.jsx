@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { api } from "../../../utils/api";
 import { useAuth } from "../../../context/AuthContext";
 import WorkspaceShell from "./WorkspaceShell";
 import { clinicModules, specialityModules, useMode } from "../../../utils/appMode";
@@ -11,6 +12,8 @@ export default function HospitalWorkspace({ children }) {
   const [accessibleTabCodes, setAccessibleTabCodes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [mode] = useMode();
+  const [hidden, setHidden] = useState([]);
+  useEffect(() => { api.get("/plans/my-features").then((r) => setHidden(r.data.hiddenPages || [])).catch(() => {}); }, []);
   const roleTokens = String(user?.role || "")
     .toLowerCase()
     .split(",")
@@ -539,7 +542,9 @@ export default function HospitalWorkspace({ children }) {
       items: item.children || [item],
     }))
     .filter(module => module.items.length > 0);
-  const modules = mode === "clinic" ? specialityModules(clinicModules(allModules)) : allModules;
+  const shaped = mode === "clinic" ? specialityModules(clinicModules(allModules)) : allModules;
+  // pages the plan leaves out are not offered (the server refuses them too)
+  const modules = hidden.length ? shaped.map((m) => ({ ...m, items: m.items.filter((i) => !hidden.some((h) => i.path?.startsWith(h))) })).filter((m) => m.items.length) : shaped;
 
   return <WorkspaceShell modules={modules} home="/dashboard">{children}</WorkspaceShell>;
 }

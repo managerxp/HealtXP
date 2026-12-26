@@ -1,4 +1,5 @@
 import pool from "../config/database.js";
+import { CLINIC_LEAVES_OUT } from "./features.js";
 
 /**
  * Checks if the `plans` table is empty.
@@ -71,5 +72,6 @@ export async function seedDoctorPlans(db = pool) {
   for (const [code, name, facility, days, amount, included, extra, text] of DOCTOR_PLANS)
     await db.query(`INSERT INTO plans (plan_code, plan_name, facility, duration_days, price, included_doctors, extra_doctor_price, description, features)
       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,'[]'::jsonb) ON CONFLICT DO NOTHING`, [code, name, facility, days, amount, included, extra, text]);
+  await db.query("UPDATE plans SET excluded_features = $1::jsonb WHERE plan_code IN ('CLINIC_M', 'CLINIC_Y') AND excluded_features IS NULL", [JSON.stringify(CLINIC_LEAVES_OUT)]);
   doctorPlansSeeded = true;
 }

@@ -298,6 +298,8 @@ const STATEMENTS = [
   // consultation fee paid while booking: no bill exists until the money arrives; refunds are recorded on the same row
   ...columns('online_payments', ['appointment_id INTEGER', 'refund_id VARCHAR(60)', 'refunded_at TIMESTAMPTZ', 'refunded_by INTEGER']),
   'ALTER TABLE online_payments ALTER COLUMN invoice_id DROP NOT NULL',
+  // what each plan leaves out, and how many departments it allows (empty = no limit)
+  ...columns('plans', ['excluded_features JSONB', 'max_departments INTEGER']),
   // each clinic's own way of taking money (Razorpay secrets are encrypted), and what the patient says they paid by UPI or bank page
   table('clinic_payments', 'clinic_payment_id', "razorpay_key_id VARCHAR(60), razorpay_secret TEXT, razorpay_hook TEXT, upi_id VARCHAR(100), upi_name VARCHAR(80), bank_link VARCHAR(300)"),
   'CREATE UNIQUE INDEX IF NOT EXISTS clinic_payments_one ON clinic_payments (hospital_id)',
