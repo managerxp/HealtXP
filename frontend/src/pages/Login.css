@@ -42,10 +42,10 @@
   padding: 16px 22px;
 }
 
-/* Sign-up is taller than sign-in: use the window's height, and scroll if it still does not fit.
+/* Sign-in and sign-up share one size, taken from the window. Sign-up scrolls if it still does not fit;
    "safe center" keeps the top reachable instead of cutting both ends. */
 @media (min-width: 961px) {
-  .hxp-auth-stage:has(.hxp-auth-panel--signup.is-visible) { height: clamp(508px, calc(100dvh - 72px), 760px); }
+  .hxp-auth-stage { height: clamp(508px, calc(100dvh - 72px), 760px); }
   .hxp-auth-panel--signup { justify-content: safe center; overflow-y: auto; }
 }
 
