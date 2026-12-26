@@ -147,7 +147,7 @@ a {
   }
   html[data-hx-theme="dark"] :is(
     img:not([src$=".svg"]):not([src^="data:image/svg"]), video, canvas, iframe,
-    .ws-rail, .hxp-auth-hero, .lp-cta
+    .ws-rail, .hxp-auth-hero, .hxp-lp-hero-stage, .hxp-lp-spotlight-nav, .hxp-lp-cta-banner, .hxp-lp-footer
   ) {
     filter: invert(1) hue-rotate(180deg);
   }

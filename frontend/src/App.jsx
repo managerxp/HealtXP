@@ -473,6 +473,8 @@ function App() {
         <Router>
           <Suspense fallback={<div role="status" style={{ padding: 24 }}>Loading...</div>}>
           <Routes>
+            <Route path="/features" element={<LandingPage page="features" />} />
+            <Route path="/pricing" element={<LandingPage page="pricing" />} />
             <Route path="/login" element={<Login />} />
             <Route path="/patient-login" element={<PatientLogin />} />
             <Route path="/pay/:token" element={<PayOnline />} />
