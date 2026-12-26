@@ -1,4 +1,5 @@
 // Patient portal: login code by SMS, family and hospital limits, lab reports.
+import { portalBase, patientLink } from "../../utils/portalUrl.js";
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
@@ -150,6 +151,19 @@ test("PO-09 staff get their own hospital's public portal link; no login, no link
   const r = await api("GET", "/api/portal-link", { token: t.a });
   assert.equal(r.status, 200, JSON.stringify(r.data));
   assert.equal(r.data.hospital_id, id.a);
-  assert.match(r.data.url, new RegExp(`/patient-login\\?h=${id.a}$`));
+  assert.match(r.data.url, new RegExp(`/patient-login\\?h=${id.a}&name=[a-z0-9-]+$`));
   assert.equal((await api("GET", "/api/portal-link")).status, 401);
 });
+
+test("a local test gets a local link; the live address is used otherwise, and the name goes last", () => {
+  const req = (origin) => ({ get: (k) => (k === "origin" ? origin : "server:6100"), protocol: "http" });
+  const was = process.env.PORTAL_URL;
+  process.env.PORTAL_URL = "https://health.example.test/";
+  assert.equal(portalBase(req("http://localhost:5180")), "http://localhost:5180");
+  assert.equal(portalBase(req("http://localhost.evil.test")), "https://health.example.test");
+  assert.equal(portalBase(req(undefined)), "https://health.example.test");
+  process.env.PORTAL_URL = was ?? "";
+  assert.equal(patientLink("https://a.test/", 3, "City Care & Dental (Main)"), "https://a.test/patient-login?h=3&name=city-care-dental-main");
+  assert.equal(patientLink("https://a.test", 3, ""), "https://a.test/patient-login?h=3");
+});
+

@@ -273,9 +273,11 @@ import accountingRouter from "./routes/accounting/accounting.Routes.js";
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-const allowedOrigins = process.env.FRONTEND_URLS
-  ? process.env.FRONTEND_URLS.split(",")
-  : ["http://localhost:5173"];
+// the websites allowed to call this server: FRONTEND_URLS plus the public address; local ports only when nothing is set
+const allowedOrigins = [
+  ...(process.env.FRONTEND_URLS?.split(",") ?? ["http://localhost:5173", "http://localhost:5180"]),
+  process.env.PORTAL_URL,
+].map((url) => url?.trim().replace(/\/+$/, "")).filter(Boolean);
 app.use(
   cors({
     origin: (origin, callback) => {

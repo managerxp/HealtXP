@@ -2,16 +2,17 @@
 // Nothing secret in it: patients still need a one-time code sent to their own phone.
 import express from "express";
 import pool from "../config/database.js";
+import { portalBase, patientLink } from "../utils/portalUrl.js";
 
 const router = express.Router();
 
 const reply = async (req, res) => {
   const id = req.user.hospital_id;
   if (!id) return res.status(400).json({ message: "Sign in as a hospital user" });
-  // PORTAL_URL when set (the real public address), else where this request came from
-  const base = (process.env.PORTAL_URL || req.get("origin") || `${req.protocol}://${req.get("host")}`).replace(/\/$/, "");
-  const on = (await pool.query("SELECT online_booking FROM hospital_info WHERE hospital_id = $1", [id])).rows[0]?.online_booking === true;
-  res.json({ hospital_id: id, url: `${base}/patient-login?h=${id}`, booking_url: `${base}/clinic/${id}`, online_booking: on });
+  const base = portalBase(req);
+  const h = (await pool.query("SELECT hospital_name, online_booking FROM hospital_info WHERE hospital_id = $1", [id])).rows[0];
+  const on = h?.online_booking === true;
+  res.json({ hospital_id: id, url: patientLink(base, id, h?.hospital_name), booking_url: `${base}/clinic/${id}`, online_booking: on });
 };
 router.get("/", (req, res, next) => reply(req, res).catch(next));
 // admin only (middleware/authz.js): publish the clinic's doctors, fees and open times on its booking page

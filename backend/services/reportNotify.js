@@ -1,5 +1,6 @@
 // Tells a patient on WhatsApp that a lab report is ready. Never blocks or fails the lab flow.
 import pool from "../config/database.js";
+import { patientLink } from "../utils/portalUrl.js";
 import { sendTemplateText, whatsappReady } from "./whatsappService.js";
 
 export const notifyReportReady = async (caseSheetId, hospitalId) => {
@@ -16,7 +17,7 @@ export const notifyReportReady = async (caseSheetId, hospitalId) => {
       [caseSheetId, hospitalId],
     );
     if (!rows[0]?.phone_number) return;
-    const link = `${process.env.PORTAL_URL.replace(/\/$/, "")}/patient-login?h=${hospitalId}`;
+    const link = patientLink(process.env.PORTAL_URL, hospitalId, rows[0].hospital_name);
     await sendTemplateText({ to: rows[0].phone_number, template, params: [rows[0].first_name, rows[0].hospital_name, link], hospitalId });
   } catch (e) {
     console.error("Report WhatsApp not sent:", e.response?.data || e.message);

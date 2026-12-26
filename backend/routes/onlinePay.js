@@ -13,6 +13,7 @@
 import express from "express";
 import crypto from "node:crypto";
 import pool from "../config/database.js";
+import { portalBase } from "../utils/portalUrl.js";
 import { createPayment } from "../controllers/NewBill/Payment.Controller.js";
 import { addInvoice } from "../controllers/NewBill/Billing.Controller.js";
 import { reverseVoucher } from "../services/accounting/accountingEngine.service.js";
@@ -109,7 +110,7 @@ staff.post("/link", wrap(async (req, res) => {
   // reuse a link still open for this invoice
   let row = (await pool.query("SELECT * FROM online_payments WHERE hospital_id=$1 AND invoice_id=$2 AND status IN ('created','ordered','claimed') AND created_at > NOW() - ($3 || ' days')::interval ORDER BY online_payment_id DESC LIMIT 1", [h, id, String(LIVE_DAYS)])).rows[0];
   if (!row) row = (await pool.query("INSERT INTO online_payments (hospital_id, invoice_id, token, amount, status, created_by) VALUES ($1,$2,$3,$4,'created',$5) RETURNING *", [h, id, crypto.randomBytes(18).toString("base64url"), dueOf(inv), req.user?.id || null])).rows[0];
-  const origin = (process.env.PORTAL_URL || req.get("origin") || `${req.protocol}://${req.get("host")}`).replace(/\/$/, "");
+  const origin = portalBase(req);
   res.json({ success: true, url: `${origin}/pay/${row.token}`, amount: Number(row.amount), invoiceNumber: inv.invoice_number });
 }));
 staff.get("/invoice/:id", wrap(async (req, res) => {
