@@ -20,6 +20,7 @@ import {
 import { useAuth } from "../../context/AuthContext";
 import ConsultationSlip from "./ConsultationSlip";
 import { PANELS, useSpecialtyContext } from "./SpecialtyPanels";
+import FormsPanel from "./FormsPanel";
 import { api } from "../../utils/api";
 
 const BaseUrl = import.meta.env.VITE_API_URL;
@@ -697,6 +698,7 @@ const OPDStartExaminationPage = () => {
                   </Tab>
                   <Tab _selected={{ color: "var(--hx-ink)", fontWeight: "700" }} color="var(--hx-muted)" fontWeight="600" fontSize="14px" py="10px">Decision</Tab>
                   {SpecialtyPanel && <Tab _selected={{ color: "var(--hx-ink)", fontWeight: "700" }} color="var(--hx-muted)" fontWeight="600" fontSize="14px" py="10px">{specialty.active.name}</Tab>}
+                  <Tab _selected={{ color: "var(--hx-ink)", fontWeight: "700" }} color="var(--hx-muted)" fontWeight="600" fontSize="14px" py="10px">Forms</Tab>
                 </TabList>
 
                 <TabPanels p="16px">
@@ -1235,6 +1237,7 @@ const OPDStartExaminationPage = () => {
                     </FormControl>
                   </TabPanel>
                   {SpecialtyPanel && <TabPanel px={0} py={1}><SpecialtyPanel visitId={visit_id} patientId={visitData.patient_id} /></TabPanel>}
+                  <TabPanel px={0} py={1}><FormsPanel patientId={visitData.patient_id} /></TabPanel>
                 </TabPanels>
               </Tabs>
             </Box>
