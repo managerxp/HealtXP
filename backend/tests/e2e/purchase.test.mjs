@@ -38,7 +38,7 @@ const mk = async (name, email) => {
 };
 const A = await mk("Buy Clinic", "p1@example.test"), B = await mk("Other Buy Clinic", "p2@example.test");
 const dept = (await sql("INSERT INTO departments (hospital_id, department) VALUES ($1,'Surgery') RETURNING dept_id", [A.id])).rows[0].dept_id;
-const uom = (await sql("INSERT INTO uom_master (hospital_id, uom_name, unit) VALUES ($1,'Box','BOX') RETURNING uom_id", [A.id])).rows[0].uom_id;
+const uom = (await sql("INSERT INTO uom_master (hospital_id, uom_name, unit) VALUES ($1,'Carton','CARTON') RETURNING uom_id", [A.id])).rows[0].uom_id;
 const item = async (code) => (await sql("INSERT INTO item_master (hospital_id, item_code, item_name, category_id, uom_id, hsn_code) VALUES ($1,$2,$3,1,$4,'3004') RETURNING item_id", [A.id, code, "Gloves " + code, uom])).rows[0].item_id;
 const [i1, i2] = [await item("G1"), await item("G2")];
 const vend = async (h, n) => (await sql("INSERT INTO vendor_master (hospital_id, company_name, vendor_name) VALUES ($1,$2,$2) RETURNING vendor_id", [h, n])).rows[0].vendor_id;

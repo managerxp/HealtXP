@@ -26,7 +26,7 @@ const mk = async (name, email) => {
 const A = await mk("Analytics Clinic", "a1@example.test"), B = await mk("Other Analytics Clinic", "a2@example.test");
 const d1 = (await sql("INSERT INTO departments (hospital_id, department) VALUES ($1,'Surgery') RETURNING dept_id", [A.id])).rows[0].dept_id;
 const d2 = (await sql("INSERT INTO departments (hospital_id, department) VALUES ($1,'Pharmacy') RETURNING dept_id", [A.id])).rows[0].dept_id;
-const uom = (await sql("INSERT INTO uom_master (hospital_id, uom_name, unit) VALUES ($1,'Box','BOX') RETURNING uom_id", [A.id])).rows[0].uom_id;
+const uom = (await sql("INSERT INTO uom_master (hospital_id, uom_name, unit) VALUES ($1,'Carton','CARTON') RETURNING uom_id", [A.id])).rows[0].uom_id;
 const item = async (c, n) => (await sql("INSERT INTO item_master (hospital_id, item_code, item_name, category_id, uom_id, hsn_code) VALUES ($1,$2,$3,1,$4,'3004') RETURNING item_id", [A.id, c, n, uom])).rows[0].item_id;
 const [gl, sy] = [await item("G", "Gloves"), await item("S", "Syringes")];
 const vend = async (n) => (await sql("INSERT INTO vendor_master (hospital_id, company_name, vendor_name) VALUES ($1,$2,$2) RETURNING vendor_id", [A.id, n])).rows[0].vendor_id;
