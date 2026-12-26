@@ -5,10 +5,42 @@ import csvParser from "csv-parser";
 import { Readable } from "node:stream";
 import pool from "../config/database.js";
 import { generateUMR } from "../utils/generateUMR.js";
+import { DOCTOR_ROLES } from "../utils/seats.js";
+import { createConsultation, updateConsultation } from "../controllers/common/ConsulationMaster.Controller.js";
 
 const router = express.Router();
 const wrap = (fn) => (req, res) => fn(req, res).catch((e) => { console.error("GO LIVE:", e.message); res.status(500).json({ success: false, message: "Something went wrong." }); });
 const isAdmin = (u) => String(u?.role).toLowerCase().split(",").map((r) => r.trim()).includes("admin");
+
+// ---- consultation fees: one per doctor, plus the clinic's first-visit fee ----------------------------------------
+const DOCTORS = `SELECT e.employee_id AS id, TRIM(CONCAT_WS(' ', e.first_name, e.last_name)) AS name, e.specialization, c.consultation_id, c.price::float AS fee
+  FROM employees e LEFT JOIN LATERAL (SELECT consultation_id, price FROM consultation_master WHERE emp_id = e.employee_id AND hospital_id = e.hospital_id AND is_active IS NOT FALSE ORDER BY consultation_id DESC LIMIT 1) c ON TRUE
+  WHERE e.hospital_id = $1 AND e.is_active IS NOT FALSE AND EXISTS (SELECT 1 FROM unnest(string_to_array(LOWER(e.role), ',')) r WHERE TRIM(r) = ANY($2::text[]))
+  ORDER BY e.specialization NULLS LAST, name`;
+const doctorsOf = async (h) => (await pool.query(DOCTORS, [h, DOCTOR_ROLES])).rows;
+const amount = (v) => (v === "" || v == null ? null : Number.isFinite(+v) && +v >= 0 && +v < 1e7 ? Math.round(+v * 100) / 100 : NaN);
+
+router.get("/fees", wrap(async (req, res) => {
+  const h = req.user.hospital_id;
+  const first = (await pool.query("SELECT registration_fee FROM hospital_info WHERE hospital_id=$1", [h])).rows[0]?.registration_fee;
+  res.json({ success: true, firstVisitFee: Number(first ?? 0), doctors: await doctorsOf(h) });
+}));
+router.put("/fees", wrap(async (req, res) => {
+  if (!isAdmin(req.user)) return res.status(403).json({ success: false, message: "Only the clinic administrator can change fees." });
+  const h = req.user.hospital_id, first = amount(req.body?.firstVisitFee), known = new Map((await doctorsOf(h)).map((d) => [d.id, d]));
+  const changes = (Array.isArray(req.body?.doctors) ? req.body.doctors : []).map((d) => ({ doc: known.get(Number(d.id)), fee: amount(d.fee) }));
+  if (Number.isNaN(first) || changes.some((c) => !c.doc || Number.isNaN(c.fee) || c.fee === 0)) return res.status(400).json({ success: false, message: "Enter each fee as a number above 0. Leave it empty to skip." });
+  for (const { doc, fee } of changes) {
+    if (fee == null || fee === doc.fee) continue;
+    let code = 200; // the fee screen's own code also keeps the billing price list in step
+    const out = { status(c) { code = c; return this; }, json() { return this; } };
+    const body = { emp_id: doc.id, price: fee };
+    await (doc.consultation_id ? updateConsultation : createConsultation)({ body, params: { id: doc.consultation_id }, query: { hospital_id: h }, user: req.user }, out);
+    if (code >= 400) return res.status(500).json({ success: false, message: `Could not save the fee for Dr ${doc.name}.` });
+  }
+  if (first != null) await pool.query("UPDATE hospital_info SET registration_fee=$2 WHERE hospital_id=$1", [h, first]);
+  res.json({ success: true, firstVisitFee: first, doctors: await doctorsOf(h) });
+}));
 
 // ---- checklist -------------------------------------------------------------------------------------------------
 const count = async (sql, h) => { try { return Number((await pool.query(sql, [h])).rows[0].n); } catch { return null; } };
@@ -19,6 +51,8 @@ const CHECKS = [
   { key: "beds", group: "Your hospital", label: "Beds (only if you admit patients)", why: "Needed for admissions and the bed chart.", link: "/bed-master", required: false, sql: "SELECT COUNT(*) n FROM beds WHERE hospital_id=$1" },
   { key: "doctors", group: "People", label: "Doctors added", why: "Doctors take the consultation queue.", link: "/add-employee/basic", required: true, sql: "SELECT COUNT(*) n FROM employees WHERE hospital_id=$1 AND LOWER(role) LIKE '%doctor%' AND COALESCE(is_active,TRUE)" },
   { key: "staff", group: "People", label: "Other staff added (reception, nurse, pharmacy, billing)", why: "Each person signs in with their own login.", link: "/employees", required: true, sql: "SELECT COUNT(*) n FROM employees WHERE hospital_id=$1 AND LOWER(role) NOT LIKE '%doctor%' AND LOWER(role) <> 'admin' AND COALESCE(is_active,TRUE)" },
+  { key: "fees", group: "Money", label: "Consultation fee for every doctor", why: "Shown to patients booking online and used on bills. Set them in Consultation fees below.", link: null, required: true,
+    run: async (h) => { const d = await doctorsOf(h), left = d.filter((x) => !(x.fee > 0)).length; return { done: d.length > 0 && !left, note: !d.length ? "Add doctors first" : left ? `${left} without a fee` : "All set" }; } },
   { key: "services", group: "Money", label: "Services (consultation, procedures)", why: "Bills are made from these.", link: "/revised-service-item-mapping", required: true, sql: "SELECT COUNT(*) n FROM service_master WHERE hospital_id=$1" },
   { key: "prices", group: "Money", label: "Service prices", why: "Without a price, a service bills at zero.", link: "/revised-service-item-mapping", required: true, sql: "SELECT COUNT(*) n FROM service_charge_master WHERE hospital_id=$1" },
   { key: "stores", group: "Pharmacy and lab", label: "Pharmacy / store set up (if you have one)", why: "Medicines are issued from a store.", link: "/master/store-master", required: false, sql: "SELECT COUNT(*) n FROM store_master WHERE hospital_id=$1" },

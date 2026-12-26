@@ -1,7 +1,41 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Box, Button, Heading, Text, Progress, Badge, HStack, VStack, Alert, AlertIcon, Table, Thead, Tbody, Tr, Th, Td, SimpleGrid, useToast } from "@chakra-ui/react";
+import { Box, Button, Heading, Text, Progress, Badge, HStack, VStack, Alert, AlertIcon, Table, Thead, Tbody, Tr, Th, Td, SimpleGrid, Input, useToast } from "@chakra-ui/react";
 import { api } from "../utils/api";
+
+// each doctor's consultation fee and the clinic's first-visit fee, in one place
+function Fees({ onSaved }) {
+  const [data, setData] = useState(null), [fees, setFees] = useState({}), [first, setFirst] = useState(""), [busy, setBusy] = useState(false);
+  const toast = useToast();
+  const fill = (d) => { setData(d); setFees(Object.fromEntries(d.doctors.map((x) => [x.id, x.fee ?? ""]))); };
+  useEffect(() => { api.get("/go-live/fees").then((r) => { fill(r.data); setFirst(r.data.firstVisitFee || ""); }).catch(() => {}); }, []);
+  const save = async () => {
+    setBusy(true);
+    try {
+      const r = await api.put("/go-live/fees", { firstVisitFee: first === "" ? 0 : first, doctors: data.doctors.map((d) => ({ id: d.id, fee: fees[d.id] })) });
+      fill(r.data); onSaved(); toast({ status: "success", title: "Fees saved" });
+    } catch (e) { toast({ status: "error", title: e.response?.data?.message || "Could not save the fees." }); }
+    setBusy(false);
+  };
+  if (!data) return null;
+  return (
+    <Box mb={8}>
+      <Heading size="sm" mb={1}>Consultation fees</Heading>
+      <Text fontSize="sm" color="gray.600" mb={3}>What each doctor charges for a consultation, and what a new patient pays once on the first visit.</Text>
+      {!data.doctors.length ? <Alert status="info" borderRadius="md"><AlertIcon />Add your doctors first, then set their fees here.</Alert> : (
+        <Box overflowX="auto"><Table size="sm" bg="white"><Thead><Tr><Th>Doctor</Th><Th>Speciality</Th><Th>Fee (₹)</Th></Tr></Thead><Tbody>
+          {data.doctors.map((d) => <Tr key={d.id}><Td>Dr {d.name}</Td><Td>{d.specialization || "Not set"}</Td>
+            <Td><Input size="sm" w="120px" type="number" min="1" aria-label={`Fee for Dr ${d.name}`} value={fees[d.id] ?? ""} onChange={(e) => setFees({ ...fees, [d.id]: e.target.value })} /></Td></Tr>)}
+        </Tbody></Table></Box>
+      )}
+      <HStack mt={3} flexWrap="wrap">
+        <Text fontSize="sm">First-visit fee (₹)</Text>
+        <Input size="sm" w="120px" type="number" min="0" aria-label="First-visit fee" placeholder="0" value={first} onChange={(e) => setFirst(e.target.value)} />
+        <Button size="sm" colorScheme="blue" isLoading={busy} onClick={save}>Save fees</Button>
+      </HStack>
+    </Box>
+  );
+}
 
 // Go-live kit: what is still missing before opening day, bring in old patients from a spreadsheet, first-day guides per role.
 const GUIDES = [
@@ -52,6 +86,8 @@ export default function GoLive() {
           ))}
         </VStack>
       </>}
+
+      <Fees onSaved={load} />
 
       <Heading size="sm" mb={2}>2. Bring in your old patients</Heading>
       <Text fontSize="sm" color="gray.600" mb={3}>Export your patient list from your old software or Excel as a CSV file, in the layout of our template. Only first_name is required. We check the file first and show every problem before anything is saved. Patients already here (same name and phone) are skipped, so running a file twice is safe.</Text>

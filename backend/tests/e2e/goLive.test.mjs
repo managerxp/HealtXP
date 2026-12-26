@@ -1,7 +1,9 @@
 // Go-live kit through the real server: the readiness checklist and the patient CSV import.
 import test, { after } from "node:test";
 import assert from "node:assert/strict";
-import { resetDb, startServer, api, adminToken, BASE } from "./harness.mjs";
+import pg from "pg";
+import jwt from "jsonwebtoken";
+import { env, resetDb, startServer, api, adminToken, BASE } from "./harness.mjs";
 
 await resetDb();
 const server = await startServer();
@@ -56,4 +58,27 @@ test("family members who share one phone number are all imported", async () => {
 });
 test("a file with the wrong columns is refused", async () => {
   assert.match((await imp("name,mobile\nA,1\n")).data.message, /column names/);
+});
+
+test("consultation fees are set per doctor in go-live, reach the price list, and only the admin changes them", async () => {
+  const join = await api("GET", "/api/go-live/fees", { token });
+  assert.equal(join.status, 200);
+  const before = (await api("GET", "/api/go-live/checklist", { token })).data.items.find((i) => i.key === "fees");
+  assert.equal(before.done, false);
+  const c = new pg.Client({ connectionString: Object.assign(new URL(env.DATABASE_URL), { pathname: "/xp1_test" }).href });
+  await c.connect();
+  const { rows: [emp] } = await c.query("UPDATE employees SET role='Doctor', specialization='Dentistry' WHERE employee_id=(SELECT MIN(employee_id) FROM employees WHERE first_name='Asha') RETURNING employee_id, hospital_id");
+  const put = (body, t = token) => api("PUT", "/api/go-live/fees", { token: t, body });
+  assert.equal((await put({ doctors: [{ id: emp.employee_id, fee: -5 }] })).status, 400);
+  assert.equal((await put({ doctors: [{ id: 999999, fee: 100 }] })).status, 400);
+  assert.equal((await put({ doctors: [] }, jwt.sign({ id: 9, hospital_id: emp.hospital_id, role: "nurse" }, env.JWT_SECRET))).status, 403);
+  for (const fee of [500, 650]) {
+    const r = await put({ firstVisitFee: 100, doctors: [{ id: emp.employee_id, fee }] });
+    assert.equal(r.status, 200, JSON.stringify(r.data)); assert.equal(r.data.doctors[0].fee, fee);
+  }
+  const price = await c.query("SELECT price::float FROM service_item_mapping WHERE hospital_id=$1 AND service_type='Consultation'", [emp.hospital_id]);
+  assert.deepEqual(price.rows.map((r) => r.price), [650], "one billing price, kept in step");
+  assert.equal((await api("GET", "/api/go-live/fees", { token })).data.firstVisitFee, 100);
+  await c.end();
+  assert.equal((await api("GET", "/api/go-live/checklist", { token })).data.items.find((i) => i.key === "fees").done, true);
 });

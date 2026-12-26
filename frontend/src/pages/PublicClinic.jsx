@@ -39,6 +39,7 @@ export default function PublicClinic() {
           {wa.length === 10 && <a className="pp-open" href={`https://wa.me/91${wa}`} target="_blank" rel="noreferrer">WhatsApp</a>}
           <a className="pp-open" href={`/patient-login?h=${id}`}>My reports and bookings</a>
         </div>
+        {clinic.first_visit_fee > 0 && <p className="pp-sub">New patients also pay a first-visit fee of ₹{clinic.first_visit_fee} at the clinic.</p>}
         {!clinic.doctors.length ? <p className="pp-empty">No doctors are listed yet.</p> : (
           <ul className="pp-list">
             {clinic.doctors.map((d) => (

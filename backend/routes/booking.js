@@ -23,7 +23,7 @@ const limited = (req, res, next) => {
 };
 
 const clinic = async (id) => (await pool.query(
-  "SELECT hospital_id, hospital_name, address, contact_number, facility_type FROM hospital_info WHERE hospital_id = $1 AND online_booking IS TRUE AND is_active IS NOT FALSE", [Number(id) || 0])).rows[0];
+  "SELECT hospital_id, hospital_name, address, contact_number, facility_type, registration_fee::float AS first_visit_fee FROM hospital_info WHERE hospital_id = $1 AND online_booking IS TRUE AND is_active IS NOT FALSE", [Number(id) || 0])).rows[0];
 
 const DOCTORS = `SELECT e.employee_id AS id, TRIM(CONCAT_WS(' ', e.first_name, e.last_name)) AS name, e.specialization, e.qualification,
     (SELECT price::float FROM consultation_master c WHERE c.emp_id = e.employee_id AND c.hospital_id = e.hospital_id AND c.is_active IS NOT FALSE ORDER BY c.consultation_id DESC LIMIT 1) AS fee
