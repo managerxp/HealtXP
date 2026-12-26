@@ -53,7 +53,7 @@ export function BookTab({ http, hospital, moving, onDone }) {
         </select>
       )}
       {error && <div className="pp-error" role="alert">{error}</div>}
-      {chosen?.fee != null && <p style={{ margin: 0, fontSize: 14 }}>Consultation fee ₹{chosen.fee}, paid at the clinic.</p>}
+      {chosen?.fee != null && <p style={{ margin: 0, fontSize: 14 }}>Consultation fee ₹{chosen.fee}. Pay at the clinic, or online after booking.</p>}
       {doctor ? <SlotPicker slots={slots} onPick={take} busy={busy} /> : <p className="pp-empty">Choose a doctor to see open times.</p>}
       {info.phone && <a className="pp-open" style={{ justifySelf: "start" }} href={`tel:${String(info.phone).replace(/[^\d+]/g, "")}`}>Call the clinic</a>}
     </div>
@@ -70,7 +70,7 @@ export function BillsTab({ http }) {
       {bills.map((b) => (
         <li key={b.id} className="pp-item">
           <div><strong>{b.items || b.invoice_number}</strong><span>{day(b.invoice_date)} · {b.invoice_number}{b.modes ? ` · paid by ${b.modes}` : ""}</span></div>
-          <div style={{ textAlign: "right" }}><strong>₹{b.amount}</strong><span>{b.is_paid ? "Paid" : `Due ₹${Math.max(b.amount - b.paid, 0)}`}</span></div>
+          <div style={{ textAlign: "right" }}><strong>₹{b.amount}</strong><span>{b.refunded ? "Refunded" : b.is_paid ? "Paid" : `Due ₹${Math.max(b.amount - b.paid, 0)}`}</span></div>
         </li>
       ))}
     </ul>

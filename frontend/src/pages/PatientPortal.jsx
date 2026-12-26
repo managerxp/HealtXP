@@ -87,6 +87,7 @@ export default function PatientPortal() {
   const [moving, setMoving] = useState(null), [changed, setChanged] = useState(0);
   const [reports, setReports] = useState(null);
   const [appointments, setAppointments] = useState(null);
+  const [canPay, setCanPay] = useState(false);
   const [summaries, setSummaries] = useState(null);
   const [prescriptions, setPrescriptions] = useState(null);
   const [visits, setVisits] = useState(null), [refills, setRefills] = useState([]), [agree, setAgree] = useState({}), [note, setNote] = useState("");
@@ -110,7 +111,7 @@ export default function PatientPortal() {
     setReports(null); setAppointments(null); setSummaries(null); setError("");
     const expired = (e) => (e.response?.status === 401 ? signOut() : setError("Could not load your records. Please try again."));
     http("/portal/reports").then((r) => setReports(r.data.reports)).catch(expired);
-    http("/portal/appointments").then((r) => setAppointments(r.data.appointments)).catch(expired);
+    http("/portal/appointments").then((r) => { setAppointments(r.data.appointments); setCanPay(!!r.data.online_payment); }).catch(expired);
     http("/portal/video-visits").then((r) => setVisits(r.data.visits)).catch(() => setVisits([]));
     http("/portal/refills").then((r) => setRefills(r.data.requests)).catch(() => {});
     http("/portal/prescriptions").then((r) => setPrescriptions(r.data.prescriptions)).catch(expired);
@@ -141,6 +142,10 @@ export default function PatientPortal() {
     if (!window.confirm(`Cancel your visit with Dr ${a.doctor} on ${day(a.appointment_date)}?`)) return;
     try { await http(`/portal/bookings/${a.appointment_id}/cancel`, { method: "post" }); setNote("Booking cancelled."); setChanged((n) => n + 1); }
     catch (e) { setNote(e.response?.data?.message || "Could not cancel. Please call the clinic."); }
+  };
+  const payFee = async (a) => {
+    try { window.location.assign(`/pay/${(await http(`/portal/bookings/${a.appointment_id}/pay`, { method: "post" })).data.data.token}`); }
+    catch (e) { setNote(e.response?.data?.message || "Could not start the payment. Please pay at the clinic."); }
   };
   const profiles = session.profiles || [];
   const joinVisit = async (v) => { try { const r = await http(`/portal/video-visits/${v.visit_id}/join`, { method: "POST", data: { consent: true } }); window.open(r.data.link, "_blank", "noopener"); } catch (e) { setNote(e.response?.data?.message || "Could not join"); } };
@@ -245,6 +250,8 @@ export default function PatientPortal() {
                 <div><strong>Dr {a.doctor}</strong><span>{day(a.appointment_date)}{a.start_time ? ` · ${String(a.start_time).slice(0, 5)}` : ""}</span></div>
                 <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", justifyContent: "flex-end" }}>
                   <span style={{ textTransform: "capitalize" }}>{a.status}</span>
+                  {a.payment && <span>{a.payment === "refunded" ? "Fee refunded" : a.status === "cancelled" ? "Fee paid, refund pending" : "Fee paid"}</span>}
+                  {canPay && !a.payment && a.fee > 0 && a.upcoming && ["scheduled", "confirmed"].includes(a.status) && <button className="pp-open" onClick={() => payFee(a)}>Pay ₹{a.fee} online</button>}
                   {a.upcoming && ["scheduled", "confirmed"].includes(a.status) && <>
                     <button className="pp-open" onClick={() => { setMoving(a); setTab("book"); }}>Change time</button>
                     <button className="pp-open" onClick={() => cancel(a)}>Cancel</button>

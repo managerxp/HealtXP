@@ -71,5 +71,9 @@ Status: built. Six plans are added at the prices above (Enterprise stays by hand
 ## Phase 6: payments and later
 - Pay the consultation fee while booking, refunds on cancel.
 
+Decided: paying online is the patient's choice, and staff approve each refund.
+
+Status: built. A patient can pay the fee for a booking from their portal; the bill is made when the money arrives. A cancelled paid booking is listed under Patient portal link, where the clinic admin presses Refund. Needs the Razorpay keys on the server. All clinics' payments go into that one Razorpay account.
+
 ## Not decided
 - Whether `dental_erp-main` is yours to reuse (check the licence if someone else wrote it).

@@ -29,7 +29,9 @@ router.get("/reports", safe(async (req, res) => {
 router.get("/appointments", safe(async (req, res) => {
   const { rows } = await pool.query(
     `SELECT a.appointment_id, a.booking_number, a.appointment_date, a.status, a.emp_id, a.doctor_queue_no AS token, a.appointment_date >= CURRENT_DATE AS upcoming, s.slot_start_time AS start_time, s.slot_end_time AS end_time,
-            CONCAT(e.first_name, ' ', e.last_name) AS doctor
+            CONCAT(e.first_name, ' ', e.last_name) AS doctor,
+            (SELECT price::float FROM consultation_master c WHERE c.emp_id = a.emp_id AND c.hospital_id = a.hospital_id AND c.is_active IS NOT FALSE ORDER BY c.consultation_id DESC LIMIT 1) AS fee,
+            (SELECT CASE WHEN o.status = 'refunded' THEN 'refunded' ELSE 'paid' END FROM online_payments o WHERE o.appointment_id = a.appointment_id AND o.status NOT IN ('created', 'ordered') ORDER BY o.online_payment_id DESC LIMIT 1) AS payment
        FROM appointments a
        JOIN employees e ON e.employee_id = a.emp_id
        LEFT JOIN doctor_slots s ON s.slot_id = a.slot_id
@@ -37,7 +39,7 @@ router.get("/appointments", safe(async (req, res) => {
       ORDER BY a.appointment_date DESC LIMIT 50`,
     [me(req), req.user.hospital_id],
   );
-  res.json({ success: true, appointments: rows });
+  res.json({ success: true, appointments: rows, online_payment: !!(process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET) });
 }));
 
 // the patient's own prescriptions from clinic visits: the medicines and the doctor's advice. No staff ids.

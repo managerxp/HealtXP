@@ -21,7 +21,7 @@ export default function PayOnline() {
       const o = (await api.post(`/pay/${token}/order`)).data;
       await loadCheckout();
       new window.Razorpay({
-        key: o.keyId, order_id: o.orderId, amount: o.amount, currency: "INR", name: o.name, description: `Bill ${bill.invoiceNumber}`,
+        key: o.keyId, order_id: o.orderId, amount: o.amount, currency: "INR", name: o.name, description: bill.booking || `Bill ${bill.invoiceNumber}`,
         handler: async (r) => {
           try { await api.post(`/pay/${token}/verify`, r); setDone(true); }
           catch (e) { setMsg(e.response?.data?.message || "We could not confirm the payment. If money was taken, it will be matched automatically."); }
@@ -37,12 +37,15 @@ export default function PayOnline() {
         {!bill && !msg && <Spinner alignSelf="center" />}
         {bill && <>
           <Text color="gray.500" fontSize="sm">{bill.hospital}</Text>
-          <Heading size="md">Bill {bill.invoiceNumber}</Heading>
+          <Heading size="md">{bill.booking || `Bill ${bill.invoiceNumber}`}</Heading>
           {bill.patient && <Text>For {bill.patient}</Text>}
           <Text fontSize="3xl" fontWeight="700">₹{bill.amount.toLocaleString("en-IN")}</Text>
-          {done ? <Text color="green.600" fontWeight="600">Paid. Thank you. You can close this page.</Text>
+          {bill.status === "refunded" ? <Text fontWeight="600">This payment was refunded.</Text>
+            : done ? <Text color="green.600" fontWeight="600">Paid. Thank you.{bill.booking ? "" : " You can close this page."}</Text>
+            : bill.status === "cancelled" ? <Text color="red.600">This booking was cancelled. There is nothing to pay.</Text>
             : bill.status === "expired" ? <Text color="red.600">This link has expired. Please ask the hospital for a new one.</Text>
             : <Button colorScheme="green" size="lg" onClick={pay} isLoading={busy}>Pay now</Button>}
+          {bill.booking && <Button variant="ghost" onClick={() => window.history.back()}>Back to my bookings</Button>}
         </>}
         {msg && <Text color="red.600">{msg}</Text>}
       </VStack>

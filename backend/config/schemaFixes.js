@@ -295,6 +295,9 @@ const STATEMENTS = [
   // pay a bill online: one row per payment link
   table('online_payments', 'online_payment_id', "invoice_id INTEGER NOT NULL, token VARCHAR(60) UNIQUE NOT NULL, amount NUMERIC(12,2) NOT NULL, gateway VARCHAR(20) DEFAULT 'razorpay', gateway_order_id VARCHAR(60), gateway_payment_id VARCHAR(60), status VARCHAR(25) DEFAULT 'created', paid_at TIMESTAMPTZ, note TEXT, created_by INTEGER"),
   "CREATE INDEX IF NOT EXISTS online_payments_order_idx ON online_payments (gateway_order_id)",
+  // consultation fee paid while booking: no bill exists until the money arrives; refunds are recorded on the same row
+  ...columns('online_payments', ['appointment_id INTEGER', 'refund_id VARCHAR(60)', 'refunded_at TIMESTAMPTZ', 'refunded_by INTEGER']),
+  'ALTER TABLE online_payments ALTER COLUMN invoice_id DROP NOT NULL',
   // insurance claims: what the insurer said at each step, and the bill the claim was made from
   ...columns('claim_tracking', ['rejection_reason TEXT', 'patient_share NUMERIC(12,2) DEFAULT 0', 'invoice_ids JSONB', 'resubmitted_count INTEGER DEFAULT 0', 'submitted_at TIMESTAMPTZ', 'settled_at TIMESTAMPTZ']),
   table('claim_events', 'event_id', "claim_id INTEGER NOT NULL, action VARCHAR(30), from_status VARCHAR(30), to_status VARCHAR(30), amount NUMERIC(12,2), note TEXT, by_user INTEGER"),

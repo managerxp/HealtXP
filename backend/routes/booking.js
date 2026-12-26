@@ -1,6 +1,7 @@
 // Online booking. Public part: a clinic's page (doctors, fees, open times), only when the clinic has switched it on.
 // Patient part: book, cancel, move, bills and family, for the signed-in patient only (the id comes from the token).
 import express from "express";
+import crypto from "node:crypto";
 import pool from "../config/database.js";
 import { tenant } from "../config/tenant.js";
 import { bookedElsewhere } from "../services/doctorClash.js";
@@ -132,11 +133,27 @@ portalBooking.post("/bookings/:id/reschedule", safe(async (req, res) => inTransa
   return { data: { appointment_id: a.appointment_id, date: slot.date }, notify: ["confirmed", a.appointment_id] };
 })));
 
+// pay the fee for one's own booking now: the same payment page the billing desk's links open
+portalBooking.post("/bookings/:id/pay", safe(async (req, res) => inTransaction(res, async (c) => {
+  const a = await mine(c, req); // locks the booking, so two taps give one link
+  if (!a) return { error: "This booking cannot be paid for.", code: 404 };
+  if (!process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET) return { error: "Online payment is not available. Please pay at the clinic." };
+  const open = (await c.query("SELECT token, status FROM online_payments WHERE appointment_id = $1 AND hospital_id = $2 AND (status NOT IN ('created', 'ordered') OR created_at > NOW() - INTERVAL '7 days') ORDER BY online_payment_id DESC LIMIT 1", [a.appointment_id, hid(req)])).rows[0];
+  if (open && !["created", "ordered"].includes(open.status)) return { error: "This booking is already paid." };
+  if (open) return { data: { token: open.token } };
+  const fee = (await c.query("SELECT price::float AS fee FROM consultation_master WHERE emp_id = $1 AND hospital_id = $2 AND is_active IS NOT FALSE ORDER BY consultation_id DESC LIMIT 1", [a.emp_id, hid(req)])).rows[0]?.fee;
+  if (!(fee > 0)) return { error: "No fee is set for this doctor. Please pay at the clinic." };
+  const token = crypto.randomBytes(18).toString("base64url");
+  await c.query("INSERT INTO online_payments (hospital_id, appointment_id, token, amount, status) VALUES ($1, $2, $3, $4, 'created')", [hid(req), a.appointment_id, token, fee]);
+  return { data: { token } };
+})));
+
 portalBooking.get("/bills", safe(async (req, res) => {
   const { rows } = await pool.query(`SELECT i.id, i.invoice_number, i.invoice_date, COALESCE(i.final_amount, i.total_amount)::float AS amount, i.is_paid,
       (SELECT STRING_AGG(service_name, ', ') FROM billing_invoice_items WHERE invoice_id = i.id) AS items,
       (SELECT COALESCE(SUM(amount), 0)::float FROM billing_payments WHERE invoice_id = i.id) AS paid,
-      (SELECT STRING_AGG(DISTINCT payment_mode, ', ') FROM billing_payments WHERE invoice_id = i.id) AS modes
+      (SELECT STRING_AGG(DISTINCT payment_mode, ', ') FROM billing_payments WHERE invoice_id = i.id AND amount > 0) AS modes,
+      EXISTS (SELECT 1 FROM billing_payments WHERE invoice_id = i.id AND payment_mode = 'refund') AS refunded
     FROM billing_invoice i WHERE i.patient_id = $1 AND i.hospital_id = $2 ORDER BY i.invoice_date DESC LIMIT 100`, [me(req), hid(req)]);
   res.json({ success: true, data: rows });
 }));

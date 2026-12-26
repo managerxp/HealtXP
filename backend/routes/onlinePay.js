@@ -4,6 +4,8 @@
 //   staff  (login):   GET /api/online-pay/ready   POST /api/online-pay/link   GET /api/online-pay/invoice/:id
 //   public (no login, the link's token is the key):   GET /api/pay/:token   POST /api/pay/:token/order   POST /api/pay/:token/verify
 //   Razorpay calls:   POST /api/pay/webhook   (backup, if the patient closes the page after paying)
+//   refunds (staff):  GET /api/online-pay/refunds   POST /api/online-pay/refund/:id (admin only, see middleware/authz.js)
+// A consultation fee paid at booking has an appointment and no bill yet: the bill is made when the money arrives.
 //
 // Keys live in the server settings (.env), never in the database: RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET.
 // Card numbers and UPI details never touch this server. One Razorpay account serves every hospital on this server.
@@ -11,6 +13,8 @@ import express from "express";
 import crypto from "node:crypto";
 import pool from "../config/database.js";
 import { createPayment } from "../controllers/NewBill/Payment.Controller.js";
+import { addInvoice } from "../controllers/NewBill/Billing.Controller.js";
+import { reverseVoucher } from "../services/accounting/accountingEngine.service.js";
 
 const base = () => process.env.RAZORPAY_BASE_URL || "https://api.razorpay.com/v1";
 const keys = () => ({ id: process.env.RAZORPAY_KEY_ID, secret: process.env.RAZORPAY_KEY_SECRET, hook: process.env.RAZORPAY_WEBHOOK_SECRET });
@@ -20,12 +24,22 @@ const same = (a, b) => { const x = Buffer.from(String(a || "")), y = Buffer.from
 const wrap = (fn) => (req, res) => fn(req, res).catch((e) => { console.error("ONLINE PAY:", e.message); res.status(500).json({ success: false, message: "Something went wrong. Please try again." }); });
 const LIVE_DAYS = 7;
 
-const dueOf = (inv) => Math.round(Number(inv.final_amount ?? inv.total_amount) * 100) / 100;
+const dueOf = (inv) => Math.round(Number(inv.final_amount ?? inv.total_amount ?? inv.amount) * 100) / 100;
+
+// runs a billing-desk controller from here and returns what it answered
+async function desk(handler, body) {
+  const out = { code: 200 };
+  await handler({ body, params: {}, query: {}, user: {} }, { status(c) { out.code = c; return this; }, json(b) { out.body = b; return this; } });
+  return out;
+}
 
 // the open link row plus its invoice, or null
 async function load(token) {
-  return (await pool.query(`SELECT o.*, i.invoice_number, i.is_paid, i.total_amount, i.final_amount, h.hospital_name, p.first_name
-    FROM online_payments o JOIN billing_invoice i ON i.id=o.invoice_id JOIN hospital_info h ON h.hospital_id=o.hospital_id LEFT JOIN patients p ON p.patient_id=i.patient_id
+  return (await pool.query(`SELECT o.*, i.invoice_number, i.is_paid, i.total_amount, i.final_amount, h.hospital_name, p.first_name, a.status AS appointment_status,
+      TO_CHAR(a.appointment_date, 'DD Mon YYYY') AS appointment_on, TRIM(CONCAT_WS(' ', e.first_name, e.last_name)) AS doctor
+    FROM online_payments o LEFT JOIN billing_invoice i ON i.id=o.invoice_id JOIN hospital_info h ON h.hospital_id=o.hospital_id
+      LEFT JOIN appointments a ON a.appointment_id=o.appointment_id LEFT JOIN employees e ON e.employee_id=a.emp_id
+      LEFT JOIN patients p ON p.patient_id=COALESCE(i.patient_id, a.patient_id)
     WHERE o.token=$1`, [String(token || "").slice(0, 80)])).rows[0] || null;
 }
 
@@ -33,10 +47,16 @@ async function load(token) {
 export async function settle(row, paymentId) {
   const claim = await pool.query("UPDATE online_payments SET status='paid', gateway_payment_id=$2, paid_at=NOW(), updated_at=NOW() WHERE online_payment_id=$1 AND status IN ('created','ordered') RETURNING online_payment_id", [row.online_payment_id, paymentId]);
   if (!claim.rowCount) return { already: true };
-  const out = {};
-  await createPayment({ body: { invoice_id: row.invoice_id, hospital_id: row.hospital_id, payment_mode: "online", payment_reference: paymentId, received_by: null }, query: {}, user: {} },
-    { status(c) { out.code = c; return this; }, json(b) { out.body = b; return this; } });
-  if (out.code && out.code >= 400) {
+  let invoiceId = row.invoice_id, out;
+  if (!invoiceId) {
+    const a = (await pool.query("SELECT patient_id, status FROM appointments WHERE appointment_id=$1 AND hospital_id=$2", [row.appointment_id, row.hospital_id])).rows[0];
+    if (!a || a.status === "cancelled") return { ok: true }; // nothing to bill: it shows under refunds due
+    out = await desk(addInvoice, { patient_id: a.patient_id, hospital_id: row.hospital_id, items: [{ service_name: "Consultation (booked online)", quantity: 1, unit_price: Number(row.amount) }] });
+    invoiceId = out.body?.data?.id ?? out.body?.data?.invoice?.id;
+    if (invoiceId) await pool.query("UPDATE online_payments SET invoice_id=$2 WHERE online_payment_id=$1", [row.online_payment_id, invoiceId]);
+  }
+  if (invoiceId) out = await desk(createPayment, { invoice_id: invoiceId, hospital_id: row.hospital_id, payment_mode: "online", payment_reference: paymentId, received_by: null });
+  if (!invoiceId || out.code >= 400) {
     // not recorded on the invoice (already paid at the desk, say): keep the money visible for a refund check
     await pool.query("UPDATE online_payments SET status='paid_needs_review', note=$2 WHERE online_payment_id=$1", [row.online_payment_id, String(out.body?.message || "could not record").slice(0, 200)]);
     return { review: true, message: out.body?.message };
@@ -68,6 +88,65 @@ staff.get("/invoice/:id", wrap(async (req, res) => {
   res.json({ success: true, data: rows });
 }));
 
+// money to give back: a paid booking that was cancelled, or a payment that could not be put on its bill
+const REFUND_DUE = "(o.status='paid_needs_review' OR (o.status='paid' AND a.status='cancelled'))";
+staff.get("/refunds", wrap(async (req, res) => {
+  const { rows } = await pool.query(`SELECT o.online_payment_id, o.status, o.amount::float AS amount, o.paid_at, o.refunded_at, o.gateway_payment_id,
+      TRIM(CONCAT_WS(' ', p.first_name, p.last_name)) AS patient, i.invoice_number, ${REFUND_DUE} AS due
+    FROM online_payments o LEFT JOIN appointments a ON a.appointment_id=o.appointment_id LEFT JOIN billing_invoice i ON i.id=o.invoice_id
+      LEFT JOIN patients p ON p.patient_id=COALESCE(a.patient_id, i.patient_id)
+    WHERE o.hospital_id=$1 AND (${REFUND_DUE} OR o.status IN ('refunding','refunded')) ORDER BY due DESC, o.online_payment_id DESC LIMIT 100`, [req.user?.hospital_id]);
+  res.json({ success: true, data: rows });
+}));
+
+// take the money off the bill and reverse its accounting entries
+async function recordRefund(row, refundId, by) {
+  const c = await pool.connect();
+  try {
+    await c.query("BEGIN");
+    const paid = (await c.query("SELECT * FROM billing_payments WHERE invoice_id=$1 AND hospital_id=$2 AND payment_reference=$3 AND amount > 0", [row.invoice_id, row.hospital_id, row.gateway_payment_id])).rows;
+    for (const p of paid) await c.query("INSERT INTO billing_payments (invoice_id, patient_id, hospital_id, amount, payment_mode, payment_reference, is_clear, received_by) VALUES ($1,$2,$3,$4,'refund',$5,TRUE,$6)",
+      [p.invoice_id, p.patient_id, p.hospital_id, -p.amount, refundId, by]);
+    if (paid.length) {
+      // the receipt is always reversed; the sale too when this was a booking fee (the visit is not happening)
+      const vouchers = (await c.query(`SELECT voucher_id FROM accounting_vouchers WHERE hospital_id=$1 AND status='POSTED'
+        AND ((source_table='billing_payments' AND source_id::text = ANY($2)) OR ($3 AND source_table='billing_invoice' AND source_id::text=$4))`,
+        [row.hospital_id, paid.map((p) => String(p.id)), !!row.appointment_id, String(row.invoice_id)])).rows;
+      for (const v of vouchers) await reverseVoucher({ hospitalId: row.hospital_id, voucherId: v.voucher_id, reason: `Online refund ${refundId}`, reversedBy: by }, c);
+    }
+    await c.query("COMMIT");
+  } catch (e) { await c.query("ROLLBACK").catch(() => {}); throw e; } finally { c.release(); }
+}
+
+staff.post("/refund/:id", wrap(async (req, res) => {
+  const h = req.user?.hospital_id, by = req.user?.id || null;
+  if (missing().length) return res.status(400).json({ success: false, message: "Online payment is not set up." });
+  // claimed first, so two people pressing Refund cannot send the money twice
+  const row = (await pool.query(`UPDATE online_payments o SET status='refunding', updated_at=NOW()
+    FROM (SELECT o.online_payment_id, o.status AS was FROM online_payments o LEFT JOIN appointments a ON a.appointment_id=o.appointment_id
+           WHERE o.online_payment_id=$1 AND o.hospital_id=$2 AND ${REFUND_DUE} FOR UPDATE OF o) x
+    WHERE o.online_payment_id=x.online_payment_id AND o.status=x.was RETURNING o.*, x.was`, [Number(req.params.id) || 0, h])).rows[0];
+  if (!row) return res.status(409).json({ success: false, message: "There is no refund waiting for this payment." });
+  const k = keys();
+  const g = await fetch(`${base()}/payments/${encodeURIComponent(row.gateway_payment_id)}/refund`, { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Basic " + Buffer.from(`${k.id}:${k.secret}`).toString("base64") },
+    body: JSON.stringify({ amount: Math.round(Number(row.amount) * 100) }), signal: AbortSignal.timeout(15000) }).catch(() => null);
+  const out = g ? await g.json().catch(() => null) : null;
+  if (!g?.ok || !out?.id) {
+    await pool.query("UPDATE online_payments SET status=$2 WHERE online_payment_id=$1", [row.online_payment_id, row.was]);
+    return res.status(502).json({ success: false, message: out?.error?.description || "The payment service did not respond. Check the Razorpay dashboard before trying again." });
+  }
+  await pool.query("UPDATE online_payments SET status='refunded', refund_id=$2, refunded_at=NOW(), refunded_by=$3 WHERE online_payment_id=$1", [row.online_payment_id, String(out.id).slice(0, 60), by]);
+  // the money has gone back whatever happens next, so a bookkeeping problem is reported and never undoes the refund
+  if (row.was === "paid" && row.invoice_id) {
+    try { await recordRefund(row, String(out.id).slice(0, 60), by); }
+    catch (e) {
+      console.error("REFUND BOOKKEEPING:", e.message);
+      return res.json({ success: true, message: "Refunded. It could not be entered in the accounts, so please enter it by hand." });
+    }
+  }
+  res.json({ success: true, message: "Refunded. The money reaches the patient in a few working days." });
+}));
+
 export const publicPay = express.Router();
 // Razorpay's own call: needs the raw body to check the signature
 publicPay.post("/webhook", express.raw({ type: "*/*", limit: "1mb" }), wrap(async (req, res) => {
@@ -89,18 +168,21 @@ publicPay.get("/:token", wrap(async (req, res) => {
   const r = await load(req.params.token);
   if (!r) return res.status(404).json({ success: false, message: "This payment link is not valid." });
   const expired = r.status !== "paid" && Date.now() - new Date(r.created_at) > LIVE_DAYS * 864e5;
-  res.json({ success: true, data: { hospital: r.hospital_name, patient: r.first_name, invoiceNumber: r.invoice_number, amount: Number(r.amount), status: r.is_paid || r.status.startsWith("paid") ? "paid" : expired ? "expired" : "open", keyId: keys().id } });
+  const status = r.status.startsWith("refund") ? "refunded" : r.is_paid || r.status.startsWith("paid") ? "paid" : r.appointment_status === "cancelled" ? "cancelled" : expired ? "expired" : "open";
+  res.json({ success: true, data: { hospital: r.hospital_name, patient: r.first_name, invoiceNumber: r.invoice_number, amount: Number(r.amount), status, keyId: keys().id,
+    booking: r.appointment_id ? `Consultation with Dr ${r.doctor} on ${r.appointment_on}` : null } });
 }));
 publicPay.post("/:token/order", wrap(async (req, res) => {
   const r = await load(req.params.token);
   if (!r) return res.status(404).json({ success: false, message: "This payment link is not valid." });
   if (r.is_paid || r.status !== "created" && r.status !== "ordered") return res.status(400).json({ success: false, message: "This bill is already paid." });
+  if (r.appointment_status === "cancelled") return res.status(400).json({ success: false, message: "This booking was cancelled." });
   if (Date.now() - new Date(r.created_at) > LIVE_DAYS * 864e5) return res.status(400).json({ success: false, message: "This link has expired. Ask the hospital for a new one." });
   if (missing().length) return res.status(503).json({ success: false, message: "Online payment is not available right now." });
   const k = keys(), paise = Math.round(dueOf(r) * 100);
   if (paise !== Math.round(Number(r.amount) * 100)) return res.status(409).json({ success: false, message: "The bill changed. Ask the hospital for a new link." });
   const g = await fetch(`${base()}/orders`, { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Basic " + Buffer.from(`${k.id}:${k.secret}`).toString("base64") },
-    body: JSON.stringify({ amount: paise, currency: "INR", receipt: String(r.invoice_number).slice(0, 40), notes: { invoice: r.invoice_number } }), signal: AbortSignal.timeout(15000) }).catch(() => null);
+    body: JSON.stringify({ amount: paise, currency: "INR", receipt: String(r.invoice_number || `booking-${r.appointment_id}`).slice(0, 40), notes: r.invoice_number ? { invoice: r.invoice_number } : { appointment: r.appointment_id } }), signal: AbortSignal.timeout(15000) }).catch(() => null);
   const o = g && g.ok ? await g.json().catch(() => null) : null;
   if (!o?.id) return res.status(502).json({ success: false, message: "The payment service did not respond. Please try again." });
   await pool.query("UPDATE online_payments SET gateway_order_id=$2, status='ordered', updated_at=NOW() WHERE online_payment_id=$1", [r.online_payment_id, o.id]);

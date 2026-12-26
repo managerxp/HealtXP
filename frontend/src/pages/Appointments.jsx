@@ -303,7 +303,8 @@ const AppointmentsPage = () => {
 
       if (result.success) {
         const transformedAppointments = result.data.map((appointment) => {
-          const dateInfo = formatAppointmentDate(appointment.notes);
+          // bookings made online carry no date in their notes: use the booked slot
+          const dateInfo = formatAppointmentDate(/ at /.test(appointment.notes || "") ? appointment.notes : appointment.booked_for);
 
           return {
             id: appointment.appointment_id,
@@ -847,6 +848,7 @@ const AppointmentsPage = () => {
                   >
                     {appointment.status}
                   </Badge>
+                  {appointment.backendData?.fee_paid_online && <Badge colorScheme="green" variant="outline">Fee paid online ₹{appointment.backendData.fee_paid_online}</Badge>}
                 </HStack>
               </Td>
               <Td py={4} pr={6}>
