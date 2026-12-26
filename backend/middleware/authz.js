@@ -34,6 +34,7 @@ const ADMIN_ONLY = [
   [['PUT', 'PATCH'], /^\/hospital-info(\/|$)/],
   [['PUT'], /^\/portal-link(\/|$)/],
   [['POST'], /^\/online-pay\/refund(\/|$)/], // giving money back
+  [['PUT'], /^\/online-pay\/settings(\/|$)/], // where patients' money goes
   [['POST'], /^\/plans\/subscribe\/?$/],
   [['DELETE'], /^\/patients\/\d+\/?$/],
   [['GET', 'POST', 'PUT', 'PATCH', 'DELETE'], /^\/privacy\/admin(\/|$)/],

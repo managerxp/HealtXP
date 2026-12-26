@@ -22,7 +22,7 @@ const fake = http.createServer((req, res) => {
 await new Promise((r) => fake.listen(0, r));
 const dbUrl = Object.assign(new URL(env.DATABASE_URL), { pathname: "/xp1_test" }).href;
 await resetDb();
-const server = await startServer({ extraEnv: { RAZORPAY_BASE_URL: `http://localhost:${fake.address().port}`, RAZORPAY_KEY_ID: KEY, RAZORPAY_KEY_SECRET: SECRET } });
+const server = await startServer({ extraEnv: { RAZORPAY_BASE_URL: `http://localhost:${fake.address().port}`, PAYMENT_SECRETS_KEY: "e2e-pay-key" } });
 after(() => { server.stop(); fake.close(); });
 const sql = async (t, v) => { const c = new pg.Client({ connectionString: dbUrl }); await c.connect(); try { return (await c.query(t, v)).rows; } finally { await c.end(); } };
 
@@ -34,6 +34,7 @@ const doctor = (await sql("SELECT employee_id FROM employees WHERE hospital_id=$
 await sql("UPDATE employees SET role='Doctor' WHERE employee_id=$1", [doctor]);
 await sql("INSERT INTO consultation_master (hospital_id, emp_id, price) VALUES ($1,$2,450)", [H, doctor]);
 assert.equal((await api("PUT", "/api/portal-link", { token: admin, body: { online_booking: true } })).status, 200);
+assert.equal((await api("PUT", "/api/online-pay/settings", { token: admin, body: { razorpayKeyId: KEY, razorpaySecret: SECRET } })).status, 200);
 const shift = (await sql("INSERT INTO doctor_shift_master (hospital_id, employee_id, shift_date, from_time, to_time, slot_duration) VALUES ($1,$2,CURRENT_DATE+2,'10:00','12:00',15) RETURNING shift_id", [H, doctor]))[0].shift_id;
 const slot = async (time, days) => (await sql("INSERT INTO doctor_slots (shift_id, employee_id, slot_date, slot_start_time, slot_end_time) VALUES ($1,$2,CURRENT_DATE+$4::int,$3,$3::time + interval '15 min') RETURNING slot_id", [shift, doctor, time, days]))[0].slot_id;
 const patient = async (first, phone) => {
@@ -114,3 +115,42 @@ test("BP-04 the desk's list shows the date and time of an online booking", async
   const row = (await api("GET", "/api/appointments", { token: admin })).data.data.find((x) => x.appointment_id === first);
   assert.match(row.booked_for, /^on \d{4}-\d{2}-\d{2} at 10:00:00$/);
 });
+
+test("BP-05 each clinic's settings are its own, admin only, and secrets never come back", async () => {
+  const s = (await api("GET", "/api/online-pay/settings", { token: admin })).data.data;
+  assert.equal(s.razorpaySecretSaved, true);
+  assert.ok(!JSON.stringify(s).includes(SECRET));
+  const stored = (await sql("SELECT razorpay_secret FROM clinic_payments WHERE hospital_id=$1", [H]))[0].razorpay_secret;
+  assert.ok(stored && !stored.includes(SECRET), "stored encrypted");
+  const desk = jwt.sign({ id: doctor, hospital_id: H, role: "Receptionist" }, env.JWT_SECRET);
+  assert.equal((await api("PUT", "/api/online-pay/settings", { token: desk, body: { upiId: "thief@bank" } })).status, 403);
+  assert.equal((await api("PUT", "/api/online-pay/settings", { token: admin, body: { bankLink: "javascript:alert(1)" } })).status, 400);
+  assert.equal((await api("PUT", "/api/online-pay/settings", { token: admin, body: { razorpayKeyId: "rzp_test_other" } })).status, 400, "a new key needs its secret");
+});
+
+test("BP-06 UPI: the patient says they paid, the desk confirms, and only then is it on the bill; refunds are recorded by hand", async () => {
+  assert.equal((await api("PUT", "/api/online-pay/settings", { token: admin, body: { upiId: "clinic@okbank", upiName: "Fee Clinic" } })).status, 200);
+  const id = await book(asha, "10:30", 4);
+  const tk = (await payFee(asha, id)).data.data.token;
+  const page = (await api("GET", `/api/pay/${tk}`)).data.data;
+  assert.deepEqual([page.razorpay, page.upi.id], [false, "clinic@okbank"]);
+  assert.equal((await api("POST", `/api/pay/${tk}/order`)).status, 503);
+  assert.equal((await api("POST", `/api/pay/${tk}/claim`, { body: { reference: "12" } })).status, 400);
+  assert.equal((await api("POST", `/api/pay/${tk}/claim`, { body: { reference: "UTR123456" } })).status, 200);
+  assert.equal((await mine(asha, id)).payment, "checking");
+  const before = (await sql("SELECT count(*)::int n FROM billing_payments WHERE hospital_id=$1", [H]))[0].n;
+  const [wait] = (await api("GET", "/api/online-pay/to-check", { token: admin })).data.data;
+  assert.deepEqual([wait.reference, wait.amount], ["UTR123456", 450]);
+  assert.equal((await api("POST", `/api/online-pay/confirm/${wait.online_payment_id}`, { token: asha, body: { received: true } })).status, 403);
+  assert.equal((await api("POST", `/api/online-pay/confirm/${wait.online_payment_id}`, { token: admin, body: { received: true } })).status, 200);
+  assert.equal((await sql("SELECT count(*)::int n FROM billing_payments WHERE hospital_id=$1", [H]))[0].n, before + 1);
+  assert.equal((await mine(asha, id)).payment, "paid");
+  await api("POST", `/api/portal/bookings/${id}/cancel`, { token: asha });
+  const sent = refunds.length;
+  const due = (await api("GET", "/api/online-pay/refunds", { token: admin })).data.data.find((r) => r.due);
+  assert.equal(due.gateway, "manual");
+  assert.equal((await api("POST", `/api/online-pay/refund/${due.online_payment_id}`, { token: admin })).status, 200);
+  assert.equal(refunds.length, sent, "nothing is sent through a gateway");
+  assert.equal((await mine(asha, id)).payment, "refunded");
+});
+

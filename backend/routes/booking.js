@@ -7,6 +7,7 @@ import { tenant } from "../config/tenant.js";
 import { bookedElsewhere } from "../services/doctorClash.js";
 import { notifyAppointment } from "../services/appointmentNotify.js";
 import { addFamilyProfile } from "../controllers/patientController.js";
+import { payMethods, canPayOnline } from "../utils/clinicPayments.js";
 
 const safe = (fn) => (req, res, next) => fn(req, res).catch(next);
 const no = (res, message, code = 400) => res.status(code).json({ success: false, message });
@@ -137,9 +138,9 @@ portalBooking.post("/bookings/:id/reschedule", safe(async (req, res) => inTransa
 portalBooking.post("/bookings/:id/pay", safe(async (req, res) => inTransaction(res, async (c) => {
   const a = await mine(c, req); // locks the booking, so two taps give one link
   if (!a) return { error: "This booking cannot be paid for.", code: 404 };
-  if (!process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET) return { error: "Online payment is not available. Please pay at the clinic." };
-  const open = (await c.query("SELECT token, status FROM online_payments WHERE appointment_id = $1 AND hospital_id = $2 AND (status NOT IN ('created', 'ordered') OR created_at > NOW() - INTERVAL '7 days') ORDER BY online_payment_id DESC LIMIT 1", [a.appointment_id, hid(req)])).rows[0];
-  if (open && !["created", "ordered"].includes(open.status)) return { error: "This booking is already paid." };
+  if (!canPayOnline(await payMethods(hid(req)))) return { error: "Online payment is not available. Please pay at the clinic." };
+  const open = (await c.query("SELECT token, status FROM online_payments WHERE appointment_id = $1 AND hospital_id = $2 AND (status NOT IN ('created', 'ordered', 'claimed') OR created_at > NOW() - INTERVAL '7 days') ORDER BY online_payment_id DESC LIMIT 1", [a.appointment_id, hid(req)])).rows[0];
+  if (open && !["created", "ordered", "claimed"].includes(open.status)) return { error: "This booking is already paid." };
   if (open) return { data: { token: open.token } };
   const fee = (await c.query("SELECT price::float AS fee FROM consultation_master WHERE emp_id = $1 AND hospital_id = $2 AND is_active IS NOT FALSE ORDER BY consultation_id DESC LIMIT 1", [a.emp_id, hid(req)])).rows[0]?.fee;
   if (!(fee > 0)) return { error: "No fee is set for this doctor. Please pay at the clinic." };

@@ -250,8 +250,8 @@ export default function PatientPortal() {
                 <div><strong>Dr {a.doctor}</strong><span>{day(a.appointment_date)}{a.start_time ? ` · ${String(a.start_time).slice(0, 5)}` : ""}</span></div>
                 <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", justifyContent: "flex-end" }}>
                   <span style={{ textTransform: "capitalize" }}>{a.status}</span>
-                  {a.payment && <span>{a.payment === "refunded" ? "Fee refunded" : a.status === "cancelled" ? "Fee paid, refund pending" : "Fee paid"}</span>}
-                  {canPay && !a.payment && a.fee > 0 && a.upcoming && ["scheduled", "confirmed"].includes(a.status) && <button className="pp-open" onClick={() => payFee(a)}>Pay ₹{a.fee} online</button>}
+                  {a.payment && <span>{a.payment === "refunded" ? "Fee refunded" : a.payment === "checking" ? "Payment being checked" : a.status === "cancelled" ? "Fee paid, refund pending" : "Fee paid"}</span>}
+                  {canPay && !a.payment && a.fee > 0 && a.upcoming && ["scheduled", "confirmed"].includes(a.status) && <button className="pp-open" onClick={() => payFee(a)}>Pay ₹{a.fee} now</button>}
                   {a.upcoming && ["scheduled", "confirmed"].includes(a.status) && <>
                     <button className="pp-open" onClick={() => { setMoving(a); setTab("book"); }}>Change time</button>
                     <button className="pp-open" onClick={() => cancel(a)}>Cancel</button>

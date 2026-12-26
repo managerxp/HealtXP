@@ -19,7 +19,7 @@ const fake = http.createServer((req, res) => {
 await new Promise((r) => fake.listen(0, r));
 const dbUrl = Object.assign(new URL(env.DATABASE_URL), { pathname: "/xp1_test" }).href;
 await resetDb();
-const server = await startServer({ extraEnv: { RAZORPAY_BASE_URL: `http://localhost:${fake.address().port}`, RAZORPAY_KEY_ID: KEY, RAZORPAY_KEY_SECRET: SECRET, RAZORPAY_WEBHOOK_SECRET: HOOK, PORTAL_URL: "https://pay.example.test" } });
+const server = await startServer({ extraEnv: { RAZORPAY_BASE_URL: `http://localhost:${fake.address().port}`, PAYMENT_SECRETS_KEY: "e2e-pay-key", PORTAL_URL: "https://pay.example.test" } });
 after(() => { server.stop(); fake.close(); });
 const made = await api("POST", "/api/hospital-info", { token: await adminToken(), body: { country_id: 1, hospital_name: "Pay Clinic", email: "pay@example.test", password: "E2e-Passw0rd!", admin_first_name: "Doc", admin_last_name: "Tor" } });
 assert.equal(made.status, 201, JSON.stringify(made.data));
@@ -32,6 +32,7 @@ const co = (await sql("INSERT INTO communication (hospital_id, phone_number) VAL
 const pid = (await sql("INSERT INTO patients (hospital_id, first_name, last_name, gender, address_id, contact_id) VALUES ($1,'Meera','Rao','female',$2,$3) RETURNING patient_id", [H, ad, co])).rows[0].patient_id;
 const inv = async (no, amt) => (await sql("INSERT INTO billing_invoice (hospital_id, patient_id, invoice_number, total_amount, final_amount) VALUES ($1,$2,$3,$4,$4) RETURNING id", [H, pid, no, amt])).rows[0].id;
 const staff = (m, p, body) => api(m, "/api/online-pay" + p, { token, body });
+assert.equal((await staff("PUT", "/settings", { razorpayKeyId: KEY, razorpaySecret: SECRET, webhookSecret: HOOK })).status, 200);
 const pub = (m, p, body) => api(m, "/api/pay" + p, { body });
 const sign = (order, pay) => crypto.createHmac("sha256", SECRET).update(`${order}|${pay}`).digest("hex");
 const tokOf = (url) => url.split("/pay/")[1];
