@@ -394,6 +394,7 @@ const HRReportsPage = lazy(() => import("./modules/HRModule/Reports/HRReportsPag
 const LeaveReportPage = lazy(() => import("./modules/HRModule/Reports/LeaveReportPage.jsx"));
 const AdminPage = lazy(() => import("./pages/AdminDashboard.jsx"));
 const AdminPlans = lazy(() => import("./pages/AdminPlans.jsx"));
+const MasterTemplates = lazy(() => import("./pages/MasterTemplates.jsx"));
 const AdminUsage = lazy(() => import("./pages/AdminUsage.jsx"));
 const SelectPlan = lazy(() => import("./pages/SelectPlan.jsx"));
 const MyPlan = lazy(() => import("./pages/MyPlan.jsx"));
@@ -4320,6 +4321,15 @@ function App() {
               element={
                 <ProtectedRoute superAdminOnly>
                     <AdminPlans />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/master-templates"
+              element={
+                <ProtectedRoute superAdminOnly>
+                    <MasterTemplates />
                 </ProtectedRoute>
               }
             />

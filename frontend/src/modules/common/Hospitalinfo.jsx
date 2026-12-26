@@ -1,4 +1,5 @@
 import { API_ORIGIN } from '../../utils/apiOrigin';
+import MasterDataBox from '../../components/MasterDataBox';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import React, { useEffect, useMemo, useState, useCallback } from 'react';
 import {
@@ -72,6 +73,7 @@ const API_BASE = import.meta.env.VITE_API_URL || ((import.meta.env.VITE_API_BASE
 
 const initialForm = {
     facility_type: 'hospital',
+    masters: { template: '', initialize: true, exclude: {} },
     country_id: '',
     hospital_name: '',
     hospital_code: '',
@@ -261,6 +263,9 @@ const HospitalInfo = () => {
             formData.append('country_id', form.country_id);
             formData.append('hospital_name', form.hospital_name);
             formData.append('facility_type', form.facility_type);
+            formData.append('initialize_masters', form.masters.initialize ? 'true' : 'false');
+            if (form.masters.template) formData.append('master_template', form.masters.template);
+            if (Object.keys(form.masters.exclude || {}).length) formData.append('master_exclude', JSON.stringify(form.masters.exclude));
             formData.append('hospital_code', form.hospital_code || '');
             formData.append('address', form.address);
             formData.append('contact_number', form.contact_number);
@@ -663,6 +668,7 @@ const HospitalInfo = () => {
                                                     <option value="clinic">Clinic: outpatient only (short menu)</option>
                                                 </Select>
                                             </FormControl>
+                                            <MasterDataBox facility={form.facility_type} value={form.masters} onChange={(masters) => setForm((prev) => ({ ...prev, masters }))} />
                                             <FormControl isRequired>
                                                 <FormLabel fontWeight="semibold" fontSize="sm">Hospital Name</FormLabel>
                                                 <Input name="hospital_name" value={form.hospital_name} onChange={handleInputChange} placeholder="e.g., City Care Hospital" size="md" borderRadius="md" />

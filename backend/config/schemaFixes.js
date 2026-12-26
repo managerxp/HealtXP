@@ -312,6 +312,14 @@ const STATEMENTS = [
   'CREATE TRIGGER patients_age BEFORE INSERT OR UPDATE OF date_of_birth ON patients FOR EACH ROW EXECUTE FUNCTION patients_set_age()',
   `UPDATE patients SET age = date_part('year', age(CURRENT_DATE, date_of_birth))::int
     WHERE date_of_birth IS NOT NULL AND age IS DISTINCT FROM date_part('year', age(CURRENT_DATE, date_of_birth))::int`,
+  // default master templates (global, edited by the super admin) and what each hospital got from them
+  `CREATE TABLE IF NOT EXISTS master_templates (template_key VARCHAR(60) PRIMARY KEY, name VARCHAR(120) NOT NULL, facility VARCHAR(10) NOT NULL DEFAULT 'hospital',
+    description TEXT, modules JSONB NOT NULL DEFAULT '[]', items JSONB NOT NULL DEFAULT '{}', permissions JSONB NOT NULL DEFAULT '{}', version INTEGER NOT NULL DEFAULT 1,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE, is_builtin BOOLEAN NOT NULL DEFAULT FALSE, updated_by VARCHAR(120), updated_at TIMESTAMPTZ DEFAULT NOW())`,
+  `CREATE TABLE IF NOT EXISTS master_template_versions (template_key VARCHAR(60) NOT NULL, version INTEGER NOT NULL, snapshot JSONB NOT NULL, saved_by VARCHAR(120), saved_at TIMESTAMPTZ DEFAULT NOW(), PRIMARY KEY (template_key, version))`,
+  table('master_provision_log', 'log_id', "master VARCHAR(30) NOT NULL, code VARCHAR(80) NOT NULL, name VARCHAR(200), row_id INTEGER, outcome VARCHAR(12) NOT NULL, template_key VARCHAR(60), template_version INTEGER"),
+  'CREATE UNIQUE INDEX IF NOT EXISTS master_provision_log_uq ON master_provision_log (hospital_id, master, code)',
+  ...columns('hospital_info', ['master_template VARCHAR(60)', 'master_template_version INTEGER', 'masters_initialized_at TIMESTAMPTZ']),
 ];
 
 export async function applySchemaFixes(pool) {

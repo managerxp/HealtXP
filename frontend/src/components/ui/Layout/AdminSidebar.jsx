@@ -91,6 +91,11 @@ const AdminSidebarContent = ({ activeTab, onTabChange, onLogout }) => {
       icon: FaPrint,
     },
     {
+      path: "/master-templates",
+      label: "Default Masters",
+      icon: FaInfoCircle,
+    },
+    {
       path: "/customization/print-templates",
       label: "Print Customization",
       icon: FaPrint,

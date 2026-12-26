@@ -1,6 +1,7 @@
 import pool from "../../config/database.js";
 import bcrypt from 'bcrypt';
 import { sendHospitalOnboardingEmail } from "../../services/mailerService.js";
+import { provisionNewHospital } from "../../services/masterProvisioning.js";
 
 export const createHospital = async (req, res) => {
   const client = await pool.connect(); // Use client for transaction
@@ -189,6 +190,14 @@ export const createHospital = async (req, res) => {
       'full-time'
     ]);
 
+    // Default masters (roles, departments, ...): on unless the form switched it off. A failure here never blocks the hospital.
+    const off = ["false", "0", "off", "no"].includes(String(req.body.initialize_masters).toLowerCase());
+    let masters = null;
+    if (!off) {
+      const j = (v) => { try { return typeof v === "string" ? JSON.parse(v) : v; } catch { return undefined; } };
+      masters = await provisionNewHospital(client, hospitalId, { template: req.body.master_template, facility: facility_type === 'clinic' ? 'clinic' : 'hospital', modules: j(req.body.modules), exclude: j(req.body.master_exclude), extra: j(req.body.master_extra) });
+    }
+
     // Commit transaction
     await client.query('COMMIT');
 
@@ -240,6 +249,7 @@ export const createHospital = async (req, res) => {
     res.status(201).json({
       success: true,
       message: "Hospital created successfully with admin employee",
+      masters,
       data: {
         hospital: {
           id: finalResult.rows[0].hospital_id,

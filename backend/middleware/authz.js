@@ -22,6 +22,7 @@ const PLATFORM = [
   [['PUT', 'PATCH'], /^\/hospital-info\/\d+\/status\/?$/],
   [['GET'], /^\/plans(\/subscriptions)?\/?$/],
   [['GET'], /^\/usage(\/|$)/],
+  [['GET', 'POST', 'PUT', 'PATCH', 'DELETE'], /^\/master-templates(\/|$)/],
   [['POST'], /^\/plans\/?$/],
   [['PUT', 'DELETE'], /^\/plans\/\d+/],
   [['POST', 'PUT', 'PATCH', 'DELETE'], /^\/country-currencies(\/|$)/],

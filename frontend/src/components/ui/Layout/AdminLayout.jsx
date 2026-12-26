@@ -15,6 +15,7 @@ const modules = [
   ] },
   { label: "Configuration", items: [
     { label: "Countries & currencies", path: "/country-currency" },
+    { label: "Default master templates", path: "/master-templates" },
     { label: "Print templates", path: "/customization/print-templates" },
   ] },
 ];
