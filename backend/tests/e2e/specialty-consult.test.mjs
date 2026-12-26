@@ -113,3 +113,20 @@ test("SC-05 ophthalmology: both eyes required, finalised findings reach the eye 
   assert.deepEqual(r.rows.map((y) => y.kind), ["acuity", "followup"]);
   assert.equal(r.rows[0].details.right.iop, 24); assert.equal(r.rows[0].details.right.refraction.sph, -1.5);
 });
+
+test("SC-06 obgyn: antenatal visit needs an active pregnancy and reaches the pregnancy record", async () => {
+  assert.equal(keyFor("Obstetrics & Gynaecology"), "obgyn");
+  assert.ok(validateSpecialty("obgyn", { visit: { weight: 60 } }).error, "needs blood pressure");
+  assert.ok(validateSpecialty("obgyn", { visit: { bp_sys: 80, bp_dia: 120 } }).error);
+  assert.equal(validateSpecialty("obgyn", { notes: "Menorrhagia, scan advised" }).data.visit, null);
+  await visit(A, "V-SC-7");
+  const url = "/V-SC-7/specialty/obgyn", visitData = { bp_sys: 150, bp_dia: 95, weight: 66, fhr: 140, hb: 10.2, urine_protein: "+", presentation: "cephalic", movements: "normal" };
+  assert.equal((await C(A, "PUT", url, { data: { visit: visitData } })).status, 409, "no pregnancy yet");
+  assert.equal((await C(A, "PUT", url, { data: { notes: "Gynae review only" } })).status, 200, "notes alone are fine");
+  const lmp = new Date(Date.now() - 20 * 7 * 864e5).toISOString().slice(0, 10);
+  assert.equal((await api("POST", `/api/ob/patient/${A.patient_id}/pregnancy`, { token: A.token, body: { lmp, gravida: 1 } })).status, 201);
+  const x = await C(A, "PUT", url, { status: "final", data: { visit: visitData, notes: "BP high, recheck" } });
+  assert.equal(x.status, 200, JSON.stringify(x.data));
+  const r = await sql("SELECT kind, details FROM ob_records WHERE patient_id=$1", [A.patient_id]);
+  assert.equal(r.rows.length, 1); assert.equal(r.rows[0].details.bp_sys, 150); assert.equal(r.rows[0].details.urine_protein, "+");
+});

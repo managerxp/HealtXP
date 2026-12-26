@@ -1,6 +1,6 @@
 // Specialty tab of the consultation. Add a specialty by adding one entry to PANELS (key from backend/utils/specialty.js).
 import React, { useEffect, useState } from "react";
-import { Accordion, AccordionButton, AccordionItem, AccordionPanel, Alert, AlertIcon, Badge, Box, Button, FormControl, FormLabel, HStack, Input, Select, SimpleGrid, Spinner, Text, Textarea, useToast } from "@chakra-ui/react";
+import { Accordion, AccordionButton, AccordionItem, AccordionPanel, Alert, AlertIcon, Badge, Box, Button, Checkbox, FormControl, FormLabel, HStack, Input, Select, SimpleGrid, Spinner, Text, Textarea, useToast } from "@chakra-ui/react";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ReferenceLine, ResponsiveContainer, CartesianGrid } from "recharts";
 import { api } from "../../utils/api";
 
@@ -192,7 +192,42 @@ function Ophthalmology({ visitId, patientId }) {
   );
 }
 
-export const PANELS = { paediatrics: Paediatrics, diabetology: Diabetology, psychiatry: Psychiatry, ophthalmology: Ophthalmology };
+// Pregnancy status and an antenatal visit. Starting a pregnancy, scans, vaccines and delivery stay on the Pregnancy Care page.
+function ObGyn({ visitId, patientId }) {
+  const { f, setF, locked, busy, save } = useRecord("obgyn", visitId, { visit: {}, notes: "" });
+  const [forms, setForms] = useState(null), [p, setP] = useState(undefined);
+  useEffect(() => { api.get("/ob/forms").then((r) => setForms(r.data)).catch(() => {}); api.get(`/ob/patient/${patientId}`).then((r) => setP(r.data)).catch(() => setP(null)); }, [patientId]);
+  if (!forms || p === undefined) return <Spinner size="sm" />;
+  const cur = p?.current?.status === "active" ? p.current : null, sm = cur ? p.summary : null;
+  const v = f.visit || {}, setV = (k, val) => setF((o) => ({ ...o, visit: { ...o.visit, [k]: val } }));
+  const num = (k, label, step) => <FormControl><FormLabel fontSize="xs" mb={0}>{label}</FormLabel><Input size="sm" type="number" step={step || "any"} isDisabled={locked} value={v[k] ?? ""} onChange={(e) => setV(k, e.target.value)} /></FormControl>;
+  const pick = (k, label, opts) => <FormControl><FormLabel fontSize="xs" mb={0}>{label}</FormLabel><Select size="sm" isDisabled={locked} value={v[k] || opts[0]} onChange={(e) => setV(k, e.target.value)}>{opts.map((o) => <option key={o}>{o}</option>)}</Select></FormControl>;
+  return (
+    <Box>
+      {cur ? <>
+        <HStack spacing={2} mb={2} flexWrap="wrap">
+          <Badge colorScheme="pink">{sm.ga.text} pregnant (trimester {sm.ga.trimester})</Badge>
+          <Badge>Due {sm.edd}{sm.daysToEdd >= 0 ? `, in ${sm.daysToEdd} days` : ""}</Badge>
+          <Badge>G{cur.gravida} P{cur.para} A{cur.abortions} L{cur.living}</Badge>
+          {sm.nextVisit && <Badge colorScheme={sm.nextOverdue ? "red" : "gray"}>Next visit due {sm.nextVisit}</Badge>}
+        </HStack>
+        {sm.flags.map((x) => <Alert key={x} status="warning" mb={2} borderRadius="md" fontSize="sm"><AlertIcon />{x}</Alert>)}
+        <Text fontWeight="600" fontSize="sm" mb={2}>Antenatal visit today</Text>
+        <SimpleGrid columns={{ base: 2, md: 4 }} spacing={2} mb={2}>
+          {num("bp_sys", "BP top")}{num("bp_dia", "BP bottom")}{num("weight", "Weight (kg)")}{num("fundal_height", "Fundal height (cm)")}
+          {num("fhr", "Baby's heart rate")}{num("hb", "Haemoglobin")}{pick("presentation", "Baby's position", forms.presentation)}{pick("urine_protein", "Urine protein", forms.protein)}
+          {pick("movements", "Movements", ["normal", "reduced"])}
+          <FormControl display="flex" alignItems="end"><Checkbox isDisabled={locked} isChecked={!!v.oedema} onChange={(e) => setV("oedema", e.target.checked)}>Swelling (oedema)</Checkbox></FormControl>
+        </SimpleGrid>
+      </> : <Alert status="info" mb={3} borderRadius="md" fontSize="sm"><AlertIcon />No active pregnancy for this patient. For a gynaecology visit, use the notes below. To record antenatal care, <a href={`/pregnancy/${patientId}`} target="_blank" rel="noreferrer" style={{ textDecoration: "underline" }}>start a pregnancy on Pregnancy Care</a> first.</Alert>}
+      <FormControl mb={2}><FormLabel fontSize="sm" mb={1}>{cur ? "Obstetric notes" : "Gynaecology notes"}</FormLabel><Textarea size="sm" rows={2} isDisabled={locked} value={f.notes} onChange={(e) => setF((o) => ({ ...o, notes: e.target.value }))} /></FormControl>
+      {cur && <Text fontSize="xs" color="gray.500" mb={3}>Scans, vaccines and delivery: <a href={`/pregnancy/${patientId}`} target="_blank" rel="noreferrer" style={{ textDecoration: "underline" }}>open Pregnancy Care</a>.</Text>}
+      <Footer locked={locked} busy={busy} save={save} what={cur ? "antenatal visit" : "notes"} />
+    </Box>
+  );
+}
+
+export const PANELS = { paediatrics: Paediatrics, diabetology: Diabetology, psychiatry: Psychiatry, ophthalmology: Ophthalmology, obgyn: ObGyn };
 
 // who the doctor is and which specialty screen applies to this visit
 export function useSpecialtyContext(visitId) {

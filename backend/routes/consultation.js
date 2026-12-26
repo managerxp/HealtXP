@@ -2,6 +2,7 @@
 import express from "express";
 import pool from "../config/database.js";
 import { validateEntry as validateEye } from "../utils/eye.js";
+import { validateEntry as validateOb } from "../utils/ob.js";
 import { keyFor, hasPanel, canAccess, validateSpecialty } from "../utils/specialty.js";
 
 const router = express.Router();
@@ -39,7 +40,18 @@ const addPsych = async ({ h, patient_id, user }, kind, score, details, note) => 
 const addEye = ({ h, patient_id, user }, kind, details, note) => pool.query(
   "INSERT INTO eye_records (hospital_id, patient_id, kind, recorded_at, details, notes, recorded_by, recorded_by_name) VALUES ($1,$2,$3,NOW(),$4,$5,$6,$7)",
   [h, patient_id, kind, JSON.stringify(details), note, user.id ?? null, user.name ?? null]);
+const activePregnancy = async (h, patient_id) => (await pool.query("SELECT pregnancy_id FROM ob_pregnancies WHERE patient_id = $1 AND hospital_id = $2 AND status = 'active' ORDER BY lmp DESC LIMIT 1", [patient_id, h])).rows[0];
+// refusals that need the database, checked before anything is saved
+const CHECK = {
+  obgyn: async ({ h, patient_id, data }) => (data.visit && !(await activePregnancy(h, patient_id)) ? "This patient has no active pregnancy. Start one on the Pregnancy Care page first." : null),
+};
 const ON_FINAL = {
+  obgyn: async (c) => {
+    if (!c.data.visit) return;
+    const g = await activePregnancy(c.h, c.patient_id), d = validateOb("visit", { details: c.data.visit }).details;
+    await pool.query("INSERT INTO ob_records (hospital_id, pregnancy_id, patient_id, kind, recorded_at, details, notes, recorded_by, recorded_by_name) VALUES ($1,$2,$3,'visit',NOW(),$4,$5,$6,$7)",
+      [c.h, g.pregnancy_id, c.patient_id, JSON.stringify(d), `From consultation ${c.vid}`, c.user.id ?? null, c.user.name ?? null]);
+  },
   ophthalmology: async (c) => {
     for (const [k, kind] of [["acuity", "acuity"], ["slitlamp", "slitlamp"], ["followup", "followup"]])
       if (c.data[k]) await addEye(c, kind, validateEye(kind, { details: c.data[k] }).details, `From consultation ${c.vid}`);
@@ -79,6 +91,7 @@ router.put("/:visit_id/specialty/:key", wrap(async (req, res) => {
   const visit = (await pool.query("SELECT patient_id FROM opd_visits WHERE visit_id = $1 AND hospital_id = $2", [vid, h])).rows[0];
   if (!visit) return bad(res, "Visit not found.", 404);
   const v = validateSpecialty(key, req.body?.data); if (v.error) return bad(res, v.error);
+  const refuse = await CHECK[key]?.({ h, patient_id: visit.patient_id, data: v.data }); if (refuse) return bad(res, refuse, 409);
   const old = (await pool.query("SELECT status FROM consultation_specialty_data WHERE visit_id = $1 AND hospital_id = $2 AND specialization_key = $3", [vid, h, key])).rows[0];
   if (old?.status === "final") return bad(res, "This record is final and cannot be changed.", 409);
   await pool.query(

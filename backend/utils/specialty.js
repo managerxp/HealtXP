@@ -4,6 +4,7 @@ import { validateEntry as validateGrowth } from "./paeds.js";
 import { validateEntry as validateDiabetes } from "./diabetes.js";
 import { validateEntry as validatePsych } from "./psychiatry.js";
 import { validateEntry as validateEye, EXAM as EYE_EXAM } from "./eye.js";
+import { validateEntry as validateOb } from "./ob.js";
 
 const KEYS = [[/paed|pedi|child|neonat/i, "paediatrics"], [/diabet|endocrin/i, "diabetology"], [/psychiat|mental/i, "psychiatry"],
   [/ophthal|eye/i, "ophthalmology"], [/obstet|gyn|^ob/i, "obgyn"], [/dent/i, "dental"], [/cardio/i, "cardiology"], [/neuro/i, "neurology"],
@@ -60,6 +61,16 @@ const VALIDATORS = {
     if (f.due_date || f.reason) {
       out.followup = { eye: ["right", "left", "both"].includes(f.eye) ? f.eye : "both", due_date: String(f.due_date || ""), reason: String(f.reason || "").trim().slice(0, 200) };
       const v = validateEye("followup", { details: out.followup }); if (v.error) return v;
+    }
+    return { data: out };
+  },
+  // an antenatal visit is optional, but once started it needs blood pressure; the route checks that a pregnancy is active
+  obgyn(d = {}) {
+    const keys = ["bp_sys", "bp_dia", "weight", "fundal_height", "fhr", "hb", "presentation", "urine_protein", "movements"], v = d.visit || {};
+    const out = { visit: null, notes: String(d.notes || "").trim().slice(0, 1000) };
+    if (keys.some((k) => v[k] !== "" && v[k] != null && v[k] !== "not assessed") || v.oedema) {
+      out.visit = { ...Object.fromEntries(keys.map((k) => [k, String(v[k] ?? "").trim().slice(0, 20)])), oedema: !!v.oedema };
+      const r = validateOb("visit", { details: out.visit }); if (r.error) return r;
     }
     return { data: out };
   },
