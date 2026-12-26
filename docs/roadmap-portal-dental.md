@@ -30,6 +30,8 @@ Rules for every phase: one branch per phase, additive database changes only, tes
 - Portal pages: vitals, after-discharge follow-up.
 - Each item is checked against the current screen first, so nothing is duplicated.
 
+Status: the theatre items (fitness check, safety checklist, recovery, implants, theatre billing and reports) were already built. Added: second-doctor verification of scan reports, the patient's own readings in the portal, booking the follow-up after discharge.
+
 ## Phase 5: subscriptions, per doctor (clinics and hospitals)
 
 Decided: both clinics and hospitals pay **per active doctor**. Prices are yours to set; clinics and hospitals can have different prices per doctor.

@@ -77,6 +77,23 @@ export function BillsTab({ http }) {
   );
 }
 
+export function VitalsTab({ http }) {
+  const [rows, setRows] = useState(null);
+  useEffect(() => { http("/portal/vitals").then((r) => setRows(r.data.data)).catch(() => setRows([])); }, [http]);
+  if (rows === null) return <p className="pp-empty">Loading…</p>;
+  if (!rows.length) return <p className="pp-empty">No readings yet. They appear here after a visit.</p>;
+  return (
+    <ul className="pp-list">
+      {rows.map((v, i) => (
+        <li key={i} className="pp-item" style={{ display: "block" }}>
+          <strong>{day(v.taken_at)}</strong>
+          <span>{[v.sys && v.dia && `Blood pressure ${v.sys}/${v.dia}`, v.pulse && `Pulse ${v.pulse}`, v.spo2 && `Oxygen ${v.spo2}%`, v.temperature && `Temperature ${v.temperature}`, v.glucose && `Sugar ${v.glucose}`, v.weight && `Weight ${v.weight} kg`].filter(Boolean).join(", ")}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function FamilyTab({ http, profiles }) {
   const blank = { first_name: "", last_name: "", relationship: "child", gender: "Female", date_of_birth: "" };
   const [form, setForm] = useState(blank);

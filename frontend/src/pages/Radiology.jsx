@@ -113,6 +113,8 @@ function Study({ id, onBack, onChanged }) {
           {!signed && <button style={btn} disabled={busy} onClick={() => save(false)}>Save draft</button>}
           {!signed && <button style={primary} disabled={busy || !impression.trim() || !flag || (flag === "critical" && crit.trim().length < 3)} onClick={sign}>Sign and finish</button>}
           {signed && <button style={primary} onClick={() => window.print()}>Print report</button>}
+          {signed && !o.verified_at && /doctor|consultant|radiolog/i.test(user?.role || "") && <button style={btn} disabled={busy} onClick={() => { const note = window.prompt("You agree with this report. Add a note if you like:", ""); if (note !== null) send(`/radiology/${id}/verify`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ note }) }, "Report verified"); }}>Verify as second doctor</button>}
+          {o.verified_at && <span style={{ fontSize: 14 }}>Verified by {o.verified_by_name || "a doctor"}{o.verify_note ? `: ${o.verify_note}` : ""}</span>}
           <span role="status" style={{ fontSize: 14 }}>{msg}</span>
         </div>
       </div>
@@ -126,6 +128,7 @@ function Study({ id, onBack, onChanged }) {
         <h4>Impression</h4><p style={{ whiteSpace: "pre-wrap" }}><b>{o.impression}</b></p>
         {o.rad_flag && o.rad_flag !== "normal" && <p><b>Flag: {FLAG[o.rad_flag][0]}</b>{o.rad_flag_finding ? ` - ${o.rad_flag_finding}` : ""}</p>}
         <p style={{ marginTop: 30 }}>Reported by: {o.reported_by_name}{o.reported_at ? `, ${new Date(o.reported_at).toLocaleString()}` : ""}</p>
+        {o.verified_at && <p>Verified by: {o.verified_by_name}, {new Date(o.verified_at).toLocaleString()}</p>}
       </div>
       <style>{`@media print { .radiology-print { display: block !important; position: static !important; width: auto !important; color: #111; font-size: 14px; } }`}</style>
     </div>

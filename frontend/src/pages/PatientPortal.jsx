@@ -3,7 +3,7 @@ import { Navigate, useNavigate } from "react-router-dom";
 import axios from "axios";
 import "./PatientPortal.css";
 import useIdle from "../utils/useIdle";
-import { BookTab, BillsTab, FamilyTab } from "./PortalBooking";
+import { BookTab, BillsTab, FamilyTab, VitalsTab } from "./PortalBooking";
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:6100/api";
 const read = () => { try { return JSON.parse(sessionStorage.getItem("patientSession")); } catch { return null; } };
@@ -167,7 +167,7 @@ export default function PatientPortal() {
         </div>
 
         <div className="pp-tabs" role="tablist">
-          {[["book", "Book a visit"], ["appointments", "Appointments"], ["reports", "Lab reports"], ["bills", "Bills"], ["family", "Family"], ["video", "Video visits"], ["prescriptions", "Prescriptions"], ["discharge", "Discharge summaries"], ["data", "My data"]].map(([k, label]) => (
+          {[["book", "Book a visit"], ["appointments", "Appointments"], ["reports", "Lab reports"], ["vitals", "My readings"], ["bills", "Bills"], ["family", "Family"], ["video", "Video visits"], ["prescriptions", "Prescriptions"], ["discharge", "Discharge summaries"], ["data", "My data"]].map(([k, label]) => (
             <button key={k} role="tab" aria-selected={tab === k} onClick={() => { setTab(k); setMoving(null); setNote(""); }}>{label}</button>
           ))}
         </div>
@@ -212,6 +212,7 @@ export default function PatientPortal() {
                 <li key={d.summary_id} className="pp-item" style={{ display: "block" }}>
                   <div><strong>Discharged {day(d.discharge_date)}</strong>{d.length_of_stay_days ? <span>{d.length_of_stay_days} day stay</span> : null}</div>
                   {rows.map(([title, v]) => <p key={title} style={{ margin: "10px 0 0", fontSize: 14 }}><strong>{title}</strong><br />{v.join(", ")}</p>)}
+                  {d.follow_up_required && <button type="button" className="pp-open" style={{ marginTop: 10 }} onClick={() => setTab("book")}>Book the follow-up</button>}
                 </li>
               );
             })}
@@ -219,6 +220,7 @@ export default function PatientPortal() {
         ))}
 
         {tab === "book" && <BookTab key={moving?.appointment_id || "new"} http={http} hospital={session.hospital} moving={moving} onDone={(text) => { setMoving(null); setChanged((n) => n + 1); setTab("appointments"); setNote(text); }} />}
+        {tab === "vitals" && <VitalsTab key={session.token} http={http} />}
         {tab === "bills" && <BillsTab http={http} />}
         {tab === "family" && <FamilyTab http={http} profiles={profiles} />}
         {tab === "data" && <MyData http={http} />}

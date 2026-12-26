@@ -21,7 +21,8 @@ fs.mkdirSync("uploads/radiology", { recursive: true });
 
 const ORDER = `
   SELECT io.order_id, io.test_type, io.test_name, io.priority, io.status, io.created_at, io.completed_at, io.findings, io.impression,
-         io.reported_at, io.result_file_url, io.patient_id, io.umr_no, io.rad_flag, io.rad_flag_finding,
+         io.reported_at, io.result_file_url, io.patient_id, io.umr_no, io.rad_flag, io.rad_flag_finding, io.verified_at, io.verify_note,
+         (SELECT TRIM(CONCAT_WS(' ', v.first_name, v.last_name)) FROM employees v WHERE v.employee_id = io.verified_by) AS verified_by_name,
          TRIM(CONCAT_WS(' ', p.first_name, p.last_name)) AS patient_name, p.age, p.gender,
          TRIM(CONCAT_WS(' ', e.first_name, e.last_name)) AS ordered_by_name,
          TRIM(CONCAT_WS(' ', r.first_name, r.last_name)) AS reported_by_name,
@@ -92,6 +93,17 @@ router.put("/:id/report", safe(async (req, res) => {
     await pool.query("INSERT INTO radiology_critical_alerts (hospital_id, order_id, patient_id, finding, flagged_by_name) VALUES ($1,$2,$3,$4,$5) ON CONFLICT (order_id) DO NOTHING", [o.hospital_id, req.params.id, o.patient_id, f.value.finding, req.user.name ?? null]);
   }
   res.json({ message: final ? "Report signed" : "Draft saved", flag: final ? f.value.flag : undefined });
+}));
+
+// A second doctor reads a signed report and records agreement. Optional: nothing waits for it.
+router.post("/:id/verify", safe(async (req, res) => {
+  if (!String(req.user?.role).toLowerCase().split(",").some((r) => /^(doctor|consultant|visiting doctor|radiologist)$/.test(r.trim()))) return res.status(403).json({ message: "Only a doctor can verify a report" });
+  const { rowCount } = await pool.query(
+    `UPDATE investigation_orders SET verified_by = $2, verified_at = NOW(), verify_note = $3, updated_at = NOW()
+      WHERE order_id = $1 AND hospital_id = $4 AND test_type <> 'lab' AND status = 'completed' AND verified_at IS NULL AND reported_by IS DISTINCT FROM $2`,
+    [Number(req.params.id) || 0, req.user.id, String(req.body?.note || "").trim().slice(0, 500) || null, req.user.hospital_id]);
+  if (!rowCount) return res.status(409).json({ message: "A report is verified once, after signing, by a doctor who did not write it" });
+  res.json({ message: "Report verified" });
 }));
 
 export default router;

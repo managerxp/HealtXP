@@ -75,7 +75,7 @@ async function check(req, res, next) {
     }
     if (req.method === 'GET' && /^\/portal\/(appointments|my-data|requests|discharge-summaries|prescriptions|video-visits|refills|reports(\/\d+\/file)?)\/?$/.test(req.path)) return next();
     if (req.method === 'POST' && /^\/portal\/(requests|refills|video-visits\/\d+\/join)\/?$/.test(req.path)) return next();
-    if (req.method === 'GET' && /^\/portal\/(booking|slots|bills)\/?$/.test(req.path)) return next();
+    if (req.method === 'GET' && /^\/portal\/(booking|slots|bills|vitals)\/?$/.test(req.path)) return next();
     if (req.method === 'POST' && /^\/portal\/(bookings(\/\d+\/(cancel|reschedule))?|family)\/?$/.test(req.path)) return next();
     const own = req.path.match(/^\/(?:patients|appointments\/patient|prescriptions\/patient)\/(\d+)(\/profiles)?\/?$/);
     return req.method === 'GET' && Number(own?.[1]) === me ? next() : deny(res);

@@ -10,6 +10,8 @@ const router = express.Router();
 const uploads = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../uploads");
 const safe = (fn) => (req, res, next) => fn(req, res).catch(next);
 const me = (req) => Number(req.user?.patientId ?? req.user?.id);
+// patients only: every query below matches the token's id against patient_id, which a staff id must never do
+router.use((req, res, next) => (req.user?.role === "patient" ? next() : res.status(403).json({ success: false, message: "Sign in as a patient" })));
 
 router.get("/reports", safe(async (req, res) => {
   const { rows } = await pool.query(
@@ -50,6 +52,20 @@ router.get("/prescriptions", safe(async (req, res) => {
     [me(req), req.user.hospital_id],
   );
   res.json({ success: true, prescriptions: rows });
+}));
+
+// the patient's own readings (blood pressure, pulse and so on) from clinic visits and hospital stays. No staff names or notes.
+router.get("/vitals", safe(async (req, res) => {
+  const { rows } = await pool.query(
+    `SELECT * FROM (
+       SELECT created_at AS taken_at, blood_pressure_systolic AS sys, blood_pressure_diastolic AS dia, heart_rate AS pulse, spo2::float AS spo2, temperature::float AS temperature, weight::float AS weight, NULL::float AS glucose
+         FROM opd_vitals WHERE patient_id = $1 AND hospital_id = $2
+       UNION ALL
+       SELECT recorded_at, blood_pressure_systolic, blood_pressure_diastolic, pulse_rate, spo2::float, temperature::float, weight_kg::float, blood_glucose::float
+         FROM ipd_vitals WHERE patient_id = $1 AND hospital_id = $2) v ORDER BY taken_at DESC LIMIT 100`,
+    [me(req), req.user.hospital_id],
+  );
+  res.json({ success: true, data: rows });
 }));
 
 // the patient's own discharge summaries: what happened, the medicines and the advice. No staff names or internal ids.
