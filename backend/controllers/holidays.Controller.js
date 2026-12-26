@@ -1,8 +1,8 @@
 import fetch from 'node-fetch';
 import pool from '../config/database.js';
 
-// Add your API key here
-const HOLIDAY_API_KEY = 'jwWlEXTTsSuo5UiwLRl3v7YiSD8EBnpf'; //  api key
+// Calendarific key, set in the server's .env. Unset = the free Nager.Date fallback is used.
+const HOLIDAY_API_KEY = process.env.HOLIDAY_API_KEY || ''; // database.js (imported above) loads .env
 
 export const populateNextYearOfHolidays = async (req, res) => {
   try {
