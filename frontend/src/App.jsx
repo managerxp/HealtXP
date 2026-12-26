@@ -305,11 +305,6 @@ const SchemeServiceMapping = lazy(() => import("./modules/Scheme_Management/Sche
 const AdvancePayment = lazy(() => import("./modules/BillingModule/AdvancePayment"));
 const PaymentsDashboard = lazy(() => import("./modules/BillingModule/Payments"));
 const BillingDashboard = lazy(() => import("./modules/BillingModule/Billing"));
-const CardiologyForm = lazy(() => import("./pages/specialtyDepartments/CardiologyForm"));
-const OncologyForm = lazy(() => import("./pages/specialtyDepartments/OncologyForm"));
-const PediatricForm = lazy(() => import("./pages/specialtyDepartments/PediatricForm"));
-const OrthopedicsForm = lazy(() => import("./pages/specialtyDepartments/OrthopedicsForm"));
-const NeurologyForm = lazy(() => import("./pages/specialtyDepartments/NeurologyForm"));
 const ICDMaster = lazy(() => import("./modules/common/ICDMaster"));
 const OPDConsultationPage = lazy(() => import("./modules/OPD/OPDCosultaion"));
 const OPDPrescriptionsPage = lazy(() => import("./modules/OPD/OPDPrescriptions"));
@@ -3542,60 +3537,15 @@ function App() {
 
             {/* specality departments */}
 
-            <Route
-              path="/cardiology-master"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <CardiologyForm />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
+            <Route path="/cardiology-master" element={<Navigate to="/custom-forms" replace />} />
 
-            <Route
-              path="/oncology-master"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <OncologyForm />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
+            <Route path="/oncology-master" element={<Navigate to="/custom-forms" replace />} />
 
-            <Route
-              path="/pediatrics-master"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <PediatricForm />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
+            <Route path="/pediatrics-master" element={<Navigate to="/custom-forms" replace />} />
 
-            <Route
-              path="/orthopedics-master"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <OrthopedicsForm />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
+            <Route path="/orthopedics-master" element={<Navigate to="/custom-forms" replace />} />
 
-            <Route
-              path="/neurology-master"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <NeurologyForm />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
+            <Route path="/neurology-master" element={<Navigate to="/custom-forms" replace />} />
 
             <Route
               path="/icd-master"
