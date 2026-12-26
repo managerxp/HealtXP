@@ -362,6 +362,10 @@ export const getEmployeeById = async (req, res) => {
       return res.status(404).json({ message: "Employee not found" });
     }
 
+    // the "also practises" list for the edit screen, as a comma string
+    const extra = await pool.query("SELECT specialization FROM doctor_specializations WHERE employee_id = $1 ORDER BY id", [id]);
+    result.rows[0].additional_specializations = extra.rows.map((r) => r.specialization).join(",");
+
     res.status(200).json({
       message: "Employee retrieved successfully",
       employee: result.rows[0],
