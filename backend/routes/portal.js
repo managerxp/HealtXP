@@ -26,7 +26,7 @@ router.get("/reports", safe(async (req, res) => {
 
 router.get("/appointments", safe(async (req, res) => {
   const { rows } = await pool.query(
-    `SELECT a.appointment_id, a.booking_number, a.appointment_date, a.status, s.slot_start_time AS start_time, s.slot_end_time AS end_time,
+    `SELECT a.appointment_id, a.booking_number, a.appointment_date, a.status, a.emp_id, a.doctor_queue_no AS token, a.appointment_date >= CURRENT_DATE AS upcoming, s.slot_start_time AS start_time, s.slot_end_time AS end_time,
             CONCAT(e.first_name, ' ', e.last_name) AS doctor
        FROM appointments a
        JOIN employees e ON e.employee_id = a.emp_id

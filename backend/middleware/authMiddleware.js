@@ -49,6 +49,7 @@ const PUBLIC_ENDPOINTS = [
   ['POST', /^\/patients\/public-register\/?$/],      // patient self-registration
   ['GET', /^\/feedback\/(?!report\/?$)[^/]+\/?$/],   // feedback link sent to a patient
   ['POST', /^\/feedback\/submit\/?$/],
+  ['GET', /^\/public-clinic\/\d+(\/slots)?\/?$/],   // a clinic's booking page, only when it switched booking on
   ['GET', /^\/public-queue\/[^/]+\/?$/],    // token QR on the slip
   ['GET', /^\/public-waiting\/\d+\/?$/],   // waiting-room TV: token numbers only
   ['POST', /^\/public-queue\/lookup\/?$/],   // token QR at the counter

@@ -3,6 +3,7 @@ import { Navigate, useNavigate } from "react-router-dom";
 import axios from "axios";
 import "./PatientPortal.css";
 import useIdle from "../utils/useIdle";
+import { BookTab, BillsTab, FamilyTab } from "./PortalBooking";
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:6100/api";
 const read = () => { try { return JSON.parse(sessionStorage.getItem("patientSession")); } catch { return null; } };
@@ -82,7 +83,8 @@ function MyData({ http }) {
 export default function PatientPortal() {
   const navigate = useNavigate();
   const [session, setSession] = useState(read);
-  const [tab, setTab] = useState("reports");
+  const [tab, setTab] = useState(() => (sessionStorage.getItem("patientWants") ? "book" : "reports"));
+  const [moving, setMoving] = useState(null), [changed, setChanged] = useState(0);
   const [reports, setReports] = useState(null);
   const [appointments, setAppointments] = useState(null);
   const [summaries, setSummaries] = useState(null);
@@ -114,7 +116,7 @@ export default function PatientPortal() {
     http("/portal/prescriptions").then((r) => setPrescriptions(r.data.prescriptions)).catch(expired);
     http("/portal/discharge-summaries").then((r) => setSummaries(r.data.summaries)).catch(expired);
     axios.get(`${API}/auth/hospital/${session.hospital}`).then((r) => setHospitalName(r.data.name)).catch(() => {});
-  }, [session, http, signOut]);
+  }, [session, http, signOut, changed]);
 
   if (!session) return <Navigate to="/patient-login" replace />;
 
@@ -135,6 +137,11 @@ export default function PatientPortal() {
     } catch { win?.close(); setError("This report could not be opened."); }
   };
 
+  const cancel = async (a) => {
+    if (!window.confirm(`Cancel your visit with Dr ${a.doctor} on ${day(a.appointment_date)}?`)) return;
+    try { await http(`/portal/bookings/${a.appointment_id}/cancel`, { method: "post" }); setNote("Booking cancelled."); setChanged((n) => n + 1); }
+    catch (e) { setNote(e.response?.data?.message || "Could not cancel. Please call the clinic."); }
+  };
   const profiles = session.profiles || [];
   const joinVisit = async (v) => { try { const r = await http(`/portal/video-visits/${v.visit_id}/join`, { method: "POST", data: { consent: true } }); window.open(r.data.link, "_blank", "noopener"); } catch (e) { setNote(e.response?.data?.message || "Could not join"); } };
   const askRefill = async (id) => { try { await http("/portal/refills", { method: "POST", data: { prescription_id: id } }); setNote("Refill requested. Your doctor will reply here."); setRefills((await http("/portal/refills")).data.requests); } catch (e) { setNote(e.response?.data?.message || "Could not send the request"); } };
@@ -160,8 +167,8 @@ export default function PatientPortal() {
         </div>
 
         <div className="pp-tabs" role="tablist">
-          {[["reports", "Lab reports"], ["appointments", "Appointments"], ["video", "Video visits"], ["prescriptions", "Prescriptions"], ["discharge", "Discharge summaries"], ["data", "My data"]].map(([k, label]) => (
-            <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}>{label}</button>
+          {[["book", "Book a visit"], ["appointments", "Appointments"], ["reports", "Lab reports"], ["bills", "Bills"], ["family", "Family"], ["video", "Video visits"], ["prescriptions", "Prescriptions"], ["discharge", "Discharge summaries"], ["data", "My data"]].map(([k, label]) => (
+            <button key={k} role="tab" aria-selected={tab === k} onClick={() => { setTab(k); setMoving(null); setNote(""); }}>{label}</button>
           ))}
         </div>
         {error && <div className="pp-error" role="alert">{error}</div>}
@@ -211,6 +218,9 @@ export default function PatientPortal() {
           </ul>
         ))}
 
+        {tab === "book" && <BookTab key={moving?.appointment_id || "new"} http={http} hospital={session.hospital} moving={moving} onDone={(text) => { setMoving(null); setChanged((n) => n + 1); setTab("appointments"); setNote(text); }} />}
+        {tab === "bills" && <BillsTab http={http} />}
+        {tab === "family" && <FamilyTab http={http} profiles={profiles} />}
         {tab === "data" && <MyData http={http} />}
 
         {note ? <p role="status" style={{ margin: "0 0 10px", fontSize: 14 }}>{note}</p> : null}
@@ -231,7 +241,13 @@ export default function PatientPortal() {
             {appointments.map((a) => (
               <li key={a.appointment_id} className="pp-item">
                 <div><strong>Dr {a.doctor}</strong><span>{day(a.appointment_date)}{a.start_time ? ` · ${String(a.start_time).slice(0, 5)}` : ""}</span></div>
-                <span style={{ textTransform: "capitalize" }}>{a.status}</span>
+                <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", justifyContent: "flex-end" }}>
+                  <span style={{ textTransform: "capitalize" }}>{a.status}</span>
+                  {a.upcoming && ["scheduled", "confirmed"].includes(a.status) && <>
+                    <button className="pp-open" onClick={() => { setMoving(a); setTab("book"); }}>Change time</button>
+                    <button className="pp-open" onClick={() => cancel(a)}>Cancel</button>
+                  </>}
+                </div>
               </li>
             ))}
           </ul>

@@ -201,6 +201,7 @@ import opticalRouter from "./routes/optical.js";
 import ayurvedaRouter from "./routes/ayurveda.js";
 import teleconsultRouter from "./routes/teleconsult.js";
 import portalTeleRouter from "./routes/portalTele.js";
+import { publicClinic, portalBooking } from "./routes/booking.js";
 import radiologyFlagsRouter from "./routes/radiologyFlags.js";
 import purchaseAnalyticsRouter from "./routes/purchaseAnalytics.js";
 import depreciationRouter from "./routes/depreciation.js";
@@ -332,6 +333,8 @@ app.use("/api", requireLogin, rememberForFiles, safeSortParams, authorize, audit
 app.use("/api/auth", authRoutes);
 app.use("/api/portal", portalRoutes);
 app.use("/api/portal", portalTeleRouter);
+app.use("/api/portal", portalBooking);
+app.use("/api/public-clinic", publicClinic);
 app.use("/api/video-visits", teleconsultRouter);
 app.use("/api/optical", opticalRouter);
 app.use("/api/ivf", ivfRouter);

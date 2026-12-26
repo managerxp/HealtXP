@@ -11,7 +11,6 @@ export default function PatientLogin() {
   const navigate = useNavigate();
   const [hospitalName, setHospitalName] = useState("");
   const [phone, setPhone] = useState("");
-  const [channel, setChannel] = useState("whatsapp");
   const [code, setCode] = useState("");
   const [sent, setSent] = useState(null); // channel the code went by
   const [wait, setWait] = useState(0);
@@ -37,7 +36,7 @@ export default function PatientLogin() {
     setError("");
     setBusy(true);
     try {
-      const { data } = await axios.post(`${API}/auth/send-otp`, { PhoneNumber: digits, mode: "login", hospital_id: Number(hospital), channel });
+      const { data } = await axios.post(`${API}/auth/send-otp`, { PhoneNumber: digits, mode: "login", hospital_id: Number(hospital), channel: "whatsapp" });
       setSent(data.channel || null);
       setCode("");
       setWait(60);
@@ -74,7 +73,7 @@ export default function PatientLogin() {
         <p className="pp-sub">
           {step2
             ? `We sent a 6-digit code to ${phone} by ${sent === "whatsapp" ? "WhatsApp" : "SMS"}. It works for 5 minutes.`
-            : "Enter the mobile number you gave the hospital. We will send you a one-time code."}
+            : "Enter the mobile number you gave the hospital. We will send a one-time code to your WhatsApp."}
         </p>
 
         {!step2 ? (
@@ -82,10 +81,6 @@ export default function PatientLogin() {
             <label className="pp-label" htmlFor="pp-phone">Mobile number</label>
             <input id="pp-phone" className="pp-input" type="tel" inputMode="tel" autoComplete="tel" placeholder="98765 43210"
               value={phone} onChange={(e) => setPhone(e.target.value)} autoFocus />
-            <div className="pp-choice" role="radiogroup" aria-label="Send the code by">
-              <label><input type="radio" name="ch" checked={channel === "whatsapp"} onChange={() => setChannel("whatsapp")} /> WhatsApp</label>
-              <label><input type="radio" name="ch" checked={channel === "sms"} onChange={() => setChannel("sms")} /> SMS</label>
-            </div>
             <button className="pp-btn" disabled={busy || digits.length < 10}>{busy ? "Sending…" : "Send code"}</button>
           </>
         ) : (

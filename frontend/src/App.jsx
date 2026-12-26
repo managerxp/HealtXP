@@ -421,6 +421,7 @@ const FinancialReports = lazy(() => import("./modules/FinanceAccounting/Financia
 const PayOnline = lazy(() => import("./pages/PayOnline.jsx"));
 const PatientLogin = lazy(() => import("./pages/PatientLogin.jsx"));
 const PatientPortal = lazy(() => import("./pages/PatientPortal.jsx"));
+const PublicClinic = lazy(() => import("./pages/PublicClinic.jsx"));
 const PrivacyNotice = lazy(() => import("./pages/PrivacyNotice.jsx"));
 const PrivacyAdmin = lazy(() => import("./pages/PrivacyAdmin.jsx"));
 const Autopilot = lazy(() => import("./pages/Autopilot.jsx"));
@@ -477,6 +478,7 @@ function App() {
             <Route path="/patient-login" element={<PatientLogin />} />
             <Route path="/pay/:token" element={<PayOnline />} />
             <Route path="/patient-portal" element={<PatientPortal />} />
+            <Route path="/clinic/:id" element={<PublicClinic />} />
             <Route path="/privacy" element={<PrivacyNotice />} />
             <Route path="/purchase-analytics" element={<ProtectedRoute><Layout><PurchaseAnalytics /></Layout></ProtectedRoute>} />
             <Route path="/depreciation" element={<ProtectedRoute><Layout><AssetDepreciation /></Layout></ProtectedRoute>} />

@@ -7,15 +7,27 @@ export default function PatientPortalLink() {
   const [url, setUrl] = useState("");
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
-  useEffect(() => { api.get("/portal-link").then((r) => setUrl(r.data.url)).catch(() => setError("Could not load the link. Please try again.")); }, []);
+  const [booking, setBooking] = useState(null);
+  useEffect(() => { api.get("/portal-link").then((r) => { setUrl(r.data.url); setBooking(r.data); }).catch(() => setError("Could not load the link. Please try again.")); }, []);
+  const publish = async (online_booking) => {
+    setError("");
+    try { setBooking((await api.put("/portal-link", { online_booking })).data); } catch { setError("Only the clinic administrator can change online booking."); }
+  };
   const copy = async () => { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 2000); };
   return (
     <div style={{ maxWidth: 720, margin: "0 auto", padding: "24px 16px" }}>
       <h1 style={{ fontSize: 24, fontWeight: 800, margin: "0 0 4px" }}>Patient portal link</h1>
       <p style={{ margin: "0 0 18px", color: "var(--hx-ink-2)", fontSize: 14 }}>
-        Patients open this page, enter their phone number, and get a code by SMS. They then see their own lab reports, appointments and discharge summaries.
+        Patients open this page, enter their phone number, and get a code on WhatsApp. They then see their own reports, appointments, prescriptions and bills, and can book a visit.
       </p>
       {error && <div role="alert" style={{ color: "#B42318", marginBottom: 12 }}>{error}</div>}
+      {booking && (
+        <div style={{ border: "1px solid #E4E4E8", borderRadius: 10, padding: 16, marginBottom: 16, background: "var(--hx-surface, #fff)", display: "grid", gap: 8 }}>
+          <label style={{ display: "flex", gap: 8, alignItems: "center", fontWeight: 600 }}><input type="checkbox" checked={booking.online_booking} onChange={(e) => publish(e.target.checked)} /> Take bookings online</label>
+          <div style={{ fontSize: 13, color: "var(--hx-ink-2)" }}>Switching this on publishes a page with your doctors' names, specialities, consultation fees and open times. Patients book there and pay at the clinic.</div>
+          {booking.online_booking && <a href={booking.booking_url} target="_blank" rel="noreferrer" style={{ wordBreak: "break-all", fontWeight: 600 }}>{booking.booking_url}</a>}
+        </div>
+      )}
       {url && (
         <div style={{ border: "1px solid #E4E4E8", borderRadius: 10, padding: 16, display: "grid", gap: 14, background: "var(--hx-surface, #fff)" }}>
           <div style={{ fontSize: 15, wordBreak: "break-all", fontWeight: 600 }}>{url}</div>
