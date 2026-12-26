@@ -42,7 +42,7 @@ test("SC-02 context, save draft, final, growth history, isolation", async () => 
   await sql("INSERT INTO doctor_specializations (hospital_id, employee_id, specialization) SELECT hospital_id, employee_id, 'Diabetology' FROM employees WHERE employee_id=$1", [A.emp]);
   r = await C(A, "GET", "/context/V-SC-1");
   assert.deepEqual(r.data.specialties.map((s) => s.key), ["paediatrics", "diabetology"]);
-  assert.equal(r.data.active.key, "paediatrics"); assert.equal(r.data.specialties[1].panel, false);
+  assert.equal(r.data.active.key, "paediatrics"); assert.equal(r.data.specialties[1].panel, true);
   // bad data refused, draft saved and editable, final locks
   const url = "/V-SC-1/specialty/paediatrics";
   assert.equal((await C(A, "PUT", url, { data: { growth: { weight: 900 } } })).status, 400);
@@ -56,4 +56,22 @@ test("SC-02 context, save draft, final, growth history, isolation", async () => 
   assert.equal((await C(B, "GET", "/context/V-SC-1")).status, 404);
   assert.equal((await C(B, "PUT", url, { data: {} })).status, 404);
   assert.equal((await C(B, "GET", url)).data.data, null);
+});
+
+test("SC-03 diabetology: rules and finalised readings reach the diabetes record", async () => {
+  assert.ok(validateSpecialty("diabetology", { glucose: { value: 5, context: "fasting" } }).error);
+  assert.ok(validateSpecialty("diabetology", { glucose: { value: 120, context: "never" } }).error);
+  assert.ok(validateSpecialty("diabetology", { hba1c: 40 }).error);
+  assert.equal(keyFor("Diabetologist"), "diabetology");
+  await visit(A, "V-SC-2");
+  const url = "/V-SC-2/specialty/diabetology";
+  const x = await C(A, "PUT", url, { status: "final", data: { glucose: { value: 142, context: "fasting" }, hba1c: 7.4, notes: "Review diet" } });
+  assert.equal(x.status, 200, JSON.stringify(x.data));
+  const r = await sql("SELECT kind, value, context FROM diabetes_records WHERE patient_id=$1 ORDER BY kind", [A.patient_id]);
+  assert.deepEqual(r.rows.map((y) => [y.kind, Number(y.value), y.context]), [["glucose", 142, "fasting"], ["hba1c", 7.4, null]]);
+  assert.equal((await C(A, "PUT", url, { data: {} })).status, 409);
+  // paediatric hook still works after the refactor
+  await visit(A, "V-SC-3");
+  assert.equal((await C(A, "PUT", "/V-SC-3/specialty/paediatrics", { status: "final", data: { growth: { weight: 10 } } })).status, 200);
+  assert.equal((await sql("SELECT 1 FROM paeds_records WHERE patient_id=$1 AND kind='growth' AND details->>'weight'='10'", [A.patient_id])).rows.length, 1);
 });

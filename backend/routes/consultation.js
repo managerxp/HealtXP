@@ -27,6 +27,20 @@ const specialtiesOf = async (doc, h) => {
   return names.map((name) => ({ name, key: keyFor(name), panel: hasPanel(keyFor(name)) }));
 };
 
+// what a finalised specialty record adds to the patient's own specialty history
+const rec = (t, extra) => ({ h, patient_id, user }, kind, vals) => pool.query(
+  `INSERT INTO ${t} (hospital_id, patient_id, kind, recorded_at, ${extra ? "value, context, " : ""}details, notes, recorded_by, recorded_by_name) VALUES ($1,$2,$3,NOW(),${extra ? "$4,$5," : ""}$${extra ? 6 : 4},$${extra ? 7 : 5},$${extra ? 8 : 6},$${extra ? 9 : 7})`,
+  [h, patient_id, kind, ...vals.slice(0, extra ? 2 : 0), JSON.stringify(vals.at(-2)), vals.at(-1), user.id ?? null, user.name ?? null]);
+const addPaeds = rec("paeds_records"), addDiabetes = rec("diabetes_records", true);
+const ON_FINAL = {
+  paediatrics: (c) => c.data.growth && addPaeds(c, "growth", [c.data.growth, `From consultation ${c.vid}`]),
+  diabetology: async (c) => {
+    const note = `From consultation ${c.vid}`;
+    if (c.data.glucose) await addDiabetes(c, "glucose", [c.data.glucose.value, c.data.glucose.context, {}, note]);
+    if (c.data.hba1c != null) await addDiabetes(c, "hba1c", [c.data.hba1c, null, {}, note]);
+  },
+};
+
 router.get("/context/:visit_id", wrap(async (req, res) => {
   const h = req.user.hospital_id, vid = req.params.visit_id;
   if (!(await pool.query("SELECT 1 FROM opd_visits WHERE visit_id = $1 AND hospital_id = $2", [vid, h])).rowCount) return bad(res, "Visit not found.", 404);
@@ -54,10 +68,7 @@ router.put("/:visit_id/specialty/:key", wrap(async (req, res) => {
      VALUES ($1,$2,$3,$4,$4,1,$5,$6,$7)
      ON CONFLICT (hospital_id, visit_id, specialization_key) DO UPDATE SET data = $5, status = $6, recorded_by = $7, updated_at = NOW()`,
     [h, vid, visit.patient_id, key, JSON.stringify(v.data), status, req.user.id]);
-  // a final paediatric visit also adds its growth reading to the child's growth history
-  if (status === "final" && key === "paediatrics" && v.data.growth)
-    await pool.query("INSERT INTO paeds_records (hospital_id, patient_id, kind, recorded_at, details, notes, recorded_by, recorded_by_name) VALUES ($1,$2,'growth',NOW(),$3,$4,$5,$6)",
-      [h, visit.patient_id, JSON.stringify(v.data.growth), `From consultation ${vid}`, req.user.id, req.user.name || null]);
+  if (status === "final") await ON_FINAL[key]?.({ h, patient_id: visit.patient_id, data: v.data, user: req.user, vid });
   res.json({ success: true, status });
 }));
 
