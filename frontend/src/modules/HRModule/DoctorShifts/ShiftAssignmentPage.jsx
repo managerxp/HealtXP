@@ -414,11 +414,11 @@ const ShiftAssignmentPage = () => {
                   </Flex>
                 </Alert>
               ) : (
-                <Alert status="warning" borderRadius="md">
+                <Alert status="info" borderRadius="md">
                   <AlertIcon />
                   <Box>
-                    <Text color="orange.600" fontSize="sm" mt={1}>
-                      Select Work Location
+                    <Text fontSize="sm" mt={1}>
+                      Work location is optional. Add one only if the doctor sits in a particular ward or room.
                     </Text>
                   </Box>
                 </Alert>
