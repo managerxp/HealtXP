@@ -38,6 +38,7 @@ import { validateIdentificationInfo } from "../../utils/validation";
 import { schemeMasterAPI } from "../../utils/api";
 import ReactSelect from "react-select";
 import AbhaModal from "./AbhaModal";
+import { SHOW_ABDM } from "../../utils/api";
 
 function IdentificationInfo() {
   const toast = useToast();
@@ -151,6 +152,7 @@ function IdentificationInfo() {
           </FormControl>
 
           {/* ABHA ID */}
+          {SHOW_ABDM && (
           <FormControl>
             <FormLabel sx={labelStyle}>
               ABHA ID / National Health ID (Optional)
@@ -171,6 +173,7 @@ function IdentificationInfo() {
               </Text>
             )}
           </FormControl>
+          )}
           <AbhaModal
             isOpen={abhaOpen}
             onClose={() => setAbhaOpen(false)}

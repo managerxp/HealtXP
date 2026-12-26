@@ -42,6 +42,7 @@ import { useAuth } from "../context/AuthContext";
 import { useWorkspacePage } from "../context/WorkspacePages";
 import EditFormModal from "../components/ui/EditFormModal/EditFormModal";
 import AbdmPatientPanel from "./AbdmPatientPanel";
+import { SHOW_ABDM } from "../utils/api";
 import {
   FeatureCard,
   MetricCard,
@@ -453,9 +454,9 @@ export default function Patients() {
                               >
                                 Edit patient
                               </MenuItem>
-                              <MenuItem onClick={() => setAbdm(p)}>
+                              {SHOW_ABDM && <MenuItem onClick={() => setAbdm(p)}>
                                 ABDM records
-                              </MenuItem>
+                              </MenuItem>}
                               <MenuItem
                                 icon={<Trash2 size={15} />}
                                 color="red.600"

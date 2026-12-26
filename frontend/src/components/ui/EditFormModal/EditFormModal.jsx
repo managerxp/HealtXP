@@ -1,4 +1,5 @@
 import { API_ORIGIN } from '../../../utils/apiOrigin';
+import { SHOW_ABDM } from "../../../utils/api";
 import {
   Modal,
   ModalOverlay,
@@ -117,7 +118,7 @@ function EditFormModal({
             },
             { key: "insurance_id", label: "Insurance ID", type: "text", colSpan: 1 },
             { key: "government_id", label: "Government ID", type: "text", colSpan: 1 },
-            { key: "abha_id", label: "ABHA ID", type: "text", colSpan: 2 },
+            ...(SHOW_ABDM ? [{ key: "abha_id", label: "ABHA ID", type: "text", colSpan: 2 }] : []),
           ],
         },
         {

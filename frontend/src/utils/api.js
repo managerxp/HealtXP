@@ -1618,6 +1618,9 @@ export const inventoryAssetsDashboardAPI = {
 
 
 
+// ABDM is still in testing: its screens stay hidden unless a test build sets VITE_SHOW_ABDM=true
+export const SHOW_ABDM = import.meta.env.VITE_SHOW_ABDM === "true";
+
 export const abdmAPI = {
   consent: (beneficiaryName, agreed) => api.post("/abdm/consent", { beneficiaryName, agreed }),
   createOtp: (d) => api.post("/abdm/create/otp", d),
