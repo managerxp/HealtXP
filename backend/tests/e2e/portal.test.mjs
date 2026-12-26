@@ -29,7 +29,7 @@ before(async () => {
   });
   await new Promise((r) => sms.listen(6198, r));
   await resetDb();
-  server = await startServer({ extraEnv: { SMS_BASE_URL: "http://localhost:6198/send", SMS_USERNAME: "u", SMS_PASSWORD: "p", SMS_SENDER_ID: "HXP" } });
+  server = await startServer({ extraEnv: { SMS_BASE_URL: "http://localhost:6198/send", SMS_USERNAME: "u", SMS_PASSWORD: "p", SMS_SENDER_ID: "HXP", PATIENT_TEST_PHONE: "9000000077", PATIENT_TEST_CODE: "135790" } });
   t.super = await adminToken();
   for (const h of ["a", "b"]) {
     const email = `${h}.portal@example.test`;
@@ -165,5 +165,16 @@ test("a local test gets a local link; the live address is used otherwise, and th
   process.env.PORTAL_URL = was ?? "";
   assert.equal(patientLink("https://a.test/", 3, "City Care & Dental (Main)"), "https://a.test/patient-login?h=3&name=city-care-dental-main");
   assert.equal(patientLink("https://a.test", 3, ""), "https://a.test/patient-login?h=3");
+});
+
+test("the test number signs in with the fixed code, nothing is sent, and other numbers cannot use it", async () => {
+  await api("POST", "/api/patients", { token: t.a, body: { hospital_id: id.a, FirstName: "Tess", LastName: "Test", Gender: "Female", DateOfBirth: "1990-01-01", PhoneNumber: "9000000077" } });
+  const before = codes.length;
+  assert.equal((await ask("a", "9000000077")).status, 200);
+  assert.equal(codes.length, before, "no message");
+  const ok = await api("POST", "/api/auth/verify-otp", { body: { PhoneNumber: "9000000077", mode: "login", hospital_id: id.a, otp: "135790" } });
+  assert.equal(ok.status, 200, JSON.stringify(ok.data));
+  const other = await api("POST", "/api/auth/verify-otp", { body: { PhoneNumber: "9000000011", mode: "login", hospital_id: id.a, otp: "135790" } });
+  assert.notEqual(other.status, 200);
 });
 

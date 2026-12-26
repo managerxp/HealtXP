@@ -322,8 +322,15 @@ const findPatientPhone = async (hospital_id, phone) => {
 };
 
 export const hospitalName = async (req, res) => {
-  const { rows } = await pool.query("SELECT hospital_name FROM hospital_info WHERE hospital_id = $1", [parseInt(req.params.id) || 0]);
-  return rows[0] ? res.json({ success: true, name: rows[0].hospital_name }) : res.status(404).json({ success: false });
+  const { rows } = await pool.query("SELECT hospital_name, logo_url FROM hospital_info WHERE hospital_id = $1", [parseInt(req.params.id) || 0]);
+  return rows[0] ? res.json({ success: true, name: rows[0].hospital_name, logo: rows[0].logo_url }) : res.status(404).json({ success: false });
+};
+
+// Testing only: one pretend number gets a fixed code and nothing is sent. Both settings must be there,
+// and it is off on a live server (NODE_ENV=production).
+const testCodeFor = (digits) => {
+  const { NODE_ENV, PATIENT_TEST_PHONE: phone, PATIENT_TEST_CODE: code } = process.env;
+  return NODE_ENV !== "production" && /^\d{6}$/.test(code || "") && phone && digits.slice(-10) === phone.slice(-10) ? code : null;
 };
 
 export const sendOtp = async (req, res) => {
@@ -349,8 +356,10 @@ export const sendOtp = async (req, res) => {
     }
 
     const phone = found?.phone_number ?? PhoneNumber;
-    const otp = generateOtp();
+    const test = testCodeFor(digits);
+    const otp = test ?? generateOtp();
     await storeOtp(hospital_id, phone, otp);
+    if (test) return res.status(200).json({ ...reply, channel: "whatsapp" });
 
     let sent = "sms";
     if (channel === "whatsapp" && whatsappReady()) {
