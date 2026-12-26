@@ -190,6 +190,9 @@ export const createHospital = async (req, res) => {
       'full-time'
     ]);
 
+    // what kind of practice this is; decides which speciality screens the menu shows
+    if (req.body.master_template) await client.query('UPDATE hospital_info SET speciality = $2 WHERE hospital_id = $1', [hospitalId, String(req.body.master_template).slice(0, 60)]);
+
     // Default masters (roles, departments, ...): on unless the form switched it off. A failure here never blocks the hospital.
     const off = ["false", "0", "off", "no"].includes(String(req.body.initialize_masters).toLowerCase());
     let masters = null;
@@ -334,6 +337,7 @@ export const getAllHospitals = async (req, res) => {
         h.email,
         h.logo_url,
         h.facility_type,
+        h.speciality,
         h.registration_fee,
         h.is_active,
         h.date_created,
@@ -476,6 +480,8 @@ export const updateHospital = async (req, res) => {
       facility_type,
       registration_fee
     ]);
+    if (req.body.speciality !== undefined && result.rows[0]) // '' clears it: the menu then shows everything
+      result.rows[0].speciality = (await pool.query('UPDATE hospital_info SET speciality = NULLIF($2, \'\') WHERE hospital_id = $1 RETURNING speciality', [hospital_id, String(req.body.speciality).slice(0, 60)])).rows[0]?.speciality;
 
     res.status(200).json({
       success: true,

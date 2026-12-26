@@ -32,8 +32,8 @@ export default function MasterDataBox({ facility, value, onChange }) {
     <Box gridColumn={{ md: "span 2" }} borderWidth="1px" borderRadius="md" p={4}>
       <Text fontWeight="bold" mb={2}>Default master data</Text>
       <FormControl mb={2}>
-        <FormLabel fontSize="sm">Starting set</FormLabel>
-        <Select size="md" value={value.template} onChange={(e) => onChange({ ...value, template: e.target.value, exclude: {} })} isDisabled={!value.initialize}>
+        <FormLabel fontSize="sm">Speciality</FormLabel>
+        <Select size="md" value={value.template} onChange={(e) => onChange({ ...value, template: e.target.value, exclude: {} })}>
           {own.map((t) => <option key={t.template_key} value={t.template_key}>{t.name}{t.template_key === std ? " (recommended)" : ""}</option>)}
         </Select>
         <FormHelperText>{own.find((t) => t.template_key === value.template)?.description}</FormHelperText>

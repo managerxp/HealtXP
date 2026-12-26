@@ -7,7 +7,7 @@ import { keyFor } from "../../utils/specialty.js";
 import { env, resetDb, startServer, api, adminToken } from "./harness.mjs";
 
 test("MT-01 template data", () => {
-  assert.equal(BUILTIN.length, 10); assert.equal(new Set(BUILTIN.map((t) => t.key)).size, 10);
+  assert.equal(BUILTIN.length, 18); assert.equal(new Set(BUILTIN.map((t) => t.key)).size, 18);
   for (const t of BUILTIN) {
     for (const m of MASTERS) { const l = t.items[m] || []; assert.equal(new Set(l.map((i) => (i.name || i).toLowerCase())).size, l.length, `${t.key}.${m} has duplicate names`); }
     assert.ok(!Object.keys(t.permissions).some((r) => /super ?admin|platform|^admin|hospital admin/i.test(r)), "no admin-level role gets defaults");
@@ -41,7 +41,7 @@ const tpl = async (key) => (await api("GET", "/api/master-templates/" + key, { t
 const want = (t, m) => t.items[m].length;
 
 test("MT-02 registration fills masters from the facility's template", async () => {
-  const list = await api("GET", "/api/master-templates", { token: SA }); assert.equal(list.data.data.length, 10);
+  const list = await api("GET", "/api/master-templates", { token: SA }); assert.equal(list.data.data.length, 18);
   const H = await mk(); const t = await tpl("general-hospital");
   assert.equal(H.masters.template, "general-hospital"); assert.equal(H.masters.failed, 0);
   assert.equal(await count(H.id, "roles"), want(t, "roles")); assert.equal(await count(H.id, "departments"), want(t, "departments"));
@@ -129,4 +129,15 @@ test("MT-07 only the platform owner can use it", async () => {
   assert.equal((await api("GET", "/api/master-templates", { token: login.data.token })).status, 403);
   assert.equal((await api("POST", `/api/master-templates/hospitals/${H.id}/apply`, { token: login.data.token, body: {} })).status, 403);
   assert.equal((await api("GET", "/api/master-templates")).status, 401);
+});
+
+test("MT-08 speciality: saved at onboarding, returned at sign-in, changeable, and every choice on screen has a starting set", async () => {
+  const { SPECIALITIES } = await import("../../../frontend/src/utils/specialities.js");
+  for (const [facility, list] of Object.entries(SPECIALITIES))
+    for (const [key] of list) assert.equal(BUILTIN.find((t) => t.key === key)?.facility, facility, key);
+  const H = await mk({ facility_type: "clinic", master_template: "dental-clinic", initialize_masters: false });
+  const login = (await api("POST", "/api/auth/login", { body: { email: H.email, password: "E2e-Passw0rd!" } })).data;
+  assert.equal(login.user.speciality, "dental-clinic", JSON.stringify(login.user));
+  const up = await api("PUT", `/api/hospital-info/${H.id}`, { token: SA, body: { speciality: "" } });
+  assert.equal(up.status, 200, JSON.stringify(up.data)); assert.equal(up.data.data.speciality, null);
 });

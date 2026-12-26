@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import healthxpLogo from "../assets/logo/healthxp-mark-light.svg";
+import { specialitiesFor } from "../utils/specialities";
 import "./Login.css";
 
 const API_BASE = import.meta.env.VITE_API_URL || `${API_ORIGIN}/api`;
@@ -28,6 +29,7 @@ const API_BASE = import.meta.env.VITE_API_URL || `${API_ORIGIN}/api`;
 const initialHospitalForm = {
   // Stage 1: Hospital details
   facility_type: "hospital",
+  speciality: "",
   hospital_name: "",
   country_id: "",
   contact_number: "",
@@ -427,6 +429,7 @@ const Login = () => {
       formData.append("country_id", regForm.country_id);
       formData.append("hospital_name", regForm.hospital_name.trim());
       formData.append("facility_type", regForm.facility_type);
+      formData.append("master_template", specialitiesFor(regForm.facility_type).some(([k]) => k === regForm.speciality) ? regForm.speciality : specialitiesFor(regForm.facility_type)[0][0]);
       formData.append(
         "address",
         JSON.stringify({
@@ -750,6 +753,12 @@ const Login = () => {
                           ))}
                         </div>
                       </fieldset>
+                      <div>
+                        <label className="hxp-auth-label" htmlFor="reg-speciality">Speciality *</label>
+                        <select id="reg-speciality" className="hxp-auth-input" value={specialitiesFor(regForm.facility_type).some(([k]) => k === regForm.speciality) ? regForm.speciality : specialitiesFor(regForm.facility_type)[0][0]} onChange={(e) => updateRegField("speciality", e.target.value)}>
+                          {specialitiesFor(regForm.facility_type).map(([k, label]) => <option key={k} value={k}>{label}</option>)}
+                        </select>
+                      </div>
                       <div className="hxp-auth-row-135" style={{ gridTemplateColumns: "1fr" }}>
                         <div>
                           <label className="hxp-auth-label" htmlFor="reg-hosp-name">

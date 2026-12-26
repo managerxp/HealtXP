@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useAuth } from "../../../context/AuthContext";
 import WorkspaceShell from "./WorkspaceShell";
-import { clinicModules, useMode } from "../../../utils/appMode";
+import { clinicModules, specialityModules, useMode } from "../../../utils/appMode";
 
 const BaseUrl = import.meta.env.VITE_API_URL;
 
@@ -539,7 +539,7 @@ export default function HospitalWorkspace({ children }) {
       items: item.children || [item],
     }))
     .filter(module => module.items.length > 0);
-  const modules = mode === "clinic" ? clinicModules(allModules) : allModules;
+  const modules = mode === "clinic" ? specialityModules(clinicModules(allModules)) : allModules;
 
   return <WorkspaceShell modules={modules} home="/dashboard">{children}</WorkspaceShell>;
 }

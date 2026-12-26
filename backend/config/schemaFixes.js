@@ -319,7 +319,7 @@ const STATEMENTS = [
   `CREATE TABLE IF NOT EXISTS master_template_versions (template_key VARCHAR(60) NOT NULL, version INTEGER NOT NULL, snapshot JSONB NOT NULL, saved_by VARCHAR(120), saved_at TIMESTAMPTZ DEFAULT NOW(), PRIMARY KEY (template_key, version))`,
   table('master_provision_log', 'log_id', "master VARCHAR(30) NOT NULL, code VARCHAR(80) NOT NULL, name VARCHAR(200), row_id INTEGER, outcome VARCHAR(12) NOT NULL, template_key VARCHAR(60), template_version INTEGER"),
   'CREATE UNIQUE INDEX IF NOT EXISTS master_provision_log_uq ON master_provision_log (hospital_id, master, code)',
-  ...columns('hospital_info', ['master_template VARCHAR(60)', 'master_template_version INTEGER', 'masters_initialized_at TIMESTAMPTZ', 'online_booking BOOLEAN DEFAULT FALSE']),
+  ...columns('hospital_info', ['master_template VARCHAR(60)', 'master_template_version INTEGER', 'masters_initialized_at TIMESTAMPTZ', 'online_booking BOOLEAN DEFAULT FALSE', 'speciality VARCHAR(60)']),
 ];
 
 export async function applySchemaFixes(pool) {

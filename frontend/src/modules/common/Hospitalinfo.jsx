@@ -1,5 +1,6 @@
 import { API_ORIGIN } from '../../utils/apiOrigin';
 import MasterDataBox from '../../components/MasterDataBox';
+import { specialitiesFor } from '../../utils/specialities';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import React, { useEffect, useMemo, useState, useCallback } from 'react';
 import {
@@ -317,6 +318,7 @@ const HospitalInfo = () => {
         setEditForm({
             hospital_id: hospital.hospital_id,
             facility_type: hospital.facility_type || 'hospital',
+            speciality: hospital.speciality || '',
             country_id: hospital.country_id || '',
             hospital_name: hospital.hospital_name || '',
             hospital_code: hospital.hospital_code || '',
@@ -347,6 +349,7 @@ const HospitalInfo = () => {
             formData.append('country_id', editForm.country_id);
             formData.append('hospital_name', editForm.hospital_name);
             formData.append('facility_type', editForm.facility_type);
+            formData.append('speciality', editForm.speciality || '');
             formData.append('hospital_code', editForm.hospital_code || '');
             formData.append('address', editForm.address);
             formData.append('contact_number', editForm.contact_number);
@@ -783,6 +786,11 @@ const HospitalInfo = () => {
                                         <FormControl isRequired>
                                             <FormLabel fontWeight="semibold" fontSize="sm">Type</FormLabel>
                                             <Input value={editForm.facility_type === "clinic" ? "Clinic (short menu)" : "Hospital (full menu)"} isReadOnly size="lg" borderRadius="xl" title="Fixed when the account was created" />
+                                            <FormLabel fontWeight="semibold" fontSize="sm" mt={3} htmlFor="edit-speciality">Speciality</FormLabel>
+                                            <Select id="edit-speciality" name="speciality" value={editForm.speciality || ''} onChange={handleEditInputChange}>
+                                                <option value="">Not set (show all screens)</option>
+                                                {specialitiesFor(editForm.facility_type).map(([k, label]) => <option key={k} value={k}>{label}</option>)}
+                                            </Select>
                                         </FormControl>
                                         <FormControl isRequired>
                                             <FormLabel fontWeight="semibold" fontSize="sm">Hospital Name</FormLabel>
