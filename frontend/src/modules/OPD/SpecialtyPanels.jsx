@@ -139,7 +139,60 @@ function Psychiatry({ visitId, patientId }) {
   );
 }
 
-export const PANELS = { paediatrics: Paediatrics, diabetology: Diabetology, psychiatry: Psychiatry };
+// Vision and pressure, slit-lamp exam and a follow-up, per eye. IOL planning, surgery plans and images stay on the Eye Care page.
+function Ophthalmology({ visitId, patientId }) {
+  const { f, setF, locked, busy, save } = useRecord("ophthalmology", visitId, { acuity: { right: {}, left: {} }, slitlamp: { right: {}, left: {} }, followup: {}, notes: "" });
+  const [forms, setForms] = useState(null), [p, setP] = useState(null);
+  useEffect(() => { api.get("/eye/forms").then((r) => setForms(r.data)).catch(() => {}); api.get(`/eye/patient/${patientId}`).then((r) => setP(r.data)).catch(() => {}); }, [patientId]);
+  if (!forms) return <Spinner size="sm" />;
+  const set = (sec, eye, k, v) => setF((o) => ({ ...o, [sec]: { ...o[sec], [eye]: { ...(o[sec]?.[eye] || {}), [k]: v } } }));
+  const val = (sec, eye, k) => f[sec]?.[eye]?.[k] ?? "";
+  const pick = (sec, eye, k, opts) => <Select size="sm" isDisabled={locked} value={val(sec, eye, k)} placeholder="-" onChange={(e) => set(sec, eye, k, e.target.value)}>{opts.map((o) => <option key={o}>{o}</option>)}</Select>;
+  const txt = (sec, eye, k, w) => <Input size="sm" w={w} type="number" step="any" isDisabled={locked} value={val(sec, eye, k)} onChange={(e) => set(sec, eye, k, e.target.value)} />;
+  const eyes = [["right", "Right eye"], ["left", "Left eye"]];
+  const cell = (label, node) => <FormControl><FormLabel fontSize="xs" mb={0}>{label}</FormLabel>{node}</FormControl>;
+  const s = p?.summary;
+  return (
+    <Box>
+      {s?.flags?.map((x) => <Alert key={x} status="warning" mb={2} borderRadius="md" fontSize="sm"><AlertIcon />{x}</Alert>)}
+      {s && (s.right || s.left) && <HStack spacing={2} mb={3} flexWrap="wrap">
+        {eyes.map(([e, l]) => s[e] && <Badge key={e}>{l}: {s[e].best || s[e].unaided || "-"}{s[e].iop != null ? `, IOP ${s[e].iop}` : ""}</Badge>)}
+        {s.nextSurgery && <Badge colorScheme="blue">Surgery planned {s.nextSurgery.planned_date}: {s.nextSurgery.procedure}</Badge>}
+        {s.followups.length > 0 && <Badge colorScheme={s.followups[0].overdue ? "red" : "gray"}>Follow-up {s.followups[0].due_date}</Badge>}
+      </HStack>}
+      <Accordion allowMultiple defaultIndex={[0]} mb={3}>
+        <AccordionItem><AccordionButton><Text flex="1" textAlign="left" fontSize="sm" fontWeight="600">Vision and eye pressure</Text></AccordionButton>
+          <AccordionPanel><SimpleGrid columns={{ base: 1, md: 2 }} spacing={4}>
+            {eyes.map(([e, l]) => <Box key={e}><Text fontSize="sm" fontWeight="600" mb={1}>{l}</Text>
+              <SimpleGrid columns={3} spacing={2}>
+                {cell("Unaided", pick("acuity", e, "unaided", forms.va))}{cell("With glasses", pick("acuity", e, "glasses", forms.va))}{cell("Pinhole", pick("acuity", e, "pinhole", forms.va))}
+                {cell("Near", pick("acuity", e, "near", forms.near))}{cell("Pressure (mmHg)", txt("acuity", e, "iop"))}<span />
+                {cell("Sph", txt("acuity", e, "sph"))}{cell("Cyl", txt("acuity", e, "cyl"))}{cell("Axis", txt("acuity", e, "axis"))}
+              </SimpleGrid></Box>)}
+          </SimpleGrid></AccordionPanel></AccordionItem>
+        <AccordionItem><AccordionButton><Text flex="1" textAlign="left" fontSize="sm" fontWeight="600">Slit lamp and fundus</Text></AccordionButton>
+          <AccordionPanel><SimpleGrid columns={{ base: 1, md: 2 }} spacing={4}>
+            {eyes.map(([e, l]) => <Box key={e}><Text fontSize="sm" fontWeight="600" mb={1}>{l}</Text>
+              <SimpleGrid columns={2} spacing={2}>
+                {Object.entries(forms.exam).map(([k, opts]) => <React.Fragment key={k}>{cell(k.replaceAll("_", " "), pick("slitlamp", e, k, opts))}</React.Fragment>)}
+                {cell("Cup to disc (0 to 1)", txt("slitlamp", e, "cdr"))}
+              </SimpleGrid></Box>)}
+          </SimpleGrid></AccordionPanel></AccordionItem>
+        <AccordionItem><AccordionButton><Text flex="1" textAlign="left" fontSize="sm" fontWeight="600">Follow-up</Text></AccordionButton>
+          <AccordionPanel><SimpleGrid columns={{ base: 1, md: 3 }} spacing={2}>
+            <FormControl><FormLabel fontSize="xs" mb={0}>Eye</FormLabel><Select size="sm" isDisabled={locked} value={f.followup?.eye || "both"} onChange={(e) => setF((o) => ({ ...o, followup: { ...o.followup, eye: e.target.value } }))}>{["both", "right", "left"].map((x) => <option key={x}>{x}</option>)}</Select></FormControl>
+            <FormControl><FormLabel fontSize="xs" mb={0}>Due on</FormLabel><Input size="sm" type="date" isDisabled={locked} value={f.followup?.due_date || ""} onChange={(e) => setF((o) => ({ ...o, followup: { ...o.followup, due_date: e.target.value } }))} /></FormControl>
+            <FormControl><FormLabel fontSize="xs" mb={0}>For</FormLabel><Input size="sm" isDisabled={locked} value={f.followup?.reason || ""} onChange={(e) => setF((o) => ({ ...o, followup: { ...o.followup, reason: e.target.value } }))} /></FormControl>
+          </SimpleGrid></AccordionPanel></AccordionItem>
+      </Accordion>
+      <FormControl mb={2}><FormLabel fontSize="sm" mb={1}>Eye notes</FormLabel><Textarea size="sm" rows={2} isDisabled={locked} value={f.notes} onChange={(e) => setF((o) => ({ ...o, notes: e.target.value }))} /></FormControl>
+      <Text fontSize="xs" color="gray.500" mb={3}>Lens power calculation, surgery plans and eye images: <a href={`/eye/${patientId}`} target="_blank" rel="noreferrer" style={{ textDecoration: "underline" }}>open Eye Care</a>.</Text>
+      <Footer locked={locked} busy={busy} save={save} what="eye findings" />
+    </Box>
+  );
+}
+
+export const PANELS = { paediatrics: Paediatrics, diabetology: Diabetology, psychiatry: Psychiatry, ophthalmology: Ophthalmology };
 
 // who the doctor is and which specialty screen applies to this visit
 export function useSpecialtyContext(visitId) {

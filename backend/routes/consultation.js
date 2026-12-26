@@ -1,6 +1,7 @@
 // Specialty part of the consultation: who the doctor is, which specialization screen applies, and the data saved on the visit.
 import express from "express";
 import pool from "../config/database.js";
+import { validateEntry as validateEye } from "../utils/eye.js";
 import { keyFor, hasPanel, canAccess, validateSpecialty } from "../utils/specialty.js";
 
 const router = express.Router();
@@ -35,7 +36,14 @@ const addPaeds = rec("paeds_records"), addDiabetes = rec("diabetes_records", tru
 const addPsych = async ({ h, patient_id, user }, kind, score, details, note) => pool.query(
   "INSERT INTO psychiatry_records (hospital_id, patient_id, kind, recorded_at, score, details, notes, recorded_by, recorded_by_name) VALUES ($1,$2,$3,NOW(),$4,$5,$6,$7,$8)",
   [h, patient_id, kind, score, JSON.stringify(details), note, user.id ?? null, user.name ?? null]);
+const addEye = ({ h, patient_id, user }, kind, details, note) => pool.query(
+  "INSERT INTO eye_records (hospital_id, patient_id, kind, recorded_at, details, notes, recorded_by, recorded_by_name) VALUES ($1,$2,$3,NOW(),$4,$5,$6,$7)",
+  [h, patient_id, kind, JSON.stringify(details), note, user.id ?? null, user.name ?? null]);
 const ON_FINAL = {
+  ophthalmology: async (c) => {
+    for (const [k, kind] of [["acuity", "acuity"], ["slitlamp", "slitlamp"], ["followup", "followup"]])
+      if (c.data[k]) await addEye(c, kind, validateEye(kind, { details: c.data[k] }).details, `From consultation ${c.vid}`);
+  },
   psychiatry: async (c) => {
     const note = `From consultation ${c.vid}`;
     for (const k of ["phq9", "gad7"]) if (c.data[k]) await addPsych(c, k, c.data[k].score, { answers: c.data[k].answers, severity: c.data[k].severity, ...(k === "phq9" ? { item9: c.data[k].answers[8] } : {}) }, note);

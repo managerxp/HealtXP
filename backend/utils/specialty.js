@@ -3,6 +3,7 @@
 import { validateEntry as validateGrowth } from "./paeds.js";
 import { validateEntry as validateDiabetes } from "./diabetes.js";
 import { validateEntry as validatePsych } from "./psychiatry.js";
+import { validateEntry as validateEye, EXAM as EYE_EXAM } from "./eye.js";
 
 const KEYS = [[/paed|pedi|child|neonat/i, "paediatrics"], [/diabet|endocrin/i, "diabetology"], [/psychiat|mental/i, "psychiatry"],
   [/ophthal|eye/i, "ophthalmology"], [/obstet|gyn|^ob/i, "obgyn"], [/dent/i, "dental"], [/cardio/i, "cardiology"], [/neuro/i, "neurology"],
@@ -39,6 +40,26 @@ const VALIDATORS = {
       const x = d[k]; if (!x || !Object.values(x).some((y) => y)) continue;
       const v = validatePsych(k, { details: x }); if (v.error) return v;
       out[k] = v.details;
+    }
+    return { data: out };
+  },
+  // acuity and slit lamp are optional, but each needs both eyes once started; a follow-up needs a date and a reason
+  ophthalmology(d = {}) {
+    const eyes = ["right", "left"], pick = (o, keys) => Object.fromEntries(keys.map((k) => [k, String((o || {})[k] ?? "").trim().slice(0, 30)]));
+    const touched = (o) => eyes.some((e) => Object.values(o?.[e] || {}).some((x) => x !== "" && x != null));
+    const out = { acuity: null, slitlamp: null, followup: null, notes: String(d.notes || "").trim().slice(0, 1000) };
+    if (touched(d.acuity)) {
+      out.acuity = Object.fromEntries(eyes.map((e) => [e, pick(d.acuity[e], ["unaided", "glasses", "pinhole", "near", "iop", "sph", "cyl", "axis"])]));
+      const v = validateEye("acuity", { details: out.acuity }); if (v.error) return v;
+    }
+    if (touched(d.slitlamp)) {
+      out.slitlamp = Object.fromEntries(eyes.map((e) => [e, pick(d.slitlamp[e], [...Object.keys(EYE_EXAM), "cdr"])]));
+      const v = validateEye("slitlamp", { details: out.slitlamp }); if (v.error) return v;
+    }
+    const f = d.followup || {};
+    if (f.due_date || f.reason) {
+      out.followup = { eye: ["right", "left", "both"].includes(f.eye) ? f.eye : "both", due_date: String(f.due_date || ""), reason: String(f.reason || "").trim().slice(0, 200) };
+      const v = validateEye("followup", { details: out.followup }); if (v.error) return v;
     }
     return { data: out };
   },

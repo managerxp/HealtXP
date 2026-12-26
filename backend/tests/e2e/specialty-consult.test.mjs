@@ -97,3 +97,19 @@ test("SC-04 psychiatry: partial scales refused, complete ones scored, level kept
   assert.equal((await C(A, "PUT", "/V-SC-5/specialty/psychiatry", { data: back })).status, 200);
   assert.equal((await C(A, "GET", "/V-SC-5/specialty/psychiatry")).data.data.data.phq9.score, 17);
 });
+
+test("SC-05 ophthalmology: both eyes required, finalised findings reach the eye record", async () => {
+  assert.equal(keyFor("Ophthalmologist"), "ophthalmology");
+  assert.ok(validateSpecialty("ophthalmology", { acuity: { right: { unaided: "6/9" } } }).error, "left eye missing");
+  assert.ok(validateSpecialty("ophthalmology", { acuity: { right: { unaided: "6/7" }, left: { unaided: "6/6" } } }).error);
+  assert.ok(validateSpecialty("ophthalmology", { followup: { reason: "IOP check" } }).error, "needs a date");
+  const acuity = { right: { unaided: "6/18", pinhole: "6/9", iop: "24", sph: "-1.5" }, left: { unaided: "6/6" } };
+  assert.equal(validateSpecialty("ophthalmology", { acuity }).data.slitlamp, null);
+  await visit(A, "V-SC-6");
+  const url = "/V-SC-6/specialty/ophthalmology";
+  const x = await C(A, "PUT", url, { status: "final", data: { acuity, followup: { eye: "right", due_date: "2027-02-01", reason: "IOP check" } } });
+  assert.equal(x.status, 200, JSON.stringify(x.data));
+  const r = await sql("SELECT kind, details FROM eye_records WHERE patient_id=$1 ORDER BY kind", [A.patient_id]);
+  assert.deepEqual(r.rows.map((y) => y.kind), ["acuity", "followup"]);
+  assert.equal(r.rows[0].details.right.iop, 24); assert.equal(r.rows[0].details.right.refraction.sph, -1.5);
+});
