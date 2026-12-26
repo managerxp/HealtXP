@@ -21,7 +21,10 @@ router.get("/patient/:id", wrap(async (req, res) => {
   const teeth = (await q("SELECT tooth, condition, note, updated_at FROM dental_teeth WHERE hospital_id = $1 AND patient_id = $2 ORDER BY tooth")).rows;
   const plan = (await q("SELECT p.item_id, p.tooth, p.procedure, p.cost, p.status, p.note, p.done_on::text AS done_on, p.invoice_id, i.invoice_number, i.is_paid FROM dental_plan_items p LEFT JOIN billing_invoice i ON i.id = p.invoice_id WHERE p.hospital_id = $1 AND p.patient_id = $2 ORDER BY p.item_id")).rows;
   const visits = (await q("SELECT visit_id, visit_date::text AS visit_date, complaint, findings, procedure_notes, next_visit_on::text AS next_visit_on FROM dental_visits WHERE hospital_id = $1 AND patient_id = $2 ORDER BY visit_date DESC, visit_id DESC LIMIT 50")).rows;
-  res.json({ success: true, data: { teeth, plan, visits, totals: totals(plan) } });
+  const sittings = (await q("SELECT sitting_id, item_id, sitting_date::text AS sitting_date, note FROM dental_sittings WHERE hospital_id = $1 AND patient_id = $2 ORDER BY sitting_date, sitting_id")).rows;
+  const quotes = (await q("SELECT quote_id, items, total::float AS total, valid_until::text AS valid_until, accepted_at, created_at::date::text AS made_on FROM dental_quotes WHERE hospital_id = $1 AND patient_id = $2 ORDER BY quote_id DESC LIMIT 20")).rows;
+  const consents = (await q("SELECT consent_id, item_id, procedure, consent_text, signed_name, relation, signature, created_at FROM dental_consents WHERE hospital_id = $1 AND patient_id = $2 ORDER BY consent_id DESC LIMIT 20")).rows;
+  res.json({ success: true, data: { teeth, plan, visits, sittings, quotes, consents, totals: totals(plan) } });
 }));
 router.put("/patient/:id/teeth", wrap(async (req, res) => {
   const v = validateTooth(req.body); if (v.error) return bad(res, v.error);
@@ -84,5 +87,91 @@ router.post("/patient/:id/invoice", wrap(async (req, res) => {
     await c.query("COMMIT");
     res.status(201).json({ success: true, data: { invoice_id: inv, invoice_number: number, total: b.total } });
   } catch (e) { await c.query("ROLLBACK").catch(() => {}); console.error("DENTAL BILL:", e.message); bad(res, "Could not create the invoice.", 500); } finally { c.release(); }
+}));
+// --- sittings: work on an accepted procedure that takes more than one visit. Finishing it is still done through a visit note.
+router.post("/plan/:id/sittings", wrap(async (req, res) => {
+  const day = String(req.body?.sitting_date || ""), note = String(req.body?.note || "").trim().slice(0, 500) || null;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || Number.isNaN(Date.parse(day)) || Date.parse(day) > Date.now() + 864e5) return bad(res, "Choose the day of the sitting. It cannot be in the future.");
+  const it = (await pool.query("SELECT patient_id, status FROM dental_plan_items WHERE item_id = $1 AND hospital_id = $2", [Number(req.params.id), h(req)])).rows[0];
+  if (!it) return bad(res, "Plan item not found.", 404);
+  if (it.status !== "accepted") return bad(res, "Sittings are added while the procedure is accepted and not yet finished.", 409);
+  await pool.query("INSERT INTO dental_sittings (hospital_id, patient_id, item_id, sitting_date, note, created_by) VALUES ($1,$2,$3,$4,$5,$6)", [h(req), it.patient_id, Number(req.params.id), day, note, req.user.id ?? null]);
+  res.status(201).json({ success: true });
+}));
+
+// --- quotation: a dated copy of chosen procedures and their prices, so what the patient was told stays on record
+router.post("/patient/:id/quotes", wrap(async (req, res) => {
+  if (!(await patientOk(req))) return bad(res, "Patient not found.", 404);
+  const ids = [...new Set((Array.isArray(req.body?.item_ids) ? req.body.item_ids : []).map(Number).filter(Boolean))];
+  const items = (await pool.query("SELECT item_id, tooth, procedure, cost::float AS cost FROM dental_plan_items WHERE item_id = ANY($1) AND hospital_id = $2 AND patient_id = $3 AND status IN ('planned', 'accepted') AND invoice_id IS NULL ORDER BY item_id", [ids, h(req), pid(req)])).rows;
+  if (!items.length || items.length !== ids.length) return bad(res, "Choose offered or accepted procedures that are not billed yet.", 409);
+  const until = /^\d{4}-\d{2}-\d{2}$/.test(req.body?.valid_until || "") ? req.body.valid_until : null;
+  const r = await pool.query("INSERT INTO dental_quotes (hospital_id, patient_id, items, total, valid_until, created_by) VALUES ($1,$2,$3,$4,$5,$6) RETURNING quote_id", [h(req), pid(req), JSON.stringify(items), items.reduce((a, i) => a + i.cost, 0), until, req.user.id ?? null]);
+  res.status(201).json({ success: true, data: r.rows[0] });
+}));
+router.post("/quotes/:id/accept", wrap(async (req, res) => {
+  const qu = (await pool.query("UPDATE dental_quotes SET accepted_at = NOW(), updated_at = NOW() WHERE quote_id = $1 AND hospital_id = $2 AND accepted_at IS NULL AND (valid_until IS NULL OR valid_until >= CURRENT_DATE) RETURNING items, patient_id", [Number(req.params.id), h(req)])).rows[0];
+  if (!qu) return bad(res, "This quotation was already accepted, has run out, or was not found.", 409);
+  await pool.query("UPDATE dental_plan_items SET status = 'accepted', updated_at = NOW() WHERE item_id = ANY($1) AND hospital_id = $2 AND patient_id = $3 AND status = 'planned'", [qu.items.map((i) => i.item_id), h(req), qu.patient_id]);
+  res.json({ success: true });
+}));
+
+// --- consent: the clinic's own wording, signed on screen. There is no route to change or delete one.
+router.post("/patient/:id/consents", wrap(async (req, res) => {
+  if (!(await patientOk(req))) return bad(res, "Patient not found.", 404);
+  const b = req.body || {}, text = String(b.consent_text || "").trim(), name = String(b.signed_name || "").trim().slice(0, 120), sig = String(b.signature || "");
+  if (text.length < 20 || text.length > 5000) return bad(res, "Write the consent wording the patient is agreeing to.");
+  if (!name) return bad(res, "Write the name of the person signing.");
+  if (!["Patient", "Parent", "Guardian", "Relative"].includes(b.relation)) return bad(res, "Choose who is signing.");
+  if (!/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(sig) || sig.length > 90000) return bad(res, "The signature is missing. Please sign in the box.");
+  const it = b.item_id ? (await pool.query("SELECT item_id, procedure FROM dental_plan_items WHERE item_id = $1 AND hospital_id = $2 AND patient_id = $3", [Number(b.item_id), h(req), pid(req)])).rows[0] : null;
+  if (b.item_id && !it) return bad(res, "That procedure is not on this patient's plan.", 404);
+  await pool.query("INSERT INTO dental_consents (hospital_id, patient_id, item_id, procedure, consent_text, signed_name, relation, signature, created_by) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)", [h(req), pid(req), it?.item_id ?? null, it?.procedure ?? null, text, name, b.relation, sig, req.user.id ?? null]);
+  res.status(201).json({ success: true });
+}));
+// the wording this clinic used last time for the same procedure, so it is typed once
+router.get("/consent-text", wrap(async (req, res) => {
+  const r = await pool.query("SELECT consent_text FROM dental_consents WHERE hospital_id = $1 AND procedure IS NOT DISTINCT FROM $2 ORDER BY consent_id DESC LIMIT 1", [h(req), req.query.procedure || null]);
+  res.json({ success: true, data: r.rows[0]?.consent_text || "" });
+}));
+
+// --- chairs: who sits where on a day
+router.post("/chairs", wrap(async (req, res) => {
+  const name = String(req.body?.name || "").trim().slice(0, 40);
+  if (!name) return bad(res, "Give the chair a name.");
+  await pool.query("INSERT INTO dental_chairs (hospital_id, name) VALUES ($1,$2)", [h(req), name]);
+  res.status(201).json({ success: true });
+}));
+router.delete("/chairs/:id", wrap(async (req, res) => {
+  await pool.query("UPDATE dental_chairs SET is_active = FALSE, updated_at = NOW() WHERE chair_id = $1 AND hospital_id = $2", [Number(req.params.id), h(req)]);
+  res.json({ success: true });
+}));
+router.get("/day", wrap(async (req, res) => {
+  const day = /^\d{4}-\d{2}-\d{2}$/.test(req.query.date || "") ? req.query.date : new Date().toISOString().slice(0, 10);
+  const chairs = (await pool.query("SELECT chair_id, name FROM dental_chairs WHERE hospital_id = $1 AND is_active ORDER BY chair_id", [h(req)])).rows;
+  const appointments = (await pool.query(`SELECT a.appointment_id, a.chair_id, a.status, TO_CHAR(s.slot_start_time, 'HH24:MI') AS start, TO_CHAR(s.slot_end_time, 'HH24:MI') AS "end",
+      CONCAT_WS(' ', p.first_name, p.last_name) AS patient, CONCAT_WS(' ', e.first_name, e.last_name) AS doctor
+    FROM appointments a JOIN patients p ON p.patient_id = a.patient_id JOIN employees e ON e.employee_id = a.emp_id LEFT JOIN doctor_slots s ON s.slot_id = a.slot_id
+    WHERE a.hospital_id = $1 AND a.appointment_date = $2 AND a.status NOT IN ('cancelled', 'rescheduled') ORDER BY s.slot_start_time NULLS LAST, a.appointment_id`, [h(req), day])).rows;
+  const closed = (await pool.query("SELECT name FROM holidays WHERE hospital_id = $1 AND holiday_date = $2 AND is_mandatory_coverage IS NOT TRUE", [h(req), day])).rows[0]?.name || null;
+  res.json({ success: true, data: { date: day, chairs, appointments, closed } });
+}));
+router.put("/appointments/:id/chair", wrap(async (req, res) => {
+  const chair = Number(req.body?.chair_id) || null, c = await pool.connect();
+  try {
+    await c.query("BEGIN");
+    await c.query("SELECT pg_advisory_xact_lock(7314, $1)", [h(req)]); // two desks must not fill one chair at once
+    const stop = async (m, code) => { await c.query("ROLLBACK"); return bad(res, m, code); };
+    const a = (await c.query("SELECT a.appointment_id, a.appointment_date, s.slot_start_time AS s, s.slot_end_time AS e FROM appointments a LEFT JOIN doctor_slots s ON s.slot_id = a.slot_id WHERE a.appointment_id = $1 AND a.hospital_id = $2", [Number(req.params.id), h(req)])).rows[0];
+    if (!a) return await stop("Appointment not found.", 404);
+    if (chair) {
+      if (!(await c.query("SELECT 1 FROM dental_chairs WHERE chair_id = $1 AND hospital_id = $2 AND is_active", [chair, h(req)])).rowCount) return await stop("Chair not found.", 404);
+      const busy = await c.query("SELECT TO_CHAR(s.slot_start_time, 'HH24:MI') AS t FROM appointments o JOIN doctor_slots s ON s.slot_id = o.slot_id WHERE o.hospital_id = $1 AND o.chair_id = $2 AND o.appointment_date = $3 AND o.appointment_id <> $4 AND o.status NOT IN ('cancelled', 'rescheduled') AND s.slot_start_time < $6 AND s.slot_end_time > $5 LIMIT 1", [h(req), chair, a.appointment_date, a.appointment_id, a.s, a.e]);
+      if (busy.rowCount) return await stop(`That chair is taken at ${busy.rows[0].t}.`, 409);
+    }
+    await c.query("UPDATE appointments SET chair_id = $2, updated_at = CURRENT_TIMESTAMP WHERE appointment_id = $1", [a.appointment_id, chair]);
+    await c.query("COMMIT");
+    res.json({ success: true });
+  } catch (e) { await c.query("ROLLBACK").catch(() => {}); throw e; } finally { c.release(); }
 }));
 export default router;

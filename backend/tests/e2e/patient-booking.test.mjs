@@ -111,3 +111,9 @@ test("PB-06 add a family member under the same number", async () => {
   assert.deepEqual(row, { hospital_id: x.a.h, parent_patient_id: x.p1.id, relationship: "child" });
   assert.equal((await call("POST", "/api/portal/family", x.p1.token, { first_name: "Z", last_name: "Q", relationship: "boss" })).status, 400);
 });
+
+test("PB-07 no online booking on the clinic's holiday", async () => {
+  await sql("INSERT INTO holidays (hospital_id, holiday_date, name) VALUES ($1, CURRENT_DATE + 2, 'Closed')", [x.a.h]);
+  assert.equal((await call("GET", `/api/public-clinic/${x.a.h}/slots?doctor=${x.a.doctor}`)).data.data.length, 0);
+  assert.equal((await call("POST", "/api/portal/bookings", x.p2.token, { slot_id: x.a.slots[3] })).status, 409);
+});

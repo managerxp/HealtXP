@@ -367,7 +367,6 @@ const EmpBankDetailsInfo = lazy(() => import("./modules/HRModule/AddEmployees/Em
 const FeedbackDashboard = lazy(() => import("./modules/feedback/FeedbackDashboard.jsx"));
 const FeedbackPage = lazy(() => import("./modules/feedback/FeedbackPage.jsx"));
 const ComplianceTracker = lazy(() => import("./modules/wasteManagement/ComplianceTracker.jsx"));
-const DentalConsultationForm = lazy(() => import("./modules/dentalManagement/DentalConsultation.jsx"));
 
 // CMS – Complaint Management System
 const CreateComplaint = lazy(() => import("./modules/complaints/CreateComplaint.jsx"));
@@ -4271,9 +4270,7 @@ function App() {
               path="/dental-management"
               element={
                 <ProtectedRoute>
-                  <Layout>
-                    <DentalConsultationForm/>
-                  </Layout>
+                  <Navigate to="/dental" replace />
                 </ProtectedRoute>
               }
             /> 

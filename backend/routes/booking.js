@@ -28,13 +28,15 @@ const DOCTORS = `SELECT e.employee_id AS id, TRIM(CONCAT_WS(' ', e.first_name, e
     (SELECT price::float FROM consultation_master c WHERE c.emp_id = e.employee_id AND c.hospital_id = e.hospital_id AND c.is_active IS NOT FALSE ORDER BY c.consultation_id DESC LIMIT 1) AS fee
   FROM employees e WHERE e.hospital_id = $1 AND e.is_active IS NOT FALSE AND e.role ILIKE '%doctor%' ORDER BY name`;
 
+// a day on the clinic's holiday list takes no online bookings, unless the list says staff still cover it
+const NOT_HOLIDAY = "NOT EXISTS (SELECT 1 FROM holidays hl WHERE hl.hospital_id = m.hospital_id AND hl.holiday_date = s.slot_date AND hl.is_mandatory_coverage IS NOT TRUE)";
 // open = not taken, still to come, within the next month, and in this hospital's own shifts
 const OPEN = `s.slot_date BETWEEN CURRENT_DATE AND CURRENT_DATE + ${DAYS} AND (s.slot_date + s.slot_start_time) > LOCALTIMESTAMP
   AND (s.status = 'Available' OR (s.status = 'Reserved' AND s.reserved_until < NOW()))`;
 const openSlots = async (hospitalId, doctorId) => (await pool.query(
   `SELECT s.slot_id, TO_CHAR(s.slot_date, 'YYYY-MM-DD') AS date, TO_CHAR(s.slot_start_time, 'HH24:MI') AS time
      FROM doctor_slots s JOIN doctor_shift_master m ON m.shift_id = s.shift_id AND m.is_active IS NOT FALSE
-    WHERE m.hospital_id = $1 AND s.employee_id = $2 AND ${OPEN} ORDER BY s.slot_date, s.slot_start_time LIMIT 400`, [hospitalId, Number(doctorId) || 0])).rows;
+    WHERE m.hospital_id = $1 AND s.employee_id = $2 AND ${OPEN} AND ${NOT_HOLIDAY} ORDER BY s.slot_date, s.slot_start_time LIMIT 400`, [hospitalId, Number(doctorId) || 0])).rows;
 
 export const publicClinic = express.Router();
 publicClinic.use(limited);
@@ -63,7 +65,7 @@ portalBooking.get("/slots", safe(async (req, res) => res.json({ success: true, d
 // Takes an open slot inside the caller's transaction and returns what an appointment needs, or a message.
 async function takeSlot(c, hospitalId, patientId, slotId, exceptAppointment = 0) {
   const want = (await c.query(`SELECT s.employee_id, TO_CHAR(s.slot_date, 'YYYY-MM-DD') AS d, s.slot_start_time AS s, s.slot_end_time AS e
-      FROM doctor_slots s JOIN doctor_shift_master m ON m.shift_id = s.shift_id WHERE s.slot_id = $1 AND m.hospital_id = $2 AND m.is_active IS NOT FALSE`, [Number(slotId) || 0, hospitalId])).rows[0];
+      FROM doctor_slots s JOIN doctor_shift_master m ON m.shift_id = s.shift_id WHERE s.slot_id = $1 AND m.hospital_id = $2 AND m.is_active IS NOT FALSE AND ${NOT_HOLIDAY}`, [Number(slotId) || 0, hospitalId])).rows[0];
   if (!want) return { error: "That time is not available." };
   if (await tenant.exit(() => bookedElsewhere(pool, { empId: want.employee_id, hospitalId, date: want.d, start: want.s, end: want.e }))) return { error: "That time is not available." };
   const same = await c.query("SELECT 1 FROM appointments WHERE patient_id = $1 AND emp_id = $2 AND appointment_date = $3 AND status <> 'cancelled' AND appointment_id <> $4", [patientId, want.employee_id, want.d, exceptAppointment]);

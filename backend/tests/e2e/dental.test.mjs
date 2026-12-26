@@ -77,3 +77,48 @@ test("DN-03 server: billing makes one invoice, once", async () => {
   const r2 = await inv([free].filter(() => false).concat([(await add({ procedure: "Filling", tooth: 22, cost: 700 })).data.data.item_id])); assert.equal(r2.status, 409, "that new one is only offered");
   assert.equal((await sql("SELECT COUNT(*)::int AS n FROM service_item_mapping WHERE service_type = 'Dental' AND service_name = 'Dental: Whitening'")).rows[0].n, 1, "service row made once");
 });
+
+test("DN-04 quotation, sittings and consent", async () => {
+  const id = (await call("POST", `/patient/${A.patient}/plan`, { procedure: "Root canal", tooth: 26, cost: 5000 })).data.data.item_id;
+  const sit = (t) => call("POST", `/plan/${id}/sittings`, { sitting_date: "2026-01-05", note: "Opened" }, t);
+  assert.equal((await sit()).status, 409, "not accepted yet");
+  const q = await call("POST", `/patient/${A.patient}/quotes`, { item_ids: [id] });
+  assert.equal(q.status, 201, JSON.stringify(q.data));
+  assert.equal((await call("POST", `/patient/${A.patient}/quotes`, { item_ids: [999999] })).status, 409);
+  assert.equal((await call("POST", `/quotes/${q.data.data.quote_id}/accept`, {}, B.token)).status, 409, "another clinic");
+  assert.equal((await call("POST", `/quotes/${q.data.data.quote_id}/accept`, {})).status, 200);
+  assert.equal((await call("POST", `/quotes/${q.data.data.quote_id}/accept`, {})).status, 409, "once");
+  assert.equal((await sit(B.token)).status, 404);
+  assert.equal((await sit()).status, 201);
+  const sig = "data:image/png;base64," + "A".repeat(200), text = "I agree to the treatment explained to me today.";
+  const consent = (b) => call("POST", `/patient/${A.patient}/consents`, { item_id: id, consent_text: text, signed_name: "Meena Rao", relation: "Patient", signature: sig, ...b });
+  assert.equal((await consent({ signature: "javascript:alert(1)" })).status, 400);
+  assert.equal((await consent({ signature: "" })).status, 400);
+  assert.equal((await consent({})).status, 201);
+  assert.equal((await call("GET", "/consent-text?procedure=Root%20canal")).data.data, text);
+  assert.equal((await call("GET", "/consent-text?procedure=Root%20canal", undefined, B.token)).data.data, "");
+  const d = (await call("GET", `/patient/${A.patient}`)).data.data;
+  assert.equal(d.plan.find((p) => p.item_id === id).status, "accepted");
+  assert.deepEqual([d.sittings.length, d.quotes[0].total, d.consents[0].procedure], [1, 5000, "Root canal"]);
+});
+
+test("DN-05 chairs: one patient at a time in a chair", async () => {
+  assert.equal((await call("POST", "/chairs", { name: "Chair 1" })).status, 201);
+  const doctor = (await sql("SELECT employee_id FROM employees WHERE hospital_id = $1 LIMIT 1", [A.h])).rows[0].employee_id;
+  const shift = (await sql("INSERT INTO doctor_shift_master (hospital_id, employee_id, shift_date, from_time, to_time, slot_duration) VALUES ($1,$2,CURRENT_DATE + 1,'10:00','12:00',30) RETURNING shift_id", [A.h, doctor])).rows[0].shift_id;
+  let n = 0;
+  const book = async (from, to) => {
+    n += 1;
+    const slot = (await sql("INSERT INTO doctor_slots (shift_id, employee_id, slot_date, slot_start_time, slot_end_time, slot_no) VALUES ($1,$2,CURRENT_DATE + 1,$3,$4,1) RETURNING slot_id", [shift, doctor, from, to])).rows[0].slot_id;
+    return (await sql("INSERT INTO appointments (emp_id, patient_id, slot_id, hospital_id, appointment_date, overall_queue_no, doctor_queue_no) VALUES ($1,$2,$3,$4,CURRENT_DATE + 1,$5,$5) RETURNING appointment_id", [doctor, A.patient, slot, A.h, n])).rows[0].appointment_id;
+  };
+  const a = await book("10:00", "10:30"), b = await book("10:15", "10:45"), c = await book("10:30", "11:00");
+  const day = (await sql("SELECT (CURRENT_DATE + 1)::text AS d")).rows[0].d;
+  const chair = (await call("GET", `/day?date=${day}`)).data.data.chairs[0].chair_id;
+  const seat = (id, t) => call("PUT", `/appointments/${id}/chair`, { chair_id: chair }, t);
+  assert.equal((await seat(a)).status, 200);
+  assert.equal((await seat(b)).status, 409, "overlaps");
+  assert.equal((await seat(c)).status, 200, "starts as the first ends");
+  assert.equal((await seat(a, B.token)).status, 404);
+  assert.equal((await call("GET", `/day?date=${day}`)).data.data.appointments.filter((x) => x.chair_id === chair).length, 2);
+});
