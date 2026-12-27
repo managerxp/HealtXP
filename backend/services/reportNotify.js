@@ -1,12 +1,12 @@
 // Tells a patient on WhatsApp that a lab report is ready. Never blocks or fails the lab flow.
 import pool from "../config/database.js";
-import { patientLink } from "../utils/portalUrl.js";
 import { sendTemplateText, whatsappReady } from "./whatsappService.js";
 
 export const notifyReportReady = async (caseSheetId, hospitalId) => {
   try {
-    const template = process.env.WHATSAPP_REPORT_TEMPLATE;
-    if (!template || !whatsappReady() || !process.env.PORTAL_URL) return;
+    // body: first name, hospital; a "View report" button opens the hospital's patient sign-in (like the prescription note)
+    const template = process.env.WHATSAPP_REPORT_TEMPLATE || "healthxp_report_ready_v1";
+    if (!whatsappReady()) return;
     const { rows } = await pool.query(
       `SELECT p.first_name, c.phone_number, h.hospital_name
          FROM casesheets cs
@@ -17,8 +17,7 @@ export const notifyReportReady = async (caseSheetId, hospitalId) => {
       [caseSheetId, hospitalId],
     );
     if (!rows[0]?.phone_number) return;
-    const link = patientLink(process.env.PORTAL_URL, hospitalId, rows[0].hospital_name);
-    await sendTemplateText({ to: rows[0].phone_number, template, params: [rows[0].first_name, rows[0].hospital_name, link], hospitalId });
+    await sendTemplateText({ to: rows[0].phone_number, template, params: [rows[0].first_name, rows[0].hospital_name], buttons: [String(hospitalId)], hospitalId });
   } catch (e) {
     console.error("Report WhatsApp not sent:", e.response?.data || e.message);
   }

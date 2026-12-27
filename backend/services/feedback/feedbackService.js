@@ -56,8 +56,8 @@ export const generateFeedbackToken = async ({ patientId, casesheetId }) => {
   const expiryDate = getExpiryDate();
 
   await pool.query(
-    `INSERT INTO feedback_tokens (patient_id, casesheet_id, token, expiry_date)
-     VALUES ($1, $2, $3, $4)`,
+    `INSERT INTO feedback_tokens (hospital_id, patient_id, casesheet_id, token, expiry_date)
+     VALUES ((SELECT hospital_id FROM casesheets WHERE casesheet_id = $2), $1, $2, $3, $4)`,
     [patientId, casesheetId, token, expiryDate],
   );
 
@@ -184,7 +184,7 @@ export const submitPatientFeedback = async ({
 }) => {
   // Re-validate token
   const tokenRes = await pool.query(
-    "SELECT id, patient_id, casesheet_id, expiry_date, is_used FROM feedback_tokens WHERE token = $1",
+    "SELECT id, hospital_id, patient_id, casesheet_id, expiry_date, is_used FROM feedback_tokens WHERE token = $1",
     [token],
   );
 
@@ -211,8 +211,8 @@ export const submitPatientFeedback = async ({
   const feedbackRes = await pool.query(
     `INSERT INTO feedback
        (patient_id, casesheet_id, token_id, doctor_rating, staff_rating, cleanliness_rating,
-        waiting_time_rating, overall_rating, comments, recommend)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
+        waiting_time_rating, overall_rating, comments, recommend, hospital_id)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
      RETURNING *`,
     [
       t.patient_id,
@@ -225,6 +225,7 @@ export const submitPatientFeedback = async ({
       overallRating,
       comments || null,
       recommend,
+      t.hospital_id,
     ],
   );
 
