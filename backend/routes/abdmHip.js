@@ -20,7 +20,8 @@ const TYPES = ["OPConsultation", "DiagnosticReport", "Invoice", "DischargeSummar
 let sendOtp = async ({ to, otp, hospitalId }) => {
   const template = process.env.ABDM_LINK_OTP_TEMPLATE || process.env.WHATSAPP_OTP_TEMPLATE || "healthxp_login_otp";
   if (!whatsappReady() || !template) throw new Error("WhatsApp is not set up for sending codes");
-  await sendTemplateText({ to, template, params: [otp], buttons: [otp], hospitalId });
+  const name = (await pool.query("SELECT hospital_name FROM hospital_info WHERE hospital_id=$1", [hospitalId])).rows[0]?.hospital_name || "HealthXP";
+  await sendTemplateText({ to, template, language: process.env.WHATSAPP_OTP_LANG || "en_US", params: [otp, name], buttons: [otp], hospitalId });
 };
 export const setOtpSender = (fn) => { sendOtp = fn; };
 const hashOtp = (txn, otp) => crypto.createHash("sha256").update(`${txn}:${otp}`).digest("hex");

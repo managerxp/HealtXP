@@ -512,7 +512,7 @@ export const toWhatsAppNumber = (phone) => {
 const metaCreds = async (hospitalId, viaGateway) =>
     (await clinicCredentials(hospitalId)) ?? (!viaGateway && metaReady() ? { phoneId: process.env.WHATSAPP_PHONE_ID, token: process.env.WHATSAPP_TOKEN } : null);
 
-const deliverTemplate = async ({ to, template, params = [], buttons = [], hospitalId }) => {
+const deliverTemplate = async ({ to, template, params = [], buttons = [], hospitalId, language }) => {
     const meta = await metaCreds(hospitalId, gatewayReady());
     if (meta) {
         const base = process.env.WHATSAPP_GRAPH_URL || "https://graph.facebook.com"; // the override is for tests
@@ -524,7 +524,7 @@ const deliverTemplate = async ({ to, template, params = [], buttons = [], hospit
                 type: "template",
                 template: {
                     name: template,
-                    language: { code: process.env.WHATSAPP_TEMPLATE_LANG || "en" },
+                    language: { code: language || process.env.WHATSAPP_TEMPLATE_LANG || "en" },
                     components: [
                         ...(params.length ? [{ type: "body", parameters: params.map((text) => ({ type: "text", text: String(text) })) }] : []),
                         ...buttons.map((text, index) => ({ type: "button", sub_type: "url", index: String(index), parameters: [{ type: "text", text: String(text) }] })),

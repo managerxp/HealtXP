@@ -185,15 +185,15 @@ test("the test number signs in with the fixed code, nothing is sent, and other n
   assert.notEqual(other.status, 200);
 });
 
-test("a WhatsApp login code matches the Authentication template: the code in the text and on the copy button", async () => {
+test("a WhatsApp login code matches the Authentication template: code and hospital name in the text, code on the copy button", async () => {
   await api("POST", "/api/patients", { token: t.a, body: { hospital_id: id.a, FirstName: "Wati", LastName: "Test", Gender: "Female", DateOfBirth: "1990-01-01", PhoneNumber: "9000000033" } });
   const r = await ask("a", "9000000033", { channel: "whatsapp" });
   assert.equal(r.data.channel, "whatsapp", JSON.stringify(r.data));
   const { template } = waSent.at(-1);
   const code = template.components[0].parameters[0].text;
   assert.match(code, /^\d{6}$/);
-  assert.deepEqual(template, { name: "healthxp_login_otp", language: { code: "en" }, components: [
-    { type: "body", parameters: [{ type: "text", text: code }] },
+  assert.deepEqual(template, { name: "healthxp_login_otp", language: { code: "en_US" }, components: [
+    { type: "body", parameters: [{ type: "text", text: code }, { type: "text", text: "Portal a" }] },
     { type: "button", sub_type: "url", index: "0", parameters: [{ type: "text", text: code }] },
   ] });
 });

@@ -25,7 +25,7 @@ export const storeOtp = async (hospitalId, phoneNumber, otp) => {
       $2,
       $3,
       0,
-      NOW() + INTERVAL '5 minutes',
+      NOW() + INTERVAL '10 minutes',
       NOW()
     )
     ON CONFLICT (hospital_id, phone_number)

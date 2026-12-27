@@ -364,8 +364,9 @@ export const sendOtp = async (req, res) => {
     let sent = "sms";
     if (channel === "whatsapp" && whatsappReady()) {
       try {
-        // Meta allows login codes only as an "Authentication" template: fixed wording, the code in the text and in its Copy code button.
-        await sendTemplateText({ to: phone, template: process.env.WHATSAPP_OTP_TEMPLATE || "healthxp_login_otp", params: [otp], buttons: [otp] });
+        // Meta "Authentication" template verify_otp_usecase: "OTP Code: {{1}}. This is your OTP code for {{2}}." plus a Copy code button.
+        const name = (await pool.query("SELECT hospital_name FROM hospital_info WHERE hospital_id = $1", [hospital_id])).rows[0]?.hospital_name || "HealthXP";
+        await sendTemplateText({ to: phone, template: process.env.WHATSAPP_OTP_TEMPLATE || "healthxp_login_otp", language: process.env.WHATSAPP_OTP_LANG || "en_US", params: [otp, name], buttons: [otp] });
         sent = "whatsapp";
       } catch (e) {
         console.error("WhatsApp code failed, using SMS:", e.response?.data || e.message);

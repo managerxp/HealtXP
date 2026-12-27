@@ -80,7 +80,7 @@ export default function PatientLogin() {
         <h1 className="pp-title">{step2 ? "Enter your code" : "See your health records"}</h1>
         <p className="pp-sub">
           {step2
-            ? `We sent a 6-digit code to ${phone} by ${sent === "whatsapp" ? "WhatsApp" : "SMS"}. It works for 5 minutes.`
+            ? `We sent a 6-digit code to ${phone} by ${sent === "whatsapp" ? "WhatsApp" : "SMS"}. It works for 10 minutes.`
             : "Enter the mobile number you gave the hospital. We will send a one-time code to your WhatsApp."}
         </p>
 
