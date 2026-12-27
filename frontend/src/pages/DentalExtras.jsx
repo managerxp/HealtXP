@@ -1,7 +1,6 @@
 // Dental: the chair calendar, consent signing, and printing a quotation or a signed consent.
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { Box, Button, HStack, Input, Select, Table, Thead, Tbody, Tr, Th, Td, Text, Alert, AlertIcon, VStack, FormControl, FormLabel, Textarea,
-  Modal, ModalOverlay, ModalContent, ModalHeader, ModalBody, ModalFooter, ModalCloseButton, useToast } from "@chakra-ui/react";
+import { Box, Button, HStack, Input, Select, Table, Thead, Tbody, Tr, Th, Td, Text, Alert, AlertIcon, VStack, FormControl, FormLabel, Textarea, Modal, ModalOverlay, ModalContent, ModalHeader, ModalBody, ModalFooter, ModalCloseButton, useToast, SimpleGrid } from "@chakra-ui/react";
 import { api } from "../utils/api";
 
 const msg = (e, f) => e.response?.data?.message || f;
@@ -23,6 +22,27 @@ export const printQuote = (clinic, patient, q) => print(`Quotation ${q.quote_id}
 export const printConsent = (clinic, patient, c) => print("Consent", `<h2>${safe(clinic)}</h2><h3>Consent${c.procedure ? `: ${safe(c.procedure)}` : ""}</h3><div>${safe(patient)}</div>
   <p>${safe(c.consent_text)}</p><img alt="Signature" width="320" src="${/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(c.signature) ? c.signature : ""}">
   <div>${safe(c.signed_name)} (${safe(c.relation)}), signed ${safe(new Date(c.created_at).toLocaleString("en-IN"))}</div>`);
+
+const CANAL = [["name", "Canal"], ["ref", "Reference point"], ["length", "Length (mm)"], ["file", "Final file"], ["note", "Note"]];
+export const printRecord = (clinic, patient, item, def, sittings) => print("Treatment record", `<h2>${safe(clinic)}</h2><h3>${safe(item.procedure)} record${item.tooth ? `, tooth ${item.tooth}` : ""}</h3><div>${safe(patient)}</div>
+  ${def.fields.filter(([k]) => item.details?.[k]).map(([k, l]) => `<p><b>${safe(l)}:</b> ${safe(item.details[k])}</p>`).join("")}
+  ${item.details?.canals?.length ? `<table border="1" cellpadding="6" style="border-collapse:collapse"><tr>${CANAL.map(([, l]) => `<th>${l}</th>`).join("")}</tr>${item.details.canals.map((c) => `<tr>${CANAL.map(([k]) => `<td>${safe(c[k])}</td>`).join("")}</tr>`).join("")}</table>` : ""}
+  ${sittings.length ? `<h4>Sittings</h4><ol>${sittings.map((x) => `<li>${safe([x.sitting_date, x.step, x.note].filter(Boolean).join(", "))}</li>`).join("")}</ol>` : ""}`);
+
+// what was done, in detail: the fields depend on the procedure (canals for a root canal)
+export function RecordModal({ item, def, onClose, onSaved, onPrint }) {
+  const [f, setF] = useState(() => ({ ...item.details, canals: item.details?.canals?.length ? item.details.canals : [{}] })), [e, setE] = useState("");
+  const canal = (i, k, v) => setF({ ...f, canals: f.canals.map((c, n) => (n === i ? { ...c, [k]: v } : c)) });
+  const save = async () => { try { await api.put(`/dental/plan/${item.item_id}/record`, f); onSaved(); } catch (x) { setE(msg(x, "Could not save")); } };
+  return (
+    <Modal isOpen onClose={onClose} size="3xl" scrollBehavior="inside"><ModalOverlay /><ModalContent><ModalHeader>{item.procedure} record{item.tooth ? `, tooth ${item.tooth}` : ""}</ModalHeader><ModalCloseButton /><ModalBody><VStack align="stretch" spacing={3}>
+      {e && <Alert status="error" borderRadius="md"><AlertIcon />{e}</Alert>}
+      {def.canals && <Box overflowX="auto"><Table size="sm"><Thead><Tr>{CANAL.map(([k, l]) => <Th key={k} px={1}>{l}</Th>)}</Tr></Thead><Tbody>{f.canals.map((c, i) => <Tr key={i}>{CANAL.map(([k, l]) => <Td key={k} px={1}><Input size="sm" minW={k === "note" || k === "ref" ? "130px" : "70px"} aria-label={`${l}, canal ${i + 1}`} inputMode={k === "length" ? "decimal" : undefined} value={c[k] ?? ""} onChange={(x) => canal(i, k, x.target.value)} /></Td>)}</Tr>)}</Tbody></Table>
+        {f.canals.length < 8 && <Button size="xs" variant="outline" mt={2} onClick={() => setF({ ...f, canals: [...f.canals, {}] })}>Add a canal</Button>}</Box>}
+      <SimpleGrid columns={{ base: 1, md: 2 }} spacing={3}>{def.fields.map(([k, l]) => <FormControl key={k}><FormLabel fontSize="sm">{l}</FormLabel><Input value={f[k] ?? ""} onChange={(x) => setF({ ...f, [k]: x.target.value })} /></FormControl>)}</SimpleGrid>
+    </VStack></ModalBody><ModalFooter>{item.details && <Button variant="outline" mr="auto" onClick={onPrint}>Print saved record</Button>}<Button variant="ghost" mr={3} onClick={onClose}>Cancel</Button><Button colorScheme="teal" onClick={save}>Save</Button></ModalFooter></ModalContent></Modal>
+  );
+}
 
 export function ConsentModal({ patientId, item, patientName, onClose, onSaved }) {
   const [f, setF] = useState({ consent_text: "", signed_name: patientName, relation: "Patient" });

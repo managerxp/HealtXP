@@ -63,3 +63,36 @@ export function billable(items) {
   return { total: items.reduce((a, i) => a + Number(i.cost), 0) };
 }
 export const itemLabel = (i) => `Dental: ${i.procedure}${i.tooth ? ` (tooth ${i.tooth})` : ""}`.slice(0, 150);
+
+// Treatment record per procedure: the stages a sitting can be at, and what the dentist notes down. All text is optional.
+export const RECORDS = {
+  "Root canal": {
+    steps: ["Diagnosis and X-ray", "Access opening", "Cleaning and shaping", "Medicine placed, temporary filling", "Canals filled", "Final filling", "Follow-up"],
+    fields: [["diagnosis", "Diagnosis"], ["tests", "Tooth tests (cold, tapping, pulp test)"], ["xray", "X-ray finding"], ["anaesthesia", "Anaesthesia"], ["irrigation", "Irrigation"], ["medicine", "Medicine in the canals"], ["filling", "Canal filling material and method"], ["advice", "Advice and follow-up"]],
+    canals: true,
+  },
+  "Crown": { steps: ["Tooth preparation", "Impression or scan", "Temporary crown", "Trial", "Crown fixed"], fields: [["material", "Crown material"], ["shade", "Shade"], ["lab", "Dental lab"], ["sent", "Sent to the lab on"], ["due", "Due back on"]] },
+  "Bridge": { steps: ["Tooth preparation", "Impression or scan", "Temporary bridge", "Trial", "Bridge fixed"], fields: [["span", "Teeth in the bridge"], ["material", "Material"], ["shade", "Shade"], ["lab", "Dental lab"], ["due", "Due back on"]] },
+  "Filling": { steps: ["Decay removed", "Temporary filling", "Final filling"], fields: [["surfaces", "Surfaces filled"], ["material", "Material"], ["shade", "Shade"]] },
+  "Extraction": { steps: ["Extraction", "Review", "Stitches removed"], fields: [["type", "Simple or surgical"], ["anaesthesia", "Anaesthesia"], ["stitches", "Stitches"], ["advice", "Advice given"]] },
+  "Implant": { steps: ["Planning and scan", "Implant placed", "Healing check", "Abutment", "Crown fixed"], fields: [["scan", "Scan finding"], ["graft", "Bone graft"], ["advice", "Advice and follow-up"]] },
+  "Orthodontic review": { steps: ["Records and plan", "Braces or aligners fitted", "Adjustment", "Braces removed", "Retainer"], fields: [["appliance", "Braces or aligners"], ["wire", "Wire or tray number"], ["advice", "Advice and next step"]] },
+};
+export const recordFor = (procedure) => RECORDS[procedure] || { steps: [], fields: [["notes", "Notes"]] };
+export function validateRecord(procedure, b) {
+  const def = recordFor(procedure), text = (v, n) => String(v ?? "").trim().slice(0, n);
+  const out = {};
+  for (const [k] of def.fields) { const v = text(b?.[k], 300); if (v) out[k] = v; }
+  if (def.canals) {
+    const canals = [];
+    for (const c of (Array.isArray(b?.canals) ? b.canals : []).slice(0, 8)) {
+      const row = { name: text(c?.name, 30), ref: text(c?.ref, 60), length: text(c?.length, 6), file: text(c?.file, 20), note: text(c?.note, 100) };
+      if (!Object.values(row).some(Boolean)) continue;
+      if (!row.name) return { error: "Give each canal a name (for example MB, DB or P)." };
+      if (row.length && !(Number(row.length) > 0 && Number(row.length) <= 40)) return { error: `The working length of canal ${row.name} must be in millimetres, up to 40.` };
+      canals.push(row);
+    }
+    if (canals.length) out.canals = canals;
+  }
+  return { value: out };
+}

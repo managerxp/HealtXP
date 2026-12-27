@@ -181,6 +181,8 @@ const STATEMENTS = [
   table('dental_sittings', 'sitting_id', 'patient_id INTEGER NOT NULL, item_id INTEGER NOT NULL, sitting_date DATE NOT NULL, note VARCHAR(500), created_by INTEGER'),
   table('dental_quotes', 'quote_id', 'patient_id INTEGER NOT NULL, items JSONB NOT NULL, total NUMERIC(10,2) NOT NULL, valid_until DATE, accepted_at TIMESTAMPTZ, created_by INTEGER'),
   table('dental_consents', 'consent_id', 'patient_id INTEGER NOT NULL, item_id INTEGER, procedure VARCHAR(40), consent_text TEXT NOT NULL, signed_name VARCHAR(120) NOT NULL, relation VARCHAR(30) NOT NULL, signature TEXT NOT NULL, created_by INTEGER'),
+  ...columns('dental_plan_items', ['details JSONB']),
+  ...columns('dental_sittings', ['step VARCHAR(60)']),
   // per-doctor plans: an empty value means a flat plan with no seat limit, so existing subscribers keep theirs
   ...columns('plans', ['facility VARCHAR(10)', 'included_doctors INTEGER', 'extra_doctor_price NUMERIC(10,2)']),
   ...columns('hospital_subscriptions', ['doctor_seats INTEGER']),

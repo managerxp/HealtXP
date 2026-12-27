@@ -140,3 +140,20 @@ test("DN-09 implant register: needs a lot or serial number, found by either, kep
   assert.equal((await call("DELETE", `/implants/${ok.data.data.implant_id}`, undefined, B.token)).status, 404);
   assert.equal((await call("DELETE", `/implants/${ok.data.data.implant_id}`)).status, 200);
 });
+
+test("DN-10 treatment record: root canal canals and stages, only for accepted work of this clinic", async () => {
+  const id = (await call("POST", `/patient/${A.patient}/plan`, { procedure: "Root canal", tooth: 26, cost: 4000 })).data.data.item_id;
+  const put = (body, t) => call("PUT", `/plan/${id}/record`, body, t);
+  assert.equal((await put({ diagnosis: "x" })).status, 409, "not accepted yet");
+  await call("PUT", `/plan/${id}/status`, { status: "accepted" });
+  assert.equal((await put({ canals: [{ length: "20" }] })).status, 400, "canal needs a name");
+  assert.equal((await put({ canals: [{ name: "MB", length: "200" }] })).status, 400);
+  assert.equal((await put({ diagnosis: "x" }, clerk)).status, 403);
+  assert.equal((await put({ diagnosis: "x" }, B.token)).status, 404, "other clinic");
+  assert.equal((await put({ diagnosis: "Pulpitis", junk: "no", canals: [{ name: "MB", length: "19.5", ref: "cusp tip", file: "25" }, {}] })).status, 200);
+  assert.equal((await call("POST", `/plan/${id}/sittings`, { sitting_date: "2026-01-02", step: "Nonsense" })).status, 400);
+  assert.equal((await call("POST", `/plan/${id}/sittings`, { sitting_date: "2026-01-02", step: "Access opening" })).status, 201);
+  const rec = (await call("GET", `/patient/${A.patient}`)).data.data, it = rec.plan.find((p) => p.item_id === id);
+  assert.deepEqual(it.details, { diagnosis: "Pulpitis", canals: [{ name: "MB", ref: "cusp tip", length: "19.5", file: "25", note: "" }] });
+  assert.equal(rec.sittings.find((x) => x.item_id === id).step, "Access opening");
+});

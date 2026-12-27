@@ -1,7 +1,7 @@
 // Dental: tooth chart (FDI), treatment plan with costs, visit notes that complete plan items.
 import express from "express";
 import pool from "../config/database.js";
-import { validateTooth, validateImplant, validateItem, canMove, totals, validateVisit, billable, itemLabel, CONDITIONS, PROCEDURES, PERMANENT, MILK } from "../utils/dental.js";
+import { validateTooth, validateImplant, validateRecord, recordFor, RECORDS, validateItem, canMove, totals, validateVisit, billable, itemLabel, CONDITIONS, PROCEDURES, PERMANENT, MILK } from "../utils/dental.js";
 
 const router = express.Router();
 const wrap = (fn) => (req, res) => fn(req, res).catch((e) => { console.error("DENTAL:", e.message); res.status(500).json({ success: false, message: "Something went wrong." }); });
@@ -10,19 +10,20 @@ const bad = (res, m, c = 400) => res.status(c).json({ success: false, message: m
 router.use((req, res, next) => (roles(req.user).some((r) => /^(admin|doctor|dent|nurse|consultant|assistant|receptionist|front)/.test(r)) ? next() : bad(res, "Only clinic staff can open dental records.", 403)));
 const pid = (req) => Number(req.params.id);
 const h = (req) => req.user.hospital_id;
+const clinician = (req) => roles(req.user).some((r) => /^(admin|doctor|dent|consultant)/.test(r));
 const patientOk = async (req) => (await pool.query("SELECT 1 FROM patients WHERE patient_id = $1", [pid(req)])).rowCount > 0;
 const setTooth = (hosp, patient, tooth, condition, note, by) => pool.query(`INSERT INTO dental_teeth (hospital_id, patient_id, tooth, condition, note, updated_by) VALUES ($1,$2,$3,$4,$5,$6)
   ON CONFLICT (hospital_id, patient_id, tooth) DO UPDATE SET condition = EXCLUDED.condition, note = COALESCE(EXCLUDED.note, dental_teeth.note), updated_by = EXCLUDED.updated_by, updated_at = NOW()`, [hosp, patient, tooth, condition, note, by ?? null]);
 
 const IMPLANT = "i.implant_id, i.patient_id, i.tooth, i.maker, i.model, i.size, i.lot_no, i.serial_no, i.placed_on::text AS placed_on, i.note";
-router.get("/options", (req, res) => res.json({ success: true, conditions: CONDITIONS, procedures: Object.entries(PROCEDURES).map(([name, p]) => ({ name, wholeMouth: !!p.wholeMouth })), permanent: PERMANENT, milk: MILK }));
+router.get("/options", (req, res) => res.json({ success: true, conditions: CONDITIONS, procedures: Object.entries(PROCEDURES).map(([name, p]) => ({ name, wholeMouth: !!p.wholeMouth })), permanent: PERMANENT, milk: MILK, records: RECORDS }));
 router.get("/patient/:id", wrap(async (req, res) => {
   if (!(await patientOk(req))) return bad(res, "Patient not found.", 404);
   const q = (t) => pool.query(t, [h(req), pid(req)]);
   const teeth = (await q("SELECT tooth, condition, note, updated_at FROM dental_teeth WHERE hospital_id = $1 AND patient_id = $2 ORDER BY tooth")).rows;
-  const plan = (await q("SELECT p.item_id, p.tooth, p.procedure, p.cost, p.status, p.note, p.done_on::text AS done_on, p.invoice_id, i.invoice_number, i.is_paid FROM dental_plan_items p LEFT JOIN billing_invoice i ON i.id = p.invoice_id WHERE p.hospital_id = $1 AND p.patient_id = $2 ORDER BY p.item_id")).rows;
+  const plan = (await q("SELECT p.item_id, p.tooth, p.procedure, p.cost, p.status, p.note, p.details, p.done_on::text AS done_on, p.invoice_id, i.invoice_number, i.is_paid FROM dental_plan_items p LEFT JOIN billing_invoice i ON i.id = p.invoice_id WHERE p.hospital_id = $1 AND p.patient_id = $2 ORDER BY p.item_id")).rows;
   const visits = (await q("SELECT visit_id, visit_date::text AS visit_date, complaint, findings, procedure_notes, next_visit_on::text AS next_visit_on FROM dental_visits WHERE hospital_id = $1 AND patient_id = $2 ORDER BY visit_date DESC, visit_id DESC LIMIT 50")).rows;
-  const sittings = (await q("SELECT sitting_id, item_id, sitting_date::text AS sitting_date, note FROM dental_sittings WHERE hospital_id = $1 AND patient_id = $2 ORDER BY sitting_date, sitting_id")).rows;
+  const sittings = (await q("SELECT sitting_id, item_id, sitting_date::text AS sitting_date, step, note FROM dental_sittings WHERE hospital_id = $1 AND patient_id = $2 ORDER BY sitting_date, sitting_id")).rows;
   const quotes = (await q("SELECT quote_id, items, total::float AS total, valid_until::text AS valid_until, accepted_at, created_at::date::text AS made_on FROM dental_quotes WHERE hospital_id = $1 AND patient_id = $2 ORDER BY quote_id DESC LIMIT 20")).rows;
   const consents = (await q("SELECT consent_id, item_id, procedure, consent_text, signed_name, relation, signature, created_at FROM dental_consents WHERE hospital_id = $1 AND patient_id = $2 ORDER BY consent_id DESC LIMIT 20")).rows;
   const implants = (await q(`SELECT ${IMPLANT} FROM dental_implants i WHERE i.hospital_id = $1 AND i.patient_id = $2 ORDER BY i.implant_id`)).rows;
@@ -94,11 +95,24 @@ router.post("/patient/:id/invoice", wrap(async (req, res) => {
 router.post("/plan/:id/sittings", wrap(async (req, res) => {
   const day = String(req.body?.sitting_date || ""), note = String(req.body?.note || "").trim().slice(0, 500) || null;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || Number.isNaN(Date.parse(day)) || Date.parse(day) > Date.now() + 864e5) return bad(res, "Choose the day of the sitting. It cannot be in the future.");
-  const it = (await pool.query("SELECT patient_id, status FROM dental_plan_items WHERE item_id = $1 AND hospital_id = $2", [Number(req.params.id), h(req)])).rows[0];
+  const it = (await pool.query("SELECT patient_id, status, procedure FROM dental_plan_items WHERE item_id = $1 AND hospital_id = $2", [Number(req.params.id), h(req)])).rows[0];
   if (!it) return bad(res, "Plan item not found.", 404);
   if (it.status !== "accepted") return bad(res, "Sittings are added while the procedure is accepted and not yet finished.", 409);
-  await pool.query("INSERT INTO dental_sittings (hospital_id, patient_id, item_id, sitting_date, note, created_by) VALUES ($1,$2,$3,$4,$5,$6)", [h(req), it.patient_id, Number(req.params.id), day, note, req.user.id ?? null]);
+  const step = String(req.body?.step || "") || null;
+  if (step && !recordFor(it.procedure).steps.includes(step)) return bad(res, "Choose a stage from the list.");
+  await pool.query("INSERT INTO dental_sittings (hospital_id, patient_id, item_id, sitting_date, step, note, created_by) VALUES ($1,$2,$3,$4,$5,$6,$7)", [h(req), it.patient_id, Number(req.params.id), day, step, note, req.user.id ?? null]);
   res.status(201).json({ success: true });
+}));
+
+// --- treatment record (canals, materials, shade...): kept with the procedure, editable also after it is done
+router.put("/plan/:id/record", wrap(async (req, res) => {
+  if (!clinician(req)) return bad(res, "Only a dentist or admin can write the treatment record.", 403);
+  const it = (await pool.query("SELECT procedure, status FROM dental_plan_items WHERE item_id = $1 AND hospital_id = $2", [Number(req.params.id), h(req)])).rows[0];
+  if (!it) return bad(res, "Plan item not found.", 404);
+  if (!["accepted", "done"].includes(it.status)) return bad(res, "The patient has to accept the procedure first.", 409);
+  const v = validateRecord(it.procedure, req.body); if (v.error) return bad(res, v.error);
+  await pool.query("UPDATE dental_plan_items SET details = $2, updated_at = NOW() WHERE item_id = $1", [Number(req.params.id), JSON.stringify(v.value)]);
+  res.json({ success: true });
 }));
 
 // --- quotation: a dated copy of chosen procedures and their prices, so what the patient was told stays on record
@@ -148,7 +162,7 @@ router.post("/patient/:id/implants", wrap(async (req, res) => {
   res.status(201).json({ success: true, data: r.rows[0] });
 }));
 router.delete("/implants/:id", wrap(async (req, res) => {
-  if (!roles(req.user).some((r) => /^(admin|doctor|dent|consultant)/.test(r))) return bad(res, "Only a dentist or admin can remove an implant record.", 403);
+  if (!clinician(req)) return bad(res, "Only a dentist or admin can remove an implant record.", 403);
   const r = await pool.query("DELETE FROM dental_implants WHERE implant_id = $1 AND hospital_id = $2", [Number(req.params.id), h(req)]);
   r.rowCount ? res.json({ success: true }) : bad(res, "Record not found.", 404);
 }));
