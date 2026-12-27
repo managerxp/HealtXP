@@ -122,3 +122,21 @@ test("DN-05 chairs: one patient at a time in a chair", async () => {
   assert.equal((await seat(a, B.token)).status, 404);
   assert.equal((await call("GET", `/day?date=${day}`)).data.data.appointments.filter((x) => x.chair_id === chair).length, 2);
 });
+
+test("DN-09 implant register: needs a lot or serial number, found by either, kept to its own clinic", async () => {
+  const add = (body, t) => call("POST", `/patient/${A.patient}/implants`, body, t);
+  assert.equal((await add({ tooth: 36, maker: "Acme" })).status, 400, "no lot or serial");
+  assert.equal((await add({ tooth: 75, lot_no: "L1" })).status, 400, "milk tooth");
+  assert.equal((await add({ tooth: 36, lot_no: "L1", placed_on: "2999-01-01" })).status, 400);
+  const ok = await add({ tooth: 36, maker: "Acme", model: "Conical", size: "4.3 x 10", lot_no: "LOT-42", serial_no: "SN-9001", placed_on: "2026-01-15" });
+  assert.equal(ok.status, 201, JSON.stringify(ok.data));
+  assert.equal((await add({ tooth: 37, maker: "acme", serial_no: "sn-9001" })).status, 409, "same serial twice");
+  const rec = (await call("GET", `/patient/${A.patient}`)).data.data;
+  assert.equal(rec.implants.length, 1); assert.equal(rec.teeth.find((t) => t.tooth === 36).condition, "implant");
+  for (const q of ["lot-42", "9001"]) assert.equal((await call("GET", `/implants?q=${q}`)).data.data[0].first_name, "Meena", q);
+  assert.equal((await call("GET", "/implants?q=%25")).data.data.length, 0, "a % is not a wildcard");
+  assert.equal((await call("GET", "/implants?q=LOT-42", undefined, B.token)).data.data.length, 0, "other clinic");
+  assert.equal((await add({ tooth: 36, lot_no: "x" }, B.token)).status, 404);
+  assert.equal((await call("DELETE", `/implants/${ok.data.data.implant_id}`, undefined, B.token)).status, 404);
+  assert.equal((await call("DELETE", `/implants/${ok.data.data.implant_id}`)).status, 200);
+});

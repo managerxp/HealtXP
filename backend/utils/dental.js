@@ -15,6 +15,15 @@ export function validateTooth(b) {
   if (!CONDITIONS.includes(b?.condition)) return { error: "Choose a condition." };
   return { value: { tooth: Number(b.tooth), condition: b.condition, note: String(b.note ?? "").trim().slice(0, 200) || null } };
 }
+// an implant in a patient's mouth: the maker's lot or serial number is what finds it again after a recall
+export function validateImplant(b, today = new Date()) {
+  const text = (v, n) => String(v ?? "").trim().slice(0, n) || null;
+  if (!isTooth(b?.tooth) || Number(b.tooth) > 48) return { error: "Choose the tooth (a permanent tooth, FDI number)." };
+  const v = { tooth: Number(b.tooth), maker: text(b.maker, 80), model: text(b.model, 80), size: text(b.size, 40), lot: text(b.lot_no, 60), serial: text(b.serial_no, 60), note: text(b.note, 200), placed: text(b.placed_on, 10) };
+  if (!v.lot && !v.serial) return { error: "Write the lot number or the serial number from the implant's label." };
+  if (v.placed && (!/^\d{4}-\d{2}-\d{2}$/.test(v.placed) || Number.isNaN(Date.parse(v.placed)) || Date.parse(v.placed) > today.getTime() + 864e5)) return { error: "The date placed cannot be in the future." };
+  return { value: v };
+}
 // currentCondition: what the chart says about that tooth now
 export function validateItem(b, currentCondition = null) {
   const p = PROCEDURES[b?.procedure];

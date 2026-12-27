@@ -83,3 +83,22 @@ export function ChairDay() {
     </Box>
   );
 }
+
+// every implant recorded in this clinic; a recall is answered by typing the lot or serial number
+export function ImplantRegister({ onOpen }) {
+  const [q, setQ] = useState(""), [rows, setRows] = useState(null), [error, setError] = useState("");
+  useEffect(() => {
+    const t = setTimeout(() => api.get("/dental/implants", { params: { q } }).then((r) => { setRows(r.data.data); setError(""); }).catch((e) => setError(msg(e, "Could not load the register"))), 300);
+    return () => clearTimeout(t);
+  }, [q]);
+  return (
+    <Box>
+      <Input maxW="560px" mb={3} bg="white" aria-label="Search implants" placeholder="Search by lot number, serial number, maker or model" value={q} onChange={(e) => setQ(e.target.value)} />
+      {error && <Alert status="error" borderRadius="md" mb={2}><AlertIcon />{error}</Alert>}
+      <Box overflowX="auto"><Table size="sm" bg="white"><Thead><Tr><Th>Patient</Th><Th>Phone</Th><Th>Tooth</Th><Th>Implant</Th><Th>Lot</Th><Th>Serial</Th><Th>Placed</Th></Tr></Thead><Tbody>
+        {rows?.map((r) => <Tr key={r.implant_id}><Td><Button size="xs" variant="link" onClick={() => onOpen(r)}>{r.first_name} {r.last_name}</Button> <Text as="span" fontSize="xs" color="gray.500">{r.umr_no}</Text></Td><Td>{r.phone_number}</Td><Td>{r.tooth}</Td><Td>{[r.maker, r.model, r.size].filter(Boolean).join(", ")}</Td><Td>{r.lot_no}</Td><Td>{r.serial_no}</Td><Td>{r.placed_on}</Td></Tr>)}
+        {rows && !rows.length && <Tr><Td colSpan={7}><Text color="gray.500">{q ? "No implant matches that." : "No implants recorded yet. Choose a tooth on a patient's chart and press Record an implant."}</Text></Td></Tr>}
+      </Tbody></Table></Box>
+    </Box>
+  );
+}

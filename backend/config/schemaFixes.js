@@ -176,6 +176,7 @@ const STATEMENTS = [
   table('dental_plan_items', 'item_id', "patient_id INTEGER NOT NULL, tooth INTEGER, procedure VARCHAR(40) NOT NULL, cost NUMERIC(10,2) DEFAULT 0, invoice_id INTEGER, status VARCHAR(10) DEFAULT 'planned', note VARCHAR(200), done_on DATE, visit_id INTEGER, created_by INTEGER"),
   ...columns('dental_plan_items', ['invoice_id INTEGER']), // added after first release: existing clinics need the alter
   table('dental_chairs', 'chair_id', 'name VARCHAR(40) NOT NULL, is_active BOOLEAN DEFAULT TRUE'),
+  table('dental_implants', 'implant_id', 'patient_id INTEGER NOT NULL, tooth INTEGER NOT NULL, maker VARCHAR(80), model VARCHAR(80), size VARCHAR(40), lot_no VARCHAR(60), serial_no VARCHAR(60), placed_on DATE, note VARCHAR(200), created_by INTEGER'),
   ...columns('appointments', ['chair_id INTEGER']),
   table('dental_sittings', 'sitting_id', 'patient_id INTEGER NOT NULL, item_id INTEGER NOT NULL, sitting_date DATE NOT NULL, note VARCHAR(500), created_by INTEGER'),
   table('dental_quotes', 'quote_id', 'patient_id INTEGER NOT NULL, items JSONB NOT NULL, total NUMERIC(10,2) NOT NULL, valid_until DATE, accepted_at TIMESTAMPTZ, created_by INTEGER'),

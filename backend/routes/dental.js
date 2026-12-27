@@ -1,7 +1,7 @@
 // Dental: tooth chart (FDI), treatment plan with costs, visit notes that complete plan items.
 import express from "express";
 import pool from "../config/database.js";
-import { validateTooth, validateItem, canMove, totals, validateVisit, billable, itemLabel, CONDITIONS, PROCEDURES, PERMANENT, MILK } from "../utils/dental.js";
+import { validateTooth, validateImplant, validateItem, canMove, totals, validateVisit, billable, itemLabel, CONDITIONS, PROCEDURES, PERMANENT, MILK } from "../utils/dental.js";
 
 const router = express.Router();
 const wrap = (fn) => (req, res) => fn(req, res).catch((e) => { console.error("DENTAL:", e.message); res.status(500).json({ success: false, message: "Something went wrong." }); });
@@ -14,6 +14,7 @@ const patientOk = async (req) => (await pool.query("SELECT 1 FROM patients WHERE
 const setTooth = (hosp, patient, tooth, condition, note, by) => pool.query(`INSERT INTO dental_teeth (hospital_id, patient_id, tooth, condition, note, updated_by) VALUES ($1,$2,$3,$4,$5,$6)
   ON CONFLICT (hospital_id, patient_id, tooth) DO UPDATE SET condition = EXCLUDED.condition, note = COALESCE(EXCLUDED.note, dental_teeth.note), updated_by = EXCLUDED.updated_by, updated_at = NOW()`, [hosp, patient, tooth, condition, note, by ?? null]);
 
+const IMPLANT = "i.implant_id, i.patient_id, i.tooth, i.maker, i.model, i.size, i.lot_no, i.serial_no, i.placed_on::text AS placed_on, i.note";
 router.get("/options", (req, res) => res.json({ success: true, conditions: CONDITIONS, procedures: Object.entries(PROCEDURES).map(([name, p]) => ({ name, wholeMouth: !!p.wholeMouth })), permanent: PERMANENT, milk: MILK }));
 router.get("/patient/:id", wrap(async (req, res) => {
   if (!(await patientOk(req))) return bad(res, "Patient not found.", 404);
@@ -24,7 +25,8 @@ router.get("/patient/:id", wrap(async (req, res) => {
   const sittings = (await q("SELECT sitting_id, item_id, sitting_date::text AS sitting_date, note FROM dental_sittings WHERE hospital_id = $1 AND patient_id = $2 ORDER BY sitting_date, sitting_id")).rows;
   const quotes = (await q("SELECT quote_id, items, total::float AS total, valid_until::text AS valid_until, accepted_at, created_at::date::text AS made_on FROM dental_quotes WHERE hospital_id = $1 AND patient_id = $2 ORDER BY quote_id DESC LIMIT 20")).rows;
   const consents = (await q("SELECT consent_id, item_id, procedure, consent_text, signed_name, relation, signature, created_at FROM dental_consents WHERE hospital_id = $1 AND patient_id = $2 ORDER BY consent_id DESC LIMIT 20")).rows;
-  res.json({ success: true, data: { teeth, plan, visits, sittings, quotes, consents, totals: totals(plan) } });
+  const implants = (await q(`SELECT ${IMPLANT} FROM dental_implants i WHERE i.hospital_id = $1 AND i.patient_id = $2 ORDER BY i.implant_id`)).rows;
+  res.json({ success: true, data: { teeth, plan, visits, sittings, quotes, consents, implants, totals: totals(plan) } });
 }));
 router.put("/patient/:id/teeth", wrap(async (req, res) => {
   const v = validateTooth(req.body); if (v.error) return bad(res, v.error);
@@ -133,6 +135,30 @@ router.post("/patient/:id/consents", wrap(async (req, res) => {
 router.get("/consent-text", wrap(async (req, res) => {
   const r = await pool.query("SELECT consent_text FROM dental_consents WHERE hospital_id = $1 AND procedure IS NOT DISTINCT FROM $2 ORDER BY consent_id DESC LIMIT 1", [h(req), req.query.procedure || null]);
   res.json({ success: true, data: r.rows[0]?.consent_text || "" });
+}));
+
+// --- implant register: recorded per patient, found across the clinic by lot or serial number
+router.post("/patient/:id/implants", wrap(async (req, res) => {
+  const v = validateImplant(req.body); if (v.error) return bad(res, v.error);
+  if (!(await patientOk(req))) return bad(res, "Patient not found.", 404);
+  const x = v.value;
+  if (x.serial && (await pool.query("SELECT 1 FROM dental_implants WHERE hospital_id = $1 AND lower(serial_no) = lower($2) AND lower(coalesce(maker, '')) = lower(coalesce($3, ''))", [h(req), x.serial, x.maker])).rowCount) return bad(res, "That serial number is already recorded.", 409);
+  const r = await pool.query("INSERT INTO dental_implants (hospital_id, patient_id, tooth, maker, model, size, lot_no, serial_no, placed_on, note, created_by) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING implant_id", [h(req), pid(req), x.tooth, x.maker, x.model, x.size, x.lot, x.serial, x.placed, x.note, req.user.id ?? null]);
+  await setTooth(h(req), pid(req), x.tooth, "implant", null, req.user.id);
+  res.status(201).json({ success: true, data: r.rows[0] });
+}));
+router.delete("/implants/:id", wrap(async (req, res) => {
+  if (!roles(req.user).some((r) => /^(admin|doctor|dent|consultant)/.test(r))) return bad(res, "Only a dentist or admin can remove an implant record.", 403);
+  const r = await pool.query("DELETE FROM dental_implants WHERE implant_id = $1 AND hospital_id = $2", [Number(req.params.id), h(req)]);
+  r.rowCount ? res.json({ success: true }) : bad(res, "Record not found.", 404);
+}));
+router.get("/implants", wrap(async (req, res) => {
+  const q = String(req.query.q || "").trim().slice(0, 60).replace(/[\\%_]/g, "\\$&");
+  const rows = (await pool.query(`SELECT ${IMPLANT}, p.first_name, p.last_name, p.umr_no, c.phone_number
+     FROM dental_implants i JOIN patients p ON p.patient_id = i.patient_id LEFT JOIN communication c ON c.contact_id = p.contact_id
+    WHERE i.hospital_id = $1 AND ($2 = '' OR concat_ws(' ', i.lot_no, i.serial_no, i.maker, i.model) ILIKE '%' || $2 || '%')
+    ORDER BY i.implant_id DESC LIMIT 200`, [h(req), q])).rows;
+  res.json({ success: true, data: rows });
 }));
 
 // --- chairs: who sits where on a day
