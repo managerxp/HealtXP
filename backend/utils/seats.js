@@ -5,8 +5,8 @@ const round = (n) => Math.round(n * 100) / 100;
 
 // a plan without included_doctors is a flat price (older plans and the free trial): no seat limit
 export const seatPlan = (plan) => plan?.included_doctors != null;
-// extra doctors are cheaper together: 1 = 1,500, 2 = 2,800, 3 = 3,900 a month (the plan's extra_doctor_price is the price of one)
-export const extraCost = (one, n) => one * (Math.floor(n / 3) * 2.6 + [0, 1, 28 / 15][n % 3]);
+// extra doctors are cheaper together: 1 = 799, 2 = 1,499, 3 = 2,099 a month (the plan's extra_doctor_price is the price of one)
+export const extraCost = (one, n) => (one * (Math.floor(n / 3) * 2099 + [0, 799, 1499][n % 3])) / 799;
 export const price = (plan, seats) => round(Number(plan.price) + (seatPlan(plan) ? extraCost(Number(plan.extra_doctor_price || 0), Math.max(0, seats - plan.included_doctors)) : 0));
 
 // What to charge. Adding doctors to the running plan costs only the days left; anything else is a fresh period.

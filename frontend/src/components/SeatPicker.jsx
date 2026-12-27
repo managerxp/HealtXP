@@ -4,7 +4,7 @@ import { Alert, AlertIcon, Box, Flex, Input, Text } from "@chakra-ui/react";
 // The number of doctors on a per-doctor plan. The server works out the real charge; this mirrors its price rule for display.
 export const isSeatPlan = (plan) => plan?.included_doctors != null;
 // same rule as the server (utils/seats.js): extra doctors are cheaper in twos and threes
-export const extraCost = (one, n) => one * (Math.floor(n / 3) * 2.6 + [0, 1, 28 / 15][n % 3]);
+export const extraCost = (one, n) => (one * (Math.floor(n / 3) * 2099 + [0, 799, 1499][n % 3])) / 799;
 export const seatPrice = (plan, seats) =>
   Math.round(Number(plan.price) + (isSeatPlan(plan) ? extraCost(Number(plan.extra_doctor_price || 0), Math.max(0, seats - plan.included_doctors)) : 0));
 export const rupees = (n) => `\u20b9${Number(n).toLocaleString("en-IN")}`;

@@ -55,7 +55,7 @@ test("SEAT-03 an added seat costs only the days left and keeps the end date", as
   const added = await subscribe(boss, "CLINIC_Y", 6);
   assert.equal(added.status, 201, JSON.stringify(added.data));
   const sub = added.data.data.subscription;
-  assert.ok(Math.abs(Number(sub.amount_paid) - 13500 / 5) < 5, sub.amount_paid);
+  assert.ok(Math.abs(Number(sub.amount_paid) - 7191 / 5) < 5, sub.amount_paid);
   const now = (await sql("SELECT ends_at, doctor_seats FROM hospital_subscriptions WHERE subscription_id = $1", [sub.subscription_id]))[0];
   assert.equal(now.ends_at.getTime(), before.getTime());
   assert.equal(now.doctor_seats, 6);

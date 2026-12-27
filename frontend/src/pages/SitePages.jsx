@@ -2,7 +2,7 @@
 // Prices and what each plan includes come from the super admin's plans (/public-plans).
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { BedDouble, Boxes, Check, FlaskConical, Minus, Pill, ShieldCheck, Stethoscope, Users, Wallet } from "lucide-react";
+import { BedDouble, Boxes, Check, FlaskConical, MessageCircle, Minus, Pill, ShieldCheck, Stethoscope, Users, Wallet } from "lucide-react";
 import { api } from "../utils/api";
 import { extraCost } from "../components/SeatPicker";
 
@@ -98,13 +98,33 @@ function Pricing() {
         </article>
       </div>
 
-      <h3 className="lp-addons-title">Add-ons</h3>
-      <ul className="lp-grid lp-addons">
-        {clinic && [[1, "1 extra doctor"], [2, "2 extra doctors"], [3, "3 extra doctors"]].map(([n, label]) => (
-          <li key={n}><h3>{label}</h3><div className="lp-price">{addOn(n)}<span> a month</span></div><p>{n === 1 ? "Above what your plan includes." : `Cheaper together than ${n} single ones.`}</p></li>
-        ))}
-        <li><h3>WhatsApp message credits</h3><div className="lp-price">{rupees(3000)}<span> for 10,000 credits</span></div><p>For messages to patients. <a href={CONTACT}>Ask us to add them</a>.</p></li>
-      </ul>
+      <div className="lp-addons">
+        <header><h3>Add-ons</h3><p>Add only what you need, on top of any plan.</p></header>
+        {clinic && (
+          <article>
+            <h4><Stethoscope size={18} aria-hidden="true" />Extra doctors</h4>
+            <p>Above what your plan includes. Cheaper when you take more.</p>
+            <ul>
+              {[1, 2, 3].map((n) => {
+                const save = n * extraCost(Number(clinic.extra_doctor_price), 1) - extraCost(Number(clinic.extra_doctor_price), n);
+                return (
+                  <li key={n}>
+                    <span>{n} doctor{n > 1 ? "s" : ""}</span>
+                    <strong>{addOn(n)}<small> a month</small></strong>
+                    {save > 0 && <em>Save {rupees(save / (yearly ? 12 : 1))}</em>}
+                  </li>
+                );
+              })}
+            </ul>
+          </article>
+        )}
+        <article>
+          <h4><MessageCircle size={18} aria-hidden="true" />WhatsApp credits</h4>
+          <p>For messages to your patients, after your free credits.</p>
+          <ul><li><span>10,000 credits</span><strong>{rupees(3000)}</strong></li></ul>
+          <a className="hxp-lp-btn hxp-lp-btn--secondary" href={CONTACT}>Ask us to add them</a>
+        </article>
+      </div>
 
       {clinic && starter && (
         <details className="lp-compare">
