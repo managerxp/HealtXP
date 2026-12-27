@@ -849,3 +849,11 @@
 .lp-addons article a { margin-top: auto; align-self: flex-start; }
 @media (max-width: 860px) { .lp-addons { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 420px) { .lp-addons li { grid-template-columns: 1fr auto; } .lp-addons li em { grid-column: 2; } }
+.lp-addons article.lp-branches { grid-column: 1 / -1; }
+.lp-branches table { width: 100%; margin: 12px 0; border-collapse: collapse; text-align: left; }
+.lp-branches th, .lp-branches td { padding: 12px 8px 12px 0; border-top: 1px solid var(--border); font-size: 14px; }
+.lp-branches thead th { border-top: 0; color: var(--muted); font-size: 12px; }
+.lp-branches tbody th { font-weight: 400; }
+.lp-branches td strong { font-size: 20px; margin-right: 10px; }
+.lp-branches td em { display: inline-block; font-style: normal; font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #A6E89B; color: #161616; }
+@media (max-width: 420px) { .lp-branches td strong { display: block; font-size: 17px; margin: 0 0 4px; } .lp-branches td em { white-space: nowrap; font-size: 11px; padding: 2px 6px; } }

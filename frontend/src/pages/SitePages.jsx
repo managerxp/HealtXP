@@ -2,7 +2,7 @@
 // Prices and what each plan includes come from the super admin's plans (/public-plans).
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { BedDouble, Boxes, Check, FlaskConical, MessageCircle, Minus, Pill, ShieldCheck, Stethoscope, Users, Wallet } from "lucide-react";
+import { BedDouble, Boxes, Building2, Check, FlaskConical, MessageCircle, Minus, Pill, ShieldCheck, Stethoscope, Users, Wallet } from "lucide-react";
 import { api } from "../utils/api";
 import { extraCost } from "../components/SeatPicker";
 
@@ -48,6 +48,9 @@ const QUESTIONS = [
   ["We have more than one branch.", "You can switch between your clinics from one sign-in, see them side by side, and a doctor cannot be booked in two places at once."],
   ["Are the prices with GST?", "No. GST is added on top."],
 ];
+
+// extra branch, per year: [branches, clinic price, hospital price]. Listed only: added by hand, not billed by the software.
+const BRANCHES = [[1, 9999, 27999], [2, 18999, 52999], [3, 26999, 74999]];
 
 const rupees = (n) => `₹${Math.round(n).toLocaleString("en-IN")}`;
 
@@ -123,6 +126,25 @@ function Pricing() {
           <p>For messages to your patients, after your free credits.</p>
           <ul><li><span>10,000 credits</span><strong>{rupees(3000)}</strong></li></ul>
           <a className="hxp-lp-btn hxp-lp-btn--secondary" href={CONTACT}>Ask us to add them</a>
+        </article>
+        <article className="lp-branches">
+          <h4><Building2 size={18} aria-hidden="true" />Extra branches</h4>
+          <p>Run more than one location from one sign-in. Charged once a year.</p>
+          <table>
+            <thead><tr><th scope="col">Extra branches</th><th scope="col">Clinic, a year</th><th scope="col">Hospital, a year</th></tr></thead>
+            <tbody>
+              {BRANCHES.map(([n, ...prices]) => (
+                <tr key={n}>
+                  <th scope="row">{n} branch{n > 1 ? "es" : ""}</th>
+                  {prices.map((price, i) => {
+                    const save = n * BRANCHES[0][i + 1] - price;
+                    return <td key={i}><strong>{rupees(price)}</strong>{save > 0 && <em>Save {rupees(save)}</em>}</td>;
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <a className="hxp-lp-btn hxp-lp-btn--secondary" href={CONTACT}>Ask us to add a branch</a>
         </article>
       </div>
 
