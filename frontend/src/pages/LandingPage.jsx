@@ -1,6 +1,6 @@
 import ThemeToggle from "../components/ui/ThemeToggle";
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Navigate, useNavigate, Link } from "react-router-dom";
+import { Navigate, useNavigate, Link, NavLink } from "react-router-dom";
 import { Flex, Spinner, Text } from "@chakra-ui/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -32,7 +32,7 @@ import {
 import { useAuth } from "../context/AuthContext";
 import healthxpLogo from "../assets/logo/healthxp-mark-light.svg";
 import "./LandingPage.css";
-import { FeaturesContent, PricingContent } from "./SitePages";
+import { FeaturesContent, PricingContent, WhyContent, HowContent } from "./SitePages";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -469,6 +469,14 @@ const CARE_STEPS = [
   },
 ];
 
+const SITE_PAGES = [
+  ["/why", "Why HealthXP"],
+  ["/modules", "Modules"],
+  ["/how-it-works", "How it works"],
+  ["/features", "Features"],
+  ["/pricing", "Pricing"],
+];
+
 const LandingPage = ({ page = "home" }) => {
   const { isAuthenticated, user, loading } = useAuth();
   const navigate = useNavigate();
@@ -646,7 +654,7 @@ const LandingPage = ({ page = "home" }) => {
     }, pageRef);
 
     return () => ctx.revert();
-  }, [loading, isAuthenticated]);
+  }, [loading, isAuthenticated, page]);
 
   // Animate filtered directory cards smoothly when changing category
   useEffect(() => {
@@ -799,21 +807,9 @@ const LandingPage = ({ page = "home" }) => {
             </Link>
 
             <div className="hxp-lp-links">
-              <a href="/#highlights" className="hxp-lp-link">
-                Why HealthXP
-              </a>
-              <a href="/#modules" className="hxp-lp-link">
-                Modules
-              </a>
-              <a href="/#workflow" className="hxp-lp-link">
-                How it works
-              </a>
-              <Link to="/features" className="hxp-lp-link">
-                Features
-              </Link>
-              <Link to="/pricing" className="hxp-lp-link">
-                Pricing
-              </Link>
+              {SITE_PAGES.map(([to, label]) => (
+                <NavLink key={to} to={to} className="hxp-lp-link">{label}</NavLink>
+              ))}
             </div>
 
             <div className="hxp-lp-nav-actions">
@@ -841,6 +837,8 @@ const LandingPage = ({ page = "home" }) => {
       <main id="top" className="hxp-lp-wrap">
         {page === "features" && <FeaturesContent />}
         {page === "pricing" && <PricingContent />}
+        {page === "why" && <WhyContent />}
+        {page === "how" && <HowContent />}
         {page === "home" && <>
         {/* Hero Showcase */}
         <section className="hxp-lp-hero">
@@ -1021,7 +1019,10 @@ const LandingPage = ({ page = "home" }) => {
           </div>
         </section>
 
+        </>}
+
         {/* What Makes HealthXP Special */}
+        {(page === "home" || page === "why") && (
         <section id="highlights" className="hxp-lp-section">
           <div className="hxp-lp-section-panel">
             <div className="hxp-lp-section-head">
@@ -1104,8 +1105,10 @@ const LandingPage = ({ page = "home" }) => {
             </div>
           </div>
         </section>
+        )}
 
         {/* Deep-Dive Interactive Module Spotlight + Directory */}
+        {(page === "home" || page === "modules") && (
         <section id="modules" className="hxp-lp-section">
           <div className="hxp-lp-section-panel">
             <div className="hxp-lp-section-head">
@@ -1415,8 +1418,10 @@ const LandingPage = ({ page = "home" }) => {
             </div>
           </div>
         </section>
+        )}
 
         {/* End-to-End Hospital Lifecycle */}
+        {(page === "home" || page === "how") && (
         <section id="workflow" className="hxp-lp-section">
           <div className="hxp-lp-section-panel">
             <div className="hxp-lp-section-head">
@@ -1476,7 +1481,9 @@ const LandingPage = ({ page = "home" }) => {
             </div>
           </div>
         </section>
+        )}
 
+        {page === "home" && <>
         {/* ManagerXP Private Limited + Try Now / Sign In CTA */}
         <section id="trial" className="hxp-lp-section">
           <div className="hxp-lp-cta-banner">
@@ -1645,11 +1652,7 @@ const LandingPage = ({ page = "home" }) => {
           </div>
 
           <nav className="hxp-lp-footer-links" aria-label="Footer">
-            <a href="/#highlights">Why HealthXP</a>
-            <a href="/#modules">Modules</a>
-            <a href="/#workflow">How it works</a>
-            <Link to="/features">Features</Link>
-            <Link to="/pricing">Pricing</Link>
+            {SITE_PAGES.map(([to, label]) => <Link key={to} to={to}>{label}</Link>)}
             <a href="/privacy">Privacy notice</a>
           </nav>
 
