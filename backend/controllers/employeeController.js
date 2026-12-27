@@ -796,6 +796,7 @@ export const getDoctors = async (req, res) => {
       WHERE e.hospital_id = $1
         AND (LOWER(e.designation) LIKE '%doctor%' 
            OR LOWER(e.designation) LIKE '%dr%'
+           OR LOWER(e.designation) LIKE '%dentist%'
            OR LOWER(e.role) LIKE '%doctor%')
         AND LOWER(e.role) NOT LIKE '%nurse%'
       ORDER BY e.first_name, e.last_name;

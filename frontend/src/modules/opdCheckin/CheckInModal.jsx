@@ -250,6 +250,11 @@ const CheckInModal = ({
     );
   }, [doctors, departmentName]);
 
+  // a clinic with one doctor should not have to pick them every time
+  useEffect(() => {
+    if (isOpen && !employeeId && doctors.length === 1) handleDoctorSelect(String(doctors[0].employee_id));
+  }, [isOpen, employeeId, doctors, consultationPrices]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const handleDepartmentChange = (dept) => {
     setDepartmentName(dept);
     // Keep doctor if still belongs to this department, otherwise reset
@@ -486,6 +491,11 @@ const CheckInModal = ({
                       </option>
                     ))}
                   </Select>
+                  {doctors.length === 0 && (
+                    <Text fontSize="13px" mt="6px">
+                      No doctor to choose yet. <a href="/add-employee/basic" style={{ textDecoration: "underline", fontWeight: 600 }}>Add a doctor</a>
+                    </Text>
+                  )}
                 </FormControl>
 
                 <FormControl>

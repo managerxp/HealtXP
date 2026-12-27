@@ -44,7 +44,7 @@ export function RecordModal({ item, def, onClose, onSaved, onPrint }) {
     try {
       const last = (await api.get("/dental/last-record", { params: { procedure: item.procedure, not: item.item_id } })).data.data;
       if (!last) return setE(`No earlier ${item.procedure.toLowerCase()} record to copy yet.`);
-      setE(""); setF((now) => ({ ...now, ...Object.fromEntries(USUAL.filter((k) => last[k] && !now[k]).map((k) => [k, last[k]])) }));
+      setE(USUAL.some((k) => last[k]) ? "" : "The last record has no usual details to copy yet."); setF((now) => ({ ...now, ...Object.fromEntries(USUAL.filter((k) => last[k] && !now[k]).map((k) => [k, last[k]])) }));
     } catch (x) { setE(msg(x, "Could not copy")); }
   };
   const canal = (i, k, v) => setF({ ...f, canals: f.canals.map((c, n) => (n === i ? { ...c, [k]: v } : c)) });

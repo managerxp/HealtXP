@@ -18,6 +18,7 @@ import { Check, Search } from "lucide-react";
 
 const PendingCheckInsTab = ({
   pendingCheckIns,
+  loading,
   onCheckIn,
   activeVisits = [],
 }) => {
@@ -219,10 +220,10 @@ const PendingCheckInsTab = ({
           px="20px"
         >
           <Text fontSize="14px" fontWeight="700" color="#161616">
-            No pending patients found
+            {loading ? "Loading patients…" : "No pending patients found"}
           </Text>
           <Text fontSize="14px" color="var(--hx-muted)" mt="4px">
-            {searchQuery
+            {loading ? "" : searchQuery
               ? "No patients match your search criteria."
               : "All registered patients without active visits have been checked in."}
           </Text>

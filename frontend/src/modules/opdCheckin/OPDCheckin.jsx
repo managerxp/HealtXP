@@ -41,7 +41,7 @@ const PatientCheckInPage = () => {
   const [departments, setDepartments] = useState([]);
   const [doctors, setDoctors] = useState([]);
   const [consultationPrices, setConsultationPrices] = useState({});
-  const [, setLoading] = useState(true);
+  const [loading, setLoading] = useState(true);
   const [checkInLoading, setCheckInLoading] = useState(true);
   const [selectedPatient, setSelectedPatient] = useState(null);
   const [checkInNotes, setCheckInNotes] = useState("");
@@ -821,6 +821,7 @@ const PatientCheckInPage = () => {
             <TabPanel p={0}>
               <PendingCheckInsTab
                 pendingCheckIns={pendingCheckIns}
+                loading={loading}
                 onCheckIn={handleCheckIn}
                 activeVisits={activeVisits}
               />

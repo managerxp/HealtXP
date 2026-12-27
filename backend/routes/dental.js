@@ -214,7 +214,10 @@ router.get("/day", wrap(async (req, res) => {
     FROM appointments a JOIN patients p ON p.patient_id = a.patient_id JOIN employees e ON e.employee_id = a.emp_id LEFT JOIN doctor_slots s ON s.slot_id = a.slot_id
     WHERE a.hospital_id = $1 AND a.appointment_date = $2 AND a.status NOT IN ('cancelled', 'rescheduled') ORDER BY s.slot_start_time NULLS LAST, a.appointment_id`, [h(req), day])).rows;
   const closed = (await pool.query("SELECT name FROM holidays WHERE hospital_id = $1 AND holiday_date = $2 AND is_mandatory_coverage IS NOT TRUE", [h(req), day])).rows[0]?.name || null;
-  res.json({ success: true, data: { date: day, chairs, appointments, closed } });
+  // patients who walked in and were checked in at the desk have no booking, so they are listed separately
+  const walkins = (await pool.query(`SELECT DISTINCT p.patient_id, p.first_name, p.last_name FROM check_ins c JOIN patients p ON p.patient_id = c.patient_id
+    WHERE p.hospital_id = $1 AND c.check_in_time::date = $2 ORDER BY p.first_name, p.last_name`, [h(req), day])).rows;
+  res.json({ success: true, data: { date: day, chairs, appointments, walkins, closed } });
 }));
 router.put("/appointments/:id/chair", wrap(async (req, res) => {
   const chair = Number(req.body?.chair_id) || null, c = await pool.connect();

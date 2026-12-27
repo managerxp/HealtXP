@@ -175,3 +175,9 @@ test("DN-11 quick entry: remembered price, price change, removing a mistake, las
   assert.equal((await call("GET", "/last-record?procedure=Crown")).data.data.material, "Zirconia");
   assert.equal((await call("GET", "/last-record?procedure=Crown", undefined, B.token)).data.data, null);
 });
+
+test("DN-12 a checked-in walk-in is on today's list", async () => {
+  await sql("INSERT INTO check_ins (patient_id) VALUES ($1)", [A.patient]);
+  const day = (await sql("SELECT CURRENT_DATE::text d")).rows[0].d;
+  assert.ok((await call("GET", `/day?date=${day}`)).data.data.walkins.some((w) => w.patient_id === A.patient));
+});
