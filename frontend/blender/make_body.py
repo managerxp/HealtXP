@@ -1,67 +1,13 @@
 # Builds the see-through body and its organs for the patient's report page: src/assets/models/body.glb.
 # Run:  blender --background --python blender/make_body.py      (from the frontend folder)
 # Stylised, not anatomically exact. App coordinates: x right of the screen (the patient's left), y up, z to the viewer.
-import bpy, bmesh, math, os
-from mathutils import Vector, noise
+import bpy, math, os, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from shapes import ball, tube, make
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "src", "assets", "models", "body.glb")
-
-
-def v(p):
-    return Vector((p[0], -p[2], p[1]))
-
-
-def icosphere():
-    bm = bmesh.new()
-    bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1)
-    bm.verts.ensure_lookup_table()
-    out = [v_.co.copy() for v_ in bm.verts], [[v_.index for v_ in f.verts] for f in bm.faces]
-    bm.free()
-    return out
-
-
-SPHERE = icosphere()
-
-
-def ball(parts, centre, radius, squash=(1, 1, 1)):
-    # plain lists: adding thousands of spheres one by one to a bmesh is far too slow
-    verts, faces = parts
-    start, at = len(verts), v(centre)
-    verts.extend(Vector((p.x * squash[0], p.y * squash[2], p.z * squash[1])) * radius + at for p in SPHERE[0])
-    faces.extend([start + i for i in f] for f in SPHERE[1])
-
-
-def tube(bm, points, squash=(1, 1, 1), step=0.45):
-    """A soft limb or vessel: overlapping balls along (x, y, z, radius) points; the remesh joins them."""
-    for a, b in zip(points, points[1:]):
-        length = math.dist(a[:3], b[:3])
-        count = max(2, int(length / (step * min(a[3], b[3]))) + 1)
-        for i in range(count + 1):
-            t = i / count
-            ball(bm, [a[k] + (b[k] - a[k]) * t for k in range(3)], a[3] + (b[3] - a[3]) * t, squash)
-
-
-def make(name, build, voxel=0.04, smooth=6, keep=0.3, bumps=0.0, bump_size=6.0):
-    parts = ([], [])
-    build(parts)
-    mesh = bpy.data.meshes.new(name)
-    mesh.from_pydata(parts[0], [], parts[1])
-    obj = bpy.data.objects.new(name, mesh)
-    bpy.context.collection.objects.link(obj)
-    bpy.context.view_layer.objects.active = obj
-    for kind, settings in (("REMESH", dict(mode="VOXEL", voxel_size=voxel)), ("SMOOTH", dict(factor=0.6, iterations=smooth)), ("DECIMATE", dict(ratio=keep))):
-        mod = obj.modifiers.new(kind, kind)
-        for key, value in settings.items():
-            setattr(mod, key, value)
-        bpy.ops.object.modifier_apply(modifier=mod.name)
-    if bumps:
-        obj.data.update()
-        normals = [n.vector.copy() for n in obj.data.vertex_normals]
-        for vert, n in zip(obj.data.vertices, normals):
-            vert.co += n * bumps * noise.noise(vert.co * bump_size)
-    for poly in obj.data.polygons:
-        poly.use_smooth = True
 
 
 def body(bm):

@@ -1,8 +1,10 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Box, Button, Heading, HStack, Input, Select, Textarea, FormControl, FormLabel, Table, Thead, Tbody, Tr, Th, Td, Badge, Text, Alert, AlertIcon, SimpleGrid, VStack, Checkbox,
   Modal, ModalOverlay, ModalContent, ModalHeader, ModalBody, ModalFooter, ModalCloseButton, useDisclosure, useToast } from "@chakra-ui/react";
 import { api } from "../utils/api";
+
+const Pregnancy3D = lazy(() => import("../components/Pregnancy3D")); // the 3D code loads only when it is opened
 
 const KIND = { visit: "Antenatal visit", scan: "Scan", vaccine: "Vaccine", delivery: "Delivery", postnatal: "Postnatal check" };
 const day = (d) => new Date(d + "T00:00").toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
@@ -32,7 +34,7 @@ const num = (label, v, set, step) => <FormControl key={label}><FormLabel fontSiz
 
 function Patient({ id }) {
   const [d, setD] = useState(null), [forms, setForms] = useState(null), [err, setErr] = useState(""), [kind, setKind] = useState("visit"), [f, setF] = useState({}), [formErr, setFormErr] = useState("");
-  const add = useDisclosure(), toast = useToast(), nav = useNavigate();
+  const add = useDisclosure(), show = useDisclosure(), toast = useToast(), nav = useNavigate();
   const load = useCallback((pregnancy) => api.get(`/ob/patient/${id}`, { params: pregnancy ? { pregnancy } : {} }).then((r) => setD(r.data)).catch((e) => setErr(e.response?.data?.message || "Could not load this patient.")), [id]);
   useEffect(() => { load(); api.get("/ob/forms").then((r) => setForms(r.data)).catch(() => {}); }, [load]);
   const open = (k) => {
@@ -61,7 +63,7 @@ function Patient({ id }) {
   return (
     <Box p={6}>
       <HStack justify="space-between" mb={3} flexWrap="wrap"><Box><Button size="xs" variant="link" onClick={() => nav("/pregnancy")}>Back to search</Button><Heading size="md">{p.first_name} {p.last_name}</Heading><Text fontSize="sm" color="gray.600">{p.umr_no} {p.age ? `· ${p.age} yrs` : ""}</Text></Box>
-        <HStack flexWrap="wrap">{active ? [["visit", "Visit"], ["scan", "Scan"], ["vaccine", "Vaccine"], ["delivery", "Delivery"]].map(([k, l]) => <Button key={k} size="sm" colorScheme="blue" variant={k === "visit" ? "solid" : "outline"} onClick={() => open(k)}>+ {l}</Button>) : c ? <Button size="sm" colorScheme="blue" variant="outline" onClick={() => open("postnatal")} isDisabled={c.status !== "delivered"}>+ Postnatal check</Button> : null}
+        <HStack flexWrap="wrap"><Button size="sm" colorScheme="teal" variant="outline" onClick={show.onOpen}>Show baby in 3D</Button>{active ? [["visit", "Visit"], ["scan", "Scan"], ["vaccine", "Vaccine"], ["delivery", "Delivery"]].map(([k, l]) => <Button key={k} size="sm" colorScheme="blue" variant={k === "visit" ? "solid" : "outline"} onClick={() => open(k)}>+ {l}</Button>) : c ? <Button size="sm" colorScheme="blue" variant="outline" onClick={() => open("postnatal")} isDisabled={c.status !== "delivered"}>+ Postnatal check</Button> : null}
           {!active && <Button size="sm" colorScheme="blue" onClick={() => open("preg")}>+ New pregnancy</Button>}</HStack></HStack>
       {!c && <Alert status="info" borderRadius="md"><AlertIcon />No pregnancy recorded for this patient yet. Use “New pregnancy”.</Alert>}
       {pregnancies.length > 1 && <Select size="sm" maxW="320px" mb={3} value={c.pregnancy_id} onChange={(e) => load(Number(e.target.value))}>{pregnancies.map((g) => <option key={g.pregnancy_id} value={g.pregnancy_id}>Last period {day(g.lmp)} ({g.status})</option>)}</Select>}
@@ -80,6 +82,8 @@ function Patient({ id }) {
             {!records.length && <Tr><Td colSpan={5}><Text color="gray.500">Nothing recorded yet.</Text></Td></Tr>}</Tbody></Table></Box></>}
       <Text fontSize="xs" color="gray.500" mt={2}>Due date uses the last period plus 280 days (a 28-day cycle): an early scan date is more accurate and can be entered instead. Warnings are prompts for the doctor, not diagnoses.</Text>
 
+      <Modal isOpen={show.isOpen} onClose={show.onClose} size="2xl" scrollBehavior="inside"><ModalOverlay /><ModalContent><ModalHeader>The baby, week by week</ModalHeader><ModalCloseButton />
+        <ModalBody pb={5}>{show.isOpen && <Suspense fallback={<Text>Loading the 3D view…</Text>}><Pregnancy3D start={active ? s.ga.weeks : undefined} /></Suspense>}</ModalBody></ModalContent></Modal>
       <Modal isOpen={add.isOpen} onClose={add.onClose} size="lg" scrollBehavior="inside"><ModalOverlay /><ModalContent><ModalHeader>{kind === "preg" ? "New pregnancy" : KIND[kind]}</ModalHeader><ModalCloseButton />
         <ModalBody>{f.details && <VStack align="stretch" spacing={3}>
           {formErr && <Alert status="error" borderRadius="md"><AlertIcon />{formErr}</Alert>}

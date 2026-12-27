@@ -1,8 +1,11 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Box, Button, Heading, HStack, Input, Select, Textarea, FormControl, FormLabel, Table, Thead, Tbody, Tr, Th, Td, Badge, Text, Alert, AlertIcon, SimpleGrid, VStack, Image,
   Modal, ModalOverlay, ModalContent, ModalHeader, ModalBody, ModalFooter, ModalCloseButton, useDisclosure, useToast } from "@chakra-ui/react";
 import { api } from "../utils/api";
+import { eyeCondition } from "../utils/explain";
+
+const Eye3D = lazy(() => import("../components/Eye3D")); // the 3D code loads only when it is opened
 
 const KIND = { acuity: "Vision and pressure", slitlamp: "Slit lamp and fundus", iol: "IOL calculation", plan: "Surgery plan", followup: "Follow-up" };
 const label = (k) => k.replaceAll("_", " ").replace(/^./, (c) => c.toUpperCase());
@@ -39,7 +42,7 @@ function Thumb({ img, onDelete }) {
 
 function Patient({ id }) {
   const [d, setD] = useState(null), [forms, setForms] = useState(null), [err, setErr] = useState(""), [kind, setKind] = useState("acuity"), [f, setF] = useState({}), [formErr, setFormErr] = useState(""), [file, setFile] = useState(null), [calc, setCalc] = useState(null);
-  const add = useDisclosure(), toast = useToast(), nav = useNavigate();
+  const add = useDisclosure(), show = useDisclosure(), toast = useToast(), nav = useNavigate();
   const load = useCallback(() => api.get(`/eye/patient/${id}`).then((r) => setD(r.data)).catch((e) => setErr(e.response?.data?.message || "Could not load this patient.")), [id]);
   useEffect(() => { load(); api.get("/eye/forms").then((r) => setForms(r.data)).catch(() => {}); }, [load]);
   const open = (k) => {
@@ -73,7 +76,7 @@ function Patient({ id }) {
   return (
     <Box p={6}>
       <HStack justify="space-between" mb={3} flexWrap="wrap"><Box><Button size="xs" variant="link" onClick={() => nav("/eye")}>Back to search</Button><Heading size="md">{p.first_name} {p.last_name}</Heading><Text fontSize="sm" color="gray.600">{p.umr_no} · {p.age ? `${p.age} yrs` : ""} {p.gender || ""}</Text></Box>
-        <HStack flexWrap="wrap">{[...Object.entries(KIND), ["image", "Eye image"]].map(([k, l]) => <Button key={k} size="sm" colorScheme="blue" variant={k === "acuity" ? "solid" : "outline"} onClick={() => open(k)}>+ {l}</Button>)}</HStack></HStack>
+        <HStack flexWrap="wrap"><Button size="sm" colorScheme="teal" variant="outline" onClick={show.onOpen}>Show eye in 3D</Button>{[...Object.entries(KIND), ["image", "Eye image"]].map(([k, l]) => <Button key={k} size="sm" colorScheme="blue" variant={k === "acuity" ? "solid" : "outline"} onClick={() => open(k)}>+ {l}</Button>)}</HStack></HStack>
       {s.flags.map((x) => <Alert key={x} status="warning" borderRadius="md" mb={2}><AlertIcon />{x}</Alert>)}
 
       <SimpleGrid columns={{ base: 1, md: 4 }} spacing={3} my={3}>
@@ -92,6 +95,8 @@ function Patient({ id }) {
           {!records.length && <Tr><Td colSpan={5}><Text color="gray.500">Nothing recorded yet.</Text></Td></Tr>}</Tbody></Table></Box>
       <Text fontSize="xs" color="gray.500" mt={2}>Flags are prompts for the doctor, not diagnoses. The lens calculator uses the SRK II formula: confirm every lens power against the biometer's own report before surgery.</Text>
 
+      <Modal isOpen={show.isOpen} onClose={show.onClose} size="2xl" scrollBehavior="inside"><ModalOverlay /><ModalContent><ModalHeader>Explain to the patient</ModalHeader><ModalCloseButton />
+        <ModalBody pb={5}>{show.isOpen && <Suspense fallback={<Text>Loading the 3D view…</Text>}><Eye3D start={eyeCondition(d.records)} /></Suspense>}</ModalBody></ModalContent></Modal>
       <Modal isOpen={add.isOpen} onClose={add.onClose} size="xl" scrollBehavior="inside"><ModalOverlay /><ModalContent><ModalHeader>{kind === "image" ? "Eye image" : KIND[kind]}</ModalHeader><ModalCloseButton />
         <ModalBody>{f.details && <VStack align="stretch" spacing={3}>
           {formErr && <Alert status="error" borderRadius="md"><AlertIcon />{formErr}</Alert>}

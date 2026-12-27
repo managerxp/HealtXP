@@ -1,0 +1,10 @@
+.ex-stage { height: min(440px, 52vh); border-radius: 12px; overflow: hidden; touch-action: pan-y; background: radial-gradient(120% 100% at 50% 20%, #2b4a57 0%, #101b21 72%); }
+.ex-stage canvas { display: block; }
+.ex-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.ex-chips button { padding: 6px 13px; border-radius: 999px; border: 1px solid #0f766e; background: transparent; font-size: 13.5px; cursor: pointer; }
+.ex-chips button[aria-pressed="true"] { background: #0f766e; color: #fff; }
+.ex-slider { display: block; margin-top: 12px; font-weight: 700; }
+.ex-slider input { display: block; width: 100%; accent-color: #0f766e; }
+.ex-text { margin-top: 10px; min-height: 68px; }
+.ex-text p { margin: 2px 0 0; font-size: 14.5px; }
+.ex-note { font-size: 12px; opacity: 0.65; margin-top: 4px; }
