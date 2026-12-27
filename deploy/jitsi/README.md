@@ -4,21 +4,30 @@ HealthXP works without this: it uses the free public `meet.jit.si`, where the do
 
 ## What you need
 
-- A **separate** Ubuntu server, not the HealthXP one (both need ports 80 and 443). 4 GB memory for small meetings, 8 GB recommended; dedicated CPU is better than shared.
-- A web address for it, such as `meet.managerxp.com`, with a DNS "A" record pointing to the server's IP.
-- Open ports: **80/tcp, 443/tcp, 10000/udp** (also in the hosting provider's firewall). Without 10000/udp calls connect but have no picture or sound.
+- An Ubuntu server with 8 GB memory. It can be the HealthXP server: the script sees nginx and runs Jitsi behind it, leaving HealthXP as it is. **Back up first** (`sudo /opt/healthxp/deploy/backup.sh`).
+- A web address for video, such as `meet.managerxp.com`, with a DNS "A" record pointing to the server's IP.
+- Open ports **80/tcp, 443/tcp and 10000/udp**, also in the hosting provider's firewall. Without 10000/udp calls connect but may have no picture or sound.
+
+Docker is used, not Podman: Jitsi's official setup is written for Docker.
 
 ## Install
 
-On the new server:
-
 ```bash
 sudo apt update && sudo apt install -y docker.io docker-compose-v2 wget unzip openssl
+# only if the server already runs nginx:
+sudo apt install -y certbot python3-certbot-nginx
 # copy this folder (deploy/jitsi) to the server, then inside it:
 sudo bash setup.sh meet.managerxp.com you@example.com
 ```
 
 If the server's network card has a private address (common on AWS, Azure and Google Cloud), add the public IP as a third word.
+
+## Tuned for 8 GB
+
+- Video is limited to 480p and memory is capped (2 GB video bridge, 1 GB call organiser).
+- A call between two people goes directly between them where their networks allow it, so the server does little.
+- Recording is not installed, and logs are limited to 30 MB per part.
+- For sharper video, change `RESOLUTION` and `RESOLUTION_WIDTH` in `setup.sh` to 720 and 1280, then run it again.
 
 ## Add, remove and list doctor logins
 
