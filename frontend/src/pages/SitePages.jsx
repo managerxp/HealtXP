@@ -86,15 +86,14 @@ function Pricing() {
       </div>
       <div className="lp-plans">
         {card({ name: "Clinic", who: `For small clinics up to ${clinic?.included_doctors ?? 5} doctors`, p: clinic,
-          list: ["OPD management", "Pharmacy management", "Appointment scheduling", "Patient portal", "WhatsApp reminders", "Basic reporting", "Email support"] })}
+          list: ["OPD management", "Pharmacy management", "Appointment scheduling", "Patient portal", "WhatsApp reminders", "Basic reporting", "Email support", "1,000 free WhatsApp credits"] })}
         {card({ name: "Hospital", who: `For hospitals up to ${starter?.included_doctors ?? 40} doctors`, p: starter, main: true,
-          list: ["Everything in Clinic", "IPD management", "Laboratory module", "Radiology module", "NABH audit trails", "TPA and insurance billing", "HR and payroll", "Asset management", "Advanced analytics", "Priority support"] })}
+          list: ["Everything in Clinic", "IPD management", "Laboratory module", "Radiology module", "NABH audit trails", "TPA and insurance billing", "HR and payroll", "Asset management", "Advanced analytics", "Priority support", "2,500 free WhatsApp credits"] })}
         <article className="lp-plan">
           <h3>Enterprise</h3>
           <p>For large hospitals with 50 or more doctors</p>
           <div className="lp-price">Custom</div>
-          <p className="lp-small">Priced for your hospital</p>
-          <ul>{["Everything in Hospital", "NABH audit trails", "Custom modules", "Dedicated account manager", "SLA guarantee", "On-premise option", "Custom integrations", "24/7 phone support", "Staff training programme"].map(tick)}</ul>
+          <ul>{["Everything in Hospital", "NABH audit trails", "Custom modules", "Dedicated account manager", "SLA guarantee", "On-premise option", "Custom integrations", "24/7 phone support", "Staff training programme", "2,500 free WhatsApp credits"].map(tick)}</ul>
           <a className="hxp-lp-btn hxp-lp-btn--secondary" href={CONTACT}>Contact sales</a>
         </article>
       </div>

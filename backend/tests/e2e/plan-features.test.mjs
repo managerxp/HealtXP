@@ -16,7 +16,7 @@ test("PF-01 the website's prices need no login and give a clinic fewer parts tha
   const r = await api("GET", "/api/public-plans");
   assert.equal(r.status, 200, JSON.stringify(r.data));
   const by = Object.fromEntries(r.data.plans.map((p) => [p.plan_code, p]));
-  assert.deepEqual([by.CLINIC_M.price, by.HOSP_STARTER_M.price, by.HOSP_GROWTH_Y], [3999, 11999, undefined]);
+  assert.deepEqual([by.CLINIC_M.price, by.HOSP_STARTER_M.price, by.HOSP_GROWTH_Y], [3999, 12999, undefined]);
   assert.ok(by.CLINIC_M.excluded_features.includes("ipd"));
   assert.deepEqual(by.HOSP_STARTER_M.excluded_features, []);
   assert.ok(r.data.features.some((f) => f.key === "lab"));

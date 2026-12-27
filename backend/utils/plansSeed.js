@@ -61,8 +61,8 @@ export const seedFreeTrialPlanIfEmpty = async (db = pool) => {
 const DOCTOR_PLANS = [
   ["CLINIC_M", "Clinic, monthly", "clinic", 30, 3999, 5, 1500, "Up to 5 doctors, 3,999 a month"],
   ["CLINIC_Y", "Clinic, yearly", "clinic", 365, 35988, 5, 13500, "Up to 5 doctors, 2,999 a month, paid yearly"],
-  ["HOSP_STARTER_M", "Hospital, monthly", "hospital", 30, 11999, 40, 1500, "Up to 40 doctors, 11,999 a month"],
-  ["HOSP_STARTER_Y", "Hospital, yearly", "hospital", 365, 115188, 40, 14400, "Up to 40 doctors, 9,599 a month, paid yearly"],
+  ["HOSP_STARTER_M", "Hospital, monthly", "hospital", 30, 12999, 40, 1500, "Up to 40 doctors, 12,999 a month"],
+  ["HOSP_STARTER_Y", "Hospital, yearly", "hospital", 365, 131988, 40, 13500, "Up to 40 doctors, 10,999 a month, paid yearly"],
 ];
 // the first price list: a plan still exactly as it was seeded moves to the new one, an edited plan is left alone
 const OLD_PLANS = { CLINIC_M: [3999, 1], CLINIC_Y: [35988, 1], HOSP_STARTER_M: [10000, 3], HOSP_STARTER_Y: [96000, 3], HOSP_GROWTH_M: [15000, 6], HOSP_GROWTH_Y: [144000, 6] };
