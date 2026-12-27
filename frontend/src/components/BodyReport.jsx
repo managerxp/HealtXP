@@ -8,17 +8,11 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import modelUrl from "../assets/models/body.glb?url";
 import { bodyReport, outside, STATUS } from "../utils/bodyReport";
+import { glass } from "./stage3d";
 import "./BodyReport.css";
 
 const COLOURS = { heart: "#c0392b", vessels: "#b3322c", lungL: "#e59aa4", lungR: "#e59aa4", windpipe: "#c9d6dc", liver: "#8e3b2e", stomach: "#d98880",
   pancreas: "#e0b15e", kidneyL: "#a8453a", kidneyR: "#a8453a", gut: "#d99a86", bladder: "#d8c27a", thyroid: "#b5524a" };
-
-// a glass body: clear where you look straight through it, bright at the edges
-const glass = () => new THREE.ShaderMaterial({
-  transparent: true, depthWrite: false, uniforms: { colour: { value: new THREE.Color("#7fd6e8") } },
-  vertexShader: "varying vec3 n, e; void main(){ vec4 p = modelViewMatrix * vec4(position,1.0); n = normalize(normalMatrix * normal); e = -p.xyz; gl_Position = projectionMatrix * p; }",
-  fragmentShader: "uniform vec3 colour; varying vec3 n, e; void main(){ float edge = pow(1.0 - abs(dot(normalize(n), normalize(e))), 2.2); gl_FragColor = vec4(colour, 0.04 + edge * 0.55); }",
-});
 
 function Body3D({ flagged, chosen, onPick }) {
   const host = useRef(null), scene = useRef(null), pick = useRef(onPick), [failed, setFailed] = useState(false), [ready, setReady] = useState(false);

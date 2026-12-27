@@ -33,3 +33,26 @@ export const STAGES = [
   [37, "w34", "Full term", "about 48 to 52 cm", "The baby is ready to be born. Labour usually starts between 37 and 42 weeks."],
 ];
 export const babyStage = (week) => [...STAGES].reverse().find((s) => week >= s[0]) || STAGES[0];
+
+export const SUGAR = {
+  sugar: ["How sugar builds up", "Sugar from food travels in the blood. Insulin, made by the pancreas, moves it into the body's cells. In diabetes there is too little insulin, or it does not work well, so sugar stays in the blood."],
+  eyes: ["Eyes", "High sugar damages the tiny blood vessels at the back of the eye. It may cause no symptoms at first, so a yearly eye check matters."],
+  heart: ["Heart and blood vessels", "It damages the larger vessels too, which raises the chance of a heart attack."],
+  brain: ["Brain", "Damaged vessels also raise the chance of a stroke."],
+  kidneys: ["Kidneys", "The kidneys' fine filters are slowly harmed. Urine and blood tests find this early."],
+  feet: ["Nerves and feet", "Feeling in the feet can fade, and blood flow can drop. A small cut may go unnoticed and heal slowly, so look at your feet every day."],
+};
+
+export const IVF = [
+  ["Growing the eggs", "Injections for about 8 to 14 days help several egg sacs grow in the ovaries at once. Scans and blood tests follow their size."],
+  ["Collecting the eggs", "Under sedation, a fine needle guided by ultrasound goes through the vagina and draws the eggs out of the sacs."],
+  ["Fertilisation", "In the lab, the eggs are joined with sperm. Sometimes one sperm is placed directly inside each egg."],
+  ["The embryo grows", "The embryo is kept in an incubator and divides: one cell, then about eight by day 3, then a blastocyst by day 5."],
+  ["Embryo transfer", "A thin soft tube places the embryo into the womb. It usually feels like a smear test. Other good embryos can be frozen."],
+  ["The pregnancy test", "About two weeks later a blood test shows whether the embryo has settled into the womb. Not every transfer leads to pregnancy."],
+];
+// where this cycle has reached, from its record
+export function ivfStep(cycle) {
+  const has = (kind) => cycle?.events?.some((e) => e.kind === kind);
+  return has("outcome") ? 5 : has("transfer") ? 4 : cycle?.embryos?.length ? 3 : has("retrieval") ? 2 : 0;
+}

@@ -1,7 +1,10 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { Box, Button, Heading, HStack, Input, Select, Table, Thead, Tbody, Tr, Th, Td, Badge, Text, Alert, AlertIcon, VStack, FormControl, FormLabel, Tabs, TabList, Tab, SimpleGrid, Checkbox,
   Modal, ModalOverlay, ModalContent, ModalHeader, ModalBody, ModalFooter, ModalCloseButton, useDisclosure, useToast } from "@chakra-ui/react";
 import { api } from "../utils/api";
+import { ivfStep } from "../utils/explain";
+
+const Ivf3D = lazy(() => import("../components/Ivf3D")); // the 3D code loads only when it is opened
 
 const err = (e, f) => e.response?.data?.message || f;
 const day = (d) => (d ? new Date(d).toLocaleDateString("en-IN", { day: "2-digit", month: "short" }) : "");
@@ -10,7 +13,7 @@ const loc = (e) => (e.tank ? `${e.tank} / ${e.canister} / ${e.straw} / ${e.posit
 
 // IVF: cycles per patient, stimulation monitoring, retrieval, embryos, cryobank with a two-person check, transfer and outcome.
 export default function IvfCare() {
-  const toast = useToast(), box = useDisclosure();
+  const toast = useToast(), box = useDisclosure(), show = useDisclosure();
   const [tab, setTab] = useState(0), [q, setQ] = useState(""), [pts, setPts] = useState([]), [pat, setPat] = useState(null), [cycles, setCycles] = useState([]), [open, setOpen] = useState(null), [d, setD] = useState(null);
   const [bank, setBank] = useState([]), [wit, setWit] = useState([]), [types, setTypes] = useState([]), [mode, setMode] = useState(""), [f, setF] = useState({}), [e, setE] = useState("");
   useEffect(() => { api.get("/ivf/options").then((r) => setTypes(r.data.cycleTypes)).catch(() => {}); api.get("/ivf/witnesses").then((r) => setWit(r.data.data)).catch(() => {}); }, []);
@@ -38,7 +41,7 @@ export default function IvfCare() {
   const TITLE = { cycle: "Start a cycle", monitor: "Stimulation visit", retrieval: "Egg retrieval", outcome: "Pregnancy test", embryo: "Add an embryo", freeze: "Freeze embryo", thaw: "Thaw embryo", discard: "Discard embryo", transfer: "Embryo transfer" };
   const ready = d ? [...d.embryos.filter((x) => x.status === "culture" || x.status === "thawed"), ...[]] : [];
   return (
-    <Box p={6}><Heading size="md" mb={1}>IVF and fertility</Heading>
+    <Box p={6}><HStack justify="space-between" flexWrap="wrap"><Heading size="md" mb={1}>IVF and fertility</Heading><Button size="sm" colorScheme="teal" variant="outline" onClick={show.onOpen}>Show the journey in 3D</Button></HStack>
       <Text color="gray.600" fontSize="sm" mb={3}>Cycles, stimulation scans, eggs and embryos, the freezer bank, and a two-person check for every freeze, thaw, discard and transfer.</Text>
       <Tabs index={tab} onChange={setTab} size="sm" mb={3}><TabList><Tab>Patient cycles</Tab><Tab>Cryobank {bank.length ? <Badge ml={1}>{bank.length}</Badge> : null}</Tab></TabList></Tabs>
       {tab === 1 && <Box overflowX="auto"><Table size="sm" bg="white"><Thead><Tr><Th>Tank / canister / straw / position</Th><Th>Patient</Th><Th>Embryo</Th><Th>Frozen</Th></Tr></Thead><Tbody>
@@ -68,6 +71,8 @@ export default function IvfCare() {
         <Box overflowX="auto"><Table size="sm" bg="white"><Thead><Tr><Th>When</Th><Th>Action</Th><Th>Done by</Th><Th>Witness</Th></Tr></Thead><Tbody>{d.log.map((l, i) => <Tr key={i}><Td>{new Date(l.at).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}</Td><Td>{l.action} {d.embryos.find((x) => x.embryo_id === l.embryo_id)?.label}</Td><Td>{l.by_name}</Td><Td>{l.witness_name || "-"}</Td></Tr>)}</Tbody></Table></Box>
       </Box>}
 
+      <Modal isOpen={show.isOpen} onClose={show.onClose} size="2xl" scrollBehavior="inside"><ModalOverlay /><ModalContent><ModalHeader>The IVF journey</ModalHeader><ModalCloseButton />
+        <ModalBody pb={5}>{show.isOpen && <Suspense fallback={<Text>Loading the 3D view…</Text>}><Ivf3D start={ivfStep(open ? d : null)} /></Suspense>}</ModalBody></ModalContent></Modal>
       <Modal isOpen={box.isOpen} onClose={box.onClose}><ModalOverlay /><ModalContent><ModalHeader>{TITLE[mode]}</ModalHeader><ModalCloseButton /><ModalBody><VStack align="stretch" spacing={3}>{e && <Alert status="error" borderRadius="md"><AlertIcon />{e}</Alert>}
         {mode === "cycle" && <><FormControl><FormLabel>Type</FormLabel><Select value={f.cycle_type} onChange={(x) => setF({ ...f, cycle_type: x.target.value })}>{types.map((t) => <option key={t}>{t}</option>)}</Select></FormControl>{inp("started_on", "Start date")}{inp("partner_name", "Partner name (optional)")}{inp("protocol", "Protocol (optional)")}</>}
         {mode === "monitor" && <><SimpleGrid columns={2} spacing={3}>{inp("day", "Cycle day")}{inp("e2", "Oestradiol (pg/mL)")}{inp("right", "Right follicles (mm)", "18 17 12")}{inp("left", "Left follicles (mm)", "19 10")}{inp("endometrium", "Endometrium (mm)")}{inp("drugs", "Drugs and doses")}</SimpleGrid></>}

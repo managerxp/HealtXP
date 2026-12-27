@@ -8,7 +8,14 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 export const still = () => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 export const pbr = (o) => new THREE.MeshPhysicalMaterial({ roughness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.25, ...o });
 
-// build(world) returns { frame(seconds), set(value) }. set is called again whenever value changes.
+// a glass shape: clear where you look straight through it, bright at the edges
+export const glass = (colour = "#7fd6e8") => new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, uniforms: { colour: { value: new THREE.Color(colour) } },
+  vertexShader: "varying vec3 n, e; void main(){ vec4 p = modelViewMatrix * vec4(position,1.0); n = normalize(normalMatrix * normal); e = -p.xyz; gl_Position = projectionMatrix * p; }",
+  fragmentShader: "uniform vec3 colour; varying vec3 n, e; void main(){ float edge = pow(1.0 - abs(dot(normalize(n), normalize(e))), 2.2); gl_FragColor = vec4(colour, 0.04 + edge * 0.55); }",
+});
+
+// build(world, camera, controls) returns { frame(seconds), set(value) }. set is called again whenever value changes.
 export function useStage(build, value, { distance = 14, turn = 0.8 } = {}) {
   const host = useRef(null), scene = useRef(null), now = useRef(value), [failed, setFailed] = useState(false);
   now.current = value;
@@ -27,7 +34,7 @@ export function useStage(build, value, { distance = 14, turn = 0.8 } = {}) {
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enablePan = false; controls.enableZoom = false; controls.enableDamping = true;
     controls.minAzimuthAngle = -turn; controls.maxAzimuthAngle = turn; controls.minPolarAngle = 0.9; controls.maxPolarAngle = 2.2;
-    scene.current = build(world);
+    scene.current = build(world, camera, controls);
     scene.current.set(now.current);
     const size = new ResizeObserver(() => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; renderer.setSize(w, h); camera.aspect = w / h; camera.zoom = Math.min(1, w / h / 1.2); camera.updateProjectionMatrix(); });
     size.observe(el);

@@ -1,9 +1,11 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Box, Button, Heading, HStack, Input, Select, Textarea, FormControl, FormLabel, Table, Thead, Tbody, Tr, Th, Td, Badge, Text, Alert, AlertIcon, SimpleGrid, VStack,
   Modal, ModalOverlay, ModalContent, ModalHeader, ModalBody, ModalFooter, ModalCloseButton, useDisclosure, useToast } from "@chakra-ui/react";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ReferenceLine, ResponsiveContainer, CartesianGrid } from "recharts";
 import { api } from "../utils/api";
+
+const Diabetes3D = lazy(() => import("../components/Diabetes3D")); // the 3D code loads only when it is opened
 
 const STATUS = { low: "red", "very high": "red", high: "orange", "in range": "green", "at target": "green", "above target": "orange", overdue: "red", never: "red", "due soon": "orange", ok: "green" };
 const CONTEXT = { fasting: "Fasting", before_meal: "Before meal", post_meal: "After meal", bedtime: "Bedtime", random: "Random" };
@@ -33,7 +35,7 @@ export default function DiabetesCare() {
 
 function Patient({ id }) {
   const [d, setD] = useState(null), [err, setErr] = useState(""), [kind, setKind] = useState("glucose"), [f, setF] = useState({}), [formErr, setFormErr] = useState("");
-  const add = useDisclosure(), toast = useToast(), nav = useNavigate();
+  const add = useDisclosure(), show = useDisclosure(), toast = useToast(), nav = useNavigate();
   const load = useCallback(() => api.get(`/diabetes/patient/${id}`).then((r) => setD(r.data)).catch(() => setErr("Could not load this patient.")), [id]);
   useEffect(() => { load(); }, [load]);
   const open = (k) => { setKind(k); setF({ recordedAt: nowLocal(), details: k === "foot" ? Object.fromEntries(FOOT.map(([key, , o]) => [key, o[0]])) : k === "insulin" ? { action: "start" } : {} }); setFormErr(""); add.onOpen(); };
@@ -54,7 +56,7 @@ function Patient({ id }) {
     <Box p={6}>
       <HStack justify="space-between" mb={3} flexWrap="wrap"><Box><Button size="xs" variant="link" onClick={() => nav("/diabetes")}>Back to search</Button><Heading size="md">{p.first_name} {p.last_name}</Heading>
         <Text fontSize="sm" color="gray.600">{p.umr_no} · {p.age ? `${p.age} yrs` : ""} {p.gender || ""}{p.allergies ? ` · Allergies: ${p.allergies}` : ""}</Text></Box>
-        <HStack flexWrap="wrap">{Object.entries(KIND).map(([k, l]) => <Button key={k} size="sm" colorScheme="blue" variant={k === "glucose" ? "solid" : "outline"} onClick={() => open(k)}>+ {l}</Button>)}</HStack></HStack>
+        <HStack flexWrap="wrap"><Button size="sm" colorScheme="teal" variant="outline" onClick={show.onOpen}>Show effects in 3D</Button>{Object.entries(KIND).map(([k, l]) => <Button key={k} size="sm" colorScheme="blue" variant={k === "glucose" ? "solid" : "outline"} onClick={() => open(k)}>+ {l}</Button>)}</HStack></HStack>
 
       <SimpleGrid columns={{ base: 2, md: 4 }} spacing={3} mb={4}>
         <Stat label="Last blood sugar" sub={s.glucose.last && <Badge colorScheme={STATUS[s.glucose.last.status]}>{s.glucose.last.status}</Badge>}>{s.glucose.last ? s.glucose.last.value : "-"}</Stat>
@@ -87,6 +89,8 @@ function Patient({ id }) {
           {!records.length && <Tr><Td colSpan={5}><Text color="gray.500">Nothing recorded yet.</Text></Td></Tr>}</Tbody></Table></Box>
       <Text fontSize="xs" color="gray.500" mt={2}>Labels use general adult targets (fasting and before meals up to 130, after meals up to 180, low below 70, HbA1c under 7%). Your doctor sets each patient's own targets.</Text>
 
+      <Modal isOpen={show.isOpen} onClose={show.onClose} size="2xl" scrollBehavior="inside"><ModalOverlay /><ModalContent><ModalHeader>What high sugar harms</ModalHeader><ModalCloseButton />
+        <ModalBody pb={5}>{show.isOpen && <Suspense fallback={<Text>Loading the 3D view…</Text>}><Diabetes3D /></Suspense>}</ModalBody></ModalContent></Modal>
       <Modal isOpen={add.isOpen} onClose={add.onClose} scrollBehavior="inside"><ModalOverlay /><ModalContent><ModalHeader>{KIND[kind]}</ModalHeader><ModalCloseButton />
         <ModalBody><VStack align="stretch" spacing={3}>
           {formErr && <Alert status="error" borderRadius="md"><AlertIcon />{formErr}</Alert>}
