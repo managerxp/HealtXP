@@ -1,5 +1,5 @@
-// The top menu: a floating toolbar with a row of icon tabs under it. A tab opens a panel of grouped pages (hover, click or
-// keyboard), the toolbar tucks away on scroll down, and narrow screens get a button that shows the tabs as a grid.
+// The top menu: one floating bar holding the brand, the icon tabs, search and the account buttons. A tab opens a panel of grouped pages (hover, click or
+// keyboard), and narrow screens get a button that shows the tabs as a grid.
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -126,27 +126,6 @@ function useHover(setOpen) {
   };
 }
 
-// scrolling down slides the toolbar out of the way; a small scroll up brings it back
-function useToolbarScroll(header) {
-  useLayoutEffect(() => {
-    const el = header.current, toolbar = el.querySelector(".vg-toolbar");
-    let distance = 0, collapsed = false, anchor = 0;
-    const onScroll = () => {
-      const y = Math.max(0, window.scrollY);
-      anchor = collapsed ? Math.max(anchor, y) : Math.min(anchor, y);
-      const hide = collapsed ? y > 6 && anchor - y < 10 : y >= distance && y - anchor >= 12;
-      if (hide === collapsed) return;
-      collapsed = hide; anchor = y;
-      el.toggleAttribute("data-collapsed", hide);
-    };
-    const measure = () => { distance = toolbar.offsetHeight + 5; el.style.setProperty("--vg-toolbar-offset", `${distance}px`); onScroll(); };
-    const watch = new ResizeObserver(measure);
-    watch.observe(toolbar); measure();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { watch.disconnect(); window.removeEventListener("scroll", onScroll); };
-  }, [header]);
-}
-
 export default function TopMenu({ tabs, activeId, brand, children }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -158,10 +137,13 @@ export default function TopMenu({ tabs, activeId, brand, children }) {
   const expanded = tabs.find((t) => t.id === open);
   const close = () => { hover.cancel(); setOpen(null); setMenuOpen(false); };
   useEffect(close, [pathname, compact]); // eslint-disable-line react-hooks/exhaustive-deps
-  useToolbarScroll(header);
 
   useEffect(() => {
-    const outside = (e) => { if (!header.current?.contains(e.target) || e.target.closest(".vg-toolbar:not(.vg-toggle)") && !e.target.closest(".vg-toggle")) { hover.cancel(); setOpen(null); if (!header.current?.contains(e.target)) setMenuOpen(false); } };
+    const outside = (e) => {
+      const inside = header.current?.contains(e.target);
+      if (inside && e.target.closest(".vg-nav, .vg-panel, .vg-toggle")) return;
+      hover.cancel(); setOpen(null); if (!inside) setMenuOpen(false);
+    };
     // F2 goes to the menu; Alt+Shift+letter (or just the letter once inside) opens a tab; arrows move; a letter opens a page
     const keys = (e) => {
       if (e.key === "Escape" && !e.defaultPrevented) { header.current?.querySelector(".vg-module[aria-expanded=true]")?.focus(); close(); return; }
@@ -208,9 +190,6 @@ export default function TopMenu({ tabs, activeId, brand, children }) {
           </button>
         )}
         {brand}
-        <span className="vg-key-help" title="Press F2, then an underlined letter. Use arrows and Enter. Escape closes the menu."><kbd>F2</kbd> Menu</span>
-        {children}
-      </header>
       <nav id="workspace-menu" className="vg-nav" aria-label="Main menu">
         {tabs.map((tab) => {
           const Icon = tab.icon;
@@ -227,6 +206,8 @@ export default function TopMenu({ tabs, activeId, brand, children }) {
           );
         })}
       </nav>
+        {children}
+      </header>
       {expanded && <Panel key={expanded.id} tab={expanded} path={pathname} close={close} header={header} hover={hover} />}
     </div>
   );

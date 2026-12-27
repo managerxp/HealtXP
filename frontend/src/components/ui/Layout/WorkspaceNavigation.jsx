@@ -279,9 +279,11 @@ export default function WorkspaceNavigation({ modules, home }) {
     return items;
   }, [isHospitalAdmin, effectiveSub, daysRemaining, isExpiringSoon, subState]);
 
-  const urgentAlertCount = isHospitalAdmin
-    ? adminNotifications.filter((n) => n.tone === "warning").length
-    : 0;
+  // unread WhatsApp messages are news for every hospital user, not only the admin
+  const notifications = unreadChats > 0
+    ? [{ id: "whatsapp", tone: "warning", title: `${unreadChats} unread WhatsApp message${unreadChats === 1 ? "" : "s"}`, detail: "Patients are waiting for a reply.", actionLabel: "Open inbox", actionPath: "/whatsapp-inbox" }, ...adminNotifications]
+    : adminNotifications;
+  const urgentAlertCount = notifications.filter((n) => n.tone === "warning").length;
 
   const allPages = useMemo(
     () =>
@@ -412,6 +414,12 @@ export default function WorkspaceNavigation({ modules, home }) {
         <div className="ws-topbar-actions">
           <button type="button" className="ws-bell-btn vg-hide-compact" onClick={toggleMenuStyle} title={menuTop ? "Switch to the side menu" : "Switch to the top menu"} aria-label={menuTop ? "Switch to the side menu" : "Switch to the top menu"}>{menuTop ? <PanelLeftOpen size={18} strokeWidth={1.9} /> : <PanelTop size={18} strokeWidth={1.9} />}</button>
           <ThemeToggle className="ws-bell-btn" />
+          {!isSuperAdmin && user?.hospital_id && (
+            <Link className="ws-bell-btn" to="/whatsapp-inbox" title="WhatsApp inbox" aria-label={`WhatsApp inbox${unreadChats ? `, ${unreadChats} unread` : ""}`}>
+              <MessageCircle size={18} strokeWidth={1.9} />
+              {unreadChats > 0 && <span className="ws-bell-badge">{unreadChats}</span>}
+            </Link>
+          )}
           <div className="ws-bell-wrap" ref={notifContainerRef}>
             <button
               type="button"
@@ -423,7 +431,7 @@ export default function WorkspaceNavigation({ modules, home }) {
             >
               <Bell size={18} strokeWidth={1.9} />
               {urgentAlertCount > 0 && (
-                <span className="ws-bell-badge" aria-label={`${urgentAlertCount} subscription alert`}>
+                <span className="ws-bell-badge" aria-label={`${urgentAlertCount} alerts`}>
                   {urgentAlertCount}
                 </span>
               )}
@@ -433,14 +441,14 @@ export default function WorkspaceNavigation({ modules, home }) {
               <div className="ws-notif-popover" role="dialog" aria-label="Notifications">
                 <div className="ws-notif-header">
                   <strong>Notifications</strong>
-                  {isHospitalAdmin && urgentAlertCount > 0 && (
+                  {urgentAlertCount > 0 && (
                     <span className="ws-notif-count">{urgentAlertCount} Alert</span>
                   )}
                 </div>
 
-                {adminNotifications.length > 0 ? (
+                {notifications.length > 0 ? (
                   <div className="ws-notif-list">
-                    {adminNotifications.map((item) => (
+                    {notifications.map((item) => (
                       <div
                         key={item.id}
                         className={`ws-notif-item ${item.tone === "warning" ? "is-warning" : "is-info"}`}
@@ -478,7 +486,7 @@ export default function WorkspaceNavigation({ modules, home }) {
               </div>
             )}
           </div>
-          <WorkspaceAccountMenu compact={phone} />
+          <WorkspaceAccountMenu compact={menuTop || phone} />
         </div>
     </>
   );

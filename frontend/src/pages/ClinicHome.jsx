@@ -26,8 +26,8 @@ const COLORS = ["#0f766e", "#2563eb", "#d97706", "#9333ea", "#dc2626", "#0891b2"
 const short = (n) => (n >= 1e5 ? `₹${(n / 1e5).toFixed(1)}L` : n >= 1e3 ? `₹${(n / 1e3).toFixed(1)}k` : `₹${Math.round(n)}`);
 const LINE = "1px solid var(--chakra-colors-chakra-border-color, #E5E5E5)";
 const BOX = { border: LINE, borderRadius: 14, minWidth: 0 };
-const Panel = ({ title, children, empty, wide, height = 220 }) => (
-  <div style={{ ...BOX, padding: 16, gridColumn: wide ? "1 / -1" : undefined }}>
+const Panel = ({ title, children, empty, wide, height = 180 }) => (
+  <div style={{ ...BOX, padding: 12, gridColumn: wide ? "1 / -1" : undefined }}>
     <strong style={{ fontSize: 14 }}>{title}</strong>
     {empty ? <p style={{ margin: "24px 0 8px", opacity: 0.55, fontSize: 13 }}>Nothing recorded in this period.</p> : <div style={{ height, marginTop: 10 }}>{children}</div>}
   </div>
@@ -47,12 +47,15 @@ const Donut = ({ data, money }) => (
 // a number with its icon; "change" compares with the period just before
 const Card = ({ icon: Icon, color, label, value, note, to, change }) => {
   const inner = <>
-    <span style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}><span style={{ fontSize: 13, opacity: 0.75 }}>{label}</span><span style={{ display: "grid", placeItems: "center", width: 34, height: 34, borderRadius: 10, background: `${color}1f`, color, flexShrink: 0 }}><Icon size={18} aria-hidden="true" /></span></span>
-    <strong style={{ display: "block", fontSize: 22, lineHeight: 1.35, whiteSpace: "nowrap" }}>{value}</strong>
-    <span style={{ fontSize: 12, opacity: 0.7 }}>{note}</span>
-    {change != null && <span style={{ display: "block", fontSize: 12, fontWeight: 600, color: change > 0 ? "#15803d" : change < 0 ? "#b91c1c" : "inherit" }}>{change > 0 ? "▲" : change < 0 ? "▼" : ""} {Math.abs(change)}% from the period before</span>}
+    <span style={{ display: "grid", placeItems: "center", width: 36, height: 36, borderRadius: 10, background: `${color}1f`, color, flexShrink: 0 }}><Icon size={18} aria-hidden="true" /></span>
+    <span style={{ minWidth: 0 }}>
+      <span style={{ display: "block", fontSize: 12, opacity: 0.75 }}>{label}</span>
+      <strong style={{ display: "block", fontSize: 20, lineHeight: 1.3, whiteSpace: "nowrap" }}>{value}</strong>
+      <span style={{ display: "block", fontSize: 11, opacity: 0.65 }}>{note}</span>
+      {change != null && <span style={{ display: "block", fontSize: 11, fontWeight: 600, color: change > 0 ? "#15803d" : change < 0 ? "#b91c1c" : "inherit" }}>{change > 0 ? "▲" : change < 0 ? "▼" : ""} {Math.abs(change)}% vs before</span>}
+    </span>
   </>;
-  const st = { ...BOX, display: "block", padding: 14, color: "inherit", textDecoration: "none" };
+  const st = { ...BOX, display: "flex", gap: 10, alignItems: "flex-start", padding: "10px 12px", color: "inherit", textDecoration: "none" };
   return to ? <Link to={to} style={st}>{inner}</Link> : <div style={st}>{inner}</div>;
 };
 // no percentage when there was nothing before: "up 100%" from zero would mislead
@@ -67,8 +70,8 @@ export function Today() {
   if (bad) return <p style={{ margin: "0 0 16px", color: "#B45309" }}>The numbers could not be loaded. Refresh the page to try again.</p>;
   if (!s) return <p style={{ margin: "0 0 16px", opacity: 0.6 }}>Loading the numbers…</p>;
   const b = s.bi, t = b.totals, p = b.previous, day = (d) => d.slice(5);
-  const grid = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(150px, 100%), 1fr))", gap: 12 };
-  const two = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))", gap: 12, marginTop: 12 };
+  const grid = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(160px, 100%), 1fr))", gap: 10 };
+  const two = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))", gap: 10, marginTop: 10 };
   const h2 = { fontSize: 17, margin: 0 };
   const todo = [
     ["Waiting for the nurse or doctor", s.waitingNurse + s.waitingDoctor, "/active-visits"],
@@ -78,8 +81,7 @@ export function Today() {
     ["Medicines expired or expiring in 30 days", s.attention.expiring, "/pharmacy/stock"],
   ].filter((r) => r[1] > 0);
   return (
-    <div style={{ margin: "0 0 28px" }}>
-      <h2 style={{ ...h2, margin: "0 0 8px" }}>Today</h2>
+    <div style={{ margin: "0 0 16px" }}>
       <div style={grid}>
         <Card icon={Hourglass} color={COLORS[2]} label="Waiting now" value={s.waitingNurse + s.waitingDoctor} note={`${s.waitingNurse} with nurse, ${s.waitingDoctor} for doctor`} to="/active-visits" />
         <Card icon={Stethoscope} color={COLORS[1]} label="Seen today" value={s.seenToday} note={`${s.visitsToday} visits in all`} to="/active-visits" />
@@ -88,19 +90,19 @@ export function Today() {
         <Card icon={IndianRupee} color={COLORS[0]} label="Collected" value={inr(s.collectedToday)} note={`${s.paymentsToday} payments`} to="/payment" />
       </div>
       <div style={two}>
-        <div style={{ ...BOX, padding: 16 }}>
+        <div style={{ ...BOX, padding: 12 }}>
           <strong style={{ fontSize: 14 }}>Today's appointments</strong>
           {!s.todayList.length && <p style={{ margin: "16px 0 4px", fontSize: 13, opacity: 0.6 }}>No appointments booked for today. <Link to="/appointments" style={{ textDecoration: "underline" }}>Book one</Link></p>}
           {s.todayList.map((a) => <div key={a.appointment_id} style={{ display: "flex", gap: 10, padding: "8px 0", borderBottom: LINE, fontSize: 13 }}><b style={{ width: 44, flexShrink: 0 }}>{a.time || "-"}</b><span style={{ flex: 1, minWidth: 0 }}>{a.patient}{a.doctor && <span style={{ opacity: 0.6 }}> with {a.doctor}</span>}</span><span style={{ opacity: 0.7, textTransform: "capitalize" }}>{a.status}</span></div>)}
         </div>
-        <div style={{ ...BOX, padding: 16 }}>
+        <div style={{ ...BOX, padding: 12 }}>
           <strong style={{ fontSize: 14 }}>Needs attention</strong>
           {!todo.length && <p style={{ margin: "16px 0 4px", fontSize: 13, opacity: 0.6 }}>Nothing is waiting. All caught up.</p>}
           {todo.map(([label, n, to, extra]) => <Link key={label} to={to} style={{ display: "flex", justifyContent: "space-between", gap: 10, padding: "8px 0", borderBottom: LINE, fontSize: 13, color: "inherit", textDecoration: "none" }}><span>{label}</span><b>{n}{extra ? `, ${extra}` : ""}</b></Link>)}
         </div>
       </div>
 
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8, margin: "26px 0 8px" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8, margin: "16px 0 8px" }}>
         <h2 style={h2}>Business report</h2>
         <div role="group" aria-label="Report period" style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
           {RANGES.map(([id, label]) => <button key={id} type="button" aria-pressed={range === id} onClick={() => setRange(id)} style={{ padding: "6px 12px", borderRadius: 999, border: "1px solid #D4D4D4", background: range === id ? "#0f766e" : "transparent", color: range === id ? "#fff" : "inherit", cursor: "pointer", fontSize: 13 }}>{label}</button>)}
@@ -114,7 +116,7 @@ export function Today() {
         <Card icon={Receipt} color={COLORS[2]} label="Average per visit" value={t.visits ? inr(Math.round(t.income / t.visits)) : "-"} note="income divided by visits" />
       </div>
       <div style={two}>
-        <Panel wide height={260} title="Income and visits, day by day" empty={!t.income && !t.visits}>
+        <Panel wide height={200} title="Income and visits, day by day" empty={!t.income && !t.visits}>
           <ResponsiveContainer width="100%" height="100%"><ComposedChart data={b.byDay} margin={{ left: 0, right: 0 }}>
             <CartesianGrid strokeDasharray="3 3" vertical={false} /><XAxis dataKey="day" tickFormatter={day} tick={{ fontSize: 11 }} minTickGap={16} />
             <YAxis yAxisId="money" tickFormatter={short} tick={{ fontSize: 11 }} width={48} /><YAxis yAxisId="count" orientation="right" allowDecimals={false} tick={{ fontSize: 11 }} width={32} />
@@ -138,21 +140,26 @@ export function Today() {
 
 export default function ClinicHome() {
   const { user } = useAuth();
+  const button = { display: "inline-flex", alignItems: "center", gap: 6, padding: "8px 14px", borderRadius: 999, fontSize: 13, fontWeight: 700, textDecoration: "none", border: "1px solid #0F766E" };
   return (
-    <section style={{ maxWidth: 1400 }}>
-      <h1 style={{ fontSize: 28, margin: "0 0 4px" }}>Welcome{user?.name ? `, ${user.name}` : ""}</h1>
-      <p style={{ margin: "0 0 24px", opacity: 0.75 }}>
-        {user?.hospital_name || "Your clinic"}: today's work, the business report with graphs, and shortcuts for the day.
-      </p>
+    <section style={{ maxWidth: 1400, margin: "0 auto" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10, margin: "0 0 12px" }}>
+        <div>
+          <h1 style={{ fontSize: 21, margin: 0 }}>Welcome{user?.name ? `, ${user.name}` : ""}</h1>
+          <span style={{ fontSize: 13, opacity: 0.7 }}>{user?.hospital_name || "Your clinic"}, {new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })}</span>
+        </div>
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <Link to="/add-patient/basic" style={{ ...button, background: "#0F766E", color: "#fff" }}><UserPlus size={15} aria-hidden="true" /> New patient</Link>
+          <Link to="/appointments" style={{ ...button, color: "inherit" }}><CalendarPlus size={15} aria-hidden="true" /> Book appointment</Link>
+        </div>
+      </div>
       <Today />
-      <h2 style={{ fontSize: 17, margin: "0 0 10px" }}>Steps of the day</h2>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: 16 }}>
+      <h2 style={{ fontSize: 15, margin: "0 0 8px" }}>Steps of the day</h2>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
         {STEPS.map(({ to, icon: Icon, title, text }) => (
-          <Link key={to} to={to} className="hx-clinic-step"
-            style={{ display: "block", padding: 20, border: "1px solid #E5E5E5", borderRadius: 18, color: "inherit", textDecoration: "none" }}>
-            <Icon size={26} aria-hidden="true" />
-            <strong style={{ display: "block", margin: "10px 0 4px", fontSize: 17 }}>{title}</strong>
-            <span style={{ opacity: 0.75, fontSize: 14 }}>{text}</span>
+          <Link key={to} to={to} title={text} className="hx-clinic-step"
+            style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "8px 14px", border: LINE, borderRadius: 999, color: "inherit", textDecoration: "none", fontSize: 13, fontWeight: 600 }}>
+            <Icon size={16} aria-hidden="true" />{title}
           </Link>
         ))}
       </div>

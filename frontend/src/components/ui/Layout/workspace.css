@@ -18,7 +18,7 @@
 .ws-main {
   flex: 1;
   min-width: 0;
-  padding: 20px clamp(16px, 2.5vw, 36px) 36px;
+  padding: 12px clamp(12px, 1.8vw, 26px) 28px;
 }
 
 /* Floating Black Vertical Icon Rail (#0D0B16) */
