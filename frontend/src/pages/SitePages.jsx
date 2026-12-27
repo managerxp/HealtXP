@@ -46,7 +46,7 @@ const QUESTIONS = [
   ["What if we add a doctor later?", "You are asked to add a seat, charged only for the days left. Patient records are never locked."],
   ["Do patient payments come through HealthXP?", "No. They go to your own Razorpay, UPI ID or bank account, or you take them at the desk."],
   ["We have more than one branch.", "You can switch between your clinics from one sign-in, see them side by side, and a doctor cannot be booked in two places at once."],
-  ["Are the prices with GST?", "No. GST is added on top."],
+  ["Are the prices with GST?", "Yes. Every price shown includes GST."],
 ];
 
 // extra branch, per year: [branches, clinic price, hospital price]. Same prices as backend/utils/branches.js.
@@ -123,9 +123,9 @@ function Pricing() {
         )}
         <article>
           <h4><MessageCircle size={18} aria-hidden="true" />WhatsApp credits</h4>
-          <p>For messages to your patients, after your free credits.</p>
-          <ul><li><span>10,000 credits</span><strong>{rupees(3000)}</strong></li></ul>
-          <a className="hxp-lp-btn hxp-lp-btn--secondary" href={CONTACT}>Ask us to add them</a>
+          <p>For messages to your patients, after your free credits. Bought credits do not expire.</p>
+          <ul>{(data.packs || []).map((p) => <li key={p.code}><span>{p.credits.toLocaleString("en-IN")} credits</span><strong>{rupees(p.price)}</strong><em>₹{(p.price / p.credits).toFixed(2)} each</em></li>)}</ul>
+          <a className="hxp-lp-btn hxp-lp-btn--secondary" href={CONTACT}>Need more? Ask us</a>
         </article>
         <article className="lp-branches">
           <h4><Building2 size={18} aria-hidden="true" />Extra branches</h4>
@@ -243,7 +243,7 @@ export function FeaturesContent() {
 export function PricingContent() {
   return (
     <>
-      <Panel title="Simple pricing" sub="Only doctors are counted. Nurses, reception and other staff are free. Prices are before GST."><Pricing /></Panel>
+      <Panel title="Simple pricing" sub="Only doctors are counted. Nurses, reception and other staff are free. All prices include GST."><Pricing /></Panel>
       <Panel title="Questions">{QUESTIONS.map(([q, a]) => <details className="lp-q" key={q}><summary>{q}</summary><p>{a}</p></details>)}</Panel>
     </>
   );

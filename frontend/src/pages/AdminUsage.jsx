@@ -34,6 +34,15 @@ export default function AdminUsage() {
 
   useEffect(() => { load(); }, [load]);
 
+  // a pack paid for outside the app
+  const addPack = async (clinic, code) => {
+    const pack = data.packs.find((p) => p.code === code);
+    if (!pack || !window.confirm(`Add ${pack.credits.toLocaleString("en-IN")} credits to ${clinic.hospital_name}? Do this after ₹${pack.price.toLocaleString("en-IN")} (including GST) is paid.`)) return;
+    const body = await (await fetch(`${API_BASE}/plans/credits`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ hospital_id: clinic.hospital_id, pack: code }) })).json();
+    toast({ title: body.message || "Could not add credits", status: body.success ? "success" : "error", duration: 4000 });
+    if (body.success) load();
+  };
+
   const price = Number(rate) || 0;
   const cost = (n) => `₹${(n * price).toFixed(2)}`;
   const clinics = data?.clinics ?? [];
@@ -64,6 +73,13 @@ export default function AdminUsage() {
     { key: "month_total", label: "Total this month", render: (c) => c.templates + c.replies },
     { key: "charge", label: "Estimated charge", render: (c) => cost(c.templates + c.replies) },
     { key: "all_time", label: "All time" },
+    { key: "credits", label: "Credits left", render: (c) => (!c.credits ? "No paid plan" : c.credits.over ? `Used up, ${c.credits.over} over` : `${c.credits.left} free, ${c.credits.extra} bought`) },
+    { key: "add", label: "Add credits", render: (c) => (c.credits && (
+      <select aria-label={`Add credits to ${c.hospital_name}`} value="" onChange={(e) => addPack(c, e.target.value)}>
+        <option value="">Add a pack</option>
+        {data.packs.map((p) => <option key={p.code} value={p.code}>{p.credits.toLocaleString("en-IN")}</option>)}
+      </select>
+    )) },
     { key: "last_sent", label: "Last message", render: (c) => (c.last_sent ? new Date(c.last_sent).toLocaleDateString() : "-") },
   ];
 

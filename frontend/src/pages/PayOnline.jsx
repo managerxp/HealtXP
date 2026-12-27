@@ -3,13 +3,9 @@ import { useParams } from "react-router-dom";
 import { Box, Button, Heading, Input, Text, VStack, Spinner } from "@chakra-ui/react";
 import { QRCodeSVG } from "qrcode.react";
 import { api } from "../utils/api";
+import { loadCheckout } from "../utils/checkout";
 
 // Opened from the link the hospital sends: shows the bill and the ways this clinic takes money.
-const loadCheckout = () => new Promise((ok, no) => {
-  if (window.Razorpay) return ok();
-  const s = document.createElement("script"); s.src = "https://checkout.razorpay.com/v1/checkout.js"; s.onload = ok; s.onerror = no; document.body.appendChild(s);
-});
-
 export default function PayOnline() {
   const { token } = useParams();
   const [bill, setBill] = useState(null), [msg, setMsg] = useState(""), [busy, setBusy] = useState(false), [done, setDone] = useState(false);

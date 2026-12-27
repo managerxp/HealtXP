@@ -175,7 +175,7 @@ export default function SelectPlan() {
       }
 
       if (data.requested) {
-        toast({ title: "Request sent", description: `${rupees(data.data.amount)} plus GST. ${data.message}`, status: "info", duration: 6000, isClosable: true });
+        toast({ title: "Request sent", description: `${rupees(data.data.amount)} including GST. ${data.message}`, status: "info", duration: 6000, isClosable: true });
         await loadSeats();
         return;
       }
@@ -354,7 +354,7 @@ export default function SelectPlan() {
           </Alert>
         ) : (
           <>
-            <SeatPicker info={info} seats={seats} setSeats={setSeats} />
+            <SeatPicker info={info} seats={seats} setSeats={setSeats} apiBase={API_BASE} onPaid={async () => { await refreshUser(); navigate("/dashboard", { replace: true }); }} />
             <SimpleGrid columns={{ base: 1, md: Math.min(3, plans.length) }} spacing="18px" mb="24px">
               {plans.map((plan) => {
                 const isTrial = Boolean(plan.is_free_trial);

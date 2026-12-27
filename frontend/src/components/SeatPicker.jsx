@@ -1,5 +1,6 @@
 import React, { useCallback, useState } from "react";
 import { Alert, AlertIcon, Box, Flex, Input, Text } from "@chakra-ui/react";
+import PayNow from "./PayNow";
 
 // The number of doctors on a per-doctor plan. The server works out the real charge; this mirrors its price rule for display.
 export const isSeatPlan = (plan) => plan?.included_doctors != null;
@@ -25,14 +26,15 @@ export function useSeats(apiBase, hospitalId) {
   return { info, seats, setSeats, load };
 }
 
-export default function SeatPicker({ info, seats, setSeats }) {
+export default function SeatPicker({ info, seats, setSeats, apiBase, onPaid }) {
   if (!info) return null;
   return (
     <Box bg="#FFFFFF" border="1px solid #EFEFEF" borderRadius="12px" p="16px 20px" mb="16px">
       {info.requested && (
-        <Alert status="info" borderRadius="8px" mb="12px" fontSize="14px">
+        <Alert status="info" borderRadius="8px" mb="12px" fontSize="14px" flexWrap="wrap">
           <AlertIcon />
-          Request sent for {info.requested.plan_name}{info.requested.doctor_seats ? `, ${info.requested.doctor_seats} doctors` : ""} ({rupees(info.requested.amount)} plus GST). It starts once payment is confirmed.
+          Request sent for {info.requested.plan_name}{info.requested.doctor_seats ? `, ${info.requested.doctor_seats} doctors` : ""} ({rupees(info.requested.amount)} including GST). It starts once {info.payment ? "you pay" : "payment is confirmed"}.
+          <PayNow what="plan" amount={info.requested.amount} payment={info.payment} apiBase={apiBase} onPaid={onPaid} />
         </Alert>
       )}
       <Flex align="center" gap="14px" wrap="wrap">
@@ -40,7 +42,7 @@ export default function SeatPicker({ info, seats, setSeats }) {
         <Input id="doctor-seats" type="number" min={1} max={500} w="100px" value={seats}
           onChange={(e) => setSeats(e.target.value === "" ? "" : Math.max(0, Math.floor(Number(e.target.value))))} />
         <Text fontSize="13px" color="#6B6B75">
-          {info.doctors} active now{info.branches?.covered ? " across all your locations" : ""}{info.active?.doctor_seats ? `, your plan covers ${info.active.doctor_seats}` : ""}. Prices are before GST. Extra doctors added mid-way are charged only for the days left.
+          {info.doctors} active now{info.branches?.covered ? " across all your locations" : ""}{info.active?.doctor_seats ? `, your plan covers ${info.active.doctor_seats}` : ""}. Prices include GST. Extra doctors added mid-way are charged only for the days left.
         </Text>
       </Flex>
     </Box>

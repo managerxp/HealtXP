@@ -4,6 +4,8 @@ import { FEATURE_KEYS, excludedFor, hiddenPages } from "../../utils/features.js"
 import { quote, activeDoctors, seatPlan } from "../../utils/seats.js";
 import { billingId, coveredBranches, quoteBranches, BRANCH_PRICES } from "../../utils/branches.js";
 import { tenant } from "../../config/tenant.js";
+import { creditState } from "../../utils/credits.js";
+import { platformPay, paymentInfo } from "../../routes/planPay.js";
 import { isSuperAdmin } from "../../middleware/authz.js";
 import {
   sendPlanActivatedEmail,
@@ -740,14 +742,14 @@ export const subscribeHospitalToPlan = async (req, res) => {
       return res.status(400).json({ success: false, message: q.error });
     }
 
-    // Money is collected outside the app for now, so a clinic only asks for a paid plan; the super admin switches it on.
-    if (seatPlan(plan) && !isSuperAdmin(req.user)) {
+    // A clinic asks for a paid plan; it starts when paid online (routes/planPay.js) or when the super admin switches it on.
+    if ((seatPlan(plan) || (platformPay() && q.amount > 0)) && !isSuperAdmin(req.user)) {
       await client.query("DELETE FROM hospital_subscriptions WHERE hospital_id = $1 AND status = 'requested'", [hospId]);
       await client.query(
         `INSERT INTO hospital_subscriptions (hospital_id, plan_id, plan_name, status, starts_at, ends_at, amount_paid, doctor_seats)
          VALUES ($1,$2,$3,'requested',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP,$4,$5)`, [hospId, plan.plan_id, plan.plan_name, q.amount, q.seats]);
       await client.query("COMMIT");
-      return res.status(202).json({ success: true, requested: true, message: "Request sent. Your plan starts once payment is confirmed.", data: { amount: q.amount, seats: q.seats } });
+      return res.status(202).json({ success: true, requested: true, message: platformPay() ? "Press Pay now to start it." : "Request sent. Your plan starts once payment is confirmed.", data: { amount: q.amount, seats: q.seats } });
     }
     await client.query("DELETE FROM hospital_subscriptions WHERE hospital_id = $1 AND status = 'requested'", [hospId]);
 
@@ -891,7 +893,7 @@ export const getSeats = async (req, res) => {
       `SELECT plan_id, plan_name, status, ends_at, doctor_seats, amount_paid::float AS amount FROM hospital_subscriptions
         WHERE hospital_id = $1 AND (status = 'requested' OR (status = 'active' AND ends_at > CURRENT_TIMESTAMP)) ORDER BY ends_at DESC`, [planOf]))).rows;
     const facility = (await pool.query("SELECT facility_type FROM hospital_info WHERE hospital_id = $1", [id])).rows[0]?.facility_type === "clinic" ? "clinic" : "hospital";
-    res.json({ success: true, data: { facility, branches: await branchState(id), doctors: await activeDoctors(pool, id), active: rows.find((r) => r.status === "active") || null, requested: rows.find((r) => r.status === "requested") || null } });
+    res.json({ success: true, data: { facility, payment: await paymentInfo(id), credits: await creditState(id), branches: await branchState(id), doctors: await activeDoctors(pool, id), active: rows.find((r) => r.status === "active") || null, requested: rows.find((r) => r.status === "requested") || null } });
   } catch (error) {
     console.error("Error reading seats:", error);
     res.status(500).json({ success: false, message: "Failed to read the plan" });
@@ -941,7 +943,7 @@ export const setBranches = async (req, res) => {
          VALUES ($1, $2, $3::varchar, $4, CASE WHEN $3::varchar = 'active' THEN COALESCE($5::timestamptz, CURRENT_TIMESTAMP) + $6 * INTERVAL '1 day' END)`,
         // more branches end with the paid year; an early renewal is added after it, so no days are lost
         [id, n, boss ? "active" : "requested", q.amount, q.kind === "new" ? null : active.ends_at, q.kind === "add" ? 0 : 365]);
-      res.status(boss ? 201 : 202).json({ success: true, message: boss ? "Branches switched on." : "Request sent. The branches are covered once payment is confirmed.", data: { amount: q.amount, branches: n } });
+      res.status(boss ? 201 : 202).json({ success: true, message: boss ? "Branches switched on." : (platformPay() ? "Press Pay now to cover them." : "Request sent. The branches are covered once payment is confirmed."), data: { amount: q.amount, branches: n } });
     });
   } catch (error) {
     console.error("Error adding branches:", error);

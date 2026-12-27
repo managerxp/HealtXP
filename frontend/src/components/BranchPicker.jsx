@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Alert, AlertIcon, Box, Button, Flex, Input, Text, useToast } from "@chakra-ui/react";
 import { rupees } from "./SeatPicker";
+import PayNow from "./PayNow";
 
 // Extra branches, bought by the main clinic per year. The server works out the real charge (utils/branches.js).
 const listPrice = (prices, n) => Math.floor(n / 3) * prices[2] + [0, ...prices][n % 3];
@@ -30,7 +31,7 @@ export default function BranchPicker({ info, apiBase, paid, onDone }) {
       const res = await fetch(`${apiBase}/plans/branches`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ branches: n }) });
       const data = await res.json();
       if (!res.ok || !data.success) throw new Error(data.message || "Could not add branches");
-      toast({ title: "Request sent", description: `${rupees(data.data.amount)} plus GST. ${data.message}`, status: "info", duration: 6000, isClosable: true });
+      toast({ title: "Request sent", description: `${rupees(data.data.amount)} including GST. ${data.message}`, status: "info", duration: 6000, isClosable: true });
       await onDone();
     } catch (error) {
       toast({ title: "Branches not added", description: error.message, status: "error", duration: 5000, isClosable: true });
@@ -42,9 +43,10 @@ export default function BranchPicker({ info, apiBase, paid, onDone }) {
   return (
     <Box bg="#FFFFFF" border="1px solid #EFEFEF" borderRadius="12px" p="16px 20px" mb="16px">
       {b.requested && (
-        <Alert status="info" borderRadius="8px" mb="12px" fontSize="14px">
+        <Alert status="info" borderRadius="8px" mb="12px" fontSize="14px" flexWrap="wrap">
           <AlertIcon />
-          Request sent for {b.requested.branches} extra branch{b.requested.branches > 1 ? "es" : ""} ({rupees(b.requested.amount)} plus GST). It starts once payment is confirmed.
+          Request sent for {b.requested.branches} extra branch{b.requested.branches > 1 ? "es" : ""} ({rupees(b.requested.amount)} including GST). It starts once {info.payment ? "you pay" : "payment is confirmed"}.
+          <PayNow what="branches" amount={b.requested.amount} payment={info.payment} apiBase={apiBase} onPaid={onDone} />
         </Alert>
       )}
       <Flex align="center" gap="14px" wrap="wrap">

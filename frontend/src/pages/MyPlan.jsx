@@ -27,6 +27,8 @@ import {
 } from "lucide-react";
 import SeatPicker, { useSeats, plansFor, isSeatPlan, seatPrice, rupees, period } from "../components/SeatPicker";
 import BranchPicker from "../components/BranchPicker";
+import InvoiceList from "../components/InvoiceList";
+import CreditsCard from "../components/CreditsCard";
 import { useAuth } from "../context/AuthContext";
 import { DataTable, PageHeader, StatusBadge, SurfacePanel } from "../components/hims";
 
@@ -146,7 +148,7 @@ export default function MyPlan() {
 
       toast(data.requested ? {
         title: "Request sent",
-        description: `${rupees(data.data.amount)} plus GST. ${data.message}`,
+        description: `${rupees(data.data.amount)} including GST. ${data.message}`,
         status: "info",
         duration: 6000,
         isClosable: true,
@@ -377,10 +379,13 @@ export default function MyPlan() {
             )}
           </Box>
 
+          <CreditsCard info={info} apiBase={API_BASE} onPaid={loadMyPlan} />
+          <InvoiceList apiBase={API_BASE} refresh={`${history.length}-${info?.credits?.extra}`} />
+
           {/* Upgrade / Available Plans */}
           <BranchPicker info={info} apiBase={API_BASE} paid={Boolean(activeSub && !activeSub.is_free_trial)} onDone={loadMyPlan} />
           {!info?.branches?.covered_by_main && <SurfacePanel title="Available Plans & Upgrades">
-            <SeatPicker info={info} seats={seats} setSeats={setSeats} />
+            <SeatPicker info={info} seats={seats} setSeats={setSeats} apiBase={API_BASE} onPaid={async () => { await refreshUser(); await loadMyPlan(); }} />
             <SimpleGrid columns={{ base: 1, md: Math.min(3, Math.max(1, plansFor(plans, info).length)) }} spacing="16px">
               {plansFor(plans, info).map((plan) => {
                 const isCurrent = activeSub?.plan_id === plan.plan_id;

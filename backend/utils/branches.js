@@ -3,7 +3,7 @@
 import pool from "../config/database.js";
 import { tenant } from "../config/tenant.js";
 
-// per year, before GST: 1, 2 and 3 extra branches; larger numbers are made of threes
+// per year, including GST: 1, 2 and 3 extra branches; larger numbers are made of threes
 export const BRANCH_PRICES = { clinic: [9999, 18999, 26999], hospital: [27999, 52999, 74999] };
 export const branchPrice = (facility, n) => Math.floor(n / 3) * BRANCH_PRICES[facility][2] + [0, ...BRANCH_PRICES[facility]][n % 3];
 

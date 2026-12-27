@@ -187,6 +187,7 @@ import preAuthApprovalRouter from "./routes/Insurance_Management/PreAuthorizatio
 import PreAuthEnhancementRouter from "./routes/Insurance_Management/PreAuthorization/PreAuthEnhancement.Routes.js";
 import drugCheckRouter from "./routes/drugCheck.js";
 import { staff as onlinePayStaff, publicPay as onlinePayPublic } from "./routes/onlinePay.js";
+import { planPayWebhook } from "./routes/planPay.js";
 import { publicWaiting, staffWaiting } from "./routes/waitingRoom.js";
 import twoStepRouter from "./routes/twoStep.js";
 import backupsRouter from "./routes/backups.js";
@@ -297,6 +298,7 @@ app.use(abdmHiuCallbacks); // ABDM M3 callbacks and the records push, no login
 app.use("/fhir", fhirApi); // read-only FHIR API, its own access keys, no login
 app.use(abdmDataCallbacks); // ABDM M2 callbacks, no login // ABDM posts the scanned profile here, no login
 app.use("/api/whatsapp/webhook", whatsappInboundRouter); // before the JSON parser: the signature needs the raw body
+app.use("/api/plan-pay", planPayWebhook); // Razorpay telling us a clinic paid for its plan
 app.use("/api/pay", onlinePayPublic); // pay-by-link page and the Razorpay webhook, no login (the link token is the key)
 app.use(express.json());
 

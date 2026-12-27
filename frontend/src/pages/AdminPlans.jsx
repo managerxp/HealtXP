@@ -45,6 +45,7 @@ import {
   StatusBadge,
   SurfacePanel,
 } from "../components/hims";
+import InvoiceList from "../components/InvoiceList";
 
 const API_BASE =
   import.meta.env.VITE_API_URL ||
@@ -420,7 +421,7 @@ export default function AdminPlans() {
             />
             {st === "requested" && (
               <Button size="sm" onClick={() => activateRequest(s)}>
-                Activate, ₹{Number(s.amount_paid).toLocaleString("en-IN")} + GST paid
+                Activate, ₹{Number(s.amount_paid).toLocaleString("en-IN")} paid
               </Button>
             )}
           </HStack>
@@ -641,12 +642,14 @@ export default function AdminPlans() {
             <Flex key={r.addon_id} justify="space-between" align="center" gap="12px" wrap="wrap" py="8px">
               <Text fontSize="13px" fontWeight="600">{r.hospital_name}: {r.branches} extra branch{r.branches > 1 ? "es" : ""}</Text>
               <Button size="xs" borderRadius="999px" colorScheme="green" onClick={() => activateBranches(r)}>
-                Activate, ₹{Number(r.amount).toLocaleString("en-IN")} + GST paid
+                Activate, ₹{Number(r.amount).toLocaleString("en-IN")} paid
               </Button>
             </Flex>
           ))}
         </SurfacePanel>
       )}
+
+      <InvoiceList apiBase={API_BASE} refresh={subscriptions.length} />
 
       {/* Hospital Subscriptions Overview */}
       <SurfacePanel title="Hospital Subscriptions">

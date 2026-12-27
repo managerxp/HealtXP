@@ -1,4 +1,4 @@
-// Per-doctor plans: what a number of doctors costs, and whether another doctor fits. Prices are before GST.
+// Per-doctor plans: what a number of doctors costs, and whether another doctor fits. Prices include GST.
 import pool from "../config/database.js";
 import { tenant } from "../config/tenant.js";
 import { billingId, coveredBranches } from "./branches.js";

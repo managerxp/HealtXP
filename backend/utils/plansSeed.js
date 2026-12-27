@@ -56,7 +56,7 @@ export const seedFreeTrialPlanIfEmpty = async (db = pool) => {
   };
 };
 
-// The per-doctor plans, before GST. Added once; the super admin can edit or switch them off (a deleted one returns at restart).
+// The per-doctor plans, including GST. Added once; the super admin can edit or switch them off (a deleted one returns at restart).
 // [code, name, who, days, price, doctors included, price per extra doctor, what it says on the card]
 const DOCTOR_PLANS = [
   ["CLINIC_M", "Clinic, monthly", "clinic", 30, 3999, 5, 799, "Up to 5 doctors, 3,999 a month"],

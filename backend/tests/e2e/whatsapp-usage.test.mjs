@@ -50,3 +50,18 @@ test("another month starts at zero, and a clinic cannot see usage", async () => 
   assert.equal(row(r.data, clinic.id).all_time, 2); // all time still counts
   assert.equal((await api("GET", "/api/usage/whatsapp", { token: clinic.token })).status, 403);
 });
+
+test("a paid plan's free credits count only messages that went out from our number", async () => {
+  const seats = async (who) => (await api("GET", "/api/plans/seats", { token: who.token })).data.data;
+  assert.equal((await seats(clinic)).credits, null, "no paid plan, no credits");
+  const plan = (await api("GET", "/api/plans/active", { token: clinic.token })).data.data.find((p) => p.plan_code === "CLINIC_Y").plan_id;
+  assert.equal((await api("POST", "/api/plans/subscribe", { token: root, body: { hospital_id: clinic.id, plan_id: plan } })).status, 201);
+  const before = (await seats(clinic)).credits;
+  assert.deepEqual([before.free, before.used, before.left], [1000, 0, 1000], "messages from before the plan are not counted");
+  await send(clinic.id, "http://localhost:6194/send");
+  await send(clinic.id, "http://localhost:1/dead");
+  assert.equal((await seats(clinic)).credits.left, 999, "one delivered, the failed one is free");
+  const row1 = row((await api("GET", "/api/usage/whatsapp", { token: root })).data, clinic.id);
+  assert.equal(row1.credits.left, 999);
+});
+

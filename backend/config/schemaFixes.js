@@ -81,6 +81,8 @@ const STATEMENTS = [
   // one row per WhatsApp message the server sends (kept for good, unlike the chat copies), so the super admin can see usage per clinic
   table('whatsapp_usage', 'usage_id', `kind VARCHAR(10) NOT NULL, template TEXT, ok BOOLEAN NOT NULL DEFAULT TRUE`),
   'CREATE INDEX IF NOT EXISTS whatsapp_usage_clinic ON whatsapp_usage (hospital_id, created_at)',
+  // sent from the clinic's own connected number: they pay WhatsApp themselves, so no credit is used
+  ...columns('whatsapp_usage', ['own_number BOOLEAN NOT NULL DEFAULT FALSE']),
   table('whatsapp_chats', 'chat_id', `phone VARCHAR(20) NOT NULL, assigned_to INTEGER REFERENCES employees(employee_id) ON DELETE SET NULL`),
   'CREATE UNIQUE INDEX IF NOT EXISTS whatsapp_chats_phone ON whatsapp_chats (hospital_id, phone)',
   table('whatsapp_quick_replies', 'reply_id', `title VARCHAR(60) NOT NULL, body TEXT NOT NULL`),
@@ -285,6 +287,10 @@ const STATEMENTS = [
   // income tax on salary (TDS)
   ...columns('payroll', ['tds NUMERIC(12,2) DEFAULT 0']),
   ...columns('payroll_settings', ['tds_enabled BOOLEAN DEFAULT FALSE', 'tan VARCHAR(10)', 'employer_pan VARCHAR(10)']),
+  // what clinics pay ManagerXP online (routes/planPay.js): plans and extra branches
+  table('platform_payments', 'platform_payment_id', "kind VARCHAR(10) NOT NULL, plan_id INTEGER, quantity INTEGER, amount NUMERIC(10,2) NOT NULL, total NUMERIC(10,2) NOT NULL, base_ends_at TIMESTAMPTZ, days INTEGER NOT NULL, order_id VARCHAR(60) UNIQUE NOT NULL, status VARCHAR(10) NOT NULL, gateway_payment_id VARCHAR(60), paid_at TIMESTAMPTZ, buyer_gstin VARCHAR(15), buyer_state VARCHAR(2), invoice_no VARCHAR(16) UNIQUE, invoice JSONB"),
+  // one running invoice number per financial year, shared by all clinics (so no hospital_id)
+  'CREATE TABLE IF NOT EXISTS platform_invoice_numbers (fy VARCHAR(5) PRIMARY KEY, last INTEGER NOT NULL)',
   // go-live: the patient's number in the old system
   ...columns('patients', ['legacy_id VARCHAR(50)']),
   // NABH-style safety registers (entries are never edited or deleted, only closed)
