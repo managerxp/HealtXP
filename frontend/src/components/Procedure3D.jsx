@@ -1,9 +1,12 @@
-// Moving 3D cut-away pictures that show a patient how a treatment is done. Built from shapes in code (no model files).
+// Moving 3D cut-away pictures that show a patient how a treatment is done. The teeth, gums, bone and implant are our own
+// Blender models (blender/make_models.py); if that file cannot load, simpler shapes drawn in code are used.
 import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { gsap } from "gsap";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import modelsUrl from "../assets/models/dental.glb?url";
 
 export const PROCEDURE_STEPS = {
   "Implant": [
@@ -96,8 +99,17 @@ const PULP = [[-0.4, 0], [-0.42, 0.45], [-0.34, 0.78, -0.24, 0.6], [0, 0.38, 0.2
 const canal = (s) => [[s * 0.455, 0], [s * 0.545, 0], [s * 0.62, 1.42, s * 0.4, 2.72], [s * 0.4, 3.15], [s * 0.12, 3.15], [s * 0.2, 2.17], [s * 0.42, 1.22, s * 0.455, 0]];
 const CAP = [[-0.95, -0.12], [-1.3, 0.55, -1.14, 1.12], [-1.05, 1.82, -0.56, 1.74], [-0.2, 1.62, 0, 1.4], [0.2, 1.62, 0.56, 1.74], [1.05, 1.82, 1.14, 1.12], [1.3, 0.55, 0.95, -0.12]];
 
-function build(world, kind) {
+function build(world, kind, models) {
   const std = (o) => new THREE.MeshPhysicalMaterial(o);
+  // a Blender model carries its own colours; "settings" is only how shiny and wet it is
+  const model = (name, settings, fallback) => {
+    if (!models[name]) return fallback();
+    const m = new THREE.Mesh(models[name].clone(), std({ vertexColors: true, ...settings }));
+    m.castShadow = m.receiveShadow = true;
+    return m;
+  };
+  const ENAMEL_LOOK = { roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.06, ior: 1.63, transparent: true };
+  const GUM_LOOK = { roughness: 0.4, clearcoat: 0.8, clearcoatRoughness: 0.25, sheen: 0.4, sheenColor: new THREE.Color("#ffb3b8") };
   const boneGrain = grain("#e7d3ae", ["#b98f62", "#c9a477", "#f3e6c8"], 6, 620);
   const bone = std({ map: boneGrain, bumpMap: boneGrain, bumpScale: 2.5, roughness: 0.82 });
   const gumMat = std({ map: grain("#d4717a", ["#c25e69", "#e28a8f"], 2, 900), roughness: 0.42, clearcoat: 0.7, clearcoatRoughness: 0.3, sheen: 0.5, sheenColor: new THREE.Color("#ffb3b8") });
@@ -111,12 +123,12 @@ function build(world, kind) {
   const g = () => { const x = new THREE.Group(); world.add(x); return x; };
 
   // the jaw bone under everything, and a healthy neighbour on each side
-  world.add(slice([[-4.1, -4.1], [4.1, -4.1], [4.1, -0.35], [2.6, -0.2, 1.3, -0.3], [0, -0.42, -1.3, -0.3], [-2.6, -0.2, -4.1, -0.35]], 0, 1.7, bone, 0.14));
-  const tooth = (x) => { const t = g(); t.position.x = x; t.add(slice(ENAMEL, 0.1, 1.0, enamel(), 0.14), slice(DENTIN, 0.16, 0.9, dentin, 0.06), slice(PULP, 0.2, 0.05, std({ color: "#c9737a", roughness: 0.45 }), 0.02)); return t; };
+  world.add(model("bone", { roughness: 0.78 }, () => slice([[-4.1, -4.1], [4.1, -4.1], [4.1, -0.35], [2.6, -0.2, 1.3, -0.3], [0, -0.42, -1.3, -0.3], [-2.6, -0.2, -4.1, -0.35]], 0, 1.7, bone, 0.14)));
+  const tooth = (x) => { const t = g(); t.position.x = x; t.add(model("enamel", ENAMEL_LOOK, () => slice(ENAMEL, 0.1, 1.0, enamel(), 0.14)), model("dentin", { roughness: 0.5 }, () => slice(DENTIN, 0.16, 0.9, dentin, 0.06)), slice(PULP, 0.2, 0.05, std({ color: "#c9737a", roughness: 0.45 }), 0.02)); return t; };
   const neighbour = (x) => { tooth(x).scale.set(0.92, 0.95, 1); };
   neighbour(-2.55); neighbour(2.55);
-  const gumPiece = (points) => slice(points, 0.3, 1.9, gumMat, 0.12);
-  const gumSide = (s) => world.add(gumPiece([[s * 1.45, -0.34], [s * 1.62, 0.16, s * 1.85, 0.04], [s * 2.55, -0.14, s * 3.25, 0.04], [s * 3.55, 0.2, s * 4.05, 0.02], [s * 4.05, -0.5], [s * 2.6, -0.38, s * 1.45, -0.55]]));
+  const gumPiece = (name, points) => model(name, GUM_LOOK, () => slice(points, 0.3, 1.9, gumMat, 0.12));
+  const gumSide = (s) => world.add(gumPiece(s < 0 ? "gumSideL" : "gumSideR", [[s * 1.45, -0.34], [s * 1.62, 0.16, s * 1.85, 0.04], [s * 2.55, -0.14, s * 3.25, 0.04], [s * 3.55, 0.2, s * 4.05, 0.02], [s * 4.05, -0.5], [s * 2.6, -0.38, s * 1.45, -0.55]]));
 
   const makeBur = () => {
     const bur = new THREE.Group();
@@ -125,8 +137,8 @@ function build(world, kind) {
     bur.position.z = 0.5; world.add(bur);
     return bur;
   };
-  const gumAround = () => { gumSide(-1); gumSide(1); for (const s of [-1, 1]) world.add(gumPiece([[s * 0.93, -0.3], [s * 1.0, 0.2, s * 1.18, 0.05], [s * 1.45, -0.34], [s * 1.45, -0.55], [s * 0.9, -0.55]])); };
-  const crownCap = (color) => { const c = slice(CAP, 0.55, 1.6, std({ color, roughness: 0.12, clearcoat: 1, transparent: true }), 0.14); world.add(c); return c; };
+  const gumAround = () => { for (const s of [-1, 1]) world.add(gumPiece(s < 0 ? "gumFullL" : "gumFullR", [[s * 0.9, -0.3], [s * 0.98, 0, s * 1.14, 0.04], [s * 1.3, 0.3, s * 1.46, 0.08], [s * 1.6, 0, s * 1.8, -0.1], [s * 2.55, -0.32, s * 3.3, -0.08], [s * 3.6, 0.18, s * 4.05, 0.04], [s * 4.05, -0.55], [s * 0.9, -0.55]])); };
+  const crownCap = (color) => { const c = model("cap", { ...ENAMEL_LOOK, color }, () => slice(CAP, 0.55, 1.6, std({ color, roughness: 0.12, clearcoat: 1, transparent: true }), 0.14)); world.add(c); return c; };
   const DECAY = [[-0.72, 0.1], [-0.5, 0.45, -0.1, 0.12], [0.05, -0.2, -0.16, -0.4], [-0.45, -0.55, -0.6, -0.3], [-0.85, -0.1, -0.72, 0.1]];
   const decayMat = () => std({ color: "#3d2417", roughness: 0.95 });
 
@@ -134,11 +146,11 @@ function build(world, kind) {
     gumAround();
     const t = tooth(0);
     const at = (mesh, y) => { mesh.position.y = y; t.add(mesh); return mesh; };
-    const cavity = at(slice(DECAY, 0.24, 0.03, dark, 0.04), 1.3);
-    const decay = at(slice(DECAY, 0.26, 0.03, decayMat(), 0.02), 1.3);
+    const cavity = at(slice(DECAY, 0.18, 0.03, dark, 0.02), 1.05);
+    const decay = at(slice(DECAY, 0.19, 0.03, decayMat(), 0.01), 1.05);
     const fillMat = std({ color: "#f1e9d2", roughness: 0.25, clearcoat: 1, emissive: "#2a7fff", emissiveIntensity: 0 });
-    const layers = [[[-0.6, -0.5], [-0.1, -0.4], [-0.02, -0.15], [-0.72, -0.2]], [[-0.72, -0.2], [-0.02, -0.15], [0.02, 0.05], [-0.8, 0]], [[-0.8, 0], [0.02, 0.05], [-0.1, 0.18, -0.4, 0.32], [-0.65, 0.3, -0.8, 0]]].map((pts) => at(slice(pts, 0.29, 0.04, fillMat, 0.02), 1.3));
-    const polished = at(slice(DECAY, 0.31, 0.03, std({ color: "#f3ecd6", roughness: 0.12, clearcoat: 1 }), 0.05), 1.3);
+    const layers = [[[-0.6, -0.5], [-0.1, -0.4], [-0.02, -0.15], [-0.72, -0.2]], [[-0.72, -0.2], [-0.02, -0.15], [0.02, 0.05], [-0.8, 0]], [[-0.8, 0], [0.02, 0.05], [-0.1, 0.18, -0.4, 0.32], [-0.65, 0.3, -0.8, 0]]].map((pts) => at(slice(pts, 0.2, 0.04, fillMat, 0.01), 1.05));
+    const polished = at(slice(DECAY, 0.21, 0.03, std({ color: "#ded8c4", roughness: 0.12, clearcoat: 1 }), 0.01), 1.05);
     const bur = makeBur();
     const lamp = turned([[0, 0], [0.45, 1.5], [0.46, 1.6], [0, 1.6]], std({ color: "#4aa8ff", emissive: "#2a7fff", emissiveIntensity: 1.5, transparent: true, opacity: 0.35, depthWrite: false }), 32);
     const wand = turned([[0, 1.6], [0.5, 1.65], [0.3, 2.0], [0.24, 3.6], [0, 3.6]], steel, 32);
@@ -160,7 +172,7 @@ function build(world, kind) {
     gumAround();
     const t = tooth(0), outer = t.children[0];
     const crack = slice([[-0.55, 1.55], [-0.2, 0.9], [-0.45, 0.6], [-0.05, 0.15], [-0.35, 0.62], [-0.08, 0.92], [-0.4, 1.55]], 0.26, 0.02, decayMat(), 0.015); t.add(crack);
-    const decay = slice(DECAY, 0.27, 0.03, decayMat(), 0.02); decay.position.y = 1.3; t.add(decay);
+    const decay = slice(DECAY, 0.27, 0.03, decayMat(), 0.02); decay.position.y = 1.05; t.add(decay);
     const bur = makeBur();
     const temp = crownCap("#e9dcc0"), cap = crownCap("#f7f3e8");
     return (p, t2) => {
@@ -181,7 +193,7 @@ function build(world, kind) {
     const hollow = std({ color: "#5a2a26", roughness: 0.85, transparent: true });
     const socket = slice(DENTIN, 0.08, 0.02, hollow, 0.07); world.add(socket);
     const t = tooth(0);
-    const decay = slice(DECAY, 0.27, 0.03, decayMat(), 0.02); decay.position.y = 1.3; decay.scale.set(1.5, 1.6, 1); t.add(decay);
+    const decay = slice(DECAY, 0.27, 0.03, decayMat(), 0.02); decay.position.y = 1.05; decay.scale.set(1.5, 1.6, 1); t.add(decay);
     const rot = slice([[-0.5, 1.0], [0.1, 0.9, 0.2, 0.1], [-0.3, -0.6], [-0.6, 0.1, -0.5, 1.0]], 0.26, 0.02, decayMat(), 0.02); t.add(rot);
     return (p, t2) => {
       const live = (i) => p >= i && p < i + 1;
@@ -198,13 +210,13 @@ function build(world, kind) {
     t.children[2].material = pulp;
     const empty = slice(PULP, 0.19, 0.05, dark, 0.02); t.add(empty);
     const at = (mesh, y) => { mesh.position.y = y; t.add(mesh); return mesh; };
-    const hole = at(slice([[-0.27, -0.95], [0.27, -0.95], [0.4, 0], [-0.4, 0]], 0.23, 0.04, dark, 0.02), 1.5);
-    const decay = at(slice([[-0.72, 0.1], [-0.5, 0.45, -0.1, 0.12], [0.05, -0.2, -0.16, -0.55], [-0.3, -0.95, -0.42, -0.5], [-0.8, -0.35, -0.72, 0.1]], 0.25, 0.03, std({ color: "#3d2417", roughness: 0.95 }), 0.02), 1.38);
+    const hole = at(slice([[-0.27, -0.95], [0.27, -0.95], [0.4, 0], [-0.4, 0]], 0.23, 0.04, dark, 0.02), 1.26);
+    const decay = at(slice([[-0.72, 0.1], [-0.5, 0.45, -0.1, 0.12], [0.05, -0.2, -0.16, -0.55], [-0.3, -0.95, -0.42, -0.5], [-0.8, -0.35, -0.72, 0.1]], 0.25, 0.03, std({ color: "#3d2417", roughness: 0.95 }), 0.02), 1.12);
     const fills = [-1, 1].map((s) => at(slice(canal(s), 0.25, 0.04, std({ color: "#ec8a5a", roughness: 0.4, clearcoat: 0.5 }), 0.012), -2.72));
     const water = std({ color: "#4fb6e8", roughness: 0.05, transmission: 0.3, transparent: true, clearcoat: 1 });
     const wash = at(slice(PULP, 0.27, 0.03, water, 0.02), 0);
     const bubbles = Array.from({ length: 22 }, (_, i) => at(new THREE.Mesh(new THREE.SphereGeometry(0.035 + (i % 3) * 0.012, 12, 12), water), 0));
-    const seal = at(slice([[-0.3, -0.12], [0, -0.34], [0.3, -0.12], [0.41, 0], [0.42, 0.55], [0.27, 0.6], [0.4, 1.47], [-0.4, 1.47], [-0.27, 0.6], [-0.42, 0.55], [-0.41, 0]], 0.27, 0.05, std({ color: "#dfe7ee", roughness: 0.2, clearcoat: 1 }), 0.02), 0);
+    const seal = at(slice([[-0.3, -0.12], [0, -0.34], [0.3, -0.12], [0.41, 0], [0.42, 0.55], [0.27, 0.6], [0.4, 1.36], [0, 1.26], [-0.4, 1.36], [-0.27, 0.6], [-0.42, 0.55], [-0.41, 0]], 0.27, 0.05, std({ color: "#dfe7ee", roughness: 0.2, clearcoat: 1 }), 0.02), 0);
     const bur = makeBur();
     const files = [-1, 1].map((s) => {
       const file = new THREE.Group();
@@ -214,7 +226,7 @@ function build(world, kind) {
       file.add(grip); file.rotation.z = s * 0.11; file.position.z = 0.42; world.add(file);
       return { file, s };
     });
-    const cap = slice(CAP, 0.55, 1.6, std({ color: "#f7f3e8", roughness: 0.12, clearcoat: 1, transparent: true }), 0.14); world.add(cap);
+    const cap = crownCap("#ffffff");
 
     return (p, t2) => {
       const k = (i) => smooth((p - i) / 0.75), live = (i) => p >= i && p < i + 1;
@@ -249,7 +261,7 @@ function build(world, kind) {
   // the two flaps over the gap, hinged at their outer edge
   const flaps = [-1, 1].map((s) => {
     const hinge = g(); hinge.position.set(s * 1.45, -0.4, 0);
-    const piece = gumPiece([[0, 0.06], [-s * 0.6, 0.24, -s * 1.43, 0.14], [-s * 1.43, -0.14], [-s * 0.7, -0.08, 0, -0.14]]);
+    const piece = gumPiece(s < 0 ? "flapL" : "flapR", [[0, 0.06], [-s * 0.6, 0.24, -s * 1.43, 0.14], [-s * 1.43, -0.14], [-s * 0.7, -0.08, 0, -0.14]]);
     hinge.add(piece); return { hinge, s };
   });
   const socket = slice([[-0.34, 0], [0.34, 0], [0.3, -2.1], [0, -2.45, -0.3, -2.1]], 0.04, 0.02, dark, 0.02); socket.position.y = -0.36; world.add(socket);
@@ -261,12 +273,12 @@ function build(world, kind) {
   const thread = [[0, -2.38], [0.2, -2.34]];
   for (let y = -2.2, i = 0; y < -0.3; y += 0.085, i++) thread.push([(i % 2 ? 0.29 : 0.42) * (0.78 + 0.22 * clamp((y + 2.2) / 1.2)), y]);
   thread.push([0.36, -0.22], [0.36, 0], [0.2, 0.02], [0, 0.02]);
-  const implant = turned(thread, metal); implant.position.z = 0.2; world.add(implant);
+  const implant = model("implant", { metalness: 1, roughness: 0.3 }, () => turned(thread, metal)); implant.position.z = 0.2; world.add(implant);
   const cover = turned([[0, 0], [0.3, 0], [0.27, 0.12], [0, 0.17]], gold); cover.position.z = 0.2; world.add(cover);
   const glow = std({ color: "#34d399", emissive: "#10b981", emissiveIntensity: 0.8, transparent: true, depthWrite: false });
   const halo = turned(thread.map(([r, y]) => [r ? r + 0.14 : 0, y - (r ? 0 : 0.1)]), glow, 48); halo.position.z = 0.2; world.add(halo);
   const abutment = turned([[0, 0], [0.3, 0], [0.36, 0.28], [0.27, 0.42], [0.22, 1.05], [0.16, 1.12], [0, 1.12]], gold); abutment.position.z = 0.2; world.add(abutment);
-  const cap = slice(CAP, 0.62, 1.25, std({ color: "#f7f3e8", roughness: 0.12, clearcoat: 1, transparent: true }), 0.14); cap.scale.set(0.95, 0.9, 1); world.add(cap);
+  const cap = crownCap("#ffffff"); cap.scale.set(0.95, 0.9, 1); cap.position.z = 0.07;
   const TOP = -0.42; // where the top of the implant sits
 
   return (p, t2) => {
@@ -316,7 +328,10 @@ export default function Procedure3D({ kind, onFail }) {
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.target.set(0, -0.55, 0); controls.enablePan = false; controls.enableDamping = true; controls.minDistance = 6; controls.maxDistance = 20;
     controls.minAzimuthAngle = -1.1; controls.maxAzimuthAngle = 1.1; controls.minPolarAngle = 0.7; controls.maxPolarAngle = 2.1; // the cut face is the front
-    const show = build(world, kind);
+    // the Blender models arrive a moment later; if they cannot be read the drawing still works with simple shapes
+    let show = null, gone = false;
+    const start = (models) => { if (!gone) show = build(world, kind, models); };
+    new GLTFLoader().load(modelsUrl, (file) => { const models = {}; file.scene.traverse((o) => { if (o.isMesh) models[o.name] = o.geometry; }); start(models); }, undefined, () => start({}));
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 14), new THREE.ShadowMaterial({ opacity: 0.35 }));
     floor.rotation.x = -Math.PI / 2; floor.position.y = -4.45; floor.receiveShadow = true; world.add(floor);
     const size = new ResizeObserver(() => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; renderer.setSize(w, h); camera.aspect = w / h; camera.zoom = Math.min(1, w / h / 1.15); camera.updateProjectionMatrix(); });
@@ -334,12 +349,12 @@ export default function Procedure3D({ kind, onFail }) {
     renderer.setAnimationLoop((now) => {
       const p = clock.current.p;
       fly.current(Math.floor(p));
-      show(p, now / 1000);
+      show?.(p, now / 1000);
       controls.update();
       renderer.render(world, camera);
     });
     return () => {
-      renderer.setAnimationLoop(null); size.disconnect(); controls.dispose();
+      gone = true; renderer.setAnimationLoop(null); size.disconnect(); controls.dispose(); gsap.killTweensOf([camera.position, controls.target]);
       world.traverse((o) => { o.geometry?.dispose(); o.material?.map?.dispose(); o.material?.dispose(); });
       room.dispose(); env.dispose(); pmrem.dispose(); renderer.dispose(); renderer.domElement.remove();
     };
