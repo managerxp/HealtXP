@@ -18,7 +18,7 @@ export default function DentalCare() {
   const [q, setQ] = useState(""), [pts, setPts] = useState([]), [pat, setPat] = useState(null), [d, setD] = useState(null), [opt, setOpt] = useState({ conditions: [], procedures: [] }), [milk, setMilk] = useState(false);
   const [mode, setMode] = useState(""), [f, setF] = useState({}), [e, setE] = useState(""), [sel, setSel] = useState([]);
   const { user } = useAuth() || {};
-  const [flat, setFlat] = useState(false), [tooth, setTooth] = useState(36), [apart, setApart] = useState(0), [gap, setGap] = useState(0.35), [arch, setArch] = useState("both");
+  const [flat, setFlat] = useState(false), [tooth, setTooth] = useState(36), [apart, setApart] = useState(0), [gap, setGap] = useState(0.35), [arch, setArch] = useState("both"), [chewing, setChewing] = useState(false);
   const no3d = useCallback(() => setFlat(true), []);
   const [view, setView] = useState("patient"), [consent, setConsent] = useState(null);
   useEffect(() => { api.get("/dental/options").then((r) => setOpt(r.data)).catch(() => {}); }, []);
@@ -68,8 +68,8 @@ export default function DentalCare() {
         {flat ? <Box bg="white" borderWidth="1px" borderRadius="md" p={2} mb={2}><ToothChart milk={milk} teeth={d.teeth} colours={COL} label={nice} onPick={(t, c) => open("tooth", { tooth: t, condition: c?.condition || "healthy", note: c?.note || "" })} /></Box>
           : <SimpleGrid templateColumns={{ base: "minmax(0, 1fr)", lg: "minmax(0, 2fr) minmax(0, 1fr)" }} spacing={3} mb={2}>
             <Box bg="white" borderWidth="1px" borderRadius="md" p={2} minW={0} overflow="hidden">
-              <Suspense fallback={<HStack h="440px" justify="center"><Spinner /><Text>Loading the 3D jaw</Text></HStack>}><Jaw3D teeth={d.teeth} colours={COL} selected={tooth} apart={apart} mouthOpen={gap} arch={arch} onPick={(t) => { setTooth(t); setApart(0); }} onFail={no3d} /></Suspense>
-              <HStack px={2} mb={1}>{[["both", "Both jaws"], ["upper", "Upper"], ["lower", "Lower"]].map(([k, l]) => <Button key={k} size="xs" variant={arch === k ? "solid" : "outline"} aria-pressed={arch === k} onClick={() => setArch(k)}>{l}</Button>)}</HStack>
+              <Suspense fallback={<HStack h="440px" justify="center"><Spinner /><Text>Loading the 3D jaw</Text></HStack>}><Jaw3D teeth={d.teeth} colours={COL} selected={tooth} apart={apart} mouthOpen={gap} arch={arch} chewing={chewing} onPick={(t) => { setTooth(t); setApart(0); }} onFail={no3d} /></Suspense>
+              <HStack px={2} mb={1} flexWrap="wrap">{[["both", "Both jaws"], ["upper", "Upper"], ["lower", "Lower"]].map(([k, l]) => <Button key={k} size="xs" variant={arch === k ? "solid" : "outline"} aria-pressed={arch === k} onClick={() => setArch(k)}>{l}</Button>)}{arch === "both" && <Button size="xs" variant={chewing ? "solid" : "outline"} aria-pressed={chewing} onClick={() => setChewing(!chewing)}>{chewing ? "Stop chewing" : "Show chewing"}</Button>}</HStack>
               <HStack px={2} fontSize="xs" color="gray.600" display={arch === "both" ? "flex" : "none"}><Text flexShrink={0}>Open the mouth</Text><Slider aria-label="Open the mouth" value={gap} min={0} max={1} step={0.02} onChange={setGap}><SliderTrack><SliderFilledTrack /></SliderTrack><SliderThumb /></Slider></HStack>
               <Text px={2} fontSize="xs" color="gray.500">Drag to turn, scroll to zoom, tap a tooth. Choose Upper or Lower to see the tooth numbers. The patient's right is on your left.</Text>
             </Box>
