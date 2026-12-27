@@ -10,6 +10,7 @@ import { env, backend, resetDb, startServer, api, adminToken } from "./harness.m
 
 let server, sms;
 const codes = []; // every SMS the backend "sent": [number, text]
+const waSent = []; // every WhatsApp message it "sent" to the fake Meta address
 const sql = async (text, values) => {
   const c = new pg.Client({ connectionString: Object.assign(new URL(env.DATABASE_URL), { pathname: "/xp1_test" }).href });
   await c.connect();
@@ -22,14 +23,19 @@ const ask = (h, phone, extra = {}) => api("POST", "/api/auth/send-otp", { body: 
 const signIn = async (h, phone) => (await api("POST", "/api/auth/verify-otp", { body: { PhoneNumber: phone, mode: "login", hospital_id: id[h], otp: last(phone) } }));
 
 before(async () => {
-  sms = createServer((req, res) => {
+  sms = createServer(async (req, res) => {
+    if (req.method === "POST") {
+      let body = ""; for await (const chunk of req) body += chunk;
+      waSent.push(JSON.parse(body));
+      return res.setHeader("content-type", "application/json").end('{"messages":[{"id":"wamid.test"}]}');
+    }
     const q = new URL(req.url, "http://x").searchParams;
     codes.push([q.get("to"), q.get("text")]);
     res.end("ok");
   });
   await new Promise((r) => sms.listen(6198, r));
   await resetDb();
-  server = await startServer({ extraEnv: { SMS_BASE_URL: "http://localhost:6198/send", SMS_USERNAME: "u", SMS_PASSWORD: "p", SMS_SENDER_ID: "HXP", PATIENT_TEST_PHONE: "9000000077", PATIENT_TEST_CODE: "135790" } });
+  server = await startServer({ extraEnv: { SMS_BASE_URL: "http://localhost:6198/send", SMS_USERNAME: "u", SMS_PASSWORD: "p", SMS_SENDER_ID: "HXP", PATIENT_TEST_PHONE: "9000000077", PATIENT_TEST_CODE: "135790", WHATSAPP_API_URL: "", WHATSAPP_TOKEN: "test", WHATSAPP_PHONE_ID: "1", WHATSAPP_GRAPH_URL: "http://localhost:6198", WHATSAPP_OTP_TEMPLATE: "" } });
   t.super = await adminToken();
   for (const h of ["a", "b"]) {
     const email = `${h}.portal@example.test`;
@@ -179,3 +185,15 @@ test("the test number signs in with the fixed code, nothing is sent, and other n
   assert.notEqual(other.status, 200);
 });
 
+test("a WhatsApp login code matches the Authentication template: the code in the text and on the copy button", async () => {
+  await api("POST", "/api/patients", { token: t.a, body: { hospital_id: id.a, FirstName: "Wati", LastName: "Test", Gender: "Female", DateOfBirth: "1990-01-01", PhoneNumber: "9000000033" } });
+  const r = await ask("a", "9000000033", { channel: "whatsapp" });
+  assert.equal(r.data.channel, "whatsapp", JSON.stringify(r.data));
+  const { template } = waSent.at(-1);
+  const code = template.components[0].parameters[0].text;
+  assert.match(code, /^\d{6}$/);
+  assert.deepEqual(template, { name: "healthxp_login_otp", language: { code: "en" }, components: [
+    { type: "body", parameters: [{ type: "text", text: code }] },
+    { type: "button", sub_type: "url", index: "0", parameters: [{ type: "text", text: code }] },
+  ] });
+});
