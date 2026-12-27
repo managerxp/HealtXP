@@ -417,7 +417,7 @@ export default function Patients() {
                         </button>
                       </td>
                       <td data-label="Demographics">
-                        {ageOf(p)}
+                        {p.dob_estimated ? "about " : ""}{ageOf(p)}
                         {ageOf(p) !== "—" ? " yrs" : ""}, {p.gender || "—"}
                         {p.occupation && <small>{p.occupation}</small>}
                       </td>
@@ -546,7 +546,7 @@ export default function Patients() {
                   {nameOf(previewPatient)}
                 </div>
                 <div style={{ fontSize: "13px", color: "var(--hx-muted)" }}>
-                  {ageOf(previewPatient)} yrs, {previewPatient.gender || "—"}
+                  {previewPatient.dob_estimated ? "about " : ""}{ageOf(previewPatient)} yrs, {previewPatient.gender || "—"}
                 </div>
               </div>
             </div>

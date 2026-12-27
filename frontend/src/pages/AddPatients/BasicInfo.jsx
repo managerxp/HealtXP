@@ -439,7 +439,7 @@ function BasicInfo() {
             <FormErrorMessage fontSize="13px">{errors.LastName}</FormErrorMessage>
           </FormControl>
 
-          <FormControl isInvalid={!!errors.DateOfBirth} isRequired>
+          <FormControl isInvalid={!!errors.DateOfBirth}>
             <FormLabel sx={labelStyle}>Date of Birth</FormLabel>
             <Input
               type="date"
@@ -453,7 +453,7 @@ function BasicInfo() {
           </FormControl>
 
           <FormControl>
-            <FormLabel sx={labelStyle}>Age</FormLabel>
+            <FormLabel sx={labelStyle}>Age (if date of birth is not known)</FormLabel>
             <Input
               type="number"
               name="Age"

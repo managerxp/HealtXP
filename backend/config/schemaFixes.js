@@ -55,6 +55,7 @@ const STATEMENTS = [
 
   // reports go to WhatsApp only for patients who said yes at registration
   ...columns('communication', ['whatsapp_opt_in BOOLEAN NOT NULL DEFAULT FALSE']),
+  ...columns('patients', ['dob_estimated BOOLEAN NOT NULL DEFAULT FALSE']), // date of birth worked out from a stated age
   ...columns('appointments', ['reminder_sent_at TIMESTAMPTZ']),
   // Autopilot: which automatic jobs each hospital turned on, and a record of everything they did. Job "all" is the master switch.
   table('autopilot_settings', 'setting_id', `job VARCHAR(40) NOT NULL, enabled BOOLEAN NOT NULL DEFAULT FALSE,

@@ -143,7 +143,7 @@ function AddressInfo() {
 
         <SimpleGrid columns={{ base: 1, md: 2, xl: 3 }} spacing="14px">
           {/* Country */}
-          <FormControl isInvalid={!!errors.Country} isRequired>
+          <FormControl isInvalid={!!errors.Country}>
             <FormLabel sx={labelStyle}>Country</FormLabel>
             <Select
               name="Country"
@@ -162,7 +162,7 @@ function AddressInfo() {
           </FormControl>
 
           {/* Postal Code */}
-          <FormControl isInvalid={!!errors.PostalCode} isRequired>
+          <FormControl isInvalid={!!errors.PostalCode}>
             <FormLabel sx={labelStyle}>Postal / ZIP Code</FormLabel>
             <Input
               name="PostalCode"
@@ -182,7 +182,7 @@ function AddressInfo() {
           </FormControl>
 
           {/* Address Line 1 */}
-          <FormControl isInvalid={!!errors.AddressLine1} isRequired>
+          <FormControl isInvalid={!!errors.AddressLine1}>
             <FormLabel sx={labelStyle}>Address (house no, street)</FormLabel>
             <Input
               name="AddressLine1"
@@ -224,7 +224,7 @@ function AddressInfo() {
           </FormControl>
 
           {/* City */}
-          <FormControl isInvalid={!!errors.City} isRequired>
+          <FormControl isInvalid={!!errors.City}>
             <FormLabel sx={labelStyle}>City</FormLabel>
             <Input
               name="City"
@@ -252,7 +252,7 @@ function AddressInfo() {
           </FormControl>
 
           {/* State */}
-          <FormControl isInvalid={!!errors.State} isRequired>
+          <FormControl isInvalid={!!errors.State}>
             <FormLabel sx={labelStyle}>State / Province</FormLabel>
             <Input
               name="State"
