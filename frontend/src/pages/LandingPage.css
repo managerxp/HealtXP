@@ -833,3 +833,8 @@
   .hxp-lp .hxp-lp-links { flex-wrap: wrap; }
 }
 .hxp-lp .hxp-lp-link.active { font-weight: 800; text-decoration: underline; text-underline-offset: 6px; }
+.lp-badge { align-self: flex-start; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: #A6E89B; color: #161616; }
+.lp-addons-title { margin: 28px 0 12px; font-size: 20px; }
+.hxp-lp ul.lp-grid.lp-addons { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1040px) { .hxp-lp ul.lp-grid.lp-addons { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .hxp-lp ul.lp-grid.lp-addons { grid-template-columns: minmax(0, 1fr); } }

@@ -16,7 +16,7 @@ test("PF-01 the website's prices need no login and give a clinic fewer parts tha
   const r = await api("GET", "/api/public-plans");
   assert.equal(r.status, 200, JSON.stringify(r.data));
   const by = Object.fromEntries(r.data.plans.map((p) => [p.plan_code, p]));
-  assert.deepEqual([by.CLINIC_M.price, by.HOSP_STARTER_M.price, by.HOSP_GROWTH_Y.price], [3999, 10000, 144000]);
+  assert.deepEqual([by.CLINIC_M.price, by.HOSP_STARTER_M.price, by.HOSP_GROWTH_Y], [3999, 11999, undefined]);
   assert.ok(by.CLINIC_M.excluded_features.includes("ipd"));
   assert.deepEqual(by.HOSP_STARTER_M.excluded_features, []);
   assert.ok(r.data.features.some((f) => f.key === "lab"));
@@ -35,7 +35,7 @@ test("PF-02 a plan closes what it leaves out, limits departments, and only the s
   assert.equal((await api("PUT", `/api/plans/${plan.plan_id}`, { token, body: edit })).status, 403);
   const saved = await api("PUT", `/api/plans/${plan.plan_id}`, { token: root, body: edit });
   assert.equal(saved.status, 200, JSON.stringify(saved.data));
-  assert.deepEqual([saved.data.data.excluded_features, saved.data.data.max_departments, saved.data.data.included_doctors], [["lab"], 1, 1]);
+  assert.deepEqual([saved.data.data.excluded_features, saved.data.data.max_departments, saved.data.data.included_doctors], [["lab"], 1, 5]);
   assert.notEqual((await api("GET", "/api/admissions", { token })).status, 403, "open again");
   assert.equal((await api("GET", "/api/lab-test-master", { token })).status, 403);
 

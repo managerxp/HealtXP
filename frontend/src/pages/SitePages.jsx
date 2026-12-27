@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { BedDouble, Boxes, Check, FlaskConical, Minus, Pill, ShieldCheck, Stethoscope, Users, Wallet } from "lucide-react";
 import { api } from "../utils/api";
+import { extraCost } from "../components/SeatPicker";
 
 const CONTACT = "mailto:support@managerxp.com?subject=HealthXP";
 
@@ -58,10 +59,23 @@ function Pricing() {
 
   const plan = (code) => data.plans.find((p) => p.plan_code === `${code}_${yearly ? "Y" : "M"}`);
   const perMonth = (amount) => (yearly ? amount / 12 : amount);
-  const clinic = plan("CLINIC"), starter = plan("HOSP_STARTER"), growth = plan("HOSP_GROWTH");
-  const included = (p) => data.features.filter((f) => p && !p.excluded_features.includes(f.key));
-  const limit = (p) => (p?.max_departments ? `Up to ${p.max_departments} departments` : "Any number of departments");
+  const clinic = plan("CLINIC"), starter = plan("HOSP_STARTER");
   const tick = (text) => <li key={text}><Check size={16} aria-hidden="true" />{text}</li>;
+  const monthly = (p) => rupees(perMonth(p.price));
+  const addOn = (n) => rupees(extraCost(Number(clinic.extra_doctor_price), n) / (yearly ? 12 : 1));
+  const card = ({ name, who, p, list, main }) => (
+    <article className={main ? "lp-plan lp-plan--main" : "lp-plan"}>
+      {main && <span className="lp-badge">Most popular</span>}
+      <h3>{name}</h3>
+      <p>{who}</p>
+      {p ? <>
+        <div className="lp-price">{monthly(p)}<span> a month</span></div>
+        <p className="lp-small">{yearly ? `${rupees(p.price)} paid once a year` : "Paid monthly"}</p>
+      </> : <p className="lp-small">Ask us for the price.</p>}
+      <ul>{list.map(tick)}</ul>
+      <Link className={`hxp-lp-btn hxp-lp-btn--${main ? "primary" : "secondary"}`} to="/login?mode=signup">Get started</Link>
+    </article>
+  );
 
   return (
     <>
@@ -71,38 +85,27 @@ function Pricing() {
         ))}
       </div>
       <div className="lp-plans">
-        <article className="lp-plan">
-          <h3>Clinic</h3>
-          <p>For clinics and small practices</p>
-          {clinic ? <>
-            <div className="lp-price">{rupees(perMonth(clinic.price))}<span> per doctor a month</span></div>
-            <p className="lp-small">{yearly ? `${rupees(clinic.price)} per doctor, paid once a year` : "Paid monthly"}</p>
-            <ul>{[limit(clinic), "Patients, appointments and billing", "Online booking and patient portal", ...included(clinic).map((f) => f.label)].map(tick)}</ul>
-          </> : <p className="lp-small">Ask us for the clinic price.</p>}
-          <Link className="hxp-lp-btn hxp-lp-btn--secondary" to="/login?mode=signup">Start free trial</Link>
-        </article>
-
-        <article className="lp-plan lp-plan--main">
-          <h3>Hospital</h3>
-          <p>For hospitals with beds and several departments</p>
-          {starter ? <>
-            <div className="lp-price">{rupees(perMonth(starter.price))}<span> a month</span></div>
-            <p className="lp-small">Includes {starter.included_doctors} doctors, then {rupees(perMonth(starter.extra_doctor_price))} a month for each extra doctor</p>
-            {growth && <p className="lp-tier"><strong>Growth: {rupees(perMonth(growth.price))} a month</strong> for {growth.included_doctors} doctors, then {rupees(perMonth(growth.extra_doctor_price))} each</p>}
-            <ul>{["Everything in Clinic", ...(limit(starter) === limit(clinic) ? [] : [limit(starter)]), ...included(starter).filter((f) => clinic?.excluded_features.includes(f.key)).map((f) => f.label)].map(tick)}</ul>
-          </> : <p className="lp-small">Ask us for the hospital price.</p>}
-          <Link className="hxp-lp-btn hxp-lp-btn--primary" to="/login?mode=signup">Start free trial</Link>
-        </article>
-
+        {card({ name: "Clinic", who: `For small clinics up to ${clinic?.included_doctors ?? 5} doctors`, p: clinic,
+          list: ["OPD management", "Pharmacy management", "Appointment scheduling", "Patient portal", "WhatsApp reminders", "Basic reporting", "Email support"] })}
+        {card({ name: "Hospital", who: `For hospitals up to ${starter?.included_doctors ?? 40} doctors`, p: starter, main: true,
+          list: ["Everything in Clinic", "IPD management", "Laboratory module", "Radiology module", "NABH audit trails", "TPA and insurance billing", "HR and payroll", "Asset management", "Advanced analytics", "Priority support"] })}
         <article className="lp-plan">
           <h3>Enterprise</h3>
-          <p>For large hospitals and groups with 15 or more doctors</p>
-          <div className="lp-price">From {rupees(30000)}<span> a month</span></div>
-          <p className="lp-small">Yearly contract</p>
-          <ul>{["Everything in Hospital", "Several branches", "99.5% uptime agreement", "Named account manager", "Priority phone and WhatsApp support", "Data migration and staff training", "FHIR and HL7 connections"].map(tick)}</ul>
-          <a className="hxp-lp-btn hxp-lp-btn--secondary" href={CONTACT}>Talk to us</a>
+          <p>For large hospitals with 50 or more doctors</p>
+          <div className="lp-price">Custom</div>
+          <p className="lp-small">Priced for your hospital</p>
+          <ul>{["Everything in Hospital", "NABH audit trails", "Custom modules", "Dedicated account manager", "SLA guarantee", "On-premise option", "Custom integrations", "24/7 phone support", "Staff training programme"].map(tick)}</ul>
+          <a className="hxp-lp-btn hxp-lp-btn--secondary" href={CONTACT}>Contact sales</a>
         </article>
       </div>
+
+      <h3 className="lp-addons-title">Add-ons</h3>
+      <ul className="lp-grid lp-addons">
+        {clinic && [[1, "1 extra doctor"], [2, "2 extra doctors"], [3, "3 extra doctors"]].map(([n, label]) => (
+          <li key={n}><h3>{label}</h3><div className="lp-price">{addOn(n)}<span> a month</span></div><p>{n === 1 ? "Above what your plan includes." : `Cheaper together than ${n} single ones.`}</p></li>
+        ))}
+        <li><h3>WhatsApp message credits</h3><div className="lp-price">{rupees(3000)}<span> for 10,000 credits</span></div><p>For messages to patients. <a href={CONTACT}>Ask us to add them</a>.</p></li>
+      </ul>
 
       {clinic && starter && (
         <details className="lp-compare">
@@ -144,7 +147,7 @@ const REASONS = [
   ["Medicine stock runs out or expires", "Dispensing takes from the stock by batch and expiry date, and purchases add to it.", "You know what to reorder and what is about to expire."],
   ["Every clinic works differently", "Choose a clinic or a hospital menu and your speciality. Set for each doctor whether patients see the nurse first.", "Staff see only the screens they need, so there is less to learn."],
   ["Patient records must stay private", "Each person signs in with their own login and sees only their role's screens. Two-step sign-in and a record of who saw what are built in.", "You can check who opened a record."],
-  ["Software costs grow with every user", "You pay by the number of doctors. Nurses, reception and other staff are free.", "Give every desk its own login without extra cost."],
+  ["Software costs grow with every user", "Plans are sized by the number of doctors. Nurses, reception and other staff are free.", "Give every desk its own login without extra cost."],
 ];
 
 const STARTING = [
@@ -199,7 +202,7 @@ export function FeaturesContent() {
 export function PricingContent() {
   return (
     <>
-      <Panel title="Pricing by the number of doctors" sub="Nurses, reception and other staff are free. Prices are before GST."><Pricing /></Panel>
+      <Panel title="Simple pricing" sub="Only doctors are counted. Nurses, reception and other staff are free. Prices are before GST."><Pricing /></Panel>
       <Panel title="Questions">{QUESTIONS.map(([q, a]) => <details className="lp-q" key={q}><summary>{q}</summary><p>{a}</p></details>)}</Panel>
     </>
   );

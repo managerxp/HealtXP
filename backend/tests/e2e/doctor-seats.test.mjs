@@ -20,22 +20,25 @@ const doctor = (n, role = "Doctor") => api("POST", "/api/employees", { token: st
 const subscribe = (token, code, seats) => api("POST", "/api/plans/subscribe", { token, body: { hospital_id: h, plan_id: plan(code), seats } });
 
 test("SEAT-01 a clinic asks, the super admin activates, and the price is per doctor", async () => {
-  assert.equal((await subscribe(staff, "HOSP_GROWTH_M", 6)).status, 400, "a hospital plan is not for a clinic");
+  assert.equal((await subscribe(staff, "HOSP_STARTER_M", 6)).status, 400, "a hospital plan is not for a clinic");
   const asked = await subscribe(staff, "CLINIC_Y", 2);
   assert.equal(asked.status, 202, JSON.stringify(asked.data));
-  assert.equal(asked.data.data.amount, 71976);
+  assert.equal(asked.data.data.amount, 35988, "two doctors are inside the clinic plan");
   let seats = (await api("GET", "/api/plans/seats", { token: staff })).data.data;
   assert.equal(seats.active, null);
-  assert.equal(seats.requested.doctor_seats, 2);
+  assert.equal(seats.requested.doctor_seats, 5);
   assert.equal((await subscribe(boss, "CLINIC_Y", 2)).status, 201);
   seats = (await api("GET", "/api/plans/seats", { token: staff })).data.data;
-  assert.equal(seats.active.doctor_seats, 2);
+  assert.equal(seats.active.doctor_seats, 5);
   assert.equal(seats.requested, null);
 });
 
-test("SEAT-02 the third doctor needs another seat; a nurse does not", async () => {
+test("SEAT-02 the sixth doctor needs another seat; a nurse does not", async () => {
   assert.equal((await doctor(1)).status, 201);
   assert.equal((await doctor(2, "Visiting Doctor")).status, 201);
+  assert.equal((await doctor(5)).status, 201);
+  assert.equal((await doctor(6)).status, 201);
+  assert.equal((await doctor(7)).status, 201);
   const third = await doctor(3, "Consultant Doctor");
   assert.equal(third.status, 409, JSON.stringify(third.data));
   assert.equal(third.data.seat_limit, true);
@@ -49,15 +52,15 @@ test("SEAT-02 the third doctor needs another seat; a nurse does not", async () =
 test("SEAT-03 an added seat costs only the days left and keeps the end date", async () => {
   await sql("UPDATE hospital_subscriptions SET ends_at = CURRENT_TIMESTAMP + INTERVAL '73 days' WHERE hospital_id = $1 AND status = 'active'", [h]);
   const before = (await sql("SELECT ends_at FROM hospital_subscriptions WHERE hospital_id = $1 AND status = 'active'", [h]))[0].ends_at;
-  const added = await subscribe(boss, "CLINIC_Y", 3);
+  const added = await subscribe(boss, "CLINIC_Y", 6);
   assert.equal(added.status, 201, JSON.stringify(added.data));
   const sub = added.data.data.subscription;
-  assert.ok(Math.abs(Number(sub.amount_paid) - 35988 / 5) < 5, sub.amount_paid);
+  assert.ok(Math.abs(Number(sub.amount_paid) - 13500 / 5) < 5, sub.amount_paid);
   const now = (await sql("SELECT ends_at, doctor_seats FROM hospital_subscriptions WHERE subscription_id = $1", [sub.subscription_id]))[0];
   assert.equal(now.ends_at.getTime(), before.getTime());
-  assert.equal(now.doctor_seats, 3);
+  assert.equal(now.doctor_seats, 6);
   assert.equal((await doctor(3, "Consultant Doctor")).status, 201);
   assert.equal((await subscribe(boss, "CLINIC_Y", 1)).status, 400, "fewer than the doctors there are");
   const list = (await api("GET", "/api/plans/subscriptions", { token: boss })).data.data.find((s) => s.status === "active");
-  assert.deepEqual([list.active_doctors, list.doctor_seats], [3, 3]);
+  assert.deepEqual([list.active_doctors, list.doctor_seats], [6, 6]);
 });
