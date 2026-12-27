@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import pool from "../config/database.js";
 import { patientExport } from "../services/privacy.js";
 import { payMethods, canPayOnline } from "../utils/clinicPayments.js";
+import { flagResult } from "../utils/labFlags.js";
 
 const router = express.Router();
 const uploads = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../uploads");
@@ -25,6 +26,27 @@ router.get("/reports", safe(async (req, res) => {
     [me(req), req.user.hospital_id],
   );
   res.json({ success: true, reports: rows });
+}));
+
+// the numbers behind the 3D body report: the newest value of each measurement, only from orders whose report has been released.
+// ponytail: numbers only. Yes/no and written results (infection tests included) stay in the PDF, for a doctor to explain.
+router.get("/results", safe(async (req, res) => {
+  const { rows } = await pool.query(
+    `SELECT t.test_name, e.result_data, e.ranges_data, e.result_entry_date
+       FROM lab_test_result_entry e JOIN master_lab_tests t ON t.test_id = e.test_id
+      WHERE e.patient_id = $1 AND e.hospital_id = $2
+        AND EXISTS (SELECT 1 FROM lab_test_reports r WHERE r.order_id = e.test_order_id AND r.hospital_id = e.hospital_id)
+      ORDER BY e.result_entry_date DESC LIMIT 200`,
+    [me(req), req.user.hospital_id],
+  );
+  const latest = new Map();
+  for (const row of rows) for (const p of flagResult(row.result_data, row.ranges_data, new Map()).params) {
+    const key = `${row.test_name}|${p.name}`;
+    if (p.status === "text" || latest.has(key)) continue;
+    const range = row.ranges_data?.[p.name];
+    latest.set(key, { test: row.test_name, name: p.name, value: p.value, unit: p.unit, status: p.status, min: range?.min ?? "", max: range?.max ?? "", at: row.result_entry_date });
+  }
+  res.json({ success: true, results: [...latest.values()] });
 }));
 
 router.get("/appointments", safe(async (req, res) => {

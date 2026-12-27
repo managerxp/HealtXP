@@ -1,10 +1,12 @@
-import { useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import axios from "axios";
-import { BedDouble, CalendarDays, CalendarPlus, FileText, HeartPulse, House, LogOut, Pill, ShieldCheck, Users, Video, Wallet } from "lucide-react";
+import { Activity, BedDouble, CalendarDays, CalendarPlus, FileText, HeartPulse, House, LogOut, Pill, ShieldCheck, Users, Video, Wallet } from "lucide-react";
 import "./PatientPortal.css";
 import useIdle from "../utils/useIdle";
 import { BookTab, BillsTab, FamilyTab, VitalsTab } from "./PortalBooking";
+
+const BodyReport = lazy(() => import("../components/BodyReport")); // the 3D code loads only when this is opened
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:6100/api";
 const read = () => { try { return JSON.parse(sessionStorage.getItem("patientSession")); } catch { return null; } };
@@ -12,7 +14,7 @@ const read = () => { try { return JSON.parse(sessionStorage.getItem("patientSess
 const lines = (v) => (v == null || v === "" ? [] : Array.isArray(v) ? v.flatMap(lines) : typeof v === "object" ? Object.values(v).flatMap(lines) : [String(v)]);
 const day = (d) => (d ? new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "");
 
-const NAV = [["home", "Overview", House], ["book", "Book a visit", CalendarPlus], ["appointments", "Appointments", CalendarDays], ["reports", "Lab reports", FileText],
+const NAV = [["home", "Overview", House], ["book", "Book a visit", CalendarPlus], ["appointments", "Appointments", CalendarDays], ["body", "My body report", Activity], ["reports", "Lab reports", FileText],
   ["prescriptions", "Prescriptions", Pill], ["discharge", "Discharge summaries", BedDouble], ["vitals", "My readings", HeartPulse], ["bills", "Bills", Wallet],
   ["video", "Video visits", Video], ["family", "Family", Users], ["data", "My data", ShieldCheck]];
 
@@ -138,7 +140,7 @@ export default function PatientPortal() {
   const [session, setSession] = useState(read);
   const [tab, setTab] = useState(() => (sessionStorage.getItem("patientWants") ? "book" : "home"));
   const [moving, setMoving] = useState(null), [changed, setChanged] = useState(0);
-  const [reports, setReports] = useState(null);
+  const [reports, setReports] = useState(null), [results, setResults] = useState(null);
   const [appointments, setAppointments] = useState(null);
   const [canPay, setCanPay] = useState(false);
   const [summaries, setSummaries] = useState(null);
@@ -161,9 +163,10 @@ export default function PatientPortal() {
 
   useEffect(() => {
     if (!session) return;
-    setReports(null); setAppointments(null); setSummaries(null); setError("");
+    setReports(null); setResults(null); setAppointments(null); setSummaries(null); setError("");
     const expired = (e) => (e.response?.status === 401 ? signOut() : setError("Could not load your records. Please try again."));
     http("/portal/reports").then((r) => setReports(r.data.reports)).catch(expired);
+    http("/portal/results").then((r) => setResults(r.data.results)).catch(expired);
     http("/portal/appointments").then((r) => { setAppointments(r.data.appointments); setCanPay(!!r.data.online_payment); }).catch(expired);
     http("/portal/video-visits").then((r) => setVisits(r.data.visits)).catch(() => setVisits([]));
     http("/portal/refills").then((r) => setRefills(r.data.requests)).catch(() => {});
@@ -243,6 +246,10 @@ export default function PatientPortal() {
         {error && <div className="pp-error" role="alert">{error}</div>}
 
         {tab === "home" && <Overview person={person} appointments={appointments} reports={reports} prescriptions={prescriptions} summaries={summaries} go={go} />}
+
+        {tab === "body" && (loading(results) ? <p className="pp-empty">Loading…</p> : !results?.length ? <p className="pp-empty">Your body report appears here once the lab releases a report with results.</p> : (
+          <Suspense fallback={<p className="pp-empty">Loading…</p>}><BodyReport key={session.token} results={results} /></Suspense>
+        ))}
 
         {tab === "reports" && (loading(reports) ? <p className="pp-empty">Loading…</p> : !reports?.length ? <p className="pp-empty">No reports yet. They appear here as soon as the lab finishes them.</p> : (
           <ul className="pp-list">
