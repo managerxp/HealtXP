@@ -16,7 +16,27 @@ const setTooth = (hosp, patient, tooth, condition, note, by) => pool.query(`INSE
   ON CONFLICT (hospital_id, patient_id, tooth) DO UPDATE SET condition = EXCLUDED.condition, note = COALESCE(EXCLUDED.note, dental_teeth.note), updated_by = EXCLUDED.updated_by, updated_at = NOW()`, [hosp, patient, tooth, condition, note, by ?? null]);
 
 const IMPLANT = "i.implant_id, i.patient_id, i.tooth, i.maker, i.model, i.size, i.lot_no, i.serial_no, i.placed_on::text AS placed_on, i.note";
-router.get("/options", (req, res) => res.json({ success: true, conditions: CONDITIONS, procedures: Object.entries(PROCEDURES).map(([name, p]) => ({ name, wholeMouth: !!p.wholeMouth })), permanent: PERMANENT, milk: MILK, records: RECORDS }));
+// prices: what this clinic last charged for each treatment, so it is typed only once
+router.get("/options", wrap(async (req, res) => {
+  const last = (await pool.query("SELECT DISTINCT ON (procedure) procedure, cost::float AS cost FROM dental_plan_items WHERE hospital_id = $1 AND cost > 0 ORDER BY procedure, item_id DESC", [h(req)])).rows;
+  res.json({ success: true, conditions: CONDITIONS, procedures: Object.entries(PROCEDURES).map(([name, p]) => ({ name, wholeMouth: !!p.wholeMouth })), permanent: PERMANENT, milk: MILK, records: RECORDS, prices: Object.fromEntries(last.map((r) => [r.procedure, r.cost])) });
+}));
+router.put("/plan/:id/cost", wrap(async (req, res) => {
+  const cost = Number(req.body?.cost);
+  if (!Number.isFinite(cost) || cost < 0 || cost > 9999999) return bad(res, "The price must be a number.");
+  const r = await pool.query("UPDATE dental_plan_items SET cost = $3, updated_at = NOW() WHERE item_id = $1 AND hospital_id = $2 AND invoice_id IS NULL", [Number(req.params.id), h(req), cost]);
+  r.rowCount ? res.json({ success: true }) : bad(res, "This treatment is already on an invoice, or was not found.", 409);
+}));
+// a tap by mistake: only an offer nobody has acted on can be taken off; anything else stays on record
+router.delete("/plan/:id", wrap(async (req, res) => {
+  const r = await pool.query(`DELETE FROM dental_plan_items p WHERE p.item_id = $1 AND p.hospital_id = $2 AND p.status = 'planned' AND p.invoice_id IS NULL
+    AND NOT EXISTS (SELECT 1 FROM dental_consents c WHERE c.item_id = p.item_id) AND NOT EXISTS (SELECT 1 FROM dental_sittings s WHERE s.item_id = p.item_id)`, [Number(req.params.id), h(req)]);
+  r.rowCount ? res.json({ success: true }) : bad(res, "Only a new offer can be removed. Mark it declined instead.", 409);
+}));
+router.get("/last-record", wrap(async (req, res) => {
+  const r = await pool.query("SELECT details FROM dental_plan_items WHERE hospital_id = $1 AND procedure = $2 AND details IS NOT NULL AND item_id <> $3 ORDER BY updated_at DESC LIMIT 1", [h(req), String(req.query.procedure || ""), Number(req.query.not) || 0]);
+  res.json({ success: true, data: r.rows[0]?.details || null });
+}));
 router.get("/patient/:id", wrap(async (req, res) => {
   if (!(await patientOk(req))) return bad(res, "Patient not found.", 404);
   const q = (t) => pool.query(t, [h(req), pid(req)]);
@@ -189,7 +209,7 @@ router.delete("/chairs/:id", wrap(async (req, res) => {
 router.get("/day", wrap(async (req, res) => {
   const day = /^\d{4}-\d{2}-\d{2}$/.test(req.query.date || "") ? req.query.date : new Date().toISOString().slice(0, 10);
   const chairs = (await pool.query("SELECT chair_id, name FROM dental_chairs WHERE hospital_id = $1 AND is_active ORDER BY chair_id", [h(req)])).rows;
-  const appointments = (await pool.query(`SELECT a.appointment_id, a.chair_id, a.status, TO_CHAR(s.slot_start_time, 'HH24:MI') AS start, TO_CHAR(s.slot_end_time, 'HH24:MI') AS "end",
+  const appointments = (await pool.query(`SELECT a.appointment_id, a.chair_id, a.status, p.patient_id, p.first_name, p.last_name, TO_CHAR(s.slot_start_time, 'HH24:MI') AS start, TO_CHAR(s.slot_end_time, 'HH24:MI') AS "end",
       CONCAT_WS(' ', p.first_name, p.last_name) AS patient, CONCAT_WS(' ', e.first_name, e.last_name) AS doctor
     FROM appointments a JOIN patients p ON p.patient_id = a.patient_id JOIN employees e ON e.employee_id = a.emp_id LEFT JOIN doctor_slots s ON s.slot_id = a.slot_id
     WHERE a.hospital_id = $1 AND a.appointment_date = $2 AND a.status NOT IN ('cancelled', 'rescheduled') ORDER BY s.slot_start_time NULLS LAST, a.appointment_id`, [h(req), day])).rows;

@@ -30,13 +30,29 @@ export const printRecord = (clinic, patient, item, def, sittings) => print("Trea
   ${sittings.length ? `<h4>Sittings</h4><ol>${sittings.map((x) => `<li>${safe([x.sitting_date, x.step, x.note].filter(Boolean).join(", "))}</li>`).join("")}</ol>` : ""}`);
 
 // what was done, in detail: the fields depend on the procedure (canals for a root canal)
+// the usual canals of a permanent tooth, filled in to save typing; the dentist changes them as found
+export const canalNames = (tooth) => {
+  const q = Math.floor(tooth / 10), p = tooth % 10, upper = q === 1 || q === 2;
+  if (p >= 6) return upper ? ["MB", "DB", "P"] : ["MB", "ML", "D"];
+  return upper && p === 4 ? ["B", "P"] : ["Single"];
+};
+// what is usually the same from patient to patient
+const USUAL = ["anaesthesia", "irrigation", "medicine", "filling", "material", "advice", "type", "stitches", "appliance", "lab", "graft"];
 export function RecordModal({ item, def, onClose, onSaved, onPrint }) {
-  const [f, setF] = useState(() => ({ ...item.details, canals: item.details?.canals?.length ? item.details.canals : [{}] })), [e, setE] = useState("");
+  const [f, setF] = useState(() => ({ ...item.details, canals: item.details?.canals?.length ? item.details.canals : def.canals && item.tooth ? canalNames(item.tooth).map((name) => ({ name })) : [{}] })), [e, setE] = useState("");
+  const sameAsLast = async () => {
+    try {
+      const last = (await api.get("/dental/last-record", { params: { procedure: item.procedure, not: item.item_id } })).data.data;
+      if (!last) return setE(`No earlier ${item.procedure.toLowerCase()} record to copy yet.`);
+      setE(""); setF((now) => ({ ...now, ...Object.fromEntries(USUAL.filter((k) => last[k] && !now[k]).map((k) => [k, last[k]])) }));
+    } catch (x) { setE(msg(x, "Could not copy")); }
+  };
   const canal = (i, k, v) => setF({ ...f, canals: f.canals.map((c, n) => (n === i ? { ...c, [k]: v } : c)) });
   const save = async () => { try { await api.put(`/dental/plan/${item.item_id}/record`, f); onSaved(); } catch (x) { setE(msg(x, "Could not save")); } };
   return (
     <Modal isOpen onClose={onClose} size="3xl" scrollBehavior="inside"><ModalOverlay /><ModalContent><ModalHeader>{item.procedure} record{item.tooth ? `, tooth ${item.tooth}` : ""}</ModalHeader><ModalCloseButton /><ModalBody><VStack align="stretch" spacing={3}>
       {e && <Alert status="error" borderRadius="md"><AlertIcon />{e}</Alert>}
+      <Button size="sm" variant="outline" colorScheme="teal" alignSelf="flex-start" onClick={sameAsLast}>Same as last time</Button>
       {def.canals && <Box overflowX="auto"><Table size="sm"><Thead><Tr>{CANAL.map(([k, l]) => <Th key={k} px={1}>{l}</Th>)}</Tr></Thead><Tbody>{f.canals.map((c, i) => <Tr key={i}>{CANAL.map(([k, l]) => <Td key={k} px={1}><Input size="sm" minW={k === "note" || k === "ref" ? "130px" : "70px"} aria-label={`${l}, canal ${i + 1}`} inputMode={k === "length" ? "decimal" : undefined} value={c[k] ?? ""} onChange={(x) => canal(i, k, x.target.value)} /></Td>)}</Tr>)}</Tbody></Table>
         {f.canals.length < 8 && <Button size="xs" variant="outline" mt={2} onClick={() => setF({ ...f, canals: [...f.canals, {}] })}>Add a canal</Button>}</Box>}
       <SimpleGrid columns={{ base: 1, md: 2 }} spacing={3}>{def.fields.map(([k, l]) => <FormControl key={k}><FormLabel fontSize="sm">{l}</FormLabel><Input value={f[k] ?? ""} onChange={(x) => setF({ ...f, [k]: x.target.value })} /></FormControl>)}</SimpleGrid>

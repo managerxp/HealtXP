@@ -157,3 +157,21 @@ test("DN-10 treatment record: root canal canals and stages, only for accepted wo
   assert.deepEqual(it.details, { diagnosis: "Pulpitis", canals: [{ name: "MB", ref: "cusp tip", length: "19.5", file: "25", note: "" }] });
   assert.equal(rec.sittings.find((x) => x.item_id === id).step, "Access opening");
 });
+
+test("DN-11 quick entry: remembered price, price change, removing a mistake, last record", async () => {
+  const add = async (cost) => (await call("POST", `/patient/${A.patient}/plan`, { procedure: "Crown", tooth: 16, cost })).data.data.item_id;
+  const one = await add(7000);
+  assert.equal((await call("GET", "/options")).data.prices.Crown, 7000);
+  assert.equal((await call("GET", "/options", undefined, B.token)).data.prices.Crown, undefined, "other clinic's price is not shown");
+  assert.equal((await call("PUT", `/plan/${one}/cost`, { cost: -5 })).status, 400);
+  assert.equal((await call("PUT", `/plan/${one}/cost`, { cost: 7500 }, B.token)).status, 409);
+  assert.equal((await call("PUT", `/plan/${one}/cost`, { cost: 7500 })).status, 200);
+  assert.equal((await call("DELETE", `/plan/${one}`, undefined, B.token)).status, 409);
+  assert.equal((await call("DELETE", `/plan/${one}`)).status, 200);
+  const two = await add(7000);
+  await call("PUT", `/plan/${two}/status`, { status: "accepted" });
+  assert.equal((await call("DELETE", `/plan/${two}`)).status, 409, "agreed work stays on record");
+  await call("PUT", `/plan/${two}/record`, { material: "Zirconia" });
+  assert.equal((await call("GET", "/last-record?procedure=Crown")).data.data.material, "Zirconia");
+  assert.equal((await call("GET", "/last-record?procedure=Crown", undefined, B.token)).data.data, null);
+});

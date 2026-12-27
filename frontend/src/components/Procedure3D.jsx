@@ -1,6 +1,7 @@
 // Moving 3D cut-away pictures that show a patient how a treatment is done. Built from shapes in code (no model files).
 import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+import { gsap } from "gsap";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
@@ -23,11 +24,39 @@ export const PROCEDURE_STEPS = {
     ["The tooth is sealed", "A filling closes the opening at the top."],
     ["A crown protects it", "A crown is often fitted so the treated tooth does not crack."],
   ],
+  "Filling": [
+    ["Decay in the tooth", "There is a small hole of decay in the hard outer part of the tooth."],
+    ["The decay is removed", "The soft, damaged part is cleaned away."],
+    ["The filling is placed", "Tooth-coloured material is built up in the space."],
+    ["A light hardens it", "A blue light sets the filling in a few seconds."],
+    ["Shaped and polished", "The filling is smoothed so the bite feels normal."],
+  ],
+  "Crown": [
+    ["A weak tooth", "A large part of the tooth is damaged and may break."],
+    ["The tooth is shaped", "The outside is trimmed to make room for the crown."],
+    ["A temporary cover", "A temporary crown protects the tooth while the final one is made."],
+    ["The new crown is fixed", "The finished crown is cemented over the tooth."],
+  ],
+  "Extraction": [
+    ["A tooth that cannot be saved", "The damage is too deep to repair."],
+    ["The tooth is loosened", "With the area numbed, the tooth is gently moved until it comes free."],
+    ["The tooth is taken out", "It is lifted out of its socket."],
+    ["The space heals", "The socket fills in over some weeks. The space can later take an implant or a bridge."],
+  ],
+};
+// where the camera looks on each step: [left-right, up-down, distance]
+const VIEW = {
+  "Root canal": [[0, 0, 11], [0, 0.6, 8.5], [0, -0.3, 9], [0, -0.6, 8.5], [0, -0.7, 8.5], [0, 0.6, 8.5], [0, 0.2, 11]],
+  "Implant": [[0, -0.5, 13], [0, 0, 10], [0, -0.6, 9], [0, -0.5, 9], [0, -1.2, 8], [0, 0, 8.5], [0, -0.2, 11]],
+  "Filling": [[0, 0, 11], [-0.2, 0.9, 7.5], [-0.2, 0.9, 7.5], [-0.2, 1.1, 8], [0, 0.3, 10]],
+  "Crown": [[0, 0, 11], [0, 0.7, 8.5], [0, 0.6, 9], [0, 0.3, 11]],
+  "Extraction": [[0, -0.3, 12], [0, 0, 10], [0, 0.6, 12], [0, -0.8, 9]],
 };
 
 const SECONDS = 4.2;
 const clamp = (v) => Math.max(0, Math.min(1, v));
-const smooth = (v) => { const t = clamp(v); return t * t * (3 - 2 * t); };
+const inOut = gsap.parseEase("power2.inOut"), land = gsap.parseEase("back.out(1.3)");
+const smooth = (v) => inOut(clamp(v));
 
 // speckled canvas: bone has pores, the gum and tooth only a fine grain
 function grain(base, dots, size, count) {
@@ -69,9 +98,10 @@ const CAP = [[-0.95, -0.12], [-1.3, 0.55, -1.14, 1.12], [-1.05, 1.82, -0.56, 1.7
 
 function build(world, kind) {
   const std = (o) => new THREE.MeshPhysicalMaterial(o);
-  const bone = std({ map: grain("#e7d3ae", ["#b98f62", "#c9a477", "#f3e6c8"], 6, 620), roughness: 0.82 });
-  const gumMat = std({ map: grain("#d4717a", ["#c25e69", "#e28a8f"], 2, 900), roughness: 0.42, clearcoat: 0.7, clearcoatRoughness: 0.3 });
-  const enamel = () => std({ map: grain("#f4efe2", ["#ece4d0", "#fbf8ef"], 3, 500), roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08 });
+  const boneGrain = grain("#e7d3ae", ["#b98f62", "#c9a477", "#f3e6c8"], 6, 620);
+  const bone = std({ map: boneGrain, bumpMap: boneGrain, bumpScale: 2.5, roughness: 0.82 });
+  const gumMat = std({ map: grain("#d4717a", ["#c25e69", "#e28a8f"], 2, 900), roughness: 0.42, clearcoat: 0.7, clearcoatRoughness: 0.3, sheen: 0.5, sheenColor: new THREE.Color("#ffb3b8") });
+  const enamel = () => std({ map: grain("#f4efe2", ["#ece4d0", "#fbf8ef"], 3, 500), roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08, ior: 1.63, transparent: true });
   const dentin = std({ map: grain("#e6cd98", ["#d9bb80", "#f0dcae"], 1.6, 1600), roughness: 0.55 });
   const pulp = std({ color: "#c2454d", roughness: 0.35, clearcoat: 0.6, emissive: "#7a0c14", emissiveIntensity: 0, transparent: true });
   const dark = std({ color: "#4a2a22", roughness: 0.9 });
@@ -88,9 +118,82 @@ function build(world, kind) {
   const gumPiece = (points) => slice(points, 0.3, 1.9, gumMat, 0.12);
   const gumSide = (s) => world.add(gumPiece([[s * 1.45, -0.34], [s * 1.62, 0.16, s * 1.85, 0.04], [s * 2.55, -0.14, s * 3.25, 0.04], [s * 3.55, 0.2, s * 4.05, 0.02], [s * 4.05, -0.5], [s * 2.6, -0.38, s * 1.45, -0.55]]));
 
+  const makeBur = () => {
+    const bur = new THREE.Group();
+    bur.add(turned([[0, -0.3], [0.17, -0.22], [0.22, 0], [0.13, 0.18], [0.06, 0.22], [0.06, 1.6], [0.2, 1.65], [0.2, 2.6], [0, 2.6]], steel, 24));
+    for (let i = 0; i < 6; i++) { const blade = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.018, 6, 24, 2.2), metal); blade.rotation.set(0.9, (i * Math.PI) / 3, 0); blade.position.y = -0.08; bur.add(blade); }
+    bur.position.z = 0.5; world.add(bur);
+    return bur;
+  };
+  const gumAround = () => { gumSide(-1); gumSide(1); for (const s of [-1, 1]) world.add(gumPiece([[s * 0.93, -0.3], [s * 1.0, 0.2, s * 1.18, 0.05], [s * 1.45, -0.34], [s * 1.45, -0.55], [s * 0.9, -0.55]])); };
+  const crownCap = (color) => { const c = slice(CAP, 0.55, 1.6, std({ color, roughness: 0.12, clearcoat: 1, transparent: true }), 0.14); world.add(c); return c; };
+  const DECAY = [[-0.72, 0.1], [-0.5, 0.45, -0.1, 0.12], [0.05, -0.2, -0.16, -0.4], [-0.45, -0.55, -0.6, -0.3], [-0.85, -0.1, -0.72, 0.1]];
+  const decayMat = () => std({ color: "#3d2417", roughness: 0.95 });
+
+  if (kind === "Filling") {
+    gumAround();
+    const t = tooth(0);
+    const at = (mesh, y) => { mesh.position.y = y; t.add(mesh); return mesh; };
+    const cavity = at(slice(DECAY, 0.24, 0.03, dark, 0.04), 1.3);
+    const decay = at(slice(DECAY, 0.26, 0.03, decayMat(), 0.02), 1.3);
+    const fillMat = std({ color: "#f1e9d2", roughness: 0.25, clearcoat: 1, emissive: "#2a7fff", emissiveIntensity: 0 });
+    const layers = [[[-0.6, -0.5], [-0.1, -0.4], [-0.02, -0.15], [-0.72, -0.2]], [[-0.72, -0.2], [-0.02, -0.15], [0.02, 0.05], [-0.8, 0]], [[-0.8, 0], [0.02, 0.05], [-0.1, 0.18, -0.4, 0.32], [-0.65, 0.3, -0.8, 0]]].map((pts) => at(slice(pts, 0.29, 0.04, fillMat, 0.02), 1.3));
+    const polished = at(slice(DECAY, 0.31, 0.03, std({ color: "#f3ecd6", roughness: 0.12, clearcoat: 1 }), 0.05), 1.3);
+    const bur = makeBur();
+    const lamp = turned([[0, 0], [0.45, 1.5], [0.46, 1.6], [0, 1.6]], std({ color: "#4aa8ff", emissive: "#2a7fff", emissiveIntensity: 1.5, transparent: true, opacity: 0.35, depthWrite: false }), 32);
+    const wand = turned([[0, 1.6], [0.5, 1.65], [0.3, 2.0], [0.24, 3.6], [0, 3.6]], steel, 32);
+    const light = new THREE.Group(); light.add(lamp, wand); light.position.set(-0.45, 1.5, 0.5); world.add(light);
+    return (p, t2) => {
+      const k = (i) => smooth((p - i) / 0.75), live = (i) => p >= i && p < i + 1;
+      decay.scale.setScalar(Math.max(0.001, 1 - k(1))); cavity.visible = p >= 1;
+      bur.visible = live(1) || live(4);
+      const work = clamp((p - Math.floor(p)) / 0.85);
+      bur.position.set(-0.45 + Math.sin(t2 * 9) * (live(4) ? 0.28 : 0.1), 3.8 - Math.sin(Math.PI * work) * (live(4) ? 1.75 : 2.3), 0.5); bur.rotation.y = t2 * 30;
+      layers.forEach((l, i) => { const on = smooth((p - 2 - i * 0.24) / 0.22); l.visible = p >= 2 && on > 0; l.scale.z = Math.max(0.001, on); });
+      polished.visible = p >= 4.4;
+      light.visible = live(3); light.position.y = 1.55 + (1 - smooth((p - 3) / 0.25)) * 2;
+      fillMat.emissiveIntensity = live(3) ? 0.25 + 0.15 * Math.sin(t2 * 12) : 0;
+    };
+  }
+
+  if (kind === "Crown") {
+    gumAround();
+    const t = tooth(0), outer = t.children[0];
+    const crack = slice([[-0.55, 1.55], [-0.2, 0.9], [-0.45, 0.6], [-0.05, 0.15], [-0.35, 0.62], [-0.08, 0.92], [-0.4, 1.55]], 0.26, 0.02, decayMat(), 0.015); t.add(crack);
+    const decay = slice(DECAY, 0.27, 0.03, decayMat(), 0.02); decay.position.y = 1.3; t.add(decay);
+    const bur = makeBur();
+    const temp = crownCap("#e9dcc0"), cap = crownCap("#f7f3e8");
+    return (p, t2) => {
+      const k = (i) => smooth((p - i) / 0.75), live = (i) => p >= i && p < i + 1;
+      const trim = k(1);
+      outer.material.opacity = 1 - trim; outer.visible = trim < 0.99; // the enamel is taken off, the inner tooth stays
+      crack.visible = decay.visible = trim < 0.6;
+      bur.visible = live(1);
+      const a = clamp((p - 1) / 0.85) * Math.PI * 3;
+      bur.position.set(-Math.cos(a) * 1.15, 1.2 + Math.abs(Math.sin(a)) * 0.6, 0.55); bur.rotation.y = t2 * 30;
+      temp.visible = p >= 2 && p < 3.35; temp.position.y = (1 - land(clamp((p - 2) / 0.75))) * 3 + smooth((p - 3) / 0.35) * 3; temp.scale.set(0.96, 0.92, 1);
+      cap.visible = p >= 3.3; cap.position.y = (1 - land(clamp((p - 3.3) / 0.6))) * 3.2;
+    };
+  }
+
+  if (kind === "Extraction") {
+    gumAround();
+    const hollow = std({ color: "#5a2a26", roughness: 0.85, transparent: true });
+    const socket = slice(DENTIN, 0.08, 0.02, hollow, 0.07); world.add(socket);
+    const t = tooth(0);
+    const decay = slice(DECAY, 0.27, 0.03, decayMat(), 0.02); decay.position.y = 1.3; decay.scale.set(1.5, 1.6, 1); t.add(decay);
+    const rot = slice([[-0.5, 1.0], [0.1, 0.9, 0.2, 0.1], [-0.3, -0.6], [-0.6, 0.1, -0.5, 1.0]], 0.26, 0.02, decayMat(), 0.02); t.add(rot);
+    return (p, t2) => {
+      const live = (i) => p >= i && p < i + 1;
+      const wobble = live(1) ? Math.sin(t2 * 10) * 0.09 * Math.sin(Math.PI * clamp((p - 1) / 0.9)) : 0;
+      const out = smooth((p - 2) / 0.8), heal = smooth((p - 3) / 0.85);
+      t.rotation.z = wobble + out * 0.18; t.position.y = smooth((p - 1) / 0.9) * 0.25 + out * 4.4; t.visible = p < 3;
+      socket.visible = heal < 0.99; hollow.opacity = 1 - heal;
+    };
+  }
+
   if (kind === "Root canal") {
-    gumSide(-1); gumSide(1);
-    for (const s of [-1, 1]) world.add(gumPiece([[s * 0.93, -0.3], [s * 1.0, 0.2, s * 1.18, 0.05], [s * 1.45, -0.34], [s * 1.45, -0.55], [s * 0.9, -0.55]]));
+    gumAround();
     const t = tooth(0);
     t.children[2].material = pulp;
     const empty = slice(PULP, 0.19, 0.05, dark, 0.02); t.add(empty);
@@ -102,10 +205,7 @@ function build(world, kind) {
     const wash = at(slice(PULP, 0.27, 0.03, water, 0.02), 0);
     const bubbles = Array.from({ length: 22 }, (_, i) => at(new THREE.Mesh(new THREE.SphereGeometry(0.035 + (i % 3) * 0.012, 12, 12), water), 0));
     const seal = at(slice([[-0.3, -0.12], [0, -0.34], [0.3, -0.12], [0.41, 0], [0.42, 0.55], [0.27, 0.6], [0.4, 1.47], [-0.4, 1.47], [-0.27, 0.6], [-0.42, 0.55], [-0.41, 0]], 0.27, 0.05, std({ color: "#dfe7ee", roughness: 0.2, clearcoat: 1 }), 0.02), 0);
-    const bur = new THREE.Group();
-    const burHead = turned([[0, -0.3], [0.17, -0.22], [0.22, 0], [0.13, 0.18], [0.06, 0.22], [0.06, 1.6], [0.2, 1.65], [0.2, 2.6], [0, 2.6]], steel, 24);
-    for (let i = 0; i < 6; i++) { const blade = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.018, 6, 24, 2.2), metal); blade.rotation.set(0.9, (i * Math.PI) / 3, 0); blade.position.y = -0.08; bur.add(blade); }
-    bur.add(burHead); bur.position.z = 0.5; world.add(bur);
+    const bur = makeBur();
     const files = [-1, 1].map((s) => {
       const file = new THREE.Group();
       file.add(turned([[0, -3.3], [0.022, -2.9], [0.055, 0], [0.055, 0.5], [0, 0.5]], steel, 12));
@@ -190,11 +290,11 @@ export default function Procedure3D({ kind, onFail }) {
   const host = useRef(null), steps = PROCEDURE_STEPS[kind], n = steps.length;
   const still = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   const [step, setStep] = useState(0), [playing, setPlaying] = useState(!still);
-  const clock = useRef({ p: 0, stopAt: n - 0.001, playing: !still });
-  clock.current.playing = playing;
+  const clock = useRef({ p: 0, stopAt: n - 0.001 }), fly = useRef(null), again = useRef(null);
+  const [run, setRun] = useState(0); // a new number restarts the movement
   // a step number plays just that step (or shows its result when motion is turned off); Play runs to the end
-  const goTo = (i) => { Object.assign(clock.current, { p: still ? i + 0.999 : i + 0.001, stopAt: i + 0.999 }); setStep(i); setPlaying(!still); };
-  const play = () => { if (!playing) { if (clock.current.p >= n - 0.01) { clock.current.p = 0; setStep(0); } clock.current.stopAt = n - 0.001; } setPlaying(!playing); };
+  const goTo = (i) => { Object.assign(clock.current, { p: still ? i + 0.999 : i + 0.001, stopAt: i + 0.999 }); setStep(i); setPlaying(!still); setRun((r) => r + 1); again.current?.(); };
+  const play = () => { if (!playing) { if (clock.current.p >= n - 0.01) { clock.current.p = 0; setStep(0); } clock.current.stopAt = n - 0.001; again.current?.(); } setPlaying(!playing); };
 
   useEffect(() => {
     const el = host.current;
@@ -214,20 +314,27 @@ export default function Procedure3D({ kind, onFail }) {
     const rim = new THREE.DirectionalLight("#cfe4ff", 0.8); rim.position.set(-6, 2, 3); world.add(rim);
     camera.position.set(2.2, 1.4, 13);
     const controls = new OrbitControls(camera, renderer.domElement);
-    controls.target.set(0, -0.55, 0); controls.enablePan = false; controls.enableDamping = true; controls.minDistance = 6; controls.maxDistance = 18;
+    controls.target.set(0, -0.55, 0); controls.enablePan = false; controls.enableDamping = true; controls.minDistance = 6; controls.maxDistance = 20;
     controls.minAzimuthAngle = -1.1; controls.maxAzimuthAngle = 1.1; controls.minPolarAngle = 0.7; controls.maxPolarAngle = 2.1; // the cut face is the front
     const show = build(world, kind);
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 14), new THREE.ShadowMaterial({ opacity: 0.35 }));
+    floor.rotation.x = -Math.PI / 2; floor.position.y = -4.45; floor.receiveShadow = true; world.add(floor);
     const size = new ResizeObserver(() => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; renderer.setSize(w, h); camera.aspect = w / h; camera.zoom = Math.min(1, w / h / 1.15); camera.updateProjectionMatrix(); });
     size.observe(el);
-    let last = performance.now();
+    // the camera glides to the part being worked on, unless the person has taken hold of the picture
+    let shown = -1, touched = false;
+    controls.addEventListener("start", () => { touched = true; gsap.killTweensOf([camera.position, controls.target]); });
+    fly.current = (i) => {
+      if (i === shown || touched) return;
+      const [x, y, far] = VIEW[kind][i], duration = shown < 0 || still ? 0 : 1.3; shown = i;
+      gsap.to(controls.target, { x, y, duration, ease: "power3.inOut", overwrite: true });
+      gsap.to(camera.position, { x: x + far * 0.17, y: y + far * 0.15, z: far, duration, ease: "power3.inOut", overwrite: true });
+    };
+    again.current = () => { touched = false; shown = -1; }; // a step button brings the camera back
     renderer.setAnimationLoop((now) => {
-      const c = clock.current, dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now; // the first frame can carry an older time
-      if (c.playing) {
-        c.p = Math.min(c.stopAt, c.p + dt / SECONDS);
-        setStep(Math.floor(c.p)); // React skips the redraw while the number is unchanged
-        if (c.p >= c.stopAt) { c.playing = false; setPlaying(false); }
-      }
-      show(c.p, now / 1000);
+      const p = clock.current.p;
+      fly.current(Math.floor(p));
+      show(p, now / 1000);
       controls.update();
       renderer.render(world, camera);
     });
@@ -236,7 +343,15 @@ export default function Procedure3D({ kind, onFail }) {
       world.traverse((o) => { o.geometry?.dispose(); o.material?.map?.dispose(); o.material?.dispose(); });
       room.dispose(); env.dispose(); pmrem.dispose(); renderer.dispose(); renderer.domElement.remove();
     };
-  }, [kind, n, onFail]);
+  }, [kind, n, onFail, still]);
+
+  // GSAP moves the clock forward; pausing or choosing another step stops the old movement first
+  useEffect(() => {
+    if (!playing) return undefined;
+    const c = clock.current;
+    const tween = gsap.to(c, { p: c.stopAt, duration: Math.max(0, c.stopAt - c.p) * SECONDS, ease: "none", onUpdate: () => setStep(Math.floor(c.p)), onComplete: () => setPlaying(false) });
+    return () => tween.kill();
+  }, [playing, run, n]);
 
   const btn = (on) => ({ padding: "4px 12px", borderRadius: 999, fontSize: 13, fontWeight: 600, border: "1px solid #0F766E", background: on ? "#0F766E" : "transparent", color: on ? "#fff" : "inherit", cursor: "pointer" });
   return (

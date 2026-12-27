@@ -11,7 +11,7 @@ const SHAPES = {
 };
 const kind = (t) => { const p = t % 10; return t > 50 ? (p > 3 ? "molar" : p === 3 ? "canine" : "incisor") : p > 5 ? "molar" : p > 3 ? "premolar" : p === 3 ? "canine" : "incisor"; };
 
-export default function ToothChart({ milk, teeth, colours, label, onPick }) {
+export default function ToothChart({ milk, teeth, colours, label, selected, onPick }) {
   const of = (t) => teeth.find((x) => x.tooth === t);
   return (
     <div style={{ overflowX: "auto" }}>
@@ -22,8 +22,8 @@ export default function ToothChart({ milk, teeth, colours, label, onPick }) {
             const text = `Tooth ${t}${c ? `, ${label(c.condition)}` : ""}${c?.note ? `, ${c.note}` : ""}`;
             const number = <span style={{ fontSize: 12, fontWeight: 600 }}>{t}</span>;
             return (
-              <button key={t} type="button" onClick={() => onPick(t, c)} aria-label={text} title={text}
-                style={{ display: "flex", flexDirection: "column", alignItems: "center", padding: "4px 2px", background: "none", border: 0, cursor: "pointer", color: "#1f2937", marginRight: n === row.length / 2 - 1 ? 14 : 0 }}>
+              <button key={t} type="button" onClick={() => onPick(t, c)} aria-label={text} aria-pressed={t === selected} title={text}
+                style={{ display: "flex", flexDirection: "column", alignItems: "center", padding: "4px 2px", background: t === selected ? "#ccfbf1" : "none", border: 0, borderRadius: 8, cursor: "pointer", color: "#1f2937", marginRight: n === row.length / 2 - 1 ? 14 : 0 }}>
                 {i === 1 && number}
                 <svg width="32" height="64" viewBox="0 0 32 64" aria-hidden="true">
                   <path d={SHAPES[kind(t)]} transform={i === 1 ? "translate(0 64) scale(1 -1)" : undefined} fill={gone ? "#f3f4f6" : colours[c?.condition] || "#fff"} stroke="#6b7280" strokeWidth="1.5" strokeDasharray={gone ? "4 3" : undefined} />

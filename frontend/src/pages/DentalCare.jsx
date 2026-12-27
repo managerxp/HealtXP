@@ -1,19 +1,21 @@
 import React, { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { Slider, SliderTrack, SliderFilledTrack, SliderThumb, Spinner, Box, Button, Heading, HStack, Input, Select, Table, Thead, Tbody, Tr, Th, Td, Badge, Text, Alert, AlertIcon, VStack, FormControl, FormLabel, Textarea, Checkbox, SimpleGrid,
-  Modal, ModalOverlay, ModalContent, ModalHeader, ModalBody, ModalFooter, ModalCloseButton, useDisclosure, useToast } from "@chakra-ui/react";
+  Modal, ModalOverlay, ModalContent, ModalHeader, ModalBody, ModalFooter, ModalCloseButton, useDisclosure, useToast, Menu, MenuButton, MenuList, MenuItem, Wrap } from "@chakra-ui/react";
 import { api } from "../utils/api";
 import { useAuth } from "../context/AuthContext";
 import ToothChart from "../components/ToothChart";
 import { ChairDay, ConsentModal, ImplantRegister, printQuote, printConsent, printRecord, RecordModal } from "./DentalExtras";
 const Jaw3D = lazy(() => import("../components/Jaw3D")); // the 3D library loads only when the jaw is shown
 const Procedure3D = lazy(() => import("../components/Procedure3D"));
-const SHOWN = ["Implant", "Root canal"]; // the treatments that have a moving 3D explanation
+const SHOWN = ["Root canal", "Implant", "Filling", "Crown", "Extraction"]; // the treatments that have a moving 3D explanation
 
 const err = (e, f) => e.response?.data?.message || f;
 const inr = (n) => `₹${Number(n || 0).toLocaleString("en-IN")}`;
 const COL = { healthy: "#fff", caries: "#fca5a5", filled: "#93c5fd", root_canal: "#fcd34d", crown: "#c4b5fd", bridge: "#c4b5fd", implant: "#86efac", fractured: "#fdba74", mobile: "#fdba74", impacted: "#e5e7eb", missing: "#d1d5db", extracted: "#d1d5db" };
 const ST = { planned: ["Offered", "blue"], accepted: ["Accepted", "green"], declined: ["Declined", "gray"], done: ["Done", "purple"] };
 const nice = (c) => String(c).replace("_", " ");
+const TOOTH_WORK = ["Filling", "Root canal", "Crown", "Extraction", "Implant", "Bridge"], MOUTH_WORK = ["Scaling and polishing", "Whitening", "Orthodontic review"];
+const FOUND = [["healthy", "Healthy"], ["caries", "Decay"], ["fractured", "Broken"], ["mobile", "Loose"], ["missing", "Missing"]];
 // Dental: tooth chart (FDI numbers), treatment plan with costs, visit notes that complete plan items.
 export default function DentalCare() {
   const toast = useToast(), box = useDisclosure();
@@ -23,8 +25,11 @@ export default function DentalCare() {
   const [flat, setFlat] = useState(false), [tooth, setTooth] = useState(36), [apart, setApart] = useState(0), [gap, setGap] = useState(0.35), [arch, setArch] = useState("both"), [chewing, setChewing] = useState(false);
   const no3d = useCallback(() => setFlat(true), []);
   const no3dShow = useCallback(() => toast({ status: "warning", title: "This device cannot show 3D pictures" }), [toast]);
-  const [view, setView] = useState("patient"), [consent, setConsent] = useState(null), [record, setRecord] = useState(null), [show, setShow] = useState("Implant");
-  useEffect(() => { api.get("/dental/options").then((r) => setOpt(r.data)).catch(() => {}); }, []);
+  const [view, setView] = useState("patient"), [consent, setConsent] = useState(null), [record, setRecord] = useState(null), [show, setShow] = useState("Root canal"), [todays, setTodays] = useState([]), [busy, setBusy] = useState(false);
+  const loadOpt = useCallback(() => api.get("/dental/options").then((r) => setOpt(r.data)).catch(() => {}), []);
+  useEffect(() => { loadOpt(); }, [loadOpt]);
+  // today's patients: one tap instead of typing a name
+  useEffect(() => { api.get("/dental/day", { params: { date: new Date().toLocaleDateString("en-CA") } }).then((r) => setTodays([...new Map(r.data.data.appointments.map((a) => [a.patient_id, a])).values()])).catch(() => {}); }, []);
   useEffect(() => { if (q.trim().length < 3) return setPts([]); const t = setTimeout(() => api.get("/diabetes/patients", { params: { q } }).then((r) => setPts(r.data.data)), 300); return () => clearTimeout(t); }, [q]);
   const load = useCallback(() => pat && api.get(`/dental/patient/${pat.patient_id}`).then((r) => setD(r.data.data)).catch(() => setD(null)), [pat]);
   useEffect(() => { load(); }, [load]);
@@ -43,19 +48,51 @@ export default function DentalCare() {
     if (mode === "plan") return go(() => api.post(`/dental/patient/${pid}/plan`, f), "Added to the plan");
     return go(() => api.post(`/dental/patient/${pid}/visits`, { ...f, done_item_ids: f.ids || [] }), "Visit saved");
   };
-  // what is known about the tooth picked on the 3D jaw
+  const choose = (p) => { setPat(p); setPts([]); setSel([]); setD(null); setQ(`${p.first_name} ${p.last_name}`); };
+  // one tap: saved at once, with the price this clinic last charged
+  const quick = async (fn, ok) => { if (busy) return; setBusy(true); await act(fn, ok); await loadOpt(); setBusy(false); };
+  const add = (procedure, t) => quick(() => api.post(`/dental/patient/${pid}/plan`, { procedure, tooth: t ?? "", cost: opt.prices?.[procedure] ?? "" }), `${procedure} added${t ? ` to tooth ${t}` : ""}`);
+  const doneToday = (p) => window.confirm(`Mark ${p.procedure}${p.tooth ? ` on tooth ${p.tooth}` : ""} as done today? This goes on the patient's record.`) && quick(() => api.post(`/dental/patient/${pid}/visits`, { done_item_ids: [p.item_id] }), "Marked done, chart updated");
+  const bill = async (ids) => { try { const r = await api.post(`/dental/patient/${pid}/invoice`, { item_ids: ids }); setSel([]); toast({ status: "success", title: `Invoice ${r.data.data.invoice_number} made: ${inr(r.data.data.total)}` }); load(); } catch (x) { toast({ status: "error", title: err(x, "Could not make the invoice") }); } };
+  const unbilled = d?.plan.filter((p) => p.status === "done" && !p.invoice_id && Number(p.cost) > 0) || [];
+  // everything about the picked tooth, one tap each
   const toothPanel = () => {
-    const now = d.teeth.find((t) => t.tooth === tooth), isImplant = now?.condition === "implant";
-    const items = d.plan.filter((p) => p.tooth === tooth), implants = d.implants.filter((i) => i.tooth === tooth);
+    const now = d.teeth.find((t) => t.tooth === tooth), condition = now?.condition || "healthy", gone = ["missing", "extracted"].includes(condition);
+    const implants = d.implants.filter((i) => i.tooth === tooth);
     return (
       <VStack align="stretch" spacing={3} bg="white" borderWidth="1px" borderRadius="md" p={3} fontSize="sm">
-        <FormControl><FormLabel fontSize="xs" mb={1}>Tooth</FormLabel><Select size="sm" value={tooth} onChange={(x) => { const n = Number(x.target.value); setTooth(n); setApart(0); if (arch !== "both") setArch(n < 30 ? "upper" : "lower"); }}>{(opt.permanent || []).map((n) => <option key={n} value={n}>{n}{d.teeth.find((t) => t.tooth === n) ? `, ${nice(d.teeth.find((t) => t.tooth === n).condition)}` : ""}</option>)}</Select></FormControl>
-        <Box><Heading size="sm">Tooth {tooth}</Heading><Text textTransform="capitalize">{nice(now?.condition || "healthy")}</Text>{now?.note && <Text color="gray.600">{now.note}</Text>}</Box>
-        {isImplant && <Box><Text fontSize="xs" mb={1}>Take the implant apart</Text><HStack><Button size="xs" variant="outline" onClick={() => setApart(apart ? 0 : 1)}>{apart ? "Put together" : "Take apart"}</Button></HStack><Text fontSize="xs" color="gray.500" mt={1}>From the gum up: implant, abutment, screw, crown. A drawing, not this patient's scan.</Text></Box>}
+        <HStack justify="space-between"><Heading size="md">Tooth {tooth}</Heading><Select size="sm" w="90px" aria-label="Tooth number" value={tooth} onChange={(x) => { const n = Number(x.target.value); setTooth(n); setApart(0); if (arch !== "both") setArch(n < 30 ? "upper" : "lower"); }}>{(milk ? opt.milk : opt.permanent)?.map((n) => <option key={n} value={n}>{n}</option>)}</Select></HStack>
+        <Box><Text fontWeight="600" mb={1}>What do you see?</Text><Wrap spacing={1}>{FOUND.map(([k, l]) => <Button key={k} size="sm" colorScheme="teal" variant={condition === k ? "solid" : "outline"} aria-pressed={condition === k} isDisabled={busy} onClick={() => quick(() => api.put(`/dental/patient/${pid}/teeth`, { tooth, condition: k }), `Tooth ${tooth}: ${l}`)}>{l}</Button>)}<Button size="sm" variant="ghost" onClick={() => open("tooth", { tooth, condition, note: now?.note || "" })}>Other / note</Button></Wrap>{!FOUND.some(([k]) => k === condition) && <Text mt={1} textTransform="capitalize">Now: {nice(condition)}</Text>}{now?.note && <Text color="gray.600">{now.note}</Text>}</Box>
+        <Box><Text fontWeight="600" mb={1}>Treatment</Text><SimpleGrid columns={2} spacing={2}>{TOOTH_WORK.map((w) => <Button key={w} h="auto" py={2} variant="outline" colorScheme="teal" flexDirection="column" isDisabled={busy || (gone && !["Implant", "Bridge"].includes(w))} onClick={() => add(w, tooth)}><Text>{w}</Text><Text fontSize="xs" fontWeight="400">{opt.prices?.[w] ? inr(opt.prices[w]) : "set price after"}</Text></Button>)}</SimpleGrid></Box>
+        {condition === "implant" && <HStack><Button size="xs" variant="outline" onClick={() => setApart(apart ? 0 : 1)}>{apart ? "Put implant together" : "Take implant apart"}</Button><Button size="xs" variant="outline" onClick={() => open("implant", { tooth })}>Lot and serial number</Button></HStack>}
         {implants.map((i) => <Box key={i.implant_id} borderTopWidth="1px" pt={2}><b>{[i.maker, i.model, i.size].filter(Boolean).join(", ") || "Implant"}</b><Text>Lot {i.lot_no || "not noted"}, serial {i.serial_no || "not noted"}</Text>{i.placed_on && <Text color="gray.600">Placed {i.placed_on}</Text>}<Button size="xs" variant="ghost" colorScheme="red" onClick={() => window.confirm("Remove this implant record?") && act(() => api.delete(`/dental/implants/${i.implant_id}`), "Record removed")}>Remove</Button></Box>)}
-        {items.length > 0 && <Box borderTopWidth="1px" pt={2}>{items.map((p) => <HStack key={p.item_id} justify="space-between"><Text>{p.procedure}</Text><Badge colorScheme={ST[p.status][1]}>{ST[p.status][0]}</Badge></HStack>)}</Box>}
-        <HStack flexWrap="wrap"><Button size="xs" colorScheme="teal" onClick={() => open("tooth", { tooth, condition: now?.condition || "healthy", note: now?.note || "" })}>Change condition</Button><Button size="xs" variant="outline" onClick={() => open("plan", { procedure: "Filling", tooth })}>Add a procedure</Button><Button size="xs" variant="outline" onClick={() => open("implant", { tooth })}>Record an implant</Button></HStack>
       </VStack>
+    );
+  };
+  // each treatment shows one next step; the rest sits under More
+  const planRow = (p) => {
+    const sittings = d.sittings.filter((x) => x.item_id === p.item_id), last = sittings[sittings.length - 1];
+    const open3d = () => { setShow(p.procedure); setView("show"); window.scrollTo(0, 0); };
+    return (
+      <HStack key={p.item_id} bg="white" borderWidth="1px" borderRadius="md" p={3} spacing={3} flexWrap="wrap" opacity={p.status === "declined" ? 0.6 : 1}>
+        {["planned", "accepted", "done"].includes(p.status) && !p.invoice_id && Number(p.cost) > 0 ? <Checkbox aria-label={`Choose ${p.procedure}`} isChecked={sel.includes(p.item_id)} onChange={(x) => setSel(x.target.checked ? [...sel, p.item_id] : sel.filter((i) => i !== p.item_id))} /> : <Box w="16px" />}
+        <Box flex="1" minW="180px"><Text fontWeight="700">{p.procedure} <Text as="span" fontWeight="400" color="gray.600">{p.tooth ? `tooth ${p.tooth}` : "whole mouth"}</Text></Text>
+          <Text fontSize="xs" color="gray.600">{[p.done_on && `Done ${p.done_on}`, last && `Sitting ${sittings.length}${last.step ? `: ${last.step}` : ""}`, p.details?.canals && `Canals ${p.details.canals.map((c) => `${c.name}${c.length ? ` ${c.length} mm` : ""}`).join(", ")}`, p.note, d.consents.some((c) => c.item_id === p.item_id) && "Consent signed"].filter(Boolean).join(". ")}</Text></Box>
+        {p.invoice_number ? <Text>{inr(p.cost)}</Text> : <HStack spacing={1}><Text>₹</Text><Input key={p.cost} size="sm" w="90px" inputMode="decimal" aria-label={`Price of ${p.procedure}`} defaultValue={Number(p.cost) || ""} placeholder="price" onKeyDown={(x) => x.key === "Enter" && x.target.blur()} onBlur={(x) => x.target.value !== "" && Number(x.target.value) !== Number(p.cost) && quick(() => api.put(`/dental/plan/${p.item_id}/cost`, { cost: x.target.value }), "Price saved")} /></HStack>}
+        <Badge colorScheme={p.invoice_number ? (p.is_paid ? "green" : "orange") : ST[p.status][1]}>{p.invoice_number ? (p.is_paid ? "Paid" : "Billed") : ST[p.status][0]}</Badge>
+        {p.status === "planned" && <Button size="sm" colorScheme="green" minW="130px" isDisabled={busy} onClick={() => setStatus(p.item_id, "accepted")}>Patient agrees</Button>}
+        {p.status === "accepted" && <Button size="sm" colorScheme="teal" minW="130px" isDisabled={busy} onClick={() => doneToday(p)}>Done today</Button>}
+        {p.status === "done" && <Button size="sm" variant="outline" colorScheme="teal" minW="130px" onClick={() => setRecord(p)}>{Object.keys(p.details || {}).length ? "Record" : "Add record"}</Button>}
+        {p.status === "declined" && <Button size="sm" variant="outline" minW="130px" onClick={() => setStatus(p.item_id, "planned")}>Offer again</Button>}
+        <Menu isLazy><MenuButton as={Button} size="sm" variant="ghost">More</MenuButton><MenuList>
+          {["accepted", "done"].includes(p.status) && <MenuItem onClick={() => setRecord(p)}>Treatment record</MenuItem>}
+          {p.status === "accepted" && <MenuItem onClick={() => open("sitting", { item_id: p.item_id, procedure: p.procedure, sitting_date: today(), step: "", note: "" })}>Add a sitting</MenuItem>}
+          {["planned", "accepted"].includes(p.status) && <MenuItem onClick={() => setConsent(p)}>Take consent</MenuItem>}
+          {SHOWN.includes(p.procedure) && <MenuItem onClick={open3d}>Show patient in 3D</MenuItem>}
+          {["planned", "accepted"].includes(p.status) && <MenuItem onClick={() => setStatus(p.item_id, "declined")}>Patient declined</MenuItem>}
+          {p.status === "planned" && <MenuItem color="red.500" onClick={() => quick(() => api.delete(`/dental/plan/${p.item_id}`), "Removed")}>Remove, added by mistake</MenuItem>}
+        </MenuList></Menu>
+      </HStack>
     );
   };
   return (
@@ -68,29 +105,30 @@ export default function DentalCare() {
       {view === "implants" && <ImplantRegister onOpen={(p) => { setPat(p); setPts([]); setQ(`${p.first_name} ${p.last_name}`); setD(null); setTooth(p.tooth); setView("patient"); }} />}
       <Box display={view === "patient" ? "block" : "none"}>
       <VStack align="stretch" spacing={2} maxW="560px" mb={4}><Input placeholder="Find the patient: type 3 letters of the name or phone" value={q} onChange={(x) => { setQ(x.target.value); setPat(null); setD(null); }} />
-        {pts.length > 0 && !pat && <Box borderWidth="1px" borderRadius="md" bg="white">{pts.map((p) => <Box key={p.patient_id} px={3} py={2} cursor="pointer" _hover={{ bg: "gray.100" }} onClick={() => { setPat(p); setPts([]); setQ(`${p.first_name} ${p.last_name}`); }}>{p.first_name} {p.last_name} <Text as="span" fontSize="xs" color="gray.500">{p.umr_no}</Text></Box>)}</Box>}</VStack>
+        {pts.length > 0 && !pat && <Box borderWidth="1px" borderRadius="md" bg="white">{pts.map((p) => <Box key={p.patient_id} px={3} py={2} cursor="pointer" _hover={{ bg: "gray.100" }} onClick={() => choose(p)}>{p.first_name} {p.last_name} <Text as="span" fontSize="xs" color="gray.500">{p.umr_no}</Text></Box>)}</Box>}</VStack>
+      {todays.length > 0 && <Wrap mb={4} align="center"><Text fontSize="sm" fontWeight="600">Today:</Text>{todays.map((p) => <Button key={p.patient_id} size="sm" variant={pid === p.patient_id ? "solid" : "outline"} colorScheme="teal" onClick={() => choose(p)}>{p.first_name} {p.last_name}</Button>)}</Wrap>}
       {d && <Box>
-        <HStack mb={2} flexWrap="wrap"><Heading size="sm">Tooth chart</Heading>{[[false, "3D jaw"], [true, "Flat chart"]].map(([k, l]) => <Button key={l} size="xs" variant={flat === k ? "solid" : "outline"} aria-pressed={flat === k} onClick={() => { setFlat(k); if (!k) setMilk(false); }}>{l}</Button>)}<Button size="xs" variant="outline" onClick={() => { setMilk(!milk); setFlat(true); }}>{milk ? "Show adult teeth" : "Show milk teeth"}</Button></HStack>
-        {flat ? <Box bg="white" borderWidth="1px" borderRadius="md" p={2} mb={2}><ToothChart milk={milk} teeth={d.teeth} colours={COL} label={nice} onPick={(t, c) => open("tooth", { tooth: t, condition: c?.condition || "healthy", note: c?.note || "" })} /></Box>
-          : <SimpleGrid templateColumns={{ base: "minmax(0, 1fr)", lg: "minmax(0, 2fr) minmax(0, 1fr)" }} spacing={3} mb={2}>
+        <HStack mb={2} flexWrap="wrap"><Heading size="sm">Tooth chart</Heading>{[[false, "3D jaw"], [true, "Flat chart"]].map(([k, l]) => <Button key={l} size="xs" variant={flat === k ? "solid" : "outline"} aria-pressed={flat === k} onClick={() => { setFlat(k); if (!k) setMilk(false); }}>{l}</Button>)}<Button size="xs" variant="outline" onClick={() => { setMilk(!milk); setFlat(true); setTooth(milk ? 36 : 75); }}>{milk ? "Show adult teeth" : "Show milk teeth"}</Button></HStack>
+        <SimpleGrid templateColumns={{ base: "minmax(0, 1fr)", lg: "minmax(0, 2fr) minmax(0, 1fr)" }} spacing={3} mb={2} alignItems="start">
+          {flat ? <Box bg="white" borderWidth="1px" borderRadius="md" p={2} minW={0}><ToothChart milk={milk} teeth={d.teeth} colours={COL} label={nice} selected={tooth} onPick={(t) => setTooth(t)} /><Text fontSize="xs" color="gray.500">Tap a tooth. The patient's right is on your left.</Text></Box>
+            :
             <Box bg="white" borderWidth="1px" borderRadius="md" p={2} minW={0} overflow="hidden">
               <Suspense fallback={<HStack h="440px" justify="center"><Spinner /><Text>Loading the 3D jaw</Text></HStack>}><Jaw3D teeth={d.teeth} colours={COL} selected={tooth} apart={apart} mouthOpen={gap} arch={arch} chewing={chewing} onPick={(t) => { setTooth(t); setApart(0); }} onFail={no3d} /></Suspense>
               <HStack px={2} mb={1} flexWrap="wrap">{[["both", "Both jaws"], ["upper", "Upper"], ["lower", "Lower"]].map(([k, l]) => <Button key={k} size="xs" variant={arch === k ? "solid" : "outline"} aria-pressed={arch === k} onClick={() => setArch(k)}>{l}</Button>)}{arch === "both" && <Button size="xs" variant={chewing ? "solid" : "outline"} aria-pressed={chewing} onClick={() => setChewing(!chewing)}>{chewing ? "Stop chewing" : "Show chewing"}</Button>}</HStack>
               <HStack px={2} fontSize="xs" color="gray.600" display={arch === "both" ? "flex" : "none"}><Text flexShrink={0}>Open the mouth</Text><Slider aria-label="Open the mouth" value={gap} min={0} max={1} step={0.02} onChange={setGap}><SliderTrack><SliderFilledTrack /></SliderTrack><SliderThumb /></Slider></HStack>
               <Text px={2} fontSize="xs" color="gray.500">Drag to turn, scroll to zoom, tap a tooth. Choose Upper or Lower to see the tooth numbers. The patient's right is on your left.</Text>
             </Box>
-            {toothPanel()}
-          </SimpleGrid>}
+          }
+          {toothPanel()}
+        </SimpleGrid>
+        <Wrap mb={2} align="center"><Text fontSize="sm" fontWeight="600">Whole mouth:</Text>{MOUTH_WORK.map((w) => <Button key={w} size="sm" variant="outline" colorScheme="teal" isDisabled={busy} onClick={() => add(w)}>{w}{opt.prices?.[w] ? `, ${inr(opt.prices[w])}` : ""}</Button>)}</Wrap>
         <HStack spacing={2} flexWrap="wrap" mb={4}>{opt.conditions.map((c) => <HStack key={c} spacing={1}><Box w="12px" h="12px" borderWidth="1px" bg={COL[c]} /><Text fontSize="xs">{nice(c)}</Text></HStack>)}</HStack>
 
-        <HStack justify="space-between" mb={1}><Heading size="sm">Treatment plan</Heading><Button size="xs" colorScheme="teal" onClick={() => open("plan", { procedure: "Filling" })}>Add a procedure</Button></HStack>
-        <Box overflowX="auto" mb={2}><Table size="sm" bg="white"><Thead><Tr><Th /><Th>Tooth</Th><Th>Procedure</Th><Th isNumeric>Cost</Th><Th>Status</Th><Th /></Tr></Thead><Tbody>
-          {d.plan.map((p) => <Tr key={p.item_id}><Td>{["planned", "accepted", "done"].includes(p.status) && !p.invoice_id && Number(p.cost) > 0 && <Checkbox aria-label={`Choose ${p.procedure}`} isChecked={sel.includes(p.item_id)} onChange={(x) => setSel(x.target.checked ? [...sel, p.item_id] : sel.filter((i) => i !== p.item_id))} />}</Td><Td>{p.tooth ?? "Whole mouth"}</Td><Td>{p.procedure}{p.note && <Text fontSize="xs" color="gray.500">{p.note}</Text>}{d.sittings.filter((x) => x.item_id === p.item_id).map((x, n) => <Text key={x.sitting_id} fontSize="xs" color="gray.600">Sitting {n + 1}: {x.sitting_date}{x.step ? `, ${x.step}` : ""}{x.note ? `, ${x.note}` : ""}</Text>)}{p.details?.canals && <Text fontSize="xs" color="gray.600">Canals: {p.details.canals.map((c) => `${c.name}${c.length ? ` ${c.length} mm` : ""}`).join(", ")}</Text>}{d.consents.some((c) => c.item_id === p.item_id) && <Badge colorScheme="teal">Consent signed</Badge>}</Td><Td isNumeric>{inr(p.cost)}</Td><Td><Badge colorScheme={ST[p.status][1]}>{ST[p.status][0]}</Badge>{p.done_on && <Text as="span" fontSize="xs" ml={1}>{p.done_on}</Text>}{p.invoice_number && <Badge ml={1} colorScheme={p.is_paid ? "green" : "orange"}>{p.invoice_number}{p.is_paid ? " paid" : " unpaid"}</Badge>}</Td>
-            <Td><HStack spacing={1} flexWrap="wrap">{SHOWN.includes(p.procedure) && <Button size="xs" variant="outline" onClick={() => { setShow(p.procedure); setView("show"); window.scrollTo(0, 0); }}>Show in 3D</Button>}{["accepted", "done"].includes(p.status) && <Button size="xs" colorScheme="teal" variant="outline" onClick={() => setRecord(p)}>{p.details ? "Treatment record" : "Add record"}</Button>}{p.status === "accepted" && <Button size="xs" variant="outline" onClick={() => open("sitting", { item_id: p.item_id, procedure: p.procedure, sitting_date: today(), step: "", note: "" })}>Add sitting</Button>}{["planned", "accepted"].includes(p.status) && <Button size="xs" variant="outline" onClick={() => setConsent(p)}>Take consent</Button>}{p.status === "planned" && <Button size="xs" colorScheme="green" onClick={() => setStatus(p.item_id, "accepted")}>Patient accepts</Button>}{["planned", "accepted"].includes(p.status) && <Button size="xs" variant="ghost" onClick={() => setStatus(p.item_id, "declined")}>Declined</Button>}{p.status === "declined" && <Button size="xs" variant="ghost" onClick={() => setStatus(p.item_id, "planned")}>Offer again</Button>}</HStack></Td></Tr>)}
-          {!d.plan.length && <Tr><Td colSpan={6}><Text color="gray.500">No procedures planned.</Text></Td></Tr>}</Tbody></Table></Box>
+        <HStack justify="space-between" mb={2}><Heading size="sm">Treatments</Heading>{unbilled.length > 0 && <Button size="sm" colorScheme="green" onClick={() => bill(unbilled.map((p) => p.item_id))}>Bill finished work: {inr(unbilled.reduce((a, p) => a + Number(p.cost), 0))}</Button>}</HStack>
+        <VStack align="stretch" spacing={2} mb={2}>{d.plan.map(planRow)}{!d.plan.length && <Text color="gray.500">Tap a tooth, then tap a treatment. It appears here.</Text>}</VStack>
         {sel.length > 0 && <HStack mb={2} flexWrap="wrap">
           {chosen.every((p) => ["planned", "accepted"].includes(p.status)) && <Button size="sm" colorScheme="teal" onClick={() => act(async () => { await api.post(`/dental/patient/${pid}/quotes`, { item_ids: sel, valid_until: new Date(Date.now() + 30 * 864e5).toLocaleDateString("en-CA") }); setSel([]); }, "Quotation made. Print it below.")}>Make quotation ({inr(chosenCost)})</Button>}
-          {chosen.every((p) => ["accepted", "done"].includes(p.status)) && <Button size="sm" colorScheme="green" onClick={async () => { try { const r = await api.post(`/dental/patient/${pid}/invoice`, { item_ids: sel }); setSel([]); toast({ status: "success", title: `Invoice ${r.data.data.invoice_number} made: ${inr(r.data.data.total)}` }); load(); } catch (x) { toast({ status: "error", title: err(x, "Could not make the invoice") }); } }}>Create invoice for {sel.length} selected ({inr(chosenCost)})</Button>}
+          {chosen.every((p) => ["accepted", "done"].includes(p.status)) && <Button size="sm" colorScheme="green" onClick={() => bill(sel)}>Create invoice for {sel.length} selected ({inr(chosenCost)})</Button>}
         </HStack>}
         <Text fontSize="sm" mb={4}>To do (accepted): <b>{inr(d.totals.toDo)}</b>. Done: <b>{inr(d.totals.done)}</b>. Offered, waiting: {inr(d.totals.planned)}. Declined: {inr(d.totals.declined)}.</Text>
 
