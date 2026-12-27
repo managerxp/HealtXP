@@ -44,6 +44,8 @@ import {
   MessageCircle,
 } from "lucide-react";
 import WorkspaceAccountMenu from "./WorkspaceAccountMenu";
+import TopMenu, { withShortcuts } from "./TopMenu";
+import { useMediaQuery } from "@chakra-ui/react";
 import { useAuth } from "../../../context/AuthContext";
 import { api } from "../../../utils/api";
 import healthxpLogo from "../../../assets/logo/healthxp-mark-light.svg";
@@ -121,6 +123,7 @@ export default function WorkspaceNavigation({ modules, home }) {
   const { pathname, state } = useLocation();
   const navigate = useNavigate();
   const { user } = useAuth();
+  const [phone] = useMediaQuery("(max-width: 760px)", { ssr: false });
   const searchInputRef = useRef(null);
   const notifContainerRef = useRef(null);
 
@@ -319,15 +322,6 @@ export default function WorkspaceNavigation({ modules, home }) {
   // top menu (default) or the side rail, remembered per browser
   const [menuTop, setMenuTop] = useState(() => localStorage.getItem("hx_menu") !== "side");
   const toggleMenuStyle = () => setMenuTop((v) => { localStorage.setItem("hx_menu", v ? "side" : "top"); return !v; });
-  const [openTop, setOpenTop] = useState(null);
-  const topNavRef = useRef(null);
-  useEffect(() => setOpenTop(null), [pathname]);
-  useEffect(() => {
-    if (!openTop) return;
-    const out = (e) => { if (topNavRef.current && !topNavRef.current.contains(e.target)) setOpenTop(null); };
-    document.addEventListener("mousedown", out);
-    return () => document.removeEventListener("mousedown", out);
-  }, [openTop]);
   const topGroups = useMemo(() => {
     const used = new Set();
     const groups = TOP_GROUPS.map(([label, labels]) => {
@@ -339,49 +333,27 @@ export default function WorkspaceNavigation({ modules, home }) {
     return rest.length ? [...groups, { label: "More", modules: rest }] : groups;
   }, [modules]);
 
-  const topNav = (
-    <nav className="ws-topnav" aria-label="Main menu" ref={topNavRef} onMouseLeave={() => setOpenTop(null)}>
-      {topGroups.map((g, gi) => {
-        const direct = g.modules.length === 1 && !hasChildren(g.modules[0]);
-        const isActive = g.modules.includes(activeModule);
-        if (direct) {
-          return <Link key={g.label} className={`ws-topnav-item${isActive ? " is-active" : ""}`} to={g.modules[0].items[0].path} state={{ navigationParent: g.modules[0].label }}>{g.label}</Link>;
-        }
-        const open = openTop === g.label;
-        return (
-          <div key={g.label} className={`ws-topnav-slot${gi >= topGroups.length / 2 ? " is-right" : ""}`} onMouseEnter={() => setOpenTop(g.label)}>
-            <button type="button" className={`ws-topnav-item${isActive ? " is-active" : ""}${open ? " is-open" : ""}`} aria-expanded={open} aria-haspopup="true"
-              onClick={() => setOpenTop(open ? null : g.label)}>{g.label}<ChevronDown size={14} strokeWidth={2.2} /></button>
-            {open && (
-              <div className={`ws-mega${g.modules.length > 1 ? " is-multi" : ""}`} role="menu" aria-label={`${g.label} pages`}>
-                {g.modules.map((m) => (
-                  <div key={m.label} className="ws-mega-col">
-                    {g.modules.length > 1 && hasChildren(m) && <h3>{m.label}</h3>}
-                    <ul>
-                      {m.items.map((item) => {
-                        const selected = item.path === pathname;
-                        return <li key={item.path}><Link role="menuitem" className={selected ? "is-active" : ""} to={item.path} state={{ navigationParent: m.label }} aria-current={selected ? "page" : undefined}>{item.label}</Link></li>;
-                      })}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        );
-      })}
-    </nav>
+  const tabs = useMemo(() => withShortcuts(topGroups.map((g) => ({
+    id: g.label,
+    label: g.label,
+    icon: moduleIcons[g.label] || moduleIcons[g.modules[0].label] || BriefcaseBusiness,
+    modules: g.modules,
+  }))).map((tab) => {
+    // page letters are unique within one tab's panel
+    const items = withShortcuts(tab.modules.flatMap((m) => m.items.map((i) => ({ ...i, module: m.label }))));
+    return { ...tab, sections: tab.modules.map((m) => ({ title: tab.modules.length > 1 ? m.label : tab.label, items: items.filter((i) => i.module === m.label) })) };
+  }), [topGroups]);
+
+  const brand = (
+    <Link className="ws-top-brand" to={home} aria-label={`${user?.hospital_name || "HealthXP"} home`}>
+      <img src={user?.hospital_logo || healthxpLogo} alt="" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = healthxpLogo; }} />
+      <span>{user?.hospital_name || "HealthXP"}</span>
+    </Link>
   );
 
   const topbar = (
-      <header className={`ws-topbar${menuTop ? " ws-topbar--top" : ""}`}>
+    <>
         <div className="ws-topbar-left">
-          {menuTop && (
-            <Link className="ws-top-brand" to={home} aria-label={`${user?.hospital_name || "HealthXP"} home`}>
-              <img src={user?.hospital_logo || healthxpLogo} alt="" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = healthxpLogo; }} />
-              <span>{user?.hospital_name || "HealthXP"}</span>
-            </Link>
-          )}
           <div className="ws-global-search">
             <Search size={17} color="#6B6B75" strokeWidth={2} />
             <input
@@ -438,7 +410,7 @@ export default function WorkspaceNavigation({ modules, home }) {
         </div>
 
         <div className="ws-topbar-actions">
-          <button type="button" className="ws-bell-btn" onClick={toggleMenuStyle} title={menuTop ? "Switch to the side menu" : "Switch to the top menu"} aria-label={menuTop ? "Switch to the side menu" : "Switch to the top menu"}>{menuTop ? <PanelLeftOpen size={18} strokeWidth={1.9} /> : <PanelTop size={18} strokeWidth={1.9} />}</button>
+          <button type="button" className="ws-bell-btn vg-hide-compact" onClick={toggleMenuStyle} title={menuTop ? "Switch to the side menu" : "Switch to the top menu"} aria-label={menuTop ? "Switch to the side menu" : "Switch to the top menu"}>{menuTop ? <PanelLeftOpen size={18} strokeWidth={1.9} /> : <PanelTop size={18} strokeWidth={1.9} />}</button>
           <ThemeToggle className="ws-bell-btn" />
           <div className="ws-bell-wrap" ref={notifContainerRef}>
             <button
@@ -506,12 +478,13 @@ export default function WorkspaceNavigation({ modules, home }) {
               </div>
             )}
           </div>
-          <WorkspaceAccountMenu />
+          <WorkspaceAccountMenu compact={phone} />
         </div>
-      </header>
+    </>
   );
 
-  if (menuTop) return <div className="ws-topwrap">{topbar}{topNav}</div>;
+  // phones always get the top menu: the side rail has no room there
+  if (menuTop || phone) return <TopMenu tabs={tabs} activeId={tabs.find((t) => t.modules.includes(activeModule))?.id} brand={brand}>{topbar}</TopMenu>;
 
   return (
     <>
@@ -682,7 +655,7 @@ export default function WorkspaceNavigation({ modules, home }) {
         </section>
       )}
 
-      {topbar}
+      <header className="ws-topbar">{topbar}</header>
     </>
   );
 }
