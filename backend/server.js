@@ -1,3 +1,4 @@
+import { holdTransaction } from "./config/tenant.js";
 import express from "express";
 import { noDuplicateSave } from "./middleware/noDuplicateSave.js";
 import cors from "cors";
@@ -323,6 +324,7 @@ app.use(passport.initialize());
 app.use(passport.session());
 app.use(express.json());
 app.use(noDuplicateSave());
+app.use(holdTransaction); // a save made of several queries stays on one database connection
 
 // Serve static files (for uploaded images)
 app.use("/uploads/manual", requireManualLogin, express.static(path.join(process.cwd(), "user-manual")));

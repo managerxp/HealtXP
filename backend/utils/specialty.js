@@ -7,8 +7,9 @@ import { validateEntry as validateEye, EXAM as EYE_EXAM } from "./eye.js";
 import { validateEntry as validateOb } from "./ob.js";
 import { validateTooth, validateItem, validateVisit, PROCEDURES as DENTAL_PROCEDURES } from "./dental.js";
 
-const KEYS = [[/paed|pedi|child|neonat/i, "paediatrics"], [/diabet|endocrin/i, "diabetology"], [/psychiat|mental/i, "psychiatry"],
-  [/ophthal|eye/i, "ophthalmology"], [/obstet|gyn|^ob/i, "obgyn"], [/dent/i, "dental"], [/cardio/i, "cardiology"], [/neuro/i, "neurology"],
+// teeth first (paediatric dentist, orthodontist); \b so "Orthopaedic" is not read as a children's speciality
+const KEYS = [[/\bdent|dont|oral surg/i, "dental"], [/\bpaed|\bpedi|child|neonat/i, "paediatrics"], [/diabet|endocrin/i, "diabetology"], [/psychiat|mental/i, "psychiatry"],
+  [/ophthal|eye/i, "ophthalmology"], [/obstet|gyn|^ob/i, "obgyn"], [/cardio/i, "cardiology"], [/neuro/i, "neurology"],
   [/onco/i, "oncology"], [/ortho/i, "orthopedics"]];
 export const keyFor = (name) => (KEYS.find(([re]) => re.test(String(name || "")))?.[1]) || "general";
 
