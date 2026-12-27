@@ -501,8 +501,7 @@ export default function HospitalWorkspace({ children }) {
         },
       ],
     },
-    ...(isAdmin
-      ? [
+    // admins see all of Settings; other staff only the entries marked "everyone"
           {
             tab_code: "SETTINGS",
             label: "Settings",
@@ -514,19 +513,19 @@ export default function HospitalWorkspace({ children }) {
               { tab_code: "SETTINGS.lab", path: "/customization/lab-report", label: "Lab report design" },
               { tab_code: "SETTINGS.holidays", path: "/holidays", label: "Holidays" },
               { tab_code: "SETTINGS.portal", path: "/patient-portal-link", label: "Patient portal link" },
-              { tab_code: "SETTINGS.login", path: "/security", label: "Two-step login" },
+              { tab_code: "SETTINGS.login", path: "/security", label: "Two-step login", everyone: true },
+              { tab_code: "SETTINGS.safety", path: "/safety-registers", label: "Safety registers (NABH)", everyone: true },
+              { tab_code: "SETTINGS.autopilot", path: "/autopilot", label: "Autopilot" },
+              { tab_code: "SETTINGS.tds", path: "/tds", label: "TDS and tax statement" },
               { tab_code: "SETTINGS.golive", path: "/go-live", label: "Go-live kit" },
             ],
           },
-        ]
-      : []),
    
   ];
 
   /* ── Filter ──────────────────────────────────────────────────────── */
   const filterItems = (items) => {
     if (isAdmin) return items;
-    if (loading || accessibleTabCodes.length === 0) return [];
     return items.reduce((acc, item) => {
       if (item.children) {
         const matchedChildren = filterItems(item.children);
@@ -536,7 +535,7 @@ export default function HospitalWorkspace({ children }) {
           // If module parent code is granted directly without individual child selections, allow its children
           acc.push({ ...item, children: item.children });
         }
-      } else if (accessibleTabCodes.includes(item.tab_code)) {
+      } else if (item.everyone || accessibleTabCodes.includes(item.tab_code)) {
         acc.push(item);
       }
       return acc;
