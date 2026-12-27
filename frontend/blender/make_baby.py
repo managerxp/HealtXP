@@ -32,11 +32,21 @@ def baby(head, trunk, limb):  # a curled baby; the numbers set how big the head 
     return build
 
 
+def hands(build, limb):  # little fingers at the end of each arm
+    def both(bm):
+        build(bm)
+        for s in (-1, 1):
+            for k in (-1, 0, 1):
+                z = s * 0.5 * 0.75 + k * limb * 0.42
+                tube(bm, [(-0.9, 0.27, z, limb * 0.34), (-1.0 - limb * 0.6, 0.38 + k * limb * 0.25, z, limb * 0.24)])
+    return both
+
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
-make("w8", embryo, voxel=0.05, smooth=8)
-make("w14", baby(1.02, 0.45, 0.14), voxel=0.035, smooth=5)
-make("w22", baby(0.9, 0.55, 0.19), voxel=0.035, smooth=5)
-make("w34", baby(0.84, 0.68, 0.25), voxel=0.035, smooth=6)
+make("w8", embryo, voxel=0.035, smooth=18, keep=0.6)
+make("w14", baby(1.02, 0.45, 0.14), voxel=0.026, smooth=22, keep=0.55)
+make("w22", hands(baby(0.9, 0.55, 0.19), 0.19), voxel=0.026, smooth=22, keep=0.55)
+make("w34", hands(baby(0.84, 0.68, 0.25), 0.25), voxel=0.026, smooth=24, keep=0.55)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 bpy.ops.export_scene.gltf(filepath=OUT, export_format="GLB", export_materials="NONE", export_texcoords=False)
 print("WROTE", OUT, os.path.getsize(OUT), "bytes")

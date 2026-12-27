@@ -5,6 +5,8 @@ import { gsap } from "gsap";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
+gsap.ticker.lagSmoothing(0); // on a slow screen movements skip ahead instead of crawling
+
 export const still = () => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 export const pbr = (o) => new THREE.MeshPhysicalMaterial({ roughness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.25, ...o });
 
@@ -15,7 +17,7 @@ export const glass = (colour = "#7fd6e8") => new THREE.ShaderMaterial({
   fragmentShader: "uniform vec3 colour; varying vec3 n, e; void main(){ float edge = pow(1.0 - abs(dot(normalize(n), normalize(e))), 2.2); gl_FragColor = vec4(colour, 0.04 + edge * 0.55); }",
 });
 
-// build(world, camera, controls) returns { frame(seconds), set(value) }. set is called again whenever value changes.
+// build(world, camera, controls, host) returns { frame(seconds), set(value) }. set is called again whenever value changes.
 export function useStage(build, value, { distance = 14, turn = 0.8 } = {}) {
   const host = useRef(null), scene = useRef(null), now = useRef(value), [failed, setFailed] = useState(false);
   now.current = value;
@@ -34,11 +36,11 @@ export function useStage(build, value, { distance = 14, turn = 0.8 } = {}) {
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enablePan = false; controls.enableZoom = false; controls.enableDamping = true;
     controls.minAzimuthAngle = -turn; controls.maxAzimuthAngle = turn; controls.minPolarAngle = 0.9; controls.maxPolarAngle = 2.2;
-    scene.current = build(world, camera, controls);
+    scene.current = build(world, camera, controls, el);
     scene.current.set(now.current);
     const size = new ResizeObserver(() => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; renderer.setSize(w, h); camera.aspect = w / h; camera.zoom = Math.min(1, w / h / 1.2); camera.updateProjectionMatrix(); });
     size.observe(el);
-    renderer.setAnimationLoop((ms) => { scene.current?.frame(ms / 1000); controls.update(); renderer.render(world, camera); });
+    renderer.setAnimationLoop((ms) => { controls.update(); scene.current?.frame(ms / 1000); renderer.render(world, camera); });
     return () => {
       renderer.setAnimationLoop(null); size.disconnect(); controls.dispose(); scene.current?.stop?.(); scene.current = null;
       world.traverse((o) => { gsap.killTweensOf([o.position, o.scale, o.rotation, o.material]); o.geometry?.dispose(); o.material?.dispose(); });

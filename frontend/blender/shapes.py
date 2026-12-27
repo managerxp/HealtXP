@@ -38,7 +38,7 @@ def tube(bm, points, squash=(1, 1, 1), step=0.45):
             ball(bm, [a[k] + (b[k] - a[k]) * t for k in range(3)], a[3] + (b[3] - a[3]) * t, squash)
 
 
-def make(name, build, voxel=0.04, smooth=6, keep=0.3, bumps=0.0, bump_size=6.0):
+def make(name, build, voxel=0.04, smooth=6, keep=0.3, bumps=0.0, bump_size=6.0, creases=(), dents=()):
     parts = ([], [])
     build(parts)
     mesh = bpy.data.meshes.new(name)
@@ -51,6 +51,20 @@ def make(name, build, voxel=0.04, smooth=6, keep=0.3, bumps=0.0, bump_size=6.0):
         for key, value in settings.items():
             setattr(mod, key, value)
         bpy.ops.object.modifier_apply(modifier=mod.name)
+    if creases or dents:
+        obj.data.update()
+        normals = [n.vector.copy() for n in obj.data.vertex_normals]
+        for vert, n in zip(obj.data.vertices, normals):
+            sink = 0.0
+            for point, across, width, depth in creases:  # a groove where a plane cuts the surface
+                off = abs((vert.co - v(point)).dot(v(across).normalized()))
+                if off < width:
+                    sink = max(sink, depth * (1 - (off / width) ** 2))
+            for point, radius, depth in dents:  # a round hollow
+                off = (vert.co - v(point)).length
+                if off < radius:
+                    sink = max(sink, depth * (1 - (off / radius) ** 2))
+            vert.co -= n * sink
     if bumps:
         obj.data.update()
         normals = [n.vector.copy() for n in obj.data.vertex_normals]

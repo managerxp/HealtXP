@@ -6,6 +6,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import modelUrl from "../assets/models/body.glb?url";
 import { glass, pbr, still, useStage } from "./stage3d";
 import { SUGAR } from "../utils/explain";
+import { labels } from "./labels3d";
 import "./Explain.css";
 
 // [the organs that light up, where the camera looks: height, distance]
@@ -16,7 +17,7 @@ const VIEW = {
 const v = (x, y, z) => new THREE.Vector3(x, y, z);
 const curve = (points) => new THREE.CatmullRomCurve3(points.map((p) => v(...p)));
 
-function build(world, camera, controls) {
+function build(world, camera, controls, host) {
   const parts = {};
   const part = (name, mesh) => { (parts[name] ||= []).push(mesh); world.add(mesh); return mesh; };
   const ball = (r, x, y, z, material) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 20), material); m.position.set(x, y, z); return m; };
@@ -44,7 +45,7 @@ function build(world, camera, controls) {
       for (const m of list) {
         gsap.to(m.material, { opacity: on ? 1 : 0.1, duration, overwrite: "auto" });
         m.material.depthWrite = on;
-        m.material.emissive.set(on ? "#ff9d0a" : "#000000"); m.material.emissiveIntensity = on ? 0.3 : 0;
+        m.material.emissive.set(on && name !== "vessels" ? "#ff9d0a" : "#000000"); m.material.emissiveIntensity = on ? 0.3 : 0; // vessels stay red
         if (on) hot.push(m.material);
       }
     }
@@ -63,12 +64,16 @@ function build(world, camera, controls) {
     light();
   });
 
+  const NAMED = { sugar: [["Heart", 1, 0.3, 1.9], ["Pancreas", 1, 0.2, 0.68], ["Sugar in the blood", -1, -1.5, 1.9]], eyes: [["Eyes", 1, 0.22, 4.38]], heart: [["Heart", 1, 0.3, 1.9], ["Blood vessels", -1, -0.66, -2]],
+    brain: [["Brain", 1, 0.2, 4.6]], kidneys: [["Kidneys", 1, 0.66, 0.55]], feet: [["Nerves", -1, -0.72, -2.7], ["Feet", 1, 0.8, -4.9]] };
+  const tags = labels(host, camera, () => NAMED[topic].map(([text, side, x, y]) => ({ text, side, at: v(x, y, 0.3), hot: topic !== "sugar" })));
   return {
     set(name) { topic = name; light(); },
     frame(t) {
+      tags.update();
       for (const g of grains) { g.m.visible = topic === "sugar"; const s = still() ? g.at : (g.at + t * 0.09) % 1; g.m.position.copy(g.route.getPointAt(s)); g.m.position.z += 0.08; g.m.rotation.set(s * 9, s * 13, 0); }
     },
-    stop() { pulse?.kill(); gsap.killTweensOf([camera.position, controls.target]); },
+    stop() { pulse?.kill(); gsap.killTweensOf([camera.position, controls.target]); tags.remove(); },
   };
 }
 

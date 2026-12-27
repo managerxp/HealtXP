@@ -6,6 +6,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import modelUrl from "../assets/models/womb.glb?url";
 import { pbr, still, useStage } from "./stage3d";
 import { IVF } from "../utils/explain";
+import { labels } from "./labels3d";
 import "./Explain.css";
 
 const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
@@ -14,7 +15,7 @@ const clamp = (x) => Math.min(1, Math.max(0, x));
 // eight little cells packed together
 const CELLS = [[-1, -1, -1], [1, -1, -1], [-1, 1, -1], [1, 1, -1], [-1, -1, 1], [1, -1, 1], [-1, 1, 1], [1, 1, 1]].map((p) => v(...p).multiplyScalar(0.62));
 
-function build(world, camera, controls) {
+function build(world, camera, controls, host) {
   const body = new THREE.Group(), lab = new THREE.Group(); world.add(body, lab);
   const cell = pbr({ color: "#f3c9a8", roughness: 0.25, transparent: true, opacity: 0.92 });
   const shell = pbr({ color: "#cfeeff", transparent: true, opacity: 0.22, roughness: 0.05, clearcoat: 1, depthWrite: false });
@@ -61,6 +62,13 @@ function build(world, camera, controls) {
     }
   });
 
+  const tag = (text, side, x, y, z = 0.5) => ({ text, side, at: v(x, y, z) });
+  const tags = labels(host, camera, () => {
+    if (step === 2) return [tag("Egg", -1, -0.6, 0.6, 1), tag("Sperm", 1, 2, 1.2)];
+    if (step === 3) { const day = still() ? 5 : [1, 3, 5][Math.floor(since / 3) % 3]; return [tag(day === 1 ? "Day 1: one cell" : day === 3 ? "Day 3: eight cells" : "Day 5: blastocyst", 1, 0.8, 0.8, 0.8)]; }
+    return [tag("Womb", -1, -0.5, -0.7), tag("Fallopian tube", -1, -1.9, 1.6, 0), tag("Ovary", 1, 2.6, -0.1), ...(step === 0 ? [tag("Egg sacs", 1, 2.6, 0.4)] : []), ...(step === 1 ? [tag("Needle", 1, 1.2, -1)] : []),
+      ...(step >= 4 && settled.visible ? [{ ...tag("Embryo", 1, settled.position.x, settled.position.y, settled.position.z), hot: true }] : [])];
+  });
   return {
     set(n) { step = n; began = null; look(n === 0 || n === 1 ? 0.1 : 0, n === 2 || n === 3 ? 11 : 12); },
     frame(t) {
@@ -100,8 +108,9 @@ function build(world, camera, controls) {
       });
       egg.material.emissive.set(step === 2 && swim > 3.4 ? "#7a4a10" : "#000000");
       lab.rotation.y = still() ? 0 : Math.sin(t * 0.4) * 0.3;
+      tags.update();
     },
-    stop() { gsap.killTweensOf([camera.position, controls.target]); },
+    stop() { gsap.killTweensOf([camera.position, controls.target]); tags.remove(); },
   };
 }
 

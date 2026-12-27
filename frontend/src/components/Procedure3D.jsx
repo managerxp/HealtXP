@@ -7,6 +7,8 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import modelsUrl from "../assets/models/dental.glb?url";
+import { labels } from "./labels3d";
+gsap.ticker.lagSmoothing(0);
 
 export const PROCEDURE_STEPS = {
   "Implant": [
@@ -346,15 +348,22 @@ export default function Procedure3D({ kind, onFail }) {
       gsap.to(camera.position, { x: x + far * 0.17, y: y + far * 0.15, z: far, duration, ease: "power3.inOut", overwrite: true });
     };
     again.current = () => { touched = false; shown = -1; }; // a step button brings the camera back
+    // names of the parts, on the middle tooth and around it
+    const part = (text, side, x, y) => ({ text, side, at: new THREE.Vector3(x, y, 0.4) });
+    const names = () => (kind === "Implant"
+      ? [part("Jaw bone", -1, -1.3, -3.2), part("Gum", -1, -2.2, -0.2), ...(clock.current.p >= 3 ? [part("Implant", 1, 0.25, -1.4)] : []), ...(clock.current.p >= 6 ? [part("Crown", 1, 0.5, 1.2)] : [])]
+      : [part("Enamel", -1, -3.35, 1.1), part("Dentine", -1, -3.1, 0.3), part("Gum", -1, -3.6, -0.15), part("Nerve", 1, 2.55, 0.25), part("Root", 1, 3, -2), part("Jaw bone", 1, 3.6, -2.9)]);
+    const tags = labels(el, camera, names);
     renderer.setAnimationLoop((now) => {
       const p = clock.current.p;
       fly.current(Math.floor(p));
       show?.(p, now / 1000);
       controls.update();
+      tags.update();
       renderer.render(world, camera);
     });
     return () => {
-      gone = true; renderer.setAnimationLoop(null); size.disconnect(); controls.dispose(); gsap.killTweensOf([camera.position, controls.target]);
+      gone = true; tags.remove(); renderer.setAnimationLoop(null); size.disconnect(); controls.dispose(); gsap.killTweensOf([camera.position, controls.target]);
       world.traverse((o) => { o.geometry?.dispose(); o.material?.map?.dispose(); o.material?.dispose(); });
       room.dispose(); env.dispose(); pmrem.dispose(); renderer.dispose(); renderer.domElement.remove();
     };
@@ -372,7 +381,7 @@ export default function Procedure3D({ kind, onFail }) {
   return (
     <div>
       <div style={{ borderRadius: 12, overflow: "hidden", background: "radial-gradient(120% 100% at 50% 20%, #2b4a57 0%, #142129 70%)" }}>
-        <div ref={host} style={{ width: "100%", height: "min(480px, 62vh)", touchAction: "none" }} />
+        <div ref={host} style={{ position: "relative", width: "100%", height: "min(480px, 62vh)", touchAction: "none" }} />
       </div>
       <div aria-live="polite" style={{ margin: "10px 0 8px", minHeight: 48 }}><strong>Step {step + 1} of {n}: {steps[step][0]}</strong><div style={{ fontSize: 14, opacity: 0.8 }}>{steps[step][1]}</div></div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center" }}>

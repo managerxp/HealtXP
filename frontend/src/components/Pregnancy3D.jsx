@@ -6,17 +6,18 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import modelUrl from "../assets/models/baby.glb?url";
 import { pbr, still, useStage } from "./stage3d";
 import { babyStage } from "../utils/explain";
+import { labels } from "./labels3d";
 import "./Explain.css";
 
-// where the belly, the eye and the chest are on each model
+// where the belly and the eye are on each model
 const AT = {
-  w8: { belly: [-0.25, -0.35, 0], eye: [-0.6, 0.95, 0.78], heart: [0, 0, 0.55] },
-  w14: { belly: [-0.1, -0.45, 0], eye: [-0.95, 1.2, 0.62], heart: [0.15, 0, 0.45] },
-  w22: { belly: [-0.2, -0.5, 0], eye: [-0.9, 1.2, 0.52], heart: [0.15, 0, 0.55] },
-  w34: { belly: [-0.3, -0.5, 0], eye: [-0.86, 1.2, 0.48], heart: [0.15, 0, 0.68] },
+  w8: { belly: [-0.25, -0.35, 0], eye: [-0.66, 0.95, 0.74] },
+  w14: { belly: [-0.1, -0.45, 0], eye: [-0.95, 1.18, 0.64] },
+  w22: { belly: [-0.2, -0.5, 0], eye: [-0.9, 1.18, 0.55] },
+  w34: { belly: [-0.3, -0.5, 0], eye: [-0.86, 1.18, 0.5] },
 };
 
-function build(world) {
+function build(world, camera, controls, host) {
   const womb = new THREE.Group(); world.add(womb);
   const wall = new THREE.Mesh(new THREE.SphereGeometry(3.3, 64, 48), new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, uniforms: { colour: { value: new THREE.Color("#ff9aa8") } },
@@ -24,13 +25,15 @@ function build(world) {
     fragmentShader: "uniform vec3 colour; varying vec3 n, e; void main(){ float edge = pow(1.0 - abs(dot(normalize(n), normalize(e))), 1.8); gl_FragColor = vec4(colour, 0.08 + edge * 0.6); }",
   }));
   wall.scale.set(0.95, 1.08, 0.85); wall.renderOrder = 2; womb.add(wall);
-  const placenta = new THREE.Mesh(new THREE.SphereGeometry(1.25, 48, 32), pbr({ color: "#8f2f3f", roughness: 0.6 }));
-  placenta.position.set(2.45, 0.9, -0.7); placenta.rotation.z = -0.35; placenta.scale.set(0.3, 1, 0.8); womb.add(placenta);
+  // the placenta: a thick, slightly uneven pad against the wall
+  const pad = new THREE.SphereGeometry(1.25, 64, 48), at = pad.attributes.position;
+  for (let i = 0; i < at.count; i++) { const x = at.getX(i), y = at.getY(i), z = at.getZ(i), k = 1 + 0.035 * Math.sin(y * 9) * Math.sin(z * 9); at.setXYZ(i, x * k, y * k, z * k); }
+  pad.computeVertexNormals();
+  const placenta = new THREE.Mesh(pad, pbr({ color: "#8f2f3f", roughness: 0.55 }));
+  placenta.position.set(2.75, 0.45, 0); placenta.scale.set(0.3, 1.2, 0.95); womb.add(placenta);
   const skin = pbr({ color: "#eaa78f", roughness: 0.45, sheen: 0.6, sheenColor: new THREE.Color("#ffd0c2") });
   const baby = new THREE.Group(); womb.add(baby);
-  const heart = new THREE.Mesh(new THREE.SphereGeometry(0.16, 24, 16), pbr({ color: "#ff5a6e", emissive: "#ff2244", transparent: true, opacity: 0.8, depthTest: false }));
-  heart.renderOrder = 1; baby.add(heart);
-  const eye = new THREE.Mesh(new THREE.SphereGeometry(0.085, 16, 12), pbr({ color: "#5a3a36" })); baby.add(eye);
+  const eye = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.018, 8, 24, Math.PI * 0.9), pbr({ color: "#8a4f45" })); eye.rotation.z = Math.PI * 1.05; baby.add(eye); // a closed eyelid
   const cordMat = pbr({ color: "#b0607a", roughness: 0.4 });
   let cord = null;
   const meshes = {};
@@ -38,18 +41,18 @@ function build(world) {
 
   const show = () => {
     if (!loaded) return;
-    const id = babyStage(week)[1], at = AT[id], size = gsap.utils.mapRange(4, 40, 0.34, 1.3, week), duration = still() ? 0 : 1.1;
+    const id = babyStage(week)[1], at = AT[id], size = gsap.utils.mapRange(4, 40, 0.42, 1.38, week), duration = still() ? 0 : 1.1;
     const head = week >= 32 ? Math.PI * 0.88 : 0; // head down towards the end
     if (id !== shown) {
       for (const [name, m] of Object.entries(meshes)) m.visible = name === id;
-      eye.position.set(...at.eye); heart.position.set(...at.heart);
+      eye.position.set(...at.eye);
       if (shown && !still()) gsap.fromTo(baby.scale, { x: size * 0.8, y: size * 0.8, z: size * 0.8 }, { x: size, y: size, z: size, duration, ease: "back.out(1.6)", overwrite: true });
       shown = id;
     }
     gsap.to(baby.scale, { x: size, y: size, z: size, duration, ease: "power2.out", overwrite: true });
     gsap.to(baby.rotation, { z: head, duration: duration * 1.4, ease: "power2.inOut", overwrite: true });
     // the cord, from the belly to the placenta
-    const from = new THREE.Vector3(...at.belly).multiplyScalar(size).applyAxisAngle(new THREE.Vector3(0, 0, 1), head), to = new THREE.Vector3(2.15, 0.75, -0.6);
+    const from = new THREE.Vector3(...at.belly).multiplyScalar(size).applyAxisAngle(new THREE.Vector3(0, 0, 1), head), to = new THREE.Vector3(2.45, 0.3, 0);
     const curve = new THREE.CatmullRomCurve3([from, new THREE.Vector3(from.x - 0.9, from.y - 0.7, 0.9), new THREE.Vector3(0.9, -2, 0.5), new THREE.Vector3(2, -0.8, -0.2), to]);
     if (cord) { womb.remove(cord); cord.geometry.dispose(); }
     cord = new THREE.Mesh(new THREE.TubeGeometry(curve, 90, 0.05 + 0.08 * (week / 40), 10), cordMat); womb.add(cord);
@@ -62,13 +65,19 @@ function build(world) {
     loaded = true; show();
   });
 
+  const tags = labels(host, camera, () => [
+    { text: "Baby", side: -1, at: new THREE.Vector3(-0.3, 0.4, 0).multiplyScalar(baby.scale.x) },
+    { text: "Cord", side: -1, at: new THREE.Vector3(0.9, -2, 0.5) },
+    { text: "Placenta", side: 1, at: new THREE.Vector3(2.55, 1, 0.3) },
+    { text: "Womb", side: 1, at: new THREE.Vector3(1.7, -2.8, 0) },
+  ]);
   return {
     set(w) { week = w; show(); },
     frame(t) {
-      if (still()) return;
-      baby.position.set(Math.sin(t * 0.5) * 0.08, Math.sin(t * 0.8) * 0.12, 0);
-      heart.scale.setScalar(1 + Math.max(0, Math.sin(t * 9)) ** 6 * 0.5); // quicker than an adult heart
+      tags.update();
+      if (!still()) baby.position.set(Math.sin(t * 0.5) * 0.08, Math.sin(t * 0.8) * 0.12, 0);
     },
+    stop() { tags.remove(); },
   };
 }
 

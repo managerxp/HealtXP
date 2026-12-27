@@ -4,6 +4,7 @@ import * as THREE from "three";
 import { gsap } from "gsap";
 import { pbr, still, useStage } from "./stage3d";
 import { EYE } from "../utils/explain";
+import { labels } from "./labels3d";
 import "./Explain.css";
 
 const OPEN = 0.55; // half-angle of the opening at the front
@@ -19,7 +20,7 @@ function shell(radius, material) {
   return new THREE.Mesh(g, material);
 }
 
-function build(world) {
+function build(world, camera, controls, host) {
   const eye = new THREE.Group(); world.add(eye);
   const add = (m, parent = eye) => { parent.add(m); return m; };
   const both = THREE.DoubleSide;
@@ -97,6 +98,11 @@ function build(world) {
     vessels.visible = k.peel < 0.3;
   };
   let tween;
+  const tag = (text, side, at) => ({ text, side, at });
+  const names = [tag("Cornea", -1, v(-3.4, 0.6, 0)), tag("Iris", -1, v(-2.3, -1.25, 0)), tag("Retina", 1, wall(0.75, 0.7)), tag("Optic nerve", 1, v(3.9, -0.95, -0.4))];
+  const tags = labels(host, camera, () => [...names, tag(k.iol > 0.5 ? "New lens" : k.cloud > 0.5 ? "Cloudy lens" : "Lens", -1, v(-1.85, k.iol > 0.5 ? 0.5 : 0.95, 0.5)),
+    ...(k.spots > 0.5 ? [{ ...tag("Bleeding and spots", 1, wall(0.3, 0.7)), hot: true }] : []), ...(k.peel > 0.5 ? [{ ...tag("Retina come away", 1, v(1.1, 1.5, -0.8)), hot: true }] : []),
+    ...(k.press > 0.5 ? [{ ...tag("Damaged nerve head", 1, disc.position), hot: true }] : [])]);
   return {
     set(name) {
       tween?.kill();
@@ -114,8 +120,9 @@ function build(world) {
         b.visible = s < 0.45 || k.cloud < 0.5 || i % 2 === 0;
       });
       arrows.position.x = 0.9 + Math.sin(time * 3) * 0.18;
+      tags.update();
     },
-    stop() { tween?.kill(); },
+    stop() { tween?.kill(); tags.remove(); },
   };
 }
 
