@@ -11,6 +11,8 @@ import {
   getAllSubscriptions,
   getSeats,
   getMyFeatures,
+  setBranches,
+  getBranchRequests,
 } from "../../controllers/common/plan.Controller.js";
 
 const PlanRouter = express.Router();
@@ -22,6 +24,8 @@ PlanRouter.get("/my-features", getMyFeatures);
 PlanRouter.get("/subscriptions", getAllSubscriptions);
 PlanRouter.get("/subscription/:hospital_id", getHospitalSubscription);
 PlanRouter.post("/subscribe", subscribeHospitalToPlan);
+PlanRouter.get("/branches", getBranchRequests);
+PlanRouter.post("/branches", setBranches);
 PlanRouter.post("/", createPlan);
 PlanRouter.put("/:plan_id/status", togglePlanStatus);
 PlanRouter.put("/:plan_id", updatePlan);

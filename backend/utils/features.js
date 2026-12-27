@@ -1,5 +1,7 @@
 // Parts of the product the super admin can leave out of a plan. A plan stores what it leaves OUT, so anything new is in
 // every plan until someone unticks it. api = server routes it closes, pages = menu pages it hides.
+import { tenant } from "../config/tenant.js";
+import { billingId } from "./branches.js";
 import pool from "../config/database.js";
 
 export const FEATURES = [
@@ -27,8 +29,9 @@ export const CLINIC_LEAVES_OUT = ["ipd", "ot", "emergency", "assets", "cssd", "b
 
 // the features the hospital's running plan leaves out; no running plan leaves nothing out (expiry is handled elsewhere)
 export async function excludedFor(hospitalId) {
-  const { rows } = await pool.query(`SELECT p.excluded_features FROM hospital_subscriptions s JOIN plans p ON p.plan_id = s.plan_id
-    WHERE s.hospital_id = $1 AND s.status = 'active' AND s.ends_at > CURRENT_TIMESTAMP ORDER BY s.ends_at DESC, s.subscription_id DESC LIMIT 1`, [hospitalId]);
+  const planOf = await billingId(hospitalId); // a covered branch has its main clinic's plan
+  const { rows } = await tenant.exit(() => pool.query(`SELECT p.excluded_features FROM hospital_subscriptions s JOIN plans p ON p.plan_id = s.plan_id
+    WHERE s.hospital_id = $1 AND s.status = 'active' AND s.ends_at > CURRENT_TIMESTAMP ORDER BY s.ends_at DESC, s.subscription_id DESC LIMIT 1`, [planOf]));
   return Array.isArray(rows[0]?.excluded_features) ? rows[0].excluded_features : [];
 }
 // the left-out feature that a request path ("/admissions/4") belongs to, or null

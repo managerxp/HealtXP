@@ -66,6 +66,7 @@ export default function AdminPlans() {
   const toast = useToast();
   const [plans, setPlans] = useState([]);
   const [subscriptions, setSubscriptions] = useState([]);
+  const [branchRequests, setBranchRequests] = useState([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [editingPlan, setEditingPlan] = useState(null);
@@ -75,10 +76,13 @@ export default function AdminPlans() {
   const loadData = useCallback(async () => {
     try {
       setLoading(true);
-      const [plansRes, subsRes] = await Promise.all([
+      const [plansRes, subsRes, branchRes] = await Promise.all([
         fetch(`${API_BASE}/plans`),
         fetch(`${API_BASE}/plans/subscriptions`),
+        fetch(`${API_BASE}/plans/branches`),
       ]);
+      const branchData = await branchRes.json();
+      if (branchData?.success) setBranchRequests(branchData.data || []);
       const plansData = await plansRes.json();
       const subsData = await subsRes.json();
 
@@ -325,6 +329,22 @@ export default function AdminPlans() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ hospital_id: s.hospital_id, plan_id: s.plan_id, seats: s.doctor_seats }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.message || "Could not activate");
+      toast({ title: data.message, status: "success", duration: 4000, isClosable: true });
+      loadData();
+    } catch (error) {
+      toast({ title: "Activation failed", description: error.message, status: "error", duration: 5000, isClosable: true });
+    }
+  };
+
+  const activateBranches = async (r) => {
+    try {
+      const res = await fetch(`${API_BASE}/plans/branches`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ hospital_id: r.hospital_id, branches: r.branches }),
       });
       const data = await res.json();
       if (!res.ok || !data.success) throw new Error(data.message || "Could not activate");
@@ -614,6 +634,19 @@ export default function AdminPlans() {
           </SimpleGrid>
         )}
       </SurfacePanel>
+
+      {branchRequests.length > 0 && (
+        <SurfacePanel title="Branch requests">
+          {branchRequests.map((r) => (
+            <Flex key={r.addon_id} justify="space-between" align="center" gap="12px" wrap="wrap" py="8px">
+              <Text fontSize="13px" fontWeight="600">{r.hospital_name}: {r.branches} extra branch{r.branches > 1 ? "es" : ""}</Text>
+              <Button size="xs" borderRadius="999px" colorScheme="green" onClick={() => activateBranches(r)}>
+                Activate, ₹{Number(r.amount).toLocaleString("en-IN")} + GST paid
+              </Button>
+            </Flex>
+          ))}
+        </SurfacePanel>
+      )}
 
       {/* Hospital Subscriptions Overview */}
       <SurfacePanel title="Hospital Subscriptions">

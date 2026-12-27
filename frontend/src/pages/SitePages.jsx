@@ -49,7 +49,7 @@ const QUESTIONS = [
   ["Are the prices with GST?", "No. GST is added on top."],
 ];
 
-// extra branch, per year: [branches, clinic price, hospital price]. Listed only: added by hand, not billed by the software.
+// extra branch, per year: [branches, clinic price, hospital price]. Same prices as backend/utils/branches.js.
 const BRANCHES = [[1, 9999, 27999], [2, 18999, 52999], [3, 26999, 74999]];
 
 const rupees = (n) => `₹${Math.round(n).toLocaleString("en-IN")}`;
@@ -129,7 +129,7 @@ function Pricing() {
         </article>
         <article className="lp-branches">
           <h4><Building2 size={18} aria-hidden="true" />Extra branches</h4>
-          <p>Run more than one location from one sign-in. Charged once a year.</p>
+          <p>Run more than one location from one sign-in, on one plan. Charged once a year.</p>
           <table>
             <thead><tr><th scope="col">Extra branches</th><th scope="col">Clinic, a year</th><th scope="col">Hospital, a year</th></tr></thead>
             <tbody>
@@ -144,7 +144,7 @@ function Pricing() {
               ))}
             </tbody>
           </table>
-          <a className="hxp-lp-btn hxp-lp-btn--secondary" href={CONTACT}>Ask us to add a branch</a>
+          <a className="hxp-lp-btn hxp-lp-btn--secondary" href={CONTACT}>Ask us about branches</a>
         </article>
       </div>
 

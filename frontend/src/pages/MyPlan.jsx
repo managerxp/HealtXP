@@ -26,6 +26,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import SeatPicker, { useSeats, plansFor, isSeatPlan, seatPrice, rupees, period } from "../components/SeatPicker";
+import BranchPicker from "../components/BranchPicker";
 import { useAuth } from "../context/AuthContext";
 import { DataTable, PageHeader, StatusBadge, SurfacePanel } from "../components/hims";
 
@@ -377,7 +378,8 @@ export default function MyPlan() {
           </Box>
 
           {/* Upgrade / Available Plans */}
-          <SurfacePanel title="Available Plans & Upgrades">
+          <BranchPicker info={info} apiBase={API_BASE} paid={Boolean(activeSub && !activeSub.is_free_trial)} onDone={loadMyPlan} />
+          {!info?.branches?.covered_by_main && <SurfacePanel title="Available Plans & Upgrades">
             <SeatPicker info={info} seats={seats} setSeats={setSeats} />
             <SimpleGrid columns={{ base: 1, md: Math.min(3, Math.max(1, plansFor(plans, info).length)) }} spacing="16px">
               {plansFor(plans, info).map((plan) => {
@@ -476,7 +478,7 @@ export default function MyPlan() {
                 );
               })}
             </SimpleGrid>
-          </SurfacePanel>
+          </SurfacePanel>}
 
           {/* Subscription History */}
           <SurfacePanel title="Subscription History">

@@ -40,7 +40,7 @@ export default function SeatPicker({ info, seats, setSeats }) {
         <Input id="doctor-seats" type="number" min={1} max={500} w="100px" value={seats}
           onChange={(e) => setSeats(e.target.value === "" ? "" : Math.max(0, Math.floor(Number(e.target.value))))} />
         <Text fontSize="13px" color="#6B6B75">
-          {info.doctors} active now{info.active?.doctor_seats ? `, your plan covers ${info.active.doctor_seats}` : ""}. Prices are before GST. Extra doctors added mid-way are charged only for the days left.
+          {info.doctors} active now{info.branches?.covered ? " across all your locations" : ""}{info.active?.doctor_seats ? `, your plan covers ${info.active.doctor_seats}` : ""}. Prices are before GST. Extra doctors added mid-way are charged only for the days left.
         </Text>
       </Flex>
     </Box>

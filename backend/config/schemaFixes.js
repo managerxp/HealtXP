@@ -181,6 +181,8 @@ const STATEMENTS = [
   // per-doctor plans: an empty value means a flat plan with no seat limit, so existing subscribers keep theirs
   ...columns('plans', ['facility VARCHAR(10)', 'included_doctors INTEGER', 'extra_doctor_price NUMERIC(10,2)']),
   ...columns('hospital_subscriptions', ['doctor_seats INTEGER']),
+  // extra branches bought by a main clinic (hospital_id), per year
+  table('branch_addons', 'addon_id', "branches INTEGER NOT NULL, status VARCHAR(12) NOT NULL, amount NUMERIC(10,2) NOT NULL, ends_at TIMESTAMPTZ"),
   table('dental_visits', 'visit_id', 'patient_id INTEGER NOT NULL, visit_date DATE NOT NULL, complaint VARCHAR(300), findings TEXT, procedure_notes TEXT, next_visit_on DATE, created_by INTEGER'),
   // FHIR API access keys (only a hash of the key is kept)
   table('fhir_keys', 'key_id', 'name VARCHAR(80) NOT NULL, key_hash VARCHAR(64) NOT NULL, key_hint VARCHAR(8), revoked_at TIMESTAMPTZ, last_used_at TIMESTAMPTZ'),

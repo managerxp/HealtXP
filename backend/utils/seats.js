@@ -1,4 +1,8 @@
 // Per-doctor plans: what a number of doctors costs, and whether another doctor fits. Prices are before GST.
+import pool from "../config/database.js";
+import { tenant } from "../config/tenant.js";
+import { billingId, coveredBranches } from "./branches.js";
+
 export const DOCTOR_ROLES = ["doctor", "consultant doctor", "visiting doctor"];
 export const isDoctor = (role) => String(role ?? "").toLowerCase().split(",").some((r) => DOCTOR_ROLES.includes(r.trim()));
 const round = (n) => Math.round(n * 100) / 100;
@@ -23,14 +27,22 @@ export function quote(plan, seats, doctors, active, now = Date.now()) {
   return { seats: n, amount: price(plan, n), kind: "renew" };
 }
 
-export const activeDoctors = async (db, hospitalId, exceptEmployee = 0) => (await db.query(
-  `SELECT COUNT(*)::int AS n FROM employees WHERE hospital_id = $1 AND is_active IS NOT FALSE AND employee_id <> $3
-      AND EXISTS (SELECT 1 FROM unnest(string_to_array(LOWER(role), ',')) r WHERE TRIM(r) = ANY($2::text[]))`, [hospitalId, DOCTOR_ROLES, exceptEmployee])).rows[0].n;
+const countDoctors = async (db, hospitalIds, exceptEmployee) => (await db.query(
+  `SELECT COUNT(*)::int AS n FROM employees WHERE hospital_id = ANY($1::int[]) AND is_active IS NOT FALSE AND employee_id <> $3
+      AND EXISTS (SELECT 1 FROM unnest(string_to_array(LOWER(role), ',')) r WHERE TRIM(r) = ANY($2::text[]))`, [hospitalIds, DOCTOR_ROLES, exceptEmployee])).rows[0].n;
+
+// doctors on one plan: the main clinic and every branch its payment covers
+export async function activeDoctors(db, hospitalId, exceptEmployee = 0) {
+  const main = await billingId(hospitalId), branches = await coveredBranches(main);
+  if (!branches.length) return countDoctors(db, [main], exceptEmployee);
+  return tenant.exit(() => countDoctors(pool, [main, ...branches], exceptEmployee));
+}
 
 // The message to show if one more doctor does not fit, else null. Call inside the transaction that saves the doctor.
 export async function seatProblem(db, hospitalId, exceptEmployee = 0) {
-  await db.query("SELECT 1 FROM hospital_info WHERE hospital_id = $1 FOR UPDATE", [hospitalId]); // two saves must not share the last seat
-  const sub = (await db.query("SELECT doctor_seats FROM hospital_subscriptions WHERE hospital_id = $1 AND status = 'active' AND ends_at > CURRENT_TIMESTAMP ORDER BY ends_at DESC LIMIT 1", [hospitalId])).rows[0];
+  const main = await billingId(hospitalId);
+  await db.query("SELECT pg_advisory_xact_lock(hashtext('doctor_seats'), $1)", [main]); // two saves must not share the last seat
+  const sub = (await tenant.exit(() => pool.query("SELECT doctor_seats FROM hospital_subscriptions WHERE hospital_id = $1 AND status = 'active' AND ends_at > CURRENT_TIMESTAMP ORDER BY ends_at DESC LIMIT 1", [main]))).rows[0];
   if (sub?.doctor_seats == null) return null;
   const used = await activeDoctors(db, hospitalId, exceptEmployee);
   return used < sub.doctor_seats ? null : `Your plan covers ${sub.doctor_seats} doctor${sub.doctor_seats > 1 ? "s" : ""} and all are in use. Add a doctor seat under My Plan, then save again.`;
