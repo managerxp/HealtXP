@@ -41,7 +41,21 @@ router.get("/", async (req, res) => {
       appointmentsByStatus: await rows(`SELECT COALESCE(NULLIF(status, ''), 'Unknown') AS name, COUNT(*)::int AS value FROM appointments WHERE hospital_id = $1 AND appointment_date BETWEEN ${from} AND CURRENT_DATE GROUP BY 1 ORDER BY 2 DESC`),
       topDiagnoses: await rows(`SELECT LOWER(TRIM(diagnosis)) AS name, COUNT(*)::int AS value FROM opd_visits WHERE hospital_id = $1 AND DATE(visit_date) BETWEEN ${from} AND CURRENT_DATE AND COALESCE(TRIM(diagnosis), '') <> '' GROUP BY 1 ORDER BY 2 DESC LIMIT 6`),
     };
-    res.json({ success: true, data: { bi, registeredToday: pts.n, visitsToday: vis.total, waitingNurse: vis.with_nurse, waitingDoctor: vis.with_doctor, seenToday: vis.seen, appointmentsToday: apt.n, collectedToday: cash.amount, paymentsToday: cash.n, unpaidInvoices: due.n, unpaidAmount: due.amount, last7Days: trend.rows } });
+    // the same number of days just before the chosen period, to say "up" or "down"
+    const before = `BETWEEN ${from} - (CURRENT_DATE - ${from} + 1) AND ${from} - 1`;
+    bi.previous = (await rows(`SELECT
+        (SELECT COUNT(*)::int FROM opd_visits WHERE hospital_id = $1 AND DATE(visit_date) ${before}) AS visits,
+        (SELECT COUNT(*)::int FROM patients WHERE hospital_id = $1 AND DATE(created_at) ${before}) AS new_patients,
+        (SELECT COUNT(*)::int FROM appointments WHERE hospital_id = $1 AND appointment_date ${before}) AS appointments,
+        (SELECT COALESCE(SUM(amount), 0)::float FROM billing_payments WHERE hospital_id = $1 AND DATE(received_at) ${before}) AS income`))[0];
+    const todayList = await rows(`SELECT a.appointment_id, TO_CHAR(s.slot_start_time, 'HH24:MI') AS time, TRIM(CONCAT_WS(' ', p.first_name, p.last_name)) AS patient, TRIM(CONCAT_WS(' ', e.first_name, e.last_name)) AS doctor, a.status
+      FROM appointments a JOIN patients p ON p.patient_id = a.patient_id LEFT JOIN employees e ON e.employee_id = a.emp_id LEFT JOIN doctor_slots s ON s.slot_id = a.slot_id
+      WHERE a.hospital_id = $1 AND a.appointment_date = CURRENT_DATE AND LOWER(COALESCE(a.status, '')) NOT IN ('cancelled', 'rescheduled') ORDER BY s.slot_start_time NULLS LAST, a.appointment_id LIMIT 8`);
+    const attention = (await rows(`SELECT
+        (SELECT COUNT(*)::int FROM investigation_orders WHERE hospital_id = $1 AND LOWER(COALESCE(status, '')) NOT IN ('completed', 'cancelled')) AS lab_pending,
+        (SELECT COUNT(*)::int FROM stock WHERE hospital_id = $1 AND quantity <= 10) AS low_stock,
+        (SELECT COUNT(*)::int FROM stock WHERE hospital_id = $1 AND quantity > 0 AND expiry_date ~ '^\\d{4}-\\d{2}-\\d{2}' AND expiry_date::date <= CURRENT_DATE + 30) AS expiring`))[0];
+    res.json({ success: true, data: { todayList, attention, bi, registeredToday: pts.n, visitsToday: vis.total, waitingNurse: vis.with_nurse, waitingDoctor: vis.with_doctor, seenToday: vis.seen, appointmentsToday: apt.n, collectedToday: cash.amount, paymentsToday: cash.n, unpaidInvoices: due.n, unpaidAmount: due.amount, last7Days: trend.rows } });
   } catch (e) { console.error("CLINIC SUMMARY:", e.message); res.status(500).json({ success: false, message: "Could not load today's numbers." }); }
 });
 export default router;

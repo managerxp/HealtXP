@@ -52,7 +52,7 @@ export const CLINIC_MENU = {
   Lab: ["/sample-collection", "/add-test-result-entry", "/lab-reports"],
   "Doctor Shifts": ["/upcoming-appointments", "/doctor-shifts"],
   "Master Data": true,
-  "My Plan": true,
+  Settings: true,
 };
 
 export function clinicModules(modules) {

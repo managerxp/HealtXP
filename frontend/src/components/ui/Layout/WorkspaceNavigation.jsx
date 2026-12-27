@@ -57,6 +57,7 @@ const moduleIcons = {
   Hospitals: Building2,
   Plans: CreditCard,
   "My Plan": Crown,
+  Settings: Settings,
   Configuration: Settings2,
   Dashboard: Home,
   Patients: Users,
@@ -98,7 +99,8 @@ const TOP_GROUPS = [
   ["HR", ["HR"]],
   ["Doctor Shifts", ["Doctor Shifts"]],
   ["Finance", ["Billing", "Services", "Finance & Accounting"]],
-  ["Master Data", ["Master Data", "Hospital", "Print Customization", "My Plan"]],
+  ["Master Data", ["Master Data", "Hospital", "Print Customization"]],
+  ["Settings", ["Settings"]],
 ];
 
 const hasChildren = (module) => module.hasChildren ?? module.items.length > 1;

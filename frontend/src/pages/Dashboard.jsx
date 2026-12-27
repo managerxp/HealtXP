@@ -1,3 +1,4 @@
+import { Today } from "./ClinicHome";
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -435,6 +436,9 @@ const ComprehensiveDashboard = () => {
             </>
           }
         />
+
+        {/* the same live numbers and graphs a clinic sees; admins only, because they include money */}
+        {isAdmin && <Today />}
 
         {/* TOP HERO ROW: Primary KPI + Pastel Green Card + Lavender Card */}
         <section

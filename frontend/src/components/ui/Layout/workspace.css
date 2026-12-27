@@ -864,4 +864,4 @@
 @media (max-width: 1020px) { .ws-top-brand span { display: none; } }
 @media (max-width: 760px) { .ws-topwrap { display: none; } }
 @media (prefers-reduced-motion: reduce) { .ws-topnav-item { transition: none; } }
-@media (max-width: 1400px) { .ws-topnav-item { padding: 11px 9px; font-size: 13.5px; } }
+@media (max-width: 1400px) { .ws-topnav { padding: 0 12px; gap: 0; } .ws-topnav-item { padding: 11px 6px; font-size: 13px; gap: 2px; } }

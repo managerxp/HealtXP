@@ -504,10 +504,19 @@ export default function HospitalWorkspace({ children }) {
     ...(isAdmin
       ? [
           {
-            tab_code: "MY_PLAN",
-            path: "/my-plan",
-            label: "My Plan",
+            tab_code: "SETTINGS",
+            label: "Settings",
             section: "plan",
+            children: [
+              { tab_code: "SETTINGS.plan", path: "/my-plan", label: "My Plan" },
+              { tab_code: "SETTINGS.rx", path: "/customization/prescription", label: "Prescription design" },
+              { tab_code: "SETTINGS.bill", path: "/customization/bill-receipt", label: "Bill & receipt design" },
+              { tab_code: "SETTINGS.lab", path: "/customization/lab-report", label: "Lab report design" },
+              { tab_code: "SETTINGS.holidays", path: "/holidays", label: "Holidays" },
+              { tab_code: "SETTINGS.portal", path: "/patient-portal-link", label: "Patient portal link" },
+              { tab_code: "SETTINGS.login", path: "/security", label: "Two-step login" },
+              { tab_code: "SETTINGS.golive", path: "/go-live", label: "Go-live kit" },
+            ],
           },
         ]
       : []),
