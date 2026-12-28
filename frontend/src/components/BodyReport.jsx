@@ -184,7 +184,7 @@ export default function BodyReport({ results, gender }) {
           </section>
         ))}
         <p className="br-note">The picture is a general model, not a scan of you. A value outside the usual range does not by itself mean illness. Please go through your results with your doctor.</p>
-        <p className="br-note">3D anatomy: <a href="https://humanatlas.io" target="_blank" rel="noreferrer">HuBMAP Human Reference Atlas</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>, simplified. Stomach and thyroid are our drawings.</p>
+        <p className="br-note">3D anatomy: <a href="https://humanatlas.io" target="_blank" rel="noreferrer">HuBMAP Human Reference Atlas</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>, simplified. Stomach and gallbladder: BodyParts3D, © The Database Center for Life Science, CC BY 4.0. The thyroid is our drawing.</p>
       </div>
     </div>
   );

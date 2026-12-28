@@ -101,7 +101,7 @@ export default function Diabetes3D({ gender }) {
       {failed ? <p>The 3D picture cannot be shown on this device.</p> : <div className="ex-stage" ref={host} role="img" aria-label={`3D body showing: ${SUGAR[topic][0]}`} />}
       <div className="ex-chips">{Object.entries(SUGAR).map(([k, [title]]) => <button type="button" key={k} aria-pressed={k === topic} onClick={() => setTopic(k)}>{title}</button>)}</div>
       <div aria-live="polite" className="ex-text"><strong>{SUGAR[topic][0]}</strong><p>{SUGAR[topic][1]}</p></div>
-      <p className="ex-note">A drawing to explain what diabetes can do, not this patient's condition. Good control of sugar and blood pressure lowers these risks. Anatomy: HuBMAP Human Reference Atlas (CC BY 4.0), simplified.</p>
+      <p className="ex-note">A drawing to explain what diabetes can do, not this patient's condition. Good control of sugar and blood pressure lowers these risks. Anatomy: HuBMAP Human Reference Atlas and BodyParts3D, © The Database Center for Life Science (both CC BY 4.0), simplified.</p>
     </div>
   );
 }

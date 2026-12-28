@@ -1,10 +1,12 @@
 # Body model from the HuBMAP Human Reference Atlas (CC BY 4.0, credit HuBMAP).
-# blender --background --python blender/make_real_body.py -- <downloaded folder> <out.glb> female|male
+# blender --background --python blender/make_real_body.py -- <downloaded folder> <out.glb> female|male <partof_BP3D_4.0_obj_99.zip>
 # The male body has its own outline, bladder, prostate and hips; the other organs are the female ones.
-# Stomach and thyroid are not in the atlas, so those two are taken from the drawn body.glb.
-import bpy, os, re, sys
+# The atlas has no stomach or gallbladder: those come from BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0.
+# Neither has a thyroid gland, so that one is taken from the drawn body.glb.
+import bpy, os, re, sys, zipfile
+from mathutils import Vector
 
-SRC, OUT, SEX = sys.argv[sys.argv.index("--") + 1:]
+SRC, OUT, SEX, BP3D = sys.argv[sys.argv.index("--") + 1:]
 MALE = SEX == "male"
 SHIFT = (0, 0.055, -0.018)  # moves the male parts on to the female organs (lined up by the hips and bladder)
 DRAWN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "assets", "models", "body.glb")
@@ -80,8 +82,32 @@ vein = lambda n: bool(re.search("vein|vena|venous|sinus", n, re.I))
 part("vessels", atlas("blood-vasculature-female", lambda n: not vein(n)), 34000)
 part("veins", atlas("blood-vasculature-female", vein), 30000)
 part("brain", atlas("brain-female"), 16000, shift=(0, 0, 0.028) if MALE else (0, 0, 0))  # his head sits a little higher
-for name in ("stomach", "thyroid"):
-    part(name, load(DRAWN, lambda n: n == name), 6000, place=False)
+part("thyroid", load(DRAWN, lambda n: n == "thyroid"), 6000, place=False)
+
+
+def bp3d(file):  # one BodyParts3D part, in its own millimetres
+    pts, faces = [], []
+    with zipfile.ZipFile(BP3D) as z:
+        for line in z.read(f"partof_BP3D_4.0_obj_99/{file}.obj").decode("utf-8", "replace").splitlines():
+            if line.startswith("v "):
+                pts.append(Vector(map(float, line.split()[1:4])))
+            elif line.startswith("f "):
+                faces.append([int(w.split("/")[0]) - 1 for w in line.split()[1:]])
+    return pts, faces
+
+
+middle = lambda pts: Vector([(min(p[i] for p in pts) + max(p[i] for p in pts)) / 2 for i in range(3)])
+# line the two sets up by the parts they share: pancreas and both kidneys. 0.007 matches their sizes.
+BP_SCALE = 0.007
+shared = [("pancreas", "FJ1895"), ("kidneyL", "FJ3145"), ("kidneyR", "FJ3147")]
+offset = sum((middle([v.co for v in bpy.data.objects[n].data.vertices]) - middle(bp3d(f)[0]) * BP_SCALE for n, f in shared), Vector()) / len(shared)
+for name, file, tris in (("stomach", "FJ2564", 7000), ("gallbladder", "FJ2817", 2500)):
+    pts, faces = bp3d(file)
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata([p * BP_SCALE + offset for p in pts], [], faces)
+    o = bpy.data.objects.new(name, mesh)
+    bpy.context.collection.objects.link(o)
+    part(name, [o], tris, place=False)
 for v in bpy.data.objects["thyroid"].data.vertices:
     v.co.z -= 0.22  # round the windpipe, not above it
 bpy.ops.export_scene.gltf(filepath=OUT, export_materials="NONE")
