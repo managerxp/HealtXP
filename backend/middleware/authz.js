@@ -7,6 +7,7 @@ import pool from '../config/database.js';
 import { tenant } from '../config/tenant.js';
 import { recordUploads } from './fileAccess.js';
 import { FEATURES, excludedFor, closedBy } from '../utils/features.js';
+import { blocked, hideClinicalFields } from '../utils/clinicalAccess.js';
 
 const deny = (res, message = 'You do not have access to this') => res.status(403).json({ message });
 export const isSuperAdmin = (u) => !u.hospital_id && !!u.role && u.role === process.env.ADMIN_ROLE;
@@ -87,6 +88,9 @@ async function check(req, res, next) {
   if (matches(PLATFORM, req)) return deny(res);
   const editingSelf = req.method === 'PUT' && req.path.replace(/\/$/, '') === `/employees/${user.id}`;
   if (matches(ADMIN_ONLY, req) && !isHospitalAdmin(user) && !editingSelf) return deny(res, 'Admin access required');
+
+  if (blocked(user, req.path)) return deny(res, 'Your role does not include these clinical records. Ask your admin if your job needs them.');
+  hideClinicalFields(user, req.path, res);
 
   if (otherHospital(user, req.query, req.body)) return deny(res);
   if (FEATURES.some((f) => f.api.includes(req.path.split('/')[1]))) {

@@ -1,17 +1,24 @@
 // NABH-style safety registers: report, list, close with the action taken, export to CSV, monthly numbers.
 import express from "express";
 import pool from "../config/database.js";
+import { may } from "../utils/clinicalAccess.js";
 import { REGISTERS, SEVERITY, validateEntry, stockAfter } from "../utils/safetyRegisters.js";
 
 const router = express.Router();
 const wrap = (fn) => (req, res) => fn(req, res).catch((e) => { console.error("SAFETY LOGS:", e.message); res.status(500).json({ success: false, message: "Something went wrong." }); });
 const isAdmin = (u) => String(u?.role).toLowerCase().split(",").map((r) => r.trim()).includes("admin");
 
-router.get("/kinds", (req, res) => res.json({ success: true, severity: SEVERITY, kinds: Object.entries(REGISTERS).map(([key, r]) => ({ key, label: r.label, severity: r.severity, fields: r.fields, auto: !!r.auto, print: !!r.print, whenLabel: r.whenLabel })) }));
+// the legal registers name patients, so not every member of staff may open them; incident reporting stays open to all
+const PRIVATE = { death: [], mlc: [], controlled_drug: ["pharmacy"] };
+const allowed = (u, kind) => !PRIVATE[kind] || may(u, ...PRIVATE[kind]);
+const hidden = (u) => Object.keys(PRIVATE).filter((k) => !allowed(u, k));
+
+router.get("/kinds", (req, res) => res.json({ success: true, severity: SEVERITY, kinds: Object.entries(REGISTERS).filter(([key]) => allowed(req.user, key)).map(([key, r]) => ({ key, label: r.label, severity: r.severity, fields: r.fields, auto: !!r.auto, print: !!r.print, whenLabel: r.whenLabel })) }));
 
 function filters(req) {
   const w = ["hospital_id = $1"], v = [req.user.hospital_id];
   const add = (sql, val) => { v.push(val); w.push(sql.replace("?", `$${v.length}`)); };
+  add("NOT (kind = ANY(?))", hidden(req.user));
   if (REGISTERS[req.query.kind]) add("kind = ?", req.query.kind);
   if (/^\d{4}-\d{2}-\d{2}$/.test(req.query.from || "")) add("happened_at >= ?", req.query.from);
   if (/^\d{4}-\d{2}-\d{2}$/.test(req.query.to || "")) add("happened_at < (?::date + 1)", req.query.to);
@@ -26,7 +33,9 @@ router.get("/", wrap(async (req, res) => {
 }));
 
 router.post("/", wrap(async (req, res) => {
-  const kind = req.body?.kind, r = validateEntry(kind, req.body || {});
+  const kind = req.body?.kind;
+  if (!allowed(req.user, kind)) return res.status(403).json({ success: false, message: "Your role does not include this register." });
+  const r = validateEntry(kind, req.body || {});
   if (r.error) return res.status(400).json({ success: false, message: r.error });
   const when = req.body.happenedAt ? new Date(req.body.happenedAt) : new Date();
   if (isNaN(when) || when > new Date(Date.now() + 5 * 60000)) return res.status(400).json({ success: false, message: "Choose a date and time that is not in the future" });
@@ -70,7 +79,7 @@ router.put("/:id/close", wrap(async (req, res) => {
 
 router.get("/summary", wrap(async (req, res) => {
   const h = req.user.hospital_id;
-  const by = (await pool.query("SELECT to_char(happened_at,'YYYY-MM') AS month, kind, COUNT(*)::int n, COUNT(*) FILTER (WHERE status='open')::int open FROM safety_logs WHERE hospital_id=$1 AND happened_at > NOW() - INTERVAL '12 months' GROUP BY 1,2 ORDER BY 1 DESC, 2", [h])).rows;
+  const by = (await pool.query("SELECT to_char(happened_at,'YYYY-MM') AS month, kind, COUNT(*)::int n, COUNT(*) FILTER (WHERE status='open')::int open FROM safety_logs WHERE hospital_id=$1 AND NOT (kind = ANY($2)) AND happened_at > NOW() - INTERVAL '12 months' GROUP BY 1,2 ORDER BY 1 DESC, 2", [h, hidden(req.user)])).rows;
   const hh = (await pool.query("SELECT to_char(happened_at,'YYYY-MM') AS month, SUM((details->>'observed')::numeric) obs, SUM((details->>'compliant')::numeric) ok FROM safety_logs WHERE hospital_id=$1 AND kind='hand_hygiene' AND happened_at > NOW() - INTERVAL '12 months' GROUP BY 1 ORDER BY 1 DESC", [h])).rows
     .map((r) => ({ month: r.month, observed: Number(r.obs), compliant: Number(r.ok), percent: r.obs > 0 ? Math.round((r.ok / r.obs) * 1000) / 10 : null }));
   res.json({ success: true, byMonth: by, handHygiene: hh });
