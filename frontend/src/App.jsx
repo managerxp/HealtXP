@@ -438,6 +438,8 @@ const Appraisals = lazy(() => import("./pages/Appraisals.jsx"));
 const FhirKeys = lazy(() => import("./pages/FhirKeys.jsx"));
 const Hl7Settings = lazy(() => import("./pages/Hl7Settings.jsx"));
 const StaffMeals = lazy(() => import("./pages/StaffMeals.jsx"));
+const Ambulance = lazy(() => import("./pages/Ambulance.jsx"));
+const Canteen = lazy(() => import("./pages/Canteen.jsx"));
 const IvfCare = lazy(() => import("./pages/IvfCare.jsx"));
 const Optical = lazy(() => import("./pages/Optical.jsx"));
 const Ayurveda = lazy(() => import("./pages/Ayurveda.jsx"));
@@ -495,6 +497,8 @@ function App() {
             <Route path="/fhir-keys" element={<ProtectedRoute><Layout><FhirKeys /></Layout></ProtectedRoute>} />
             <Route path="/hl7" element={<ProtectedRoute><Layout><Hl7Settings /></Layout></ProtectedRoute>} />
             <Route path="/staff-meals" element={<ProtectedRoute><Layout><StaffMeals /></Layout></ProtectedRoute>} />
+            <Route path="/ambulance" element={<ProtectedRoute><Layout><Ambulance /></Layout></ProtectedRoute>} />
+            <Route path="/canteen" element={<ProtectedRoute><Layout><Canteen /></Layout></ProtectedRoute>} />
             <Route path="/ivf" element={<ProtectedRoute><Layout><IvfCare /></Layout></ProtectedRoute>} />
             <Route path="/optical" element={<ProtectedRoute><Layout><Optical /></Layout></ProtectedRoute>} />
             <Route path="/ayurveda" element={<ProtectedRoute><Layout><Ayurveda /></Layout></ProtectedRoute>} />

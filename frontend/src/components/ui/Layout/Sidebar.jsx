@@ -96,6 +96,8 @@ export default function HospitalWorkspace({ children }) {
         { tab_code: "8.19", path: "/ayurveda", label: "Ayurveda Pharmacy" },
         { tab_code: "8.20", path: "/ivf", label: "IVF and Fertility" },
         { tab_code: "8.21", path: "/staff-meals", label: "Staff Meals" },
+        { tab_code: "8.26", path: "/ambulance", label: "Ambulance" },
+        { tab_code: "8.27", path: "/canteen", label: "Canteen" },
         { tab_code: "8.22", path: "/appraisals", label: "Appraisals" },
         { tab_code: "8.23", path: "/dental", label: "Dental" },
         { tab_code: "8.24", path: "/fhir-keys", label: "Connect other systems" },

@@ -204,6 +204,28 @@ const STATEMENTS = [
   table('appraisal_cycles', 'cycle_id', "name VARCHAR(80) NOT NULL, period_start DATE NOT NULL, period_end DATE NOT NULL, criteria JSONB NOT NULL, status VARCHAR(8) DEFAULT 'open'"),
   table('appraisals', 'appraisal_id', "cycle_id INTEGER NOT NULL, employee_id INTEGER NOT NULL, reviewer_id INTEGER NOT NULL, status VARCHAR(10) DEFAULT 'assigned', goals JSONB DEFAULT '[]', self_ratings JSONB, self_comment TEXT, mgr_ratings JSONB, mgr_comment TEXT, score NUMERIC(3,2), grade VARCHAR(30), submitted_at TIMESTAMPTZ, reviewed_at TIMESTAMPTZ, finalized_at TIMESTAMPTZ, acknowledged_at TIMESTAMPTZ, employee_reply TEXT"),
   'CREATE UNIQUE INDEX IF NOT EXISTS appraisals_once ON appraisals (cycle_id, employee_id)',
+  // ambulance desk and canteen counter
+  table('ambulance_vehicles', 'vehicle_id', 'vehicle_no VARCHAR(20) NOT NULL, vehicle_type VARCHAR(30), driver_name VARCHAR(100), driver_phone VARCHAR(20), is_active BOOLEAN NOT NULL DEFAULT TRUE'),
+  'CREATE UNIQUE INDEX IF NOT EXISTS ambulance_vehicles_no ON ambulance_vehicles (hospital_id, vehicle_no)',
+  table('ambulance_trips', 'trip_id', `vehicle_id INTEGER NOT NULL REFERENCES ambulance_vehicles(vehicle_id), patient_name VARCHAR(150), patient_phone VARCHAR(20),
+    pickup VARCHAR(300) NOT NULL, drop_to VARCHAR(300), driver_name VARCHAR(100), notes VARCHAR(500), started_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    picked_at TIMESTAMPTZ, completed_at TIMESTAMPTZ, cancelled BOOLEAN NOT NULL DEFAULT FALSE, charge NUMERIC(10,2), payment_mode VARCHAR(10), recorded_by INTEGER`),
+  'CREATE UNIQUE INDEX IF NOT EXISTS ambulance_one_open_trip ON ambulance_trips (vehicle_id) WHERE completed_at IS NULL AND cancelled IS NOT TRUE',
+  table('canteen_items', 'item_id', 'name VARCHAR(100) NOT NULL, price NUMERIC(10,2) NOT NULL, is_active BOOLEAN NOT NULL DEFAULT TRUE'),
+  'CREATE UNIQUE INDEX IF NOT EXISTS canteen_items_name ON canteen_items (hospital_id, LOWER(name))',
+  table('canteen_sales', 'sale_id', 'bill_no INTEGER NOT NULL, items JSONB NOT NULL, total NUMERIC(12,2) NOT NULL, payment_mode VARCHAR(10) NOT NULL, customer VARCHAR(100), client_ref VARCHAR(60) NOT NULL, sold_by INTEGER, cancelled BOOLEAN NOT NULL DEFAULT FALSE, cancelled_by INTEGER'),
+  'CREATE UNIQUE INDEX IF NOT EXISTS canteen_sales_bill ON canteen_sales (hospital_id, bill_no)',
+  'CREATE UNIQUE INDEX IF NOT EXISTS canteen_sales_ref ON canteen_sales (hospital_id, client_ref)',
+  // the two screens in the menu of an existing database (a new one gets them from sidebarTabsSeed). Roles are
+  // given them only when the row is first added, so access an admin later takes away stays away.
+  ...[['8.26', 'OPD - Ambulance', '/ambulance', 'reception|nurs|doctor|emergency|driver'], ['8.27', 'OPD - Canteen', '/canteen', 'reception|billing|cashier|canteen|kitchen']]
+    .map(([code, name, route, roles]) => `WITH added AS (
+      INSERT INTO tab_master (hospital_id, section_id, tab_name, tab_code, tab_routes, is_active)
+      SELECT hospital_id, section_id, '${name}', '${code}', '${route}', TRUE FROM tab_master WHERE tab_code = '8.1'
+      ON CONFLICT (tab_code) DO NOTHING RETURNING tab_id, tab_code)
+    INSERT INTO role_tab_access (hospital_id, role_name, tab_id, tab_code, is_active)
+    SELECT r.hospital_id, r.role_name, a.tab_id, a.tab_code, TRUE FROM added a JOIN role_tab_access r ON r.tab_code = '8.1' AND r.is_active
+    WHERE LOWER(r.role_name) ~ '${roles}' ON CONFLICT (hospital_id, role_name, tab_code) DO NOTHING`),
   // staff meals
   table('staff_meal_settings', 'settings_id', "prices JSONB NOT NULL DEFAULT '{}', monthly_cap NUMERIC(10,2)"),
   'CREATE UNIQUE INDEX IF NOT EXISTS staff_meal_settings_h ON staff_meal_settings (hospital_id)',

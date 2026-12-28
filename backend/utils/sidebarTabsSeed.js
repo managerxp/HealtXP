@@ -64,6 +64,8 @@ export const SIDEBAR_TABS = [
   { name: "OPD - Ayurveda Pharmacy", code: "8.19", route: "/ayurveda", section_code: "OPD" },
   { name: "OPD - IVF and Fertility", code: "8.20", route: "/ivf", section_code: "OPD" },
   { name: "OPD - Staff Meals", code: "8.21", route: "/staff-meals", section_code: "OPD" },
+  { name: "OPD - Ambulance", code: "8.26", route: "/ambulance", section_code: "OPD" },
+  { name: "OPD - Canteen", code: "8.27", route: "/canteen", section_code: "OPD" },
   { name: "OPD - Appraisals", code: "8.22", route: "/appraisals", section_code: "OPD" },
   { name: "OPD - Dental", code: "8.23", route: "/dental", section_code: "OPD" },
   { name: "OPD - Connect other systems", code: "8.24", route: "/fhir-keys", section_code: "OPD" },

@@ -7,7 +7,7 @@ import pool from "../config/database.js";
 export const FEATURES = [
   { key: "ipd", label: "Wards and admissions (IPD)", api: ["admissions", "ipd", "bed-allocations", "beds-master", "wards-master", "rooms-master", "floor-master", "building-master", "discharge-summaries", "ipd-discharge-clearances", "daily-notes", "mar"], pages: ["/ipd", "/building-master", "/floor-master", "/wards-master", "/rooms-master", "/bed-master", "/manage-beds"] },
   { key: "ot", label: "Surgery and theatre", api: ["ot", "surgery"], pages: ["/ot", "/surgery-orders"] },
-  { key: "emergency", label: "Emergency and triage", api: ["emergency-patient", "emergency-triage", "emergency-vitals", "emergency-clinical-decisions"], pages: ["/emergency"] },
+  { key: "emergency", label: "Emergency and triage", api: ["emergency-patient", "emergency-triage", "emergency-vitals", "emergency-clinical-decisions", "ambulance"], pages: ["/emergency", "/ambulance"] },
   { key: "lab", label: "Laboratory", api: ["lab-test-master", "lab-test-category", "lab-test-results", "lab-test-sample-collections", "lab-reports", "lab-labels", "lab-interpretation", "lab-flags", "lonic-codes"], pages: ["/lab-", "/lonic-codes", "/master-lab-tests", "/sample-collection", "/verify-sample", "/add-test-result-entry"] },
   { key: "radiology", label: "Radiology", api: ["radiology", "radiology-flags"], pages: ["/radiology"] },
   { key: "pharmacy", label: "Pharmacy", api: ["pharmacy", "drug-issues"], pages: ["/pharmacy"] },
@@ -15,7 +15,7 @@ export const FEATURES = [
   { key: "assets", label: "Equipment and assets", api: ["asset-master", "asset-movement-and-tracking", "asset-disposal", "equipment-master", "equipmentname-master", "amc-contract", "pm-schedule", "pm-execution", "pm-frequency", "pm-engineer-assignment", "breakdown", "calibration", "depreciation"], pages: ["/depreciation", "/equipment", "/asset"] },
   { key: "cssd", label: "Sterile supply (CSSD)", api: ["cssd", "cssd-masters"], pages: ["/cssd"] },
   { key: "blood", label: "Blood bank", api: ["blood", "blood-billing", "donor"], pages: ["/blood", "/donor"] },
-  { key: "kitchen", label: "Diet and kitchen", api: ["kitchen", "diet-prescription", "diet-type-master", "food-items-master", "meal-template-master", "staff-meals"], pages: ["/diet", "/food", "/meal", "/kitchen", "/staff-meals"] },
+  { key: "kitchen", label: "Diet and kitchen", api: ["kitchen", "diet-prescription", "diet-type-master", "food-items-master", "meal-template-master", "staff-meals", "canteen"], pages: ["/diet", "/food", "/meal", "/kitchen", "/staff-meals", "/canteen"] },
   { key: "insurance", label: "Insurance and TPA claims", api: ["claims", "insurance", "insurance-master", "insurance-plan-master", "insurance-policy-rules", "insurance-procedure-limit", "insurance-reports", "preauth", "preauth-approval", "preauth-documents", "preauth-enhancement", "preauth-query", "preauth-status"], pages: ["/insurance", "/claims", "/preauth"] },
   { key: "hr", label: "HR and payroll", api: ["payroll", "attendance", "leaves", "leave-apply", "leave-type", "credit-leave", "appraisals", "tds"], pages: ["/payroll", "/attendance", "/my-attendance", "/salary-structure", "/my-payslips", "/hr-reports", "/leave-", "/credit-leave", "/appraisals"] },
   { key: "accounting", label: "Accounting", api: ["accounts"], pages: ["/finance"] },
