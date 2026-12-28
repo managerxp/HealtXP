@@ -16,7 +16,7 @@ import "./BodyReport.css";
 
 const NAMES = { heart: ["Heart", 1], lungR: ["Lungs", -1], liver: ["Liver", -1], stomach: ["Stomach", 1], pancreas: ["Pancreas", 1], kidneyL: ["Kidneys", 1], gut: ["Bowel", -1], bladder: ["Bladder", -1], thyroid: ["Thyroid", 1], prostate: ["Prostate", 1], vessels: ["Blood vessels", -1] };
 const COLOURS = { bones: "#e8e2d0", veins: "#3b63b8", colon: "#c58a72", gallbladder: "#4f8a4a", spleen: "#7d3550", heart: "#b23a34", vessels: "#c8322c", lungL: "#e59aa4", lungR: "#e59aa4", windpipe: "#c9d6dc", liver: "#8e3b2e", stomach: "#d98880",
-  pancreas: "#e0b15e", kidneyL: "#a8453a", kidneyR: "#a8453a", gut: "#d99a86", bladder: "#d8c27a", thyroid: "#b5524a", prostate: "#b9776a" };
+  pancreas: "#e0b15e", kidneyL: "#a8453a", kidneyR: "#a8453a", gut: "#d99a86", bladder: "#d8c27a", thyroid: "#b5524a", prostate: "#b9776a", brain: "#d9a0a8" };
 
 function Body3D({ male, flagged, chosen, onPick }) {
   const host = useRef(null), scene = useRef(null), pick = useRef(onPick), [failed, setFailed] = useState(false), [ready, setReady] = useState(false);

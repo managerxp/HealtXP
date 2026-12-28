@@ -90,7 +90,7 @@ function Patient({ id }) {
       <Text fontSize="xs" color="gray.500" mt={2}>Labels use general adult targets (fasting and before meals up to 130, after meals up to 180, low below 70, HbA1c under 7%). Your doctor sets each patient's own targets.</Text>
 
       <Modal isOpen={show.isOpen} onClose={show.onClose} size="2xl" scrollBehavior="inside"><ModalOverlay /><ModalContent><ModalHeader>What high sugar harms</ModalHeader><ModalCloseButton />
-        <ModalBody pb={5}>{show.isOpen && <Suspense fallback={<Text>Loading the 3D view…</Text>}><Diabetes3D /></Suspense>}</ModalBody></ModalContent></Modal>
+        <ModalBody pb={5}>{show.isOpen && <Suspense fallback={<Text>Loading the 3D view…</Text>}><Diabetes3D gender={p.gender} /></Suspense>}</ModalBody></ModalContent></Modal>
       <Modal isOpen={add.isOpen} onClose={add.onClose} scrollBehavior="inside"><ModalOverlay /><ModalContent><ModalHeader>{KIND[kind]}</ModalHeader><ModalCloseButton />
         <ModalBody><VStack align="stretch" spacing={3}>
           {formErr && <Alert status="error" borderRadius="md"><AlertIcon />{formErr}</Alert>}

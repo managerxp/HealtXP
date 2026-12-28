@@ -6,6 +6,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import modelUrl from "../assets/models/baby.glb?url";
 import { pbr, still, useStage } from "./stage3d";
 import { babyStage } from "../utils/explain";
+import placentaUrl from "../assets/models/placenta.glb?url";
 import { labels } from "./labels3d";
 import "./Explain.css";
 
@@ -25,12 +26,15 @@ function build(world, camera, controls, host) {
     fragmentShader: "uniform vec3 colour; varying vec3 n, e; void main(){ float edge = pow(1.0 - abs(dot(normalize(n), normalize(e))), 1.8); gl_FragColor = vec4(colour, 0.08 + edge * 0.6); }",
   }));
   wall.scale.set(0.95, 1.08, 0.85); wall.renderOrder = 2; womb.add(wall);
-  // the placenta: a thick, slightly uneven pad against the wall
-  const pad = new THREE.SphereGeometry(1.25, 64, 48), at = pad.attributes.position;
-  for (let i = 0; i < at.count; i++) { const x = at.getX(i), y = at.getY(i), z = at.getZ(i), k = 1 + 0.035 * Math.sin(y * 9) * Math.sin(z * 9); at.setXYZ(i, x * k, y * k, z * k); }
-  pad.computeVertexNormals();
-  const placenta = new THREE.Mesh(pad, pbr({ color: "#8f2f3f", roughness: 0.55 }));
-  placenta.position.set(2.75, 0.45, 0); placenta.scale.set(0.3, 1.2, 0.95); womb.add(placenta);
+  // the placenta, its wall side against the womb (HuBMAP, blender/make_real_parts.py)
+  new GLTFLoader().load(placentaUrl, (file) => {
+    const found = [];
+    file.scene.traverse((o) => o.isMesh && found.push(o));
+    for (const o of found) {
+      const m = new THREE.Mesh(o.geometry, pbr({ color: o.name === "placenta" ? "#8f2f3f" : "#c25a6a", roughness: 0.5, side: THREE.DoubleSide }));
+      m.position.set(2.55, 0.45, 0); womb.add(m);
+    }
+  });
   const skin = pbr({ color: "#eaa78f", roughness: 0.45, sheen: 0.6, sheenColor: new THREE.Color("#ffd0c2") });
   const baby = new THREE.Group(); womb.add(baby);
   const eye = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.018, 8, 24, Math.PI * 0.9), pbr({ color: "#8a4f45" })); eye.rotation.z = Math.PI * 1.05; baby.add(eye); // a closed eyelid
@@ -52,7 +56,7 @@ function build(world, camera, controls, host) {
     gsap.to(baby.scale, { x: size, y: size, z: size, duration, ease: "power2.out", overwrite: true });
     gsap.to(baby.rotation, { z: head, duration: duration * 1.4, ease: "power2.inOut", overwrite: true });
     // the cord, from the belly to the placenta
-    const from = new THREE.Vector3(...at.belly).multiplyScalar(size).applyAxisAngle(new THREE.Vector3(0, 0, 1), head), to = new THREE.Vector3(2.45, 0.3, 0);
+    const from = new THREE.Vector3(...at.belly).multiplyScalar(size).applyAxisAngle(new THREE.Vector3(0, 0, 1), head), to = new THREE.Vector3(2.2, 0.45, 0);
     const curve = new THREE.CatmullRomCurve3([from, new THREE.Vector3(from.x - 0.9, from.y - 0.7, 0.9), new THREE.Vector3(0.9, -2, 0.5), new THREE.Vector3(2, -0.8, -0.2), to]);
     if (cord) { womb.remove(cord); cord.geometry.dispose(); }
     cord = new THREE.Mesh(new THREE.TubeGeometry(curve, 90, 0.05 + 0.08 * (week / 40), 10), cordMat); womb.add(cord);
@@ -68,7 +72,7 @@ function build(world, camera, controls, host) {
   const tags = labels(host, camera, () => [
     { text: "Baby", side: -1, at: new THREE.Vector3(-0.3, 0.4, 0).multiplyScalar(baby.scale.x) },
     { text: "Cord", side: -1, at: new THREE.Vector3(0.9, -2, 0.5) },
-    { text: "Placenta", side: 1, at: new THREE.Vector3(2.55, 1, 0.3) },
+    { text: "Placenta", side: 1, at: new THREE.Vector3(2.5, 1.2, 0.5) },
     { text: "Womb", side: 1, at: new THREE.Vector3(1.7, -2.8, 0) },
   ]);
   return {
@@ -94,7 +98,7 @@ export default function Pregnancy3D({ start }) {
       </label>
       {Number.isFinite(start) && week !== now && <div className="ex-chips"><button type="button" onClick={() => setWeek(now)}>Back to this patient's week ({now})</button></div>}
       <div aria-live="polite" className="ex-text"><strong>{title}</strong> <span>({size})</span><p>{text}</p></div>
-      <p className="ex-note">A drawing to explain, not this patient's scan. Sizes and timings are typical ones and vary. Drag to turn it.</p>
+      <p className="ex-note">A drawing to explain, not this patient's scan. Sizes and timings are typical ones and vary. Drag to turn it. Anatomy: HuBMAP Human Reference Atlas (CC BY 4.0), simplified.</p>
     </div>
   );
 }

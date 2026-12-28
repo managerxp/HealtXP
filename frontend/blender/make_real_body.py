@@ -79,6 +79,7 @@ part("bones", atlas("pelvis-" + SEX, lambda n: "spongy" not in n), 14000, shift=
 vein = lambda n: bool(re.search("vein|vena|venous|sinus", n, re.I))
 part("vessels", atlas("blood-vasculature-female", lambda n: not vein(n)), 34000)
 part("veins", atlas("blood-vasculature-female", vein), 30000)
+part("brain", atlas("brain-female"), 16000, shift=(0, 0, 0.028) if MALE else (0, 0, 0))  # his head sits a little higher
 for name in ("stomach", "thyroid"):
     part(name, load(DRAWN, lambda n: n == name), 6000, place=False)
 for v in bpy.data.objects["thyroid"].data.vertices:

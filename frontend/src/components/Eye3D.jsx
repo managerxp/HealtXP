@@ -2,41 +2,34 @@
 import React, { useState } from "react";
 import * as THREE from "three";
 import { gsap } from "gsap";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import modelUrl from "../assets/models/eye.glb?url";
 import { pbr, still, useStage } from "./stage3d";
 import { EYE } from "../utils/explain";
 import { labels } from "./labels3d";
 import "./Explain.css";
 
-const OPEN = 0.55; // half-angle of the opening at the front
 const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
 const tube = (points, r, material) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 60, r, 8), material);
 // a point on the inside of the back wall: "up" and "back" are angles from the very back of the eye
-const wall = (up, side, r = 2.8) => v(r * Math.cos(up) * Math.cos(side), r * Math.sin(up), -r * Math.cos(up) * Math.sin(side));
-
-// the far half of a shell, open at the front
-function shell(radius, material) {
-  const g = new THREE.SphereGeometry(radius, 96, 64, Math.PI, Math.PI, OPEN, Math.PI - OPEN);
-  g.rotateZ(Math.PI / 2);
-  return new THREE.Mesh(g, material);
-}
+// (the real retina is a little shallower front to back than it is tall)
+const wall = (up, side, s = 1) => v(2.34 * s * Math.cos(up) * Math.cos(side), 2.6 * s * Math.sin(up), -2.6 * s * Math.cos(up) * Math.sin(side));
 
 function build(world, camera, controls, host) {
   const eye = new THREE.Group(); world.add(eye);
   const add = (m, parent = eye) => { parent.add(m); return m; };
   const both = THREE.DoubleSide;
-  add(shell(3, pbr({ color: "#f1ede4", side: both })));
-  const retina = add(shell(2.86, pbr({ color: "#d0644a", roughness: 0.55, side: both })));
-  const rest = retina.geometry.attributes.position.array.slice();
-  add(new THREE.Mesh(new THREE.RingGeometry(2.86, 3, 96, 1, Math.PI + OPEN, 2 * Math.PI - 2 * OPEN), pbr({ color: "#e2ddd0", side: both })));
-  // the clear front, the coloured ring and the lens
-  const cap = new THREE.SphereGeometry(1.8, 64, 32, Math.PI, Math.PI, 0, 1.06); cap.rotateZ(Math.PI / 2);
-  const cornea = add(new THREE.Mesh(cap, pbr({ color: "#bfe8ff", transparent: true, opacity: 0.28, roughness: 0.02, clearcoat: 1, side: both, depthWrite: false })));
-  cornea.position.x = -1.68;
-  const iris = add(new THREE.Mesh(new THREE.RingGeometry(0.62, 1.55, 64, 1, -Math.PI / 2, Math.PI), pbr({ color: "#4a7a78", side: both })));
-  iris.rotation.y = Math.PI / 2; iris.position.x = -2.3;
+  // the eye itself, cut in half (HuBMAP, blender/make_real_parts.py); the pieces arrive when the file has loaded
+  const piece = (look) => add(new THREE.Mesh(new THREE.BufferGeometry(), pbr({ side: both, ...look })));
   const clear = new THREE.Color("#cfeeff"), cloudy = new THREE.Color("#d9c58a");
-  const lens = add(new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), pbr({ color: clear.clone(), transparent: true, opacity: 0.45, roughness: 0.05, clearcoat: 1 })));
-  lens.scale.set(0.45, 1.05, 1.05); lens.position.x = -1.85;
+  const parts = {
+    sclera: piece({ color: "#f1ede4" }), choroid: piece({ color: "#7a2e22", roughness: 0.7 }), retina: piece({ color: "#d0644a", roughness: 0.55 }),
+    cornea: piece({ color: "#bfe8ff", transparent: true, opacity: 0.35, roughness: 0.02, clearcoat: 1, depthWrite: false }),
+    iris: piece({ color: "#4a7a78" }), ciliary: piece({ color: "#a8695a", roughness: 0.6 }),
+    lens: piece({ color: clear.clone(), transparent: true, opacity: 0.45, roughness: 0.05, clearcoat: 1 }),
+  };
+  const { retina, lens } = parts;
+  let rest = null;
   // the artificial lens with its two arms
   const iol = add(new THREE.Group()); iol.position.x = -1.85;
   const plastic = pbr({ color: "#7fe3ff", transparent: true, opacity: 0.75, roughness: 0.05, clearcoat: 1 });
@@ -45,13 +38,13 @@ function build(world, camera, controls, host) {
   // nerve, its head on the back wall, the sharp-sight spot and the vessels
   const nerveMat = pbr({ color: "#e7c873", roughness: 0.6 });
   const nerve = add(tube([v(2.85, -0.5, -0.35), v(3.6, -0.75, -0.4), v(4.6, -1.3, -0.4)], 0.34, nerveMat));
-  const head = wall(-0.18, 0.12, 2.82);
+  const head = wall(-0.18, 0.12);
   const disc = add(new THREE.Mesh(new THREE.SphereGeometry(0.36, 32, 16), pbr({ color: "#f0b778" })));
   disc.position.copy(head); disc.lookAt(0, 0, 0); disc.scale.z = 0.22;
   const cup = add(new THREE.Mesh(new THREE.SphereGeometry(0.16, 32, 16), pbr({ color: "#fdf1d8" })));
   cup.position.copy(head).multiplyScalar(0.975); cup.lookAt(0, 0, 0);
   const macula = add(new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 12), pbr({ color: "#8f2f22" })));
-  macula.position.copy(wall(0.05, 0.42, 2.83)); macula.lookAt(0, 0, 0); macula.scale.z = 0.15;
+  macula.position.copy(wall(0.05, 0.42)); macula.lookAt(0, 0, 0); macula.scale.z = 0.15;
   const blood = pbr({ color: "#8e1c14", roughness: 0.3 });
   const vessels = add(new THREE.Group());
   for (const [u, s] of [[0.55, 0.5], [0.9, 1.1], [-0.6, 0.55], [-0.85, 1.2], [0.25, 1.5]])
@@ -60,7 +53,7 @@ function build(world, camera, controls, host) {
   const spots = add(new THREE.Group());
   [[0.3, 0.7], [0.5, 1.0], [-0.35, 0.8], [0.15, 1.3], [-0.55, 1.35], [0.7, 0.35], [-0.1, 0.55], [0.4, 1.55], [-0.4, 0.3], [0.02, 0.95]].forEach(([u, s], i) => {
     const dot = add(new THREE.Mesh(new THREE.SphereGeometry(i % 3 ? 0.11 : 0.085, 16, 12), pbr({ color: i % 3 ? "#5e0d0d" : "#f4d35e", emissive: i % 3 ? "#000000" : "#5a4a00" })), spots);
-    dot.position.copy(wall(u, s, 2.8));
+    dot.position.copy(wall(u, s, 0.99));
   });
   // glaucoma: pressure pushing back
   const arrows = add(new THREE.Group());
@@ -73,7 +66,7 @@ function build(world, camera, controls, host) {
   }
   // light: beads travelling in from the left and meeting on the retina
   const beam = pbr({ color: "#fff6a8", emissive: "#ffdd33", emissiveIntensity: 1.6 });
-  const focus = wall(0.05, 0.42, 2.78);
+  const focus = wall(0.05, 0.42, 0.99);
   const beads = [];
   for (const y of [0.55, 0, -0.55]) for (let i = 0; i < 9; i++) { const b = add(new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), beam)); beads.push({ b, y, i }); }
 
@@ -86,6 +79,7 @@ function build(world, camera, controls, host) {
     cup.scale.set(k.cup, k.cup, 0.22); nerveMat.color.set("#e7c873").lerp(new THREE.Color("#8d8578"), k.press); nerve.scale.setScalar(1);
     spots.visible = k.spots > 0.01; spots.children.forEach((s, i) => s.scale.setScalar(Math.max(0.001, gsap.utils.clamp(0, 1, k.spots * 10 - i))));
     arrows.visible = k.press > 0.01; arrows.scale.setScalar(Math.max(0.001, k.press));
+    if (!rest) return;
     // the upper back of the retina lifts off the wall
     const p = retina.geometry.attributes.position;
     for (let n = 0; n < p.count; n++) {
@@ -97,6 +91,19 @@ function build(world, camera, controls, host) {
     p.needsUpdate = true; retina.geometry.computeVertexNormals();
     vessels.visible = k.peel < 0.3;
   };
+  new GLTFLoader().load(modelUrl, (file) => {
+    file.scene.traverse((o) => {
+      if (!o.isMesh || !parts[o.name]) return;
+      if (o.name === "lens") { // the lens moves (surgery), so it turns about its own middle
+        o.geometry.computeBoundingBox();
+        const c = o.geometry.boundingBox.getCenter(new THREE.Vector3());
+        o.geometry.translate(-c.x, -c.y, -c.z); lens.position.set(c.x, lens.position.y, c.z);
+      }
+      parts[o.name].geometry = o.geometry;
+    });
+    rest = retina.geometry.attributes.position.array.slice();
+    apply();
+  });
   let tween;
   const tag = (text, side, at) => ({ text, side, at });
   const names = [tag("Cornea", -1, v(-3.4, 0.6, 0)), tag("Iris", -1, v(-2.3, -1.25, 0)), tag("Retina", 1, wall(0.75, 0.7)), tag("Optic nerve", 1, v(3.9, -0.95, -0.4))];
@@ -134,7 +141,7 @@ export default function Eye3D({ start = "normal" }) {
       {failed ? <p>The 3D picture cannot be shown on this device.</p> : <div className="ex-stage" ref={host} role="img" aria-label={`3D picture of an eye: ${EYE[name][0]}`} />}
       <div className="ex-chips">{Object.entries(EYE).map(([k, [title]]) => <button type="button" key={k} aria-pressed={k === name} onClick={() => setName(k)}>{title}</button>)}</div>
       <div aria-live="polite" className="ex-text"><strong>{EYE[name][0]}</strong><p>{EYE[name][1]}</p></div>
-      <p className="ex-note">A drawing to explain, not this patient's eye. Drag to turn it.</p>
+      <p className="ex-note">A drawing to explain, not this patient's eye. Drag to turn it. Anatomy: HuBMAP Human Reference Atlas (CC BY 4.0), simplified.</p>
     </div>
   );
 }
