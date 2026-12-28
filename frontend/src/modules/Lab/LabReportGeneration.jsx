@@ -112,12 +112,12 @@ const ReportGenerationPage = () => {
   
   // Get hospital information from user context
   const hospitalInfo = {
-    name: user?.hospital_name || user?.name || 'Voicegate Diagnostic Center',
-    address: user?.hospital_address || user?.address || 'Mehdipatnam, Hyderabad',
-    email: user?.email || 'voicegate@gmail.com',
-    phone: user?.phone || '+91 9531907093',
+    name: user?.hospital_name || user?.name || 'Laboratory',
+    address: user?.hospital_address || user?.address || '',
+    email: user?.email || '',
+    phone: user?.phone || '',
     logo: user?.hospital_logo || '',
-    hospital_code: user?.hospital_code || 'VGT',
+    hospital_code: user?.hospital_code || '',
     currency: user?.currency || 'INR',
     country: user?.country_name || 'India'
   };
@@ -322,7 +322,7 @@ const ReportGenerationPage = () => {
   const handleShowExistingReport = (orderId) => {
     const report = existingReports[orderId];
     if (report && report.report_file_url) {
-      window.open(`${BaseUrl}${report.report_file_url}`, '_blank');
+      window.open(`${API_ORIGIN}${report.report_file_url}`, '_blank');
     }
   };
 
@@ -523,12 +523,9 @@ const ReportGenerationPage = () => {
           const logoSpace = hasLogo ? logoWidth + 6 : 0;
           
           // Get text content
-          const hospitalName = hospitalInfo.name || 'VOICEGATE DIAGNOSTIC CENTER';
+          const hospitalName = hospitalInfo.name || 'LABORATORY';
           const hospitalAddress = hospitalInfo.address || 'Department of Laboratory Medicine';
-          const contactInfo = `${hospitalInfo.phone || '+91 9531907093'} | ${hospitalInfo.email || 'voicegate@gmail.com'}`;
-          const accreditationInfo = hospitalInfo.hospital_code ? 
-            `${hospitalInfo.hospital_code} | Accredited by NABL & ISO 15189:2012` : 
-            'Accredited by NABL & ISO 15189:2012';
+          const contactInfo = [hospitalInfo.phone, hospitalInfo.email].filter(Boolean).join(' | ');
           
           // Calculate text lines and heights
           const availableTextWidth = pageWidth - margin * 2 - logoSpace - 10;
@@ -596,11 +593,6 @@ const ReportGenerationPage = () => {
           currentY = textStartY + nameHeight + addressHeight + 4;
           pdf.text(contactInfo, (pageWidth - margin - textStartX) / 2 + textStartX, currentY, { align: 'center' });
           
-          // Draw accreditation
-          pdf.setFontSize(6.5);
-          currentY += 4.5;
-          pdf.text(accreditationInfo, (pageWidth - margin - textStartX) / 2 + textStartX, currentY, { align: 'center' });
-          
           pdf.setTextColor(0, 0, 0);
           
           // Return header height for spacing
@@ -617,7 +609,7 @@ const ReportGenerationPage = () => {
           pdf.setTextColor(100, 100, 100);
           pdf.text(`Page ${currentPage} of ${totalPages}`, pageWidth / 2, footerY, { align: 'center' });
           pdf.text(`Report ID: ${result.result_id} | Generated on ${currentDate} at ${currentTime}`, pageWidth / 2, footerY + 4, { align: 'center' });
-          pdf.text(`Confidential Medical Document - ${hospitalInfo.name || 'Voicegate Diagnostic Center'}`, pageWidth / 2, footerY + 8, { align: 'center' });
+          pdf.text(`Confidential Medical Document - ${hospitalInfo.name || 'Laboratory'}`, pageWidth / 2, footerY + 8, { align: 'center' });
           pdf.setTextColor(0, 0, 0);
         };
 
@@ -723,7 +715,7 @@ const ReportGenerationPage = () => {
         pdf.setFont('helvetica', 'bold');
         pdf.text('Hospital:', rightColumnX, rightColumnY);
         pdf.setFont('helvetica', 'normal');
-        pdf.text(hospitalInfo.name || 'Voicegate', rightColumnX + 35, rightColumnY);
+        pdf.text(hospitalInfo.name || 'Laboratory', rightColumnX + 35, rightColumnY);
         rightColumnY += 7;
 
         if (options.includeQRCode && result.qr_code_url) {
@@ -1058,14 +1050,12 @@ Note: Laboratory results should always be interpreted in the context of the pati
           'IMPORTANT NOTICE:',
           '1. This report is intended for use by qualified medical professionals only.',
           '2. Results should be interpreted in conjunction with clinical findings.',
-          `3. ${hospitalInfo.name || 'Voicegate Diagnostic Center'} is accredited by NABL (ISO 15189:2012).`,
-          `4. For any queries regarding this report, contact: ${hospitalInfo.phone || '+91 9531907093'}`,
-          `5. Report generated electronically on ${currentDate} at ${currentTime}`,
-          '6. This document is valid only with the laboratory seal and signature.',
+          ...(hospitalInfo.phone ? [`3. For any queries regarding this report, contact: ${hospitalInfo.phone}`] : []),
+          `${hospitalInfo.phone ? 4 : 3}. Report generated electronically on ${currentDate} at ${currentTime}`,
+          `${hospitalInfo.phone ? 5 : 4}. This document is valid only with the laboratory seal and signature.`,
           '',
-          `${hospitalInfo.name || 'Voicegate Diagnostic Center'} • ${hospitalInfo.address || 'Mehdipatnam, Hyderabad'}`,
-          `${hospitalInfo.phone || '+91 9531907093'} • ${hospitalInfo.email || 'voicegate@gmail.com'}`,
-          `License: ${hospitalInfo.hospital_code || 'MDC-2025'} • www.voicegatediagnostic.com`
+          [hospitalInfo.name, hospitalInfo.address].filter(Boolean).join(' • '),
+          [hospitalInfo.phone, hospitalInfo.email].filter(Boolean).join(' • ')
         ];
 
         disclaimerLines.forEach(line => {

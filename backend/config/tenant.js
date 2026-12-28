@@ -124,6 +124,17 @@ BEGIN
     EXIT WHEN added = 0;
   END LOOP;
 
+  -- the list of screens is one catalogue for every hospital (its rows carry hospital 1): all may read it, not change it
+  IF to_regclass('public.tab_master') IS NOT NULL THEN
+    DROP POLICY IF EXISTS hxp_shared_read ON tab_master;
+    CREATE POLICY hxp_shared_read ON tab_master FOR SELECT TO hxp_tenant USING (true);
+  END IF;
+    -- Hospital 1's role menus are the standard ones every clinic falls back on.
+    IF to_regclass('public.role_tab_access') IS NOT NULL THEN
+      DROP POLICY IF EXISTS hxp_shared_read ON role_tab_access;
+      CREATE POLICY hxp_shared_read ON role_tab_access FOR SELECT TO hxp_tenant USING (hospital_id = 1);
+    END IF;
+
   -- views must apply the caller's rules, not their owner's
   FOR t IN SELECT relname FROM pg_class WHERE relnamespace = 'public'::regnamespace AND relkind = 'v'
   LOOP

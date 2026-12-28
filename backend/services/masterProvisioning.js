@@ -98,6 +98,10 @@ export async function provisionNewHospital(client, hospitalId, { template, facil
   const tpl = await getTemplate(template || defaultTemplateFor(facility), client);
   if (!tpl || !tpl.is_active) return { error: "Template not available" };
   await client.query("SAVEPOINT masters");
-  try { const r = await apply(client, hospitalId, tpl, { modules, exclude, extra }); await client.query("RELEASE SAVEPOINT masters"); return r; }
+  try { const r = await apply(client, hospitalId, tpl, { modules, exclude, extra });
+    // the usual lab tests, so a doctor's order reaches the lab from day one (prices stay for the clinic to set)
+    const { addStandardLabTests } = await import("../controllers/labTestMaster.Controller.js");
+    await addStandardLabTests(client, hospitalId);
+    await client.query("RELEASE SAVEPOINT masters"); return r; }
   catch (e) { await client.query("ROLLBACK TO SAVEPOINT masters"); console.error("MASTER PROVISIONING:", e.message); return { error: "Default masters could not be created. Use Initialize Missing Default Masters later." }; }
 }

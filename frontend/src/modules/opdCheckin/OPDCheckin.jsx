@@ -331,6 +331,15 @@ const PatientCheckInPage = () => {
     onOpen();
   };
 
+  // Coming from registration (?patient=ID): open that patient's check-in once the list has loaded.
+  useEffect(function () {
+    var params = new URLSearchParams(window.location.search);
+    var wanted = patients.find(function (p) { return String(p.patient_id) === params.get("patient"); });
+    if (loading || !wanted) return;
+    window.history.replaceState(null, "", window.location.pathname);
+    handleCheckIn(wanted);
+  }, [loading, patients]);
+
   var handleUpdateHospitalFlow = async function (mode) {
     if (!hospital_id) return;
     try {

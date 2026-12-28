@@ -26,10 +26,10 @@ before(async () => {
     id[h] = made.data.data.hospital.id;
     t[h] = (await api("POST", "/api/auth/login", { body: { email, password } })).data.token;
   }
-  // both hospitals import the library: category names repeat across hospitals
+  // both hospitals have the library: category names repeat across hospitals
   for (const h of ["a", "b"]) {
     const r = await api("POST", "/api/lab-test-master/import-standard", { token: t[h], body: { hospital_id: id[h] } });
-    assert.equal(r.data.added, 16, JSON.stringify(r.data));
+    assert.equal(r.data.added + r.data.skipped, 16, JSON.stringify(r.data)); // a new clinic already has them
   }
   id.testB = (await api("GET", "/api/lab-test-master", { token: t.b })).data.data[0].test_id;
   const file = path.join(server.cwd, "uploads/lab_results/zz-security-test.txt");

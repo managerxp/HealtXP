@@ -481,6 +481,7 @@ const OPDStartExaminationPage = () => {
         const rxData = await rxRes.json();
         if (!rxRes.ok || !rxData.success) throw new Error(rxData.message || "Failed to save prescription");
         setSavedPrescription(rxData.data);
+        if (rxData.not_sent_to_lab?.length) toast({ title: "Not sent to the lab", description: `${rxData.not_sent_to_lab.join(", ")}: not in your lab test list. It is on the prescription only. Tell the lab, or ask your admin to add the test.`, status: "warning", duration: null, isClosable: true });
       } catch (err) {
         console.error(err);
         toast({ title: "Error", description: err.message || "Failed to save prescription", status: "error", duration: 3000, isClosable: true });

@@ -23,7 +23,7 @@ const run = (code) => promisify(execFile)(process.execPath, ["-e", code + ".then
   cwd: new URL("../..", import.meta.url),
   env: { ...process.env, ...env, DATABASE_URL: url, WHATSAPP_API_URL: "", WHATSAPP_TOKEN: "t", WHATSAPP_PHONE_ID: "1", WHATSAPP_GRAPH_URL: "http://localhost:6193", WHATSAPP_REPORT_TEMPLATE: "", WHATSAPP_FEEDBACK_TEMPLATE: "", FRONTEND_URLS: "http://localhost:5180" },
 });
-const report = (who) => run(`import("./services/reportNotify.js").then((m) => m.notifyReportReady(${sheets[who]}, ${hospital}))`);
+const report = (who) => run(`import("./services/reportNotify.js").then((m) => m.notifyReportReady(${ids[who]}, ${hospital}))`);
 const feedback = (who) => run(`import("./services/feedback/feedbackService.js").then((m) => m.sendFeedbackLink({ patientId: ${ids[who]}, casesheetId: ${sheets[who]}, channel: "WHATSAPP" })).catch((e) => console.log(e.message))`);
 const parts = (t) => [t.name, t.components[0].parameters.map((p) => p.text), t.components[1].parameters[0].text];
 

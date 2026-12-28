@@ -19,9 +19,9 @@ router.get("/reports", safe(async (req, res) => {
   const { rows } = await pool.query(
     `SELECT r.report_id, r.reported_at, io.test_type, (r.report_file_url IS NOT NULL) AS has_file
        FROM lab_test_reports r
-       JOIN casesheets cs ON cs.casesheet_id = r.case_sheet_id
+       LEFT JOIN casesheets cs ON cs.casesheet_id = r.case_sheet_id
        LEFT JOIN investigation_orders io ON io.order_id = r.order_id
-      WHERE cs.patient_id = $1 AND r.hospital_id = $2
+      WHERE COALESCE(io.patient_id, cs.patient_id) = $1 AND r.hospital_id = $2
       ORDER BY r.reported_at DESC`,
     [me(req), req.user.hospital_id],
   );
@@ -109,8 +109,9 @@ router.get("/discharge-summaries", safe(async (req, res) => {
 router.get("/reports/:id/file", safe(async (req, res) => {
   const { rows } = await pool.query(
     `SELECT r.report_file_url FROM lab_test_reports r
-       JOIN casesheets cs ON cs.casesheet_id = r.case_sheet_id
-      WHERE r.report_id = $1 AND cs.patient_id = $2 AND r.hospital_id = $3`,
+       LEFT JOIN casesheets cs ON cs.casesheet_id = r.case_sheet_id
+       LEFT JOIN investigation_orders io ON io.order_id = r.order_id
+      WHERE r.report_id = $1 AND COALESCE(io.patient_id, cs.patient_id) = $2 AND r.hospital_id = $3`,
     [parseInt(req.params.id) || 0, me(req), req.user.hospital_id],
   );
   const file = rows[0]?.report_file_url && path.resolve(uploads, "..", rows[0].report_file_url.replace(/^\/+/, ""));

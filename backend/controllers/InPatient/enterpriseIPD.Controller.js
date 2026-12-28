@@ -111,6 +111,16 @@ export const getIPDDashboardStats = async (req, res) => {
    ========================================================================= */
 
 // Create Patient Admission & Bed Allocation in one atomic transaction
+// an in-patient stay needs a case sheet: the discharge summary and clearances are filed under it
+const caseSheetFor = async (db, admissionId, hospitalId) => {
+  const a = (await db.query("SELECT patient_id, case_sheet_id FROM admissions WHERE admission_id = $1 AND hospital_id = $2", [admissionId, hospitalId])).rows[0];
+  if (!a) return null;
+  if (a.case_sheet_id) return a.case_sheet_id;
+  const id = (await db.query("INSERT INTO casesheets (hospital_id, patient_id, is_ipd) VALUES ($1, $2, TRUE) RETURNING casesheet_id", [hospitalId, a.patient_id])).rows[0].casesheet_id;
+  await db.query("UPDATE admissions SET case_sheet_id = $1 WHERE admission_id = $2 AND hospital_id = $3", [id, admissionId, hospitalId]);
+  return id;
+};
+
 export const createPatientAdmission = async (req, res) => {
   const client = await pool.connect();
   try {
@@ -238,6 +248,7 @@ export const createPatientAdmission = async (req, res) => {
       resolvedAdmittedBy,
     ]);
     const newAdmission = admRes.rows[0];
+    newAdmission.case_sheet_id = await caseSheetFor(client, newAdmission.admission_id, resolvedHospitalId);
 
     // 7. Create Bed Allocation Record
     await client.query(
@@ -1705,6 +1716,10 @@ export const updateDepartmentClearance = async (req, res) => {
   try {
     const { admission_id, department } = req.params;
     const { is_cleared, remarks, cleared_by } = req.body;
+    // The doctor's sign-off is a clinical decision: the front desk or a nurse cannot give it for them.
+    if (/doctor/i.test(department) && !/\b(admin|doctor|physician|surgeon|consultant|resident|rmo)\b|medical officer/i.test(req.user?.role || "")) {
+      return res.status(403).json({ success: false, message: "Only a doctor or the clinic admin can change the Doctor clearance" });
+    }
     const hospital_id = parseInt(req.body.hospital_id || req.user?.hospital_id || 1, 10);
     const resolvedUser = parseInt(cleared_by || req.user?.employee_id || req.user?.id || 1, 10);
 
@@ -1793,6 +1808,8 @@ export const saveDischargeSummary = async (req, res) => {
       `SELECT summary_id FROM discharge_summaries WHERE admission_id = $1`,
       [admission_id]
     );
+
+    const caseSheetId = casesheet_id || (await caseSheetFor(pool, admission_id, hospital_id));
 
     // Helper to format values safely for jsonb columns
     const safeJsonb = (val) => {
@@ -1912,7 +1929,7 @@ export const saveDischargeSummary = async (req, res) => {
       result = await pool.query(insertQuery, [
         hospital_id,
         patient_id,
-        casesheet_id || null,
+        caseSheetId,
         admission_id,
         bed_id || null,
         discharge_type,

@@ -2,6 +2,7 @@
 import test, { after } from "node:test";
 import assert from "node:assert/strict";
 import jwt from "jsonwebtoken";
+import pg from "pg";
 import { blocked, groupsOf, hideClinicalFields } from "../../utils/clinicalAccess.js";
 import { env, resetDb, startServer, api, adminToken } from "./harness.mjs";
 
@@ -42,4 +43,22 @@ test("ROLE-02 the real server: front desk is kept out, clinicians are not", asyn
   assert.ok(!(await kinds(front)).includes("death")); assert.ok((await kinds(front)).includes("incident"));
   assert.ok((await kinds(pharm)).includes("controlled_drug")); assert.ok(!(await kinds(pharm)).includes("mlc"));
   assert.equal((await api("POST", "/api/safety-logs", { token: front, body: { kind: "mlc", details: {} } })).status, 403);
+});
+
+test("ROLE-03 a new staff member of any hospital gets the menu for their role", async () => {
+  const two = await api("POST", "/api/hospital-info", { token: await adminToken(), body: { country_id: 1, hospital_name: "Roles Two", email: "r2@example.test", password: "E2e-Passw0rd!", admin_first_name: "A", admin_last_name: "B" } });
+  const h2 = two.data.data.hospital.id;
+  const boss = (await api("POST", "/api/auth/login", { body: { email: "r2@example.test", password: "E2e-Passw0rd!" } })).data.token;
+  const e = await api("POST", "/api/employees", { token: boss, body: { hospital_id: h2, firstName: "New", lastName: "Nurse", gender: "Female", dob: "1990-01-01", role: "nurse", emailId: "new.nurse@example.test", phoneNumber: "9000000941", joiningDate: "2026-01-01", employmentType: "full-time" } });
+  assert.equal(e.status, 201, JSON.stringify(e.data));
+  const id = e.data.data.employee_id;
+  // A clinic with no menu settings of its own uses the standard ones, kept under hospital 1.
+  const db = new pg.Client({ connectionString: Object.assign(new URL(env.DATABASE_URL), { pathname: "/xp1_test" }).href });
+  await db.connect();
+  const tab = (await db.query("INSERT INTO tab_master (hospital_id, section_id, tab_name, tab_code, tab_routes) VALUES (1, (SELECT min(section_id) FROM sidebar_sections), 'Patients', 'T.1', '/patients') RETURNING tab_id")).rows[0].tab_id;
+  await db.query("DELETE FROM role_tab_access WHERE hospital_id = $1", [h2]);
+  await db.query("INSERT INTO role_tab_access (hospital_id, role_name, tab_id, tab_code, is_active) VALUES (1, 'nurse', $1, 'T.1', TRUE)", [tab]);
+  await db.end();
+  const r = await api("GET", `/api/tab-access/employee/${id}`, { token: jwt.sign({ id, hospital_id: h2, role: "nurse" }, env.JWT_SECRET, { expiresIn: "1h" }) });
+  assert.ok(h2 > 1 && r.data.data.length > 0, JSON.stringify(r.data).slice(0, 300));
 });

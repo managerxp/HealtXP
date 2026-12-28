@@ -1,6 +1,28 @@
 import pool from '../config/database.js';
 import { LAB_TEST_LIBRARY } from '../utils/labTestLibrary.js';
 
+// The ready-made tests this hospital does not have yet (same name). Returns how many were added.
+export const addStandardLabTests = async (client, hospital_id) => {
+  const existing = await client.query('SELECT lower(test_name) AS name FROM master_lab_tests WHERE hospital_id = $1', [hospital_id]);
+  const have = new Set(existing.rows.map((row) => row.name));
+  let added = 0;
+  for (const item of LAB_TEST_LIBRARY) {
+    if (have.has(item.test_name.toLowerCase())) continue;
+    const category = await client.query(
+      `INSERT INTO test_category_master (hospital_id, category_name) VALUES ($1, $2)
+       ON CONFLICT (hospital_id, category_name) DO UPDATE SET category_name = EXCLUDED.category_name
+       RETURNING category_id`,
+      [hospital_id, item.category],
+    );
+    await client.query(
+      'INSERT INTO master_lab_tests (test_name, parameters, category_id, hospital_id) VALUES ($1, $2::jsonb, $3, $4)',
+      [item.test_name, JSON.stringify(item.parameters), category.rows[0].category_id, hospital_id],
+    );
+    added++;
+  }
+  return added;
+};
+
 // Copy the ready-made templates into one hospital; tests it already has (same name) are left alone.
 export const importStandardLabTests = async (req, res) => {
   const hospital_id = req.body.hospital_id || req.user?.hospital_id;
@@ -11,23 +33,7 @@ export const importStandardLabTests = async (req, res) => {
     await client.query('BEGIN');
     // two clicks at once must not import twice
     await client.query('SELECT pg_advisory_xact_lock(7001, $1)', [hospital_id]);
-    const existing = await client.query('SELECT lower(test_name) AS name FROM master_lab_tests WHERE hospital_id = $1', [hospital_id]);
-    const have = new Set(existing.rows.map((row) => row.name));
-    let added = 0;
-    for (const item of LAB_TEST_LIBRARY) {
-      if (have.has(item.test_name.toLowerCase())) continue;
-      const category = await client.query(
-        `INSERT INTO test_category_master (hospital_id, category_name) VALUES ($1, $2)
-         ON CONFLICT (hospital_id, category_name) DO UPDATE SET category_name = EXCLUDED.category_name
-         RETURNING category_id`,
-        [hospital_id, item.category],
-      );
-      await client.query(
-        'INSERT INTO master_lab_tests (test_name, parameters, category_id, hospital_id) VALUES ($1, $2::jsonb, $3, $4)',
-        [item.test_name, JSON.stringify(item.parameters), category.rows[0].category_id, hospital_id],
-      );
-      added++;
-    }
+    const added = await addStandardLabTests(client, hospital_id);
     await client.query('COMMIT');
     res.status(201).json({ success: true, added, skipped: LAB_TEST_LIBRARY.length - added });
   } catch (error) {

@@ -2831,6 +2831,26 @@ CREATE TABLE IF NOT EXISTS indent_approval_log (
 );
 `);
 
+    // fields the in-patient discharge summary screen saves; older databases did not have them
+    await pool.query(`ALTER TABLE discharge_summaries
+      ADD COLUMN IF NOT EXISTS secondary_diagnosis TEXT,
+      ADD COLUMN IF NOT EXISTS icd_code TEXT,
+      ADD COLUMN IF NOT EXISTS diet_advice TEXT,
+      ADD COLUMN IF NOT EXISTS lab_investigations_summary TEXT,
+      ADD COLUMN IF NOT EXISTS chief_complaints TEXT,
+      ADD COLUMN IF NOT EXISTS history_of_present_illness TEXT,
+      ADD COLUMN IF NOT EXISTS past_medical_surgical_history TEXT,
+      ADD COLUMN IF NOT EXISTS allergies TEXT,
+      ADD COLUMN IF NOT EXISTS physical_examination TEXT,
+      ADD COLUMN IF NOT EXISTS wound_care_instructions TEXT,
+      ADD COLUMN IF NOT EXISTS emergency_warning_signs TEXT,
+      ADD COLUMN IF NOT EXISTS referral_facility TEXT,
+      ADD COLUMN IF NOT EXISTS cause_of_death TEXT,
+      ADD COLUMN IF NOT EXISTS death_time TEXT,
+      ADD COLUMN IF NOT EXISTS discharge_vitals JSONB,
+      ADD COLUMN IF NOT EXISTS consultant_doctor_id INTEGER,
+      ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ`);
+
     //ipd discharge cleranace table
     await pool.query(`
   CREATE TABLE IF NOT EXISTS ipd_discharge_clearance (

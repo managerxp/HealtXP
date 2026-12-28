@@ -12,7 +12,7 @@ export async function patientExport(patientId, hospitalId) {
   const [visits, appointments, reports, consents, requests] = await Promise.all([
     q("SELECT visit_id, visit_date, visit_type, cheif_complaint FROM opd_visits WHERE patient_id = $1 AND hospital_id = $2 ORDER BY visit_date DESC"),
     q("SELECT appointment_id, appointment_date, status FROM appointments WHERE patient_id = $1 AND hospital_id = $2 ORDER BY appointment_date DESC"),
-    q("SELECT r.report_id, r.reported_at FROM lab_test_reports r JOIN casesheets cs ON cs.casesheet_id = r.case_sheet_id WHERE cs.patient_id = $1 AND r.hospital_id = $2"),
+    q("SELECT r.report_id, r.reported_at FROM lab_test_reports r LEFT JOIN casesheets cs ON cs.casesheet_id = r.case_sheet_id LEFT JOIN investigation_orders io ON io.order_id = r.order_id WHERE COALESCE(io.patient_id, cs.patient_id) = $1 AND r.hospital_id = $2"),
     q("SELECT purpose, granted, notice_version, given_by, created_at FROM consent_records WHERE patient_id = $1 AND hospital_id = $2 ORDER BY created_at"),
     q("SELECT request_type, status, created_at FROM data_requests WHERE patient_id = $1 AND hospital_id = $2 ORDER BY created_at DESC"),
   ]);
