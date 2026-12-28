@@ -18,6 +18,7 @@ import {
   ModalOverlay,
   Select,
   SimpleGrid,
+  Checkbox,
   Spinner,
   Switch,
   Text,
@@ -44,6 +45,7 @@ import {
   StatusBadge,
   SurfacePanel,
 } from "../components/hims";
+import InvoiceList from "../components/InvoiceList";
 
 const API_BASE =
   import.meta.env.VITE_API_URL ||
@@ -65,6 +67,7 @@ export default function AdminPlans() {
   const toast = useToast();
   const [plans, setPlans] = useState([]);
   const [subscriptions, setSubscriptions] = useState([]);
+  const [branchRequests, setBranchRequests] = useState([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [editingPlan, setEditingPlan] = useState(null);
@@ -74,10 +77,13 @@ export default function AdminPlans() {
   const loadData = useCallback(async () => {
     try {
       setLoading(true);
-      const [plansRes, subsRes] = await Promise.all([
+      const [plansRes, subsRes, branchRes] = await Promise.all([
         fetch(`${API_BASE}/plans`),
         fetch(`${API_BASE}/plans/subscriptions`),
+        fetch(`${API_BASE}/plans/branches`),
       ]);
+      const branchData = await branchRes.json();
+      if (branchData?.success) setBranchRequests(branchData.data || []);
       const plansData = await plansRes.json();
       const subsData = await subsRes.json();
 
@@ -146,6 +152,11 @@ export default function AdminPlans() {
     onOpen();
   };
 
+  const [allFeatures, setAllFeatures] = useState([]);
+
+  useEffect(() => { fetch(`${API_BASE}/public-plans`).then((r) => r.json()).then((d) => setAllFeatures(d.features || [])).catch(() => {}); }, []);
+
+
   const openEditModal = (plan) => {
     setEditingPlan(plan);
     const featureLines = Array.isArray(plan.features)
@@ -156,6 +167,11 @@ export default function AdminPlans() {
       plan_code: plan.plan_code || "",
       description: plan.description || "",
       price: String(plan.price ?? 0),
+      included_doctors: plan.included_doctors,
+      max_departments: plan.max_departments ?? "",
+      facility: plan.facility || "",
+      excluded_features: plan.excluded_features || [],
+      extra_doctor_price: String(plan.extra_doctor_price ?? ""),
       currency: plan.currency || "INR",
       duration_days: String(plan.duration_days || 30),
       is_free_trial: Boolean(plan.is_free_trial),
@@ -208,6 +224,11 @@ export default function AdminPlans() {
           plan_code: form.plan_code.trim() || undefined,
           description: form.description.trim() || null,
           price: form.is_free_trial ? 0 : parseFloat(form.price || 0),
+          extra_doctor_price: form.extra_doctor_price,
+          included_doctors: form.included_doctors ?? "",
+          max_departments: form.max_departments ?? "",
+          facility: form.facility || "",
+          excluded_features: form.excluded_features || [],
           currency: form.currency || "INR",
           duration_days: duration,
           is_free_trial: form.is_free_trial,
@@ -302,6 +323,39 @@ export default function AdminPlans() {
     }
   };
 
+  // money is collected outside the app: switching on a requested plan says it has been paid
+  const activateRequest = async (s) => {
+    try {
+      const res = await fetch(`${API_BASE}/plans/subscribe`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ hospital_id: s.hospital_id, plan_id: s.plan_id, seats: s.doctor_seats }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.message || "Could not activate");
+      toast({ title: data.message, status: "success", duration: 4000, isClosable: true });
+      loadData();
+    } catch (error) {
+      toast({ title: "Activation failed", description: error.message, status: "error", duration: 5000, isClosable: true });
+    }
+  };
+
+  const activateBranches = async (r) => {
+    try {
+      const res = await fetch(`${API_BASE}/plans/branches`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ hospital_id: r.hospital_id, branches: r.branches }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.message || "Could not activate");
+      toast({ title: data.message, status: "success", duration: 4000, isClosable: true });
+      loadData();
+    } catch (error) {
+      toast({ title: "Activation failed", description: error.message, status: "error", duration: 5000, isClosable: true });
+    }
+  };
+
   const subscriptionColumns = [
     {
       key: "hospital_name",
@@ -330,6 +384,9 @@ export default function AdminPlans() {
               Trial
             </Badge>
           )}
+          {s.doctor_seats && (
+            <Text fontSize="13px" color="var(--hx-muted)">{s.active_doctors} doctors, {s.doctor_seats} paid</Text>
+          )}
         </HStack>
       ),
     },
@@ -357,10 +414,17 @@ export default function AdminPlans() {
       render: (s) => {
         const st = s.effective_status || s.status;
         return (
-          <StatusBadge
-            label={st.charAt(0).toUpperCase() + st.slice(1)}
-            tone={st === "active" ? "success" : st === "expired" ? "danger" : "neutral"}
-          />
+          <HStack spacing={2}>
+            <StatusBadge
+              label={st.charAt(0).toUpperCase() + st.slice(1)}
+              tone={st === "active" ? "success" : st === "expired" ? "danger" : "neutral"}
+            />
+            {st === "requested" && (
+              <Button size="sm" onClick={() => activateRequest(s)}>
+                Activate, ₹{Number(s.amount_paid).toLocaleString("en-IN")} paid
+              </Button>
+            )}
+          </HStack>
         );
       },
     },
@@ -572,6 +636,21 @@ export default function AdminPlans() {
         )}
       </SurfacePanel>
 
+      {branchRequests.length > 0 && (
+        <SurfacePanel title="Branch requests">
+          {branchRequests.map((r) => (
+            <Flex key={r.addon_id} justify="space-between" align="center" gap="12px" wrap="wrap" py="8px">
+              <Text fontSize="13px" fontWeight="600">{r.hospital_name}: {r.branches} extra branch{r.branches > 1 ? "es" : ""}</Text>
+              <Button size="xs" borderRadius="999px" colorScheme="green" onClick={() => activateBranches(r)}>
+                Activate, ₹{Number(r.amount).toLocaleString("en-IN")} paid
+              </Button>
+            </Flex>
+          ))}
+        </SurfacePanel>
+      )}
+
+      <InvoiceList apiBase={API_BASE} refresh={subscriptions.length} />
+
       {/* Hospital Subscriptions Overview */}
       <SurfacePanel title="Hospital Subscriptions">
         <DataTable
@@ -641,6 +720,35 @@ export default function AdminPlans() {
                 </FormControl>
 
                 <FormControl>
+                  <FormLabel fontSize="13px" fontWeight="600">For</FormLabel>
+                  <Select borderRadius="12px" value={form.facility || ""} onChange={(e) => setForm({ ...form, facility: e.target.value })}>
+                    <option value="">Clinics and hospitals</option>
+                    <option value="clinic">Clinics</option>
+                    <option value="hospital">Hospitals</option>
+                  </Select>
+                </FormControl>
+
+                <FormControl>
+                  <FormLabel fontSize="13px" fontWeight="600">Doctors included (empty: any number)</FormLabel>
+                  <Input type="number" min={1} borderRadius="12px" value={form.included_doctors ?? ""} onChange={(e) => setForm({ ...form, included_doctors: e.target.value })} />
+                </FormControl>
+
+                <FormControl>
+                  <FormLabel fontSize="13px" fontWeight="600">Most departments (empty: any number)</FormLabel>
+                  <Input type="number" min={1} borderRadius="12px" value={form.max_departments ?? ""} onChange={(e) => setForm({ ...form, max_departments: e.target.value })} />
+                </FormControl>
+
+                {form.included_doctors != null && form.included_doctors !== "" && (
+                  <FormControl>
+                    <FormLabel fontSize="13px" fontWeight="600">
+                      Price per extra doctor (above {form.included_doctors})
+                    </FormLabel>
+                    <Input type="number" min={0} borderRadius="12px" value={form.extra_doctor_price}
+                      onChange={(e) => setForm({ ...form, extra_doctor_price: e.target.value })} />
+                  </FormControl>
+                )}
+
+                <FormControl>
                   <FormLabel fontSize="13px" fontWeight="600">
                     Currency
                   </FormLabel>
@@ -686,6 +794,23 @@ export default function AdminPlans() {
                   }
                   borderRadius="12px"
                 />
+              </FormControl>
+
+              <FormControl as="fieldset">
+                <FormLabel as="legend" fontSize="13px" fontWeight="600">
+                  Parts of the product this plan includes
+                </FormLabel>
+                <SimpleGrid columns={{ base: 1, md: 2 }} spacing={1}>
+                  {allFeatures.map((f) => {
+                    const out = form.excluded_features || [];
+                    return (
+                      <Checkbox key={f.key} size="sm" isChecked={!out.includes(f.key)}
+                        onChange={(e) => setForm({ ...form, excluded_features: e.target.checked ? out.filter((k) => k !== f.key) : [...out, f.key] })}>
+                        {f.label}
+                      </Checkbox>
+                    );
+                  })}
+                </SimpleGrid>
               </FormControl>
 
               <FormControl>

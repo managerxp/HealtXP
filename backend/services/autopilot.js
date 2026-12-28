@@ -2,7 +2,7 @@
 // and its own switch are on. mode "preview" records what it would do and sends nothing. Quiet hours hold messages back.
 import pool from "../config/database.js";
 
-export const JOBS = ["appointment_reminder", "appointment_reminder_1h", "followup_reminder", "prescription_ready", "bill_receipt", "missed_appointment", "discharge_ready", "refill_reminder"];
+export const JOBS = ["appointment_reminder", "appointment_reminder_1h", "followup_reminder", "prescription_ready", "bill_receipt", "missed_appointment", "discharge_ready", "refill_reminder", "medicine_reminder", "medicine_reply"];
 
 export const autopilotRule = async (hospitalId, job) => {
   const { rows } = await pool.query(

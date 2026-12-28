@@ -1,53 +1,6 @@
 import pool from "../../config/database.js";
 import { logger } from "../../utils/feedback/logger.js";
-import axios from "axios";
-
-export const CHANNEL = {
-  SMS: "SMS",
-  WHATSAPP: "WHATSAPP",
-};
-
-/**
- * Compose the feedback message
- */
-const composeMessage = (patientName, feedbackUrl, channel = CHANNEL.SMS) => {
-  if (channel === CHANNEL.WHATSAPP) {
-    return (
-      `🏥 *City General Hospital*\n\n` +
-      `Dear *${patientName}*, thank you for choosing our hospital.\n\n` +
-      `We value your experience. Please take 2 minutes to share your feedback:\n` +
-      `👉 ${feedbackUrl}\n\n` +
-      `_This link is valid for 7 days and can be used only once._`
-    );
-  }
-
-  // Default: SMS
-  return (
-    `Dear ${patientName}, thank you for visiting City General Hospital. ` +
-    `Please share your feedback: ${feedbackUrl} ` +
-    `(Link valid for 7 days)`
-  );
-};
-
-/**
- * Internal mock dispatcher — simulates network call
- */
-const _mockSend = async ({ to, message, channel }) => {
-  // Simulate slight async delay (like a real HTTP call)
-  await new Promise((res) => setTimeout(res, 100));
-
-  const border = "═".repeat(60);
-  console.log(`\n${border}`);
-  console.log(`  📤  MOCK ${channel} MESSAGE SENT`);
-  console.log(border);
-  console.log(`  To      : ${to}`);
-  console.log(`  Channel : ${channel}`);
-  console.log(`  Message :`);
-  console.log(`  ${message.replace(/\n/g, "\n  ")}`);
-  console.log(`${border}\n`);
-
-  return { success: true, messageId: `MOCK-${Date.now()}` };
-};
+import { sendTemplateText, whatsappReady } from "../whatsappService.js";
 
 export const sendFeedbackMessage = async ({
   patientId,
@@ -55,100 +8,32 @@ export const sendFeedbackMessage = async ({
   patientName,
   mobile,
   feedbackUrl,
-  channel = CHANNEL.WHATSAPP,
 }) => {
-  let result;
 
-  if (channel === CHANNEL.WHATSAPP) {
-    const payload = {
-      messages: {
-        authentication: {
-          producttoken: process.env.WHATSAPP_PRODUCT_TOKEN,
-        },
+  // body: first name, hospital; a "Give feedback" button ending in the link's code
+  const patient = (await pool.query(
+    `SELECT p.hospital_id, h.hospital_name, c.whatsapp_opt_in FROM patients p
+       JOIN communication c ON c.contact_id = p.contact_id
+       JOIN hospital_info h ON h.hospital_id = p.hospital_id
+      WHERE p.patient_id = $1`,
+    [patientId],
+  )).rows[0];
+  if (!patient?.whatsapp_opt_in) throw { status: 409, message: "This patient has not agreed to WhatsApp messages." };
+  if (!whatsappReady()) throw { status: 503, message: "WhatsApp is not set up." };
 
-        msg: [
-          {
-            from: process.env.WHATSAPP_FROM_NUMBER,
-
-            to: [
-              {
-                number: mobile,
-              },
-            ],
-
-            allowedChannels: ["WhatsApp"],
-
-            body: {
-              type: "auto",
-              content: "Feedback Request",
-            },
-
-            richContent: {
-              conversation: [
-                {
-                  template: {
-                    whatsapp: {
-                      namespace: "6229e00f_b19c_46a7_ae0d_db6b43fca2e6",
-                      element_name: "patient_feedback",
-
-                      language: {
-                        policy: "deterministic",
-                        code: "en_GB",
-                      },
-
-                      components: [
-                        {
-                          type: "body",
-
-                          parameters: [
-                            {
-                              type: "text",
-                              text: patientName,
-                            },
-
-                            {
-                              type: "text",
-                              text: process.env.HOSPITAL_NAME,
-                            },
-                            {
-                              type: "text",
-                              text: feedbackUrl,
-                            },
-                          ],
-                        },
-                      ],
-                    },
-                  },
-                },
-              ],
-            },
-          },
-        ],
-      },
-    };
-
-    // console.log(JSON.stringify(payload, null, 2));
-
-    const response = await axios.post(process.env.WHATSAPP_API_URL, payload, {
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
-
-    result = response.data;
-  } else {
-    const message = composeMessage(patientName, feedbackUrl, channel);
-
-    result = await _mockSend({
-      to: mobile,
-      message,
-      channel,
-    });
-  }
+  const sent = await sendTemplateText({
+    to: mobile,
+    template: process.env.WHATSAPP_FEEDBACK_TEMPLATE || "healthxp_feedback_v1",
+    params: [patientName, patient.hospital_name],
+    buttons: [feedbackUrl.split("/").pop()],
+    hospitalId: patient.hospital_id,
+  });
+  const result = { messageId: sent?.messages?.[0]?.id };
 
   await pool.query(
     `INSERT INTO message_logs
    (
+      hospital_id,
       patient_id,
       casesheet_id,
       mobile,
@@ -156,13 +41,13 @@ export const sendFeedbackMessage = async ({
       status, 
       message
    )
-   VALUES ($1,$2,$3,$4,$5,$6)`,
+   VALUES ((SELECT hospital_id FROM casesheets WHERE casesheet_id = $2),$1,$2,$3,$4,$5,$6)`,
     [patientId, casesheetId, mobile, "WHATSAPP", "SENT", feedbackUrl],
   );
 
   return {
     success: true,
     messageId: result.messageId,
-    channel,
+    channel: "WHATSAPP",
   };
 };

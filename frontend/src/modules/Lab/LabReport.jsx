@@ -40,6 +40,7 @@ const LabVerifiedInterpretationsPage = () => {
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedInterpretation, setSelectedInterpretation] = useState(null);
+  const [savedFiles, setSavedFiles] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage] = useState(5);
   const [totalPages, setTotalPages] = useState(1);
@@ -54,6 +55,8 @@ const LabVerifiedInterpretationsPage = () => {
   useEffect(() => {
     if (hospitalId) {
       fetchVerifiedInterpretations();
+      axios.get(`${BaseUrl}/lab-reports/all`).then((r) => setSavedFiles(r.data.data || []))
+        .catch(() => toast({ title: 'Error', description: 'Could not load the saved reports', status: 'error', duration: 3000, isClosable: true }));
     }
   }, [hospitalId]);
 
@@ -215,9 +218,12 @@ const LabVerifiedInterpretationsPage = () => {
               </Flex>
               <Text fontSize="12px" color="#6B6B75">View and print verified laboratory test reports</Text>
             </Box>
-            <Flex bg="#f0fdf4" borderRadius="6px" px="10px" py="6px" align="center">
-              <Text fontSize="12px" fontWeight="600" color="#166534">{filteredInterpretations.length} Reports</Text>
-            </Flex>
+            <HStack spacing="8px">
+              <Flex bg="#f0fdf4" borderRadius="6px" px="10px" py="6px" align="center">
+                <Text fontSize="12px" fontWeight="600" color="#166534">{filteredInterpretations.length} Reports</Text>
+              </Flex>
+              <Button size="sm" bg="#111111" color="white" _hover={{ bg: "#2b2b2b" }} onClick={() => navigate("/lab-report-generation")}>Make a report</Button>
+            </HStack>
           </Flex>
 
           {/* Stats */}
@@ -284,6 +290,26 @@ const LabVerifiedInterpretationsPage = () => {
               </Tooltip>
             </HStack>
           </Flex>
+
+          {/* Report files saved by the lab. The list below is only the pathologist-approved ones. */}
+          {savedFiles.length > 0 && (
+            <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" overflow="hidden">
+              <Box px="16px" py="10px" bg="#fafbfc" borderBottom="1px solid #EFEFEF">
+                <Text fontSize="12.5px" fontWeight="600" color="#161616">Saved report files ({savedFiles.length})</Text>
+              </Box>
+              <Box maxH="260px" overflowY="auto">
+                {savedFiles.filter((f) => `${f.patient_name} ${f.test_name} ${f.umr_no}`.toLowerCase().includes(searchTerm.trim().toLowerCase())).map((f) => (
+                  <Flex key={f.report_id} px="16px" py="8px" justify="space-between" align="center" gap="12px" borderBottom="1px solid #F5F5F5">
+                    <Text fontSize="13px" color="#161616">{f.patient_name} ({f.umr_no}) · {f.test_name}</Text>
+                    <HStack spacing="12px">
+                      <Text fontSize="12px" color="#6B6B75">{new Date(f.reported_at).toLocaleDateString('en-IN')}</Text>
+                      <Button size="xs" variant="outline" onClick={() => window.open(`${API_ORIGIN}${f.report_file_url}`, '_blank')}>Open</Button>
+                    </HStack>
+                  </Flex>
+                ))}
+              </Box>
+            </Box>
+          )}
 
           {/* Results Table */}
           <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" overflow="hidden">

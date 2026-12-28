@@ -37,6 +37,8 @@ import {
 import { validateIdentificationInfo } from "../../utils/validation";
 import { schemeMasterAPI } from "../../utils/api";
 import ReactSelect from "react-select";
+import AbhaModal from "./AbhaModal";
+import { SHOW_ABDM } from "../../utils/api";
 
 function IdentificationInfo() {
   const toast = useToast();
@@ -54,6 +56,8 @@ function IdentificationInfo() {
   );
   const [openSchemeModal, setOpenSchemeModal] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [abhaOpen, setAbhaOpen] = useState(false);
+  const [abhaInfo, setAbhaInfo] = useState(null);
   const [schemes, setSchemes] = useState([]);
   const navigate = useNavigate();
 
@@ -148,6 +152,7 @@ function IdentificationInfo() {
           </FormControl>
 
           {/* ABHA ID */}
+          {SHOW_ABDM && (
           <FormControl>
             <FormLabel sx={labelStyle}>
               ABHA ID / National Health ID (Optional)
@@ -159,7 +164,29 @@ function IdentificationInfo() {
               placeholder="e.g. 14-digit ABHA Number"
               {...inputStyle}
             />
+            <Button size="sm" mt="6px" variant="outline" onClick={() => setAbhaOpen(true)}>
+              Create / verify ABHA
+            </Button>
+            {abhaInfo && (
+              <Text fontSize="12px" color="green.600" mt="4px">
+                Verified: {abhaInfo.name}{abhaInfo.abhaAddress ? " (" + abhaInfo.abhaAddress + ")" : ""}
+              </Text>
+            )}
           </FormControl>
+          )}
+          <AbhaModal
+            isOpen={abhaOpen}
+            onClose={() => setAbhaOpen(false)}
+            formData={formData}
+            onDone={(p) => {
+                            // name, birth date and gender come from Aadhaar and replace what was typed (they are then read only); the rest only fills blanks
+              const fromAadhaar = ["FirstName", "LastName", "DateOfBirth", "Gender", "Age"];
+              const fill = Object.fromEntries(Object.entries(p.formFill || {}).filter(([k, v]) => v && (fromAadhaar.includes(k) || !formData[k])));
+              setFormData((prev) => ({ ...prev, ...fill, ABHAID: p.abhaNumber, abhaLocked: !!p.formFill?.FirstName }));
+              setAbhaInfo(p);
+              toast({ title: "ABHA added: " + p.abhaNumber, status: "success", duration: 4000 });
+            }}
+          />
 
           {/* Insurance ID */}
           <FormControl>

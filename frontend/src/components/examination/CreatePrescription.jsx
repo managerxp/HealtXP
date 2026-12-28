@@ -36,7 +36,8 @@ import {
   Divider,
   Collapse,
   Switch,
-  Icon 
+  Icon,
+  Checkbox
 } from '@chakra-ui/react';
 import { ChevronLeftIcon, AddIcon, DeleteIcon, ChevronDownIcon } from '@chakra-ui/icons';
 import { useAuth } from '../../context/AuthContext';
@@ -242,7 +243,22 @@ const CreatePrescription = ({ onSuccess }) => {
   };
 
   const formatDate = (dateString) => dateString ? new Date(dateString).toLocaleDateString('en-IN', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'N/A';
-  const isFormValid = formData.casesheet_id && formData.medicines.some(med => med.generic_name) && (formData.prescribed_by || empId);
+  // drug warnings: re-checked a moment after the medicine list changes; a major one must be acknowledged before saving
+  const [warnings, setWarnings] = useState([]);
+  const [seenWarnings, setSeenWarnings] = useState(false);
+  const medKey = formData.medicines.map(m => m.generic_name || m.drug_name).filter(Boolean).join('|');
+  useEffect(() => {
+    setSeenWarnings(false);
+    if (!medKey) { setWarnings([]); return; }
+    const t = setTimeout(() => {
+      fetch(`${BaseUrl}/drug-check`, { method: 'POST', headers: { Authorization: `Bearer ${localStorage.getItem('token')}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ medicines: medKey.split('|'), allergies: prescriptionData?.allergies || '', current: prescriptionData?.current_medications || '' }) })
+        .then(r => r.json()).then(d => setWarnings(d.warnings || [])).catch(() => setWarnings([]));
+    }, 500);
+    return () => clearTimeout(t);
+  }, [medKey]);
+  const hasMajor = warnings.some(w => w.severity === 'major');
+  const isFormValid = formData.casesheet_id && formData.medicines.some(med => med.generic_name) && (formData.prescribed_by || empId) && (!hasMajor || seenWarnings);
 
   // Quick add common meds
   const commonMeds = ["Paracetamol 500mg", "Amoxicillin 500mg", "Pantoprazole 40mg", "Ibuprofen 400mg", "Cetirizine 10mg"];
@@ -317,6 +333,21 @@ const CreatePrescription = ({ onSuccess }) => {
                         <Badge key={med} colorScheme="gray" py={1} px={2} borderRadius="md" cursor="pointer" _hover={{ bg: "blue.50", color: "blue.600" }} onClick={() => handleQuickAdd(med)}>{med}</Badge>
                       ))}
                     </HStack>
+
+                    {warnings.length > 0 && (
+                      <VStack align="stretch" spacing={2} mb={4}>
+                        {warnings.map((w, i) => (
+                          <Alert key={i} status={w.severity === 'major' ? 'error' : 'warning'} borderRadius="md" alignItems="flex-start">
+                            <AlertIcon />
+                            <Box>
+                              <Text fontWeight="600" fontSize="sm">{w.type === 'allergy' ? 'Allergy' : w.type === 'duplicate' ? 'Same medicine twice' : 'Do not mix'}: {w.drugs.join(' + ')}</Text>
+                              <Text fontSize="sm">{w.risk}. {w.advice}</Text>
+                            </Box>
+                          </Alert>
+                        ))}
+                        {hasMajor && <Checkbox isChecked={seenWarnings} onChange={(e) => setSeenWarnings(e.target.checked)}>I have read the serious warnings and still want to prescribe</Checkbox>}
+                      </VStack>
+                    )}
 
                     <VStack spacing={4} align="stretch">
                       {formData.medicines.map((med, index) => (

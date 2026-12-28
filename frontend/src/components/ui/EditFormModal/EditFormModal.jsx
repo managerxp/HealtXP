@@ -1,4 +1,5 @@
 import { API_ORIGIN } from '../../../utils/apiOrigin';
+import { SHOW_ABDM } from "../../../utils/api";
 import {
   Modal,
   ModalOverlay,
@@ -14,6 +15,7 @@ import {
   HStack,
   VStack,
   Flex,
+  Checkbox,
   FormControl,
   FormLabel,
   Input,
@@ -116,7 +118,7 @@ function EditFormModal({
             },
             { key: "insurance_id", label: "Insurance ID", type: "text", colSpan: 1 },
             { key: "government_id", label: "Government ID", type: "text", colSpan: 1 },
-            { key: "abha_id", label: "ABHA ID", type: "text", colSpan: 2 },
+            ...(SHOW_ABDM ? [{ key: "abha_id", label: "ABHA ID", type: "text", colSpan: 2 }] : []),
           ],
         },
         {
@@ -184,6 +186,7 @@ function EditFormModal({
             { key: "role", label: "Role", type: "multiselect", required: true, colSpan: 1 },
             { key: "designation", label: "Designation", type: "select", options: designations, colSpan: 1 },
             { key: "specialization", label: "Specialization", type: "select", options: specializations, colSpan: 1 },
+            { key: "additional_specializations", label: "Also practises", type: "checks", options: specializations, colSpan: 2 },
             { key: "qualification", label: "Qualification", type: "select", options: qualifications, colSpan: 1 },
             { key: "department", label: "Department", type: "select", options: departments, colSpan: 1 },
             {
@@ -456,7 +459,19 @@ function EditFormModal({
             {field.label}
           </FormLabel>
 
-          {field.type === "select" ? (
+          {field.type === "checks" ? (
+            <Flex wrap="wrap" gap={3}>
+              {(field.options || []).filter(function (n) { return typeof n === "string" && n !== formData.specialization; }).map(function (n) {
+                var picked = String(formData[field.key] || "").split(",").filter(Boolean);
+                return (
+                  <Checkbox key={n} size="sm" isChecked={picked.includes(n)}
+                    onChange={function (e) { handleInputChange(field.key, (e.target.checked ? picked.concat(n) : picked.filter(function (x) { return x !== n; })).join(",")); }}>
+                    {n}
+                  </Checkbox>
+                );
+              })}
+            </Flex>
+          ) : field.type === "select" ? (
             <Select
               value={value}
               onChange={function (e) {

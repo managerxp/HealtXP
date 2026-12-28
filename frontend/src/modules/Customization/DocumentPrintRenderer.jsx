@@ -234,7 +234,7 @@ const DocumentPrintRenderer = forwardRef(({
               {patientCardConfig.show_patient_name !== false && (
                 <Box>
                   <Text fontSize="9px" color="gray.500" fontWeight="bold" textTransform="uppercase">Patient Name</Text>
-                  <Text fontSize="12px" fontWeight="bold">{patient.patient_name || sample('Vikash Sharma')}</Text>
+                  <Text fontSize="12px" fontWeight="bold">{patient.patient_name || sample('Sample Patient')}</Text>
                 </Box>
               )}
               {patientCardConfig.show_umr !== false && (
@@ -618,6 +618,16 @@ const DocumentPrintRenderer = forwardRef(({
             </Box>
           )}
 
+          {/* Specialty findings recorded in the consultation (paediatric growth, eye exam, dental findings and so on) */}
+          {(data.specialty_sections || []).map((sec) => (
+            <Box key={sec.key} mb={3} fontSize="11px">
+              <Text fontSize="11px" fontWeight="bold" textTransform="uppercase" borderBottom="1px solid #000" mb={1}>
+                {sec.title}{sec.status === 'draft' ? ' (draft)' : ''}
+              </Text>
+              {sec.lines.map((l, i) => <Text key={i}>{l}</Text>)}
+            </Box>
+          ))}
+
           {/* Ordered Lab Investigations (Tabular Structure) */}
           {investigations && investigations.length > 0 && (
             <Box mb={3.5}>
@@ -771,7 +781,7 @@ const DocumentPrintRenderer = forwardRef(({
           <Grid templateColumns="1fr 1fr" gap="0" border="1px solid #000" mb="10px" fontSize="10.5px">
             <Box p="8px" borderRight="1px solid #000" bg={patientCardBg}>
               <Text fontSize="9.5px" fontWeight="bold" mb="2px" textTransform="uppercase" borderBottom="1px solid #ccc" pb="1px">Buyer Details</Text>
-              <Text fontWeight="bold" fontSize="12px">{patient.patient_name || sample('Vikash Sharma')}</Text>
+              <Text fontWeight="bold" fontSize="12px">{patient.patient_name || sample('Sample Patient')}</Text>
               <Text>Patient ID: {patient.umr_no || sample('UMR-882910')}</Text>
               <Text>Visit ID: {patient.visit_id || sample('OPD-2026-4412')}</Text>
             </Box>
@@ -856,7 +866,7 @@ const DocumentPrintRenderer = forwardRef(({
   };
 
   /* =========================================================================
-     4. DYNAMIC INPATIENT DISCHARGE SUMMARY (Accredited Hospital Format)
+     4. DYNAMIC INPATIENT DISCHARGE SUMMARY (standard format)
      ========================================================================= */
   const renderDischargeSummary = () => {
     const patient = data.patient || {

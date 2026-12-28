@@ -1,3 +1,4 @@
+import { Today } from "./ClinicHome";
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -435,6 +436,9 @@ const ComprehensiveDashboard = () => {
             </>
           }
         />
+
+        {/* the same live numbers and graphs a clinic sees; admins only, because they include money */}
+        {isAdmin && <Today />}
 
         {/* TOP HERO ROW: Primary KPI + Pastel Green Card + Lavender Card */}
         <section
@@ -1242,7 +1246,7 @@ const ComprehensiveDashboard = () => {
             <h3 style={{ margin: 0, fontSize: "13.5px", fontWeight: 700, color: "#161616" }}>
               Schedule & visits
             </h3>
-            <Link to="/appointments" style={{ fontSize: "12px", fontWeight: 600, color: "#4A3FD1" }}>
+            <Link to="/appointments" style={{ fontSize: "12px", fontWeight: 600, color: "#4A3FD1", padding: "10px 0 10px 10px" }}>
               View all
             </Link>
           </div>

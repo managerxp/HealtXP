@@ -92,18 +92,8 @@ export const createDoctorShifts = async (req, res) => {
 
     await client.query("BEGIN");
 
-    // Work location handling logic
-    let work_location_id;
-
-    // 1 Check if user selected an existing work location
-    if (selectedPrevLocationId && selectedPrevLocationId.location_id) {
-      // Use the existing location directly
-      work_location_id = selectedPrevLocationId.location_id;
-    }
-    //If not provided
-    else {
-      throw new Error("No valid location provided for shift assignment.");
-    }
+    // The work location is optional: a clinic with no wards or rooms has none to give.
+    const work_location_id = selectedPrevLocationId?.location_id ?? null;
 
     const skippedShifts = [];
     const createdShifts = [];

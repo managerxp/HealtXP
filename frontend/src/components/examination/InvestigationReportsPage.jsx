@@ -287,7 +287,7 @@ const generateProfessionalPDF = async (completedReports, patientInfo) => {
     pdf.setTextColor(255, 255, 255);
     pdf.setFontSize(16);
     pdf.setFont(undefined, 'bold');
-    pdf.text('VOICEGATE DIAGNOSTIC CENTER', pageWidth / 2, 12, { align: 'center' });
+    pdf.text((user?.hospital_name || 'Laboratory').toUpperCase(), pageWidth / 2, 12, { align: 'center' });
     
     pdf.setFontSize(10);
     pdf.setFont(undefined, 'normal');
@@ -678,8 +678,8 @@ const generateProfessionalPDF = async (completedReports, patientInfo) => {
   pdf.text('MD, Pathology', pageWidth / 2 + 10, yPosition);
   
   yPosition += 5;
-  pdf.text('VoiceGate Diagnostic Center', margin + 10, yPosition);
-  pdf.text('VoiceGate Diagnostic Center', pageWidth / 2 + 10, yPosition);
+  pdf.text(user?.hospital_name || '', margin + 10, yPosition);
+  pdf.text(user?.hospital_name || '', pageWidth / 2 + 10, yPosition);
   
   yPosition += 15;
   
@@ -688,8 +688,7 @@ const generateProfessionalPDF = async (completedReports, patientInfo) => {
   pdf.setTextColor(100, 100, 100);
   pdf.text('This is an electronically generated report. No physical signature is required.', pageWidth / 2, yPosition, { align: 'center' });
   pdf.text('Confidential Medical Document - For Authorized Use Only', pageWidth / 2, yPosition + 4, { align: 'center' });
-  pdf.text('VoiceGate Diagnostic Center • Mehdipatnam, Hyderabad • Phone: (+91) 9531907093', pageWidth / 2, yPosition + 8, { align: 'center' });
-  pdf.text('License: MDC-2025 • www.voicegatediagnostic.com', pageWidth / 2, yPosition + 12, { align: 'center' });
+  pdf.text(user?.hospital_name || '', pageWidth / 2, yPosition + 8, { align: 'center' });
 
   // Add final footer
   addFooter();

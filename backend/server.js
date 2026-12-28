@@ -1,3 +1,4 @@
+import { holdTransaction } from "./config/tenant.js";
 import express from "express";
 import { noDuplicateSave } from "./middleware/noDuplicateSave.js";
 import cors from "cors";
@@ -8,15 +9,21 @@ import { sendBillReceipts } from "./services/billReceiptNotify.js";
 import { sendMissedAppointmentNotes } from "./services/missedAppointmentNotify.js";
 import { sendDischargeNotes } from "./services/dischargeNotify.js";
 import { sendRefillReminders } from "./services/refillNotify.js";
+import { sendMedicineReminders } from "./services/medicineReminderNotify.js";
 import autopilotRouter from "./routes/autopilot.js";
 import automationRouter, { RUNNERS } from "./routes/automation.js";
 import whatsappInboundRouter from "./routes/whatsappInbound.js";
 import clinicsRouter from "./routes/clinics.js";
+import masterTemplatesRouter from "./routes/masterTemplates.js";
+import usageRouter from "./routes/usage.js";
+import whatsappInboxRouter from "./routes/whatsappInbox.js";
+import { forgetOldChats } from "./services/whatsappInbox.js";
 import portalLinkRouter from "./routes/portalLink.js";
 import aiRouter from "./routes/ai.js";
 import cron from "node-cron";
 import passport from "./services/googleAuth.js";
 import { requireLogin } from "./middleware/authMiddleware.js";
+import { safeJson } from "./utils/safeJson.js";
 import { databaseErrors } from "./middleware/dbErrors.js";
 import { safeSortParams, limitLogins, rememberForFiles, forgetFiles, requireFileLogin, requireManualLogin } from "./middleware/security.js";
 import { authorize } from "./middleware/authz.js";
@@ -30,6 +37,11 @@ dotenv.config();
 
 import authRoutes from "./routes/auth.js";
 import portalRoutes from "./routes/portal.js";
+import publicQueueRouter from "./routes/publicQueue.js";
+import radiologyRouter from "./routes/radiology.js";
+import otRouter from "./routes/ot.js";
+import surgeryRouter from "./routes/surgery.js";
+import consultationRouter from "./routes/consultation.js";
 import patientRoutes from "./routes/patients.js";
 import employeesRouter from "./routes/employees.js";
 import rolesRouter from "./routes/roles.Routes.js";
@@ -132,6 +144,14 @@ import discountRouter from "./routes/discounts/discounts.Routes.js";
 import assetDisposalRouter from "./routes/BiomedicalEquipment_AssetManagement/AssetDisposal/assetdisposal.Routes.js";
 import PatientEncounterRouter from "./routes/PatientEncounter.Routes.js";
 import CountryCurrencyRouter from "./routes/common/CountyCurrency.Routes.js";
+import addressSearchRouter from "./routes/addressSearch.js";
+import abdmRouter, { shareRouter as abdmShareRouter } from "./routes/abdm.js";
+import { dataCallbacks as abdmDataCallbacks } from "./routes/abdmData.js";
+import fhirApi, { keysRouter as fhirKeysRouter } from "./routes/fhirApi.js";
+import hl7Router from "./routes/hl7.js";
+import { startListener as startHl7Listener, startSync as startHl7Sync } from "./services/hl7.js";
+import { hipCallbacks as abdmHipCallbacks, hipStaff as abdmHipStaff } from "./routes/abdmHip.js";
+import { hiuCallbacks as abdmHiuCallbacks, hiuStaff as abdmHiuStaff } from "./routes/abdmHiu.js";
 import HospitalInfoRouter from "./routes/common/Hospitalinfo.Routes.js";
 import PlanRouter from "./routes/common/plan.Routes.js";
 import therapyRouter from "./routes/eventbased/Therapy.Routes.js";
@@ -168,6 +188,42 @@ import qrRouter from "./routes/qrScan/qrScan.Routes.js";
 import PreAuthQueryRouter from "./routes/Insurance_Management/PreAuthorization/PreAuthQuery.Routes.js";
 import preAuthApprovalRouter from "./routes/Insurance_Management/PreAuthorization/PreAuthApproval.Routes.js";
 import PreAuthEnhancementRouter from "./routes/Insurance_Management/PreAuthorization/PreAuthEnhancement.Routes.js";
+import drugCheckRouter from "./routes/drugCheck.js";
+import { staff as onlinePayStaff, publicPay as onlinePayPublic } from "./routes/onlinePay.js";
+import { planPayWebhook } from "./routes/planPay.js";
+import { publicWaiting, staffWaiting } from "./routes/waitingRoom.js";
+import twoStepRouter from "./routes/twoStep.js";
+import backupsRouter from "./routes/backups.js";
+import { startNightlyBackups } from "./services/backup.js";
+import safetyLogsRouter from "./routes/safetyLogs.js";
+import clinicSummaryRouter from "./routes/clinicSummary.js";
+import dentalRouter from "./routes/dental.js";
+import appraisalsRouter from "./routes/appraisals.js";
+import staffMealsRouter from "./routes/staffMeals.js";
+import ambulanceRouter from "./routes/ambulance.js";
+import canteenRouter from "./routes/canteen.js";
+import ivfRouter from "./routes/ivf.js";
+import opticalRouter from "./routes/optical.js";
+import ayurvedaRouter from "./routes/ayurveda.js";
+import teleconsultRouter from "./routes/teleconsult.js";
+import portalTeleRouter from "./routes/portalTele.js";
+import { publicClinic, portalBooking } from "./routes/booking.js";
+import publicPlans from "./routes/publicPlans.js";
+import radiologyFlagsRouter from "./routes/radiologyFlags.js";
+import purchaseAnalyticsRouter from "./routes/purchaseAnalytics.js";
+import depreciationRouter from "./routes/depreciation.js";
+import { prRouter, poRouter } from "./routes/purchaseWorkflow.js";
+import customFormsRouter from "./routes/customForms.js";
+import referralTrackerRouter from "./routes/referralTracker.js";
+import nursingRouter from "./routes/nursing.js";
+import labFlagsRouter from "./routes/labFlags.js";
+import paedsRouter from "./routes/paeds.js";
+import obRouter from "./routes/ob.js";
+import eyeRouter from "./routes/eye.js";
+import psychiatryRouter from "./routes/psychiatry.js";
+import diabetesRouter from "./routes/diabetes.js";
+import tdsRouter from "./routes/tds.js";
+import goLiveRouter from "./routes/goLive.js";
 import claimRouter from "./routes/Insurance_Management/ClaimManagement/Claim.Routes.js";
 import accountsRouter from "./routes/BillingModule/accounts.Routes.js";
 import dashboardRouter from "./routes/dashboard.Routes.js";
@@ -222,10 +278,15 @@ import accountingRouter from "./routes/accounting/accounting.Routes.js";
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+app.disable("x-powered-by");
+app.set("json replacer", safeJson);
+if (process.env.NODE_ENV === "production" && !process.env.SESSION_SECRET) console.warn("⚠️ SESSION_SECRET is not set in .env. Set a long random value before real use.");
 
-const allowedOrigins = process.env.FRONTEND_URLS
-  ? process.env.FRONTEND_URLS.split(",")
-  : ["http://localhost:5173"];
+// the websites allowed to call this server: FRONTEND_URLS plus the public address; local ports only when nothing is set
+const allowedOrigins = [
+  ...(process.env.FRONTEND_URLS?.split(",") ?? ["http://localhost:5173", "http://localhost:5180"]),
+  process.env.PORTAL_URL,
+].map((url) => url?.trim().replace(/\/+$/, "")).filter(Boolean);
 app.use(
   cors({
     origin: (origin, callback) => {
@@ -239,7 +300,14 @@ app.use(
   }),
 );
 
+app.use(abdmShareRouter);
+app.use(abdmHipCallbacks);
+app.use(abdmHiuCallbacks); // ABDM M3 callbacks and the records push, no login
+app.use("/fhir", fhirApi); // read-only FHIR API, its own access keys, no login
+app.use(abdmDataCallbacks); // ABDM M2 callbacks, no login // ABDM posts the scanned profile here, no login
 app.use("/api/whatsapp/webhook", whatsappInboundRouter); // before the JSON parser: the signature needs the raw body
+app.use("/api/plan-pay", planPayWebhook); // Razorpay telling us a clinic paid for its plan
+app.use("/api/pay", onlinePayPublic); // pay-by-link page and the Razorpay webhook, no login (the link token is the key)
 app.use(express.json());
 
 // behind nginx: take the visitor's address and https from its headers (login limits use the address)
@@ -263,6 +331,7 @@ app.use(passport.initialize());
 app.use(passport.session());
 app.use(express.json());
 app.use(noDuplicateSave());
+app.use(holdTransaction); // a save made of several queries stays on one database connection
 
 // Serve static files (for uploaded images)
 app.use("/uploads/manual", requireManualLogin, express.static(path.join(process.cwd(), "user-manual")));
@@ -277,6 +346,23 @@ app.use("/api", requireLogin, rememberForFiles, safeSortParams, authorize, audit
 // Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/portal", portalRoutes);
+app.use("/api/portal", portalTeleRouter);
+app.use("/api/portal", portalBooking);
+app.use("/api/public-clinic", publicClinic);
+app.use("/api/public-plans", publicPlans);
+app.use("/api/video-visits", teleconsultRouter);
+app.use("/api/optical", opticalRouter);
+app.use("/api/ivf", ivfRouter);
+app.use("/api/staff-meals", staffMealsRouter);
+app.use("/api/ambulance", ambulanceRouter);
+app.use("/api/canteen", canteenRouter);
+app.use("/api/appraisals", appraisalsRouter);
+app.use("/api/dental", dentalRouter);
+app.use("/api/clinic-summary", clinicSummaryRouter);
+app.use("/api/fhir-keys", fhirKeysRouter);
+app.use("/api/hl7", hl7Router);
+app.use("/api/ayurveda", ayurvedaRouter);
+app.use("/api/public-queue", publicQueueRouter);
 app.use("/api/privacy", privacyRoutes);
 app.use("/api/print", printRoutes);
 app.use("/api/dashboard", dashboardRouter);
@@ -353,6 +439,11 @@ app.use("/api/bed-allocations", bedAllocationsRouter);
 
 // Investigation routes
 app.use("/api/investigations", investigationRouter);
+app.use("/api/radiology", radiologyRouter);
+app.use("/api/radiology-flags", radiologyFlagsRouter);
+app.use("/api/ot", otRouter);
+app.use("/api/surgery", surgeryRouter);
+app.use("/api/consultation", consultationRouter);
 
 //work_locations
 app.use("/api/work-locations", workLocationRouter);
@@ -517,6 +608,10 @@ app.use("/api/patient-encounters", PatientEncounterRouter);
 
 //coutry currency routes
 app.use("/api/country-currencies", CountryCurrencyRouter);
+app.use("/api/address-search", addressSearchRouter);
+app.use("/api/abdm/hip", abdmHipStaff);
+app.use("/api/abdm/hiu", abdmHiuStaff);
+app.use("/api/abdm", abdmRouter);
 
 //hospital info routes
 app.use("/api/hospital-info", HospitalInfoRouter);
@@ -623,6 +718,28 @@ app.use("/api/preauth-approval", preAuthApprovalRouter);
 app.use("/api/preauth-enhancement", PreAuthEnhancementRouter);
 
 app.use("/api/claims", claimRouter);
+app.use("/api/go-live", goLiveRouter);
+app.use("/api/tds", tdsRouter);
+app.use("/api/diabetes", diabetesRouter);
+app.use("/api/psychiatry", psychiatryRouter);
+app.use("/api/eye", eyeRouter);
+app.use("/api/ob", obRouter);
+app.use("/api/paeds", paedsRouter);
+app.use("/api/lab-flags", labFlagsRouter);
+app.use("/api/nursing", nursingRouter);
+app.use("/api/referral-tracker", referralTrackerRouter);
+app.use("/api/custom-forms", customFormsRouter);
+app.use("/api/purchase-requisitions", prRouter);
+app.use("/api/depreciation", depreciationRouter);
+app.use("/api/purchase-analytics", purchaseAnalyticsRouter);
+app.use("/api/Inventory_Purchase_Stores_purchase-orders", poRouter);
+app.use("/api/safety-logs", safetyLogsRouter);
+app.use("/api/backups", backupsRouter);
+app.use("/api/two-step", twoStepRouter);
+app.use("/api/public-waiting", publicWaiting);
+app.use("/api/waiting-room", staffWaiting);
+app.use("/api/online-pay", onlinePayStaff);
+app.use("/api/drug-check", drugCheckRouter);
 
 //acconunts routes
 app.use("/api/accounts", accountsRouter);
@@ -719,6 +836,9 @@ app.use('/api/ai', aiRouter);
 app.use('/api/autopilot', autopilotRouter);
 app.use('/api/automation', automationRouter);
 app.use('/api/clinics', clinicsRouter);
+app.use('/api/master-templates', masterTemplatesRouter);
+app.use('/api/usage', usageRouter);
+app.use('/api/whatsapp-inbox', whatsappInboxRouter);
 app.use('/api/portal-link', portalLinkRouter);
 
 // Error handling middleware
@@ -734,6 +854,10 @@ databaseReady
       console.log(`✅ Server is running on port ${PORT}`);
       console.log("✅ Allowed Origins:", allowedOrigins);
 
+      if (process.env.HL7_PORT) startHl7Listener(Number(process.env.HL7_PORT));
+      startHl7Sync();
+      startNightlyBackups();
+
       cron.schedule("0 */6 * * *", () => {
         checkAndSendExpiringSubscriptionEmails();
       });
@@ -744,6 +868,8 @@ databaseReady
       cron.schedule("*/15 * * * *", sendDischargeNotes);
       if (!process.env.AUTOMATION_KEY) cron.schedule("*/15 * * * *", () => RUNNERS.prescription_ready());
       cron.schedule("*/15 * * * *", sendRefillReminders);
+      cron.schedule("*/15 * * * *", sendMedicineReminders);
+      cron.schedule("30 3 * * *", () => forgetOldChats().catch((e) => console.error("Old chats not removed:", e.message)));
       setTimeout(() => {
         checkAndSendExpiringSubscriptionEmails();
       }, 15000);

@@ -32,7 +32,13 @@ const OPDReceipt = ({ data, onClose }) => {
     nurse_queue_no = null,
     doctor_queue_no = null,
     valid_date = null,
+    charges = [],
+    total_amount = 0,
+    payment_mode = '',
+    payment_reference = '',
+    invoice_number = '',
   } = data;
+  const trackUrl = visit_id && visit_id !== 'N/A' ? `${window.location.origin}/queue/${encodeURIComponent(visit_id)}` : '';
 
   const formatDate = (date) => {
     if (!date) return '';
@@ -183,6 +189,19 @@ const OPDReceipt = ({ data, onClose }) => {
           </HStack>
         </Box>
 
+        {charges.length > 0 && (
+          <Box mb={3}>
+            <Text fontSize="sm" fontWeight="bold" color="gray.600" mb={1}>Charges{invoice_number && invoice_number !== 'N/A' ? ` (Bill ${invoice_number})` : ''}</Text>
+            {charges.map((c) => (
+              <Flex key={c.label} justify="space-between" fontSize="md"><Text>{c.label}</Text><Text>₹{Number(c.amount).toFixed(2)}</Text></Flex>
+            ))}
+            <Flex justify="space-between" fontSize="md" fontWeight="700" borderTop="1px solid" borderColor="gray.300" mt={1} pt={1}>
+              <Text>Total{payment_mode ? ` paid by ${String(payment_mode).replace(/_/g, ' ')}` : ''}{payment_reference ? ` (ref ${payment_reference})` : ''}</Text>
+              <Text>₹{Number(total_amount).toFixed(2)}</Text>
+            </Flex>
+          </Box>
+        )}
+
         <Divider borderColor="gray.400" my={2} />
 
         {/* LARGE BLANK SPACE FOR PRESCRIPTION - 500px */}
@@ -199,6 +218,12 @@ const OPDReceipt = ({ data, onClose }) => {
             <Text fontSize="sm" textAlign="center" color="gray.500" mt={1}>
               Sequence: {seq_number} | Visit: {visit_id}
             </Text>
+          )}
+          {trackUrl && (
+            <Flex align="center" justify="center" gap={3} mt={2}>
+              <QRCodeSVG value={trackUrl} size={70} level="M" />
+              <Text fontSize="sm" color="gray.600" textAlign="left">Scan to see your token<br />on your phone</Text>
+            </Flex>
           )}
         </Box>
       </Box>

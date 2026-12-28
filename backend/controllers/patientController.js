@@ -122,6 +122,14 @@ export const getOPDReceipt = async (req, res) => {
   }
 };
 
+// one ABHA number can be tagged to one patient only (ABDM M1 test case); returns the patient holding it, if any
+const abhaTakenBy = async (client, hospitalId, abha, exceptId = 0) => {
+  const n = String(abha || "").replace(/\D/g, "");
+  if (n.length < 14) return null;
+  const r = await client.query("SELECT patient_id, umr_no FROM patients WHERE hospital_id = $1 AND patient_id <> $2 AND regexp_replace(coalesce(abha_id,''), '\\D', '', 'g') = $3 LIMIT 1", [hospitalId, exceptId, n]);
+  return r.rows[0] || null;
+};
+
 export const createPatient = async (req, res) => {
   const client = await pool.connect();
 
@@ -203,6 +211,10 @@ export const createPatient = async (req, res) => {
       : (resolvedParentId ? false : true);
     const resolvedRelationship = relationship || Relationship || (resolvedIsMain ? "self" : "family");
 
+    // many walk-ins know their age but not their birth date: keep an estimate and say that it is one
+    const estimated = !DateOfBirth && String(Age ?? "").trim() !== "" && Number(Age) >= 0 && Number(Age) <= 120;
+    const born = estimated ? new Date(new Date().setFullYear(new Date().getFullYear() - Math.floor(Number(Age)))).toLocaleDateString("en-CA") : DateOfBirth || null;
+
     // DPDP: under 18, a parent or guardian must stand behind the registration
     const dob = DateOfBirth ? new Date(DateOfBirth) : null;
     const years = dob && !isNaN(dob) ? (Date.now() - dob.getTime()) / 31557600000 : Number(Age);
@@ -245,7 +257,7 @@ export const createPatient = async (req, res) => {
 
     // 1. Create address record only if not inherited from parent
     if (!addressId) {
-      if (AddressLine1 && City) {
+      if (AddressLine1 || City || State || PostalCode) {
         const addressQuery = `
           INSERT INTO address (
             hospital_id, address_line1, address_line2, landmark, 
@@ -255,10 +267,10 @@ export const createPatient = async (req, res) => {
         `;
         const addressValues = [
           hospital_id,
-          AddressLine1,
+          AddressLine1 || null,
           AddressLine2 || null,
           Landmark || null,
-          City,
+          City || null,
           District || null,
           State || null,
           PostalCode || null,
@@ -319,6 +331,12 @@ export const createPatient = async (req, res) => {
       }
     }
 
+    const abhaOwner = await abhaTakenBy(client, hospital_id, ABHAID);
+    if (abhaOwner) {
+      await client.query("ROLLBACK");
+      return res.status(409).json({ message: `This ABHA number is already linked to patient ${abhaOwner.umr_no || abhaOwner.patient_id}. Open that patient instead of registering again.` });
+    }
+
     let umr_no = await generateUMR();
 
     // Get created_by from req.user (assuming you have authentication middleware)
@@ -332,12 +350,12 @@ export const createPatient = async (req, res) => {
         attender_ph_no, insurance_id, government_id, abha_id, 
         photo_url, preferred_language, allergies, address_id, 
         contact_id, age, hospital_id, umr_no, consult_doctor_id,
-        is_main_profile, relationship, parent_patient_id,
+        is_main_profile, relationship, parent_patient_id, dob_estimated,
         created_at, updated_at
       ) VALUES (
         $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, 
         $13, $14, $15, $16, $17, $18, $19, $20, $21, $22,
-        $23, $24, $25,
+        $23, $24, $25, $26,
         CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
       )
       RETURNING patient_id
@@ -346,7 +364,7 @@ export const createPatient = async (req, res) => {
     const patientValues = [
       FirstName,
       LastName,
-      DateOfBirth || null,
+      born,
       Gender || null,
       BloodGroup || null,
       Occupation || null,
@@ -368,7 +386,8 @@ export const createPatient = async (req, res) => {
       consult_doctor_id,
       resolvedIsMain,
       resolvedRelationship,
-      resolvedParentId
+      resolvedParentId,
+      estimated
     ];
 
     const patientResult = await client.query(patientQuery, patientValues);
@@ -645,6 +664,12 @@ export const updatePatient = async (req, res) => {
       ]);
     }
 
+    const abhaOwner = await abhaTakenBy(client, req.user?.hospital_id ?? req.body.hospital_id, ABHAID, parseInt(id));
+    if (abhaOwner) {
+      await client.query("ROLLBACK");
+      return res.status(409).json({ message: `This ABHA number is already linked to patient ${abhaOwner.umr_no || abhaOwner.patient_id}.` });
+    }
+
     const updatedRel = Relationship || AltRelationship || null;
     const updatedIsMain = is_main_profile !== undefined ? is_main_profile : (isMainProfile !== undefined ? isMainProfile : null);
     const updatedParentId = parent_patient_id !== undefined ? parent_patient_id : (parentPatientId !== undefined ? parentPatientId : null);
@@ -652,7 +677,7 @@ export const updatePatient = async (req, res) => {
     //Update patients table
     const patientQuery = `
       UPDATE patients SET 
-        first_name = $1, last_name = $2, date_of_birth = $3, gender = $4, blood_group = $5,
+        first_name = $1, last_name = $2, dob_estimated = COALESCE(dob_estimated, FALSE) AND date_of_birth IS NOT DISTINCT FROM $3::date, date_of_birth = $3, gender = $4, blood_group = $5,
         occupation = $6, marital_status = $7, spouse_name = $8, attender_name = $9, attender_ph_no = $10, insurance_id = $11,
         government_id = $12, abha_id = $13, photo_url = $14, preferred_language = $15, allergies = $16, updated_at = CURRENT_TIMESTAMP,
         address_id = $17, contact_id = $18, age = $19,
@@ -796,7 +821,7 @@ export const updatePatientProfile = async (req, res) => {
     const patientQuery = `
       UPDATE patients SET 
         first_name = $1, last_name = $2, 
-        date_of_birth = $3, gender = $4, 
+        dob_estimated = COALESCE(dob_estimated, FALSE) AND date_of_birth IS NOT DISTINCT FROM $3::date, date_of_birth = $3, gender = $4, 
         blood_group = $5, marital_status = $6,
         relationship = COALESCE($7, relationship),
         updated_at = CURRENT_TIMESTAMP

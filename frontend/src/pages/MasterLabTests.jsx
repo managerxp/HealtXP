@@ -8,7 +8,8 @@ import {
   Spinner, Tabs, TabList, TabPanels, Tab, TabPanel, Grid, GridItem, Checkbox, SimpleGrid 
 } from '@chakra-ui/react';
 import { AddIcon, EditIcon, DeleteIcon, ViewIcon } from '@chakra-ui/icons';
-import { FaFlask, FaSearch, FaTimes } from 'react-icons/fa';
+import { FaFlask, FaPrint, FaSearch, FaTimes } from 'react-icons/fa';
+import { printBlankLabForms } from '../utils/blankLabForm';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
 
@@ -103,6 +104,13 @@ const MasterLabTests = () => {
     fetchCategories();
     fetchLonicCodes();
   }, [searchTerm]);
+
+  // blank report forms: the clinic's own tests and limits, patient details left empty
+  const printBlank = async (list) => {
+    if (!list.length) return toast({ title: 'No tests to print yet', description: 'Press "Add standard tests" first.', status: 'info' });
+    const clinic = await axios.get(`${BaseUrl}/hospital-info/${hospital_id}`).then((r) => r.data.data).catch(() => ({ hospital_name: user?.hospital_name }));
+    if (!printBlankLabForms(clinic || {}, list)) toast({ title: 'Allow pop-ups for this site to print', status: 'warning' });
+  };
 
   const [importing, setImporting] = useState(false);
   const addStandardTests = async () => {
@@ -259,6 +267,7 @@ const MasterLabTests = () => {
           </Box>
           <Flex gap="8px" wrap="wrap">
           <Button variant="outline" size="sm" h="32px" px="14px" borderColor="var(--hx-accent)" color="var(--hx-ink)" borderRadius="6px" fontSize="13px" fontWeight="500" isLoading={importing} loadingText="Adding..." onClick={addStandardTests}>Add standard tests</Button>
+          <Button variant="outline" size="sm" h="32px" px="14px" borderColor="var(--hx-accent)" color="var(--hx-ink)" borderRadius="6px" fontSize="13px" fontWeight="500" leftIcon={<FaPrint size={12} />} onClick={() => printBlank(tests)}>Print all blank forms</Button>
           <Button
             leftIcon={<AddIcon size={12} />}
             bg="#111111"
@@ -344,6 +353,7 @@ const MasterLabTests = () => {
                         <Td fontSize="13px" color="var(--hx-ink-2)">{test.created_at ? new Date(test.created_at).toLocaleDateString() : '—'}</Td>
                         <Td>
                           <HStack spacing="2px" justify="flex-end">
+                            <IconButton icon={<FaPrint size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#6B6B75" borderRadius="6px" _hover={{ bg: "#F0EEFE", color: "#111111" }} onClick={() => printBlank([test])} aria-label="Print blank form" title="Print blank form" />
                             <IconButton icon={<ViewIcon size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#6B6B75" borderRadius="6px" _hover={{ bg: "#F0EEFE", color: "#111111" }} onClick={() => openViewModal(test)} aria-label="View" />
                             <IconButton icon={<EditIcon size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#6B6B75" borderRadius="6px" _hover={{ bg: "#f0fdf4", color: "#166534" }} onClick={() => openEditModal(test)} aria-label="Edit" />
                             <IconButton icon={<DeleteIcon size={11} />} size="sm" w="28px" h="28px" minW="28px" variant="ghost" color="#6B6B75" borderRadius="6px" _hover={{ bg: "#fef2f2", color: "#B91C1C" }} onClick={() => deleteTest(test.test_id)} aria-label="Delete" />

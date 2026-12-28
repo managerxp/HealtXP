@@ -3,6 +3,7 @@ import {
   Box,
   Button,
   Flex,
+  Input,
   Modal,
   ModalBody,
   ModalCloseButton,
@@ -26,6 +27,7 @@ import VisitWorkspace from "../OPD/VisitWorkspace";
 import PendingCheckInsTab from "./Pending";
 import CheckedInPatientsTab from "./CheckedInPatientsTab";
 import CheckInModal from "./CheckInModal";
+import { patientAPI } from "../../utils/api";
 import OPDReceipt from "./Receipt";
 import { useAuth } from "../../context/AuthContext";
 import { autoPrintReceipt } from "../../utils/printing";
@@ -40,7 +42,7 @@ const PatientCheckInPage = () => {
   const [departments, setDepartments] = useState([]);
   const [doctors, setDoctors] = useState([]);
   const [consultationPrices, setConsultationPrices] = useState({});
-  const [, setLoading] = useState(true);
+  const [loading, setLoading] = useState(true);
   const [checkInLoading, setCheckInLoading] = useState(true);
   const [selectedPatient, setSelectedPatient] = useState(null);
   const [checkInNotes, setCheckInNotes] = useState("");
@@ -50,6 +52,9 @@ const PatientCheckInPage = () => {
   const [activeVisits, setActiveVisits] = useState([]);
   const [activeVisitsLoading, setActiveVisitsLoading] = useState(false);
   const [opFlowConfig, setOpFlowConfig] = useState(null);
+  const [registrationFee, setRegistrationFee] = useState(0);
+  const [feeSetting, setFeeSetting] = useState("");
+  const [savingFee, setSavingFee] = useState(false);
   const [opFlowLoading, setOpFlowLoading] = useState(false);
   const [savingFlowTarget, setSavingFlowTarget] = useState(null);
 
@@ -61,6 +66,16 @@ const PatientCheckInPage = () => {
   } = useDisclosure();
   const toast = useToast();
   const hospital_id = user ? user.hospital_id : null;
+
+  // first-visit fee for the patient being checked in (0 when they have visited this clinic before)
+  useEffect(() => {
+    setRegistrationFee(0);
+    if (!isOpen || !(selectedPatient?.patient_id || selectedPatient?.is_new) || !hospital_id) return;
+    fetch(BaseURL + "/checkins/fees/" + (selectedPatient.patient_id || 0) + "?hospital_id=" + hospital_id)
+      .then((r) => r.json())
+      .then((d) => setRegistrationFee(Number(d.registration_fee) || 0))
+      .catch(() => {});
+  }, [isOpen, selectedPatient?.patient_id, selectedPatient?.is_new, hospital_id]);
 
   var fetchOpFlowConfig = useCallback(async function () {
     if (!hospital_id) return;
@@ -266,10 +281,10 @@ const PatientCheckInPage = () => {
       payment_mode: 'N/A',
       invoice_number: 'N/A',
       qr_code_value: visit.qr_code_value || visit.visit_id,
-      hospital_name: (user && user.hospital_name) || 'VGi Hospital',
-      hospital_address: (user && user.hospital_address) || '123, Main Road, City - 600001',
+      hospital_name: (user && user.hospital_name) || '',
+      hospital_address: (user && user.hospital_address) || '',
       hospital_phone: (user && user.hospital_phone) || '',
-      hospital_email: (user && user.hospital_email) || 'info@vghospital.com',
+      hospital_email: (user && user.hospital_email) || '',
       seq_number: visit.seq_number || null,
       flow_mode: visit.flow_mode || null,
       queue_stage: visit.queue_stage || null,
@@ -316,6 +331,15 @@ const PatientCheckInPage = () => {
     setCheckInNotes("");
     onOpen();
   };
+
+  // Coming from registration (?patient=ID): open that patient's check-in once the list has loaded.
+  useEffect(function () {
+    var params = new URLSearchParams(window.location.search);
+    var wanted = patients.find(function (p) { return String(p.patient_id) === params.get("patient"); });
+    if (loading || !wanted) return;
+    window.history.replaceState(null, "", window.location.pathname);
+    handleCheckIn(wanted);
+  }, [loading, patients]);
 
   var handleUpdateHospitalFlow = async function (mode) {
     if (!hospital_id) return;
@@ -398,11 +422,23 @@ const PatientCheckInPage = () => {
   };
 
   var handleCheckInSubmit = async function (checkInData) {
+    var patient = selectedPatient;
+    var justRegistered = false;
     try {
       setCheckingIn(true);
 
       if (!hospital_id) {
         throw new Error("Hospital ID is required");
+      }
+
+      if (checkInData.newPatient) {
+        var form = new FormData();
+        form.append("hospital_id", hospital_id);
+        Object.entries(checkInData.newPatient).forEach(function (kv) { if (kv[1] !== "") form.append(kv[0], kv[1]); });
+        var saved = await patientAPI.createPatient(form).catch(function (e) { throw new Error(e.response?.data?.message || "Could not register the patient"); });
+        patient = saved.data.data;
+        checkInData = Object.assign({}, checkInData, { patient_id: patient.patient_id });
+        justRegistered = true;
       }
 
       var selectedDoctor = doctors.find(function (doc) {
@@ -418,6 +454,10 @@ const PatientCheckInPage = () => {
         : "Unknown Doctor";
 
       var invoice_items = [];
+      var regFee = Number(checkInData.registration_fee) || 0;
+      if (regFee > 0) {
+        invoice_items.push({ service_name: "First-visit (registration) fee", quantity: 1, unit_price: regFee });
+      }
       if (checkInData.consultation_price && checkInData.service_id) {
         invoice_items.push({
           service_id: checkInData.service_id,
@@ -434,7 +474,7 @@ const PatientCheckInPage = () => {
         department_name: checkInData.department_name || (selectedDoctor && selectedDoctor.department) || null,
         employee_id: checkInData.employee_id || null,
         notes: checkInData.notes || "",
-        total_amount: checkInData.consultation_price || 0,
+        total_amount: (checkInData.consultation_price || 0) + regFee,
         is_paid: !!checkInData.payment_mode,
         payment_mode: checkInData.payment_mode || null,
         payments: checkInData.payments,
@@ -463,7 +503,7 @@ const PatientCheckInPage = () => {
           var referralPayload = Object.assign(
             {
               hospital_id: hospital_id,
-              patient_id: selectedPatient.patient_id,
+              patient_id: patient.patient_id,
               is_same_hospital: false,
             },
             checkInData.referralData
@@ -483,7 +523,7 @@ const PatientCheckInPage = () => {
             var referral = internalReferrals[i];
             var intRefPayload = {
               hospital_id: hospital_id,
-              patient_id: selectedPatient.patient_id,
+              patient_id: patient.patient_id,
               is_same_hospital: true,
               referring_physician_name: referral.doctor_name,
               preferred_department: referral.department,
@@ -524,26 +564,28 @@ const PatientCheckInPage = () => {
 
       var receiptInfo = {
         patient_name:
-          selectedPatient.first_name + " " + selectedPatient.last_name,
-        age: selectedPatient.age || "N/A",
-        gender: selectedPatient.gender || "N/A",
-        umr_no: selectedPatient.umr_no || "N/A",
+          patient.first_name + " " + patient.last_name,
+        age: patient.age || "N/A",
+        gender: patient.gender || "N/A",
+        umr_no: patient.umr_no || "N/A",
         visit_id: visitId,
         visit_date: new Date(),
         doctor_name: resolvedDoctorName,
         department: checkInData.department_name || (selectedDoctor && selectedDoctor.department) || "General",
         chief_complaint: checkInData.chief_complaint,
-        total_amount: checkInData.consultation_price || 0,
+        total_amount: (checkInData.consultation_price || 0) + regFee,
+        charges: invoice_items.map(function (i) { return { label: i.service_name, amount: i.unit_price * i.quantity }; }),
+        payment_reference: checkInData.payment_reference || (checkInData.payments || []).map(function (p) { return p.reference; }).filter(Boolean).join(", "),
         payment_mode: checkInData.payments ? checkInData.payments.map(function (p) { return p.mode; }).join(" + ") : (checkInData.payment_mode || "cash"),
         invoice_number: resData.invoice?.number || resData.invoice_number || "N/A",
         qr_code_value: qrCodeVal,
-        hospital_name: (user && user.hospital_name) || "VGi Hospital",
+        hospital_name: (user && user.hospital_name) || "",
         hospital_address:
-          (user && user.hospital_address) || "123, Main Road, City - 600001",
+          (user && user.hospital_address) || "",
         hospital_phone:
           (user && user.hospital_phone) || "",
         hospital_email:
-          (user && user.hospital_email) || "info@vghospital.com",
+          (user && user.hospital_email) || "",
         seq_number: formattedSeqNumber,
         flow_mode: flowMode,
         queue_stage: queueStage,
@@ -567,9 +609,9 @@ const PatientCheckInPage = () => {
         title: "Check-in Successful",
         description:
           "Patient " +
-          selectedPatient.first_name +
+          patient.first_name +
           " " +
-          selectedPatient.last_name +
+          patient.last_name +
           " checked in" +
           (queueLabel ? " (" + queueLabel + ")" : ""),
         status: "success",
@@ -584,15 +626,32 @@ const PatientCheckInPage = () => {
       onClose();
     } catch (error) {
       console.error("Error during check-in:", error);
+      // The patient is saved already: carry on with them, so a second try does not register them twice.
+      if (justRegistered) setSelectedPatient(patient);
       toast({
         title: "Error",
-        description: error.message || "Failed to complete check-in",
+        description: (justRegistered ? "The patient is registered, but check-in failed. " : "") + (error.message || "Failed to complete check-in"),
         status: "error",
         duration: 3000,
         isClosable: true,
       });
     } finally {
       setCheckingIn(false);
+    }
+  };
+
+  var saveRegistrationFee = async function () {
+    setSavingFee(true);
+    try {
+      var form = new FormData();
+      form.append("registration_fee", feeSetting === "" ? "0" : feeSetting);
+      var res = await fetch(BaseURL + "/hospital-info/" + hospital_id, { method: "PUT", body: form });
+      if (!res.ok) throw new Error((await res.json().catch(function () { return {}; })).message || "Could not save");
+      toast({ title: "Registration fee saved", status: "success", duration: 3000, isClosable: true });
+    } catch (e) {
+      toast({ title: e.message, status: "error", duration: 4000, isClosable: true });
+    } finally {
+      setSavingFee(false);
     }
   };
 
@@ -627,6 +686,9 @@ const PatientCheckInPage = () => {
 
         {/* Inline stats + OP Flow Settings */}
         <Flex gap="12px" align="center" flexWrap="wrap">
+          <Button as="a" href="/counter-qr" size="sm" h="34px" px="14px" borderRadius="999px" bg="#FFFFFF" border="1px solid #E5E5E5" color="#161616" fontSize="13px" fontWeight="600" _hover={{ bg: "#F5F5F7", borderColor: "#111111" }}>
+            Counter QR
+          </Button>
           <Button
             size="sm"
             h="34px"
@@ -641,10 +703,14 @@ const PatientCheckInPage = () => {
             _hover={{ bg: "#F5F5F7", borderColor: "#111111" }}
             onClick={function () {
               fetchOpFlowConfig();
+              fetch(BaseURL + "/checkins/registration-fee?hospital_id=" + hospital_id).then(function (r) { return r.json(); }).then(function (d) { setFeeSetting(String(d.registration_fee ?? 0)); }).catch(function () {});
               onFlowOpen();
             }}
           >
             OP Flow: {opFlowConfig && opFlowConfig.default_op_flow_mode === "direct_to_doctor" ? "Direct to Doctor" : "Nurse -> Doctor"}
+          </Button>
+          <Button size="sm" h="32px" px="14px" borderRadius="999px" bg="#111111" color="#fff" fontSize="13px" fontWeight="600" _hover={{ bg: "#2b2b2b" }} onClick={function () { handleCheckIn({ is_new: true }); }}>
+            New patient
           </Button>
           <Flex
             align="center"
@@ -782,6 +848,7 @@ const PatientCheckInPage = () => {
             <TabPanel p={0}>
               <PendingCheckInsTab
                 pendingCheckIns={pendingCheckIns}
+                loading={loading}
                 onCheckIn={handleCheckIn}
                 activeVisits={activeVisits}
               />
@@ -814,6 +881,7 @@ const PatientCheckInPage = () => {
         setCheckInNotes={setCheckInNotes}
         consultationPrices={consultationPrices}
         opFlowConfig={opFlowConfig}
+        registrationFee={registrationFee}
       />
 
       {/* Hospital & Per-Doctor OP Flow Configuration Modal */}
@@ -830,6 +898,15 @@ const PatientCheckInPage = () => {
           </ModalHeader>
           <ModalCloseButton top="16px" right="16px" borderRadius="full" />
           <ModalBody py="20px">
+            <Box mb="18px" pb="16px" borderBottom="1px solid #EFEFEF">
+              <Text fontSize="14px" fontWeight="700" color="#161616">First-visit (registration) fee</Text>
+              <Text fontSize="13px" color="var(--hx-muted)" mb="8px">Added to the bill only the first time a patient visits. Leave 0 for no fee.</Text>
+              <Flex gap="8px" align="center">
+                <Text fontSize="14px">₹</Text>
+                <Input type="number" min="0" w="140px" aria-label="Registration fee" value={feeSetting} onChange={function (e) { setFeeSetting(e.target.value); }} />
+                <Button size="sm" isLoading={savingFee} onClick={saveRegistrationFee}>Save fee</Button>
+              </Flex>
+            </Box>
             {opFlowLoading && !opFlowConfig ? (
               <Flex py="40px" justify="center" align="center" gap="10px">
                 <Spinner size="sm" color="#111111" />

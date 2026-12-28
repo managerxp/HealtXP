@@ -2,22 +2,21 @@
 import pool from "../config/database.js";
 import { sendTemplateText, whatsappReady } from "./whatsappService.js";
 
-export const notifyReportReady = async (caseSheetId, hospitalId) => {
+export const notifyReportReady = async (patientId, hospitalId) => {
   try {
-    const template = process.env.WHATSAPP_REPORT_TEMPLATE;
-    if (!template || !whatsappReady() || !process.env.PORTAL_URL) return;
+    // body: first name, hospital; a "View report" button opens the hospital's patient sign-in (like the prescription note)
+    const template = process.env.WHATSAPP_REPORT_TEMPLATE || "healthxp_report_ready_v1";
+    if (!whatsappReady()) return;
     const { rows } = await pool.query(
       `SELECT p.first_name, c.phone_number, h.hospital_name
-         FROM casesheets cs
-         JOIN patients p ON p.patient_id = cs.patient_id
+         FROM patients p
          JOIN communication c ON c.contact_id = p.contact_id AND c.whatsapp_opt_in
-         JOIN hospital_info h ON h.hospital_id = cs.hospital_id
-        WHERE cs.casesheet_id = $1 AND cs.hospital_id = $2`,
-      [caseSheetId, hospitalId],
+         JOIN hospital_info h ON h.hospital_id = p.hospital_id
+        WHERE p.patient_id = $1 AND p.hospital_id = $2`,
+      [patientId, hospitalId],
     );
     if (!rows[0]?.phone_number) return;
-    const link = `${process.env.PORTAL_URL.replace(/\/$/, "")}/patient-login?h=${hospitalId}`;
-    await sendTemplateText({ to: rows[0].phone_number, template, params: [rows[0].first_name, rows[0].hospital_name, link] });
+    await sendTemplateText({ to: rows[0].phone_number, template, params: [rows[0].first_name, rows[0].hospital_name], buttons: [String(hospitalId)], hospitalId });
   } catch (e) {
     console.error("Report WhatsApp not sent:", e.response?.data || e.message);
   }

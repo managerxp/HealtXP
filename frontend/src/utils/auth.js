@@ -1,10 +1,11 @@
 import { api } from './api';
 
-export const login = async (email, password, hospital_id) => {
+export const login = async (email, password, hospital_id, code) => {
   const response = await api.post('/auth/login', {
     email,
     password,
-    hospital_id
+    hospital_id,
+    ...(code ? { code } : {})
   });
   return response.data;
 };

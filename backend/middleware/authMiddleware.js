@@ -43,11 +43,17 @@ export const optionalAuthenticateToken = (req, res, next) => {
 const PUBLIC_ENDPOINTS = [
   ['*', /^\/auth\/(?!(select|switch)-profile)/],
   ['GET', /^\/health\/?$/],
+  ['GET', /^\/address-search\/?$/],   // sign-up form address suggestions
   ['GET', /^\/country-currencies(\/active)?\/?$/],   // sign-up form
   ['POST', /^\/hospital-info\/?$/],                  // hospital sign-up
   ['POST', /^\/patients\/public-register\/?$/],      // patient self-registration
   ['GET', /^\/feedback\/(?!report\/?$)[^/]+\/?$/],   // feedback link sent to a patient
   ['POST', /^\/feedback\/submit\/?$/],
+  ['GET', /^\/public-clinic\/\d+(\/slots)?\/?$/],   // a clinic's booking page, only when it switched booking on
+  ['GET', /^\/public-plans\/?$/],                    // the website's prices
+  ['GET', /^\/public-queue\/[^/]+\/?$/],    // token QR on the slip
+  ['GET', /^\/public-waiting\/\d+\/?$/],   // waiting-room TV: token numbers only
+  ['POST', /^\/public-queue\/lookup\/?$/],   // token QR at the counter
   ['POST', /^\/automation\/run\/[a-z0-9_]+\/?$/],  // n8n; the route checks AUTOMATION_KEY itself
 ];
 

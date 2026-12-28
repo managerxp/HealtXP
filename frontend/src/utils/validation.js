@@ -6,8 +6,9 @@ export const validateBasicInfo = (formData) => {
     newErrors.FirstName = "First name is required";
   if (!formData.LastName.trim()) newErrors.LastName = "Last name is required";
   if (!formData.Gender) newErrors.Gender = "Select a gender";
-  if (!formData.DateOfBirth)
-    newErrors.DateOfBirth = "Date Of Birth is required";
+  const age = String(formData.Age ?? "").trim();
+  if (!formData.DateOfBirth && !(age !== "" && Number(age) >= 0 && Number(age) <= 120))
+    newErrors.DateOfBirth = "Type the date of birth, or the age";
   // if (!formData.consult_doctor_id)
   //   newErrors.consult_doctor_id = "Consulting doctor is required";
 
@@ -25,7 +26,8 @@ export const validateContactInfo = (formData) => {
   else if (!validPhone(formData.PhoneNumber)) e.PhoneNumber = "Enter a valid mobile number (10 digits)";
   if (!formData.PrivacyConsent) e.PrivacyConsent = "The patient must agree to the privacy notice to register";
   const dob = formData.DateOfBirth ? new Date(formData.DateOfBirth) : null;
-  if (dob && !isNaN(dob) && (Date.now() - dob.getTime()) / 31557600000 < 18) {
+  const years = dob && !isNaN(dob) ? (Date.now() - dob.getTime()) / 31557600000 : String(formData.Age ?? "").trim() === "" ? NaN : Number(formData.Age);
+  if (years < 18) {
     if (!formData.GuardianName?.trim()) e.GuardianName = "A guardian is required for a patient under 18";
     if (!formData.GuardianContactNo?.trim()) e.GuardianContactNo = "Guardian phone is required for a patient under 18";
   }
@@ -36,16 +38,11 @@ export const validateContactInfo = (formData) => {
   return e;
 };
 
+// the address is not needed to register; only a PIN code that is typed is checked
 export const validateAddressInfo = (formData) => {
   if (inherited(formData)) return {};
-  const e = {};
-  if (!formData.AddressLine1.trim()) e.AddressLine1 = "Address is required";
-  if (!formData.City.trim()) e.City = "City is required";
-  if (!formData.State.trim()) e.State = "State is required";
-  if (!formData.Country.trim()) e.Country = "Country is required";
-  if (!formData.PostalCode.trim()) e.PostalCode = "Postal code is required";
-  else if (!/^\d{5,6}$/.test(formData.PostalCode.trim())) e.PostalCode = "Enter a valid 5 or 6-digit postal code";
-  return e;
+  const pin = String(formData.PostalCode ?? "").trim();
+  return pin && !/^\d{5,6}$/.test(pin) ? { PostalCode: "Enter a valid 5 or 6-digit postal code" } : {};
 };
 
 // nothing here is needed to register a patient: government, ABHA and insurance IDs can be added later

@@ -10,14 +10,14 @@ import { runAutopilotJob } from "./autopilot.js";
 const job = "refill_reminder";
 
 export const sendRefillReminders = async (send = sendTemplateText, now = new Date()) => {
-  const template = process.env.WHATSAPP_REFILL_TEMPLATE;
+  const template = process.env.WHATSAPP_REFILL_TEMPLATE || "healthxp_refill_reminder_v2";
   if (!template || !whatsappReady()) return;
   try {
     // only patients who said yes to WhatsApp at registration
     const { rows } = await pool.query(
       `SELECT p.patient_id AS id, p.hospital_id, p.first_name, c.phone_number, h.hospital_name, x.ends
          FROM (SELECT pr.hospital_id, pr.umr_no, pr.prescription_date,
-                      pr.prescription_date::date + (SELECT MAX(CASE WHEN m->>'no_of_days' ~ '^\\d{1,3}$' THEN (m->>'no_of_days')::int END)
+                      pr.prescription_date::date + (SELECT MAX(CASE WHEN COALESCE(m->>'no_of_days', m->>'duration') ~ '^\\d{1,3}$' THEN COALESCE(m->>'no_of_days', m->>'duration')::int END)
                                                       FROM jsonb_array_elements(CASE WHEN jsonb_typeof(pr.medicine) = 'array' THEN pr.medicine ELSE '[]'::jsonb END) m) AS ends
                  FROM prescriptions pr) x
          JOIN patients p ON p.hospital_id = x.hospital_id AND p.umr_no = x.umr_no
@@ -32,7 +32,7 @@ export const sendRefillReminders = async (send = sendTemplateText, now = new Dat
     await runAutopilotJob(job, rows.map((r) => ({ ...r, entity: "patient" })), async (r) => {
       try {
         const date = new Date(r.ends).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
-        await send({ to: r.phone_number, template, params: [r.first_name, r.hospital_name, date] });
+        await send({ to: r.phone_number, template, params: [r.first_name, r.hospital_name, date], hospitalId: r.hospital_id });
         return "sent";
       } catch (e) {
         console.error("Refill reminder WhatsApp not sent:", e.response?.data || e.message);

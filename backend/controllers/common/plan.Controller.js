@@ -1,5 +1,12 @@
 import pool from "../../config/database.js";
-import { seedFreeTrialPlanIfEmpty } from "../../utils/plansSeed.js";
+import { seedFreeTrialPlanIfEmpty, seedDoctorPlans } from "../../utils/plansSeed.js";
+import { FEATURE_KEYS, excludedFor, hiddenPages } from "../../utils/features.js";
+import { quote, activeDoctors, seatPlan } from "../../utils/seats.js";
+import { billingId, coveredBranches, quoteBranches, BRANCH_PRICES } from "../../utils/branches.js";
+import { tenant } from "../../config/tenant.js";
+import { creditState } from "../../utils/credits.js";
+import { platformPay, paymentInfo } from "../../routes/planPay.js";
+import { isSuperAdmin } from "../../middleware/authz.js";
 import {
   sendPlanActivatedEmail,
   sendPlanExpiringEmail,
@@ -144,8 +151,9 @@ export const getHospitalSubscriptionState = async (db, hospitalId) => {
     };
   }
 
+  const planOf = await billingId(hospitalId);
   const [subRes, hospRes, trialRes] = await Promise.all([
-    db.query(
+    tenant.exit(() => pool.query(
       `SELECT
          hs.*,
          p.plan_code,
@@ -160,8 +168,8 @@ export const getHospitalSubscriptionState = async (db, hospitalId) => {
          AND hs.ends_at > CURRENT_TIMESTAMP
        ORDER BY hs.ends_at DESC, hs.subscription_id DESC
        LIMIT 1`,
-      [hospitalId]
-    ),
+      [planOf]
+    )),
     db.query(
       `SELECT COALESCE(has_used_free_trial, FALSE) AS has_used_free_trial
        FROM hospital_info
@@ -221,6 +229,7 @@ export const getHospitalSubscriptionState = async (db, hospitalId) => {
   return {
     has_active_subscription: Boolean(activeSub),
     active_subscription: activeSub,
+    covered_by_main: planOf !== Number(hospitalId),
     days_remaining: activeSub ? activeSub.days_remaining : 0,
     is_expiring_soon: activeSub ? activeSub.is_expiring_soon : false,
     expiry_alert_message: activeSub ? activeSub.expiry_alert_message : null,
@@ -233,6 +242,7 @@ export const getHospitalSubscriptionState = async (db, hospitalId) => {
 export const getAllPlans = async (req, res) => {
   try {
     await seedFreeTrialPlanIfEmpty(pool);
+    await seedDoctorPlans(pool);
 
     const result = await pool.query(`
       SELECT
@@ -265,6 +275,7 @@ export const getAllPlans = async (req, res) => {
 export const getActivePlans = async (req, res) => {
   try {
     await seedFreeTrialPlanIfEmpty(pool);
+    await seedDoctorPlans(pool);
 
     const hospId = req.query.hospital_id ? parseInt(req.query.hospital_id, 10) : null;
 
@@ -372,7 +383,7 @@ export const createPlan = async (req, res) => {
     return res.status(201).json({
       success: true,
       message: "Plan created successfully",
-      data: result.rows[0],
+      data: (await saveLimits(result.rows[0].plan_id, req.body)) || result.rows[0],
     });
   } catch (error) {
     console.error("Error creating plan:", error);
@@ -387,6 +398,29 @@ export const createPlan = async (req, res) => {
       message: "Failed to create plan",
       error: error.message,
     });
+  }
+};
+
+// what a plan allows: only the fields that were sent are changed
+async function saveLimits(planId, body) {
+  const set = [], values = [planId];
+  const put = (column, value, cast = "") => { values.push(value); set.push(`${column} = $${values.length}${cast}`); };
+  const whole = (v) => (Number.isInteger(Number(v)) && Number(v) > 0 ? Number(v) : null);
+  if (Array.isArray(body.excluded_features)) put("excluded_features", JSON.stringify(body.excluded_features.filter((k) => FEATURE_KEYS.includes(k))), "::jsonb");
+  if (body.max_departments !== undefined) put("max_departments", whole(body.max_departments));
+  if (body.included_doctors !== undefined) put("included_doctors", whole(body.included_doctors));
+  if (["clinic", "hospital", ""].includes(body.facility)) put("facility", body.facility || null);
+  if (!set.length) return null;
+  return (await pool.query(`UPDATE plans SET ${set.join(", ")} WHERE plan_id = $1 RETURNING *`, values)).rows[0];
+}
+
+export const getMyFeatures = async (req, res) => {
+  try {
+    const excluded = req.user?.hospital_id ? await excludedFor(req.user.hospital_id) : [];
+    res.json({ success: true, excluded, hiddenPages: hiddenPages(excluded) });
+  } catch (error) {
+    console.error("Error reading plan features:", error.message);
+    res.status(500).json({ success: false, message: "Failed to read the plan" });
   }
 };
 
@@ -449,7 +483,8 @@ export const updatePlan = async (req, res) => {
            max_users = $8,
            features = $9::jsonb,
            is_active = COALESCE($10, is_active),
-           updated_at = CURRENT_TIMESTAMP
+           updated_at = CURRENT_TIMESTAMP,
+           extra_doctor_price = COALESCE($12, extra_doctor_price)
        WHERE plan_id = $11
        RETURNING *`,
       [
@@ -464,6 +499,7 @@ export const updatePlan = async (req, res) => {
         JSON.stringify(parsedFeatures),
         typeof is_active === "boolean" ? is_active : null,
         plan_id,
+        Number(req.body.extra_doctor_price) > 0 ? Number(req.body.extra_doctor_price) : null,
       ]
     );
 
@@ -477,7 +513,7 @@ export const updatePlan = async (req, res) => {
     return res.status(200).json({
       success: true,
       message: "Plan updated successfully",
-      data: result.rows[0],
+      data: (await saveLimits(result.rows[0].plan_id, req.body)) || result.rows[0],
     });
   } catch (error) {
     console.error("Error updating plan:", error);
@@ -685,6 +721,38 @@ export const subscribeHospitalToPlan = async (req, res) => {
       }
     }
 
+    if (!plan.is_free_trial && (await billingId(hospId)) !== hospId && !isSuperAdmin(req.user)) {
+      await client.query("ROLLBACK");
+      return res.status(400).json({ success: false, message: "This branch is covered by your main clinic's plan. Change the plan from the main clinic." });
+    }
+
+    // what it costs for this number of doctors
+    if (plan.facility) {
+      const type = (await client.query("SELECT facility_type FROM hospital_info WHERE hospital_id = $1", [hospId])).rows[0]?.facility_type === "clinic" ? "clinic" : "hospital";
+      if (type !== plan.facility) {
+        await client.query("ROLLBACK");
+        return res.status(400).json({ success: false, message: `This plan is for a ${plan.facility}.` });
+      }
+    }
+    const active = (await client.query(
+      `SELECT * FROM hospital_subscriptions WHERE hospital_id = $1 AND status = 'active' AND ends_at > CURRENT_TIMESTAMP ORDER BY ends_at DESC LIMIT 1`, [hospId])).rows[0];
+    const q = quote(plan, req.body.seats ?? active?.doctor_seats ?? plan.included_doctors, await activeDoctors(client, hospId), active);
+    if (q.error) {
+      await client.query("ROLLBACK");
+      return res.status(400).json({ success: false, message: q.error });
+    }
+
+    // A clinic asks for a paid plan; it starts when paid online (routes/planPay.js) or when the super admin switches it on.
+    if ((seatPlan(plan) || (platformPay() && q.amount > 0)) && !isSuperAdmin(req.user)) {
+      await client.query("DELETE FROM hospital_subscriptions WHERE hospital_id = $1 AND status = 'requested'", [hospId]);
+      await client.query(
+        `INSERT INTO hospital_subscriptions (hospital_id, plan_id, plan_name, status, starts_at, ends_at, amount_paid, doctor_seats)
+         VALUES ($1,$2,$3,'requested',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP,$4,$5)`, [hospId, plan.plan_id, plan.plan_name, q.amount, q.seats]);
+      await client.query("COMMIT");
+      return res.status(202).json({ success: true, requested: true, message: platformPay() ? "Press Pay now to start it." : "Request sent. Your plan starts once payment is confirmed.", data: { amount: q.amount, seats: q.seats } });
+    }
+    await client.query("DELETE FROM hospital_subscriptions WHERE hospital_id = $1 AND status = 'requested'", [hospId]);
+
     // Deactivate/replace any previous active subscription so only one is active at a time
     await client.query(
       `UPDATE hospital_subscriptions
@@ -697,14 +765,15 @@ export const subscribeHospitalToPlan = async (req, res) => {
     const subInsert = await client.query(
       `INSERT INTO hospital_subscriptions (
         hospital_id, plan_id, plan_name, is_free_trial, status,
-        starts_at, ends_at, amount_paid, created_at, updated_at
+        starts_at, ends_at, amount_paid, created_at, updated_at, doctor_seats
       ) VALUES (
         $1, $2, $3, $4, 'active',
         CURRENT_TIMESTAMP,
-        CURRENT_TIMESTAMP + ($5 || ' days')::interval,
+        COALESCE($7::timestamp, CURRENT_TIMESTAMP) + ($5 || ' days')::interval,
         $6,
         CURRENT_TIMESTAMP,
-        CURRENT_TIMESTAMP
+        CURRENT_TIMESTAMP,
+        $8
       )
       RETURNING *`,
       [
@@ -712,8 +781,10 @@ export const subscribeHospitalToPlan = async (req, res) => {
         plan.plan_id,
         plan.plan_name,
         Boolean(plan.is_free_trial),
-        durationDays,
-        Boolean(plan.is_free_trial) ? 0 : plan.price || 0,
+        q.kind === "add" ? 0 : durationDays,
+        plan.is_free_trial ? 0 : q.amount,
+        q.kind === "new" ? null : active.ends_at,
+        q.seats,
       ]
     );
 
@@ -795,6 +866,7 @@ export const getAllSubscriptions = async (req, res) => {
       JOIN plans p ON p.plan_id = hs.plan_id
       ORDER BY hs.created_at DESC, hs.subscription_id DESC
     `);
+    for (const row of result.rows) if (row.doctor_seats != null) row.active_doctors = await activeDoctors(pool, row.hospital_id);
 
     return res.status(200).json({
       success: true,
@@ -808,5 +880,87 @@ export const getAllSubscriptions = async (req, res) => {
       message: "Failed to fetch subscriptions",
       error: error.message,
     });
+  }
+};
+
+// How many doctors the signed-in hospital has, what it pays for, and any request waiting.
+export const getSeats = async (req, res) => {
+  const id = req.user?.hospital_id || (req.user && isSuperAdmin(req.user) && Number(req.query.hospital_id));
+  if (!id) return res.status(400).json({ success: false, message: "Sign in as a hospital user" });
+  try {
+    const planOf = await billingId(id);
+    const rows = (await tenant.exit(async () => pool.query(
+      `SELECT plan_id, plan_name, status, ends_at, doctor_seats, amount_paid::float AS amount FROM hospital_subscriptions
+        WHERE hospital_id = $1 AND (status = 'requested' OR (status = 'active' AND ends_at > CURRENT_TIMESTAMP)) ORDER BY ends_at DESC`, [planOf]))).rows;
+    const facility = (await pool.query("SELECT facility_type FROM hospital_info WHERE hospital_id = $1", [id])).rows[0]?.facility_type === "clinic" ? "clinic" : "hospital";
+    res.json({ success: true, data: { facility, payment: await paymentInfo(id), credits: await creditState(id), branches: await branchState(id), doctors: await activeDoctors(pool, id), active: rows.find((r) => r.status === "active") || null, requested: rows.find((r) => r.status === "requested") || null } });
+  } catch (error) {
+    console.error("Error reading seats:", error);
+    res.status(500).json({ success: false, message: "Failed to read the plan" });
+  }
+};
+
+// extra branches: how many this clinic has, what is paid for, and any request waiting
+const branchRows = async (id) => (await tenant.exit(() => pool.query(
+  `SELECT addon_id, branches, status, amount::float AS amount, ends_at FROM branch_addons
+    WHERE hospital_id = $1 AND (status = 'requested' OR (status = 'active' AND ends_at > CURRENT_TIMESTAMP)) ORDER BY addon_id DESC`, [id]))).rows;
+
+async function branchState(id) {
+  const info = (await tenant.exit(() => pool.query(
+    `SELECT h.facility_type, h.parent_hospital_id, m.hospital_name AS main_name,
+        (SELECT COUNT(*)::int FROM hospital_info b WHERE b.parent_hospital_id = h.hospital_id) AS have
+       FROM hospital_info h LEFT JOIN hospital_info m ON m.hospital_id = h.parent_hospital_id WHERE h.hospital_id = $1`, [id]))).rows[0] || {};
+  const rows = await branchRows(id);
+  return {
+    is_branch: Boolean(info.parent_hospital_id), main_name: info.main_name || null, covered_by_main: (await billingId(id)) !== Number(id),
+    have: info.have || 0, covered: (await coveredBranches(id)).length,
+    prices: BRANCH_PRICES[info.facility_type === "clinic" ? "clinic" : "hospital"],
+    active: rows.find((r) => r.status === "active") || null, requested: rows.find((r) => r.status === "requested") || null,
+  };
+}
+
+// The main clinic asks for extra branches; the super admin switches them on once paid.
+export const setBranches = async (req, res) => {
+  const boss = isSuperAdmin(req.user);
+  const id = Number(boss ? req.body?.hospital_id : req.user?.hospital_id);
+  const roles = String(req.user?.role || "").toLowerCase().split(",").map((r) => r.trim());
+  if (!id || !(boss || roles.includes("admin"))) return res.status(403).json({ success: false, message: "Only an administrator can add branches" });
+  try {
+    await tenant.exit(async () => {
+      const h = (await pool.query(
+        `SELECT facility_type, parent_hospital_id, EXISTS (SELECT 1 FROM hospital_subscriptions s WHERE s.hospital_id = $1 AND s.status = 'active'
+            AND s.ends_at > CURRENT_TIMESTAMP AND COALESCE(s.is_free_trial, FALSE) = FALSE) AS paid FROM hospital_info WHERE hospital_id = $1`, [id])).rows[0];
+      if (!h) return res.status(404).json({ success: false, message: "Clinic not found" });
+      if (h.parent_hospital_id) return res.status(400).json({ success: false, message: "Branches are added from the main clinic." });
+      if (!h.paid) return res.status(400).json({ success: false, message: "Start a paid plan first, then add branches." });
+      const n = Number(req.body?.branches), active = (await branchRows(id)).find((r) => r.status === "active");
+      const q = quoteBranches(h.facility_type === "clinic" ? "clinic" : "hospital", n, active);
+      if (q.error) return res.status(400).json({ success: false, message: q.error });
+      await pool.query("DELETE FROM branch_addons WHERE hospital_id = $1 AND status = 'requested'", [id]);
+      if (boss) await pool.query("UPDATE branch_addons SET status = 'replaced', updated_at = CURRENT_TIMESTAMP WHERE hospital_id = $1 AND status = 'active'", [id]);
+      await pool.query(
+        `INSERT INTO branch_addons (hospital_id, branches, status, amount, ends_at)
+         VALUES ($1, $2, $3::varchar, $4, CASE WHEN $3::varchar = 'active' THEN COALESCE($5::timestamptz, CURRENT_TIMESTAMP) + $6 * INTERVAL '1 day' END)`,
+        // more branches end with the paid year; an early renewal is added after it, so no days are lost
+        [id, n, boss ? "active" : "requested", q.amount, q.kind === "new" ? null : active.ends_at, q.kind === "add" ? 0 : 365]);
+      res.status(boss ? 201 : 202).json({ success: true, message: boss ? "Branches switched on." : (platformPay() ? "Press Pay now to cover them." : "Request sent. The branches are covered once payment is confirmed."), data: { amount: q.amount, branches: n } });
+    });
+  } catch (error) {
+    console.error("Error adding branches:", error);
+    res.status(500).json({ success: false, message: "Failed to add branches" });
+  }
+};
+
+// Super Admin: requests for extra branches waiting for payment
+export const getBranchRequests = async (req, res) => {
+  if (!isSuperAdmin(req.user)) return res.status(403).json({ success: false, message: "Super admin only" });
+  try {
+    const { rows } = await pool.query(
+      `SELECT a.addon_id, a.hospital_id, h.hospital_name, a.branches, a.amount::float AS amount FROM branch_addons a
+         JOIN hospital_info h ON h.hospital_id = a.hospital_id WHERE a.status = 'requested' ORDER BY a.addon_id`);
+    res.json({ success: true, data: rows });
+  } catch (error) {
+    console.error("Error reading branch requests:", error);
+    res.status(500).json({ success: false, message: "Failed to read branch requests" });
   }
 };

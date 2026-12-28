@@ -1,11 +1,15 @@
 import { Menu, MenuButton, MenuItem, MenuList, useDisclosure } from "@chakra-ui/react";
-import { Building2, ChevronDown, CircleUserRound, LogOut } from "lucide-react";
+import { BookOpen, Building2, ChevronDown, CircleUserRound, DatabaseBackup, LogOut, ShieldCheck } from "lucide-react";
+import { Link } from "react-router-dom";
+import { API_ORIGIN } from "../../../utils/apiOrigin";
 import { useAuth } from "../../../context/AuthContext";
 import MyClinics from "../MyClinics";
 
 export default function WorkspaceAccountMenu({ compact = false }) {
   const { user, logout } = useAuth();
   const clinics = useDisclosure();
+  const roles = String(user?.role || "").toLowerCase().split(",").map((r) => r.trim());
+  const isHospitalAdmin = !roles.includes("super admin") && (user?.is_admin === true || roles.includes("admin"));
   const name = user?.name || user?.role || "Administrator";
   const initials = name
     .split(/\s+/)
@@ -43,6 +47,25 @@ export default function WorkspaceAccountMenu({ compact = false }) {
             My clinics
           </MenuItem>
         )}
+        {isHospitalAdmin && (
+          <MenuItem as={Link} to="/branch-overview" borderRadius="10px" icon={<Building2 size={16} />}>
+            Branch overview
+          </MenuItem>
+        )}
+        {!user?.hospital_id && (
+          <MenuItem as={Link} to="/backups" borderRadius="10px" icon={<DatabaseBackup size={16} />}>
+            Backups
+          </MenuItem>
+        )}
+        {/* hospital users find this under Settings; the platform owner has no Settings menu */}
+        {!user?.hospital_id && (
+          <MenuItem as={Link} to="/security" borderRadius="10px" icon={<ShieldCheck size={16} />}>
+            Two-step login
+          </MenuItem>
+        )}
+        <MenuItem as="a" href={`${API_ORIGIN}/uploads/manual/index.html`} target="_blank" rel="noopener" borderRadius="10px" icon={<BookOpen size={16} />}>
+          User manual
+        </MenuItem>
         <MenuItem borderRadius="10px" icon={<LogOut size={16} />} onClick={logout}>
           Sign out
         </MenuItem>

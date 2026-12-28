@@ -4,29 +4,57 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import pool from "../config/database.js";
+import { patientExport } from "../services/privacy.js";
+import { payMethods, canPayOnline } from "../utils/clinicPayments.js";
+import { flagResult } from "../utils/labFlags.js";
 
 const router = express.Router();
 const uploads = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../uploads");
 const safe = (fn) => (req, res, next) => fn(req, res).catch(next);
 const me = (req) => Number(req.user?.patientId ?? req.user?.id);
+// patients only: every query below matches the token's id against patient_id, which a staff id must never do
+router.use((req, res, next) => (req.user?.role === "patient" ? next() : res.status(403).json({ success: false, message: "Sign in as a patient" })));
 
 router.get("/reports", safe(async (req, res) => {
   const { rows } = await pool.query(
     `SELECT r.report_id, r.reported_at, io.test_type, (r.report_file_url IS NOT NULL) AS has_file
        FROM lab_test_reports r
-       JOIN casesheets cs ON cs.casesheet_id = r.case_sheet_id
+       LEFT JOIN casesheets cs ON cs.casesheet_id = r.case_sheet_id
        LEFT JOIN investigation_orders io ON io.order_id = r.order_id
-      WHERE cs.patient_id = $1 AND r.hospital_id = $2
+      WHERE COALESCE(io.patient_id, cs.patient_id) = $1 AND r.hospital_id = $2
       ORDER BY r.reported_at DESC`,
     [me(req), req.user.hospital_id],
   );
   res.json({ success: true, reports: rows });
 }));
 
+// the numbers behind the 3D body report: the newest value of each measurement, only from orders whose report has been released.
+// ponytail: numbers only. Yes/no and written results (infection tests included) stay in the PDF, for a doctor to explain.
+router.get("/results", safe(async (req, res) => {
+  const { rows } = await pool.query(
+    `SELECT t.test_name, e.result_data, e.ranges_data, e.result_entry_date
+       FROM lab_test_result_entry e JOIN master_lab_tests t ON t.test_id = e.test_id
+      WHERE e.patient_id = $1 AND e.hospital_id = $2
+        AND EXISTS (SELECT 1 FROM lab_test_reports r WHERE r.order_id = e.test_order_id AND r.hospital_id = e.hospital_id)
+      ORDER BY e.result_entry_date DESC LIMIT 200`,
+    [me(req), req.user.hospital_id],
+  );
+  const latest = new Map();
+  for (const row of rows) for (const p of flagResult(row.result_data, row.ranges_data, new Map()).params) {
+    const key = `${row.test_name}|${p.name}`;
+    if (p.status === "text" || latest.has(key)) continue;
+    const range = row.ranges_data?.[p.name];
+    latest.set(key, { test: row.test_name, name: p.name, value: p.value, unit: p.unit, status: p.status, min: range?.min ?? "", max: range?.max ?? "", at: row.result_entry_date });
+  }
+  res.json({ success: true, results: [...latest.values()] });
+}));
+
 router.get("/appointments", safe(async (req, res) => {
   const { rows } = await pool.query(
-    `SELECT a.appointment_id, a.booking_number, a.appointment_date, a.status, s.slot_start_time AS start_time, s.slot_end_time AS end_time,
-            CONCAT(e.first_name, ' ', e.last_name) AS doctor
+    `SELECT a.appointment_id, a.booking_number, a.appointment_date, a.status, a.emp_id, a.doctor_queue_no AS token, a.appointment_date >= CURRENT_DATE AS upcoming, s.slot_start_time AS start_time, s.slot_end_time AS end_time,
+            CONCAT(e.first_name, ' ', e.last_name) AS doctor,
+            (SELECT price::float FROM consultation_master c WHERE c.emp_id = a.emp_id AND c.hospital_id = a.hospital_id AND c.is_active IS NOT FALSE ORDER BY c.consultation_id DESC LIMIT 1) AS fee,
+            (SELECT CASE WHEN o.status = 'refunded' THEN 'refunded' WHEN o.status = 'claimed' THEN 'checking' ELSE 'paid' END FROM online_payments o WHERE o.appointment_id = a.appointment_id AND o.status NOT IN ('created', 'ordered') ORDER BY o.online_payment_id DESC LIMIT 1) AS payment
        FROM appointments a
        JOIN employees e ON e.employee_id = a.emp_id
        LEFT JOIN doctor_slots s ON s.slot_id = a.slot_id
@@ -34,7 +62,7 @@ router.get("/appointments", safe(async (req, res) => {
       ORDER BY a.appointment_date DESC LIMIT 50`,
     [me(req), req.user.hospital_id],
   );
-  res.json({ success: true, appointments: rows });
+  res.json({ success: true, appointments: rows, online_payment: canPayOnline(await payMethods(req.user.hospital_id)) });
 }));
 
 // the patient's own prescriptions from clinic visits: the medicines and the doctor's advice. No staff ids.
@@ -49,6 +77,20 @@ router.get("/prescriptions", safe(async (req, res) => {
     [me(req), req.user.hospital_id],
   );
   res.json({ success: true, prescriptions: rows });
+}));
+
+// the patient's own readings (blood pressure, pulse and so on) from clinic visits and hospital stays. No staff names or notes.
+router.get("/vitals", safe(async (req, res) => {
+  const { rows } = await pool.query(
+    `SELECT * FROM (
+       SELECT created_at AS taken_at, blood_pressure_systolic AS sys, blood_pressure_diastolic AS dia, heart_rate AS pulse, spo2::float AS spo2, temperature::float AS temperature, weight::float AS weight, NULL::float AS glucose
+         FROM opd_vitals WHERE patient_id = $1 AND hospital_id = $2
+       UNION ALL
+       SELECT recorded_at, blood_pressure_systolic, blood_pressure_diastolic, pulse_rate, spo2::float, temperature::float, weight_kg::float, blood_glucose::float
+         FROM ipd_vitals WHERE patient_id = $1 AND hospital_id = $2) v ORDER BY taken_at DESC LIMIT 100`,
+    [me(req), req.user.hospital_id],
+  );
+  res.json({ success: true, data: rows });
 }));
 
 // the patient's own discharge summaries: what happened, the medicines and the advice. No staff names or internal ids.
@@ -67,8 +109,9 @@ router.get("/discharge-summaries", safe(async (req, res) => {
 router.get("/reports/:id/file", safe(async (req, res) => {
   const { rows } = await pool.query(
     `SELECT r.report_file_url FROM lab_test_reports r
-       JOIN casesheets cs ON cs.casesheet_id = r.case_sheet_id
-      WHERE r.report_id = $1 AND cs.patient_id = $2 AND r.hospital_id = $3`,
+       LEFT JOIN casesheets cs ON cs.casesheet_id = r.case_sheet_id
+       LEFT JOIN investigation_orders io ON io.order_id = r.order_id
+      WHERE r.report_id = $1 AND COALESCE(io.patient_id, cs.patient_id) = $2 AND r.hospital_id = $3`,
     [parseInt(req.params.id) || 0, me(req), req.user.hospital_id],
   );
   const file = rows[0]?.report_file_url && path.resolve(uploads, "..", rows[0].report_file_url.replace(/^\/+/, ""));
@@ -80,21 +123,8 @@ router.get("/reports/:id/file", safe(async (req, res) => {
 
 // everything we hold about the signed-in patient, as one download (DPDP right of access)
 router.get("/my-data", safe(async (req, res) => {
-  const q = (sql) => pool.query(sql, [me(req), req.user.hospital_id]).then((r) => r.rows);
-  const profile = await q(`SELECT p.*, a.address_line1, a.address_line2, a.landmark, a.city, a.district, a.state, a.postal_code, a.country,
-      c.phone_number, c.email_id, c.emergency_contact_name, c.emergency_contact_no, c.guardian_name, c.guardian_contact_no, c.whatsapp_opt_in
-    FROM patients p LEFT JOIN address a ON a.address_id = p.address_id LEFT JOIN communication c ON c.contact_id = p.contact_id
-    WHERE p.patient_id = $1 AND p.hospital_id = $2`);
-  const [visits, appointments, reports, consents, requests] = await Promise.all([
-    q("SELECT visit_id, visit_date, visit_type, cheif_complaint FROM opd_visits WHERE patient_id = $1 AND hospital_id = $2 ORDER BY visit_date DESC"),
-    q("SELECT appointment_id, appointment_date, status FROM appointments WHERE patient_id = $1 AND hospital_id = $2 ORDER BY appointment_date DESC"),
-    q("SELECT r.report_id, r.reported_at FROM lab_test_reports r JOIN casesheets cs ON cs.casesheet_id = r.case_sheet_id WHERE cs.patient_id = $1 AND r.hospital_id = $2"),
-    q("SELECT purpose, granted, notice_version, given_by, created_at FROM consent_records WHERE patient_id = $1 AND hospital_id = $2 ORDER BY created_at"),
-    q("SELECT request_type, status, created_at FROM data_requests WHERE patient_id = $1 AND hospital_id = $2 ORDER BY created_at DESC"),
-  ]);
-  const { password, ...person } = profile[0] || {};
   res.setHeader("Content-Disposition", 'attachment; filename="my-health-data.json"');
-  res.json({ exported_at: new Date().toISOString(), profile: person, opd_visits: visits, appointments, lab_reports: reports, consents, requests });
+  res.json(await patientExport(me(req), req.user.hospital_id));
 }));
 
 router.get("/requests", safe(async (req, res) => {

@@ -620,9 +620,10 @@ export const getVisitsByPreferredEmployee = async (req, res) => {
     ]);
 
     // Check if any visits found
+    // an empty day is a normal answer, not an error
     if (result.rows.length === 0) {
-      return res.status(404).json({
-        success: false,
+      return res.json({
+        success: true,
         message: 'No visits found for this employee today or with follow-ups today',
         data: []
       });

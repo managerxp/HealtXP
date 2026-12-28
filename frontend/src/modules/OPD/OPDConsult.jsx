@@ -19,6 +19,9 @@ import {
 } from "react-icons/fa";
 import { useAuth } from "../../context/AuthContext";
 import ConsultationSlip from "./ConsultationSlip";
+import { PANELS, useSpecialtyContext } from "./SpecialtyPanels";
+import FormsPanel from "./FormsPanel";
+import { api } from "../../utils/api";
 
 const BaseUrl = import.meta.env.VITE_API_URL;
 
@@ -28,6 +31,9 @@ const OPDStartExaminationPage = () => {
   const hospitalId = user?.hospital_id;
   const navigate = useNavigate();
   const toast = useToast();
+  const specialty = useSpecialtyContext(visit_id);
+  const [slipSections, setSlipSections] = useState([]);
+  const SpecialtyPanel = specialty?.active ? PANELS[specialty.active.key] : null;
 
   const [visitData, setVisitData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -55,11 +61,13 @@ const OPDStartExaminationPage = () => {
     ],
     preferred_diet: "",
     preferred_excersise: "",
-    instructions: ""
+    instructions: "",
+    follow_up_date: ""
   });
 
   const [savedPrescription, setSavedPrescription] = useState(null);
   const [showConsultationSlip, setShowConsultationSlip] = useState(false);
+  useEffect(() => { if (showConsultationSlip) api.get(`/consultation/${visit_id}/summary`).then((r) => setSlipSections(r.data.sections || [])).catch(() => setSlipSections([])); }, [showConsultationSlip, visit_id]);
 
   // ICD-11 states
   const [icdCategories, setIcdCategories] = useState([]);
@@ -367,7 +375,8 @@ const OPDStartExaminationPage = () => {
           medicine: meds,
           preferred_diet: dietStr,
           preferred_excersise: exerciseStr,
-          instructions: latest.instructions || ""
+          instructions: latest.instructions || "",
+          follow_up_date: latest.follow_up_date ? String(latest.follow_up_date).slice(0, 10) : ""
         });
       }
     } catch (error) {
@@ -461,7 +470,8 @@ const OPDStartExaminationPage = () => {
           medicine: validMedicines,
           preferred_diet: prescriptionData.preferred_diet?.trim() ? prescriptionData.preferred_diet.split(',').map(s => s.trim()) : null,
           preferred_excersise: prescriptionData.preferred_excersise?.trim() ? prescriptionData.preferred_excersise.split(',').map(s => s.trim()) : null,
-          instructions: prescriptionData.instructions?.trim() || null
+          instructions: prescriptionData.instructions?.trim() || null,
+          follow_up_date: prescriptionData.follow_up_date || null
         };
         const rxRes = await fetch(`${BaseUrl}/prescriptions`, {
           method: "POST",
@@ -471,6 +481,7 @@ const OPDStartExaminationPage = () => {
         const rxData = await rxRes.json();
         if (!rxRes.ok || !rxData.success) throw new Error(rxData.message || "Failed to save prescription");
         setSavedPrescription(rxData.data);
+        if (rxData.not_sent_to_lab?.length) toast({ title: "Not sent to the lab", description: `${rxData.not_sent_to_lab.join(", ")}: not in your lab test list. It is on the prescription only. Tell the lab, or ask your admin to add the test.`, status: "warning", duration: null, isClosable: true });
       } catch (err) {
         console.error(err);
         toast({ title: "Error", description: err.message || "Failed to save prescription", status: "error", duration: 3000, isClosable: true });
@@ -554,13 +565,14 @@ const OPDStartExaminationPage = () => {
       prescription_id: `RX-${visit_id}`,
       prescription_date: new Date().toISOString(),
       prescribed_by_name: user?.name || visitData?.doctor_name,
-      doctor_specialization: visitData?.department || "General Medicine",
+      doctor_specialization: specialty?.specialties?.[0]?.name || visitData?.department || "General Medicine",
       examinations: prescriptionData.examinations,
       investigations: validInvestigations,
       medicine: prescriptionData.medicine.filter(m => m.drug_name && m.drug_name.trim()),
       preferred_diet: prescriptionData.preferred_diet?.trim() ? prescriptionData.preferred_diet.split(',').map(s => s.trim()) : null,
       preferred_excersise: prescriptionData.preferred_excersise?.trim() ? prescriptionData.preferred_excersise.split(',').map(s => s.trim()) : null,
-      instructions: prescriptionData.instructions
+      instructions: prescriptionData.instructions,
+      follow_up_date: prescriptionData.follow_up_date
     };
   };
 
@@ -605,6 +617,11 @@ const OPDStartExaminationPage = () => {
                 <Badge bg="var(--hx-success-soft)" color="var(--hxp-green-ink)" borderRadius="full" px="10px" py="2px" fontSize="13px" fontWeight="600">
                   Visit #{visit_id}
                 </Badge>
+                {specialty?.doctor && (
+                  <Badge bg="var(--hx-accent-soft)" color="var(--hx-accent-ink)" borderRadius="full" px="10px" py="2px" fontSize="13px" fontWeight="600">
+                    Dr. {specialty.doctor.name}{specialty.specialties.length ? ` · ${specialty.specialties.map((x) => x.name).join(", ")}` : " · General Medicine"}
+                  </Badge>
+                )}
               </HStack>
               <HStack spacing="8px" fontSize="14px" color="var(--hx-muted)" fontWeight="500">
                 <Text>{visitData.age || "N/A"} yrs</Text>
@@ -681,6 +698,8 @@ const OPDStartExaminationPage = () => {
                     {totalRxItems > 0 && <Badge bg="var(--hx-success-soft)" color="var(--hxp-green-ink)" borderRadius="full" px="7px" py="1px" ml="6px" fontSize="13px">{totalRxItems}</Badge>}
                   </Tab>
                   <Tab _selected={{ color: "var(--hx-ink)", fontWeight: "700" }} color="var(--hx-muted)" fontWeight="600" fontSize="14px" py="10px">Decision</Tab>
+                  {SpecialtyPanel && <Tab _selected={{ color: "var(--hx-ink)", fontWeight: "700" }} color="var(--hx-muted)" fontWeight="600" fontSize="14px" py="10px">{specialty.active.name}</Tab>}
+                  <Tab _selected={{ color: "var(--hx-ink)", fontWeight: "700" }} color="var(--hx-muted)" fontWeight="600" fontSize="14px" py="10px">Forms</Tab>
                 </TabList>
 
                 <TabPanels p="16px">
@@ -1190,6 +1209,11 @@ const OPDStartExaminationPage = () => {
                         <Textarea value={prescriptionData.instructions} onChange={(e) => setPrescriptionData(prev => ({ ...prev, instructions: e.target.value }))} placeholder="e.g. Drink plenty of warm fluids. Review in OPD after 5 days..." rows={2} fontSize="13px" borderRadius="6px" bg="white" border="1px solid var(--hx-line-soft)" _focus={{ borderColor: "var(--hx-accent)" }} />
                       </FormControl>
 
+                      <FormControl maxW="260px">
+                        <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="4px">Come back on (optional, patient gets a WhatsApp reminder the day before)</FormLabel>
+                        <Input size="sm" type="date" min={new Date().toISOString().slice(0, 10)} value={prescriptionData.follow_up_date || ""} onChange={(e) => setPrescriptionData(prev => ({ ...prev, follow_up_date: e.target.value }))} />
+                      </FormControl>
+
                       {/* Removed the Prescription Action Buttons from here */}
                       
                     </VStack>
@@ -1213,6 +1237,8 @@ const OPDStartExaminationPage = () => {
                       )}
                     </FormControl>
                   </TabPanel>
+                  {SpecialtyPanel && <TabPanel px={0} py={1}><SpecialtyPanel visitId={visit_id} patientId={visitData.patient_id} /></TabPanel>}
+                  <TabPanel px={0} py={1}><FormsPanel patientId={visitData.patient_id} /></TabPanel>
                 </TabPanels>
               </Tabs>
             </Box>
@@ -1377,6 +1403,7 @@ const OPDStartExaminationPage = () => {
             <ConsultationSlip 
               visitData={visitData} 
               prescriptionData={getPrescriptionForSlip()} 
+              specialtySections={slipSections}
               onClose={() => {
                 setShowConsultationSlip(false);
                 navigate("/opd-consultation");

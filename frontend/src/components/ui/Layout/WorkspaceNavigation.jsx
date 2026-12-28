@@ -18,15 +18,11 @@ import {
   FlaskConical,
   HeartPulse,
   HelpCircle,
-  BookOpen,
-  Zap,
-  Link2,
   PanelLeftClose,
   PanelLeftOpen,
   Home,
   Landmark,
   LifeBuoy,
-  LogOut,
   Pill,
   Printer,
   Search,
@@ -36,15 +32,22 @@ import {
   SlidersHorizontal,
   Sparkles,
   Stethoscope,
+  ChevronDown,
+  PanelTop,
+  Scissors,
   Users,
   Utensils,
   Wallet,
   Wrench,
+  ShieldCheck,
   X,
+  MessageCircle,
 } from "lucide-react";
 import WorkspaceAccountMenu from "./WorkspaceAccountMenu";
-import ModeSwitch from "../ModeSwitch";
+import TopMenu, { withShortcuts } from "./TopMenu";
+import { useMediaQuery } from "@chakra-ui/react";
 import { useAuth } from "../../../context/AuthContext";
+import { api } from "../../../utils/api";
 import healthxpLogo from "../../../assets/logo/healthxp-mark-light.svg";
 
 const API_BASE =
@@ -56,12 +59,14 @@ const moduleIcons = {
   Hospitals: Building2,
   Plans: CreditCard,
   "My Plan": Crown,
+  Settings: Settings,
   Configuration: Settings2,
   Dashboard: Home,
   Patients: Users,
   "Patient Registration": ClipboardList,
   OPD: Stethoscope,
   IPD: BedDouble,
+  "Surgery & OT": Scissors,
   Lab: FlaskConical,
   Billing: Wallet,
   Hospital: Building2,
@@ -73,6 +78,7 @@ const moduleIcons = {
   "Print Customization": Printer,
   "Inventory Master": Boxes,
   Pharmacy: Pill,
+  CSSD: ShieldCheck,
   "Doctor Shifts": CalendarDays,
   "Blood Bank": Droplets,
   Emergency: Activity,
@@ -81,6 +87,23 @@ const moduleIcons = {
   "Patient Services": ClipboardList,
   "Equipment & Facility": Wrench,
 };
+
+// the top menu: which side-rail modules sit under which top item (anything not listed lands in "More")
+const TOP_GROUPS = [
+  ["Overview", ["Dashboard"]],
+  ["Patients", ["Patients", "Patient Registration"]],
+  ["OPD", ["OPD"]],
+  ["IPD", ["IPD"]],
+  ["Surgery & OT", ["Surgery & OT"]],
+  ["Diagnostics", ["Lab"]],
+  ["Pharmacy", ["Pharmacy"]],
+  ["Inventory & Assets", ["Inventory Master", "Inventory", "CSSD"]],
+  ["HR", ["HR"]],
+  ["Doctor Shifts", ["Doctor Shifts"]],
+  ["Finance", ["Billing", "Services", "Finance & Accounting"]],
+  ["Master Data", ["Master Data", "Hospital", "Print Customization"]],
+  ["Settings", ["Settings"]],
+];
 
 const hasChildren = (module) => module.hasChildren ?? module.items.length > 1;
 
@@ -99,7 +122,8 @@ function moduleForPath(modules, pathname, navigationParent) {
 export default function WorkspaceNavigation({ modules, home }) {
   const { pathname, state } = useLocation();
   const navigate = useNavigate();
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
+  const [phone] = useMediaQuery("(max-width: 760px)", { ssr: false });
   const searchInputRef = useRef(null);
   const notifContainerRef = useRef(null);
 
@@ -137,6 +161,13 @@ export default function WorkspaceNavigation({ modules, home }) {
   const [subState, setSubState] = useState(null);
 
   const opened = modules.find((module) => module.label === openModule);
+
+  // unread WhatsApp chats, checked whenever the page changes
+  const [unreadChats, setUnreadChats] = useState(0);
+  useEffect(() => {
+    if (isSuperAdmin || !user?.hospital_id) return;
+    api.get("/whatsapp-inbox/unread").then((r) => setUnreadChats(r.data.unread)).catch(() => {});
+  }, [isSuperAdmin, user?.hospital_id, pathname]);
 
   useEffect(() => {
     setOpenModule(null);
@@ -240,7 +271,7 @@ export default function WorkspaceNavigation({ modules, home }) {
         id: "sub-missing",
         tone: "warning",
         title: "No active subscription",
-        detail: "Please choose a plan to keep your hospital workspace active.",
+        detail: `Please choose a plan to keep your ${user?.facility_type === "clinic" ? "clinic" : "hospital"} workspace active.`,
         actionLabel: "Select Plan",
         actionPath: "/select-plan",
       });
@@ -248,9 +279,11 @@ export default function WorkspaceNavigation({ modules, home }) {
     return items;
   }, [isHospitalAdmin, effectiveSub, daysRemaining, isExpiringSoon, subState]);
 
-  const urgentAlertCount = isHospitalAdmin
-    ? adminNotifications.filter((n) => n.tone === "warning").length
-    : 0;
+  // unread WhatsApp messages are news for every hospital user, not only the admin
+  const notifications = unreadChats > 0
+    ? [{ id: "whatsapp", tone: "warning", title: `${unreadChats} unread WhatsApp message${unreadChats === 1 ? "" : "s"}`, detail: "Patients are waiting for a reply.", actionLabel: "Open inbox", actionPath: "/whatsapp-inbox" }, ...adminNotifications]
+    : adminNotifications;
+  const urgentAlertCount = notifications.filter((n) => n.tone === "warning").length;
 
   const allPages = useMemo(
     () =>
@@ -288,6 +321,179 @@ export default function WorkspaceNavigation({ modules, home }) {
     setOpenModule((current) => (current === module.label ? null : module.label));
   };
 
+  // top menu (default) or the side rail, remembered per browser
+  const [menuTop, setMenuTop] = useState(() => localStorage.getItem("hx_menu") !== "side");
+  const toggleMenuStyle = () => setMenuTop((v) => { localStorage.setItem("hx_menu", v ? "side" : "top"); return !v; });
+  const topGroups = useMemo(() => {
+    const used = new Set();
+    const groups = TOP_GROUPS.map(([label, labels]) => {
+      const ms = labels.map((l) => modules.find((m) => m.label === l)).filter(Boolean);
+      ms.forEach((m) => used.add(m));
+      return { label, modules: ms };
+    }).filter((g) => g.modules.length);
+    const rest = modules.filter((m) => !used.has(m));
+    return rest.length ? [...groups, { label: "More", modules: rest }] : groups;
+  }, [modules]);
+
+  const tabs = useMemo(() => withShortcuts(topGroups.map((g) => ({
+    id: g.label,
+    label: g.label,
+    icon: moduleIcons[g.label] || moduleIcons[g.modules[0].label] || BriefcaseBusiness,
+    modules: g.modules,
+  }))).map((tab) => {
+    // page letters are unique within one tab's panel
+    const items = withShortcuts(tab.modules.flatMap((m) => m.items.map((i) => ({ ...i, module: m.label }))));
+    return { ...tab, sections: tab.modules.map((m) => ({ title: tab.modules.length > 1 ? m.label : tab.label, items: items.filter((i) => i.module === m.label) })) };
+  }), [topGroups]);
+
+  const brand = (
+    <Link className="ws-top-brand" to={home} aria-label={`${user?.hospital_name || "HealthXP"} home`}>
+      <img src={user?.hospital_logo || healthxpLogo} alt="" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = healthxpLogo; }} />
+      <span>{user?.hospital_name || "HealthXP"}</span>
+    </Link>
+  );
+
+  const topbar = (
+    <>
+        <div className="ws-topbar-left">
+          <div className="ws-global-search">
+            <Search size={17} color="#6B6B75" strokeWidth={2} />
+            <input
+              ref={searchInputRef}
+              type="search"
+              placeholder="Search pages, modules, clinical workflows..."
+              aria-label="Global workspace search"
+              value={searchTerm}
+              onFocus={() => setSearchFocused(true)}
+              onBlur={() => setTimeout(() => setSearchFocused(false), 180)}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+            <span className="ws-search-kbd">{/Mac|iP(hone|ad)/.test(navigator.platform) ? "⌘K" : "Ctrl K"}</span>
+
+            {searchFocused && searchTerm.trim() !== "" && (
+              <div className="ws-search-dropdown" role="listbox">
+                {searchResults.length > 0 ? (
+                  searchResults.map((item) => (
+                    <button
+                      key={`${item.moduleLabel}-${item.path}`}
+                      type="button"
+                      className="ws-search-result"
+                      onMouseDown={(e) => {
+                        e.preventDefault();
+                        navigate(item.path, {
+                          state: { navigationParent: item.moduleLabel },
+                        });
+                        setSearchTerm("");
+                        setSearchFocused(false);
+                      }}
+                    >
+                      <strong>{item.label}</strong>
+                      <span>{item.moduleLabel}</span>
+                    </button>
+                  ))
+                ) : (
+                  <div className="ws-search-empty">No matching pages found</div>
+                )}
+              </div>
+            )}
+          </div>
+
+          {activeModule && pathname !== home && (
+            <div className="ws-topbar-crumb" aria-label="Current location">
+              <span>{activeModule.label}</span>
+              {activePage && (
+                <>
+                  <i>/</i>
+                  <strong>{activePage.label}</strong>
+                </>
+              )}
+            </div>
+          )}
+        </div>
+
+        <div className="ws-topbar-actions">
+          <button type="button" className="ws-bell-btn vg-hide-compact" onClick={toggleMenuStyle} title={menuTop ? "Switch to the side menu" : "Switch to the top menu"} aria-label={menuTop ? "Switch to the side menu" : "Switch to the top menu"}>{menuTop ? <PanelLeftOpen size={18} strokeWidth={1.9} /> : <PanelTop size={18} strokeWidth={1.9} />}</button>
+          <ThemeToggle className="ws-bell-btn" />
+          {!isSuperAdmin && user?.hospital_id && (
+            <Link className="ws-bell-btn" to="/whatsapp-inbox" title="WhatsApp inbox" aria-label={`WhatsApp inbox${unreadChats ? `, ${unreadChats} unread` : ""}`}>
+              <MessageCircle size={18} strokeWidth={1.9} />
+              {unreadChats > 0 && <span className="ws-bell-badge">{unreadChats}</span>}
+            </Link>
+          )}
+          <div className="ws-bell-wrap" ref={notifContainerRef}>
+            <button
+              type="button"
+              className="ws-bell-btn"
+              aria-label="Notifications"
+              aria-expanded={showNotifications}
+              title="Notifications"
+              onClick={() => setShowNotifications((prev) => !prev)}
+            >
+              <Bell size={18} strokeWidth={1.9} />
+              {urgentAlertCount > 0 && (
+                <span className="ws-bell-badge" aria-label={`${urgentAlertCount} alerts`}>
+                  {urgentAlertCount}
+                </span>
+              )}
+            </button>
+
+            {showNotifications && (
+              <div className="ws-notif-popover" role="dialog" aria-label="Notifications">
+                <div className="ws-notif-header">
+                  <strong>Notifications</strong>
+                  {urgentAlertCount > 0 && (
+                    <span className="ws-notif-count">{urgentAlertCount} Alert</span>
+                  )}
+                </div>
+
+                {notifications.length > 0 ? (
+                  <div className="ws-notif-list">
+                    {notifications.map((item) => (
+                      <div
+                        key={item.id}
+                        className={`ws-notif-item ${item.tone === "warning" ? "is-warning" : "is-info"}`}
+                      >
+                        <div className="ws-notif-icon">
+                          {item.tone === "warning" ? (
+                            <ShieldAlert size={16} />
+                          ) : (
+                            <Clock size={16} />
+                          )}
+                        </div>
+                        <div className="ws-notif-body">
+                          <strong>{item.title}</strong>
+                          <p>{item.detail}</p>
+                          <button
+                            type="button"
+                            className="ws-notif-action"
+                            onClick={() => {
+                              setShowNotifications(false);
+                              navigate(item.actionPath);
+                            }}
+                          >
+                            {item.actionLabel} →
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="ws-notif-empty">
+                    <Sparkles size={18} color="#6B6B75" />
+                    <p>No new notifications right now.</p>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+          <WorkspaceAccountMenu compact={menuTop || phone} />
+        </div>
+    </>
+  );
+
+  // phones always get the top menu: the side rail has no room there
+  if (menuTop || phone) return <TopMenu tabs={tabs} activeId={tabs.find((t) => t.modules.includes(activeModule))?.id} brand={brand}>{topbar}</TopMenu>;
+
   return (
     <>
       <aside className={`ws-rail${expanded ? " is-expanded" : ""}`} aria-label="Workspace navigation">
@@ -303,6 +509,13 @@ export default function WorkspaceNavigation({ modules, home }) {
         </Link>
 
         <nav className="ws-rail-items" aria-label="Modules">
+          {!isSuperAdmin && user?.hospital_id && (
+            <Link className="ws-rail-item" to="/whatsapp-inbox" title="WhatsApp inbox" aria-label={`WhatsApp inbox${unreadChats ? `, ${unreadChats} unread` : ""}`}>
+              <MessageCircle size={18} strokeWidth={1.8} />
+              {unreadChats > 0 && <span style={{ marginLeft: 4, background: "#0F766E", color: "#fff", borderRadius: 10, padding: "0 6px", fontSize: 11, fontWeight: 700 }}>{unreadChats}</span>}
+              <span className="ws-rail-tooltip">WhatsApp inbox</span>
+            </Link>
+          )}
           {modules.map((module) => {
             const Icon = moduleIcons[module.label] || BriefcaseBusiness;
             const selected = module === activeModule;
@@ -351,7 +564,6 @@ export default function WorkspaceNavigation({ modules, home }) {
             {expanded ? <PanelLeftClose size={18} strokeWidth={1.8} /> : <PanelLeftOpen size={18} strokeWidth={1.8} />}
             <span className="ws-rail-tooltip">{expanded ? "Minimise" : "Expand"}</span>
           </button>
-          <ThemeToggle className="ws-rail-item" showLabel />
           {settingsModule && (
             <button
               type="button"
@@ -364,29 +576,6 @@ export default function WorkspaceNavigation({ modules, home }) {
               <span className="ws-rail-tooltip">Settings & Masters</span>
             </button>
           )}
-          {isHospitalAdmin && (
-            <Link className="ws-rail-item" to="/patient-portal-link" title="Patient portal link" aria-label="Patient portal link">
-              <Link2 size={18} strokeWidth={1.8} />
-              <span className="ws-rail-tooltip">Patient portal link</span>
-            </Link>
-          )}
-          {isHospitalAdmin && (
-            <Link className="ws-rail-item" to="/autopilot" title="Autopilot" aria-label="Autopilot">
-              <Zap size={18} strokeWidth={1.8} />
-              <span className="ws-rail-tooltip">Autopilot</span>
-            </Link>
-          )}
-          <a
-            className="ws-rail-item"
-            href={`${API_ORIGIN}/uploads/manual/index.html`}
-            target="_blank"
-            rel="noopener"
-            title="User manual"
-            aria-label="User manual"
-          >
-            <BookOpen size={18} strokeWidth={1.8} />
-            <span className="ws-rail-tooltip">User manual</span>
-          </a>
           <button
             type="button"
             className="ws-rail-item"
@@ -396,16 +585,6 @@ export default function WorkspaceNavigation({ modules, home }) {
           >
             <HelpCircle size={18} strokeWidth={1.8} />
             <span className="ws-rail-tooltip">Help & Shortcuts</span>
-          </button>
-          <button
-            type="button"
-            className="ws-rail-item"
-            title="Sign out"
-            aria-label="Sign out"
-            onClick={logout}
-          >
-            <LogOut size={18} strokeWidth={1.8} />
-            <span className="ws-rail-tooltip">Sign out</span>
           </button>
         </div>
       </aside>
@@ -484,134 +663,7 @@ export default function WorkspaceNavigation({ modules, home }) {
         </section>
       )}
 
-      <header className="ws-topbar">
-        <div className="ws-topbar-left">
-          <div className="ws-global-search">
-            <Search size={17} color="#6B6B75" strokeWidth={2} />
-            <input
-              ref={searchInputRef}
-              type="search"
-              placeholder="Search pages, modules, clinical workflows..."
-              aria-label="Global workspace search"
-              value={searchTerm}
-              onFocus={() => setSearchFocused(true)}
-              onBlur={() => setTimeout(() => setSearchFocused(false), 180)}
-              onChange={(e) => setSearchTerm(e.target.value)}
-            />
-            <span className="ws-search-kbd">{/Mac|iP(hone|ad)/.test(navigator.platform) ? "⌘K" : "Ctrl K"}</span>
-
-            {searchFocused && searchTerm.trim() !== "" && (
-              <div className="ws-search-dropdown" role="listbox">
-                {searchResults.length > 0 ? (
-                  searchResults.map((item) => (
-                    <button
-                      key={`${item.moduleLabel}-${item.path}`}
-                      type="button"
-                      className="ws-search-result"
-                      onMouseDown={(e) => {
-                        e.preventDefault();
-                        navigate(item.path, {
-                          state: { navigationParent: item.moduleLabel },
-                        });
-                        setSearchTerm("");
-                        setSearchFocused(false);
-                      }}
-                    >
-                      <strong>{item.label}</strong>
-                      <span>{item.moduleLabel}</span>
-                    </button>
-                  ))
-                ) : (
-                  <div className="ws-search-empty">No matching pages found</div>
-                )}
-              </div>
-            )}
-          </div>
-
-          {activeModule && pathname !== home && (
-            <div className="ws-topbar-crumb" aria-label="Current location">
-              <span>{activeModule.label}</span>
-              {activePage && (
-                <>
-                  <i>/</i>
-                  <strong>{activePage.label}</strong>
-                </>
-              )}
-            </div>
-          )}
-        </div>
-
-        <div className="ws-topbar-actions">
-          <ModeSwitch />
-          <div className="ws-bell-wrap" ref={notifContainerRef}>
-            <button
-              type="button"
-              className="ws-bell-btn"
-              aria-label="Notifications"
-              aria-expanded={showNotifications}
-              title="Notifications"
-              onClick={() => setShowNotifications((prev) => !prev)}
-            >
-              <Bell size={18} strokeWidth={1.9} />
-              {urgentAlertCount > 0 && (
-                <span className="ws-bell-badge" aria-label={`${urgentAlertCount} subscription alert`}>
-                  {urgentAlertCount}
-                </span>
-              )}
-            </button>
-
-            {showNotifications && (
-              <div className="ws-notif-popover" role="dialog" aria-label="Notifications">
-                <div className="ws-notif-header">
-                  <strong>Notifications</strong>
-                  {isHospitalAdmin && urgentAlertCount > 0 && (
-                    <span className="ws-notif-count">{urgentAlertCount} Alert</span>
-                  )}
-                </div>
-
-                {adminNotifications.length > 0 ? (
-                  <div className="ws-notif-list">
-                    {adminNotifications.map((item) => (
-                      <div
-                        key={item.id}
-                        className={`ws-notif-item ${item.tone === "warning" ? "is-warning" : "is-info"}`}
-                      >
-                        <div className="ws-notif-icon">
-                          {item.tone === "warning" ? (
-                            <ShieldAlert size={16} />
-                          ) : (
-                            <Clock size={16} />
-                          )}
-                        </div>
-                        <div className="ws-notif-body">
-                          <strong>{item.title}</strong>
-                          <p>{item.detail}</p>
-                          <button
-                            type="button"
-                            className="ws-notif-action"
-                            onClick={() => {
-                              setShowNotifications(false);
-                              navigate(item.actionPath);
-                            }}
-                          >
-                            {item.actionLabel} →
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="ws-notif-empty">
-                    <Sparkles size={18} color="#6B6B75" />
-                    <p>No new notifications right now.</p>
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-          <WorkspaceAccountMenu />
-        </div>
-      </header>
+      <header className="ws-topbar">{topbar}</header>
     </>
   );
 }

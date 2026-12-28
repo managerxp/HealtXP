@@ -31,6 +31,7 @@ export const SIDEBAR_SECTIONS = [
   { section_name: "Feedback", section_code: "FEEDBACK", display_order: 29 },
   { section_name: "Doctor Shifts", section_code: "DOCTOR_SHIFTS", display_order: 30 },
   { section_name: "Finance & Accounting", section_code: "FINANCE", display_order: 31 },
+  { section_name: "Surgery & OT", section_code: "SURGERY", display_order: 32 },
 ];
 
 // Complete sidebar tabs aligned with frontend/src/components/ui/Layout/Sidebar.jsx
@@ -49,9 +50,51 @@ export const SIDEBAR_TABS = [
   { name: "OPD - Prescriptions", code: "8.5", route: "/opd-prescriptions", section_code: "OPD" },
   { name: "OPD - Monitoring", code: "8.6", route: "/monitoring-dashboard", section_code: "OPD" },
   { name: "OPD - Active Visits", code: "8.7", route: "/active-visits", section_code: "OPD" },
+  { name: "OPD - Waiting Room TV", code: "8.8", route: "/waiting-room-control", section_code: "OPD" },
+  { name: "OPD - Diabetes Care", code: "8.9", route: "/diabetes", section_code: "OPD" },
+  { name: "OPD - Psychiatry Care", code: "8.10", route: "/psychiatry", section_code: "OPD" },
+  { name: "OPD - Eye Care", code: "8.11", route: "/eye", section_code: "OPD" },
+  { name: "OPD - Pregnancy Care", code: "8.12", route: "/pregnancy", section_code: "OPD" },
+  { name: "OPD - Child Health", code: "8.13", route: "/child-health", section_code: "OPD" },
+  { name: "OPD - Nursing Station", code: "8.14", route: "/nursing", section_code: "OPD" },
+  { name: "OPD - Referral Tracker", code: "8.15", route: "/referral-tracker", section_code: "OPD" },
+  { name: "OPD - Custom Forms", code: "8.16", route: "/custom-forms", section_code: "OPD" },
+  { name: "OPD - Video Visits", code: "8.17", route: "/video-visits", section_code: "OPD" },
+  { name: "OPD - Optical Shop", code: "8.18", route: "/optical", section_code: "OPD" },
+  { name: "OPD - Ayurveda Pharmacy", code: "8.19", route: "/ayurveda", section_code: "OPD" },
+  { name: "OPD - IVF and Fertility", code: "8.20", route: "/ivf", section_code: "OPD" },
+  { name: "OPD - Staff Meals", code: "8.21", route: "/staff-meals", section_code: "OPD" },
+  { name: "OPD - Ambulance", code: "8.26", route: "/ambulance", section_code: "OPD" },
+  { name: "OPD - Canteen", code: "8.27", route: "/canteen", section_code: "OPD" },
+  { name: "OPD - Appraisals", code: "8.22", route: "/appraisals", section_code: "OPD" },
+  { name: "OPD - Dental", code: "8.23", route: "/dental", section_code: "OPD" },
+  { name: "OPD - Connect other systems", code: "8.24", route: "/fhir-keys", section_code: "OPD" },
+  { name: "OPD - HL7 messages", code: "8.25", route: "/hl7", section_code: "OPD" },
+
+  // CSSD (sterile supply)
+  { name: "CSSD", code: "25", route: "/cssd-dashboard", section_code: "CSSD" },
+  { name: "CSSD - Dashboard", code: "25.1", route: "/cssd-dashboard", section_code: "CSSD" },
+  { name: "CSSD - Collection", code: "25.2", route: "/cssd-collection", section_code: "CSSD" },
+  { name: "CSSD - Inspection & Packing", code: "25.3", route: "/cssd-inspection", section_code: "CSSD" },
+  { name: "CSSD - Sterilization", code: "25.4", route: "/cssd-sterilization", section_code: "CSSD" },
+  { name: "CSSD - Validation", code: "25.5", route: "/cssd-validation", section_code: "CSSD" },
+  { name: "CSSD - Sterile Stock", code: "25.6", route: "/cssd-storage", section_code: "CSSD" },
+  { name: "CSSD - Issue to Wards", code: "25.7", route: "/cssd-issue", section_code: "CSSD" },
+  { name: "CSSD - Recalls & Audit", code: "25.8", route: "/cssd-audit", section_code: "CSSD" },
+  { name: "CSSD - Instruments & Sterilizers", code: "25.9", route: "/cssd-masters", section_code: "CSSD" },
+
+  // Surgery & OT
+  { name: "Surgery & OT", code: "41", route: "/ot-dashboard", section_code: "SURGERY" },
+  { name: "Surgery - OT Dashboard", code: "41.1", route: "/ot-dashboard", section_code: "SURGERY" },
+  { name: "Surgery - Orders", code: "41.2", route: "/surgery-orders", section_code: "SURGERY" },
+  { name: "Surgery - Theatre Diary", code: "41.3", route: "/ot", section_code: "SURGERY" },
+  { name: "Surgery - Recovery", code: "41.4", route: "/ot-recovery", section_code: "SURGERY" },
+  { name: "Surgery - OT Rates & Equipment", code: "41.5", route: "/ot-resources", section_code: "SURGERY" },
+  { name: "Surgery - OT Billing", code: "41.6", route: "/ot-billing", section_code: "SURGERY" },
 
   // IPD
   { name: "IPD", code: "9", route: "/ipd/dashboard", section_code: "IPD" },
+  { name: "IPD - Operation Theatre", code: "9.9", route: "/ot", section_code: "IPD" },
   { name: "IPD - Dashboard", code: "9.1", route: "/ipd/dashboard", section_code: "IPD" },
   { name: "IPD - Admit Patient", code: "9.2", route: "/ipd/admission", section_code: "IPD" },
   { name: "IPD - Admitted Patients", code: "9.3", route: "/ipd/patients", section_code: "IPD" },
@@ -73,6 +116,9 @@ export const SIDEBAR_TABS = [
   { name: "Lab - Test Category", code: "18.8", route: "/lab-test-category", section_code: "LAB" },
   { name: "Lab - LOINC Codes", code: "18.9", route: "/lonic-codes", section_code: "LAB" },
   { name: "Lab - Labels", code: "18.10", route: "/lab-labels", section_code: "LAB" },
+  { name: "Lab - Radiology", code: "18.11", route: "/radiology", section_code: "LAB" },
+  { name: "Lab - Radiology Alerts", code: "18.13", route: "/radiology-alerts", section_code: "LAB" },
+  { name: "Lab - Alerts", code: "18.12", route: "/lab-alerts", section_code: "LAB" },
 
   // Billing
   { name: "Billing", code: "23", route: "/billing-dashboard", section_code: "BILLING" },
@@ -154,6 +200,13 @@ export const SIDEBAR_TABS = [
   { name: "Inventory - Stock & Inventory", code: "10.1.5", route: "/inventory/stock", section_code: "INVENTORY" },
   { name: "Inventory - Assets", code: "10.1.6", route: "/inventory/assets", section_code: "INVENTORY" },
   { name: "Inventory - Asset Movement", code: "10.1.7", route: "/inventory/assets/movement", section_code: "INVENTORY" },
+  { name: "Inventory - Purchase Requisitions", code: "10.1.9", route: "/purchase/requisition-list", section_code: "INVENTORY" },
+  { name: "Inventory - Requisition Approval", code: "10.1.10", route: "/purchase/requisition-approval", section_code: "INVENTORY" },
+  { name: "Inventory - Purchase Orders", code: "10.1.11", route: "/purchase/po-list", section_code: "INVENTORY" },
+  { name: "Inventory - Order Approval", code: "10.1.12", route: "/purchase/po-approval", section_code: "INVENTORY" },
+  { name: "Inventory - Purchase Settings", code: "10.1.13", route: "/purchase/settings", section_code: "INVENTORY" },
+  { name: "Inventory - Asset Depreciation", code: "10.1.14", route: "/depreciation", section_code: "INVENTORY" },
+  { name: "Inventory - Purchase Analytics", code: "10.1.15", route: "/purchase-analytics", section_code: "INVENTORY" },
   { name: "Inventory - Store Transfers", code: "10.1.8", route: "/inventory/non-asset-transfers", section_code: "INVENTORY" },
 
   // Pharmacy

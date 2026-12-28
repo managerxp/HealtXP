@@ -18,7 +18,7 @@
 .ws-main {
   flex: 1;
   min-width: 0;
-  padding: 20px clamp(16px, 2.5vw, 36px) 36px;
+  padding: 12px clamp(12px, 1.8vw, 26px) 28px;
 }
 
 /* Floating Black Vertical Icon Rail (#0D0B16) */
@@ -816,3 +816,33 @@
 .hx-mode button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .hx-clinic-step:hover { border-color: var(--accent) !important; background: rgba(163, 154, 245, 0.1); }
 .hx-clinic-step:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Phones: menu button, hospital name (shrinks), then the small controls; nothing overlaps. */
+@media (max-width: 600px) {
+  .ws-mobile-header { grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px; padding: 0 10px; }
+  .ws-mobile-header .ws-brand { justify-self: start; min-width: 0; max-width: 100%; }
+  .ws-mobile-header .hx-mode { padding: 2px; border-radius: 12px; }
+  .ws-mobile-header .hx-mode button { padding: 6px 8px; font-size: 12px; }
+  .ws-mobile-header > span:last-child { gap: 4px !important; }
+}
+@media (max-width: 420px) { .ws-mobile-header .ws-brand { max-width: 34vw; } }
+.ws-brand-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 520px) { .ws-mobile-header .ws-brand-name { display: none; } }
+
+/* Touch screens: every button and link a finger has to hit is at least 40px. Larger ones are untouched. */
+@media (max-width: 600px), (pointer: coarse) {
+  .ws-body button, .ws-body [role="button"], .ws-body [role="tab"], .ws-body select, .ws-body .chakra-button { min-height: 40px; }
+  .ws-body button:not(.chakra-checkbox):not([role="switch"]) { min-width: 40px; }
+  .ws-mobile-header .ws-brand { min-width: 40px; min-height: 40px; display: inline-flex; align-items: center; }
+  .ws-mobile-header .hx-mode button { min-height: 36px; padding: 0 10px; }
+  .ws-mobile-header .hx-theme-toggle { width: 40px; height: 40px; }
+}
+@media (max-width: 600px), (pointer: coarse) { .chakra-close-button, .chakra-modal__close-btn, .chakra-alert > button { min-width: 40px !important; min-height: 40px !important; } }
+
+/* Top menu: brand, search and actions on one row, the main menu under it, a panel of pages under each item */
+.ws:has(.vg-header) .ws-body { margin-left: 0; }
+.ws-topwrap { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--line); }
+.ws-top-brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 800; font-size: 16px; white-space: nowrap; max-width: 240px; }
+.ws-top-brand img { width: 32px; height: 32px; border-radius: 8px; object-fit: contain; flex: none; }
+.ws-top-brand span { overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 1020px) { .ws-top-brand span { display: none; } }

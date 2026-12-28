@@ -17,10 +17,12 @@ before(async () => {
   await resetDb();
   server = await startServer();
   const email = "clinic@example.test";
-  const made = await api("POST", "/api/hospital-info", { token: await adminToken(), body: { country_id: 1, hospital_name: "Clinic Flow", email, password, admin_first_name: "c", admin_last_name: "Admin" } });
+  const made = await api("POST", "/api/hospital-info", { token: await adminToken(), body: { country_id: 1, hospital_name: "Clinic Flow", email, password, admin_first_name: "c", admin_last_name: "Admin", facility_type: "clinic" } });
   assert.equal(made.status, 201, JSON.stringify(made.data));
   id.h = made.data.data.hospital.id;
-  id.token = (await api("POST", "/api/auth/login", { body: { email, password } })).data.token;
+  const login = (await api("POST", "/api/auth/login", { body: { email, password } })).data;
+  assert.equal(login.user.facility_type, "clinic");
+  id.token = login.token;
   id.emp = (await sql("SELECT employee_id FROM employees WHERE hospital_id = $1 LIMIT 1", [id.h])).rows[0].employee_id;
 }, { timeout: 600000 });
 after(() => server?.stop());
@@ -62,4 +64,45 @@ test("CF-04 the doctor writes a prescription for the visit and it can be read ba
   assert.equal(r.status, 201, JSON.stringify(r.data));
   const saved = (await sql("SELECT medicine FROM prescriptions WHERE visit_id = $1", [id.visit])).rows[0].medicine;
   assert.equal(saved[0].drug_name, "Paracetamol");
+});
+
+test("CF-05 book an appointment for a patient with a doctor's open slot", async () => {
+  const slot = (await sql("INSERT INTO doctor_slots (employee_id, slot_date, slot_start_time, slot_end_time, slot_no, status) VALUES ($1,'2027-03-05','10:00','10:30',1,'Available') RETURNING slot_id", [id.emp])).rows[0].slot_id;
+  const r = await call("POST", "/api/appointments", { emp_id: id.emp, patient_id: id.p1, slot_id: slot, hospital_id: id.h, date: "2027-03-05" });
+  assert.equal(r.status, 201, JSON.stringify(r.data).slice(0, 200));
+  assert.equal((await sql("SELECT status FROM doctor_slots WHERE slot_id = $1", [slot])).rows[0].status.toLowerCase() === "available", false); // the slot is taken
+});
+
+test("CF-06 the nurse records vitals for the visit and the doctor can read them", async () => {
+  const saved = await call("PUT", `/api/OPD-visits/vitals-notes/${id.visit}`, { hospital_id: id.h, patient_id: id.p1, blood_pressure_systolic: 120, blood_pressure_diastolic: 80, heart_rate: 72 });
+  assert.equal(saved.status, 200, JSON.stringify(saved.data));
+  const v = (await call("GET", `/api/OPD-visits/${id.visit}?hospital_id=${id.h}`)).data.data.latest_vitals;
+  assert.equal(Number(v.heart_rate), 72);
+});
+
+test("CF-07 clinic or hospital is fixed at sign-up: nobody can change it, not even the platform owner", async () => {
+  const root = await adminToken();
+  const type = async () => (await api("GET", "/api/hospital-info", { token: root })).data.data.find((h) => h.hospital_id === id.h).facility_type;
+  assert.equal(await type(), "clinic");
+  for (const v of ["hospital", "nonsense"]) assert.equal((await api("PUT", `/api/hospital-info/${id.h}`, { token: root, body: { facility_type: v, hospital_name: "Clinic Flow" } })).status, 200);
+  assert.equal(await type(), "clinic", "an edit never changes the type");
+  const row = (await api("GET", "/api/hospital-info", { token: root })).data.data.find((h) => h.hospital_id === id.h); assert.equal(row.hospital_name, "Clinic Flow", "other edits still work");
+});
+
+test("CF-08 the clinic home numbers match what the day's work produced", async () => {
+  const s = (await call("GET", "/api/clinic-summary")).data.data;
+  const n = async (q) => (await sql(q, [id.h])).rows[0].n;
+  assert.equal(s.registeredToday, await n("SELECT COUNT(*)::int n FROM patients WHERE hospital_id = $1"));
+  assert.equal(s.visitsToday, await n("SELECT COUNT(*)::int n FROM opd_visits WHERE hospital_id = $1 AND DATE(visit_date) = CURRENT_DATE"));
+  assert.equal(s.waitingNurse + s.waitingDoctor + s.seenToday <= s.visitsToday, true);
+  assert.ok(s.registeredToday >= 2 && s.visitsToday >= 2, JSON.stringify(s));
+  assert.equal(s.collectedToday, Number((await sql("SELECT COALESCE(SUM(amount),0) n FROM billing_payments WHERE hospital_id = $1", [id.h])).rows[0].n)); assert.ok(s.collectedToday > 0);
+  for (const range of ["today", "7", "30", "month", "year"]) { const r = (await call("GET", `/api/clinic-summary?range=${range}`)).data.data.bi; assert.equal(r.range, range); assert.equal(r.totals.visits, s.visitsToday, range); assert.equal(r.totals.income, s.collectedToday, range); assert.ok(Array.isArray(r.byDoctor) && Array.isArray(r.incomeByMode) && Array.isArray(r.byAge) && r.byDay.length >= 1, range); }
+  assert.equal((await call("GET", "/api/clinic-summary?range=bogus")).data.data.bi.range, "30", "unknown range falls back");
+  assert.equal(s.last7Days.length, 7); assert.equal(s.last7Days[6].visits, s.visitsToday);
+  assert.ok(Array.isArray(s.todayList)); assert.deepEqual(Object.keys(s.attention).sort(), ["expiring", "lab_pending", "low_stock"]); assert.equal(s.bi.previous.visits, 0, "nothing was seen before today"); assert.ok(s.bi.incomeByService.some((x) => x.name === "Consultation" && x.value > 0), "real bills show by service");
+  const other = await api("POST", "/api/hospital-info", { token: await adminToken(), body: { country_id: 1, hospital_name: "Other Hospital", email: "other-h@example.test", password, admin_first_name: "o", admin_last_name: "Admin", facility_type: "hospital" } });
+  const tok = (await api("POST", "/api/auth/login", { body: { email: "other-h@example.test", password } })).data.token;
+  const o = (await api("GET", "/api/clinic-summary", { token: tok })).data.data; assert.deepEqual([o.registeredToday, o.visitsToday, o.collectedToday, o.unpaidInvoices], [0, 0, 0, 0], "another hospital sees only its own numbers");
+  assert.equal(other.status, 201); assert.equal((await api("GET", "/api/clinic-summary")).status, 401);
 });

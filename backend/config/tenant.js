@@ -6,7 +6,41 @@ import { watchQueries } from '../middleware/dbErrors.js';
 
 export const tenant = new AsyncLocalStorage(); // holds the hospital_id of the current request
 
+// Some handlers send BEGIN, their queries and COMMIT through pool.query, which would take any free connection
+// for each one. From BEGIN to COMMIT/ROLLBACK the request is held on a single connection instead.
+const held = new AsyncLocalStorage(); // one box per request
+export const holdTransaction = (req, res, next) => {
+  const box = {};
+  res.on('close', () => { // a handler that left without finishing: undo, never leave it open
+    const client = box.client;
+    box.client = null;
+    client?.query('ROLLBACK').then(() => client.release(), (error) => client.release(error));
+  });
+  held.run(box, next);
+};
+
+function keepTransactions(pool) {
+  const query = pool.query.bind(pool);
+  pool.query = (...args) => {
+    const box = held.getStore();
+    const sql = typeof args[0] === 'string' ? args[0].trim().replace(/;$/, '').toUpperCase() : '';
+    if (!box || (sql !== 'BEGIN' && !box.client)) return query(...args);
+    return (async () => {
+      if (sql === 'BEGIN' && !box.client) { box.client = await pool.connect(); box.hospital = tenant.getStore(); }
+      // a look-up that deliberately steps outside this hospital keeps its own connection
+      else if (box.hospital !== tenant.getStore()) return query(...args);
+      const client = box.client;
+      try {
+        return await client.query(...args);
+      } finally {
+        if ((sql === 'COMMIT' || sql === 'ROLLBACK') && box.client === client) { box.client = null; client.release(); }
+      }
+    })();
+  };
+}
+
 export function scopePool(pool) {
+  keepTransactions(pool);
   const connect = pool.connect.bind(pool);
   const scoped = async () => {
     const hospitalId = tenant.getStore();
@@ -89,6 +123,17 @@ BEGIN
     END LOOP;
     EXIT WHEN added = 0;
   END LOOP;
+
+  -- the list of screens is one catalogue for every hospital (its rows carry hospital 1): all may read it, not change it
+  IF to_regclass('public.tab_master') IS NOT NULL THEN
+    DROP POLICY IF EXISTS hxp_shared_read ON tab_master;
+    CREATE POLICY hxp_shared_read ON tab_master FOR SELECT TO hxp_tenant USING (true);
+  END IF;
+    -- Hospital 1's role menus are the standard ones every clinic falls back on.
+    IF to_regclass('public.role_tab_access') IS NOT NULL THEN
+      DROP POLICY IF EXISTS hxp_shared_read ON role_tab_access;
+      CREATE POLICY hxp_shared_read ON role_tab_access FOR SELECT TO hxp_tenant USING (hospital_id = 1);
+    END IF;
 
   -- views must apply the caller's rules, not their owner's
   FOR t IN SELECT relname FROM pg_class WHERE relnamespace = 'public'::regnamespace AND relkind = 'v'

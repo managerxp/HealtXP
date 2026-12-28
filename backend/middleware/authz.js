@@ -6,9 +6,11 @@ import multer from 'multer';
 import pool from '../config/database.js';
 import { tenant } from '../config/tenant.js';
 import { recordUploads } from './fileAccess.js';
+import { FEATURES, excludedFor, closedBy } from '../utils/features.js';
+import { blocked, hideClinicalFields } from '../utils/clinicalAccess.js';
 
 const deny = (res, message = 'You do not have access to this') => res.status(403).json({ message });
-const isSuperAdmin = (u) => !u.hospital_id && !!u.role && u.role === process.env.ADMIN_ROLE;
+export const isSuperAdmin = (u) => !u.hospital_id && !!u.role && u.role === process.env.ADMIN_ROLE;
 const isStaff = (u) => !!u.hospital_id && !!u.role && u.role !== 'patient';
 const isHospitalAdmin = (u) => isStaff(u) && u.role.toLowerCase() === 'admin';
 const patientIdOf = (u) => Number(u.patientId ?? u.id);
@@ -21,6 +23,8 @@ const PLATFORM = [
   [['DELETE'], /^\/hospital-info(\/|$)/],
   [['PUT', 'PATCH'], /^\/hospital-info\/\d+\/status\/?$/],
   [['GET'], /^\/plans(\/subscriptions)?\/?$/],
+  [['GET'], /^\/usage(\/|$)/],
+  [['GET', 'POST', 'PUT', 'PATCH', 'DELETE'], /^\/master-templates(\/|$)/],
   [['POST'], /^\/plans\/?$/],
   [['PUT', 'DELETE'], /^\/plans\/\d+/],
   [['POST', 'PUT', 'PATCH', 'DELETE'], /^\/country-currencies(\/|$)/],
@@ -30,10 +34,15 @@ const PLATFORM = [
 const ADMIN_ONLY = [
   [['POST', 'PUT', 'PATCH', 'DELETE'], /^\/(employees|roles|departments|designations|tab-access|tab-master)(\/|$)/],
   [['PUT', 'PATCH'], /^\/hospital-info(\/|$)/],
+  [['PUT'], /^\/portal-link(\/|$)/],
+  [['POST'], /^\/online-pay\/refund(\/|$)/], // giving money back
+  [['PUT'], /^\/online-pay\/settings(\/|$)/], // where patients' money goes
   [['POST'], /^\/plans\/subscribe\/?$/],
   [['DELETE'], /^\/patients\/\d+\/?$/],
   [['GET', 'POST', 'PUT', 'PATCH', 'DELETE'], /^\/privacy\/admin(\/|$)/],
   [['GET', 'POST', 'PUT', 'PATCH', 'DELETE'], /^\/autopilot(\/|$)/],
+  [['GET', 'POST', 'PUT', 'PATCH', 'DELETE'], /^\/fhir-keys(\/|$)/],
+  [['GET', 'POST', 'PUT', 'PATCH', 'DELETE'], /^\/hl7(\/|$)/],
 ];
 
 const matches = (rules, req) => rules.some(([methods, path]) => methods.includes(req.method) && path.test(req.path));
@@ -68,8 +77,10 @@ async function check(req, res, next) {
     if (PROFILE_SWITCH.test(req.path)) {
       return target && (await sameFamily(me, target)) ? next() : deny(res);
     }
-    if (req.method === 'GET' && /^\/portal\/(appointments|my-data|requests|discharge-summaries|prescriptions|reports(\/\d+\/file)?)\/?$/.test(req.path)) return next();
-    if (req.method === 'POST' && /^\/portal\/requests\/?$/.test(req.path)) return next();
+    if (req.method === 'GET' && /^\/portal\/(appointments|my-data|requests|discharge-summaries|prescriptions|video-visits|refills|results|reports(\/\d+\/file)?)\/?$/.test(req.path)) return next();
+    if (req.method === 'POST' && /^\/portal\/(requests|refills|video-visits\/\d+\/join)\/?$/.test(req.path)) return next();
+    if (req.method === 'GET' && /^\/portal\/(booking|slots|bills|vitals)\/?$/.test(req.path)) return next();
+    if (req.method === 'POST' && /^\/portal\/(bookings(\/\d+\/(cancel|reschedule|pay))?|family)\/?$/.test(req.path)) return next();
     const own = req.path.match(/^\/(?:patients|appointments\/patient|prescriptions\/patient)\/(\d+)(\/profiles)?\/?$/);
     return req.method === 'GET' && Number(own?.[1]) === me ? next() : deny(res);
   }
@@ -78,7 +89,14 @@ async function check(req, res, next) {
   const editingSelf = req.method === 'PUT' && req.path.replace(/\/$/, '') === `/employees/${user.id}`;
   if (matches(ADMIN_ONLY, req) && !isHospitalAdmin(user) && !editingSelf) return deny(res, 'Admin access required');
 
+  if (blocked(user, req.path)) return deny(res, 'Your role does not include these clinical records. Ask your admin if your job needs them.');
+  hideClinicalFields(user, req.path, res);
+
   if (otherHospital(user, req.query, req.body)) return deny(res);
+  if (FEATURES.some((f) => f.api.includes(req.path.split('/')[1]))) {
+    const locked = closedBy(req.path, await excludedFor(user.hospital_id));
+    if (locked) return res.status(403).json({ message: `${locked.label} is not part of your plan. See My Plan to upgrade.`, feature_locked: true });
+  }
   const ids = [[PROFILE_SWITCH.test(req.path) && target, OWNED[0][1]]];
   for (const [path, sql] of OWNED) {
     const id = req.path.match(path)?.[1];

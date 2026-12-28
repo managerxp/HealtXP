@@ -1,4 +1,5 @@
-// Patient portal: login code by SMS, family and hospital limits, lab reports.
+// Patient portal: login code by WhatsApp, family and hospital limits, lab reports.
+import { portalBase, patientLink } from "../../utils/portalUrl.js";
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
@@ -7,28 +8,32 @@ import path from "node:path";
 import pg from "pg";
 import { env, backend, resetDb, startServer, api, adminToken } from "./harness.mjs";
 
-let server, sms;
-const codes = []; // every SMS the backend "sent": [number, text]
+let server, wa;
+const codes = []; // every login code the backend "sent": [number, code]
+const waSent = []; // every WhatsApp message it "sent" to the fake Meta address
 const sql = async (text, values) => {
   const c = new pg.Client({ connectionString: Object.assign(new URL(env.DATABASE_URL), { pathname: "/xp1_test" }).href });
   await c.connect();
   try { return await c.query(text, values); } finally { await c.end(); }
 };
-const last = (n) => codes.filter((c) => c[0] === n).at(-1)?.[1].match(/\b(\d{6})\b/)?.[1];
+const last = (n) => codes.filter((c) => c[0].slice(-10) === n.replace(/\D/g, "").slice(-10)).at(-1)?.[1];
 const t = {}, id = {};
 const password = "E2e-Passw0rd!";
 const ask = (h, phone, extra = {}) => api("POST", "/api/auth/send-otp", { body: { PhoneNumber: phone, mode: "login", hospital_id: id[h], ...extra } });
 const signIn = async (h, phone) => (await api("POST", "/api/auth/verify-otp", { body: { PhoneNumber: phone, mode: "login", hospital_id: id[h], otp: last(phone) } }));
 
 before(async () => {
-  sms = createServer((req, res) => {
-    const q = new URL(req.url, "http://x").searchParams;
-    codes.push([q.get("to"), q.get("text")]);
-    res.end("ok");
+  wa = createServer(async (req, res) => {
+    let body = ""; for await (const chunk of req) body += chunk;
+    const message = JSON.parse(body);
+    waSent.push(message);
+    const code = body.match(/"text":"(\d{6})"/)?.[1];
+    if (code) codes.push([String(message.to), code]);
+    res.setHeader("content-type", "application/json").end('{"messages":[{"id":"wamid.test"}]}');
   });
-  await new Promise((r) => sms.listen(6198, r));
+  await new Promise((r) => wa.listen(6198, r));
   await resetDb();
-  server = await startServer({ extraEnv: { SMS_BASE_URL: "http://localhost:6198/send", SMS_USERNAME: "u", SMS_PASSWORD: "p", SMS_SENDER_ID: "HXP" } });
+  server = await startServer({ extraEnv: { PATIENT_TEST_PHONE: "9000000077", PATIENT_TEST_CODE: "135790", WHATSAPP_API_URL: "", WHATSAPP_TOKEN: "test", WHATSAPP_PHONE_ID: "1", WHATSAPP_GRAPH_URL: "http://localhost:6198", WHATSAPP_OTP_TEMPLATE: "" } });
   t.super = await adminToken();
   for (const h of ["a", "b"]) {
     const email = `${h}.portal@example.test`;
@@ -54,11 +59,11 @@ before(async () => {
   }
 }, { timeout: 600000 });
 after(() => {
-  server?.stop(); sms?.close();
+  server?.stop(); wa?.close();
   for (const n of ["asha", "ravi"]) rmSync(path.join(backend, `uploads/lab-reports/zz-portal-${n}.pdf`), { force: true });
 });
 
-test("PO-01 a code arrives by SMS and signs the patient in, even if typed another way", async () => {
+test("PO-01 a code arrives by WhatsApp and signs the patient in, even if typed another way", async () => {
   const sent = await ask("a", "9876543210");
   assert.equal(sent.status, 200, JSON.stringify(sent.data));
   const code = last("+91 98765 43210");
@@ -69,7 +74,7 @@ test("PO-01 a code arrives by SMS and signs the patient in, even if typed anothe
   t.asha = ok.data.token;
 });
 
-test("PO-02 unknown numbers get the same answer and no SMS", async () => {
+test("PO-02 unknown numbers get the same answer and no message", async () => {
   const before = codes.length;
   const r = await ask("a", "9111111111");
   assert.equal(r.status, 200);
@@ -150,6 +155,43 @@ test("PO-09 staff get their own hospital's public portal link; no login, no link
   const r = await api("GET", "/api/portal-link", { token: t.a });
   assert.equal(r.status, 200, JSON.stringify(r.data));
   assert.equal(r.data.hospital_id, id.a);
-  assert.match(r.data.url, new RegExp(`/patient-login\\?h=${id.a}$`));
+  assert.match(r.data.url, new RegExp(`/patient-login\\?h=${id.a}&name=[a-z0-9-]+$`));
   assert.equal((await api("GET", "/api/portal-link")).status, 401);
+});
+
+test("a local test gets a local link; the live address is used otherwise, and the name goes last", () => {
+  const req = (origin) => ({ get: (k) => (k === "origin" ? origin : "server:6100"), protocol: "http" });
+  const was = process.env.PORTAL_URL;
+  process.env.PORTAL_URL = "https://health.example.test/";
+  assert.equal(portalBase(req("http://localhost:5180")), "http://localhost:5180");
+  assert.equal(portalBase(req("http://localhost.evil.test")), "https://health.example.test");
+  assert.equal(portalBase(req(undefined)), "https://health.example.test");
+  process.env.PORTAL_URL = was ?? "";
+  assert.equal(patientLink("https://a.test/", 3, "City Care & Dental (Main)"), "https://a.test/patient-login?h=3&name=city-care-dental-main");
+  assert.equal(patientLink("https://a.test", 3, ""), "https://a.test/patient-login?h=3");
+});
+
+test("the test number signs in with the fixed code, nothing is sent, and other numbers cannot use it", async () => {
+  await api("POST", "/api/patients", { token: t.a, body: { hospital_id: id.a, FirstName: "Tess", LastName: "Test", Gender: "Female", DateOfBirth: "1990-01-01", PhoneNumber: "9000000077" } });
+  const before = codes.length;
+  assert.equal((await ask("a", "9000000077")).status, 200);
+  assert.equal((await ask("a", "9000000077")).status, 200, "no wait for the test number");
+  assert.equal(codes.length, before, "no message");
+  const ok = await api("POST", "/api/auth/verify-otp", { body: { PhoneNumber: "9000000077", mode: "login", hospital_id: id.a, otp: "135790" } });
+  assert.equal(ok.status, 200, JSON.stringify(ok.data));
+  const other = await api("POST", "/api/auth/verify-otp", { body: { PhoneNumber: "9000000011", mode: "login", hospital_id: id.a, otp: "135790" } });
+  assert.notEqual(other.status, 200);
+});
+
+test("a WhatsApp login code matches the Authentication template: code and hospital name in the text, code on the copy button", async () => {
+  await api("POST", "/api/patients", { token: t.a, body: { hospital_id: id.a, FirstName: "Wati", LastName: "Test", Gender: "Female", DateOfBirth: "1990-01-01", PhoneNumber: "9000000033" } });
+  const r = await ask("a", "9000000033", { channel: "whatsapp" });
+  assert.equal(r.data.channel, "whatsapp", JSON.stringify(r.data));
+  const { template } = waSent.at(-1);
+  const code = template.components[0].parameters[0].text;
+  assert.match(code, /^\d{6}$/);
+  assert.deepEqual(template, { name: "healthxp_login_otp", language: { code: "en_US" }, components: [
+    { type: "body", parameters: [{ type: "text", text: code }, { type: "text", text: "Portal a" }] },
+    { type: "button", sub_type: "url", index: "0", parameters: [{ type: "text", text: code }] },
+  ] });
 });

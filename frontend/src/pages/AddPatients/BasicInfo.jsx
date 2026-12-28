@@ -417,6 +417,7 @@ function BasicInfo() {
             <FormLabel sx={labelStyle}>First Name</FormLabel>
             <Input
               name="FirstName"
+              isReadOnly={!!formData.abhaLocked}
               value={formData.FirstName}
               onChange={handleInputChange}
               placeholder="e.g. Rohan"
@@ -429,6 +430,7 @@ function BasicInfo() {
             <FormLabel sx={labelStyle}>Last Name</FormLabel>
             <Input
               name="LastName"
+              isReadOnly={!!formData.abhaLocked}
               value={formData.LastName}
               onChange={handleInputChange}
               placeholder="e.g. Pillai"
@@ -437,11 +439,12 @@ function BasicInfo() {
             <FormErrorMessage fontSize="13px">{errors.LastName}</FormErrorMessage>
           </FormControl>
 
-          <FormControl isInvalid={!!errors.DateOfBirth} isRequired>
+          <FormControl isInvalid={!!errors.DateOfBirth}>
             <FormLabel sx={labelStyle}>Date of Birth</FormLabel>
             <Input
               type="date"
               name="DateOfBirth"
+              isReadOnly={!!formData.abhaLocked}
               value={formData.DateOfBirth}
               onChange={handleDateChange}
               {...inputStyle}
@@ -450,7 +453,7 @@ function BasicInfo() {
           </FormControl>
 
           <FormControl>
-            <FormLabel sx={labelStyle}>Age</FormLabel>
+            <FormLabel sx={labelStyle}>Age (if date of birth is not known)</FormLabel>
             <Input
               type="number"
               name="Age"
@@ -466,6 +469,7 @@ function BasicInfo() {
             <FormLabel sx={labelStyle}>Gender</FormLabel>
             <Select
               name="Gender"
+              isDisabled={!!formData.abhaLocked}
               value={formData.Gender}
               onChange={handleInputChange}
               placeholder="Select gender"

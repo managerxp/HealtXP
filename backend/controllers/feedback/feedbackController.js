@@ -50,11 +50,10 @@ export const sendFeedback = async (req, res) => {
   }
 
   try {
-    const { patientId, visitId, channel } = req.body;
+    const { patientId, visitId } = req.body;
     const result = await sendFeedbackLink({
       patientId,
       visitId,
-      channel,
     });
     return res.status(200).json({ success: true, data: result });
   } catch (err) {

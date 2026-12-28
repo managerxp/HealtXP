@@ -6,15 +6,17 @@ import { sendTemplateText, whatsappReady } from "./whatsappService.js";
 import { runAutopilotJob } from "./autopilot.js";
 
 const TEMPLATES = { confirmed: "WHATSAPP_APPT_CONFIRM_TEMPLATE", cancelled: "WHATSAPP_APPT_CANCEL_TEMPLATE", reminder: "WHATSAPP_APPT_REMINDER_TEMPLATE", reminder_1h: "WHATSAPP_APPT_REMINDER_1H_TEMPLATE" };
+const DEFAULTS = { confirmed: "healthxp_appt_confirmed_v2", cancelled: "healthxp_appt_cancelled_v2", reminder: "healthxp_appt_reminder_v2", reminder_1h: "healthxp_appt_reminder_1h_v1" };
+const tpl = (kind) => process.env[TEMPLATES[kind]] || DEFAULTS[kind];
 
 // returns "sent", "skipped" (nothing to send to) or "failed" (worth trying again)
 export const notifyAppointment = async (kind, appointmentId, send = sendTemplateText) => {
   try {
-    const template = process.env[TEMPLATES[kind]];
+    const template = tpl(kind);
     if (!template || !whatsappReady()) return "skipped";
     // only patients who said yes to WhatsApp at registration
     const { rows } = await pool.query(
-      `SELECT p.first_name, c.phone_number, h.hospital_name,
+      `SELECT a.hospital_id, p.first_name, c.phone_number, h.hospital_name,
               TRIM(CONCAT_WS(' ', e.first_name, e.last_name)) AS doctor,
               a.appointment_date, s.slot_start_time
          FROM appointments a
@@ -30,7 +32,7 @@ export const notifyAppointment = async (kind, appointmentId, send = sendTemplate
     if (!r?.phone_number) return "skipped";
     const date = new Date(r.appointment_date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
     const time = r.slot_start_time ? String(r.slot_start_time).slice(0, 5) : "your slot";
-    await send({ to: r.phone_number, template, params: [r.first_name, r.hospital_name, r.doctor ? `Dr ${r.doctor}` : "the doctor", date, time] });
+    await send({ to: r.phone_number, template, params: [r.first_name, r.hospital_name, r.doctor ? `Dr ${r.doctor}` : "the doctor", date, time], hospitalId: r.hospital_id });
     return "sent";
   } catch (e) {
     console.error("Appointment WhatsApp not sent:", e.response?.data || e.message);
@@ -41,7 +43,7 @@ export const notifyAppointment = async (kind, appointmentId, send = sendTemplate
 // Reminder about a day before the slot. Runs every 15 minutes and only for hospitals that turned Autopilot on.
 // reminder_sent_at stops a second send; a failed send is cleared so the next run tries again.
 export const sendDueReminders = async (send = sendTemplateText, now = new Date()) => {
-  if (!process.env[TEMPLATES.reminder] || !whatsappReady()) return;
+  if (!tpl("reminder") || !whatsappReady()) return;
   const job = "appointment_reminder";
   try {
     const { rows } = await pool.query(
@@ -65,7 +67,7 @@ export const sendDueReminders = async (send = sendTemplateText, now = new Date()
 // Second reminder, about an hour before the slot (first seen 30 to 90 minutes ahead, so a check every 30 minutes never misses one).
 // automation_log is the memory: an appointment already logged as sent or skipped is not messaged again.
 export const sendHourReminders = async (send = sendTemplateText, now = new Date()) => {
-  if (!process.env[TEMPLATES.reminder_1h] || !whatsappReady()) return;
+  if (!tpl("reminder_1h") || !whatsappReady()) return;
   const job = "appointment_reminder_1h";
   try {
     const { rows } = await pool.query(

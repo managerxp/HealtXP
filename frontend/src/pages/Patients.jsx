@@ -41,6 +41,8 @@ import { patientAPI } from "../utils/api";
 import { useAuth } from "../context/AuthContext";
 import { useWorkspacePage } from "../context/WorkspacePages";
 import EditFormModal from "../components/ui/EditFormModal/EditFormModal";
+import AbdmPatientPanel from "./AbdmPatientPanel";
+import { SHOW_ABDM } from "../utils/api";
 import {
   FeatureCard,
   MetricCard,
@@ -217,6 +219,7 @@ export default function Patients() {
   const currentPage = Math.min(page, lastPage);
   const start = (currentPage - 1) * pageSize;
 
+  const [abdm, setAbdm] = useState(null);
   const close = () => {
     request.current++;
     setMode("");
@@ -414,7 +417,7 @@ export default function Patients() {
                         </button>
                       </td>
                       <td data-label="Demographics">
-                        {ageOf(p)}
+                        {p.dob_estimated ? "about " : ""}{ageOf(p)}
                         {ageOf(p) !== "—" ? " yrs" : ""}, {p.gender || "—"}
                         {p.occupation && <small>{p.occupation}</small>}
                       </td>
@@ -451,6 +454,9 @@ export default function Patients() {
                               >
                                 Edit patient
                               </MenuItem>
+                              {SHOW_ABDM && <MenuItem onClick={() => setAbdm(p)}>
+                                ABDM records
+                              </MenuItem>}
                               <MenuItem
                                 icon={<Trash2 size={15} />}
                                 color="red.600"
@@ -540,7 +546,7 @@ export default function Patients() {
                   {nameOf(previewPatient)}
                 </div>
                 <div style={{ fontSize: "13px", color: "var(--hx-muted)" }}>
-                  {ageOf(previewPatient)} yrs, {previewPatient.gender || "—"}
+                  {previewPatient.dob_estimated ? "about " : ""}{ageOf(previewPatient)} yrs, {previewPatient.gender || "—"}
                 </div>
               </div>
             </div>
@@ -594,6 +600,7 @@ export default function Patients() {
           Opening patient record…
         </p>
       )}
+      {abdm && <AbdmPatientPanel patient={abdm} onClose={() => setAbdm(null)} />}
       {mode === "view" && record && (
         <Details
           patient={record}

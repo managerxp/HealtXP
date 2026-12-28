@@ -305,11 +305,6 @@ const SchemeServiceMapping = lazy(() => import("./modules/Scheme_Management/Sche
 const AdvancePayment = lazy(() => import("./modules/BillingModule/AdvancePayment"));
 const PaymentsDashboard = lazy(() => import("./modules/BillingModule/Payments"));
 const BillingDashboard = lazy(() => import("./modules/BillingModule/Billing"));
-const CardiologyForm = lazy(() => import("./pages/specialtyDepartments/CardiologyForm"));
-const OncologyForm = lazy(() => import("./pages/specialtyDepartments/OncologyForm"));
-const PediatricForm = lazy(() => import("./pages/specialtyDepartments/PediatricForm"));
-const OrthopedicsForm = lazy(() => import("./pages/specialtyDepartments/OrthopedicsForm"));
-const NeurologyForm = lazy(() => import("./pages/specialtyDepartments/NeurologyForm"));
 const ICDMaster = lazy(() => import("./modules/common/ICDMaster"));
 const OPDConsultationPage = lazy(() => import("./modules/OPD/OPDCosultaion"));
 const OPDPrescriptionsPage = lazy(() => import("./modules/OPD/OPDPrescriptions"));
@@ -372,7 +367,6 @@ const EmpBankDetailsInfo = lazy(() => import("./modules/HRModule/AddEmployees/Em
 const FeedbackDashboard = lazy(() => import("./modules/feedback/FeedbackDashboard.jsx"));
 const FeedbackPage = lazy(() => import("./modules/feedback/FeedbackPage.jsx"));
 const ComplianceTracker = lazy(() => import("./modules/wasteManagement/ComplianceTracker.jsx"));
-const DentalConsultationForm = lazy(() => import("./modules/dentalManagement/DentalConsultation.jsx"));
 
 // CMS – Complaint Management System
 const CreateComplaint = lazy(() => import("./modules/complaints/CreateComplaint.jsx"));
@@ -399,6 +393,8 @@ const HRReportsPage = lazy(() => import("./modules/HRModule/Reports/HRReportsPag
 const LeaveReportPage = lazy(() => import("./modules/HRModule/Reports/LeaveReportPage.jsx"));
 const AdminPage = lazy(() => import("./pages/AdminDashboard.jsx"));
 const AdminPlans = lazy(() => import("./pages/AdminPlans.jsx"));
+const MasterTemplates = lazy(() => import("./pages/MasterTemplates.jsx"));
+const AdminUsage = lazy(() => import("./pages/AdminUsage.jsx"));
 const SelectPlan = lazy(() => import("./pages/SelectPlan.jsx"));
 const MyPlan = lazy(() => import("./pages/MyPlan.jsx"));
 const LeaveTypeManagement = lazy(() => import("./modules/HRModule/Leave/LeaveTypeManagement.jsx"));
@@ -421,12 +417,56 @@ const BooksAndLedgers = lazy(() => import("./modules/FinanceAccounting/BooksAndL
 const PayablesAndReceivables = lazy(() => import("./modules/FinanceAccounting/PayablesAndReceivables.jsx"));
 const FinancialReports = lazy(() => import("./modules/FinanceAccounting/FinancialReports.jsx"));
 
+const PayOnline = lazy(() => import("./pages/PayOnline.jsx"));
 const PatientLogin = lazy(() => import("./pages/PatientLogin.jsx"));
 const PatientPortal = lazy(() => import("./pages/PatientPortal.jsx"));
+const PublicClinic = lazy(() => import("./pages/PublicClinic.jsx"));
 const PrivacyNotice = lazy(() => import("./pages/PrivacyNotice.jsx"));
 const PrivacyAdmin = lazy(() => import("./pages/PrivacyAdmin.jsx"));
 const Autopilot = lazy(() => import("./pages/Autopilot.jsx"));
+const WhatsAppInbox = lazy(() => import("./pages/WhatsAppInbox.jsx"));
+const BranchOverview = lazy(() => import("./pages/BranchOverview.jsx"));
 const PatientPortalLink = lazy(() => import("./pages/PatientPortalLink.jsx"));
+const WaitingRoomDisplay = lazy(() => import("./pages/WaitingRoomDisplay.jsx"));
+const WaitingRoomControl = lazy(() => import("./modules/OPD/WaitingRoomControl.jsx"));
+const PurchaseAnalytics = lazy(() => import("./pages/PurchaseAnalytics.jsx"));
+const AssetDepreciation = lazy(() => import("./pages/AssetDepreciation.jsx"));
+const PurchaseSettings = lazy(() => import("./pages/PurchaseSettings.jsx"));
+const CustomForms = lazy(() => import("./pages/CustomForms.jsx"));
+const DentalCare = lazy(() => import("./pages/DentalCare.jsx"));
+const Appraisals = lazy(() => import("./pages/Appraisals.jsx"));
+const FhirKeys = lazy(() => import("./pages/FhirKeys.jsx"));
+const Hl7Settings = lazy(() => import("./pages/Hl7Settings.jsx"));
+const StaffMeals = lazy(() => import("./pages/StaffMeals.jsx"));
+const Ambulance = lazy(() => import("./pages/Ambulance.jsx"));
+const Canteen = lazy(() => import("./pages/Canteen.jsx"));
+const IvfCare = lazy(() => import("./pages/IvfCare.jsx"));
+const Optical = lazy(() => import("./pages/Optical.jsx"));
+const Ayurveda = lazy(() => import("./pages/Ayurveda.jsx"));
+const VideoVisits = lazy(() => import("./pages/VideoVisits.jsx"));
+const ReferralTracker = lazy(() => import("./pages/ReferralTracker.jsx"));
+const NursingStation = lazy(() => import("./pages/NursingStation.jsx"));
+const LabAlerts = lazy(() => import("./pages/LabAlerts.jsx"));
+const ChildHealth = lazy(() => import("./pages/ChildHealth.jsx"));
+const PregnancyCare = lazy(() => import("./pages/PregnancyCare.jsx"));
+const EyeCare = lazy(() => import("./pages/EyeCare.jsx"));
+const PsychiatryCare = lazy(() => import("./pages/PsychiatryCare.jsx"));
+const DiabetesCare = lazy(() => import("./pages/DiabetesCare.jsx"));
+const TdsForm16 = lazy(() => import("./pages/TdsForm16.jsx"));
+const GoLive = lazy(() => import("./pages/GoLive.jsx"));
+const SafetyRegisters = lazy(() => import("./pages/SafetyRegisters.jsx"));
+const Backups = lazy(() => import("./pages/Backups.jsx"));
+const Security = lazy(() => import("./pages/Security.jsx"));
+const QueueStatus = lazy(() => import("./pages/QueueStatus.jsx"));
+const CounterQr = lazy(() => import("./pages/CounterQr.jsx"));
+const RadiologyAlerts = lazy(() => import("./pages/RadiologyAlerts.jsx"));
+const Radiology = lazy(() => import("./pages/Radiology.jsx"));
+const OperationTheatre = lazy(() => import("./pages/OperationTheatre.jsx"));
+const SurgeryOrders = lazy(() => import("./pages/SurgeryOrders.jsx"));
+const OtRecovery = lazy(() => import("./pages/OtRecovery.jsx"));
+const OtResources = lazy(() => import("./pages/OtResources.jsx"));
+const OtBilling = lazy(() => import("./pages/OtBilling.jsx"));
+const OtDashboard = lazy(() => import("./pages/OtDashboard.jsx"));
 
 function App() {
   return (
@@ -435,12 +475,70 @@ function App() {
         <Router>
           <Suspense fallback={<div role="status" style={{ padding: 24 }}>Loading...</div>}>
           <Routes>
+            <Route path="/features" element={<LandingPage page="features" />} />
+            <Route path="/pricing" element={<LandingPage page="pricing" />} />
+            <Route path="/why" element={<LandingPage page="why" />} />
+            <Route path="/modules" element={<LandingPage page="modules" />} />
+            <Route path="/how-it-works" element={<LandingPage page="how" />} />
             <Route path="/login" element={<Login />} />
             <Route path="/patient-login" element={<PatientLogin />} />
+            <Route path="/pay/:token" element={<PayOnline />} />
             <Route path="/patient-portal" element={<PatientPortal />} />
+            <Route path="/clinic/:id" element={<PublicClinic />} />
             <Route path="/privacy" element={<PrivacyNotice />} />
+            <Route path="/purchase-analytics" element={<ProtectedRoute><Layout><PurchaseAnalytics /></Layout></ProtectedRoute>} />
+            <Route path="/depreciation" element={<ProtectedRoute><Layout><AssetDepreciation /></Layout></ProtectedRoute>} />
+            <Route path="/purchase/settings" element={<ProtectedRoute><Layout><PurchaseSettings /></Layout></ProtectedRoute>} />
+            <Route path="/custom-forms" element={<ProtectedRoute><Layout><CustomForms /></Layout></ProtectedRoute>} />
+            <Route path="/custom-forms/:mode/:id" element={<ProtectedRoute><Layout><CustomForms /></Layout></ProtectedRoute>} />
+            <Route path="/custom-forms/:mode/:id/:patientId" element={<ProtectedRoute><Layout><CustomForms /></Layout></ProtectedRoute>} />
+            <Route path="/dental" element={<ProtectedRoute><Layout><DentalCare /></Layout></ProtectedRoute>} />
+            <Route path="/appraisals" element={<ProtectedRoute><Layout><Appraisals /></Layout></ProtectedRoute>} />
+            <Route path="/fhir-keys" element={<ProtectedRoute><Layout><FhirKeys /></Layout></ProtectedRoute>} />
+            <Route path="/hl7" element={<ProtectedRoute><Layout><Hl7Settings /></Layout></ProtectedRoute>} />
+            <Route path="/staff-meals" element={<ProtectedRoute><Layout><StaffMeals /></Layout></ProtectedRoute>} />
+            <Route path="/ambulance" element={<ProtectedRoute><Layout><Ambulance /></Layout></ProtectedRoute>} />
+            <Route path="/canteen" element={<ProtectedRoute><Layout><Canteen /></Layout></ProtectedRoute>} />
+            <Route path="/ivf" element={<ProtectedRoute><Layout><IvfCare /></Layout></ProtectedRoute>} />
+            <Route path="/optical" element={<ProtectedRoute><Layout><Optical /></Layout></ProtectedRoute>} />
+            <Route path="/ayurveda" element={<ProtectedRoute><Layout><Ayurveda /></Layout></ProtectedRoute>} />
+            <Route path="/video-visits" element={<ProtectedRoute><Layout><VideoVisits /></Layout></ProtectedRoute>} />
+            <Route path="/referral-tracker" element={<ProtectedRoute><Layout><ReferralTracker /></Layout></ProtectedRoute>} />
+            <Route path="/referral-tracker/:id" element={<ProtectedRoute><Layout><ReferralTracker /></Layout></ProtectedRoute>} />
+            <Route path="/nursing" element={<ProtectedRoute><Layout><NursingStation /></Layout></ProtectedRoute>} />
+            <Route path="/nursing/:admissionId" element={<ProtectedRoute><Layout><NursingStation /></Layout></ProtectedRoute>} />
+            <Route path="/lab-alerts" element={<ProtectedRoute><Layout><LabAlerts /></Layout></ProtectedRoute>} />
+            <Route path="/child-health" element={<ProtectedRoute><Layout><ChildHealth /></Layout></ProtectedRoute>} />
+            <Route path="/child-health/:patientId" element={<ProtectedRoute><Layout><ChildHealth /></Layout></ProtectedRoute>} />
+            <Route path="/pregnancy" element={<ProtectedRoute><Layout><PregnancyCare /></Layout></ProtectedRoute>} />
+            <Route path="/pregnancy/:patientId" element={<ProtectedRoute><Layout><PregnancyCare /></Layout></ProtectedRoute>} />
+            <Route path="/eye" element={<ProtectedRoute><Layout><EyeCare /></Layout></ProtectedRoute>} />
+            <Route path="/eye/:patientId" element={<ProtectedRoute><Layout><EyeCare /></Layout></ProtectedRoute>} />
+            <Route path="/psychiatry" element={<ProtectedRoute><Layout><PsychiatryCare /></Layout></ProtectedRoute>} />
+            <Route path="/psychiatry/:patientId" element={<ProtectedRoute><Layout><PsychiatryCare /></Layout></ProtectedRoute>} />
+            <Route path="/diabetes" element={<ProtectedRoute><Layout><DiabetesCare /></Layout></ProtectedRoute>} />
+            <Route path="/diabetes/:patientId" element={<ProtectedRoute><Layout><DiabetesCare /></Layout></ProtectedRoute>} />
+            <Route path="/tds" element={<ProtectedRoute><Layout><TdsForm16 /></Layout></ProtectedRoute>} />
+            <Route path="/go-live" element={<ProtectedRoute><Layout><GoLive /></Layout></ProtectedRoute>} />
+            <Route path="/safety-registers" element={<ProtectedRoute><Layout><SafetyRegisters /></Layout></ProtectedRoute>} />
+            <Route path="/backups" element={<ProtectedRoute><Layout><Backups /></Layout></ProtectedRoute>} />
+            <Route path="/security" element={<ProtectedRoute><Layout><Security /></Layout></ProtectedRoute>} />
             <Route path="/privacy-requests" element={<ProtectedRoute><Layout><PrivacyAdmin /></Layout></ProtectedRoute>} />
             <Route path="/autopilot" element={<ProtectedRoute><Layout><Autopilot /></Layout></ProtectedRoute>} />
+            <Route path="/whatsapp-inbox" element={<ProtectedRoute><Layout><WhatsAppInbox /></Layout></ProtectedRoute>} />
+            <Route path="/branch-overview" element={<ProtectedRoute><Layout><BranchOverview /></Layout></ProtectedRoute>} />
+            <Route path="/queue" element={<QueueStatus />} />
+            <Route path="/waiting-room" element={<WaitingRoomDisplay />} />
+            <Route path="/queue/:visitId" element={<QueueStatus />} />
+            <Route path="/ot" element={<ProtectedRoute><Layout><OperationTheatre /></Layout></ProtectedRoute>} />
+            <Route path="/surgery-orders" element={<ProtectedRoute><Layout><SurgeryOrders /></Layout></ProtectedRoute>} />
+            <Route path="/ot-recovery" element={<ProtectedRoute><Layout><OtRecovery /></Layout></ProtectedRoute>} />
+            <Route path="/ot-resources" element={<ProtectedRoute><Layout><OtResources /></Layout></ProtectedRoute>} />
+            <Route path="/ot-billing" element={<ProtectedRoute><Layout><OtBilling /></Layout></ProtectedRoute>} />
+            <Route path="/ot-dashboard" element={<ProtectedRoute><Layout><OtDashboard /></Layout></ProtectedRoute>} />
+            <Route path="/radiology-alerts" element={<ProtectedRoute><Layout><RadiologyAlerts /></Layout></ProtectedRoute>} />
+            <Route path="/radiology" element={<ProtectedRoute><Layout><Radiology /></Layout></ProtectedRoute>} />
+            <Route path="/counter-qr" element={<ProtectedRoute><Layout><CounterQr /></Layout></ProtectedRoute>} />
             <Route path="/patient-portal-link" element={<ProtectedRoute><Layout><PatientPortalLink /></Layout></ProtectedRoute>} />
             <Route path="/" element={<LandingPage />} />
             <Route
@@ -3450,60 +3548,15 @@ function App() {
 
             {/* specality departments */}
 
-            <Route
-              path="/cardiology-master"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <CardiologyForm />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
+            <Route path="/cardiology-master" element={<Navigate to="/custom-forms" replace />} />
 
-            <Route
-              path="/oncology-master"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <OncologyForm />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
+            <Route path="/oncology-master" element={<Navigate to="/custom-forms" replace />} />
 
-            <Route
-              path="/pediatrics-master"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <PediatricForm />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
+            <Route path="/pediatrics-master" element={<Navigate to="/custom-forms" replace />} />
 
-            <Route
-              path="/orthopedics-master"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <OrthopedicsForm />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
+            <Route path="/orthopedics-master" element={<Navigate to="/custom-forms" replace />} />
 
-            <Route
-              path="/neurology-master"
-              element={
-                <ProtectedRoute>
-                  <Layout>
-                    <NeurologyForm />
-                  </Layout>
-                </ProtectedRoute>
-              }
-            />
+            <Route path="/neurology-master" element={<Navigate to="/custom-forms" replace />} />
 
             <Route
               path="/icd-master"
@@ -4226,9 +4279,7 @@ function App() {
               path="/dental-management"
               element={
                 <ProtectedRoute>
-                  <Layout>
-                    <DentalConsultationForm/>
-                  </Layout>
+                  <Navigate to="/dental" replace />
                 </ProtectedRoute>
               }
             /> 
@@ -4265,10 +4316,28 @@ function App() {
             />
 
             <Route
+              path="/admin-usage"
+              element={
+                <ProtectedRoute superAdminOnly>
+                    <AdminUsage />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
               path="/admin-plans"
               element={
                 <ProtectedRoute superAdminOnly>
                     <AdminPlans />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/master-templates"
+              element={
+                <ProtectedRoute superAdminOnly>
+                    <MasterTemplates />
                 </ProtectedRoute>
               }
             />
@@ -4391,6 +4460,16 @@ function App() {
               }
             />
 
+            <Route
+              path="/waiting-room-control"
+              element={
+                <ProtectedRoute>
+                  <Layout>
+                    <WaitingRoomControl />
+                  </Layout>
+                </ProtectedRoute>
+              }
+            />
             <Route
               path="/active-visits"
               element={

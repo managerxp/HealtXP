@@ -24,6 +24,7 @@ export const createPrescription = async (req, res) => {
       preferred_excersise,
       instructions
     } = req.body;
+    const follow_up_date = /^\d{4}-\d{2}-\d{2}$/.test(req.body.follow_up_date) ? req.body.follow_up_date : null;
 
     // Validate required fields
     if (!hospital_id) {
@@ -130,10 +131,11 @@ export const createPrescription = async (req, res) => {
         preferred_diet,
         preferred_excersise,
         instructions,
+        follow_up_date,
         prescription_date,
         created_at
       ) VALUES (
-        $1, $2, $3, $4, $5, $6, $7::jsonb, $8::jsonb, $9::jsonb, $10::jsonb, $11, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+        $1, $2, $3, $4, $5, $6, $7::jsonb, $8::jsonb, $9::jsonb, $10::jsonb, $11, $12, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
       ) RETURNING *
     `;
 
@@ -148,23 +150,28 @@ export const createPrescription = async (req, res) => {
       formatJSON(medicine),
       formatJSON(preferred_diet),
       formatJSON(preferred_excersise),
-      instructions || null
+      instructions || null,
+      follow_up_date
     ];
 
     const result = await client.query(query, values);
 
     // Every lab test the doctor picked becomes a real lab order, so the lab queue sees it.
     // A test typed by hand is matched to the lab test list by name; anything else stays on the prescription only.
-    const labOrders = [];
+    const labOrders = [], notSent = [];
     const wanted = (Array.isArray(investigations) ? investigations : []).filter((i) => i && (i.order_type || 'Lab Test') === 'Lab Test');
     for (const inv of wanted) {
       const found = await client.query(
         `SELECT test_id, test_name FROM master_lab_tests
-          WHERE hospital_id = $1 AND (test_id = $2 OR LOWER(test_name) = LOWER($3)) ORDER BY (test_id = $2) DESC LIMIT 1`,
+          WHERE hospital_id = $1 AND (test_id = $2 OR LOWER(test_name) = LOWER($3))
+          -- two tests can share a name (the clinic's own and the standard one): take the one with a price
+          ORDER BY (test_id = $2) DESC NULLS LAST,
+            EXISTS (SELECT 1 FROM service_item_mapping m WHERE m.service_type = 'labtest' AND m.service_ref_id = master_lab_tests.test_id AND m.hospital_id = $1 AND m.is_active) DESC
+          LIMIT 1`,
         [hospital_id, Number(inv.test_id) || null, String(inv.order_name || '').trim()],
       );
       const test = found.rows[0];
-      if (!test) continue;
+      if (!test) { if (String(inv.order_name || '').trim()) notSent.push(String(inv.order_name).trim()); continue; }
       const already = await client.query(
         `SELECT 1 FROM investigation_orders WHERE visit_id = $1 AND test_id = $2 AND status <> 'cancelled'`,
         [visit_id, test.test_id],
@@ -217,7 +224,8 @@ export const createPrescription = async (req, res) => {
       success: true,
       message: 'Prescription created successfully',
       data: result.rows[0],
-      lab_orders: labOrders
+      lab_orders: labOrders,
+      not_sent_to_lab: notSent
     });
 
   } catch (error) {
@@ -373,6 +381,7 @@ export const getPrescriptions = async (req, res) => {
         p.preferred_diet,
         p.preferred_excersise,
         p.instructions,
+        p.follow_up_date::text AS follow_up_date,
         p.prescription_date,
         p.created_at,
         pat.consult_doctor_id,
@@ -486,6 +495,7 @@ export const getPrescriptionsByPatientId = async (req, res) => {
         p.preferred_diet,
         p.preferred_excersise,
         p.instructions,
+        p.follow_up_date::text AS follow_up_date,
         p.prescription_date,
         p.created_at,
         pat.consult_doctor_id,
@@ -596,6 +606,7 @@ export const getPrescriptionById = async (req, res) => {
         p.preferred_diet,
         p.preferred_excersise,
         p.instructions,
+        p.follow_up_date::text AS follow_up_date,
         p.prescription_date,
         p.created_at,
         pat.consult_doctor_id,

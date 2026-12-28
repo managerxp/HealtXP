@@ -1,0 +1,76 @@
+/* the app's teal is the only accent */
+.vg-header { position: sticky; top: 0; z-index: 30; padding: 6px clamp(6px, 1vw, 18px) 0; --vg-accent: #0F766E; --vg-soft: #E6F4F1; }
+html[data-hx-theme="dark"] .vg-header { --vg-accent: #2DD4BF; --vg-soft: #12302c; }
+.vg-toolbar { display: flex; position: relative; z-index: 2; align-items: center; gap: 8px; min-height: 58px; padding: 4px 8px 4px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 2px 7px #18224412; }
+.vg-toolbar .ws-top-brand { border-right: 1px solid var(--line); padding-right: 12px; max-width: 200px; }
+.vg-nav { display: flex; flex: 1 1 0; min-width: 0; align-items: stretch; justify-content: flex-start; gap: 2px; }
+.vg-nav .vg-module { display: flex; flex: 0 1 96px; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; padding: 6px 4px; font: inherit; font-size: clamp(11px, .85vw, 13px); font-weight: 700; line-height: 1.15; color: var(--ink); background: none; border: 0; border-radius: 12px; text-align: center; text-decoration: none; cursor: pointer; }
+.vg-module:hover, .vg-task:hover, .vg-toggle:hover, .vg-pages button:enabled:hover { background: var(--vg-soft); color: var(--vg-accent); }
+.vg-nav .vg-module[data-active="true"] { color: #fff; background: #0F766E; }
+.vg-module:focus-visible, .vg-task:focus-visible, .vg-toggle:focus-visible { outline: 3px solid var(--vg-accent); outline-offset: 1px; }
+/* the keyboard letters show only while someone is using the menu with the keyboard */
+.vg-label strong { font-weight: inherit; }
+.vg-header:has(.vg-nav :focus-visible, .vg-panel :focus-visible) .vg-label strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* one bar: search is a round button that opens into a box */
+.vg-toolbar .ws-topbar-left { flex: 0 0 auto; }
+.vg-toolbar .ws-topbar-crumb { display: none; }
+.vg-toolbar .ws-topbar-actions { gap: 6px; }
+.vg-header:not([data-compact]) .ws-global-search { width: 40px; height: 40px; padding: 0; justify-content: center; border-radius: 999px; }
+.vg-header:not([data-compact]) .ws-global-search input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.vg-header:not([data-compact]) .ws-global-search .ws-search-kbd { display: none; }
+.vg-header:not([data-compact]) .ws-global-search:focus-within { position: absolute; right: 8px; top: 8px; z-index: 5; width: min(440px, 80vw); padding: 0 14px; justify-content: flex-start; background: var(--surface); }
+.vg-header:not([data-compact]) .ws-global-search:focus-within input { position: static; opacity: 1; cursor: text; }
+/* many tabs (a hospital): the logo alone names the place */
+@media (max-width: 1700px) { .vg-toolbar:has(.vg-module:nth-child(11)) .ws-top-brand span { display: none; } }
+@media (max-width: 1450px) { .vg-nav .vg-module svg { width: 18px; height: 18px; } .vg-toolbar:has(.vg-module:nth-child(11)) .ws-top-brand { border: 0; padding: 0; } }
+
+.vg-panel { position: absolute; top: calc(100% + 9px); z-index: 1; display: flex; max-width: calc(100% - 24px); max-height: calc(100dvh - var(--nav-height, 120px) - 20px); padding: 5px; color: var(--ink); background: var(--surface); border-radius: 18px; box-shadow: 0 9px 28px #18224440, 0 2px 5px #18224412; }
+/* keeps the gap between a tab and its panel reachable by the mouse */
+.vg-panel::after { content: ""; position: absolute; inset: -10px 0 auto; height: 10px; }
+.vg-panel::before { content: ""; position: absolute; top: -10px; left: var(--pointer); transform: translateX(-50%); border: solid transparent; border-width: 0 11px 11px; border-bottom-color: var(--surface); }
+.vg-art { position: relative; isolation: isolate; overflow: hidden; flex: 0 0 154px; display: flex; flex-direction: column; justify-content: center; padding: 15px; color: var(--vg-accent); background: var(--vg-soft); border-radius: 14px 0 0 14px; }
+.vg-art::before, .vg-art::after { content: ""; position: absolute; z-index: -1; bottom: -44px; left: -32%; width: 170%; height: 54%; border-radius: 50%; background: #0F766E14; transform: rotate(13deg); }
+.vg-art::after { transform: rotate(-15deg); background: #0F766E10; }
+.vg-art h2 { font-size: 17px; font-weight: 750; line-height: 1.25; margin: 0; }
+.vg-illustration { align-self: center; margin: 10px 0 2px; color: var(--vg-accent); }
+.vg-links { flex: 1; min-width: 0; padding: 10px 4px; overflow-y: auto; overscroll-behavior: contain; }
+.vg-task-columns { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); }
+.vg-task-columns section { padding: 0 9px; min-width: 0; }
+.vg-task-columns section + section { border-left: 1px solid var(--line); }
+.vg-task-columns h3 { margin: 2px 8px 6px; font-size: 11px; font-weight: 750; line-height: 1.35; text-transform: uppercase; letter-spacing: .07em; opacity: .7; }
+.vg-task-columns h3.is-continued { visibility: hidden; }
+.vg-task { display: flex; align-items: center; min-height: 31px; padding: 5px 8px; font-size: 14px; font-weight: 500; line-height: 1.35; color: var(--ink); text-decoration: none; border-radius: 8px; overflow-wrap: anywhere; }
+.vg-task[aria-current="page"] { background: var(--vg-soft); color: var(--vg-accent); font-weight: 700; }
+.vg-pages { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 13px; }
+.vg-pages button { padding: 8px; border-radius: 8px; border: 0; background: none; cursor: pointer; color: inherit; }
+.vg-pages button:disabled { opacity: .45; cursor: default; }
+
+.vg-toggle { display: grid; place-items: center; flex: 0 0 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: var(--vg-accent); cursor: pointer; }
+.vg-header[data-compact] .vg-toolbar { flex-wrap: wrap; padding-left: 6px; gap: 6px; }
+.vg-header[data-compact] .ws-top-brand { border: 0; padding: 0; min-width: 0; }
+.vg-header[data-compact] .ws-topbar-left { flex: 1; min-width: 0; justify-content: flex-end; }
+.vg-header[data-compact] :is(.vg-nav, .vg-hide-compact) { display: none; }
+.vg-header[data-menu-open] .vg-nav { display: grid; order: 10; flex: 1 0 100%; grid-template-columns: repeat(auto-fit, minmax(min(135px, 100%), 1fr)); gap: 4px; padding: 6px 0; border-top: 1px solid var(--line); max-height: calc(100dvh - 130px); overflow-y: auto; overscroll-behavior: contain; }
+.vg-header[data-menu-open] .vg-module { flex-direction: row; justify-content: flex-start; gap: 8px; min-height: 46px; padding: 8px; font-size: 13px; text-align: left; }
+.vg-header[data-menu-open] .vg-module svg { flex: none; }
+.vg-header[data-menu-open] .vg-nav:has([aria-expanded="true"]) .vg-module:not([aria-expanded="true"]) { display: none; }
+.vg-header[data-menu-open] .vg-module[aria-expanded="true"] { grid-column: 1 / -1; }
+.vg-header[data-menu-open] .vg-module[aria-expanded="true"]::after { content: "‹ All menus"; margin-left: auto; font-weight: 500; }
+
+@media (max-width: 760px) { .vg-task { min-height: 44px; } }
+/* phones: the search box moves to its own line while the menu is open */
+@media (max-width: 600px) {
+  .vg-toolbar .ws-topbar-left { display: contents; }
+  .vg-toolbar .ws-global-search { display: none; }
+  .vg-header[data-menu-open] .ws-global-search { display: flex; order: 5; flex: 1 0 100%; width: 100%; }
+  .vg-toolbar .ws-topbar-actions { margin-left: auto; gap: 4px; }
+  .vg-toolbar .ws-top-brand { max-width: 30vw; }
+}
+@media (max-width: 420px) { .vg-toolbar .ws-top-brand span { display: none; } }
+@media (max-width: 540px) {
+  .vg-panel { flex-direction: column; }
+  .vg-art { flex: 0 0 auto; padding: 8px 14px; border-radius: 14px 14px 0 0; }
+  .vg-illustration { display: none; }
+  .vg-links { flex: 0 1 auto; min-height: 0; padding: 8px 0; }
+}

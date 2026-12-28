@@ -1270,7 +1270,7 @@ export const getSamplePreviewData = async (req, res) => {
         reported_time: "03-Sep-2026 10:45 AM",
         test_name: "Complete Blood Count (CBC) & Lipid Profile",
         patient: {
-          patient_name: "Vikash Sharma",
+          patient_name: "Sample Patient",
           umr_no: "UMR-882910",
           visit_id: "OPD-2026-4412",
           age: "34",
@@ -1301,7 +1301,7 @@ export const getSamplePreviewData = async (req, res) => {
         prescription_date: "03-Sep-2026",
         visit_id: "OPD-2026-4412",
         patient: {
-          patient_name: "Vikash Sharma",
+          patient_name: "Sample Patient",
           umr_no: "UMR-882910",
           age: "34",
           gender: "Male",
@@ -1352,7 +1352,7 @@ export const getSamplePreviewData = async (req, res) => {
         length_of_stay_days: 5,
         length_of_stay_hours: 5,
         patient: {
-          patient_name: "Vikash Sharma",
+          patient_name: "Sample Patient",
           umr_no: "UMR-882910",
           admission_number: "ADM-2026-0812",
           age: "34",
@@ -1429,7 +1429,7 @@ export const getSamplePreviewData = async (req, res) => {
       payment_status: "PAID",
       payment_mode: "Cash / UPI",
       patient: {
-        patient_name: "Vikash Sharma",
+        patient_name: "Sample Patient",
         umr_no: "UMR-882910",
         visit_id: "OPD-2026-4412",
       },

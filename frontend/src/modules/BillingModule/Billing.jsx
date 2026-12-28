@@ -16,6 +16,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useReactToPrint } from 'react-to-print';
 import DocumentPrintModal from '../Customization/DocumentPrintModal';
+import PayLinkButton from './PayLinkButton';
 import SplitPayment, { splitIsValid, splitPayload } from '../../components/hims/SplitPayment';
 import NewBill from './NewBill';
 import { autoPrintReceipt } from '../../utils/printing';
@@ -43,10 +44,10 @@ const UnpaidInvoicesPage = () => {
   const { user } = useAuth();
   const hospitalId = user?.hospital_id;
   const employeeId = user?.id || user?.employee_id;
-  const hospitalName = user?.hospital_name || 'Hospital Name';
-  const hospitalAddress = user?.hospital_address || 'Hospital Address Line 1, City - 000000';
-  const hospitalPhone = user?.hospital_phone || '+91 00000 00000';
-  const hospitalEmail = user?.hospital_email || 'info@hospital.com';
+  const hospitalName = user?.hospital_name || '';
+  const hospitalAddress = user?.hospital_address || '';
+  const hospitalPhone = user?.hospital_phone || '';
+  const hospitalEmail = user?.hospital_email || '';
   
   const [activeTab, setActiveTab] = useState(0); // 0: Unpaid, 1: Paid
   
@@ -745,6 +746,7 @@ const UnpaidInvoicesPage = () => {
                 >
                   Print Custom Invoice
                 </Button>
+                {!selectedInvoice?.is_paid && selectedInvoice && <PayLinkButton invoice={selectedInvoice} />}
                 <Button leftIcon={<FiDownload size={12} />} variant="outline" borderColor="var(--hxp-green-ink)" color="var(--hxp-green-ink)" onClick={handleDownloadPDF} size="sm" h="32px" px="14px" borderRadius="6px" fontSize="13px" isDisabled={!selectedInvoice} _hover={{ bg: "var(--hx-success-soft)" }}>
                   Download PDF
                 </Button>
@@ -1073,7 +1075,7 @@ const UnpaidInvoicesPage = () => {
             <Flex direction="column" align="center" borderBottom="2px solid #000" pb="8px" mb="16px">
               <Heading fontSize="20px" fontWeight="bold" color="#000">{hospitalName}</Heading>
               <Text fontSize="13px" color="var(--hx-ink-2)">{hospitalAddress}</Text>
-              <Text fontSize="13px" color="var(--hx-ink-2)">Ph: {hospitalPhone} | Email: {hospitalEmail}</Text>
+              <Text fontSize="13px" color="var(--hx-ink-2)">{[hospitalPhone && `Ph: ${hospitalPhone}`, hospitalEmail && `Email: ${hospitalEmail}`].filter(Boolean).join(' | ')}</Text>
             </Flex>
 
             <Flex justify="space-between" align="flex-end" mb="16px">

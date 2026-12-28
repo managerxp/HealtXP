@@ -45,7 +45,7 @@ Q: How do I change or cancel an appointment?
 A: Please call [reception number] or visit the reception desk. We will find a new time for you.
 
 Q: Where can I get my lab report?
-A: Reports are shared on your patient portal at https://healthxp.managerxp.com once the lab finishes them. Sign in with your phone number and the code we send by SMS. You can also collect a printed copy from the laboratory counter.
+A: Reports are shared on your patient portal at https://healthxp.managerxp.com once the lab finishes them. Sign in with your phone number and the code we send on WhatsApp. You can also collect a printed copy from the laboratory counter.
 
 Q: How do I see my discharge summary?
 A: It appears in your patient portal at https://healthxp.managerxp.com after you are discharged. If you cannot find it, please call [reception number].

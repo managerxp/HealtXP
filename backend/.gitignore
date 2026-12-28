@@ -41,3 +41,8 @@ Thumbs.db
 .env.local
 .env.development.local
 uploads/
+
+ocr-data/
+
+# database backups (contain every clinic's data)
+backups/

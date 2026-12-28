@@ -1,4 +1,5 @@
 import bcryptjs from "bcryptjs";
+import { checkSecondStep } from "../routes/twoStep.js";
 import jwt from "jsonwebtoken";
 import pool from "../config/database.js";
 import { getHospitalSubscriptionState } from "./common/plan.Controller.js";
@@ -9,7 +10,6 @@ import {
   verifyStoredOtp,
 } from "../services/otpService.js";
 import { sendTemplateText, whatsappReady } from "../services/whatsappService.js";
-import { sendSmsOtp } from "../services/smsService.js";
 import { sendPasswordResetOtpEmail } from "../services/mailerService.js";
 
 // login function only for admin and employees
@@ -99,6 +99,10 @@ export const login = async (req, res) => {
       });
     }
 
+    // Two-step login: only accounts that turned it on are asked for the code
+    const second = await checkSecondStep(user, req.body.code);
+    if (second) return res.status(401).json({ message: second, needs_code: true });
+
     // Fetch hospital details with country and currency
     const hospitalQuery = `
       SELECT 
@@ -106,6 +110,8 @@ export const login = async (req, res) => {
         h.hospital_name,
         h.hospital_code,
         h.logo_url,
+        h.facility_type,
+        h.speciality,
         h.is_active as hospital_active,
         h.address,
         c.country_name,
@@ -181,6 +187,8 @@ export const login = async (req, res) => {
         hospital_name: hospital.hospital_name,
         hospital_code: hospital.hospital_code,
         hospital_logo: hospital.logo_url,
+        facility_type: hospital.facility_type,
+        speciality: hospital.speciality,
         hospital_address: hospital.address,
 
         // Country and Currency details
@@ -213,6 +221,8 @@ export const login = async (req, res) => {
         hospital_name: hospital.hospital_name,
         hospital_code: hospital.hospital_code,
         hospital_logo: hospital.logo_url,
+        facility_type: hospital.facility_type,
+        speciality: hospital.speciality,
         hospital_address: hospital.address,
 
 
@@ -274,6 +284,8 @@ export const verifyToken = async (req, res) => {
         hospital_name: decoded.hospital_name,
         hospital_code: decoded.hospital_code,
         hospital_logo: decoded.hospital_logo,
+        facility_type: decoded.facility_type,
+        speciality: decoded.speciality,
         hospital_address: decoded.hospital_address,
 
         // Country and Currency details
@@ -309,18 +321,31 @@ const findPatientPhone = async (hospital_id, phone) => {
 };
 
 export const hospitalName = async (req, res) => {
-  const { rows } = await pool.query("SELECT hospital_name FROM hospital_info WHERE hospital_id = $1", [parseInt(req.params.id) || 0]);
-  return rows[0] ? res.json({ success: true, name: rows[0].hospital_name }) : res.status(404).json({ success: false });
+  const { rows } = await pool.query("SELECT hospital_name, logo_url FROM hospital_info WHERE hospital_id = $1", [parseInt(req.params.id) || 0]);
+  return rows[0] ? res.json({ success: true, name: rows[0].hospital_name, logo: rows[0].logo_url }) : res.status(404).json({ success: false });
+};
+
+// Testing only: one pretend number gets a fixed code and nothing is sent. Both settings must be there,
+// and it is off on a live server (NODE_ENV=production).
+const testCodeFor = (digits) => {
+  const { NODE_ENV, PATIENT_TEST_PHONE: phone, PATIENT_TEST_CODE: code } = process.env;
+  return NODE_ENV !== "production" && /^\d{6}$/.test(code || "") && phone && digits.slice(-10) === phone.slice(-10) ? code : null;
 };
 
 export const sendOtp = async (req, res) => {
-  const { PhoneNumber, mode, hospital_id, channel } = req.body;
+  const { PhoneNumber, mode, hospital_id } = req.body;
   try {
     const digits = String(PhoneNumber ?? "").replace(/\D/g, "");
     if (digits.length < 10) return res.status(400).json({ success: false, message: "Enter a valid mobile number" });
     if (!hospital_id) return res.status(400).json({ success: false, message: "Hospital ID is required" });
     if (!["login", "register"].includes(mode)) {
       return res.status(400).json({ success: false, message: "Invalid mode. Use 'login' or 'register'." });
+    }
+
+    const test = testCodeFor(digits); // sends nothing, so it needs no WhatsApp and no wait between codes
+    // checked before looking the number up, so the answer is the same for patients and strangers
+    if (!test && !whatsappReady()) {
+      return res.status(503).json({ success: false, message: "Sign-in codes are not available yet. Please ask the front desk." });
     }
 
     const found = await findPatientPhone(hospital_id, PhoneNumber);
@@ -331,25 +356,19 @@ export const sendOtp = async (req, res) => {
     // same answer for unknown numbers, so the form cannot be used to find out who is a patient
     if (mode === "login" && !found) return res.status(200).json(reply);
 
-    if (!sendAllowed(`${hospital_id}|${digits.slice(-10)}`)) {
+    if (!test && !sendAllowed(`${hospital_id}|${digits.slice(-10)}`)) {
       return res.status(429).json({ success: false, message: "Please wait a minute before asking for another code." });
     }
 
     const phone = found?.phone_number ?? PhoneNumber;
-    const otp = generateOtp();
+    const otp = test ?? generateOtp();
     await storeOtp(hospital_id, phone, otp);
+    if (test) return res.status(200).json({ ...reply, channel: "whatsapp" });
 
-    let sent = "sms";
-    if (channel === "whatsapp" && whatsappReady() && process.env.WHATSAPP_OTP_TEMPLATE) {
-      try {
-        await sendTemplateText({ to: phone, template: process.env.WHATSAPP_OTP_TEMPLATE, params: [otp] });
-        sent = "whatsapp";
-      } catch (e) {
-        console.error("WhatsApp code failed, using SMS:", e.response?.data || e.message);
-      }
-    }
-    if (sent === "sms") await sendSmsOtp(phone, found?.patient_name ?? "User", otp);
-    return res.status(200).json({ ...reply, channel: sent });
+    // Meta "Authentication" template verify_otp_usecase: "OTP Code: {{1}}. This is your OTP code for {{2}}." plus a Copy code button.
+    const name = (await pool.query("SELECT hospital_name FROM hospital_info WHERE hospital_id = $1", [hospital_id])).rows[0]?.hospital_name || "HealthXP";
+    await sendTemplateText({ to: phone, template: process.env.WHATSAPP_OTP_TEMPLATE || "healthxp_login_otp", language: process.env.WHATSAPP_OTP_LANG || "en_US", params: [otp, name], buttons: [otp] });
+    return res.status(200).json({ ...reply, channel: "whatsapp" });
   } catch (err) {
     console.error("Error in sendOtp:", err.message);
     return res.status(500).json({ success: false, message: "We could not send the code. Please try again, or ask the front desk." });

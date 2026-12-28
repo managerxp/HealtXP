@@ -1,4 +1,4 @@
-// Browser check of Clinic mode: short menu, the 8 steps open, switching back gives the full menu.
+// Browser check of Clinic mode: short menu, the 9 steps open, switching back gives the full menu.
 // Read only: every save request is blocked. Needs the backend (6100) and a built frontend (5174) running.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
@@ -29,13 +29,13 @@ test("sign in; hospital mode is the default and shows every module", async () =>
   assert.ok((await modules()).includes("HR"));
 });
 
-test("Clinic mode hides hospital-only modules and shows the 8-step home", async () => {
+test("Clinic mode hides hospital-only modules and shows the 9-step home", async () => {
   await page.getByRole("button", { name: "Clinic", exact: true }).click();
   await page.getByRole("heading", { name: /^Welcome/ }).waitFor();
   const m = await modules();
   for (const keep of ["Patients", "Patient Registration", "OPD", "Billing", "Pharmacy"]) assert.ok(m.includes(keep), `${keep} missing`);
   for (const gone of ["IPD", "HR", "Finance & Accounting", "Inventory", "Hospital"]) assert.ok(!m.includes(gone), `${gone} still shown`);
-  assert.equal(await page.locator(".hx-clinic-step").count(), 8);
+  assert.equal(await page.locator(".hx-clinic-step").count(), 9);
 });
 
 test("the choice is remembered after a reload", async () => {
@@ -45,8 +45,8 @@ test("the choice is remembered after a reload", async () => {
 
 for (const [title, path] of [
   ["1. New patient", "/add-patient/basic"], ["2. Book appointment", "/appointments"], ["3. Check-in and token", "/opd-checkin"],
-  ["4. Waiting list", "/active-visits"], ["5. Doctor sees patient", "/opd-consultation"], ["6. Prescription", "/opd-prescriptions"],
-  ["7. Bill and payment", "/billing"], ["8. Medicines", "/pharmacy/dispense"],
+  ["4. Waiting list", "/active-visits"], ["5. Vitals", "/opd-casesheets"], ["6. Doctor sees patient", "/opd-consultation"],
+  ["7. Prescription", "/opd-prescriptions"], ["8. Bill and payment", "/billing"], ["9. Medicines", "/pharmacy/dispense"],
 ]) {
   test(`step "${title}" opens its screen`, async () => {
     await page.goto(`${APP}/dashboard`);

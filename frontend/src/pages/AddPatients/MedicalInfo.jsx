@@ -1,6 +1,6 @@
 import { useWorkspacePage } from "../../context/WorkspacePages";
-import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import React, { useEffect, useRef, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { usePatientForm } from "../../context/PatientFormContext";
 import {
   Box,
@@ -31,6 +31,9 @@ function MedicalInfo() {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const canViewDirectory = useWorkspacePage("/patients");
+  const canCheckIn = useWorkspacePage("/opd-checkin");
+  const { state } = useLocation();
+  const autoSubmitted = useRef(false);
   const toast = useToast();
 
   const handleSubmit = async (e) => {
@@ -80,10 +83,11 @@ function MedicalInfo() {
       }
 
       const response = await patientAPI.createPatient(submitData);
+      const newPatientId = response.data.data.patient_id;
 
       if (formData.scheme_id) {
         const schemeData = new FormData();
-        schemeData.append("patient_id", response.data.patient.patient_id);
+        schemeData.append("patient_id", newPatientId);
         schemeData.append("scheme_id", formData.scheme_id.value);
         schemeData.append("valid_from", formData.valid_from);
         if (formData.valid_to) schemeData.append("valid_to", formData.valid_to);
@@ -104,7 +108,8 @@ function MedicalInfo() {
       });
 
       resetForm();
-      navigate(canViewDirectory ? "/patients" : "/add-patient/basic");
+      if (canCheckIn) navigate(`/opd-checkin?patient=${newPatientId}`);
+      else navigate(canViewDirectory ? "/patients" : "/add-patient/basic");
     } catch (error) {
       console.error("Error creating patient:", error);
       toast({
@@ -120,6 +125,13 @@ function MedicalInfo() {
       setLoading(false);
     }
   };
+
+  // "Register now" on the contact step lands here and saves without the optional steps.
+  useEffect(() => {
+    if (!state?.submitNow || autoSubmitted.current) return;
+    autoSubmitted.current = true;
+    handleSubmit();
+  }, []);
 
   const labelStyle = {
     fontSize: "13px",

@@ -62,7 +62,7 @@ test("missed-appointment note follows Autopilot and goes once, only to opted-in 
   const missed = await book(ids.yes, 5);                  // slot 5 hours ago, nobody came
   await book(ids.no, 5);                                   // did not opt in
   await book(ids.walkin, 5);                               // came as a walk-in: has an OPD visit today
-  await db("insert into opd_visits (visit_id, patient_id, hospital_id) values ('V-WALKIN-1', $1, $2)", [ids.walkin, hospital], true);
+  await db("insert into opd_visits (visit_id, patient_id, hospital_id, visit_date) values ('V-WALKIN-1', $1, $2, now() - interval '5 hours')", [ids.walkin, hospital], true);
   await book(ids.yes, 1);                                  // slot only 1 hour ago: too soon
   await book(ids.yes, 5, "cancelled");                     // cancelled: not missed
   await book(ids.yes, 5, "checked_in");                    // came

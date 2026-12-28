@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { api } from "../../../utils/api";
 import { useAuth } from "../../../context/AuthContext";
 import WorkspaceShell from "./WorkspaceShell";
-import { clinicModules, useMode } from "../../../utils/appMode";
+import { clinicModules, specialityModules, useMode } from "../../../utils/appMode";
 
 const BaseUrl = import.meta.env.VITE_API_URL;
 
@@ -11,6 +12,8 @@ export default function HospitalWorkspace({ children }) {
   const [accessibleTabCodes, setAccessibleTabCodes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [mode] = useMode();
+  const [hidden, setHidden] = useState([]);
+  useEffect(() => { api.get("/plans/my-features").then((r) => setHidden(r.data.hiddenPages || [])).catch(() => {}); }, []);
   const roleTokens = String(user?.role || "")
     .toLowerCase()
     .split(",")
@@ -79,6 +82,26 @@ export default function HospitalWorkspace({ children }) {
         { tab_code: "8.3", path: "/opd-consultation", label: "Examine" },
         { tab_code: "8.4", path: "/lab-reports", label: "Lab Reports" },
         { tab_code: "8.5", path: "/opd-prescriptions", label: "Prescriptions" },
+        { tab_code: "8.8", path: "/waiting-room-control", label: "Waiting Room TV" },
+        { tab_code: "8.9", path: "/diabetes", label: "Diabetes Care" },
+        { tab_code: "8.10", path: "/psychiatry", label: "Psychiatry Care" },
+        { tab_code: "8.11", path: "/eye", label: "Eye Care" },
+        { tab_code: "8.12", path: "/pregnancy", label: "Pregnancy Care" },
+        { tab_code: "8.13", path: "/child-health", label: "Child Health" },
+        { tab_code: "8.14", path: "/nursing", label: "Nursing Station" },
+        { tab_code: "8.15", path: "/referral-tracker", label: "Referral Tracker" },
+        { tab_code: "8.16", path: "/custom-forms", label: "Custom Forms" },
+        { tab_code: "8.17", path: "/video-visits", label: "Video Visits" },
+        { tab_code: "8.18", path: "/optical", label: "Optical Shop" },
+        { tab_code: "8.19", path: "/ayurveda", label: "Ayurveda Pharmacy" },
+        { tab_code: "8.20", path: "/ivf", label: "IVF and Fertility" },
+        { tab_code: "8.21", path: "/staff-meals", label: "Staff Meals" },
+        { tab_code: "8.26", path: "/ambulance", label: "Ambulance" },
+        { tab_code: "8.27", path: "/canteen", label: "Canteen" },
+        { tab_code: "8.22", path: "/appraisals", label: "Appraisals" },
+        { tab_code: "8.23", path: "/dental", label: "Dental" },
+        { tab_code: "8.24", path: "/fhir-keys", label: "Connect other systems" },
+        { tab_code: "8.25", path: "/hl7", label: "HL7 messages" },
       ],
     },
     {
@@ -94,6 +117,20 @@ export default function HospitalWorkspace({ children }) {
         { tab_code: "9.6", path: "/ipd/nursing-rounds", label: "Daily Nursing Rounds" },
         { tab_code: "9.7", path: "/ipd/discharge-summary", label: "Discharge Summary" },
         { tab_code: "9.8", path: "/ipd/clearance", label: "Discharge Clearance" },
+        { tab_code: "9.9", path: "/ot", label: "Operation Theatre" },
+      ],
+    },
+    {
+      tab_code: "41",
+      label: "Surgery & OT",
+      section: "care",
+      children: [
+        { tab_code: "41.1", path: "/ot-dashboard", label: "OT Dashboard & Analytics" },
+        { tab_code: "41.2", path: "/surgery-orders", label: "Surgery Orders" },
+        { tab_code: "41.3", path: "/ot", label: "Theatre Diary & Operation Note" },
+        { tab_code: "41.4", path: "/ot-recovery", label: "Post-Operative Recovery" },
+        { tab_code: "41.5", path: "/ot-resources", label: "OT Rates & Equipment" },
+        { tab_code: "41.6", path: "/ot-billing", label: "OT Billing Reconciliation" },
       ],
     },
     // {
@@ -145,6 +182,9 @@ export default function HospitalWorkspace({ children }) {
           label: "Verify Interpretation",
         },
         { tab_code: "18.6", path: "/lab-reports", label: "Reports" },
+        { tab_code: "18.11", path: "/radiology", label: "Radiology" },
+        { tab_code: "18.13", path: "/radiology-alerts", label: "Radiology Alerts" },
+        { tab_code: "18.12", path: "/lab-alerts", label: "Lab Alerts" },
       ],
     },
     {
@@ -365,6 +405,13 @@ export default function HospitalWorkspace({ children }) {
           path: "/inventory/non-asset-transfers",
           label: "Store Transfers",
         },
+        { tab_code: "10.1.9", path: "/purchase/requisition-list", label: "Purchase Requisitions" },
+        { tab_code: "10.1.10", path: "/purchase/requisition-approval", label: "Requisition Approval" },
+        { tab_code: "10.1.11", path: "/purchase/po-list", label: "Purchase Orders" },
+        { tab_code: "10.1.12", path: "/purchase/po-approval", label: "Order Approval" },
+        { tab_code: "10.1.13", path: "/purchase/settings", label: "Purchase Settings" },
+        { tab_code: "10.1.14", path: "/depreciation", label: "Asset Depreciation" },
+        { tab_code: "10.1.15", path: "/purchase-analytics", label: "Purchase Analytics" },
       ],
     },
     {
@@ -379,6 +426,23 @@ export default function HospitalWorkspace({ children }) {
         { tab_code: "40.5", path: "/pharmacy/returns", label: "Returns" },
         { tab_code: "40.6", path: "/pharmacy/stock", label: "Stock & Expiry" },
         { tab_code: "40.7", path: "/pharmacy/reports", label: "Reports" },
+      ],
+    },
+
+    {
+      tab_code: "25",
+      label: "CSSD",
+      section: "supply",
+      children: [
+        { tab_code: "25.1", path: "/cssd-dashboard", label: "Dashboard" },
+        { tab_code: "25.2", path: "/cssd-collection", label: "Collection" },
+        { tab_code: "25.3", path: "/cssd-inspection", label: "Inspection & Packing" },
+        { tab_code: "25.4", path: "/cssd-sterilization", label: "Sterilization" },
+        { tab_code: "25.5", path: "/cssd-validation", label: "Validation" },
+        { tab_code: "25.6", path: "/cssd-storage", label: "Sterile Stock" },
+        { tab_code: "25.7", path: "/cssd-issue", label: "Issue to Wards" },
+        { tab_code: "25.8", path: "/cssd-audit", label: "Recalls & Audit" },
+        { tab_code: "25.9", path: "/cssd-masters", label: "Instruments & Sterilizers" },
       ],
     },
 
@@ -439,23 +503,31 @@ export default function HospitalWorkspace({ children }) {
         },
       ],
     },
-    ...(isAdmin
-      ? [
+    // admins see all of Settings; other staff only the entries marked "everyone"
           {
-            tab_code: "MY_PLAN",
-            path: "/my-plan",
-            label: "My Plan",
+            tab_code: "SETTINGS",
+            label: "Settings",
             section: "plan",
+            children: [
+              { tab_code: "SETTINGS.plan", path: "/my-plan", label: "My Plan" },
+              { tab_code: "SETTINGS.rx", path: "/customization/prescription", label: "Prescription design" },
+              { tab_code: "SETTINGS.bill", path: "/customization/bill-receipt", label: "Bill & receipt design" },
+              { tab_code: "SETTINGS.lab", path: "/customization/lab-report", label: "Lab report design" },
+              { tab_code: "SETTINGS.holidays", path: "/holidays", label: "Holidays" },
+              { tab_code: "SETTINGS.portal", path: "/patient-portal-link", label: "Patient portal link" },
+              { tab_code: "SETTINGS.login", path: "/security", label: "Two-step login", everyone: true },
+              { tab_code: "SETTINGS.safety", path: "/safety-registers", label: "Safety and legal registers", everyone: true },
+              { tab_code: "SETTINGS.autopilot", path: "/autopilot", label: "Autopilot" },
+              { tab_code: "SETTINGS.tds", path: "/tds", label: "TDS and tax statement" },
+              { tab_code: "SETTINGS.golive", path: "/go-live", label: "Go-live kit" },
+            ],
           },
-        ]
-      : []),
    
   ];
 
   /* ── Filter ──────────────────────────────────────────────────────── */
   const filterItems = (items) => {
     if (isAdmin) return items;
-    if (loading || accessibleTabCodes.length === 0) return [];
     return items.reduce((acc, item) => {
       if (item.children) {
         const matchedChildren = filterItems(item.children);
@@ -465,7 +537,7 @@ export default function HospitalWorkspace({ children }) {
           // If module parent code is granted directly without individual child selections, allow its children
           acc.push({ ...item, children: item.children });
         }
-      } else if (accessibleTabCodes.includes(item.tab_code)) {
+      } else if (item.everyone || accessibleTabCodes.includes(item.tab_code)) {
         acc.push(item);
       }
       return acc;
@@ -480,7 +552,9 @@ export default function HospitalWorkspace({ children }) {
       items: item.children || [item],
     }))
     .filter(module => module.items.length > 0);
-  const modules = mode === "clinic" ? clinicModules(allModules) : allModules;
+  const shaped = mode === "clinic" ? specialityModules(clinicModules(allModules)) : allModules;
+  // pages the plan leaves out are not offered (the server refuses them too)
+  const modules = hidden.length ? shaped.map((m) => ({ ...m, items: m.items.filter((i) => !hidden.some((h) => i.path?.startsWith(h))) })).filter((m) => m.items.length) : shaped;
 
   return <WorkspaceShell modules={modules} home="/dashboard">{children}</WorkspaceShell>;
 }

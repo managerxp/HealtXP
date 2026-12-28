@@ -22,7 +22,7 @@ function ContactInfo() {
   const navigate = useNavigate();
   const [showGeneralError, setShowGeneralError] = useState(false);
 
-  const handleNext = () => {
+  const handleNext = (registerNow) => {
     const newErrors = validateContactInfo(formData);
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
@@ -30,7 +30,8 @@ function ContactInfo() {
       return;
     }
     setShowGeneralError(false);
-    navigate("/add-patient/address");
+    if (registerNow === true) navigate("/add-patient/medical", { state: { submitNow: true } });
+    else navigate("/add-patient/address");
   };
 
   const contactTypes = ["Primary", "Secondary", "Emergency"];
@@ -260,9 +261,12 @@ function ContactInfo() {
           _hover={{ bg: "#262629" }}
           _active={{ bg: "#111111" }}
           transition="background 0.1s"
-          onClick={handleNext}
+          onClick={() => handleNext()}
         >
           Continue to Address
+        </Button>
+        <Button size="sm" h="32px" px="16px" borderRadius="6px" fontSize="13px" variant="outline" onClick={() => handleNext(true)}>
+          Register now, skip the rest
         </Button>
       </Flex>
     </Box>

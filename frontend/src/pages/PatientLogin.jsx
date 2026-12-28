@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import axios from "axios";
+import { CalendarDays, FileText, Pill, ShieldCheck } from "lucide-react";
 import "./PatientPortal.css";
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:6100/api";
@@ -10,8 +11,8 @@ export default function PatientLogin() {
   const hospital = params.get("h");
   const navigate = useNavigate();
   const [hospitalName, setHospitalName] = useState("");
+  const [logo, setLogo] = useState("");
   const [phone, setPhone] = useState("");
-  const [channel, setChannel] = useState("whatsapp");
   const [code, setCode] = useState("");
   const [sent, setSent] = useState(null); // channel the code went by
   const [wait, setWait] = useState(0);
@@ -20,7 +21,7 @@ export default function PatientLogin() {
   const codeBox = useRef(null);
 
   useEffect(() => {
-    if (hospital) axios.get(`${API}/auth/hospital/${hospital}`).then((r) => setHospitalName(r.data.name)).catch(() => {});
+    if (hospital) axios.get(`${API}/auth/hospital/${hospital}`).then((r) => { setHospitalName(r.data.name); setLogo(r.data.logo || ""); }).catch(() => {});
   }, [hospital]);
 
   useEffect(() => {
@@ -37,7 +38,7 @@ export default function PatientLogin() {
     setError("");
     setBusy(true);
     try {
-      const { data } = await axios.post(`${API}/auth/send-otp`, { PhoneNumber: digits, mode: "login", hospital_id: Number(hospital), channel });
+      const { data } = await axios.post(`${API}/auth/send-otp`, { PhoneNumber: digits, mode: "login", hospital_id: Number(hospital) });
       setSent(data.channel || null);
       setCode("");
       setWait(60);
@@ -58,7 +59,7 @@ export default function PatientLogin() {
 
   if (!hospital) {
     return (
-      <main className="pp-page"><div className="pp-card">
+      <main className="pp-page pl-page"><div className="pp-card pl-card">
         <h1 className="pp-title">Patient portal</h1>
         <p className="pp-sub">Open the link your hospital sent you to see your reports and appointments.</p>
       </div></main>
@@ -67,14 +68,20 @@ export default function PatientLogin() {
 
   const step2 = sent !== null;
   return (
-    <main className="pp-page">
-      <form className="pp-card" onSubmit={step2 ? verify : sendCode}>
-        <p className="pp-eyebrow">{hospitalName || "Patient portal"}</p>
+    <main className="pp-page pl-page">
+      <form className="pp-card pl-card" onSubmit={step2 ? verify : sendCode}>
+        <header className="pl-brand">
+          {logo
+            ? <img className="pl-logo" src={logo} alt="" onError={() => setLogo("")} />
+            : <span className="pl-logo pl-initial" aria-hidden="true">{(hospitalName || "+").charAt(0).toUpperCase()}</span>}
+          <p className="pl-name">{hospitalName || "Patient portal"}</p>
+          <span className="pl-chip">Patient portal</span>
+        </header>
         <h1 className="pp-title">{step2 ? "Enter your code" : "See your health records"}</h1>
         <p className="pp-sub">
           {step2
-            ? `We sent a 6-digit code to ${phone} by ${sent === "whatsapp" ? "WhatsApp" : "SMS"}. It works for 5 minutes.`
-            : "Enter the mobile number you gave the hospital. We will send you a one-time code."}
+            ? `We sent a 6-digit code to ${phone} by WhatsApp. It works for 10 minutes.`
+            : "Enter the mobile number you gave the hospital. We will send a one-time code to your WhatsApp."}
         </p>
 
         {!step2 ? (
@@ -82,10 +89,6 @@ export default function PatientLogin() {
             <label className="pp-label" htmlFor="pp-phone">Mobile number</label>
             <input id="pp-phone" className="pp-input" type="tel" inputMode="tel" autoComplete="tel" placeholder="98765 43210"
               value={phone} onChange={(e) => setPhone(e.target.value)} autoFocus />
-            <div className="pp-choice" role="radiogroup" aria-label="Send the code by">
-              <label><input type="radio" name="ch" checked={channel === "whatsapp"} onChange={() => setChannel("whatsapp")} /> WhatsApp</label>
-              <label><input type="radio" name="ch" checked={channel === "sms"} onChange={() => setChannel("sms")} /> SMS</label>
-            </div>
             <button className="pp-btn" disabled={busy || digits.length < 10}>{busy ? "Sending…" : "Send code"}</button>
           </>
         ) : (
@@ -105,7 +108,13 @@ export default function PatientLogin() {
         )}
         {error && <div className="pp-error" role="alert">{error}</div>}
         {!step2 && <p className="pp-note">If this number is registered, a code arrives within a minute. Not registered? Ask the front desk.</p>}
+        <ul className="pl-features">
+          <li><FileText size={18} aria-hidden="true" />Reports</li>
+          <li><CalendarDays size={18} aria-hidden="true" />Appointments</li>
+          <li><Pill size={18} aria-hidden="true" />Prescriptions</li>
+        </ul>
       </form>
+      <p className="pl-foot"><ShieldCheck size={14} aria-hidden="true" /> Only you can open your records · Powered by HealthXP</p>
     </main>
   );
 }

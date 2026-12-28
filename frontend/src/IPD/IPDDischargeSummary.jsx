@@ -553,7 +553,7 @@ const IPDDischargeSummary = () => {
                   </Badge>
                 </HStack>
                 <Text fontSize="12px" color="#6B6B75">
-                  Accredited Hospital Inpatient Clinical Summary & Home Medication Card
+                  Inpatient Clinical Summary & Home Medication Card
                 </Text>
               </Box>
             </HStack>
@@ -1670,7 +1670,7 @@ const IPDDischargeSummary = () => {
                 No Discharge Summaries Recorded
               </Text>
               <Text fontSize="12px" color="#6B6B75" maxW="420px" textAlign="center">
-                There are no discharge summary sheets created yet. Draft a complete accredited discharge card for an inpatient.
+                There are no discharge summary sheets created yet. Draft a complete discharge card for an inpatient.
               </Text>
               <Button
                 leftIcon={<Plus size={14} />}

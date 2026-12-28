@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import {
   Box,
+  Button,
   Container,
   Heading,
   Text,
@@ -103,7 +104,7 @@ export default function FeedbackPage() {
                 Patient Feedback
               </Heading>
               <Text color="gray.600" fontSize="sm" mt={1}>
-                City General Hospital — Your opinion matters to us
+                {formData?.hospitalName ? `${formData.hospitalName}: your opinion matters to us` : "Your opinion matters to us"}
               </Text>
             </Box>
           </VStack>
@@ -190,6 +191,12 @@ export default function FeedbackPage() {
                 Your feedback has been recorded. We truly appreciate you taking
                 the time to help us improve our services.
               </AlertDescription>
+              {/* offered whatever the rating: Google does not allow asking only happy patients */}
+              {formData?.reviewUrl && (
+                <Button as="a" href={formData.reviewUrl} target="_blank" rel="noopener noreferrer" mt={6} colorScheme="blue">
+                  Review us on Google
+                </Button>
+              )}
               <Box
                 mt={6}
                 p={4}

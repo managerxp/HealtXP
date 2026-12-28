@@ -1,4 +1,6 @@
 import ThemeToggle from "../components/ui/ThemeToggle";
+import { DIAL } from "../utils/dialCodes";
+import CountryCodePicker from "../components/CountryCodePicker";
 import { API_ORIGIN } from "../utils/apiOrigin";
 import React, { useEffect, useMemo, useState } from "react";
 import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
@@ -19,12 +21,15 @@ import {
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import healthxpLogo from "../assets/logo/healthxp-mark-light.svg";
+import { specialitiesFor } from "../utils/specialities";
 import "./Login.css";
 
 const API_BASE = import.meta.env.VITE_API_URL || `${API_ORIGIN}/api`;
 
 const initialHospitalForm = {
   // Stage 1: Hospital details
+  facility_type: "hospital",
+  speciality: "",
   hospital_name: "",
   country_id: "",
   contact_number: "",
@@ -49,7 +54,9 @@ const Login = () => {
   const [hospitals, setHospitals] = useState([]); // set when one email belongs to several hospitals
   const [hospitalId, setHospitalId] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(() => (new URLSearchParams(window.location.search).get("reason") === "idle" ? "You were signed out because the screen was left idle. Please sign in again." : ""));
+  const [needsCode, setNeedsCode] = useState(false);
+  const [code, setCode] = useState("");
 
   const [searchParams] = useSearchParams();
 
@@ -138,6 +145,31 @@ const Login = () => {
     };
   }, [isRegisterMode, countries.length]);
 
+  // the number is typed without the country code; the code comes from the selected country
+  const fullPhone = (n) => {
+    const t = n.trim();
+    const code = DIAL[selectedCountry?.country_code];
+    return t.startsWith("+") || !code ? t : `+${code} ${t.replace(/^0+/, "")}`;
+  };
+  // address suggestions while typing the street (free OpenStreetMap lookup through our server)
+  const [addrHits, setAddrHits] = useState([]);
+  const [addrOpen, setAddrOpen] = useState(false);
+  useEffect(() => {
+    const q = regForm.address_line1.trim();
+    if (!isRegisterMode || q.length < 4) { setAddrHits([]); return; }
+    const code = selectedCountry?.country_code || "";
+    const t = setTimeout(() => {
+      fetch(`${API_BASE}/address-search?q=${encodeURIComponent(q)}&country=${code}`)
+        .then((r) => (r.ok ? r.json() : []))
+        .then((rows) => setAddrHits(Array.isArray(rows) ? rows : []))
+        .catch(() => setAddrHits([]));
+    }, 500);
+    return () => clearTimeout(t);
+  }, [regForm.address_line1, regForm.country_id, isRegisterMode]); // eslint-disable-line react-hooks/exhaustive-deps
+  const pickAddress = (a) => {
+    setRegForm((f) => ({ ...f, address_line1: a.line1 || f.address_line1, city: a.city || f.city, state: a.state || f.state, postal_code: a.postcode || f.postal_code }));
+    setAddrHits([]); setAddrOpen(false);
+  };
   const selectedCountry = useMemo(
     () =>
       countries.find((c) => String(c.country_id) === String(regForm.country_id)) ||
@@ -163,11 +195,12 @@ const Login = () => {
     setError("");
 
     try {
-      const result = await login(email, password, hospitalId || undefined);
+      const result = await login(email, password, hospitalId || undefined, code || undefined);
+      if (result.needsCode) setNeedsCode(true);
       if (result.hospitals) {
         setHospitals(result.hospitals);
         setHospitalId("");
-        setError("This email is used at more than one hospital. Choose yours, then sign in again.");
+        setError("This email is used at more than one clinic, branch or hospital. Choose one, then sign in again.");
       } else if (result.success) {
         toast({
           title: "Login Successful",
@@ -395,6 +428,8 @@ const Login = () => {
       const formData = new FormData();
       formData.append("country_id", regForm.country_id);
       formData.append("hospital_name", regForm.hospital_name.trim());
+      formData.append("facility_type", regForm.facility_type);
+      formData.append("master_template", specialitiesFor(regForm.facility_type).some(([k]) => k === regForm.speciality) ? regForm.speciality : specialitiesFor(regForm.facility_type)[0][0]);
       formData.append(
         "address",
         JSON.stringify({
@@ -405,7 +440,7 @@ const Login = () => {
           country: selectedCountry?.country_name || null,
         })
       );
-      formData.append("contact_number", regForm.contact_number.trim());
+      formData.append("contact_number", fullPhone(regForm.contact_number));
       formData.append("email", regForm.email.trim());
       formData.append("password", regForm.password);
       formData.append("admin_first_name", regForm.admin_first_name.trim());
@@ -416,7 +451,7 @@ const Login = () => {
       );
       formData.append(
         "admin_phone_number",
-        regForm.admin_phone_number.trim() || regForm.contact_number.trim()
+        regForm.admin_phone_number.trim() || fullPhone(regForm.contact_number)
       );
       if (regForm.logo) {
         formData.append("logo", regForm.logo);
@@ -603,7 +638,7 @@ const Login = () => {
                     {registeredInfo.hospital_name} is ready
                   </h2>
                   <p style={{ margin: "0 0 18px", fontSize: "13px", color: "#6F6F7B" }}>
-                    Your hospital workspace and administrator account have been created. Sign in now to manage patients, OPD, IPD, lab, pharmacy, and billing.
+                    Your {regForm.facility_type === "clinic" ? "clinic" : "hospital"} workspace and administrator account have been created. Sign in now to manage patients, appointments, prescriptions, pharmacy, and billing.
                   </p>
 
                   <div
@@ -680,7 +715,7 @@ const Login = () => {
                   </h2>
                   <p style={{ margin: "0 0 11px", fontSize: "12px", color: "#6B6B75" }}>
                     {registerStep === 1
-                      ? "Step 1 of 2: Hospital profile, address, and currency."
+                      ? "Step 1 of 2: Clinic or hospital, profile, address, and currency."
                       : "Step 2 of 2: Primary administrator login account."}
                   </p>
 
@@ -703,15 +738,36 @@ const Login = () => {
 
                   {registerStep === 1 ? (
                     <form onSubmit={handleNextStage} style={{ display: "grid", gap: "9px" }}>
-                      <div className="hxp-auth-row-135">
+                      <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
+                        <legend className="hxp-auth-label">We are a *</legend>
+                        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
+                          {[
+                            ["clinic", "Clinic", "Patients visit and go home the same day. Short, simple menu."],
+                            ["hospital", "Hospital", "Also admits patients: wards, ICU, surgery, emergency. Full menu."],
+                          ].map(([value, title, hint]) => (
+                            <label key={value} style={{ display: "block", cursor: "pointer", padding: "8px 10px", borderRadius: "10px", border: regForm.facility_type === value ? "2px solid #111111" : "1px solid #D4D4DA", background: regForm.facility_type === value ? "#F4F4F6" : "#FFFFFF" }}>
+                              <input type="radio" name="facility_type" value={value} checked={regForm.facility_type === value} onChange={() => updateRegField("facility_type", value)} style={{ marginRight: "6px" }} />
+                              <b style={{ fontSize: "13px" }}>{title}</b>
+                              <span style={{ display: "block", fontSize: "11.5px", color: "#6B6B75", marginTop: "2px" }}>{hint}</span>
+                            </label>
+                          ))}
+                        </div>
+                      </fieldset>
+                      <div>
+                        <label className="hxp-auth-label" htmlFor="reg-speciality">Speciality *</label>
+                        <select id="reg-speciality" className="hxp-auth-input" value={specialitiesFor(regForm.facility_type).some(([k]) => k === regForm.speciality) ? regForm.speciality : specialitiesFor(regForm.facility_type)[0][0]} onChange={(e) => updateRegField("speciality", e.target.value)}>
+                          {specialitiesFor(regForm.facility_type).map(([k, label]) => <option key={k} value={k}>{label}</option>)}
+                        </select>
+                      </div>
+                      <div className="hxp-auth-row-135" style={{ gridTemplateColumns: "1fr" }}>
                         <div>
                           <label className="hxp-auth-label" htmlFor="reg-hosp-name">
-                            Hospital Name *
+                            Clinic or hospital name *
                           </label>
                           <input
                             id="reg-hosp-name"
                             className="hxp-auth-input"
-                            placeholder="e.g., Sunrise Hospital"
+                            placeholder="e.g., Sunrise Clinic"
                             value={regForm.hospital_name}
                             onChange={(e) => updateRegField("hospital_name", e.target.value)}
                             required
@@ -722,15 +778,18 @@ const Login = () => {
                           <label className="hxp-auth-label" htmlFor="reg-phone">
                             Contact Number *
                           </label>
-                          <input
-                            id="reg-phone"
-                            type="tel"
-                            className="hxp-auth-input"
-                            placeholder="+91 9876543210"
-                            value={regForm.contact_number}
-                            onChange={(e) => updateRegField("contact_number", e.target.value)}
-                            required
-                          />
+                          <div className="hxp-phone-row">
+                            <CountryCodePicker countries={countries} value={regForm.country_id} onChange={(v) => updateRegField("country_id", v)} disabled={loadingCountries} />
+                            <input
+                              id="reg-phone"
+                              type="tel"
+                              className="hxp-auth-input"
+                              placeholder="98765 43210"
+                              value={regForm.contact_number}
+                              onChange={(e) => updateRegField("contact_number", e.target.value)}
+                              required
+                            />
+                          </div>
                         </div>
                       </div>
 
@@ -797,7 +856,7 @@ const Login = () => {
                         </div>
                       </div>
 
-                      <div>
+                      <div style={{ position: "relative" }}>
                         <label className="hxp-auth-label" htmlFor="reg-address">
                           Street Address *
                         </label>
@@ -806,9 +865,18 @@ const Login = () => {
                           className="hxp-auth-input"
                           placeholder="Building, Road, Area"
                           value={regForm.address_line1}
-                          onChange={(e) => updateRegField("address_line1", e.target.value)}
+                          onChange={(e) => { updateRegField("address_line1", e.target.value); setAddrOpen(true); }}
+                          onBlur={() => setTimeout(() => setAddrOpen(false), 150)}
+                          autoComplete="off"
                           required
                         />
+                        {addrOpen && addrHits.length > 0 && (
+                          <ul className="hxp-addr-list" role="listbox">
+                            {addrHits.map((a, i) => (
+                              <li key={i} role="option" className="hxp-addr-item" onMouseDown={() => pickAddress(a)}>{a.label}</li>
+                            ))}
+                          </ul>
+                        )}
                       </div>
 
                       <div className="hxp-auth-row-3">
@@ -1500,10 +1568,16 @@ const Login = () => {
                         />
                       </div>
                     </div>
+                    {needsCode && (
+                      <div className="hxp-field" style={{ marginTop: 12 }}>
+                        <label htmlFor="login-code">Code from your authenticator app</label>
+                        <input id="login-code" className="hxp-input" style={{ height: 44, width: "100%", padding: "0 12px" }} autoComplete="one-time-code" inputMode="text" autoFocus placeholder="6-digit code, or a recovery code" value={code} onChange={(e) => setCode(e.target.value)} />
+                      </div>
+                    )}
 
                     {hospitals.length > 0 && (
                       <div style={{ display: "grid", gap: "6px" }}>
-                        <label htmlFor="login-hospital" style={{ fontSize: "12px", fontWeight: 600 }}>Hospital</label>
+                        <label htmlFor="login-hospital" style={{ fontSize: "12px", fontWeight: 600 }}>Clinic or branch</label>
                         <select
                           id="login-hospital"
                           required
@@ -1511,7 +1585,7 @@ const Login = () => {
                           onChange={(e) => setHospitalId(e.target.value)}
                           style={{ height: "44px", borderRadius: "12px", border: "1px solid #D9D9E0", padding: "0 12px", background: "transparent", color: "inherit" }}
                         >
-                          <option value="">Choose your hospital</option>
+                          <option value="">Choose your clinic or branch</option>
                           {hospitals.map((h) => <option key={h.hospital_id} value={h.hospital_id}>{h.hospital_name}</option>)}
                         </select>
                       </div>

@@ -1347,6 +1347,14 @@ export const ClaimAPI = {
   // Dropdown data
   getPatientsforClaims: () => api.get("/claims/patients"),
   getPreAuthsByPatient: (patientId) => api.get(`/claims/preauths/${patientId}`),
+
+  // Claim from the bill, the insurer's answers, payments, history
+  claimableAdmissions: () => api.get("/claims/claimable-admissions"),
+  previewFromAdmission: (admissionId) => api.get(`/claims/from-admission/${admissionId}`),
+  createFromAdmission: (admissionId, data) => api.post(`/claims/from-admission/${admissionId}`, data),
+  transition: (id, data) => api.post(`/claims/${id}/transition`, data),
+  recordPayment: (id, data) => api.post(`/claims/${id}/payment`, data),
+  history: (id) => api.get(`/claims/${id}/history`),
 };
 
 export const InsuranceReportsAPI = {
@@ -1609,3 +1617,36 @@ export const inventoryAssetsDashboardAPI = {
 
 
 
+
+// ABDM is still in testing: its screens stay hidden unless a test build sets VITE_SHOW_ABDM=true
+export const SHOW_ABDM = import.meta.env.VITE_SHOW_ABDM === "true";
+
+export const abdmAPI = {
+  consent: (beneficiaryName, agreed) => api.post("/abdm/consent", { beneficiaryName, agreed }),
+  createOtp: (d) => api.post("/abdm/create/otp", d),
+  createConfirm: (d) => api.post("/abdm/create/confirm", d),
+  mobileOtp: (txnId, mobile) => api.post("/abdm/mobile/otp", { txnId, mobile }),
+  mobileConfirm: (txnId, otp) => api.post("/abdm/mobile/confirm", { txnId, otp }),
+  suggestions: (txnId) => api.get("/abdm/address/suggestions", { params: { txnId } }),
+  createAddress: (txnId, abhaAddress) => api.post("/abdm/address/create", { txnId, abhaAddress }),
+  profile: (txnId) => api.get("/abdm/profile", { params: { txnId } }),
+  match: (d) => api.post("/abdm/match", d),
+  link: (patientId, abhaNumber) => api.post("/abdm/link", { patientId, abhaNumber }),
+  findSearch: (mobile) => api.post("/abdm/find/search", { mobile }),
+  loginOtp: (d) => api.post("/abdm/login/otp", d),
+  loginConfirm: (d) => api.post("/abdm/login/confirm", d),
+  loginSelect: (txnId, abhaNumber) => api.post("/abdm/login/select", { txnId, abhaNumber }),
+  mobileUpdateOtp: (txnId, mobile) => api.post("/abdm/mobile-update/otp", { txnId, mobile }),
+  mobileUpdateConfirm: (txnId, otp) => api.post("/abdm/mobile-update/confirm", { txnId, otp }),
+  // M2: make a patient's visits findable by other hospitals
+  careContexts: (patientId) => api.get(`/abdm/hip/care-contexts/${patientId}`),
+  linkVisits: (patientId) => api.post(`/abdm/hip/link/${patientId}`, {}),
+  checkRecord: (careContextId) => api.get(`/abdm/hip/bundle/${careContextId}`),
+  // M3: ask other hospitals for a patient's records
+  hiuReady: () => api.get("/abdm/hiu/ready"),
+  askRecords: (d) => api.post("/abdm/hiu/request", d),
+  recordRequests: (patientId) => api.get(`/abdm/hiu/requests/${patientId}`),
+  refreshRequest: (id) => api.post(`/abdm/hiu/refresh/${id}`, {}),
+  receivedRecords: (patientId) => api.get(`/abdm/hiu/records/${patientId}`),
+  receivedRecord: (id) => api.get(`/abdm/hiu/record/${id}`),
+};

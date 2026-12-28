@@ -1,3 +1,5 @@
+import { tenant } from "../config/tenant.js";
+import { billingId } from "../utils/branches.js";
 import pool from "../config/database.js";
 
 export const getDepartments = async (req, res) => {
@@ -55,6 +57,13 @@ export const addDepartment = async (req, res) => {
       return res.status(409).json({
         message: "Department already exists for this hospital.",
       });
+    }
+
+    const planOf = await billingId(hospital_id); // a covered branch has its main clinic's limit, counted per location
+    const limit = (await tenant.exit(() => pool.query(`SELECT p.max_departments, (SELECT COUNT(*)::int FROM departments d WHERE d.hospital_id = $1 AND d.is_active = true) AS have
+      FROM hospital_subscriptions s JOIN plans p ON p.plan_id = s.plan_id WHERE s.hospital_id = $2 AND s.status = 'active' AND s.ends_at > CURRENT_TIMESTAMP ORDER BY s.ends_at DESC, s.subscription_id DESC LIMIT 1`, [hospital_id, planOf]))).rows[0];
+    if (limit?.max_departments && limit.have >= limit.max_departments) {
+      return res.status(409).json({ message: `Your plan allows ${limit.max_departments} departments. See My Plan to upgrade.`, department_limit: true });
     }
 
     // Insert new department

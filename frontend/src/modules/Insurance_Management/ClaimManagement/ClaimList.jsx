@@ -62,6 +62,7 @@ import {
 import { ClaimAPI, InsuranceMasterAPI } from "../../../utils/api";
 import { useAuth } from "../../../context/AuthContext";
 import { format } from "date-fns";
+import { NewClaimFromBill, ClaimSteps } from "./ClaimFlow";
 
 const ClaimList = () => {
   const toast = useToast();
@@ -76,6 +77,8 @@ const ClaimList = () => {
   const [preauths, setPreauths] = useState([]);
   const [companies, setCompanies] = useState([]);
   const [activeTab, setActiveTab] = useState(0);
+  const [fromBill, setFromBill] = useState(false);
+  const [stepsFor, setStepsFor] = useState(null);
   
   const [formData, setFormData] = useState({
     patient_id: "",
@@ -444,6 +447,7 @@ const ClaimList = () => {
   const totalTDS = filteredClaims.reduce((sum, c) => sum + (Number(c.tds_amount) || 0), 0);
 
   return (
+    <>
     <Box minH="100vh" bg="gray.50" py={8}>
       <Container maxW="container.xl">
         {/* Header */}
@@ -461,8 +465,12 @@ const ClaimList = () => {
                 size="lg"
               />
             </Tooltip>
+            <Button colorScheme="blue" onClick={() => setFromBill(true)} size="lg" px={8}>
+              New claim from bill
+            </Button>
             <Button
               leftIcon={<AddIcon />}
+              variant="outline"
               colorScheme="blue"
               onClick={openCreateModal}
               size="lg"
@@ -629,6 +637,7 @@ const ClaimList = () => {
                       </Td>
                       <Td onClick={(e) => e.stopPropagation()}>
                         <HStack spacing={2}>
+                          <Button size="sm" colorScheme="blue" variant="outline" onClick={() => setStepsFor(claim)}>Steps</Button>
                           <Tooltip label="Edit">
                             <IconButton
                               icon={<EditIcon />}
@@ -1077,6 +1086,9 @@ const ClaimList = () => {
         </Modal>
       </Container>
     </Box>
+    <NewClaimFromBill isOpen={fromBill} onClose={() => setFromBill(false)} onDone={loadClaims} />
+    {stepsFor && <ClaimSteps claim={stepsFor} onClose={() => setStepsFor(null)} onChanged={loadClaims} />}
+    </>
   );
 };
 

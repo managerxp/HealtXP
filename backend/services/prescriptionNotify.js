@@ -9,7 +9,7 @@ import { runAutopilotJob } from "./autopilot.js";
 const job = "prescription_ready";
 
 export const sendPrescriptionNotes = async (send = sendTemplateText, now = new Date()) => {
-  const template = process.env.WHATSAPP_PRESCRIPTION_TEMPLATE;
+  const template = process.env.WHATSAPP_PRESCRIPTION_TEMPLATE || "healthxp_prescription_ready_v1";
   if (!template || !whatsappReady()) return;
   try {
     // only patients who said yes to WhatsApp at registration
@@ -26,7 +26,7 @@ export const sendPrescriptionNotes = async (send = sendTemplateText, now = new D
     );
     await runAutopilotJob(job, rows.map((r) => ({ ...r, entity: "prescription" })), async (r) => {
       try {
-        await send({ to: r.phone_number, template, params: [r.first_name, r.hospital_name], buttons: [String(r.hospital_id)] });
+        await send({ to: r.phone_number, template, params: [r.first_name, r.hospital_name], buttons: [String(r.hospital_id)], hospitalId: r.hospital_id });
         return "sent";
       } catch (e) {
         console.error("Prescription WhatsApp not sent:", e.response?.data || e.message);

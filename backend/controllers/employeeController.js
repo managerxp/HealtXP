@@ -1,9 +1,19 @@
+import { isDoctor, seatProblem } from "../utils/seats.js";
 import fs from "fs";
 import pool from "../config/database.js";
 import path from "path";
 import bcrypt from "bcryptjs";
 import crypto from "crypto";
 import { sendWelcomeUserEmail } from "../services/mailerService.js";
+
+// extra specializations arrive as "A,B"; the main one stays in employees.specialization
+async function syncSpecializations(client, employeeId, extra) {
+  if (extra === undefined) return;
+  await client.query("DELETE FROM doctor_specializations WHERE employee_id = $1", [employeeId]);
+  const names = [...new Set(String(extra || "").split(",").map((x) => x.trim()).filter(Boolean))];
+  for (const n of names)
+    await client.query("INSERT INTO doctor_specializations (hospital_id, employee_id, specialization) SELECT hospital_id, employee_id, $2 FROM employees WHERE employee_id = $1", [employeeId, n.slice(0, 100)]);
+}
 
 export const createEmployee = async (req, res) => {
   const client = await pool.connect();
@@ -64,6 +74,14 @@ export const createEmployee = async (req, res) => {
       });
     }
 
+    if (isDoctor(role)) {
+      const full = await seatProblem(client, hospital_id);
+      if (full) {
+        await client.query("ROLLBACK");
+        return res.status(409).json({ success: false, message: full, seat_limit: true });
+      }
+    }
+
     // Handle image and signature upload
     const photo = req.files?.photo?.[0];
 
@@ -118,7 +136,8 @@ export const createEmployee = async (req, res) => {
 
     // 2. Communication (always create a record with hospital_id)
     let contactId;
-    const plainPassword = "welcome";
+    // a new random one for every person: shown once to the admin and emailed
+    const plainPassword = crypto.randomBytes(9).toString("base64url");
     const hashedPassword = await bcrypt.hash(plainPassword, 10);
 
     if (phoneNumber || emailId) {
@@ -220,6 +239,7 @@ export const createEmployee = async (req, res) => {
       await client.query(bankDetailsQuery, bankDetailsValues);
     }
 
+    await syncSpecializations(client, employeeId, req.body.additional_specializations);
     await client.query("COMMIT");
 
     // Fetch complete employee data with joins
@@ -267,7 +287,7 @@ export const createEmployee = async (req, res) => {
       credentials: {
         email: emailId || null,
         password: plainPassword,
-        message: "Default password is 'welcome'. Please change on first login.",
+        message: "Temporary password, shown only once. Change it with Forgot password.",
       },
     });
   } catch (error) {
@@ -351,6 +371,10 @@ export const getEmployeeById = async (req, res) => {
     if (result.rows.length === 0) {
       return res.status(404).json({ message: "Employee not found" });
     }
+
+    // the "also practises" list for the edit screen, as a comma string
+    const extra = await pool.query("SELECT specialization FROM doctor_specializations WHERE employee_id = $1 ORDER BY id", [id]);
+    result.rows[0].additional_specializations = extra.rows.map((r) => r.specialization).join(",");
 
     res.status(200).json({
       message: "Employee retrieved successfully",
@@ -480,13 +504,23 @@ export const updateEmployee = async (req, res) => {
 
     // Check if employee exists and get current address and contact IDs
     const existingEmployee = await client.query(
-      'SELECT "photo_url", "signature_url", "address_id", "contact_id" FROM employees WHERE "employee_id" = $1',
+      'SELECT "photo_url", "signature_url", "address_id", "contact_id", role, is_active, hospital_id FROM employees WHERE "employee_id" = $1',
       [id],
     );
 
     if (existingEmployee.rows.length === 0) {
       await client.query("ROLLBACK");
       return res.status(404).json({ message: "Employee not found" });
+    }
+
+    // changing someone into a doctor takes a seat; editing a doctor who already has one never does
+    const before = existingEmployee.rows[0];
+    if (isDoctor(role) && !isDoctor(before.role) && before.is_active !== false) {
+      const full = await seatProblem(client, before.hospital_id, Number(id));
+      if (full) {
+        await client.query("ROLLBACK");
+        return res.status(409).json({ success: false, message: full, seat_limit: true });
+      }
     }
 
     const currentAddressId = existingEmployee.rows[0].address_id;
@@ -693,6 +727,7 @@ export const updateEmployee = async (req, res) => {
       ]);
     }
 
+    await syncSpecializations(client, id, req.body.additional_specializations);
     await client.query("COMMIT");
 
     // Fetch updated employee data
@@ -762,6 +797,7 @@ export const getDoctors = async (req, res) => {
       WHERE e.hospital_id = $1
         AND (LOWER(e.designation) LIKE '%doctor%' 
            OR LOWER(e.designation) LIKE '%dr%'
+           OR LOWER(e.designation) LIKE '%dentist%'
            OR LOWER(e.role) LIKE '%doctor%')
         AND LOWER(e.role) NOT LIKE '%nurse%'
       ORDER BY e.first_name, e.last_name;

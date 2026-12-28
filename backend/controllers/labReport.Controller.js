@@ -115,7 +115,7 @@ export const handleStorePDF = async (req, res) => {
     console.log('🔍 Getting case sheet ID for order:', orderId, 'and hospital:', hospital_id);
     
     const orderResult = await pool.query(
-      `SELECT casesheet_id, test_type FROM investigation_orders 
+      `SELECT casesheet_id, patient_id, test_type FROM investigation_orders 
        WHERE order_id = $1 AND hospital_id = $2`,  // Added hospital_id filter
       [orderId, hospital_id]
     );
@@ -180,7 +180,7 @@ export const handleStorePDF = async (req, res) => {
       );
 
       console.log('✅ Updated existing report');
-      notifyReportReady(caseSheetId, hospital_id);
+      notifyReportReady(orderResult.rows[0].patient_id, hospital_id);
 
       // Delete the old file if it exists and is different
       if (oldFileUrl && oldFileUrl !== fileUrl) {
@@ -222,7 +222,7 @@ export const handleStorePDF = async (req, res) => {
     );
 
     console.log('✅ New report created with ID:', result.rows[0].report_id);
-    notifyReportReady(caseSheetId, hospital_id);
+    notifyReportReady(orderResult.rows[0].patient_id, hospital_id);
 
     res.json({
       success: true,
@@ -320,7 +320,12 @@ export const displayPDF = async (req, res) => {
 //get all report 
 export const getAllReports = async (req, res) => {
   try {
-    const result = await pool.query('SELECT * FROM lab_test_reports ORDER BY created_at DESC');
+    const result = await pool.query(
+      `SELECT r.*, io.test_name, p.umr_no, TRIM(CONCAT(p.first_name, ' ', p.last_name)) AS patient_name
+         FROM lab_test_reports r
+         LEFT JOIN investigation_orders io ON io.order_id = r.order_id
+         LEFT JOIN patients p ON p.patient_id = io.patient_id
+        ORDER BY r.created_at DESC`);
     res.json({
       success: true,
       data: result.rows

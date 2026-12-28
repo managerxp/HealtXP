@@ -20,7 +20,9 @@ export const getAllAppointments = async (req, res) => {
         p.last_name as patient_last_name,
         p.photo_url as patient_photo_url,
         c.phone_number as patient_phone,
-        c.email_id as patient_email
+        c.email_id as patient_email,
+        (SELECT o.amount::float FROM online_payments o WHERE o.appointment_id = a.appointment_id AND o.status IN ('paid', 'paid_needs_review') LIMIT 1) as fee_paid_online,
+        (SELECT 'on ' || TO_CHAR(a.appointment_date, 'YYYY-MM-DD') || ' at ' || TO_CHAR(s.slot_start_time, 'HH24:MI:SS') FROM doctor_slots s WHERE s.slot_id = a.slot_id) as booked_for
       FROM appointments a
       LEFT JOIN employees e ON a.emp_id = e.employee_id
       LEFT JOIN patients p ON a.patient_id = p.patient_id
@@ -42,6 +44,8 @@ export const getAllAppointments = async (req, res) => {
       slot_no: row.slot_no,
       status: row.status,
       notes: row.notes,
+      fee_paid_online: row.fee_paid_online,
+      booked_for: row.booked_for,
       created_at: row.created_at,
       updated_at: row.updated_at,
 
@@ -486,6 +490,8 @@ export const getAppointmentsByPatientId = async (req, res) => {
       slot_id: row.slot_id,
       status: row.status,
       notes: row.notes,
+      fee_paid_online: row.fee_paid_online,
+      booked_for: row.booked_for,
       created_at: row.created_at,
       updated_at: row.updated_at,
 
@@ -548,7 +554,9 @@ export const getAppointmentsByEmpId = async (req, res) => {
         p.last_name as patient_last_name,
         p.photo_url as patient_photo_url,
         c.phone_number as patient_phone,
-        c.email_id as patient_email
+        c.email_id as patient_email,
+        (SELECT o.amount::float FROM online_payments o WHERE o.appointment_id = a.appointment_id AND o.status IN ('paid', 'paid_needs_review') LIMIT 1) as fee_paid_online,
+        (SELECT 'on ' || TO_CHAR(a.appointment_date, 'YYYY-MM-DD') || ' at ' || TO_CHAR(s.slot_start_time, 'HH24:MI:SS') FROM doctor_slots s WHERE s.slot_id = a.slot_id) as booked_for
       FROM appointments a
       LEFT JOIN employees e ON a.emp_id = e.employee_id
       LEFT JOIN patients p ON a.patient_id = p.patient_id
@@ -568,6 +576,8 @@ export const getAppointmentsByEmpId = async (req, res) => {
       slot_no: row.slot_no,
       status: row.status,
       notes: row.notes,
+      fee_paid_online: row.fee_paid_online,
+      booked_for: row.booked_for,
       created_at: row.created_at,
       updated_at: row.updated_at,
 

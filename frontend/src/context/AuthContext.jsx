@@ -1,5 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import { applyFacility } from '../utils/appMode';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import useIdle from '../utils/useIdle';
 import { login as loginAPI, verifyToken, logout as logoutAPI } from '../utils/auth';
 
 const AuthContext = createContext();
@@ -30,6 +32,7 @@ export const AuthProvider = ({ children }) => {
         // console.log('Auth check user data:', userData);
         
         setUser(userData.user);
+        applyFacility(userData.user);
         // Extract employee ID from various possible field names
         const empId = userData.user?.employee_id || 
                      userData.user?.id || 
@@ -49,14 +52,15 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const login = async (email, password, hospitalId) => {
+  const login = async (email, password, hospitalId, code) => {
     try {
-      const response = await loginAPI(email, password, hospitalId);
+      const response = await loginAPI(email, password, hospitalId, code);
       const { token, user } = response;
   //  console.log('Login response:', response);
 
       localStorage.setItem('token', token);
       setUser(user);
+      applyFacility(user);
       
       // Extract employee ID from various possible field names
       const empId = user?.employee_id || 
@@ -75,7 +79,8 @@ export const AuthProvider = ({ children }) => {
       return {
         success: false,
         error: error.response?.data?.message || 'Login failed',
-        hospitals: error.response?.data?.needs_hospital ? error.response.data.hospitals : undefined
+        hospitals: error.response?.data?.needs_hospital ? error.response.data.hospitals : undefined,
+        needsCode: !!error.response?.data?.needs_code
       };
     }
   };
@@ -86,6 +91,11 @@ export const AuthProvider = ({ children }) => {
     setEmployeeId(null);
     setIsAuthenticated(false);
   };
+
+  // staff left a screen open: sign out after 30 minutes without a touch (VITE_IDLE_MINUTES changes it, 0 turns it off)
+  const idleMinutes = Number(import.meta.env.VITE_IDLE_MINUTES ?? 30);
+  const signOutIdle = useCallback(() => { logout(); window.location.assign('/login?reason=idle'); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useIdle(signOutIdle, idleMinutes, isAuthenticated);
 
   const updateEmployeeId = (id) => {
     setEmployeeId(id);

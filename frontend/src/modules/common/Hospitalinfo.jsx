@@ -1,4 +1,6 @@
 import { API_ORIGIN } from '../../utils/apiOrigin';
+import MasterDataBox from '../../components/MasterDataBox';
+import { specialitiesFor } from '../../utils/specialities';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import React, { useEffect, useMemo, useState, useCallback } from 'react';
 import {
@@ -71,6 +73,8 @@ import { FaBuildingColumns } from "react-icons/fa6";
 const API_BASE = import.meta.env.VITE_API_URL || ((import.meta.env.VITE_API_BASE_URL || API_ORIGIN) + '/api');
 
 const initialForm = {
+    facility_type: 'hospital',
+    masters: { template: '', initialize: true, exclude: {} },
     country_id: '',
     hospital_name: '',
     hospital_code: '',
@@ -83,6 +87,7 @@ const initialForm = {
 };
 
 const initialEditForm = {
+    facility_type: 'hospital',
     hospital_id: '',
     country_id: '',
     hospital_name: '',
@@ -258,6 +263,10 @@ const HospitalInfo = () => {
             // Hospital fields
             formData.append('country_id', form.country_id);
             formData.append('hospital_name', form.hospital_name);
+            formData.append('facility_type', form.facility_type);
+            formData.append('initialize_masters', form.masters.initialize ? 'true' : 'false');
+            if (form.masters.template) formData.append('master_template', form.masters.template);
+            if (Object.keys(form.masters.exclude || {}).length) formData.append('master_exclude', JSON.stringify(form.masters.exclude));
             formData.append('hospital_code', form.hospital_code || '');
             formData.append('address', form.address);
             formData.append('contact_number', form.contact_number);
@@ -308,12 +317,15 @@ const HospitalInfo = () => {
         setEditingHospital(hospital);
         setEditForm({
             hospital_id: hospital.hospital_id,
+            facility_type: hospital.facility_type || 'hospital',
+            speciality: hospital.speciality || '',
             country_id: hospital.country_id || '',
             hospital_name: hospital.hospital_name || '',
             hospital_code: hospital.hospital_code || '',
             address: hospital.address || '',
             contact_number: hospital.contact_number || '',
             email: hospital.email || '',
+            registration_fee: hospital.registration_fee ?? '0',
             logo: null,
         });
         onEditOpen();
@@ -336,10 +348,13 @@ const HospitalInfo = () => {
             const formData = new FormData();
             formData.append('country_id', editForm.country_id);
             formData.append('hospital_name', editForm.hospital_name);
+            formData.append('facility_type', editForm.facility_type);
+            formData.append('speciality', editForm.speciality || '');
             formData.append('hospital_code', editForm.hospital_code || '');
             formData.append('address', editForm.address);
             formData.append('contact_number', editForm.contact_number);
             formData.append('email', editForm.email);
+            formData.append('registration_fee', editForm.registration_fee ?? '');
             if (editForm.logo) formData.append('logo', editForm.logo);
 
             const res = await fetch(`${API_BASE}/hospital-info/${editForm.hospital_id}`, { 
@@ -650,6 +665,14 @@ const HospitalInfo = () => {
                                         <Heading size="sm" mb={4} color="gray.500" fontWeight="bold">Hospital details</Heading>
                                         <SimpleGrid columns={{ base: 1, md: 2 }} spacing={4}>
                                             <FormControl isRequired>
+                                                <FormLabel fontWeight="semibold" fontSize="sm">Type</FormLabel>
+                                                <Select name="facility_type" value={form.facility_type} onChange={handleInputChange} size="md" borderRadius="md">
+                                                    <option value="hospital">Hospital: wards, ICU, surgery, emergency (full menu)</option>
+                                                    <option value="clinic">Clinic: outpatient only (short menu)</option>
+                                                </Select>
+                                            </FormControl>
+                                            <MasterDataBox facility={form.facility_type} value={form.masters} onChange={(masters) => setForm((prev) => ({ ...prev, masters }))} />
+                                            <FormControl isRequired>
                                                 <FormLabel fontWeight="semibold" fontSize="sm">Hospital Name</FormLabel>
                                                 <Input name="hospital_name" value={form.hospital_name} onChange={handleInputChange} placeholder="e.g., City Care Hospital" size="md" borderRadius="md" />
                                                 <FormHelperText fontSize="sm">This will also become the admin's first name</FormHelperText>
@@ -761,8 +784,22 @@ const HospitalInfo = () => {
                                     <Heading size="sm" mb={4} color="gray.500">Hospital Details</Heading>
                                     <VStack spacing={4} bg={subtleBg} p={6} borderRadius="xl" borderWidth="1px" borderColor={borderColor}>
                                         <FormControl isRequired>
+                                            <FormLabel fontWeight="semibold" fontSize="sm">Type</FormLabel>
+                                            <Input value={editForm.facility_type === "clinic" ? "Clinic (short menu)" : "Hospital (full menu)"} isReadOnly size="lg" borderRadius="xl" title="Fixed when the account was created" />
+                                            <FormLabel fontWeight="semibold" fontSize="sm" mt={3} htmlFor="edit-speciality">Speciality</FormLabel>
+                                            <Select id="edit-speciality" name="speciality" value={editForm.speciality || ''} onChange={handleEditInputChange}>
+                                                <option value="">Not set (show all screens)</option>
+                                                {specialitiesFor(editForm.facility_type).map(([k, label]) => <option key={k} value={k}>{label}</option>)}
+                                            </Select>
+                                        </FormControl>
+                                        <FormControl isRequired>
                                             <FormLabel fontWeight="semibold" fontSize="sm">Hospital Name</FormLabel>
                                             <Input name="hospital_name" value={editForm.hospital_name} onChange={handleEditInputChange} size="lg" borderRadius="xl" />
+                                        </FormControl>
+                                        <FormControl>
+                                            <FormLabel fontWeight="semibold" fontSize="sm">First-visit (registration) fee, ₹</FormLabel>
+                                            <Input name="registration_fee" type="number" min="0" value={editForm.registration_fee} onChange={handleEditInputChange} size="lg" borderRadius="xl" />
+                                            <FormHelperText fontSize="sm">Added to the bill only the first time a patient visits. Leave 0 for no fee.</FormHelperText>
                                         </FormControl>
                                         <FormControl>
                                             <FormLabel fontWeight="semibold" fontSize="sm">Hospital Code</FormLabel>
