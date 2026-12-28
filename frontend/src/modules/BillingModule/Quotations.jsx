@@ -39,10 +39,10 @@ const QuotationsPage = () => {
   const { user } = useAuth();
   const hospitalId = user?.hospital_id;
   const employeeId = user?.id || user?.employee_id;
-  const hospitalName = user?.hospital_name || 'Hospital Name';
-  const hospitalAddress = user?.hospital_address || 'Hospital Address Line 1, City - 000000';
-  const hospitalPhone = user?.hospital_phone || '+91 00000 00000';
-  const hospitalEmail = user?.hospital_email || 'info@hospital.com';
+  const hospitalName = user?.hospital_name || '';
+  const hospitalAddress = user?.hospital_address || '';
+  const hospitalPhone = user?.hospital_phone || '';
+  const hospitalEmail = user?.hospital_email || '';
   
   const [quotations, setQuotations] = useState([]);
   const [filteredQuotations, setFilteredQuotations] = useState([]);
@@ -1043,7 +1043,7 @@ const QuotationsPage = () => {
             <Flex direction="column" align="center" borderBottom="2px solid #000" pb="8px" mb="16px">
               <Heading fontSize="20px" fontWeight="bold" color="#000">{hospitalName}</Heading>
               <Text fontSize="13px" color="var(--hx-ink-2)">{hospitalAddress}</Text>
-              <Text fontSize="13px" color="var(--hx-ink-2)">Ph: {hospitalPhone} | Email: {hospitalEmail}</Text>
+              <Text fontSize="13px" color="var(--hx-ink-2)">{[hospitalPhone && `Ph: ${hospitalPhone}`, hospitalEmail && `Email: ${hospitalEmail}`].filter(Boolean).join(' | ')}</Text>
             </Flex>
 
             <Flex justify="space-between" align="flex-end" mb="16px">

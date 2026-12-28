@@ -27,6 +27,7 @@ import VisitWorkspace from "../OPD/VisitWorkspace";
 import PendingCheckInsTab from "./Pending";
 import CheckedInPatientsTab from "./CheckedInPatientsTab";
 import CheckInModal from "./CheckInModal";
+import { patientAPI } from "../../utils/api";
 import OPDReceipt from "./Receipt";
 import { useAuth } from "../../context/AuthContext";
 import { autoPrintReceipt } from "../../utils/printing";
@@ -69,12 +70,12 @@ const PatientCheckInPage = () => {
   // first-visit fee for the patient being checked in (0 when they have visited this clinic before)
   useEffect(() => {
     setRegistrationFee(0);
-    if (!isOpen || !selectedPatient?.patient_id || !hospital_id) return;
-    fetch(BaseURL + "/checkins/fees/" + selectedPatient.patient_id + "?hospital_id=" + hospital_id)
+    if (!isOpen || !(selectedPatient?.patient_id || selectedPatient?.is_new) || !hospital_id) return;
+    fetch(BaseURL + "/checkins/fees/" + (selectedPatient.patient_id || 0) + "?hospital_id=" + hospital_id)
       .then((r) => r.json())
       .then((d) => setRegistrationFee(Number(d.registration_fee) || 0))
       .catch(() => {});
-  }, [isOpen, selectedPatient?.patient_id, hospital_id]);
+  }, [isOpen, selectedPatient?.patient_id, selectedPatient?.is_new, hospital_id]);
 
   var fetchOpFlowConfig = useCallback(async function () {
     if (!hospital_id) return;
@@ -280,10 +281,10 @@ const PatientCheckInPage = () => {
       payment_mode: 'N/A',
       invoice_number: 'N/A',
       qr_code_value: visit.qr_code_value || visit.visit_id,
-      hospital_name: (user && user.hospital_name) || 'VGi Hospital',
-      hospital_address: (user && user.hospital_address) || '123, Main Road, City - 600001',
+      hospital_name: (user && user.hospital_name) || '',
+      hospital_address: (user && user.hospital_address) || '',
       hospital_phone: (user && user.hospital_phone) || '',
-      hospital_email: (user && user.hospital_email) || 'info@vghospital.com',
+      hospital_email: (user && user.hospital_email) || '',
       seq_number: visit.seq_number || null,
       flow_mode: visit.flow_mode || null,
       queue_stage: visit.queue_stage || null,
@@ -421,11 +422,23 @@ const PatientCheckInPage = () => {
   };
 
   var handleCheckInSubmit = async function (checkInData) {
+    var patient = selectedPatient;
+    var justRegistered = false;
     try {
       setCheckingIn(true);
 
       if (!hospital_id) {
         throw new Error("Hospital ID is required");
+      }
+
+      if (checkInData.newPatient) {
+        var form = new FormData();
+        form.append("hospital_id", hospital_id);
+        Object.entries(checkInData.newPatient).forEach(function (kv) { if (kv[1] !== "") form.append(kv[0], kv[1]); });
+        var saved = await patientAPI.createPatient(form).catch(function (e) { throw new Error(e.response?.data?.message || "Could not register the patient"); });
+        patient = saved.data.data;
+        checkInData = Object.assign({}, checkInData, { patient_id: patient.patient_id });
+        justRegistered = true;
       }
 
       var selectedDoctor = doctors.find(function (doc) {
@@ -490,7 +503,7 @@ const PatientCheckInPage = () => {
           var referralPayload = Object.assign(
             {
               hospital_id: hospital_id,
-              patient_id: selectedPatient.patient_id,
+              patient_id: patient.patient_id,
               is_same_hospital: false,
             },
             checkInData.referralData
@@ -510,7 +523,7 @@ const PatientCheckInPage = () => {
             var referral = internalReferrals[i];
             var intRefPayload = {
               hospital_id: hospital_id,
-              patient_id: selectedPatient.patient_id,
+              patient_id: patient.patient_id,
               is_same_hospital: true,
               referring_physician_name: referral.doctor_name,
               preferred_department: referral.department,
@@ -551,10 +564,10 @@ const PatientCheckInPage = () => {
 
       var receiptInfo = {
         patient_name:
-          selectedPatient.first_name + " " + selectedPatient.last_name,
-        age: selectedPatient.age || "N/A",
-        gender: selectedPatient.gender || "N/A",
-        umr_no: selectedPatient.umr_no || "N/A",
+          patient.first_name + " " + patient.last_name,
+        age: patient.age || "N/A",
+        gender: patient.gender || "N/A",
+        umr_no: patient.umr_no || "N/A",
         visit_id: visitId,
         visit_date: new Date(),
         doctor_name: resolvedDoctorName,
@@ -566,13 +579,13 @@ const PatientCheckInPage = () => {
         payment_mode: checkInData.payments ? checkInData.payments.map(function (p) { return p.mode; }).join(" + ") : (checkInData.payment_mode || "cash"),
         invoice_number: resData.invoice?.number || resData.invoice_number || "N/A",
         qr_code_value: qrCodeVal,
-        hospital_name: (user && user.hospital_name) || "VGi Hospital",
+        hospital_name: (user && user.hospital_name) || "",
         hospital_address:
-          (user && user.hospital_address) || "123, Main Road, City - 600001",
+          (user && user.hospital_address) || "",
         hospital_phone:
           (user && user.hospital_phone) || "",
         hospital_email:
-          (user && user.hospital_email) || "info@vghospital.com",
+          (user && user.hospital_email) || "",
         seq_number: formattedSeqNumber,
         flow_mode: flowMode,
         queue_stage: queueStage,
@@ -596,9 +609,9 @@ const PatientCheckInPage = () => {
         title: "Check-in Successful",
         description:
           "Patient " +
-          selectedPatient.first_name +
+          patient.first_name +
           " " +
-          selectedPatient.last_name +
+          patient.last_name +
           " checked in" +
           (queueLabel ? " (" + queueLabel + ")" : ""),
         status: "success",
@@ -613,9 +626,11 @@ const PatientCheckInPage = () => {
       onClose();
     } catch (error) {
       console.error("Error during check-in:", error);
+      // The patient is saved already: carry on with them, so a second try does not register them twice.
+      if (justRegistered) setSelectedPatient(patient);
       toast({
         title: "Error",
-        description: error.message || "Failed to complete check-in",
+        description: (justRegistered ? "The patient is registered, but check-in failed. " : "") + (error.message || "Failed to complete check-in"),
         status: "error",
         duration: 3000,
         isClosable: true,
@@ -693,6 +708,9 @@ const PatientCheckInPage = () => {
             }}
           >
             OP Flow: {opFlowConfig && opFlowConfig.default_op_flow_mode === "direct_to_doctor" ? "Direct to Doctor" : "Nurse -> Doctor"}
+          </Button>
+          <Button size="sm" h="32px" px="14px" borderRadius="999px" bg="#111111" color="#fff" fontSize="13px" fontWeight="600" _hover={{ bg: "#2b2b2b" }} onClick={function () { handleCheckIn({ is_new: true }); }}>
+            New patient
           </Button>
           <Flex
             align="center"

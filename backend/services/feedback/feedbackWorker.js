@@ -31,7 +31,6 @@ cron.schedule("*/5 * * * *", async () => {
       await sendFeedbackLink({
         patientId: job.patient_id,
         casesheetId: job.casesheet_id,
-        channel: "WHATSAPP",
       });
 
       console.log("✅ Message sent");

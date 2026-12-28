@@ -5,7 +5,7 @@ import { createServer } from "node:http";
 import pg from "pg";
 import { env, resetDb, startServer, api, adminToken } from "./harness.mjs";
 
-let server, sms;
+let server, wa;
 const codes = [];
 const sql = async (text, values) => {
   const c = new pg.Client({ connectionString: Object.assign(new URL(env.DATABASE_URL), { pathname: "/xp1_test" }).href });
@@ -17,16 +17,21 @@ const password = "E2e-Passw0rd!";
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 const signIn = async (h, phone) => {
   await api("POST", "/api/auth/send-otp", { body: { PhoneNumber: phone, mode: "login", hospital_id: id[h] } });
-  const otp = codes.filter((c) => c[0].endsWith(phone.slice(-10)) || c[0] === phone).at(-1)?.[1].match(/\b(\d{6})\b/)?.[1];
+  const otp = codes.filter((c) => c[0].slice(-10) === phone.slice(-10)).at(-1)?.[1];
   return api("POST", "/api/auth/verify-otp", { body: { PhoneNumber: phone, mode: "login", hospital_id: id[h], otp } });
 };
 const adult = { LastName: "Test", Gender: "Female", DateOfBirth: "1990-01-01" };
 
 before(async () => {
-  sms = createServer((req, res) => { const q = new URL(req.url, "http://x").searchParams; codes.push([q.get("to"), q.get("text")]); res.end("ok"); });
-  await new Promise((r) => sms.listen(6198, r));
+  wa = createServer(async (req, res) => { // the fake WhatsApp
+    let body = ""; for await (const chunk of req) body += chunk;
+    const code = body.match(/"text":"(\d{6})"/)?.[1];
+    if (code) codes.push([String(JSON.parse(body).to), code]);
+    res.setHeader("content-type", "application/json").end('{"messages":[{"id":"wamid.test"}]}');
+  });
+  await new Promise((r) => wa.listen(6198, r));
   await resetDb();
-  server = await startServer({ extraEnv: { SMS_BASE_URL: "http://localhost:6198/send", SMS_USERNAME: "u", SMS_PASSWORD: "p", SMS_SENDER_ID: "HXP", GRIEVANCE_EMAIL: "privacy@example.test" } });
+  server = await startServer({ extraEnv: { WHATSAPP_API_URL: "", WHATSAPP_TOKEN: "test", WHATSAPP_PHONE_ID: "1", WHATSAPP_GRAPH_URL: "http://localhost:6198", WHATSAPP_OTP_TEMPLATE: "", GRIEVANCE_EMAIL: "privacy@example.test" } });
   t.super = await adminToken();
   const email = "dpdp@example.test";
   const made = await api("POST", "/api/hospital-info", { token: t.super, body: { country_id: 1, hospital_name: "Dpdp A", email, password, admin_first_name: "d", admin_last_name: "Admin" } });
@@ -34,7 +39,7 @@ before(async () => {
   id.a = made.data.data.hospital.id;
   t.a = (await api("POST", "/api/auth/login", { body: { email, password } })).data.token;
 }, { timeout: 600000 });
-after(() => { server?.stop(); sms?.close(); });
+after(() => { server?.stop(); wa?.close(); });
 
 const mk = (body) => api("POST", "/api/patients", { token: t.a, body: { hospital_id: id.a, ...adult, ...body } });
 const pid = (r) => r.data.patient?.patient_id ?? r.data.data?.patient_id ?? r.data.patient_id;

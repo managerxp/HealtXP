@@ -37,6 +37,31 @@ function Fees({ onSaved }) {
   );
 }
 
+// shown to patients as a button after they give feedback
+function ReviewLink({ onSaved }) {
+  const [url, setUrl] = useState(""), [busy, setBusy] = useState(false);
+  const toast = useToast();
+  useEffect(() => { api.get("/go-live/review-link").then((r) => setUrl(r.data.url)).catch(() => {}); }, []);
+  const save = async () => {
+    setBusy(true);
+    try {
+      await api.put("/go-live/review-link", { url });
+      onSaved(); toast({ status: "success", title: url.trim() ? "Review link saved" : "Review link removed" });
+    } catch (e) { toast({ status: "error", title: e.response?.data?.message || "Could not save the link." }); }
+    setBusy(false);
+  };
+  return (
+    <Box mb={8}>
+      <Heading size="sm" mb={1}>Google review link</Heading>
+      <Text fontSize="sm" color="gray.600" mb={3}>In your Google Business Profile, press "Ask for reviews" and copy the link here. Patients see it after they send their feedback.</Text>
+      <HStack flexWrap="wrap">
+        <Input size="sm" maxW="420px" bg="white" type="url" aria-label="Google review link" placeholder="https://g.page/r/your-clinic/review" value={url} onChange={(e) => setUrl(e.target.value)} />
+        <Button size="sm" colorScheme="blue" isLoading={busy} onClick={save}>Save link</Button>
+      </HStack>
+    </Box>
+  );
+}
+
 // Go-live kit: what is still missing before opening day, bring in old patients from a spreadsheet, first-day guides per role.
 const GUIDES = [
   { role: "Reception", steps: ["Open Patients and search by name or phone before registering anyone: avoid double entries.", "New patient: Patient Registration. Fill name, phone and age, then save.", "OPD → Check-in: pick the patient and the doctor. A token number is printed.", "Tell the patient to watch the waiting-room screen for their token.", "Billing: make the bill, take the payment, print the receipt."] },
@@ -88,6 +113,7 @@ export default function GoLive() {
       </>}
 
       <Fees onSaved={load} />
+      <ReviewLink onSaved={load} />
 
       <Heading size="sm" mb={2}>2. Bring in your old patients</Heading>
       <Text fontSize="sm" color="gray.600" mb={3}>Export your patient list from your old software or Excel as a CSV file, in the layout of our template. Only first_name is required. We check the file first and show every problem before anything is saved. Patients already here (same name and phone) are skipped, so running a file twice is safe.</Text>

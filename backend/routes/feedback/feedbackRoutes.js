@@ -14,10 +14,6 @@ const generateRules = [
 const sendRules = [
   body('patientId').isInt({ min: 1 }).withMessage('Valid patientId required'),
   body('visitId').isInt({ min: 1 }).withMessage('Valid visitId required'),
-  body('channel')
-    .optional()
-    .isIn(['SMS', 'WHATSAPP'])
-    .withMessage("Channel must be 'SMS' or 'WHATSAPP'"),
 ];
 
 const submitRules = [

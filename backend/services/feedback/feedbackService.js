@@ -6,7 +6,7 @@ import {
   getExpiryDate,
   isTokenExpired,
 } from "../../utils/feedback/tokenUtils.js";
-import { sendFeedbackMessage, CHANNEL } from "./messagingService.js";
+import { sendFeedbackMessage } from "./messagingService.js";
 
 // ── Generate Token ─────────────────────────────────────────────────────────────
 export const generateFeedbackToken = async ({ patientId, casesheetId }) => {
@@ -74,7 +74,6 @@ export const generateFeedbackToken = async ({ patientId, casesheetId }) => {
 export const sendFeedbackLink = async ({
   patientId,
   casesheetId,
-  channel = "SMS",
 }) => {
   // Get patient + mobile from communication table
   const patientRes = await pool.query(
@@ -100,7 +99,6 @@ export const sendFeedbackLink = async ({
     patientName: patient.first_name,
     mobile: patient.phone_number,
     feedbackUrl,
-    channel,
   });
 
   return { ...result, feedbackUrl, token };
@@ -115,6 +113,8 @@ export const getFeedbackFormData = async (token) => {
         ft.casesheet_id,
         ft.expiry_date,
         ft.is_used,
+        h.hospital_name,
+        h.google_review_url,
 
         p.first_name,
         p.last_name,
@@ -134,6 +134,8 @@ export const getFeedbackFormData = async (token) => {
        ON p.contact_id = c.contact_id
      JOIN casesheets cs 
        ON cs.casesheet_id = ft.casesheet_id
+     JOIN hospital_info h
+       ON h.hospital_id = ft.hospital_id
 
      WHERE ft.token = $1`,
     [token],
@@ -155,6 +157,8 @@ export const getFeedbackFormData = async (token) => {
   const preferredDoctor = notes.preferred_doctors?.[0] || {};
 
   return {
+    hospitalName: data.hospital_name,
+    reviewUrl: data.google_review_url || null,
     patientName: `${data.first_name} ${data.last_name}`,
 
     doctorName: preferredDoctor.doctor_name || "N/A",

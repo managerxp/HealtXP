@@ -42,11 +42,26 @@ router.put("/fees", wrap(async (req, res) => {
   res.json({ success: true, firstVisitFee: first, doctors: await doctorsOf(h) });
 }));
 
+// ---- Google review link: patients are offered it after they give feedback ----------------------------------------
+// only Google's own addresses: the link is put in front of patients
+const googleLink = (v) => { try { const u = new URL(v); return u.protocol === "https:" && /(^|\.)(google\.com|google\.co\.in|g\.page|goo\.gl|share\.google)$/.test(u.hostname); } catch { return false; } };
+const reviewLinkOf = async (h) => (await pool.query("SELECT google_review_url FROM hospital_info WHERE hospital_id=$1", [h])).rows[0]?.google_review_url || "";
+router.get("/review-link", wrap(async (req, res) => res.json({ success: true, url: await reviewLinkOf(req.user.hospital_id) })));
+router.put("/review-link", wrap(async (req, res) => {
+  if (!isAdmin(req.user)) return res.status(403).json({ success: false, message: "Only the clinic administrator can change the review link." });
+  const url = String(req.body?.url ?? "").trim();
+  if (url && (url.length > 500 || !googleLink(url))) return res.status(400).json({ success: false, message: "Paste the review link from your Google Business Profile. It starts with https://g.page/ or a google address." });
+  await pool.query("UPDATE hospital_info SET google_review_url=$2 WHERE hospital_id=$1", [req.user.hospital_id, url || null]);
+  res.json({ success: true, url });
+}));
+
 // ---- checklist -------------------------------------------------------------------------------------------------
 const count = async (sql, h) => { try { return Number((await pool.query(sql, [h])).rows[0].n); } catch { return null; } };
 const CHECKS = [
   { key: "profile", group: "Your hospital", label: "Hospital name, address and logo", why: "Printed on every bill and prescription.", link: "/hospital-info", required: true,
     run: async (h) => { const r = (await pool.query("SELECT hospital_name, address, logo_url FROM hospital_info WHERE hospital_id=$1", [h])).rows[0] || {}; const missing = [!r.address && "address", !r.logo_url && "logo"].filter(Boolean); return { done: !missing.length, note: missing.length ? `Missing: ${missing.join(", ")}` : "Complete" }; } },
+  { key: "review", group: "Your hospital", label: "Google review link", why: "Patients are offered it after giving feedback. Add it in Google review link below.", link: null, required: false,
+    run: async (h) => { const url = await reviewLinkOf(h); return { done: !!url, note: url ? "Added" : "Not added" }; } },
   { key: "departments", group: "Your hospital", label: "Departments", why: "Patients are booked to a department.", link: "/add-department", required: true, sql: "SELECT COUNT(*) n FROM departments WHERE hospital_id=$1" },
   { key: "beds", group: "Your hospital", label: "Beds (only if you admit patients)", why: "Needed for admissions and the bed chart.", link: "/bed-master", required: false, sql: "SELECT COUNT(*) n FROM beds WHERE hospital_id=$1" },
   { key: "doctors", group: "People", label: "Doctors added", why: "Doctors take the consultation queue.", link: "/add-employee/basic", required: true, sql: "SELECT COUNT(*) n FROM employees WHERE hospital_id=$1 AND LOWER(role) LIKE '%doctor%' AND COALESCE(is_active,TRUE)" },

@@ -95,8 +95,8 @@ test("HL7-03 out: new records go to the other system once; a refusal is logged a
 
 test("HL7-04 in: a lab result is filed against the open order, once, for the right hospital only", async () => {
   const pid = (await sql("SELECT patient_id, umr_no FROM patients WHERE hospital_id=$1 LIMIT 1", [A.h])).rows[0];
-  await sql("INSERT INTO master_lab_tests (test_id, hospital_id, test_name) VALUES (7,$1,'CBC')", [A.h]);
-  await sql("INSERT INTO investigation_orders (order_id, hospital_id, test_id, patient_id, umr_no, test_type, test_name, status) VALUES (601,$1,7,$2,$3,'lab','CBC','pending')", [A.h, pid.patient_id, pid.umr_no]);
+  await sql("INSERT INTO master_lab_tests (test_id, hospital_id, test_name) VALUES (9007,$1,'CBC')", [A.h]);
+  await sql("INSERT INTO investigation_orders (order_id, hospital_id, test_id, patient_id, umr_no, test_type, test_name, status) VALUES (601,$1,9007,$2,$3,'lab','CBC','pending')", [A.h, pid.patient_id, pid.umr_no]);
   assert.equal((await send(oru("NOBODY", pid.umr_no, 601))).code, "AR", "unknown facility");
   assert.equal((await send(oru("HOSP_B", pid.umr_no, 601))).code, "AE", "B cannot file against A's patient");
   assert.equal((await send(oru("HOSP_A", "NOPE-1", 601))).code, "AE");
@@ -109,6 +109,6 @@ test("HL7-04 in: a lab result is filed against the open order, once, for the rig
   const again = await send(oru("HOSP_A", pid.umr_no, 601)); assert.equal(again.code, "AE"); assert.match(again.text, /already recorded/);
   assert.ok((await api("GET", "/api/hl7/log", { token: A.token })).data.data.some((l) => l.direction === "in" && l.status === "filed"));
   // without an order number it matches the open order by test name
-  await sql("INSERT INTO investigation_orders (order_id, hospital_id, test_id, patient_id, umr_no, test_type, test_name, status) VALUES (602,$1,7,$2,$3,'lab','CBC','pending')", [A.h, pid.patient_id, pid.umr_no]);
+  await sql("INSERT INTO investigation_orders (order_id, hospital_id, test_id, patient_id, umr_no, test_type, test_name, status) VALUES (602,$1,9007,$2,$3,'lab','CBC','pending')", [A.h, pid.patient_id, pid.umr_no]);
   assert.equal((await send(oru("HOSP_A", pid.umr_no, "", "N"))).code, "AA"); assert.equal((await sql("SELECT status FROM investigation_orders WHERE order_id=602")).rows[0].status, "completed");
 });

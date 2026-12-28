@@ -110,12 +110,18 @@ const ReportGenerationPage = () => {
   const { user, employeeId, isAuthenticated } = useAuth();
   const hospitalId = user?.hospital_id;
   
+  // The clinic's own contact details (not the signed-in person's) go on the report
+  const [clinic, setClinic] = useState({});
+  useEffect(() => {
+    if (hospitalId) fetch(`${BaseUrl}/hospital-info/${hospitalId}`).then((r) => r.json()).then((d) => setClinic(d.data || {})).catch(() => {});
+  }, [hospitalId]);
+
   // Get hospital information from user context
   const hospitalInfo = {
     name: user?.hospital_name || user?.name || 'Laboratory',
     address: user?.hospital_address || user?.address || '',
-    email: user?.email || '',
-    phone: user?.phone || '',
+    email: clinic.email || '',
+    phone: clinic.contact_number || '',
     logo: user?.hospital_logo || '',
     hospital_code: user?.hospital_code || '',
     currency: user?.currency || 'INR',
@@ -220,10 +226,9 @@ const ReportGenerationPage = () => {
     const testMaster = getTestMaster(testId);
     if (!testMaster || !testMaster.parameters) return null;
     
-    const parameter = testMaster.parameters.find(p => 
-      p.name.toLowerCase().includes(parameterName.toLowerCase()) ||
-      parameterName.toLowerCase().includes(p.name.toLowerCase())
-    );
+    // exact name only: a part-match gave "MCHC" the unit and range of "MCH"
+    const wanted = parameterName.trim().toLowerCase();
+    const parameter = testMaster.parameters.find(p => p.name.trim().toLowerCase() === wanted);
     
     return parameter;
   };
@@ -661,11 +666,13 @@ const ReportGenerationPage = () => {
         pdf.text(`#${result.patient_id || 'N/A'}`, margin + 35, leftColumnY);
         leftColumnY += 7;
 
-        pdf.setFont('helvetica', 'bold');
-        pdf.text('Case Sheet:', margin, leftColumnY);
-        pdf.setFont('helvetica', 'normal');
-        pdf.text(`#${result.casesheet_id || 'N/A'}`, margin + 35, leftColumnY);
-        leftColumnY += 7;
+        if (result.casesheet_id) {
+          pdf.setFont('helvetica', 'bold');
+          pdf.text('Case Sheet:', margin, leftColumnY);
+          pdf.setFont('helvetica', 'normal');
+          pdf.text(`#${result.casesheet_id}`, margin + 35, leftColumnY);
+          leftColumnY += 7;
+        }
 
         pdf.setFont('helvetica', 'bold');
         pdf.text('Age:', margin, leftColumnY);
@@ -709,7 +716,7 @@ const ReportGenerationPage = () => {
         pdf.setFont('helvetica', 'bold');
         pdf.text('Report Entered By:', rightColumnX, rightColumnY);
         pdf.setFont('helvetica', 'normal');
-        pdf.text(`Technician #${result.result_entered_by || 'N/A'}`, rightColumnX + 35, rightColumnY);
+        pdf.text([result.entered_by_first_name, result.entered_by_last_name].filter(Boolean).join(' ') || 'Laboratory', rightColumnX + 35, rightColumnY);
         rightColumnY += 7;
 
         pdf.setFont('helvetica', 'bold');
@@ -1556,7 +1563,7 @@ Note: Laboratory results should always be interpreted in the context of the pati
                                   <Box flex="1">
                                     <Text fontWeight="bold">Report Already Generated</Text>
                                     <Text fontSize="sm">
-                                      Report ID: #{reportData.report_id} • Generated on {formatDate(reportData.reported_at)} by Technician #{reportData.generated_by}
+                                      Report ID: #{reportData.report_id} • Generated on {formatDate(reportData.reported_at)}.
                                     </Text>
                                   </Box>
                                   <Button

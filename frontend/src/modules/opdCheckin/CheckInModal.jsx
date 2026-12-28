@@ -24,6 +24,7 @@ import {
 } from "@chakra-ui/react";
 import { Stethoscope } from "lucide-react";
 import SplitPayment, { splitIsValid, splitPayload } from "../../components/hims/SplitPayment";
+import NewPatientFields, { blankPatient, newPatientProblem } from "./NewPatientFields";
 
 /* ── Payment Modal ──────────────────────────────────────────────── */
 const PaymentModal = ({
@@ -169,6 +170,7 @@ const CheckInModal = ({
   registrationFee = 0,
 }) => {
   const [chiefComplaint, setChiefComplaint] = useState("");
+  const [newPatient, setNewPatient] = useState(blankPatient);
   const [departmentName, setDepartmentName] = useState("");
   const [employeeId, setEmployeeId] = useState("");
   const [notes, setNotes] = useState("");
@@ -211,6 +213,7 @@ const CheckInModal = ({
   useEffect(() => {
     if (isOpen) {
       setChiefComplaint("");
+      setNewPatient(blankPatient);
       setDepartmentName("");
       setEmployeeId("");
       setNotes(checkInNotes || "");
@@ -357,6 +360,7 @@ const CheckInModal = ({
 
     onCheckInSubmit({
       patient_id: selectedPatient.patient_id,
+      newPatient: selectedPatient.is_new ? newPatient : null,
       chief_complaint: chiefComplaint.trim(),
       department_name: resolvedDept,
       employee_id: employeeId ? parseInt(employeeId, 10) : null,
@@ -383,6 +387,7 @@ const CheckInModal = ({
   };
 
   const isFormValid = () => {
+    if (selectedPatient?.is_new && newPatientProblem(newPatient)) return false;
     if (!chiefComplaint.trim()) return false;
     if (!employeeId) return false;
     if (referralRequired === "yes") {
@@ -416,6 +421,7 @@ const CheckInModal = ({
     <>
       {isOpen && !showPaymentModal && (
         <VisitWorkspace title="OPD Patient Check-in" backLabel="Check-in queue" onBack={onClose}>
+          {selectedPatient.is_new && <NewPatientFields value={newPatient} onChange={setNewPatient} />}
           {/* Persistent Patient Banner */}
           <Flex
             px="24px"
@@ -426,7 +432,7 @@ const CheckInModal = ({
             flexWrap="wrap"
             gap="14px"
           >
-            <Flex align="center" gap="14px">
+            <Flex align="center" gap="14px" display={selectedPatient.is_new ? "none" : "flex"}>
               <Avatar
                 size="sm"
                 name={getPatientFullName(selectedPatient)}
