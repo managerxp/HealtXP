@@ -1,5 +1,5 @@
-import React, { useCallback, useEffect, useState } from "react";
-import { Box, Button, Heading, HStack, Input, Select, Table, Thead, Tbody, Tr, Th, Td, Badge, Text, Tabs, TabList, Tab, SimpleGrid, useToast } from "@chakra-ui/react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { Box, Button, Heading, HStack, Input, Select, Table, Thead, Tbody, Tr, Th, Td, Badge, Text, Tabs, TabList, Tab, SimpleGrid, Link, useToast } from "@chakra-ui/react";
 import { api } from "../utils/api";
 import { useAuth } from "../context/AuthContext";
 
@@ -18,6 +18,25 @@ export default function Ambulance() {
   const [tab, setTab] = useState(0), [vehicles, setVehicles] = useState([]), [trips, setTrips] = useState([]), [date, setDate] = useState(today());
   const [sending, setSending] = useState(null), [trip, setTrip] = useState(blankTrip), [done, setDone] = useState(null), [vehicle, setVehicle] = useState(blankVehicle), [busy, setBusy] = useState(false);
 
+  const [matches, setMatches] = useState([]), [sharing, setSharing] = useState(null);
+  const watch = useRef(null);
+  const stopSharing = useCallback(() => { if (watch.current !== null) navigator.geolocation.clearWatch(watch.current); watch.current = null; setSharing(null); }, []);
+  useEffect(() => stopSharing, [stopSharing]);
+  // used on the driver's own phone: sends where it is at most every 20 seconds while this screen stays open
+  const share = (id) => {
+    if (!navigator.geolocation) return toast({ status: "error", title: "This device cannot give its location" });
+    stopSharing();
+    let sent = 0;
+    watch.current = navigator.geolocation.watchPosition(({ coords }) => {
+      if (Date.now() - sent < 20000) return;
+      sent = Date.now();
+      api.post(`/ambulance/trips/${id}/location`, { lat: coords.latitude, lng: coords.longitude }).then(() => load()).catch((e) => { if (e.response?.status === 409) stopSharing(); });
+    }, (e) => { if (e.code === 1) { stopSharing(); toast({ status: "error", title: "Allow location for this site, then try again" }); } }, { enableHighAccuracy: true, maximumAge: 10000 });
+    setSharing(id);
+  };
+  // registered patients for "add to bill": starts from the caller's mobile number
+  const findPatient = (q) => api.get("/ambulance/patients", { params: { q } }).then((r) => { setMatches(r.data.data); setDone((d) => d && { ...d, q, patient_id: r.data.data[0]?.patient_id || "" }); }).catch(() => {});
+
   const load = useCallback(() => {
     api.get("/ambulance/vehicles").then((r) => setVehicles(r.data.data)).catch((e) => toast({ id: "amb", status: "error", title: err(e, "Could not load the ambulances") }));
     api.get("/ambulance/trips", { params: { date } }).then((r) => setTrips(r.data.data)).catch(() => {});
@@ -32,7 +51,11 @@ export default function Ambulance() {
     finally { setBusy(false); load(); }
   };
   const dispatch = async (e) => { e.preventDefault(); if (await run(() => api.post("/ambulance/trips", { ...trip, vehicle_id: sending.vehicle_id }), `${sending.vehicle_no} sent`)) { setSending(null); setTrip(blankTrip); } };
-  const finish = async (e) => { e.preventDefault(); if (await run(() => api.post(`/ambulance/trips/${done.trip_id}/complete`, { charge: done.charge, payment_mode: done.payment_mode || null }), "Trip finished")) setDone(null); };
+  const finish = async (e) => {
+    e.preventDefault();
+    const body = { charge: done.charge, payment_mode: done.payment_mode || null, patient_id: done.patient_id };
+    if (await run(() => api.post(`/ambulance/trips/${done.trip_id}/complete`, body), done.payment_mode === "bill" ? "Trip finished and added to the patient's bill" : "Trip finished")) { if (sharing === done.trip_id) stopSharing(); setDone(null); }
+  };
   const addVehicle = async (e) => { e.preventDefault(); if (await run(() => api.post("/ambulance/vehicles", vehicle), "Ambulance added")) setVehicle(blankVehicle); };
   const field = (value, set, key, label, props) => <Input size="sm" bg="white" placeholder={label} aria-label={label} value={value[key]} onChange={(e) => set({ ...value, [key]: e.target.value })} {...props} />;
   const active = vehicles.filter((v) => v.is_active);
@@ -51,14 +74,17 @@ export default function Ambulance() {
             {v.trip_id ? <Box mt={2} fontSize="sm">
               <Text><b>From</b> {v.pickup}</Text>{v.drop_to && <Text><b>To</b> {v.drop_to}</Text>}{v.patient_name && <Text><b>Patient</b> {v.patient_name}</Text>}
               <Text color="gray.600">Left at {time(v.started_at)}, {v.minutes_out} min ago</Text>
+              {v.lat != null && <Text>Location {v.located_minutes < 1 ? "just now" : `${v.located_minutes} min ago`}. <Link href={`https://www.google.com/maps?q=${v.lat},${v.lng}`} isExternal color="blue.600" textDecoration="underline">See on map</Link></Text>}
               <HStack mt={3} flexWrap="wrap">
                 {!v.picked_at && <Button size="xs" onClick={() => run(() => api.post(`/ambulance/trips/${v.trip_id}/picked`))} isDisabled={busy}>Patient picked up</Button>}
-                <Button size="xs" colorScheme="green" onClick={() => { setSending(null); setDone({ trip_id: v.trip_id, vehicle_no: v.vehicle_no, charge: "", payment_mode: "" }); }}>Finish trip</Button>
+                <Button size="xs" colorScheme="green" onClick={() => { setSending(null); setMatches([]); setDone({ trip_id: v.trip_id, vehicle_no: v.vehicle_no, phone: v.patient_phone || "", q: v.patient_phone || "", charge: "", payment_mode: "", patient_id: "" }); }}>Finish trip</Button>
+                <Button size="xs" variant="outline" onClick={() => (sharing === v.trip_id ? stopSharing() : share(v.trip_id))}>{sharing === v.trip_id ? "Stop sharing location" : "Share my location"}</Button>
                 <Button size="xs" variant="ghost" colorScheme="red" onClick={() => window.confirm("Cancel this trip?") && run(() => api.post(`/ambulance/trips/${v.trip_id}/cancel`), "Trip cancelled")}>Cancel</Button>
               </HStack>
             </Box> : <Button mt={3} size="sm" colorScheme="red" onClick={() => { setDone(null); setTrip(blankTrip); setSending(v); }}>Send</Button>}
           </Box>)}
         </SimpleGrid>
+        {active.some((v) => v.trip_id) && <Text mt={2} fontSize="xs" color="gray.600">For the map, the driver signs in on their phone, opens this screen, presses Share my location and keeps the screen on.</Text>}
 
         {sending && <Box as="form" onSubmit={dispatch} mt={4} bg="white" borderWidth="1px" borderRadius="lg" p={4}>
           <Text fontWeight="700" mb={3}>Send {sending.vehicle_no}</Text>
@@ -75,9 +101,15 @@ export default function Ambulance() {
           <Text fontWeight="700" mb={3}>Finish the trip of {done.vehicle_no}</Text>
           <HStack flexWrap="wrap">
             {field(done, setDone, "charge", "Charge (₹)", { type: "number", min: 0, maxW: "160px", autoFocus: true })}
-            <Select size="sm" maxW="200px" aria-label="Payment" value={done.payment_mode} onChange={(e) => setDone({ ...done, payment_mode: e.target.value })}>
-              <option value="">Not paid yet</option>{MODES.map(([k, l]) => <option key={k} value={k}>Paid by {l}</option>)}
+            <Select size="sm" maxW="200px" aria-label="Payment" value={done.payment_mode} onChange={(e) => { setDone({ ...done, payment_mode: e.target.value }); if (e.target.value === "bill") findPatient(done.q); }}>
+              <option value="">Not paid yet</option>{MODES.map(([k, l]) => <option key={k} value={k}>Paid by {l}</option>)}<option value="bill">Add to patient's bill</option>
             </Select>
+            {done.payment_mode === "bill" && <>
+              <Input size="sm" maxW="200px" bg="white" placeholder="Patient mobile or UMR" aria-label="Patient mobile or UMR" value={done.q} onChange={(e) => { setDone({ ...done, q: e.target.value, patient_id: "" }); if (e.target.value.trim().length >= 10) findPatient(e.target.value.trim()); else setMatches([]); }} />
+              <Select size="sm" maxW="260px" aria-label="Patient" value={done.patient_id} onChange={(e) => setDone({ ...done, patient_id: e.target.value })}>
+                {!matches.length && <option value="">No patient found</option>}{matches.map((p) => <option key={p.patient_id} value={p.patient_id}>{p.name} ({p.umr_no})</option>)}
+              </Select>
+            </>}
             <Button type="submit" size="sm" colorScheme="green" isLoading={busy}>Finish</Button><Button size="sm" variant="ghost" onClick={() => setDone(null)}>Close</Button>
           </HStack>
         </Box>}
@@ -89,7 +121,7 @@ export default function Ambulance() {
           {trips.map((t) => <Tr key={t.trip_id}>
             <Td>{new Date(t.started_at).toLocaleDateString("en-IN", { day: "2-digit", month: "short" })} {time(t.started_at)}</Td><Td>{t.vehicle_no}</Td><Td>{t.patient_name}<br />{t.patient_phone}</Td>
             <Td>{t.pickup}{t.drop_to ? ` to ${t.drop_to}` : ""}</Td><Td>{t.cancelled ? "Cancelled" : t.completed_at ? `Done ${time(t.completed_at)}` : "Out"}</Td><Td isNumeric>{t.charge > 0 ? inr(t.charge) : ""}</Td>
-            <Td>{t.payment_mode ? t.payment_mode.toUpperCase() : t.completed_at && t.charge > 0 ? <HStack>{MODES.map(([k, l]) => <Button key={k} size="xs" onClick={() => run(() => api.post(`/ambulance/trips/${t.trip_id}/paid`, { payment_mode: k }), "Payment recorded")}>{l}</Button>)}</HStack> : ""}</Td>
+            <Td>{t.payment_mode ? (t.payment_mode === "bill" ? "On patient's bill" : t.payment_mode.toUpperCase()) : t.completed_at && t.charge > 0 ? <HStack>{MODES.map(([k, l]) => <Button key={k} size="xs" onClick={() => run(() => api.post(`/ambulance/trips/${t.trip_id}/paid`, { payment_mode: k }), "Payment recorded")}>{l}</Button>)}</HStack> : ""}</Td>
           </Tr>)}
           {!trips.length && <Tr><Td colSpan={7}><Text color="gray.500">No trips.</Text></Td></Tr>}
         </Tbody></Table></Box>

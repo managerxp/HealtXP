@@ -226,6 +226,10 @@ const STATEMENTS = [
     INSERT INTO role_tab_access (hospital_id, role_name, tab_id, tab_code, is_active)
     SELECT r.hospital_id, r.role_name, a.tab_id, a.tab_code, TRUE FROM added a JOIN role_tab_access r ON r.tab_code = '8.1' AND r.is_active
     WHERE LOWER(r.role_name) ~ '${roles}' ON CONFLICT (hospital_id, role_name, tab_code) DO NOTHING`),
+  ...columns('ambulance_trips', ['patient_id INTEGER', 'invoice_id INTEGER', 'lat NUMERIC(9,6)', 'lng NUMERIC(9,6)', 'located_at TIMESTAMPTZ']),
+  table('canteen_settings', 'settings_id', 'gst_rate NUMERIC(4,2) NOT NULL DEFAULT 0, gstin VARCHAR(15)'),
+  'CREATE UNIQUE INDEX IF NOT EXISTS canteen_settings_h ON canteen_settings (hospital_id)',
+  ...columns('canteen_sales', ['gst_rate NUMERIC(4,2) NOT NULL DEFAULT 0', 'gstin VARCHAR(15)']),
   // staff meals
   table('staff_meal_settings', 'settings_id', "prices JSONB NOT NULL DEFAULT '{}', monthly_cap NUMERIC(10,2)"),
   'CREATE UNIQUE INDEX IF NOT EXISTS staff_meal_settings_h ON staff_meal_settings (hospital_id)',

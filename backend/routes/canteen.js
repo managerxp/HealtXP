@@ -1,6 +1,8 @@
 // Canteen counter: the price list, a bill per sale, and the day's takings. Prices always come from the list, never from the screen.
 import express from "express";
 import pool from "../config/database.js";
+import { postCounterReceipt, reverseVoucher } from "../services/accounting/accountingEngine.service.js";
+import { isGstin } from "../utils/gstInvoice.js";
 
 const router = express.Router();
 const wrap = (fn) => (req, res) => fn(req, res).catch((e) => { console.error("CANTEEN:", e.message); res.status(500).json({ success: false, message: "Something went wrong." }); });
@@ -31,7 +33,22 @@ const saveItem = wrap(async (req, res) => {
 router.post("/items", priceSetter, saveItem);
 router.put("/items/:id", priceSetter, saveItem);
 
-const BILL = "sale_id, bill_no, items, total::float AS total, payment_mode, customer, cancelled, created_at";
+// Menu prices include GST. The rate is what the clinic's own accountant says applies; 0 prints no GST lines.
+const RATES = [0, 5, 12, 18];
+const settingsOf = async (db, h) => (await db.query("SELECT gst_rate::float AS gst_rate, gstin FROM canteen_settings WHERE hospital_id=$1", [h])).rows[0] || { gst_rate: 0, gstin: null };
+router.get("/settings", wrap(async (req, res) => res.json({ success: true, data: await settingsOf(pool, req.user.hospital_id), rates: RATES })));
+router.put("/settings", managerOnly, wrap(async (req, res) => {
+  const rate = Number(req.body?.gst_rate), gstin = String(req.body?.gstin ?? "").trim().toUpperCase();
+  if (!RATES.includes(rate)) return bad(res, "Choose the GST rate from the list.");
+  if ((rate > 0 || gstin) && !isGstin(gstin)) return bad(res, "Type your 15-character GST number.");
+  await pool.query(`INSERT INTO canteen_settings (hospital_id, gst_rate, gstin) VALUES ($1,$2,$3)
+    ON CONFLICT (hospital_id) DO UPDATE SET gst_rate=EXCLUDED.gst_rate, gstin=EXCLUDED.gstin, updated_at=NOW()`, [req.user.hospital_id, rate, gstin || null]);
+  res.json({ success: true });
+}));
+
+const BILL = "sale_id, bill_no, items, total::float AS total, payment_mode, customer, cancelled, created_at, gst_rate::float AS gst_rate, gstin";
+// the GST already inside a total
+const gstIn = (total, rate) => Math.round(total * 100 - (total * 10000) / (100 + rate)) / 100;
 
 router.post("/sales", wrap(async (req, res) => {
   const h = req.user.hospital_id, b = req.body || {};
@@ -50,12 +67,15 @@ router.post("/sales", wrap(async (req, res) => {
     if (wanted.some((x) => !menu.has(x.id))) { await client.query("ROLLBACK"); return bad(res, "An item is no longer on the menu. Reload the page.", 409); }
     const lines = wanted.map((x) => ({ ...menu.get(x.id), qty: x.qty }));
     const total = Math.round(lines.reduce((sum, l) => sum + l.price * l.qty, 0) * 100) / 100;
-    const { rows } = await client.query(`INSERT INTO canteen_sales (hospital_id, bill_no, items, total, payment_mode, customer, client_ref, sold_by)
-      SELECT $1, COALESCE(MAX(bill_no),0)+1, $2, $3, $4, $5, $6, $7 FROM canteen_sales WHERE hospital_id=$1 RETURNING ${BILL}`,
-      [h, JSON.stringify(lines), total, b.payment_mode, String(b.customer ?? "").trim().slice(0, 100), ref, req.user.id]);
+    const gst = await settingsOf(client, h);
+    const { rows } = await client.query(`INSERT INTO canteen_sales (hospital_id, bill_no, items, total, payment_mode, customer, client_ref, sold_by, gst_rate, gstin)
+      SELECT $1, COALESCE(MAX(bill_no),0)+1, $2, $3, $4, $5, $6, $7, $8, $9 FROM canteen_sales WHERE hospital_id=$1 RETURNING ${BILL}`,
+      [h, JSON.stringify(lines), total, b.payment_mode, String(b.customer ?? "").trim().slice(0, 100), ref, req.user.id, gst.gst_rate, gst.gst_rate ? gst.gstin : null]);
+    await postCounterReceipt(client, { hospitalId: h, incomeCode: "INCOME_CANTEEN", amount: total, tax: gstIn(total, gst.gst_rate), paymentMode: b.payment_mode,
+      sourceModule: "CANTEEN", sourceTable: "canteen_sales", sourceId: rows[0].sale_id, narration: `Canteen bill ${rows[0].bill_no}` });
     await client.query("COMMIT");
     res.status(201).json({ success: true, data: rows[0] });
-  } catch (e) { await client.query("ROLLBACK").catch(() => {}); throw e; } finally { client.release(); }
+  } catch (e) { await client.query("ROLLBACK").catch(() => {}); if (/Financial period/.test(e.message)) return bad(res, e.message, 409); throw e; } finally { client.release(); }
 }));
 
 router.get("/sales", wrap(async (req, res) => {
@@ -65,8 +85,16 @@ router.get("/sales", wrap(async (req, res) => {
   res.json({ success: true, data: rows, totals });
 }));
 router.post("/sales/:id/cancel", managerOnly, wrap(async (req, res) => {
-  const r = await pool.query("UPDATE canteen_sales SET cancelled=TRUE, cancelled_by=$3 WHERE sale_id=$1 AND hospital_id=$2 AND cancelled IS NOT TRUE", [Number(req.params.id) || 0, req.user.hospital_id, req.user.id]);
-  return r.rowCount ? res.json({ success: true }) : bad(res, "Bill not found or already cancelled.", 404);
+  const h = req.user.hospital_id, client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const sale = (await client.query("UPDATE canteen_sales SET cancelled=TRUE, cancelled_by=$3 WHERE sale_id=$1 AND hospital_id=$2 AND cancelled IS NOT TRUE RETURNING sale_id, bill_no", [Number(req.params.id) || 0, h, req.user.id])).rows[0];
+    if (!sale) { await client.query("ROLLBACK"); return bad(res, "Bill not found or already cancelled.", 404); }
+    const voucher = (await client.query("SELECT voucher_id FROM accounting_vouchers WHERE hospital_id=$1 AND source_module='CANTEEN' AND source_table='canteen_sales' AND source_id=$2 AND status='POSTED'", [h, String(sale.sale_id)])).rows[0];
+    if (voucher) await reverseVoucher({ hospitalId: h, voucherId: voucher.voucher_id, reversalDate: new Date().toLocaleDateString("en-CA"), reason: `Canteen bill ${sale.bill_no} cancelled`, reversedBy: req.user.id }, client);
+    await client.query("COMMIT");
+    res.json({ success: true });
+  } catch (e) { await client.query("ROLLBACK").catch(() => {}); if (/Financial period/.test(e.message)) return bad(res, e.message, 409); throw e; } finally { client.release(); }
 }));
 
 export default router;

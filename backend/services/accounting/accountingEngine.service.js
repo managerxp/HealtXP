@@ -132,6 +132,8 @@ export const ensureHospitalChartOfAccounts = async (hospitalId, client = pool) =
     { code: "INCOME_PROCEDURE", name: "Procedure & Surgery Revenue", group: "INC_PROC", category: "INCOME", partyType: "SYSTEM" },
     { code: "INCOME_IPD", name: "IPD & Bed Revenue", group: "INC_IPD", category: "INCOME", partyType: "SYSTEM" },
     { code: "INCOME_OTHER", name: "Other Hospital Revenue", group: "INC_OTHER", category: "INCOME", partyType: "SYSTEM" },
+    { code: "INCOME_AMBULANCE", name: "Ambulance Revenue", group: "INC_OTHER", category: "INCOME", partyType: "SYSTEM" },
+    { code: "INCOME_CANTEEN", name: "Canteen Sales", group: "INC_OTHER", category: "INCOME", partyType: "SYSTEM" },
 
     { code: "EXP_CONSUMABLES", name: "Medical Consumables & Purchases", group: "EXP_DIR", category: "EXPENSE", partyType: "SYSTEM" },
     { code: "EXP_DISCOUNT", name: "Discounts & Concessions Allowed", group: "EXP_DISC", category: "EXPENSE", partyType: "SYSTEM" },
@@ -517,6 +519,7 @@ const mapServiceTypeToIncomeCode = (serviceType) => {
   if (st.includes("pharm") || st.includes("med") || st.includes("drug")) return "INCOME_PHARMACY";
   if (st.includes("proc") || st.includes("surg")) return "INCOME_PROCEDURE";
   if (st.includes("bed") || st.includes("ipd") || st.includes("room") || st.includes("accom")) return "INCOME_IPD";
+  if (st.includes("ambulance")) return "INCOME_AMBULANCE";
   return "INCOME_OTHER";
 };
 
@@ -793,4 +796,17 @@ export const postGRNPurchaseVoucher = async (
   }
 
   return voucher;
+};
+
+// Money taken on the spot with no patient account (canteen counter, ambulance trip paid at the desk).
+export const postCounterReceipt = async (client, { hospitalId, incomeCode, amount, tax = 0, paymentMode, sourceModule, sourceTable, sourceId, narration, createdBy = null }) => {
+  const total = round2(amount), gst = round2(tax);
+  if (total <= 0) return null;
+  await ensureHospitalChartOfAccounts(hospitalId, client);
+  const entries = [
+    { ledger_id: await resolvePaymentCollectionLedger(hospitalId, paymentMode, null, client), entry_type: "DEBIT", amount: total, line_narration: narration },
+    { ledger_id: await getSystemLedgerId(hospitalId, incomeCode, client), entry_type: "CREDIT", amount: round2(total - gst), line_narration: narration },
+  ];
+  if (gst > 0) entries.push({ ledger_id: await getSystemLedgerId(hospitalId, "GST_OUTPUT", client), entry_type: "CREDIT", amount: gst, line_narration: narration });
+  return postVoucher({ hospitalId, voucherType: "RECEIPT", voucherDate: new Date().toLocaleDateString("en-CA"), narration, sourceModule, sourceTable, sourceId, entries, createdBy }, client);
 };

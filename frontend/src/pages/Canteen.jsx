@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { Box, Button, Heading, HStack, Input, Table, Thead, Tbody, Tr, Th, Td, Text, Tabs, TabList, Tab, SimpleGrid, Flex, useToast } from "@chakra-ui/react";
+import { Box, Button, Heading, HStack, Input, Table, Thead, Tbody, Tr, Th, Td, Text, Tabs, TabList, Tab, SimpleGrid, Flex, Select, useToast } from "@chakra-ui/react";
 import { api } from "../utils/api";
 import { useAuth } from "../context/AuthContext";
 
@@ -10,14 +10,20 @@ const newRef = () => `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 const MODES = [["cash", "Cash"], ["upi", "UPI"], ["card", "Card"]];
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
+const rs = (n) => `₹${n.toFixed(2)}`;
+// menu prices include GST: show what is inside the total, half central and half state
+const gstRows = (total, rate) => {
+  const tax = Math.round(total * 100 - (total * 10000) / (100 + rate)), half = Math.floor(tax / 2);
+  return [["Taxable value", total - tax / 100], [`CGST ${rate / 2}%`, half / 100], [`SGST ${rate / 2}%`, (tax - half) / 100]].map(([k, v]) => `<tr><td>${k}</td><td class="r">${rs(v)}</td></tr>`).join("");
+};
 // 80mm slip; false when the browser blocked the window
 const printBill = (clinic, b) => {
   const w = window.open("", "_blank", "width=360,height=600");
   if (!w) return false;
   w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Bill ${b.bill_no}</title><style>body{font:12px monospace;width:72mm;margin:0 auto}h3,p{text-align:center;margin:4px 0}table{width:100%;border-collapse:collapse}td{padding:2px 0}.r{text-align:right}hr{border:0;border-top:1px dashed #000}</style></head><body>
-    <h3>${esc(clinic)}</h3><p>Canteen</p><p>Bill ${b.bill_no}, ${new Date(b.created_at).toLocaleString("en-IN")}</p>${b.customer ? `<p>${esc(b.customer)}</p>` : ""}<hr>
+    <h3>${esc(clinic)}</h3><p>Canteen</p>${b.gstin ? `<p>GSTIN ${esc(b.gstin)}</p>` : ""}<p>Bill ${b.bill_no}, ${new Date(b.created_at).toLocaleString("en-IN")}</p>${b.customer ? `<p>${esc(b.customer)}</p>` : ""}<hr>
     <table>${b.items.map((l) => `<tr><td>${esc(l.name)} x ${l.qty}</td><td class="r">${inr(l.price * l.qty)}</td></tr>`).join("")}</table><hr>
-    <table><tr><td><b>Total</b></td><td class="r"><b>${inr(b.total)}</b></td></tr><tr><td>Paid by</td><td class="r">${esc(b.payment_mode.toUpperCase())}</td></tr></table>
+    <table>${b.gst_rate > 0 ? gstRows(b.total, b.gst_rate) : ""}<tr><td><b>Total</b></td><td class="r"><b>${inr(b.total)}</b></td></tr><tr><td>Paid by</td><td class="r">${esc(b.payment_mode.toUpperCase())}</td></tr></table>
     <p>Thank you</p><script>window.onload=()=>window.print()</script></body></html>`);
   w.document.close();
   return true;
@@ -29,12 +35,14 @@ export default function Canteen() {
   const canSet = /admin|manager|canteen|kitchen/i.test(user?.role || ""), canCancel = /admin|manager/i.test(user?.role || "");
   const [tab, setTab] = useState(0), [items, setItems] = useState([]), [cart, setCart] = useState({}), [customer, setCustomer] = useState(""), [busy, setBusy] = useState(false), [last, setLast] = useState(null);
   const [date, setDate] = useState(today()), [day, setDay] = useState({ data: [], totals: {} }), [item, setItem] = useState({ name: "", price: "" }), [prices, setPrices] = useState({});
+  const [gst, setGst] = useState({ gst_rate: 0, gstin: "" }), [rates, setRates] = useState([0]);
   const ref = useRef(newRef()); // one per bill, so a double press cannot bill twice
 
   const loadItems = useCallback(() => api.get("/canteen/items").then((r) => setItems(r.data.data)).catch((e) => toast({ id: "cnt", status: "error", title: err(e, "Could not load the menu") })), [toast]);
   const loadDay = useCallback(() => api.get("/canteen/sales", { params: { date } }).then((r) => setDay(r.data)).catch(() => {}), [date]);
   useEffect(() => { loadItems(); }, [loadItems]);
   useEffect(() => { loadDay(); }, [loadDay]);
+  useEffect(() => { api.get("/canteen/settings").then((r) => { setGst({ gst_rate: r.data.data.gst_rate, gstin: r.data.data.gstin || "" }); setRates(r.data.rates); }).catch(() => {}); }, []);
 
   const onSale = items.filter((i) => i.is_active);
   const lines = onSale.filter((i) => cart[i.item_id]).map((i) => ({ ...i, qty: cart[i.item_id] }));
@@ -94,6 +102,14 @@ export default function Canteen() {
       </Box>}
 
       {tab === 2 && canSet && <Box maxW="640px">
+        {canCancel && <Box mb={4} bg="white" borderWidth="1px" borderRadius="lg" p={3}>
+          <Text fontSize="sm" mb={2}>GST on canteen bills. Menu prices already include it. Ask your accountant which rate applies.</Text>
+          <HStack flexWrap="wrap">
+            <Select size="sm" w="150px" aria-label="GST rate" value={gst.gst_rate} onChange={(e) => setGst({ ...gst, gst_rate: Number(e.target.value) })}>{rates.map((r) => <option key={r} value={r}>{r ? `GST ${r}%` : "No GST"}</option>)}</Select>
+            <Input size="sm" w="220px" placeholder="GST number" aria-label="GST number" maxLength={15} value={gst.gstin} onChange={(e) => setGst({ ...gst, gstin: e.target.value.toUpperCase() })} />
+            <Button size="sm" onClick={() => save(() => api.put("/canteen/settings", gst), "GST saved")}>Save GST</Button>
+          </HStack>
+        </Box>}
         <HStack as="form" onSubmit={addItem} mb={4}>
           <Input size="sm" bg="white" placeholder="Item name" aria-label="Item name" isRequired value={item.name} onChange={(e) => setItem({ ...item, name: e.target.value })} />
           <Input size="sm" bg="white" w="140px" type="number" min="1" step="0.01" placeholder="Price (₹)" aria-label="Price" isRequired value={item.price} onChange={(e) => setItem({ ...item, price: e.target.value })} />
