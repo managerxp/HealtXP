@@ -2,7 +2,7 @@
 import test, { after } from "node:test";
 import assert from "node:assert/strict";
 import jwt from "jsonwebtoken";
-import { eddFromLmp, gestation, validatePregnancy, validateEntry, summarize, visitGapDays } from "../../utils/ob.js";
+import { partograph, eddFromLmp, gestation, validatePregnancy, validateEntry, summarize, visitGapDays } from "../../utils/ob.js";
 import { env, resetDb, startServer, api, adminToken, BASE } from "./harness.mjs";
 
 test("OB-01 due date and weeks pregnant", () => {
@@ -47,6 +47,17 @@ test("OB-03 risk flags, next visit, vaccines", () => {
   assert.equal(summarize({ ...preg, age: 28, previous_csection: false, blood_group: "O+" }, [visit("2026-08-10T05:00:00Z", { weight: 70 })], today).flags.length, 0);
 });
 
+test("OB-03b partograph: alert line at 1 cm an hour, action line 4 hours later", () => {
+  const at = (h, cm) => ({ kind: "labour", recorded_at: new Date(Date.UTC(2026, 0, 1, h)).toISOString(), details: validateEntry("labour", { details: { dilatation: cm } }).details });
+  assert.deepEqual(partograph([at(0, 3)]).points, [], "nothing is plotted before 4 cm");
+  assert.equal(partograph([at(0, 5)]).points[0].x, 1, "the first reading sits on the alert line");
+  assert.deepEqual(partograph([at(0, 4), at(4, 8)]).flags, [], "1 cm an hour is on the line, not past it");
+  assert.match(partograph([at(0, 4), at(4, 6)]).flags[0], /alert line/);
+  assert.match(partograph([at(0, 4), at(6, 5)]).flags[0], /action line/);
+  assert.deepEqual(partograph([at(0, 4), at(9, 10)]).flags, [], "fully open: nothing left to warn about");
+  assert.match(validateEntry("labour", { details: {} }).error, /at least/);
+});
+
 await resetDb();
 const server = await startServer();
 after(() => server.stop());
@@ -86,10 +97,21 @@ test("OB-04 register, visits, delivery, closing, and who may see them", async ()
   assert.equal(g.summary.visitCount, 1); assert.equal(g.summary.tdDoses, 1); assert.match(g.summary.flags.join("|"), /High blood pressure/);
   assert.equal((await api("GET", `/api/ob/patient/${pid}`, { token: B.token })).status, 404);
 
+  const hour = (n) => new Date(Date.now() - n * 36e5).toISOString();
+  assert.equal((await rec(nurse, { kind: "labour", recordedAt: hour(7), details: { dilatation: 4, fhr: 140 } })).status, 201);
+  assert.equal((await rec(nurse, { kind: "labour", recordedAt: hour(1), details: { dilatation: 5, fhr: 170, liquor: "meconium stained" } })).status, 201);
+  const lab = (await api("GET", `/api/ob/patient/${pid}`, { token: A.token })).data.summary;
+  assert.equal(lab.partograph.length, 2);
+  for (const re of [/action line/, /heart rate in labour is 170/, /meconium/]) assert.match(lab.flags.join("|"), re);
+
   const del = await rec(A.token, { kind: "delivery", details: { mode: "caesarean", date: new Date().toISOString().slice(0, 10), baby_sex: "female", baby_weight: 3.1, apgar1: 8, apgar5: 9 } });
   assert.equal(del.status, 201, JSON.stringify(del.data));
   assert.equal((await api("GET", "/api/ob/active", { token: A.token })).data.data.length, 0, "delivered, no longer active");
   assert.equal((await rec(A.token, { kind: "visit", details: { bp_sys: 120, bp_dia: 80 } })).status, 409, "closed");
+  assert.equal((await api("GET", "/api/ob/births", { token: A.token })).data.data[0].first_name, "Anita");
+  assert.equal((await api("GET", "/api/ob/births", { token: B.token })).data.data.length, 0);
+  assert.equal((await api("GET", "/api/ob/births", { token: recep })).status, 403);
+  assert.match(await (await fetch(`${BASE}/api/ob/births.csv`, { headers: { authorization: `Bearer ${A.token}` } })).text(), /Anita Devi/);
   assert.equal((await rec(nurse, { kind: "postnatal", details: { bp_sys: 118, bp_dia: 76, bleeding: "normal" } })).status, 201);
   assert.equal((await api("DELETE", `/api/ob/record/${del.data.data.record_id}`, { token: nurse })).status, 403, "only the author or admin");
   assert.equal((await api("DELETE", `/api/ob/record/${del.data.data.record_id}`, { token: A.token })).status, 200);

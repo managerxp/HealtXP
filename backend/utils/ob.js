@@ -1,5 +1,6 @@
 // Obstetrics: due date, weeks pregnant, antenatal visits, risk flags, next visit, delivery. Pure, no database.
-export const KINDS = ["visit", "scan", "vaccine", "delivery", "postnatal"];
+export const KINDS = ["visit", "scan", "vaccine", "delivery", "postnatal", "labour"];
+export const LIQUOR = ["membranes intact", "clear", "meconium stained", "blood stained", "absent"];
 export const PRESENTATION = ["not assessed", "cephalic", "breech", "transverse"];
 export const PROTEIN = ["nil", "trace", "+", "++", "+++"];
 export const VACCINES = ["Td/TT dose 1", "Td/TT dose 2", "Td/TT booster", "Tdap", "Influenza", "Other"];
@@ -56,8 +57,17 @@ export function validateEntry(kind, b) {
     if (!DELIVERY_MODES.includes(d.mode)) return { error: "Choose how the baby was born." };
     if (!isDate(d.date)) return { error: "Enter the date of birth." };
     if (!["male", "female"].includes(d.baby_sex)) return { error: "Choose the baby's sex." };
-    const o = { mode: d.mode, date: d.date, baby_sex: d.baby_sex, outcome: d.outcome === "stillbirth" ? "stillbirth" : "live birth", complications: String(d.complications || "").slice(0, 300) }; let e;
+    const o = { mode: d.mode, date: d.date, baby_sex: d.baby_sex, outcome: d.outcome === "stillbirth" ? "stillbirth" : "live birth", complications: String(d.complications || "").slice(0, 300),
+      birth_time: /^([01]\d|2[0-3]):[0-5]\d$/.test(d.birth_time || "") ? d.birth_time : null, father_name: String(d.father_name || "").slice(0, 80), conducted_by: String(d.conducted_by || "").slice(0, 80) }; let e;
     for (const [k, lo, hi, nm] of [["baby_weight", 0.3, 6.5, "Baby weight (kg)"], ["apgar1", 0, 10, "Apgar at 1 minute"], ["apgar5", 0, 10, "Apgar at 5 minutes"], ["blood_loss", 0, 5000, "Blood loss (ml)"]]) { [o[k], e] = opt(d[k], lo, hi, nm); if (e) return { error: e }; }
+    return { details: o, notes };
+  }
+  if (kind === "labour") {
+    const o = {}; let e;
+    for (const [k, lo, hi, nm] of [["dilatation", 0, 10, "Cervix opening (cm)"], ["descent", 0, 5, "Head felt above the brim (fifths)"], ["fhr", 60, 220, "Baby's heart rate"], ["contractions", 0, 10, "Contractions in 10 minutes"], ["duration", 0, 180, "Length of a contraction (seconds)"], ["pulse", 30, 220, "Mother's pulse"], ["bp_sys", 60, 260, "BP top"], ["bp_dia", 30, 160, "BP bottom"], ["temperature", 34, 42, "Temperature (C)"]]) { [o[k], e] = opt(d[k], lo, hi, nm); if (e) return { error: e }; }
+    if (o.dilatation === null && o.fhr === null) return { error: "Enter at least the cervix opening or the baby's heart rate." };
+    o.liquor = LIQUOR.includes(d.liquor) ? d.liquor : null;
+    o.drugs = String(d.drugs || "").slice(0, 300);
     return { details: o, notes };
   }
   const o = { breastfeeding: d.breastfeeding === "no" ? "no" : "yes", bleeding: ["normal", "heavy", "none"].includes(d.bleeding) ? d.bleeding : "normal", wound: ["healthy", "infected", "not applicable"].includes(d.wound) ? d.wound : "not applicable" }; let e;
@@ -68,6 +78,19 @@ export function validateEntry(kind, b) {
 
 // how often a woman should be seen: 4-weekly to 28 weeks, 2-weekly to 36, then weekly
 export const visitGapDays = (weeks) => (weeks < 28 ? 28 : weeks < 36 ? 14 : 7);
+
+// The modified WHO partograph used in India's labour rooms (LaQshya): charting starts at 4 cm and the first reading sits on
+// the alert line (1 cm an hour); the action line runs 4 hours to its right. x is hours along the chart.
+// ponytail: one labour per pregnancy. A false start that reached 4 cm has to be removed from the record.
+export function partograph(records) {
+  const readings = records.filter((r) => r.kind === "labour" && r.details.dilatation !== null).sort((a, b) => new Date(a.recorded_at) - new Date(b.recorded_at));
+  const first = readings.find((r) => r.details.dilatation >= 4);
+  if (!first) return { points: [], flags: [] };
+  const t0 = new Date(first.recorded_at).getTime(), x0 = first.details.dilatation - 4;
+  const points = readings.filter((r) => new Date(r.recorded_at).getTime() >= t0).map((r) => ({ x: Math.round((x0 + (new Date(r.recorded_at).getTime() - t0) / 36e5) * 100) / 100, cm: r.details.dilatation, at: r.recorded_at }));
+  const last = points.at(-1), past = (from) => last.x > from && last.cm < Math.min(10, 4 + last.x - from) - 0.05;
+  return { points, flags: past(4) ? ["Labour has crossed the action line: the obstetrician must review now."] : past(0) ? ["Labour has crossed the alert line: progress is slow."] : [] };
+}
 
 export function summarize(preg, records, today = new Date()) {
   const g = gestation(preg.lmp, today), day = iso(today.getTime()), asc = [...records].sort((a, b) => new Date(a.recorded_at) - new Date(b.recorded_at));
@@ -89,10 +112,17 @@ export function summarize(preg, records, today = new Date()) {
     if (v.presentation === "breech" && w >= 36) flags.push("Baby is breech at 36 weeks or later.");
   }
   if (preg.status === "active" && g.days > 41 * 7) flags.push("Past 41 weeks: plan induction or review.");
+  const chart = partograph(asc);
+  if (preg.status === "active") {
+    flags.push(...chart.flags);
+    const now = asc.filter((r) => r.kind === "labour").at(-1)?.details;
+    if (now?.fhr && (now.fhr < 110 || now.fhr > 160)) flags.push(`Baby's heart rate in labour is ${now.fhr}, outside 110 to 160.`);
+    if (/meconium|blood/.test(now?.liquor || "")) flags.push(`Waters are ${now.liquor}.`);
+  }
   const doses = asc.filter((r) => r.kind === "vaccine" && /Td\/TT dose/.test(r.details.vaccine)).length;
   let next = null;
   if (preg.status === "active") { const from = last ? iso(new Date(last.recorded_at).getTime()) : day; next = iso(ms(from) + visitGapDays(g.weeks) * DAY); }
   const gains = visits.filter((v) => v.details.weight !== null);
-  return { ga: g, edd: preg.edd, daysToEdd: Math.round((ms(preg.edd) - ms(day)) / DAY), visitCount: visits.length, nextVisit: next, nextOverdue: !!next && next < day, tdDoses: doses, weightGain: gains.length > 1 ? Math.round((gains.at(-1).details.weight - gains[0].details.weight) * 10) / 10 : null, flags,
+  return { ga: g, edd: preg.edd, daysToEdd: Math.round((ms(preg.edd) - ms(day)) / DAY), visitCount: visits.length, nextVisit: next, nextOverdue: !!next && next < day, tdDoses: doses, partograph: chart.points, weightGain: gains.length > 1 ? Math.round((gains.at(-1).details.weight - gains[0].details.weight) * 10) / 10 : null, flags,
     delivery: asc.find((r) => r.kind === "delivery")?.details || null };
 }

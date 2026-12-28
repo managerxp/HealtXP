@@ -1,7 +1,8 @@
 // Pregnancy care: register, antenatal visits, scans, vaccines, delivery, postnatal.
 import express from "express";
 import pool from "../config/database.js";
-import { validatePregnancy, validateEntry, summarize, PRESENTATION, PROTEIN, VACCINES, DELIVERY_MODES } from "../utils/ob.js";
+import { validatePregnancy, validateEntry, summarize, PRESENTATION, PROTEIN, VACCINES, DELIVERY_MODES, LIQUOR } from "../utils/ob.js";
+import { csv } from "./safetyLogs.js";
 
 const router = express.Router();
 const wrap = (fn) => (req, res) => fn(req, res).catch((e) => { console.error("OB:", e.message); res.status(500).json({ success: false, message: "Something went wrong." }); });
@@ -10,7 +11,18 @@ const isAdmin = (u) => roles(u).includes("admin");
 router.use((req, res, next) => (roles(req.user).some((r) => /^(admin|doctor|nurse|midwife|gyn|obs|consultant)/.test(r)) ? next() : res.status(403).json({ success: false, message: "Only clinical staff can open pregnancy records." })));
 const bad = (res, m, c = 400) => res.status(c).json({ success: false, message: m });
 
-router.get("/forms", (req, res) => res.json({ success: true, presentation: PRESENTATION, protein: PROTEIN, vaccines: VACCINES, deliveryModes: DELIVERY_MODES }));
+router.get("/forms", (req, res) => res.json({ success: true, presentation: PRESENTATION, protein: PROTEIN, vaccines: VACCINES, deliveryModes: DELIVERY_MODES, liquor: LIQUOR }));
+
+// the birth register: every delivery recorded in this hospital, so nobody writes a birth down twice
+const births = async (h) => (await pool.query(`SELECT r.record_id, r.patient_id, r.details, r.recorded_by_name, p.first_name, p.last_name, p.umr_no, p.age
+    FROM ob_records r JOIN patients p ON p.patient_id = r.patient_id WHERE r.hospital_id = $1 AND r.kind = 'delivery' ORDER BY r.details->>'date' DESC, r.record_id DESC LIMIT 2000`, [h])).rows;
+router.get("/births", wrap(async (req, res) => res.json({ success: true, data: await births(req.user.hospital_id) })));
+router.get("/births.csv", wrap(async (req, res) => {
+  const head = ["Date of birth", "Time", "Mother", "Hospital number", "Mother's age", "Father", "Baby", "Weight (kg)", "Outcome", "How born", "Conducted by", "Complications", "Recorded by"];
+  const lines = (await births(req.user.hospital_id)).map(({ details: d, ...r }) => [d.date, d.birth_time, `${r.first_name} ${r.last_name || ""}`.trim(), r.umr_no, r.age, d.father_name, d.baby_sex, d.baby_weight, d.outcome, d.mode, d.conducted_by, d.complications, r.recorded_by_name].map(csv).join(","));
+  res.setHeader("Content-Type", "text/csv; charset=utf-8"); res.setHeader("Content-Disposition", 'attachment; filename="birth-register.csv"');
+  res.send([head.map(csv).join(","), ...lines].join("\r\n"));
+}));
 
 // women in the clinic who are pregnant now, soonest due date first
 router.get("/active", wrap(async (req, res) => {

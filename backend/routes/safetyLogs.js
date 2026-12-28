@@ -76,7 +76,7 @@ router.get("/summary", wrap(async (req, res) => {
   res.json({ success: true, byMonth: by, handHygiene: hh });
 }));
 
-const csv = (v) => { let s = v == null ? "" : String(v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+export const csv = (v) => { let s = v == null ? "" : String(v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
 router.get("/export.csv", wrap(async (req, res) => {
   const { where, v } = filters(req);
   const rows = (await pool.query(`SELECT ${COLS} FROM safety_logs WHERE ${where} ORDER BY happened_at, log_id`, v)).rows;
