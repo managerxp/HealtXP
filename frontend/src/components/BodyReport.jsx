@@ -1,4 +1,4 @@
-// The patient's full body report: a see-through 3D body (blender/make_body.py) that lights up the parts linked to
+// The patient's full body report: a see-through 3D body (blender/make_real_body.py) that lights up the parts linked to
 // results outside the usual range, opens one on a tap, and explains every value in plain words.
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
@@ -6,18 +6,19 @@ import { gsap } from "gsap";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import modelUrl from "../assets/models/body.glb?url";
+import femaleUrl from "../assets/models/body-female.glb?url";
+import maleUrl from "../assets/models/body-male.glb?url";
 import { bodyReport, outside, STATUS } from "../utils/bodyReport";
 import { glass } from "./stage3d";
 import { labels } from "./labels3d";
 gsap.ticker.lagSmoothing(0);
 import "./BodyReport.css";
 
-const NAMES = { heart: ["Heart", 1], lungR: ["Lungs", -1], liver: ["Liver", -1], stomach: ["Stomach", 1], pancreas: ["Pancreas", 1], kidneyL: ["Kidneys", 1], gut: ["Bowel", -1], bladder: ["Bladder", -1], thyroid: ["Thyroid", 1], vessels: ["Blood vessels", -1] };
+const NAMES = { heart: ["Heart", 1], lungR: ["Lungs", -1], liver: ["Liver", -1], stomach: ["Stomach", 1], pancreas: ["Pancreas", 1], kidneyL: ["Kidneys", 1], gut: ["Bowel", -1], bladder: ["Bladder", -1], thyroid: ["Thyroid", 1], prostate: ["Prostate", 1], vessels: ["Blood vessels", -1] };
 const COLOURS = { bones: "#e8e2d0", veins: "#3b63b8", colon: "#c58a72", gallbladder: "#4f8a4a", spleen: "#7d3550", heart: "#b23a34", vessels: "#c8322c", lungL: "#e59aa4", lungR: "#e59aa4", windpipe: "#c9d6dc", liver: "#8e3b2e", stomach: "#d98880",
-  pancreas: "#e0b15e", kidneyL: "#a8453a", kidneyR: "#a8453a", gut: "#d99a86", bladder: "#d8c27a", thyroid: "#b5524a" };
+  pancreas: "#e0b15e", kidneyL: "#a8453a", kidneyR: "#a8453a", gut: "#d99a86", bladder: "#d8c27a", thyroid: "#b5524a", prostate: "#b9776a" };
 
-function Body3D({ flagged, chosen, onPick }) {
+function Body3D({ male, flagged, chosen, onPick }) {
   const host = useRef(null), scene = useRef(null), pick = useRef(onPick), [failed, setFailed] = useState(false), [ready, setReady] = useState(false);
   const marks = useRef({ flagged, chosen });
   pick.current = onPick; marks.current = { flagged, chosen };
@@ -42,7 +43,7 @@ function Body3D({ flagged, chosen, onPick }) {
     controls.addEventListener("start", () => gsap.killTweensOf([camera.position, controls.target]));
     const organs = {};
     let gone = false;
-    new GLTFLoader().load(modelUrl, (file) => {
+    new GLTFLoader().load(male ? maleUrl : femaleUrl, (file) => {
       if (gone) return;
       const meshes = [];
       file.scene.traverse((o) => o.isMesh && meshes.push(o));
@@ -50,9 +51,12 @@ function Body3D({ flagged, chosen, onPick }) {
         const skin = o.name === "body";
         const m = new THREE.Mesh(o.geometry, skin ? glass() : new THREE.MeshPhysicalMaterial({ color: COLOURS[o.name] || "#c98", roughness: 0.32, clearcoat: 0.7, clearcoatRoughness: 0.25, transparent: true }));
         m.name = o.name; m.renderOrder = skin ? 3 : o.name === "bones" ? 1 : 0;
-        if (o.name === "bones") { m.material.opacity = 0.2; m.material.depthWrite = false; }
+        if (o.name === "bones") { m.material.opacity = 0.3; m.material.depthWrite = false; }
         o.geometry.computeBoundingBox();
-        if (!skin) { // grow from its own middle, not from the middle of the body
+        if (skin) { // the whole-body view frames this outline
+          const { min, max } = o.geometry.boundingBox;
+          world.userData.whole = { y: (min.y + max.y) / 2, far: (max.y - min.y) * 1.98 };
+        } else { // grow from its own middle, not from the middle of the body
           const c = o.geometry.boundingBox.getCenter(new THREE.Vector3()); o.geometry.translate(-c.x, -c.y, -c.z); m.position.copy(c);
           if (o.name === "bones") world.userData.bones = m; else organs[o.name] = m;
         }
@@ -78,7 +82,7 @@ function Body3D({ flagged, chosen, onPick }) {
     const tags = labels(el, camera, () => {
       const { flagged: hot, chosen: open } = marks.current;
       return Object.entries(NAMES).filter(([n]) => organs[n] && (!open || open.parts.includes(n)) && (n !== "vessels" || open || hot.has(n)))
-        .map(([n, [text, side]]) => ({ text, side, at: organs[n].position, hot: hot.has(n) }));
+        .map(([n, [text, side]]) => ({ text, side, at: organs[n].position, hot: open ? open.flagged > 0 : hot.has(n) }));
     });
     renderer.setAnimationLoop((now) => {
       const t = now / 1000;
@@ -100,16 +104,16 @@ function Body3D({ flagged, chosen, onPick }) {
       world.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); });
       room.dispose(); env.dispose(); pmrem.dispose(); renderer.dispose(); renderer.domElement.remove();
     };
-  }, [still]);
+  }, [male, still]);
 
   // light up what needs attention, open the chosen part and glide to it
   useEffect(() => {
     if (!ready || !scene.current) return undefined;
     const { camera, controls, organs, world } = scene.current;
-    if (world.userData.bones) gsap.to(world.userData.bones.material, { opacity: chosen ? 0.05 : 0.2, duration: still ? 0 : 1 });
+    if (world.userData.bones) gsap.to(world.userData.bones.material, { opacity: chosen ? 0.05 : 0.3, duration: still ? 0 : 1 });
     const duration = still ? 0 : 1.2, pulses = [], box = new THREE.Box3();
     for (const [name, m] of Object.entries(organs)) {
-      const open = chosen?.parts.includes(name), hot = flagged.has(name) && (!chosen || open);
+      const open = chosen?.parts.includes(name), hot = chosen ? open && chosen.flagged > 0 : flagged.has(name); // an opened part glows only for its own results
       gsap.to(m.material, { opacity: chosen ? (open ? 1 : 0.07) : 1, duration, overwrite: "auto" });
       m.material.depthWrite = !chosen || !!open;
       m.material.emissive.set(hot ? "#ff9d0a" : open ? "#14b8a6" : "#000000");
@@ -120,8 +124,8 @@ function Body3D({ flagged, chosen, onPick }) {
       if (open && name === chosen.parts[0]) box.expandByObject(m);
       if (open && name === chosen.parts[1] && /^kidney/.test(name)) box.expandByObject(m);
     }
-    const to = chosen && !box.isEmpty() ? box.getCenter(new THREE.Vector3()) : new THREE.Vector3(0, 0, 0);
-    const far = chosen && !box.isEmpty() ? Math.max(8, box.getSize(new THREE.Vector3()).length() * 3) : 21;
+    const to = chosen && !box.isEmpty() ? box.getCenter(new THREE.Vector3()) : new THREE.Vector3(0, world.userData.whole.y, 0);
+    const far = chosen && !box.isEmpty() ? Math.max(8, box.getSize(new THREE.Vector3()).length() * 3) : world.userData.whole.far;
     gsap.to(controls.target, { x: to.x, y: to.y, z: to.z, duration, ease: "power3.inOut", overwrite: true });
     gsap.to(camera.position, { x: to.x, y: to.y + 0.2, z: to.z + far, duration, ease: "power3.inOut", overwrite: true });
     return () => pulses.forEach((p) => p.kill());
@@ -156,7 +160,7 @@ function Value({ r }) {
   );
 }
 
-export default function BodyReport({ results }) {
+export default function BodyReport({ results, gender }) {
   const groups = useMemo(() => bodyReport(results), [results]);
   const [key, setKey] = useState(null);
   const chosen = groups.find((g) => g.key === key) || null;
@@ -165,7 +169,7 @@ export default function BodyReport({ results }) {
   const newest = results.reduce((d, r) => (new Date(r.at) > d ? new Date(r.at) : d), new Date(0));
   return (
     <div className="br">
-      <Body3D flagged={flagged} chosen={chosen} onPick={(hits) => { const g = groups.find((x) => x.parts.some((p) => hits.includes(p))); if (g) setKey(g.key); }} />
+      <Body3D male={/^m/i.test(gender || "")} flagged={flagged} chosen={chosen} onPick={(hits) => { const g = groups.find((x) => x.parts.some((p) => hits.includes(p))); if (g) setKey(g.key); }} />
       <div className="br-side">
         <p className="br-summary">{total ? `${total} of your ${results.length} values ${total === 1 ? "is" : "are"} outside the usual range.` : `All ${results.length} values with a usual range are within it.`} Latest result: {newest.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}.</p>
         <div className="br-chips">
@@ -179,7 +183,8 @@ export default function BodyReport({ results }) {
             <ul>{g.items.map((r) => <Value key={r.test + r.name} r={r} />)}</ul>
           </section>
         ))}
-        <p className="br-note">The picture is a simple drawing, not a scan of you. A value outside the usual range does not by itself mean illness. Please go through your results with your doctor.</p>
+        <p className="br-note">The picture is a general model, not a scan of you. A value outside the usual range does not by itself mean illness. Please go through your results with your doctor.</p>
+        <p className="br-note">3D anatomy: <a href="https://humanatlas.io" target="_blank" rel="noreferrer">HuBMAP Human Reference Atlas</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>, simplified. Stomach and thyroid are our drawings.</p>
       </div>
     </div>
   );

@@ -248,7 +248,7 @@ export default function PatientPortal() {
         {tab === "home" && <Overview person={person} appointments={appointments} reports={reports} prescriptions={prescriptions} summaries={summaries} go={go} />}
 
         {tab === "body" && (loading(results) ? <p className="pp-empty">Loading…</p> : !results?.length ? <p className="pp-empty">Your body report appears here once the lab releases a report with results.</p> : (
-          <Suspense fallback={<p className="pp-empty">Loading…</p>}><BodyReport key={session.token} results={results} /></Suspense>
+          <Suspense fallback={<p className="pp-empty">Loading…</p>}><BodyReport key={session.token} results={results} gender={person.gender} /></Suspense>
         ))}
 
         {tab === "reports" && (loading(reports) ? <p className="pp-empty">Loading…</p> : !reports?.length ? <p className="pp-empty">No reports yet. They appear here as soon as the lab finishes them.</p> : (
