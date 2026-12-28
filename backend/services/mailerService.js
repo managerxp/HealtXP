@@ -98,7 +98,7 @@ export async function sendWelcomeUserEmail({
       <div style="background: #F7F7FA; border: 1px solid #EFEFEF; border-radius: 14px; padding: 14px 16px; margin: 16px 0;">
         <div><strong>Login Email:</strong> ${to}</div>
         <div><strong>Assigned Role:</strong> ${role || "Staff"}</div>
-        ${temporaryPassword ? `<div><strong>Default Password:</strong> ${temporaryPassword}</div>` : ""}
+        ${temporaryPassword ? `<div><strong>Temporary Password:</strong> ${temporaryPassword}</div>` : ""}
       </div>
       <p>Please sign in and update your password immediately for security.</p>
     `,

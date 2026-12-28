@@ -136,7 +136,8 @@ export const createEmployee = async (req, res) => {
 
     // 2. Communication (always create a record with hospital_id)
     let contactId;
-    const plainPassword = "welcome";
+    // a new random one for every person: shown once to the admin and emailed
+    const plainPassword = crypto.randomBytes(9).toString("base64url");
     const hashedPassword = await bcrypt.hash(plainPassword, 10);
 
     if (phoneNumber || emailId) {
@@ -286,7 +287,7 @@ export const createEmployee = async (req, res) => {
       credentials: {
         email: emailId || null,
         password: plainPassword,
-        message: "Default password is 'welcome'. Please change on first login.",
+        message: "Temporary password, shown only once. Change it with Forgot password.",
       },
     });
   } catch (error) {

@@ -91,14 +91,15 @@ export function EmpBankDetailsInfo() {
         response?.data?.employee ||
         response?.data;
       const newEmpId = createdEmp?.employee_id;
+      const login = response?.data?.credentials;
 
       toast({
         title: "Employee Registered",
-        description: newEmpId
-          ? "Employee record created. Now configure RBAC tab access."
+        description: login?.email
+          ? `Sign-in: ${login.email}. Temporary password: ${login.password} (shown only now).`
           : "Employee record created successfully.",
         status: "success",
-        duration: 3500,
+        duration: login?.email ? null : 3500, // stays until closed, so the password can be copied
         isClosable: true,
       });
 

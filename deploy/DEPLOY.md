@@ -33,7 +33,7 @@ sudo mkdir -p /opt/healthxp && sudo chown deploy: /opt/healthxp
 git clone <your repo> /opt/healthxp                 # or copy the HealtXP folder here
 cd /opt/healthxp/backend && npm ci --omit=dev
 cp ../deploy/backend.env.example .env && nano .env  # new secrets: openssl rand -hex 32
-chmod 600 .env && mkdir -p uploads && sudo chown -R healthxp: uploads .env
+chmod 600 .env && mkdir -p uploads backups && sudo chown -R healthxp: uploads backups .env
 
 cd ../frontend && npm ci
 VITE_API_URL=https://example.com/api npm run build  # the address is baked into the build
@@ -99,7 +99,8 @@ Set `VITE_GOOGLE_MAPS_KEY=` in the frontend `.env` before `npm run build` and th
 
 - [ ] HTTPS works and http redirects to it
 - [ ] `.env` has new secrets; nothing from your PC's `.env` was copied
-- [ ] `sudo ss -tlnp` shows 5432 and 6100 on 127.0.0.1 only
+- [ ] `sudo ss -tlnp` shows 5432 on 127.0.0.1 only, and `sudo ufw status` is active and does not allow 6100
 - [ ] a backup ran, a copy is on another machine, and a restore was practised
+- [ ] `cd /opt/healthxp/backend && sudo -u healthxp node scripts/check-links.js` says all links are sound
 - [ ] hospital users can sign in, and one hospital cannot see another's patients or files
 - [ ] if the Ayushman Bharat (ABDM) security audit applies: it tests this deployed address, so finish the steps above first

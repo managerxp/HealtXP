@@ -23,6 +23,7 @@ import aiRouter from "./routes/ai.js";
 import cron from "node-cron";
 import passport from "./services/googleAuth.js";
 import { requireLogin } from "./middleware/authMiddleware.js";
+import { safeJson } from "./utils/safeJson.js";
 import { databaseErrors } from "./middleware/dbErrors.js";
 import { safeSortParams, limitLogins, rememberForFiles, forgetFiles, requireFileLogin, requireManualLogin } from "./middleware/security.js";
 import { authorize } from "./middleware/authz.js";
@@ -274,6 +275,9 @@ import accountingRouter from "./routes/accounting/accounting.Routes.js";
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+app.disable("x-powered-by");
+app.set("json replacer", safeJson);
+if (process.env.NODE_ENV === "production" && !process.env.SESSION_SECRET) console.warn("⚠️ SESSION_SECRET is not set in .env. Set a long random value before real use.");
 
 // the websites allowed to call this server: FRONTEND_URLS plus the public address; local ports only when nothing is set
 const allowedOrigins = [
