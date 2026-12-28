@@ -43,6 +43,7 @@ function Body3D({ male, flagged, chosen, onPick }) {
     controls.addEventListener("start", () => gsap.killTweensOf([camera.position, controls.target]));
     const organs = {};
     let gone = false;
+    setReady(false); // a model for the other sex is loading
     new GLTFLoader().load(male ? maleUrl : femaleUrl, (file) => {
       if (gone) return;
       const meshes = [];
@@ -108,7 +109,7 @@ function Body3D({ male, flagged, chosen, onPick }) {
 
   // light up what needs attention, open the chosen part and glide to it
   useEffect(() => {
-    if (!ready || !scene.current) return undefined;
+    if (!ready || !scene.current?.world.userData.whole) return undefined;
     const { camera, controls, organs, world } = scene.current;
     if (world.userData.bones) gsap.to(world.userData.bones.material, { opacity: chosen ? 0.05 : 0.3, duration: still ? 0 : 1 });
     const duration = still ? 0 : 1.2, pulses = [], box = new THREE.Box3();
