@@ -46,3 +46,17 @@ test("one hospital never sees another's entries; the monthly numbers and CSV wor
   await S(a, "POST", "", { kind: "incident", summary: "=HYPERLINK(\"http://x\")", severity: "No harm", details: { category: "Other", what: "test" } });
   assert.match(await (await fetch(`${BASE}/api/safety-logs/export.csv?kind=incident`, { headers: { authorization: `Bearer ${a}` } })).text(), /'=HYPERLINK/, "spreadsheet formulas are defused");
 });
+test("death and medico-legal records write their own summary; the controlled drug balance cannot go below zero", async () => {
+  const mlc = await S(a, "POST", "", { kind: "mlc", details: { patient: "U9", ageSex: "30 M", caseType: "Assault", broughtBy: "Friend", history: "Told by friend", identification: "Mole on neck; scar on arm", findings: "Cut on scalp", police: "Town", informed: "10:00, Dr A, GD 12", doctor: "Dr A 123" } });
+  assert.equal(mlc.status, 201, JSON.stringify(mlc.data)); assert.equal(mlc.data.data.summary, "U9: Assault");
+  assert.match((await S(a, "POST", "", { kind: "death", details: { patient: "U9" } })).data.message, /required/);
+  const drug = (movement, quantity, extra = {}) => S(a, "POST", "", { kind: "controlled_drug", details: { drug: "Morphine 10 mg/ml", movement, quantity, unit: "Ampoules", patient: "U9", prescriber: "Dr A", witness: "Nurse B", ...extra } });
+  assert.equal((await drug("Opening stock", 5)).data.data.details.balance, 5);
+  assert.match((await drug("Opening stock", 5)).data.message, /already/);
+  assert.match((await drug("Given to patient", 2, { witness: "" })).data.message, /witness/);
+  assert.match((await drug("Given to patient", 2, { unit: "Vials" })).data.message, /counted in ampoules/);
+  const both = await Promise.all([drug("Given to patient", 3, { drug: "morphine  10 MG/ML" }), drug("Given to patient", 3)]);
+  assert.deepEqual(both.map((x) => x.status).sort(), [201, 400], "two at once cannot spend the same stock");
+  assert.equal(both.find((x) => x.status === 201).data.data.details.balance, 2);
+  assert.equal((await S(b, "POST", "", { kind: "controlled_drug", details: { drug: "Morphine 10 mg/ml", movement: "Wasted or destroyed", quantity: 1, unit: "Ampoules", witness: "x" } })).status, 400, "another hospital has its own stock");
+});

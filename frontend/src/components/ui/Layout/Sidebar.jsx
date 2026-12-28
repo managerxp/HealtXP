@@ -514,7 +514,7 @@ export default function HospitalWorkspace({ children }) {
               { tab_code: "SETTINGS.holidays", path: "/holidays", label: "Holidays" },
               { tab_code: "SETTINGS.portal", path: "/patient-portal-link", label: "Patient portal link" },
               { tab_code: "SETTINGS.login", path: "/security", label: "Two-step login", everyone: true },
-              { tab_code: "SETTINGS.safety", path: "/safety-registers", label: "Safety registers (NABH)", everyone: true },
+              { tab_code: "SETTINGS.safety", path: "/safety-registers", label: "Safety and legal registers", everyone: true },
               { tab_code: "SETTINGS.autopilot", path: "/autopilot", label: "Autopilot" },
               { tab_code: "SETTINGS.tds", path: "/tds", label: "TDS and tax statement" },
               { tab_code: "SETTINGS.golive", path: "/go-live", label: "Go-live kit" },

@@ -44,7 +44,7 @@ const GUIDES = [
   { role: "Doctor", steps: ["OPD → Examine lists your waiting patients.", "Open a patient: see vitals and history, write findings and diagnosis.", "Prescriptions: add medicines. Red or yellow boxes warn about allergies and medicines that should not be mixed.", "Order lab tests from the same screen if needed, then finish the visit."] },
   { role: "Pharmacy", steps: ["Pharmacy shows prescriptions waiting to be given.", "Open one, check stock, and issue the medicines.", "Take payment and print the bill."] },
   { role: "Billing and accounts", steps: ["Billing lists every bill, paid and unpaid.", "Unpaid bill: open it and press Payment link to send the patient a link to pay by UPI or card, or take cash at the desk.", "Insurance patients: use Insurance → Claims to raise the claim from the bill.", "At the end of the day check the day's collection against the cash in hand."] },
-  { role: "Admin", steps: ["Keep this checklist green before opening day.", "Employees: add each person with their own login and role. Nobody shares a login.", "Settings → Two-step login: turn it on for your own account first.", "Account menu → Safety registers: staff report incidents here; you close each with the action taken."] },
+  { role: "Admin", steps: ["Keep this checklist green before opening day.", "Employees: add each person with their own login and role. Nobody shares a login.", "Settings → Two-step login: turn it on for your own account first.", "Account menu → Safety and legal registers: staff report incidents here; you close each with the action taken."] },
 ];
 
 export default function GoLive() {
