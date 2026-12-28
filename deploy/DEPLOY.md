@@ -89,7 +89,7 @@ Run `npm audit --omit=dev` in `backend` now and then.
 
 ## Patient portal
 
-Patients sign in at `https://your-domain/patient-login?h=<hospital id>` with a one-time code sent to their mobile. Give each hospital its own link (the id is in the hospital list). The code goes by SMS; it goes by WhatsApp only when the `WHATSAPP_*` settings and the two templates (login code, report ready) are in `.env`. When a lab report is saved, patients who ticked the WhatsApp box at registration get a message with the portal link. Their report itself is never put in the message.
+Patients sign in at `https://your-domain/patient-login?h=<hospital id>` with a one-time code sent to their mobile. Give each hospital its own link (the id is in the hospital list). The code goes by WhatsApp only, so the `WHATSAPP_*` settings and the two templates (login code, report ready) must be in `.env`. When a lab report is saved, patients who ticked the WhatsApp box at registration get a message with the portal link. Their report itself is never put in the message.
 
 ## Address suggestions (optional)
 
