@@ -1160,13 +1160,13 @@ export const getPatientDashboardAnalytics = async (req, res) => {
     // 2. GENDER DISTRIBUTION
     const genderDistributionQuery = `
       SELECT 
-        gender,
+        INITCAP(TRIM(gender)) AS gender,
         COUNT(*) AS count,
         ROUND((COUNT(*) * 100.0 / (SELECT COUNT(*) FROM patients WHERE hospital_id = $1)), 2) AS percentage
       FROM patients
       WHERE hospital_id = $1
         AND gender IS NOT NULL
-      GROUP BY gender
+      GROUP BY 1
       ORDER BY count DESC
     `;
 
