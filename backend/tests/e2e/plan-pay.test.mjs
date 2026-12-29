@@ -119,6 +119,14 @@ test("PP-05 credit packs: paid for, used only after the free ones, and addable b
   assert.equal((await add(token, "W10K")).status, 403);
   assert.equal((await add(admin, "W10K")).status, 201);
   assert.equal((await seats()).credits.extra, 14800);
+  // any number agreed with the clinic
+  const custom = (credits, amount) => api("POST", "/api/plans/credits", { token: admin, body: { hospital_id: H, credits, amount } });
+  assert.equal((await custom(-5, 0)).status, 400);
+  assert.equal((await custom(1.5, 0)).status, 400);
+  assert.equal((await custom(700, undefined)).status, 400);
+  assert.equal((await custom(700, 250)).status, 201);
+  assert.equal((await seats()).credits.extra, 15500);
+  assert.equal((await seats()).creditOffer.packs.length, 3);
   assert.equal((await api("GET", "/api/public-plans")).data.packs.length, 3);
 });
 

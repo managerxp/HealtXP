@@ -34,11 +34,24 @@ export default function AdminUsage() {
 
   useEffect(() => { load(); }, [load]);
 
-  // a pack paid for outside the app
+  // a pack, or a custom number of credits, paid for outside the app
   const addPack = async (clinic, code) => {
-    const pack = data.packs.find((p) => p.code === code);
-    if (!pack || !window.confirm(`Add ${pack.credits.toLocaleString("en-IN")} credits to ${clinic.hospital_name}? Do this after ₹${pack.price.toLocaleString("en-IN")} (including GST) is paid.`)) return;
-    const body = await (await fetch(`${API_BASE}/plans/credits`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ hospital_id: clinic.hospital_id, pack: code }) })).json();
+    let add, credits, amount;
+    if (code === "custom") {
+      credits = Number(window.prompt(`How many WhatsApp credits for ${clinic.hospital_name}?`));
+      if (!Number.isInteger(credits) || credits <= 0) return;
+      const paid = window.prompt("Amount paid in ₹, including GST (0 if free)");
+      if (paid === null || paid.trim() === "" || !(Number(paid) >= 0)) return;
+      amount = Number(paid);
+      add = { credits, amount };
+    } else {
+      const pack = data.packs.find((p) => p.code === code);
+      if (!pack) return;
+      ({ credits, price: amount } = pack);
+      add = { pack: code };
+    }
+    if (!window.confirm(`Add ${credits.toLocaleString("en-IN")} credits to ${clinic.hospital_name}? Do this after ₹${amount.toLocaleString("en-IN")} (including GST) is paid.`)) return;
+    const body = await (await fetch(`${API_BASE}/plans/credits`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ hospital_id: clinic.hospital_id, ...add }) })).json();
     toast({ title: body.message || "Could not add credits", status: body.success ? "success" : "error", duration: 4000 });
     if (body.success) load();
   };
@@ -76,8 +89,9 @@ export default function AdminUsage() {
     { key: "credits", label: "Credits left", render: (c) => (!c.credits ? "No paid plan" : c.credits.over ? `Used up, ${c.credits.over} over` : `${c.credits.left} free, ${c.credits.extra} bought`) },
     { key: "add", label: "Add credits", render: (c) => (c.credits && (
       <select aria-label={`Add credits to ${c.hospital_name}`} value="" onChange={(e) => addPack(c, e.target.value)}>
-        <option value="">Add a pack</option>
+        <option value="">Add credits</option>
         {data.packs.map((p) => <option key={p.code} value={p.code}>{p.credits.toLocaleString("en-IN")}</option>)}
+        <option value="custom">Custom amount</option>
       </select>
     )) },
     { key: "last_sent", label: "Last message", render: (c) => (c.last_sent ? new Date(c.last_sent).toLocaleDateString() : "-") },

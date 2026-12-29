@@ -151,12 +151,14 @@ export const verifyPlanPayment = wrap(async (req, res) => {
   res.json({ success: true, message: "Payment received. It is switched on." });
 });
 
-// money taken outside the app: the super admin adds the pack (no invoice is made here)
+// money taken outside the app: the super admin adds a pack, or any number of credits agreed with the clinic (no invoice is made here)
 export const addCredits = wrap(async (req, res) => {
   if (!isSuperAdmin(req.user)) return res.status(403).json({ success: false, message: "Super admin only" });
-  const pack = CREDIT_PACKS.find((p) => p.code === req.body?.pack), id = Number(req.body?.hospital_id) || 0;
+  const custom = req.body?.pack ? null : { credits: Number(req.body?.credits), price: Number(req.body?.amount) };
+  const pack = custom || CREDIT_PACKS.find((p) => p.code === req.body.pack), id = Number(req.body?.hospital_id) || 0;
+  const valid = pack && Number.isInteger(pack.credits) && pack.credits > 0 && pack.credits <= 1000000 && pack.price >= 0 && pack.price < 10000000;
   const found = id && (await pool.query("SELECT 1 FROM hospital_info WHERE hospital_id = $1", [id])).rowCount;
-  if (!pack || !found) return res.status(400).json({ success: false, message: "Choose a clinic and a credit pack." });
+  if (!valid || !found) return res.status(400).json({ success: false, message: "Choose a clinic, and a credit pack or a number of credits with the amount paid." });
   const main = await tenant.exit(() => billingId(id));
   await pool.query("INSERT INTO platform_payments (hospital_id, kind, quantity, amount, total, days, order_id, status, paid_at) VALUES ($1,'credits',$2,$3,$3,0,$4,'paid',CURRENT_TIMESTAMP)",
     [main, pack.credits, pack.price, `manual-${crypto.randomUUID()}`]);

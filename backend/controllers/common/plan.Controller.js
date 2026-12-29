@@ -4,7 +4,7 @@ import { FEATURE_KEYS, excludedFor, hiddenPages } from "../../utils/features.js"
 import { quote, activeDoctors, seatPlan } from "../../utils/seats.js";
 import { billingId, coveredBranches, quoteBranches, BRANCH_PRICES } from "../../utils/branches.js";
 import { tenant } from "../../config/tenant.js";
-import { creditState } from "../../utils/credits.js";
+import { creditState, CREDIT_PACKS, FREE_CREDITS } from "../../utils/credits.js";
 import { platformPay, paymentInfo } from "../../routes/planPay.js";
 import { isSuperAdmin } from "../../middleware/authz.js";
 import {
@@ -893,7 +893,7 @@ export const getSeats = async (req, res) => {
       `SELECT plan_id, plan_name, status, ends_at, doctor_seats, amount_paid::float AS amount FROM hospital_subscriptions
         WHERE hospital_id = $1 AND (status = 'requested' OR (status = 'active' AND ends_at > CURRENT_TIMESTAMP)) ORDER BY ends_at DESC`, [planOf]))).rows;
     const facility = (await pool.query("SELECT facility_type FROM hospital_info WHERE hospital_id = $1", [id])).rows[0]?.facility_type === "clinic" ? "clinic" : "hospital";
-    res.json({ success: true, data: { facility, payment: await paymentInfo(id), credits: await creditState(id), branches: await branchState(id), doctors: await activeDoctors(pool, id), active: rows.find((r) => r.status === "active") || null, requested: rows.find((r) => r.status === "requested") || null } });
+    res.json({ success: true, data: { facility, payment: await paymentInfo(id), credits: await creditState(id), creditOffer: { packs: CREDIT_PACKS, free: FREE_CREDITS[facility === "clinic" ? "clinic" : "hospital"] }, branches: await branchState(id), doctors: await activeDoctors(pool, id), active: rows.find((r) => r.status === "active") || null, requested: rows.find((r) => r.status === "requested") || null } });
   } catch (error) {
     console.error("Error reading seats:", error);
     res.status(500).json({ success: false, message: "Failed to read the plan" });
