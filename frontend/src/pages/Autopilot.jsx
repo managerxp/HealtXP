@@ -98,12 +98,33 @@ export default function Autopilot() {
     }
   };
 
+  const [busy, setBusy] = useState(false);
+  const allOn = settings?.every((s) => s.enabled && s.mode === "live");
+  // every job first and the master switch last, so nothing starts if one of them cannot be saved
+  const turnOn = async () => {
+    if (!window.confirm("Turn everything on?\n\nPatients who agreed to WhatsApp will start getting real messages, including tablet reminders up to three times a day. Each reminder or notice uses a WhatsApp credit.")) return;
+    setBusy(true);
+    try {
+      for (const s of [...settings.filter((x) => x.job !== "all"), ...settings.filter((x) => x.job === "all")]) {
+        await api.put(`/autopilot/${s.job}`, { enabled: true, mode: "live", quiet_from: s.quiet_from, quiet_to: s.quiet_to });
+      }
+      setError("");
+    } catch {
+      setError("Not everything could be switched on. Check the list below.");
+    }
+    await load();
+    setBusy(false);
+  };
+
   return (
     <div style={{ padding: "8px 4px 40px", maxWidth: 900 }}>
       <h1 style={{ fontSize: 24, fontWeight: 800, margin: "0 0 4px" }}>Autopilot</h1>
       <p style={{ margin: "0 0 20px", fontSize: 14, color: "var(--hx-ink-2)" }}>
         Routine messages that go out by themselves. Start in Preview to see what would be sent, then switch to Live. Only patients who agreed to WhatsApp are messaged.
       </p>
+      {settings && (allOn
+        ? <p role="status" style={{ fontWeight: 700, color: "#0F766E" }}>Everything is on. Messages go out by themselves.</p>
+        : <button type="button" disabled={busy} onClick={turnOn} style={{ margin: "0 0 16px", padding: "10px 20px", fontWeight: 700, background: "#0F766E", color: "#fff", borderRadius: 999 }}>{busy ? "Turning on…" : "Turn everything on"}</button>)}
       {error && <p role="alert" style={{ color: "#B00020" }}>{error}</p>}
       {settings?.map((item) => <Setting key={`${item.job}-${item.enabled}-${item.mode}-${item.quiet_from}-${item.quiet_to}`} item={item} onSave={save} />)}
 
