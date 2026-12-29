@@ -32,6 +32,7 @@ import { auditAccess } from "./middleware/auditAccess.js";
 import privacyRoutes from "./routes/privacy.js";
 import printRoutes from "./routes/print.js";
 import { checkAndSendExpiringSubscriptionEmails } from "./controllers/common/plan.Controller.js";
+import { databaseReady } from "./config/database.js";
 
 dotenv.config();
 
@@ -850,26 +851,34 @@ app.use((err, req, res, next) => {
 });
 
 // Start server
-app.listen(PORT, () => {
-  console.log(`✅ Server is running on port ${PORT}`);
-  if (process.env.HL7_PORT) startHl7Listener(Number(process.env.HL7_PORT)); // HL7 lab results in; off unless a port is set
-  startHl7Sync(); // HL7 patients, admissions and lab orders out, to hospitals that set an address
-  startNightlyBackups();
-  console.log("✅ Allowed Origins:", allowedOrigins);
+databaseReady
+  .then(() => {
+    app.listen(PORT, () => {
+      console.log(`✅ Server is running on port ${PORT}`);
+      console.log("✅ Allowed Origins:", allowedOrigins);
 
-  cron.schedule("0 */6 * * *", () => {
-    checkAndSendExpiringSubscriptionEmails();
+      if (process.env.HL7_PORT) startHl7Listener(Number(process.env.HL7_PORT));
+      startHl7Sync();
+      startNightlyBackups();
+
+      cron.schedule("0 */6 * * *", () => {
+        checkAndSendExpiringSubscriptionEmails();
+      });
+      // with AUTOMATION_KEY set, n8n runs the reminder jobs (POST /api/automation/run/<job>); the app's own timer stays off for them
+      if (!process.env.AUTOMATION_KEY) for (const run of Object.values(RUNNERS)) cron.schedule("*/15 * * * *", () => run());
+      cron.schedule("*/15 * * * *", sendBillReceipts);
+      cron.schedule("*/15 * * * *", sendMissedAppointmentNotes);
+      cron.schedule("*/15 * * * *", sendDischargeNotes);
+      if (!process.env.AUTOMATION_KEY) cron.schedule("*/15 * * * *", () => RUNNERS.prescription_ready());
+      cron.schedule("*/15 * * * *", sendRefillReminders);
+      cron.schedule("*/15 * * * *", sendMedicineReminders);
+      cron.schedule("30 3 * * *", () => forgetOldChats().catch((e) => console.error("Old chats not removed:", e.message)));
+      setTimeout(() => {
+        checkAndSendExpiringSubscriptionEmails();
+      }, 15000);
+    });
+  })
+  .catch((err) => {
+    console.error("❌ Database initialization failed. Server not started:", err.message);
+    process.exit(1);
   });
-  // with AUTOMATION_KEY set, n8n runs the reminder jobs (POST /api/automation/run/<job>); the app's own timer stays off for them
-  if (!process.env.AUTOMATION_KEY) for (const run of Object.values(RUNNERS)) cron.schedule("*/15 * * * *", () => run());
-  cron.schedule("*/15 * * * *", sendBillReceipts);
-  cron.schedule("*/15 * * * *", sendMissedAppointmentNotes);
-  cron.schedule("*/15 * * * *", sendDischargeNotes);
-  if (!process.env.AUTOMATION_KEY) cron.schedule("*/15 * * * *", () => RUNNERS.prescription_ready());
-  cron.schedule("*/15 * * * *", sendRefillReminders);
-  cron.schedule("*/15 * * * *", sendMedicineReminders);
-  cron.schedule("30 3 * * *", () => forgetOldChats().catch((e) => console.error("Old chats not removed:", e.message)));
-  setTimeout(() => {
-    checkAndSendExpiringSubscriptionEmails();
-  }, 15000);
-});
