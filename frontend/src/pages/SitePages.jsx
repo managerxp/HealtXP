@@ -52,11 +52,73 @@ const QUESTIONS = [
 // extra branch, per year: [branches, clinic price, hospital price]. Same prices as backend/utils/branches.js.
 const BRANCHES = [[1, 9999, 27999], [2, 18999, 52999], [3, 26999, 74999]];
 
+// US-dollar prices for outside India, the same as docs/brochure/brochure-international.html. No online payment for these: they contact us.
+const WORLD_PLANS = [
+  { name: "Clinic", who: "For small clinics up to 5 doctors", month: 99, year: 948, setup: "$299", list: ["OPD management", "Pharmacy management", "Appointment scheduling", "Patient portal", "WhatsApp reminders", "Basic reporting", "Email support"] },
+  { name: "Hospital", who: "For hospitals up to 40 doctors", month: 499, year: 4788, setup: "$1,500", main: true, list: ["Everything in Clinic", "IPD management", "Laboratory module", "Radiology module", "Insurance claims", "HR and payroll", "Asset management", "Advanced analytics", "Priority support"] },
+];
+const dollars = (n) => `$${n.toLocaleString("en-US")}`;
+
+function WorldPrices({ yearly }) {
+  const tick = (text) => <li key={text}><Check size={16} aria-hidden="true" />{text}</li>;
+  return (
+    <>
+      <div className="lp-plans">
+        {WORLD_PLANS.map((p) => (
+          <article key={p.name} className={p.main ? "lp-plan lp-plan--main" : "lp-plan"}>
+            {p.main && <span className="lp-badge">Most popular</span>}
+            <h3>{p.name}</h3>
+            <p>{p.who}</p>
+            <div className="lp-price">{dollars(yearly ? p.year / 12 : p.month)}<span> a month</span></div>
+            <p className="lp-small">{yearly ? `${dollars(p.year)} paid once a year` : "Paid monthly"}</p>
+            <p className="lp-small">Setup and training, once: {p.setup}</p>
+            <ul>{p.list.map(tick)}</ul>
+            <a className={`hxp-lp-btn hxp-lp-btn--${p.main ? "primary" : "secondary"}`} href={CONTACT}>Contact us</a>
+          </article>
+        ))}
+        <article className="lp-plan">
+          <h3>Enterprise</h3>
+          <p>For more than 40 doctors</p>
+          <div className="lp-price">Custom</div>
+          <ul>{["Everything in Hospital", "Price agreed for your size", "Remote onboarding and training"].map(tick)}</ul>
+          <a className="hxp-lp-btn hxp-lp-btn--secondary" href={CONTACT}>Contact sales</a>
+        </article>
+      </div>
+      <div className="lp-addons">
+        <header><h3>Add-ons</h3><p>Prices exclude local taxes. Ask us about the currency, tax and data protection rules for your country before you sign up.</p></header>
+        <article>
+          <h4><Stethoscope size={18} aria-hidden="true" />Extra doctors</h4>
+          <p>Above what your plan includes.</p>
+          <ul><li><span>1 doctor</span><strong>{dollars(yearly ? 15 : 19)}<small> a month</small></strong></li></ul>
+        </article>
+        <article>
+          <h4><Building2 size={18} aria-hidden="true" />Extra branches</h4>
+          <p>One plan, many sites. Charged once a year, for each branch.</p>
+          <ul><li><span>Clinic branch</span><strong>$299<small> a year</small></strong></li><li><span>Hospital branch</span><strong>$899<small> a year</small></strong></li></ul>
+        </article>
+        <article className="lp-branches">
+          <h4><MessageCircle size={18} aria-hidden="true" />WhatsApp messages</h4>
+          <p>Priced by country. Ask us for the price in yours.</p>
+          <a className="hxp-lp-btn hxp-lp-btn--secondary" href={CONTACT}>Ask us</a>
+        </article>
+      </div>
+    </>
+  );
+}
+
 const rupees = (n) => `₹${Math.round(n).toLocaleString("en-IN")}`;
 
-function Pricing() {
+function Pricing({ world }) {
   const [data, setData] = useState(null), [failed, setFailed] = useState(false), [yearly, setYearly] = useState(true);
   useEffect(() => { api.get("/public-plans").then((r) => setData(r.data)).catch(() => setFailed(true)); }, []);
+  const period = (
+    <div className="lp-toggle" role="radiogroup" aria-label="Billing period">
+      {[[false, "Monthly"], [true, "Yearly, you save"]].map(([value, label]) => (
+        <button key={label} type="button" role="radio" aria-checked={yearly === value} onClick={() => setYearly(value)}>{label}</button>
+      ))}
+    </div>
+  );
+  if (world) return <>{period}<WorldPrices yearly={yearly} /></>;
   if (failed) return <p className="lp-note">Prices could not be loaded just now. <a href={CONTACT}>Ask us for them</a>.</p>;
   if (!data) return <p className="lp-note">Loading prices…</p>;
 
@@ -82,11 +144,7 @@ function Pricing() {
 
   return (
     <>
-      <div className="lp-toggle" role="radiogroup" aria-label="Billing period">
-        {[[false, "Monthly"], [true, "Yearly, you save"]].map(([value, label]) => (
-          <button key={label} type="button" role="radio" aria-checked={yearly === value} onClick={() => setYearly(value)}>{label}</button>
-        ))}
-      </div>
+      {period}
       <div className="lp-plans">
         {card({ name: "Clinic", who: `For small clinics up to ${clinic?.included_doctors ?? 5} doctors`, p: clinic,
           list: ["OPD management", "Pharmacy management", "Appointment scheduling", "Patient portal", "WhatsApp reminders", "Basic reporting", "Email support", "1,000 free WhatsApp credits every year"] })}
@@ -241,10 +299,21 @@ export function FeaturesContent() {
 }
 
 export function PricingContent() {
+  // start on the visitor's likely region, from the computer's time zone; the switch changes it
+  const [world, setWorld] = useState(() => !/Asia\/(Kolkata|Calcutta)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone));
+  // the GST and Indian payment answers are only true for India
+  const questions = world ? QUESTIONS.filter(([q]) => !/GST|patient payments/.test(q)) : QUESTIONS;
   return (
     <>
-      <Panel title="Simple pricing" sub="Only doctors are counted. Nurses, reception and other staff are free. All prices include GST."><Pricing /></Panel>
-      <Panel title="Questions">{QUESTIONS.map(([q, a]) => <details className="lp-q" key={q}><summary>{q}</summary><p>{a}</p></details>)}</Panel>
+      <Panel title="Simple pricing" sub={`Only doctors are counted. Nurses, reception and other staff are free. ${world ? "Prices are in US dollars." : "All prices include GST."}`}>
+        <div className="lp-toggle" role="radiogroup" aria-label="Where you are" style={{ marginRight: 12 }}>
+          {[[false, "India"], [true, "Rest of the world"]].map(([value, label]) => (
+            <button key={label} type="button" role="radio" aria-checked={world === value} onClick={() => setWorld(value)}>{label}</button>
+          ))}
+        </div>
+        <Pricing world={world} />
+      </Panel>
+      <Panel title="Questions">{questions.map(([q, a]) => <details className="lp-q" key={q}><summary>{q}</summary><p>{a}</p></details>)}</Panel>
     </>
   );
 }
