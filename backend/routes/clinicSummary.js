@@ -1,7 +1,6 @@
 // Today's numbers for the clinic home screen (also fine for a hospital's front desk).
 import express from "express";
 import pool from "../config/database.js";
-import { cardsFor, trimSummary } from "../utils/dashboardCards.js";
 
 const router = express.Router();
 // range: today | 7 | 30 | month | year. Business-intelligence numbers cover [from, today].
@@ -32,7 +31,7 @@ router.get("/", async (req, res) => {
       byDay: await rows(`SELECT d::date::text AS day, (SELECT COUNT(*)::int FROM opd_visits v WHERE v.hospital_id = $1 AND DATE(v.visit_date) = d::date) AS visits,
         (SELECT COALESCE(SUM(p.amount), 0)::float FROM billing_payments p WHERE p.hospital_id = $1 AND DATE(p.received_at) = d::date) AS income
         FROM generate_series(${from}, CURRENT_DATE, '1 day') d ORDER BY d`),
-      incomeByMode: await rows(`SELECT COALESCE(NULLIF(CASE WHEN LOWER(TRIM(payment_mode)) = 'upi' THEN 'UPI' ELSE INITCAP(TRIM(payment_mode)) END, ''), 'Other') AS name, SUM(amount)::float AS value FROM billing_payments WHERE hospital_id = $1 AND amount > 0 AND DATE(received_at) BETWEEN ${from} AND CURRENT_DATE GROUP BY 1 ORDER BY 2 DESC`),
+      incomeByMode: await rows(`SELECT COALESCE(NULLIF(CASE WHEN LOWER(TRIM(payment_mode)) = 'upi' THEN 'UPI' ELSE INITCAP(TRIM(payment_mode)) END, ''), 'Other') AS name, SUM(amount)::float AS value FROM billing_payments WHERE hospital_id = $1 AND DATE(received_at) BETWEEN ${from} AND CURRENT_DATE GROUP BY 1 ORDER BY 2 DESC`),
       incomeByService: await rows(`SELECT i.service_name AS name, SUM(i.total_price)::float AS value, SUM(i.quantity)::int AS count FROM billing_invoice_items i JOIN billing_invoice b ON b.id = i.invoice_id WHERE b.hospital_id = $1 AND DATE(b.invoice_date) BETWEEN ${from} AND CURRENT_DATE GROUP BY 1 ORDER BY 2 DESC LIMIT 8`),
       byDoctor: await rows(`SELECT TRIM(CONCAT_WS(' ', e.first_name, e.last_name)) AS name, COUNT(DISTINCT v.visit_id)::int AS visits FROM opd_visits v JOIN preferred_departments pd ON pd.visit_id = v.visit_id AND pd.hospital_id = v.hospital_id JOIN employees e ON e.employee_id = pd.employee_id WHERE v.hospital_id = $1 AND DATE(v.visit_date) BETWEEN ${from} AND CURRENT_DATE GROUP BY e.employee_id, e.first_name, e.last_name ORDER BY 2 DESC LIMIT 8`),
       byGender: await rows(`SELECT COALESCE(NULLIF(INITCAP(TRIM(p.gender)), ''), 'Not stated') AS name, COUNT(DISTINCT p.patient_id)::int AS value FROM opd_visits v JOIN patients p ON p.patient_id = v.patient_id WHERE v.hospital_id = $1 AND DATE(v.visit_date) BETWEEN ${from} AND CURRENT_DATE GROUP BY 1 ORDER BY 2 DESC`),
@@ -56,10 +55,7 @@ router.get("/", async (req, res) => {
         (SELECT COUNT(*)::int FROM investigation_orders WHERE hospital_id = $1 AND LOWER(COALESCE(status, '')) NOT IN ('completed', 'cancelled')) AS lab_pending,
         (SELECT COUNT(*)::int FROM stock WHERE hospital_id = $1 AND quantity <= 10) AS low_stock,
         (SELECT COUNT(*)::int FROM stock WHERE hospital_id = $1 AND quantity > 0 AND expiry_date ~ '^\\d{4}-\\d{2}-\\d{2}' AND expiry_date::date <= CURRENT_DATE + 30) AS expiring`))[0];
-    const data = { todayList, attention, bi, registeredToday: pts.n, visitsToday: vis.total, waitingNurse: vis.with_nurse, waitingDoctor: vis.with_doctor, seenToday: vis.seen, appointmentsToday: apt.n, collectedToday: cash.amount, paymentsToday: cash.n, unpaidInvoices: due.n, unpaidAmount: due.amount, last7Days: trend.rows };
-    const role = String(req.user.role || "").toLowerCase();
-    const given = role === "admin" || !h ? null : cardsFor((await pool.query("SELECT dashboard_name FROM dashboard_access WHERE hospital_id = $1 AND LOWER(role) = $2 AND (valid_until IS NULL OR valid_until > NOW())", [h, role])).rows.map((r) => r.dashboard_name));
-    res.json({ success: true, data: trimSummary(data, given) });
+    res.json({ success: true, data: { todayList, attention, bi, registeredToday: pts.n, visitsToday: vis.total, waitingNurse: vis.with_nurse, waitingDoctor: vis.with_doctor, seenToday: vis.seen, appointmentsToday: apt.n, collectedToday: cash.amount, paymentsToday: cash.n, unpaidInvoices: due.n, unpaidAmount: due.amount, last7Days: trend.rows } });
   } catch (e) { console.error("CLINIC SUMMARY:", e.message); res.status(500).json({ success: false, message: "Could not load today's numbers." }); }
 });
 export default router;

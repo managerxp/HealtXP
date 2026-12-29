@@ -334,7 +334,7 @@ export const createAppointment = async (req, res) => {
             umrNumber,
             hospital_id,
             totalAmount,
-            ['upi', 'card'].includes(String(req.body.payment_mode || '').toLowerCase()) ? req.body.payment_mode.toLowerCase() : 'cash',
+            'cash',
             true
           ]
         );
