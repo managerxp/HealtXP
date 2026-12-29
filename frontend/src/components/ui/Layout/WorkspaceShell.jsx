@@ -10,12 +10,21 @@ import WorkspaceNavigation from "./WorkspaceNavigation";
 class PageErrorBoundary extends Component {
   state = { error: null };
   static getDerivedStateFromError(error) { return { error }; }
+  // A tab left open across an update asks for page files that no longer exist: reload once to get the new ones.
+  componentDidCatch(error) {
+    console.error("PAGE ERROR:", error);
+    if (!/dynamically imported module|module script failed|preload CSS/i.test(error?.message)) return;
+    if (Date.now() - Number(sessionStorage.getItem("hx-reloaded") || 0) < 60000) return;
+    sessionStorage.setItem("hx-reloaded", String(Date.now()));
+    window.location.reload();
+  }
   componentDidUpdate(prev) { if (this.state.error && prev.resetKey !== this.props.resetKey) this.setState({ error: null }); }
   render() {
     if (!this.state.error) return this.props.children;
     return <div role="alert" style={{ padding: 24 }}>
       <h1>This page could not be shown</h1>
       <p>Something went wrong while loading it. Other pages still work.</p>
+      <p style={{ fontSize: 12, opacity: 0.6 }}>Details for support: {String(this.state.error?.message || this.state.error).slice(0, 200)}</p>
       <button type="button" onClick={() => window.location.reload()}>Try again</button>
     </div>;
   }

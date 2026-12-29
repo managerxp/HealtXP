@@ -19,7 +19,7 @@ html[data-hx-theme="dark"] .vg-header { --vg-accent: #2DD4BF; --vg-soft: #12302c
 .vg-header:not([data-compact]) .ws-global-search { width: 40px; height: 40px; padding: 0; justify-content: center; border-radius: 999px; }
 .vg-header:not([data-compact]) .ws-global-search input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .vg-header:not([data-compact]) .ws-global-search .ws-search-kbd { display: none; }
-.vg-header:not([data-compact]) .ws-global-search:focus-within { position: absolute; right: 8px; top: 8px; z-index: 5; width: min(440px, 80vw); padding: 0 14px; justify-content: flex-start; background: var(--surface); }
+.vg-header:not([data-compact]) .ws-global-search:focus-within { position: absolute; right: 8px; top: calc(100% + 6px); z-index: 5; width: min(440px, 80vw); padding: 0 14px; justify-content: flex-start; background: var(--surface); }
 .vg-header:not([data-compact]) .ws-global-search:focus-within input { position: static; opacity: 1; cursor: text; }
 /* many tabs (a hospital): the logo alone names the place */
 @media (max-width: 1700px) { .vg-toolbar:has(.vg-module:nth-child(11)) .ws-top-brand span { display: none; } }
