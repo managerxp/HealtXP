@@ -29,14 +29,18 @@ setInterval(() => hits.forEach((v, k) => v.until < Date.now() && hits.delete(k))
 export const limitLogins = (req, res, next) => {
   if (req.method !== 'POST' || !/(login|otp|password|clinics)/i.test(req.path)) return next();
   const who = String(req.body?.email ?? req.body?.phone ?? req.body?.mobile ?? req.body?.identifier ?? '').toLowerCase();
-  const account = count(`${req.ip}|${who}`);
-  const address = count(req.ip);
+  // the sign-in page's branch check counts wrong tries on its own, so half-typed passwords never lock out a real sign-in
+  const check = req.body?.check_only === true;
+  const bucket = check ? 'check|' : '';
+  const account = count(`${bucket}${req.ip}|${who}`);
+  const address = count(`${bucket}${req.ip}`);
   if (account.n >= 10 || address.n >= 50) {
     return res.status(429).json({ success: false, message: 'Too many attempts. Try again in 15 minutes.' });
   }
   const sendsMessage = /send|forgot/i.test(req.path); // each of these emails or texts someone
   res.on('finish', () => {
-    if (sendsMessage || res.statusCode >= 400) { account.n++; address.n++; } else account.n = 0;
+    // res.locals.failed: a wrong password answered with 200. A check never clears the wrong-password count.
+    if (sendsMessage || res.statusCode >= 400 || res.locals.failed) { account.n++; address.n++; } else if (!check) account.n = 0;
   });
   next();
 };

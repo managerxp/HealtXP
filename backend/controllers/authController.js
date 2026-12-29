@@ -59,7 +59,7 @@ export const login = async (req, res) => {
     const checkOnly = req.body.check_only === true;
 
     if (emailResult.rows.length === 0) {
-      if (checkOnly) return res.json({ hospitals: [] });
+      if (checkOnly) { res.locals.failed = true; return res.json({ hospitals: [] }); }
       return res.status(401).json({ message: "Invalid credentials" });
     }
 
@@ -75,6 +75,7 @@ export const login = async (req, res) => {
     }
 
     if (checkOnly) {
+      res.locals.failed = !passwordOk;
       const { rows: hospitals } = staff.length > 1
         ? await pool.query(
           "SELECT hospital_id, hospital_name FROM hospital_info WHERE hospital_id = ANY($1::int[]) ORDER BY hospital_name",

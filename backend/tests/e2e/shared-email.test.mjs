@@ -50,3 +50,14 @@ test("the sign-in page can ask for the branches first, without signing in", asyn
     assert.deepEqual((await login({ check_only: true, ...body })).data, { hospitals: [] });
   }
 });
+
+test("the branch check is blocked after repeated wrong tries, and cannot be used to reset the sign-in block", async () => {
+  const guess = () => login({ check_only: true, password: "wrong-password" });
+  let status;
+  for (let i = 0; i < 12; i++) status = (await guess()).status;
+  assert.equal(status, 429);
+  assert.equal((await login({ hospital_id: id.a })).status, 200, "a real sign-in is not locked out by the check");
+  for (let i = 0; i < 10; i++) await login({ password: "wrong-password" });
+  await login({ check_only: true });
+  assert.equal((await login({ hospital_id: id.a })).status, 429);
+});
