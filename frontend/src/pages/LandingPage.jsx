@@ -20,6 +20,7 @@ import {
   HeartPulse,
   Layers,
   LockKeyhole,
+  Menu,
   Package,
   Pill,
   ShieldCheck,
@@ -28,6 +29,7 @@ import {
   Utensils,
   Wallet,
   Wrench,
+  X,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import healthxpLogo from "../assets/logo/healthxp-mark-light.svg";
@@ -484,6 +486,7 @@ const LandingPage = ({ page = "home" }) => {
   const [activeSuiteId, setActiveSuiteId] = useState(SPOTLIGHT_SUITES[0].id);
   const [selectedCategory, setSelectedCategory] = useState("All Modules");
   const [isScrolled, setIsScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const pageRef = useRef(null);
   const heroStageRef = useRef(null);
@@ -749,7 +752,7 @@ const LandingPage = ({ page = "home" }) => {
     return MODULE_DIRECTORY.filter((m) => m.category === selectedCategory);
   }, [selectedCategory]);
 
-  useEffect(() => { window.scrollTo(0, 0); }, [page]);
+  useEffect(() => { window.scrollTo(0, 0); setMenuOpen(false); }, [page]);
 
   if (loading) {
     return (
@@ -806,9 +809,9 @@ const LandingPage = ({ page = "home" }) => {
               </div>
             </Link>
 
-            <div className="hxp-lp-links">
+            <div id="hxp-lp-menu" className={`hxp-lp-links ${menuOpen ? "is-open" : ""}`}>
               {SITE_PAGES.map(([to, label]) => (
-                <NavLink key={to} to={to} className="hxp-lp-link">{label}</NavLink>
+                <NavLink key={to} to={to} className="hxp-lp-link" onClick={() => setMenuOpen(false)}>{label}</NavLink>
               ))}
             </div>
 
@@ -828,6 +831,16 @@ const LandingPage = ({ page = "home" }) => {
               >
                 <span>Try Now</span>
                 <ArrowRight size={15} />
+              </button>
+              <button
+                type="button"
+                className="hxp-lp-btn hxp-lp-btn--secondary hxp-lp-burger"
+                aria-label={menuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={menuOpen}
+                aria-controls="hxp-lp-menu"
+                onClick={() => setMenuOpen((open) => !open)}
+              >
+                {menuOpen ? <X size={18} /> : <Menu size={18} />}
               </button>
             </div>
           </nav>

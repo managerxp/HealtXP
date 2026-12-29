@@ -832,6 +832,23 @@
   .hxp-lp .hxp-lp-links { display: flex; order: 3; width: 100%; justify-content: center; }
   .hxp-lp .hxp-lp-links { flex-wrap: wrap; }
 }
+/* phones: the links sit behind a menu button */
+.hxp-lp .hxp-lp-burger { display: none; }
+@media (max-width: 720px) {
+  .hxp-lp .hxp-lp-burger { display: inline-flex; width: 40px; height: 40px; padding: 0; }
+  .hxp-lp .hxp-lp-links { display: none; }
+  .hxp-lp .hxp-lp-links.is-open { display: flex; flex-direction: column; align-items: stretch; border-radius: 16px; }
+  .hxp-lp .hxp-lp-links.is-open .hxp-lp-link { padding: 12px 14px; font-size: 15px; }
+  .hxp-lp .hxp-lp-nav-actions .hxp-lp-btn:not(.hxp-lp-burger) { height: 40px; }
+}
+/* very small phones: keep the header on one row */
+@media (max-width: 360px) {
+  .hxp-lp .hxp-lp-nav, .hxp-lp .hxp-lp-nav-actions { gap: 6px; }
+  .hxp-lp .hxp-lp-brand-mark { width: 38px; height: 38px; }
+  .hxp-lp .hxp-lp-nav-actions .hxp-lp-btn:not(.hxp-lp-burger) { padding: 0 10px; }
+  .hxp-lp .hxp-lp-nav-actions .hxp-lp-btn--primary svg { display: none; }
+  .hxp-lp .hxp-lp-burger, .hxp-lp .hxp-lp-nav-actions .hx-theme-toggle { width: 36px; height: 36px; }
+}
 .hxp-lp .hxp-lp-link.active { font-weight: 800; text-decoration: underline; text-underline-offset: 6px; }
 .lp-badge { align-self: flex-start; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: #A6E89B; color: #161616; }
 .lp-addons { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; margin-top: 32px; }
