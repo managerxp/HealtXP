@@ -26,6 +26,7 @@ export const login = async (req, res) => {
 
     // Check if credentials match admin credentials from environment
     if (
+      req.body.check_only !== true &&
       email === process.env.ADMIN_EMAIL &&
       password === process.env.ADMIN_PASSWORD
     ) {
@@ -54,7 +55,11 @@ export const login = async (req, res) => {
     const emailQuery = "SELECT * FROM communication WHERE LOWER(email_id) = LOWER($1)";
     const emailResult = await pool.query(emailQuery, [email.trim()]);
 
+    // check_only: the sign-in page asks which branches to offer, before Sign in is pressed. Never signs in.
+    const checkOnly = req.body.check_only === true;
+
     if (emailResult.rows.length === 0) {
+      if (checkOnly) return res.json({ hospitals: [] });
       return res.status(401).json({ message: "Invalid credentials" });
     }
 
@@ -67,6 +72,16 @@ export const login = async (req, res) => {
       passwordOk = true;
       const { rows } = await pool.query("SELECT * FROM employees WHERE contact_id = $1", [row.contact_id]);
       if (rows[0]) staff.push(rows[0]);
+    }
+
+    if (checkOnly) {
+      const { rows: hospitals } = staff.length > 1
+        ? await pool.query(
+          "SELECT hospital_id, hospital_name FROM hospital_info WHERE hospital_id = ANY($1::int[]) ORDER BY hospital_name",
+          [staff.map((e) => e.hospital_id)],
+        )
+        : { rows: [] };
+      return res.json({ hospitals });
     }
 
     if (!passwordOk) {

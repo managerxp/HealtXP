@@ -1,5 +1,9 @@
 import { api } from './api';
 
+// which clinics or branches to offer for this email and password (empty when there is only one)
+export const findBranches = async (email, password) =>
+  (await api.post('/auth/login', { email, password, check_only: true })).data.hospitals || [];
+
 export const login = async (email, password, hospital_id, code) => {
   const response = await api.post('/auth/login', {
     email,

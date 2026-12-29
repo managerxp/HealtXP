@@ -20,6 +20,7 @@ import {
   UserCheck,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { findBranches } from "../utils/auth";
 import healthxpLogo from "../assets/logo/healthxp-mark-light.svg";
 import { specialitiesFor } from "../utils/specialities";
 import "./Login.css";
@@ -57,6 +58,18 @@ const Login = () => {
   const [error, setError] = useState(() => (new URLSearchParams(window.location.search).get("reason") === "idle" ? "You were signed out because the screen was left idle. Please sign in again." : ""));
   const [needsCode, setNeedsCode] = useState(false);
   const [code, setCode] = useState("");
+
+  // show the clinic or branch list as soon as email and password are filled in
+  useEffect(() => {
+    setHospitals([]);
+    setHospitalId("");
+    if (!/\S+@\S+\.\S+/.test(email) || password.length < 6) return undefined;
+    let live = true;
+    const wait = setTimeout(() => {
+      findBranches(email, password).then((list) => { if (live) setHospitals(list); }).catch(() => {});
+    }, 700);
+    return () => { live = false; clearTimeout(wait); };
+  }, [email, password]);
 
   const [searchParams] = useSearchParams();
 

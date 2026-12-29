@@ -40,3 +40,13 @@ test("choosing a hospital signs in to that hospital", async () => {
     assert.equal(ok.data.user.hospital_name, `Shared ${h}`);
   }
 });
+
+test("the sign-in page can ask for the branches first, without signing in", async () => {
+  const list = await login({ check_only: true });
+  assert.equal(list.status, 200);
+  assert.equal(list.data.hospitals.length, 2);
+  assert.equal(list.data.token, undefined);
+  for (const body of [{ password: "wrong-password" }, { email: "nobody@example.test" }]) {
+    assert.deepEqual((await login({ check_only: true, ...body })).data, { hospitals: [] });
+  }
+});
