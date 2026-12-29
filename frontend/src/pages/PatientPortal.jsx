@@ -25,7 +25,7 @@ function Overview({ person, appointments, reports, prescriptions, summaries, go 
     .sort((a, b) => new Date(a.appointment_date) - new Date(b.appointment_date))[0];
   const count = (list) => (list === null ? "…" : list.length);
   const records = [
-    ...(reports || []).map((r) => ({ key: `r${r.report_id}`, at: r.reported_at, title: "Lab report", tab: "reports", Icon: FileText })),
+    ...(reports || []).map((r) => ({ key: `r${r.report_id}`, at: r.reported_at, title: r.test_name || "Lab report", tab: "reports", Icon: FileText })),
     ...(prescriptions || []).map((p) => ({ key: `p${p.prescription_id}`, at: p.prescription_date, title: p.doctor ? `Prescription from Dr ${p.doctor}` : "Prescription", tab: "prescriptions", Icon: Pill })),
     ...(summaries || []).map((d) => ({ key: `d${d.summary_id}`, at: d.discharge_date, title: "Discharge summary", tab: "discharge", Icon: BedDouble })),
     ...(appointments || []).filter((a) => !a.upcoming).map((a) => ({ key: `a${a.appointment_id}`, at: a.appointment_date, title: `Visit with Dr ${a.doctor}`, tab: "appointments", Icon: CalendarDays })),
@@ -226,7 +226,8 @@ export default function PatientPortal() {
           <i aria-hidden="true">{name.split(" ").map((w) => w[0]).slice(0, 2).join("")}</i>
           <div>
             <strong>{name}</strong>
-            <span>{[person.umr_no && `UMR ${person.umr_no}`, person.age && `${person.age} yrs`, person.gender, person.blood_group].filter(Boolean).join(" · ")}</span>
+            {person.umr_no && <span>UMR {person.umr_no}</span>}
+            <span>{[person.age && `${person.age} yrs`, person.gender, person.blood_group].filter(Boolean).join(" · ")}</span>
           </div>
         </div>
         {profiles.length > 1 && (
@@ -257,7 +258,7 @@ export default function PatientPortal() {
           <ul className="pp-list">
             {reports.map((r) => (
               <li key={r.report_id} className="pp-item">
-                <div><strong>{r.test_type ? `${r.test_type[0].toUpperCase()}${r.test_type.slice(1)} report` : "Report"}</strong><span>{day(r.reported_at)}</span></div>
+                <div><strong>{r.test_name || (r.test_type ? `${r.test_type[0].toUpperCase()}${r.test_type.slice(1)} report` : "Report")}</strong><span>{day(r.reported_at)}</span></div>
                 {r.has_file && <button className="pp-open" onClick={() => openReport(r.report_id)}>View PDF</button>}
               </li>
             ))}

@@ -18,7 +18,7 @@ router.use((req, res, next) => (req.user?.role === "patient" ? next() : res.stat
 
 router.get("/reports", safe(async (req, res) => {
   const { rows } = await pool.query(
-    `SELECT r.report_id, r.reported_at, io.test_type, (r.report_file_url IS NOT NULL) AS has_file
+    `SELECT r.report_id, r.reported_at, io.test_type, io.test_name, (r.report_file_url IS NOT NULL) AS has_file
        FROM lab_test_reports r
        LEFT JOIN casesheets cs ON cs.casesheet_id = r.case_sheet_id
        LEFT JOIN investigation_orders io ON io.order_id = r.order_id

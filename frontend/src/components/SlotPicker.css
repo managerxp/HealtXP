@@ -1,0 +1,22 @@
+/* booking calendar: side by side when there is room, stacked on a phone */
+.sp { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+.sp-cal, .sp-times { box-sizing: border-box; border: 1px solid var(--hxp-border-soft); border-radius: 16px; padding: 16px; min-width: 0; }
+.sp-cal { flex: 1 1 260px; max-width: 360px; }
+.sp-times { flex: 1 1 220px; display: grid; gap: 14px; align-content: start; max-height: 420px; overflow-y: auto; }
+.sp-head { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
+.sp-head strong { flex: 1; font-size: 15px; }
+.sp button { font: inherit; cursor: pointer; border: 1px solid transparent; background: none; color: inherit; }
+.sp button:disabled { cursor: default; }
+.sp-head button { width: 36px; height: 36px; display: grid; place-items: center; border-color: var(--hxp-border); border-radius: 10px; }
+.sp-head button:disabled { opacity: .35; }
+.sp-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; justify-items: center; }
+.sp-grid span { font-size: 12px; font-weight: 600; color: var(--hxp-muted); padding-bottom: 4px; }
+.sp-grid button { width: 100%; max-width: 42px; aspect-ratio: 1; border-radius: 12px; font-size: 14px; font-weight: 700; background: color-mix(in srgb, var(--hxp-lavender) 22%, transparent); }
+.sp-grid button:disabled { background: none; font-weight: 400; color: var(--hxp-muted); opacity: .45; }
+.sp-grid button[aria-pressed="true"] { background: var(--hxp-primary); color: var(--hxp-primary-ink); }
+.sp-times > strong { font-size: 15px; }
+.sp-times span { display: block; font-size: 12px; font-weight: 600; color: var(--hxp-ink-secondary); margin-bottom: 8px; }
+.sp-times div div { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
+.sp-times button { height: 40px; border-color: var(--hxp-border); border-radius: 10px; font-size: 14px; font-weight: 600; }
+.sp-times button:hover:not(:disabled) { border-color: var(--hxp-primary); background: var(--hxp-surface-subtle); }
+.sp button:focus-visible { outline: 2px solid var(--hx-accent); outline-offset: 2px; }
