@@ -10,7 +10,7 @@ const inOrder = (items, order) => {
 };
 const MOVE = {
   "Specialty Care": ["/dental", "/eye", "/diabetes", "/psychiatry", "/pregnancy", "/child-health", "/ivf"],
-  "Hospital Services": ["/ambulance", "/canteen", "/staff-meals"],
+  "Hospital Services": ["/ambulance", "/staff-meals"],
   Pharmacy: ["/optical", "/ayurveda"],
   HR: ["/appraisals"],
   Settings: ["/fhir-keys", "/hl7"],
@@ -20,7 +20,8 @@ export function groupMenu(modules) {
   const out = modules.map((m) => (m.label === "Lab" ? { ...m, items: inOrder(m.items, LAB) } : { ...m }));
   const opd = out.find((m) => m.label === "OPD");
   if (!opd) return out;
-  let rest = opd.items;
+  // the canteen is kept out of the menu; its page still opens at /canteen
+  let rest = opd.items.filter((i) => i.path !== "/canteen");
   for (const [label, paths] of Object.entries(MOVE)) {
     const moved = paths.map((p) => rest.find((i) => i.path === p)).filter(Boolean);
     if (!moved.length) continue;

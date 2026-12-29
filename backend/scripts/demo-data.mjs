@@ -103,4 +103,15 @@ if (!(await call("GET", "/clinic-summary")).data.data?.visitsToday) {
     await call("PUT", `/OPD-visits/${visit_id}/send-to-doctor`, { hospital_id: h });
   }
 }
+// one patient with the dentist, with a tooth chart and an implant to show (made-up details)
+const dental = (await call("GET", `/dental/patient/${ids[6]}`)).data.data;
+if (dental && !dental.teeth.length) {
+  const patient_id = ids[6], doctor = find("Meera", "Pillai"), fee = DOCTORS[6][3];
+  const visit = await call("POST", "/checkins/opd", { hospital_id: h, patient_id, employee_id: doctor?.employee_id, chief_complaint: "Tooth pain", total_amount: fee, is_paid: true, payment_mode: "Cash", currency: "INR", invoice_items: [{ service_name: "Consultation", quantity: 1, unit_price: fee }] });
+  const visit_id = visit.data.data?.visit_id ?? visit.data.data?.visit?.visit_id;
+  if (visit_id) await call("PUT", `/OPD-visits/${visit_id}/send-to-doctor`, { hospital_id: h });
+  for (const [tooth, condition] of [[36, "implant"], [46, "caries"], [16, "filled"]]) await call("PUT", `/dental/patient/${patient_id}/teeth`, { tooth, condition });
+  await call("POST", `/dental/patient/${patient_id}/implants`, { tooth: 36, maker: "Demo maker", model: "Demo implant", size: "4.0 x 10 mm", lot_no: "DEMO-LOT", serial_no: "DEMO-0001", placed_on: day(0) });
+  await call("POST", `/dental/patient/${patient_id}/plan`, { tooth: 46, procedure: "Filling", cost: 1500 });
+}
 console.log("Demo data is ready.");

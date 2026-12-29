@@ -17,9 +17,10 @@ const nice = (c) => String(c).replace("_", " ");
 const TOOTH_WORK = ["Filling", "Root canal", "Crown", "Extraction", "Implant", "Bridge"], MOUTH_WORK = ["Scaling and polishing", "Whitening", "Orthodontic review"];
 const FOUND = [["healthy", "Healthy"], ["caries", "Decay"], ["fractured", "Broken"], ["mobile", "Loose"], ["missing", "Missing"]];
 // Dental: tooth chart (FDI numbers), treatment plan with costs, visit notes that complete plan items.
-export default function DentalCare() {
+// `patient` opens the chart for that one person, for use inside the consultation
+export default function DentalCare({ patient }) {
   const toast = useToast(), box = useDisclosure();
-  const [q, setQ] = useState(""), [pts, setPts] = useState([]), [pat, setPat] = useState(null), [d, setD] = useState(null), [opt, setOpt] = useState({ conditions: [], procedures: [] }), [milk, setMilk] = useState(false);
+  const [q, setQ] = useState(""), [pts, setPts] = useState([]), [pat, setPat] = useState(patient || null), [d, setD] = useState(null), [opt, setOpt] = useState({ conditions: [], procedures: [] }), [milk, setMilk] = useState(false);
   const [mode, setMode] = useState(""), [f, setF] = useState({}), [e, setE] = useState(""), [sel, setSel] = useState([]);
   const { user } = useAuth() || {};
   const [flat, setFlat] = useState(() => localStorage.getItem("hx_dental_chart") !== "3d"), [tooth, setTooth] = useState(36), [apart, setApart] = useState(0), [gap, setGap] = useState(0.35), [arch, setArch] = useState("both"), [chewing, setChewing] = useState(false);
@@ -96,17 +97,19 @@ export default function DentalCare() {
     );
   };
   return (
-    <Box p={6}><Heading size="md" mb={1}>Dental</Heading>
+    <Box p={patient ? 0 : 6}>{!patient && <><Heading size="md" mb={1}>Dental</Heading>
       <Text color="gray.600" fontSize="sm" mb={3}>Tooth chart, treatment plan with costs, and visit notes. Tooth numbers follow the FDI system (for example 36 is the lower left first molar).</Text>
-      <HStack mb={4}>{[["patient", "Patient record"], ["chairs", "Chair calendar"], ["implants", "Implant register"], ["show", "Explain to patient"]].map(([k, l]) => <Button key={k} size="sm" variant={view === k ? "solid" : "outline"} aria-pressed={view === k} onClick={() => setView(k)}>{l}</Button>)}</HStack>
+      <HStack mb={4}>{[["patient", "Patient record"], ["chairs", "Chair calendar"], ["implants", "Implant register"], ["show", "Explain to patient"]].map(([k, l]) => <Button key={k} size="sm" variant={view === k ? "solid" : "outline"} aria-pressed={view === k} onClick={() => setView(k)}>{l}</Button>)}</HStack></>}
+      {patient && view !== "patient" && <Button size="sm" mb={3} onClick={() => setView("patient")}>Back to the chart</Button>}
       {view === "chairs" && <ChairDay />}
       {view === "show" && <Box maxW="900px"><HStack mb={2}>{SHOWN.map((k) => <Button key={k} size="sm" colorScheme="teal" variant={show === k ? "solid" : "outline"} aria-pressed={show === k} onClick={() => setShow(k)}>{k}</Button>)}</HStack>
         <Suspense fallback={<HStack h="440px" justify="center"><Spinner /><Text>Loading the 3D view</Text></HStack>}><Procedure3D key={show} kind={show} onFail={no3dShow} /></Suspense></Box>}
       {view === "implants" && <ImplantRegister onOpen={(p) => { setPat(p); setPts([]); setQ(`${p.first_name} ${p.last_name}`); setD(null); setTooth(p.tooth); setView("patient"); }} />}
       <Box display={view === "patient" ? "block" : "none"}>
+      {!patient && <>
       <VStack align="stretch" spacing={2} maxW="560px" mb={4}><Input placeholder="Find the patient: type 3 letters of the name or phone" value={q} onChange={(x) => { setQ(x.target.value); setPat(null); setD(null); }} />
         {pts.length > 0 && !pat && <Box borderWidth="1px" borderRadius="md" bg="white">{pts.map((p) => <Box key={p.patient_id} px={3} py={2} cursor="pointer" _hover={{ bg: "gray.100" }} onClick={() => choose(p)}>{p.first_name} {p.last_name} <Text as="span" fontSize="xs" color="gray.500">{p.umr_no}</Text></Box>)}</Box>}</VStack>
-      {todays.length > 0 && <Wrap mb={4} align="center"><Text fontSize="sm" fontWeight="600">Today:</Text>{todays.map((p) => <Button key={p.patient_id} size="sm" variant={pid === p.patient_id ? "solid" : "outline"} colorScheme="teal" onClick={() => choose(p)}>{p.first_name} {p.last_name}</Button>)}</Wrap>}
+      {todays.length > 0 && <Wrap mb={4} align="center"><Text fontSize="sm" fontWeight="600">Today:</Text>{todays.map((p) => <Button key={p.patient_id} size="sm" variant={pid === p.patient_id ? "solid" : "outline"} colorScheme="teal" onClick={() => choose(p)}>{p.first_name} {p.last_name}</Button>)}</Wrap>}</>}
       {d && <Box>
         <HStack mb={2} flexWrap="wrap"><Heading size="sm">Tooth chart</Heading>{[[false, "3D jaw"], [true, "Flat chart"]].map(([k, l]) => <Button key={l} size="xs" variant={flat === k ? "solid" : "outline"} aria-pressed={flat === k} onClick={() => { setFlat(k); localStorage.setItem("hx_dental_chart", k ? "flat" : "3d"); if (!k) setMilk(false); }}>{l}</Button>)}<Button size="xs" variant="outline" onClick={() => { setMilk(!milk); setFlat(true); setTooth(milk ? 36 : 75); }}>{milk ? "Show adult teeth" : "Show milk teeth"}</Button></HStack>
         <SimpleGrid templateColumns={{ base: "minmax(0, 1fr)", lg: "minmax(0, 2fr) minmax(0, 1fr)" }} spacing={3} mb={2} alignItems="start">

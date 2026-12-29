@@ -696,6 +696,7 @@ const OPDStartExaminationPage = () => {
             <Box bg="white" border="1px solid var(--hx-line-soft)" borderRadius="12px" boxShadow="0 2px 10px rgba(13, 11, 22, 0.035)" flexShrink={0}>
               <Tabs onChange={(index) => setActiveTab(index)} index={activeTab} colorScheme="gray">
                 <TabList borderBottom="1px solid #EFEFEF" px="16px" py="6px">
+                  {SpecialtyPanel && <Tab _selected={{ color: "var(--hx-ink)", fontWeight: "700" }} color="var(--hx-muted)" fontWeight="600" fontSize="14px" py="10px">{specialty.active.name}</Tab>}
                   <Tab _selected={{ color: "var(--hx-ink)", fontWeight: "700" }} color="var(--hx-muted)" fontWeight="600" fontSize="14px" py="10px">Pre-Diagnosis</Tab>
                   <Tab _selected={{ color: "var(--hx-ink)", fontWeight: "700" }} color="var(--hx-muted)" fontWeight="600" fontSize="14px" py="10px">
                     Diagnosis
@@ -708,11 +709,11 @@ const OPDStartExaminationPage = () => {
                     {totalRxItems > 0 && <Badge bg="var(--hx-success-soft)" color="var(--hxp-green-ink)" borderRadius="full" px="7px" py="1px" ml="6px" fontSize="13px">{totalRxItems}</Badge>}
                   </Tab>
                   <Tab _selected={{ color: "var(--hx-ink)", fontWeight: "700" }} color="var(--hx-muted)" fontWeight="600" fontSize="14px" py="10px">Decision</Tab>
-                  {SpecialtyPanel && <Tab _selected={{ color: "var(--hx-ink)", fontWeight: "700" }} color="var(--hx-muted)" fontWeight="600" fontSize="14px" py="10px">{specialty.active.name}</Tab>}
                   <Tab _selected={{ color: "var(--hx-ink)", fontWeight: "700" }} color="var(--hx-muted)" fontWeight="600" fontSize="14px" py="10px">Forms</Tab>
                 </TabList>
 
                 <TabPanels p="16px">
+                  {SpecialtyPanel && <TabPanel px={0} py={1}><SpecialtyPanel visitId={visit_id} patientId={visitData.patient_id} patientName={visitData.patient_name} /></TabPanel>}
                   {/* Pre-Diagnosis */}
                   <TabPanel px={0} py={1}>
                     <FormControl>
@@ -1247,7 +1248,6 @@ const OPDStartExaminationPage = () => {
                       )}
                     </FormControl>
                   </TabPanel>
-                  {SpecialtyPanel && <TabPanel px={0} py={1}><SpecialtyPanel visitId={visit_id} patientId={visitData.patient_id} /></TabPanel>}
                   <TabPanel px={0} py={1}><FormsPanel patientId={visitData.patient_id} /></TabPanel>
                 </TabPanels>
               </Tabs>

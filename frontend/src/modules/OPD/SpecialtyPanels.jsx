@@ -1,6 +1,6 @@
 // Specialty tab of the consultation. Add a specialty by adding one entry to PANELS (key from backend/utils/specialty.js).
 import React, { useEffect, useState } from "react";
-import { Accordion, AccordionButton, AccordionItem, AccordionPanel, Alert, AlertIcon, Badge, Box, Button, Checkbox, FormControl, FormLabel, HStack, Input, Select, SimpleGrid, Spinner, Text, Textarea, useToast } from "@chakra-ui/react";
+import { Modal, ModalOverlay, ModalContent, ModalHeader, ModalCloseButton, ModalBody, Accordion, AccordionButton, AccordionItem, AccordionPanel, Alert, AlertIcon, Badge, Box, Button, Checkbox, FormControl, FormLabel, HStack, Input, Select, SimpleGrid, Spinner, Text, Textarea, useToast } from "@chakra-ui/react";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ReferenceLine, ResponsiveContainer, CartesianGrid } from "recharts";
 import { api } from "../../utils/api";
 
@@ -228,7 +228,9 @@ function ObGyn({ visitId, patientId }) {
 }
 
 // Today's dental visit: chart changes, treatment advised and the visit note. The full chart, plan approval and billing stay on the Dental page.
-function Dental({ visitId, patientId }) {
+const DentalCare = React.lazy(() => import("../../pages/DentalCare"));
+function Dental({ visitId, patientId, patientName }) {
+  const [chart, setChart] = useState(false);
   const { f, setF, locked, busy, save } = useRecord("dental", visitId, { complaint: "", findings: "", procedure_notes: "", next_visit_on: "", teeth: [], plan: [], done_item_ids: [] });
   const [opt, setOpt] = useState(null), [d, setD] = useState(null);
   useEffect(() => { api.get("/dental/options").then((r) => setOpt(r.data)).catch(() => {}); api.get(`/dental/patient/${patientId}`).then((r) => setD(r.data.data)).catch(() => {}); }, [patientId]);
@@ -247,6 +249,11 @@ function Dental({ visitId, patientId }) {
   const tick = (id) => setF((o) => ({ ...o, done_item_ids: o.done_item_ids?.includes(id) ? o.done_item_ids.filter((x) => x !== id) : [...(o.done_item_ids || []), id] }));
   return (
     <Box>
+      <Button colorScheme="teal" size="sm" mb={3} onClick={() => setChart(true)}>Open tooth chart, 3D jaw and implants</Button>
+      {chart && <Modal isOpen onClose={() => { setChart(false); api.get(`/dental/patient/${patientId}`).then((r) => setD(r.data.data)).catch(() => {}); }} size="full" scrollBehavior="inside">
+        <ModalOverlay /><ModalContent><ModalHeader>Dental chart, {patientName}</ModalHeader><ModalCloseButton />
+          <ModalBody pb={6}><React.Suspense fallback={<Spinner />}><DentalCare patient={{ patient_id: patientId, first_name: patientName || "", last_name: "" }} /></React.Suspense></ModalBody>
+        </ModalContent></Modal>}
       {d && <HStack spacing={2} mb={3} flexWrap="wrap">
         {Object.entries(counts).map(([c, n]) => <Badge key={c} colorScheme={["caries", "fractured", "mobile"].includes(c) ? "red" : "gray"}>{n} {nice(c)}</Badge>)}
         {!Object.keys(counts).length && <Badge>Chart: nothing recorded</Badge>}
@@ -263,7 +270,7 @@ function Dental({ visitId, patientId }) {
         <FormControl w="90px"><FormLabel fontSize="xs" mb={0}>Tooth</FormLabel><Input size="sm" isDisabled={locked} value={r.tooth ?? ""} onChange={(e) => set("tooth", e.target.value)} /></FormControl>
         <FormControl w="110px"><FormLabel fontSize="xs" mb={0}>Cost</FormLabel><Input size="sm" type="number" isDisabled={locked} value={r.cost ?? ""} onChange={(e) => set("cost", e.target.value)} /></FormControl></>)}
       <SimpleGrid columns={{ base: 1, md: 2 }} spacing={2} mb={3}>{field("procedure_notes", "Procedure notes")}{field("next_visit_on", "Next visit", { type: "date" })}</SimpleGrid>
-      <Text fontSize="xs" color="gray.500" mb={3}>Patient approval of the plan, the full tooth chart and billing: <a href="/dental" target="_blank" rel="noreferrer" style={{ textDecoration: "underline" }}>open Dental</a>.</Text>
+      <Text fontSize="xs" color="gray.500" mb={3}>Patient approval of the plan, implant lot numbers and billing are in the chart above.</Text>
       <Footer locked={locked} busy={busy} save={save} what="chart changes, advised treatment and visit note" />
     </Box>
   );
