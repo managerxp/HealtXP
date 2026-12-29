@@ -379,8 +379,6 @@ export default function MyPlan() {
             )}
           </Box>
 
-          <CreditsCard info={info} apiBase={API_BASE} onPaid={loadMyPlan} />
-          <InvoiceList apiBase={API_BASE} refresh={`${history.length}-${info?.credits?.extra}`} />
 
           {/* Upgrade / Available Plans */}
           <BranchPicker info={info} apiBase={API_BASE} paid={Boolean(activeSub && !activeSub.is_free_trial)} onDone={loadMyPlan} />
@@ -484,6 +482,9 @@ export default function MyPlan() {
               })}
             </SimpleGrid>
           </SurfacePanel>}
+
+          <CreditsCard info={info} apiBase={API_BASE} onPaid={loadMyPlan} />
+          <InvoiceList apiBase={API_BASE} refresh={`${history.length}-${info?.credits?.extra}`} />
 
           {/* Subscription History */}
           <SurfacePanel title="Subscription History">

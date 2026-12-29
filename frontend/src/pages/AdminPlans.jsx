@@ -487,8 +487,6 @@ export default function AdminPlans() {
       </SimpleGrid>
 
       {/* Plans Catalog */}
-      <RechargePanel apiBase={API_BASE} />
-
       <SurfacePanel
         title="Subscription Plans"
         right={
@@ -664,6 +662,8 @@ export default function AdminPlans() {
           emptyDetail="Subscriptions appear here as soon as a hospital activates a Free Trial or paid plan."
         />
       </SurfacePanel>
+
+      <RechargePanel apiBase={API_BASE} />
 
       {/* Create / Edit Plan Modal */}
       <Modal isOpen={isOpen} onClose={onClose} size="lg" isCentered>

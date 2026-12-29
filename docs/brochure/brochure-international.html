@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>HealthXP international brochure</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:10.5pt/1.5 "Plus Jakarta Sans","Segoe UI",sans-serif;color:#161616;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:14mm;page-break-after:always;overflow:hidden;display:flex;flex-direction:column;gap:5mm}
+h1{font-size:30pt;line-height:1.1;font-weight:800;letter-spacing:-.5px}
+h2{font-size:17pt;font-weight:800}h3{font-size:11pt;font-weight:800;margin-bottom:1mm}
+.muted{color:#5F5F6B}.small{font-size:8.5pt}
+.brand{display:flex;align-items:center;gap:3mm;font-weight:800;font-size:15pt}.brand img{width:12mm;height:12mm}.brand span{font-weight:400;font-size:9pt;color:#5F5F6B;margin-left:auto}
+img.shot{width:100%;border:1px solid #ddd;border-radius:3mm}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3.5mm}
+.box{background:#F4F4F5;border-radius:3mm;padding:3.5mm 4mm}
+.green{background:#A6E89B}.lav{background:#C9C4FA}.dark{background:#0D0B16;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:9.5pt}
+th,td{text-align:left;padding:2mm 2.5mm;border-bottom:1px solid #E5E5E5;vertical-align:top}
+thead th{background:#0D0B16;color:#fff;border:0}
+.price td{font-weight:800;font-size:12pt}
+ul{padding-left:4mm}
+.end{margin-top:auto}
+img.shot{height:92mm;object-fit:cover;object-position:top}
+</style>
+
+<section class="page">
+  <div class="brand"><img src="logo.svg" alt=""> HealthXP <span>Powered by ManagerXP Private Limited</span></div>
+  <h1>Run your clinic or hospital from one screen.</h1>
+  <p class="muted" style="font-size:12pt">Front desk, doctor, lab, pharmacy and billing work from the same patient record. Details are typed once.</p>
+  <img class="shot" src="dashboard.png" alt="HealthXP home screen">
+  <div class="cols">
+    <div class="box green"><h3>Clinics get a short menu</h3>Only the daily jobs: book, check in, examine, prescribe, bill. No ward or ambulance screens in the way.</div>
+    <div class="box lav"><h3>Hospitals get the full system</h3>Wards, beds, nursing, theatre, emergency, lab, pharmacy, ambulance and accounts.</div>
+    <div class="box"><h3>Doctors can speak</h3>Voice typing fills the prescription and discharge summary. The doctor checks before saving.</div>
+    <div class="box"><h3>Patients see their own record</h3>Prescriptions, reports and the doctor's voice note, from their phone.</div>
+  </div>
+  <div class="box dark end"><h3>A visit, start to finish</h3>Book → Check in → Vitals → Consultation → Prescription → Lab and pharmacy → Bill</div>
+</section>
+
+<section class="page">
+  <h2>What is inside</h2>
+  <div class="cols">
+    <div class="box"><h3>Front desk</h3><ul><li>Registration and family members</li><li>Appointments and online booking</li><li>Doctors' online status and timings</li><li>Past records and payments in one place</li></ul></div>
+    <div class="box"><h3>Doctor</h3><ul><li>Vitals, notes and prescriptions</li><li>Lab tests ordered from the consultation</li><li>Voice typing and voice notes</li><li>Video consultations</li></ul></div>
+    <div class="box"><h3>Specialty screens</h3><ul><li>Dental: tooth chart, 3D jaw, implants</li><li>Eye, diabetes, psychiatry</li><li>Pregnancy, child health, IVF</li></ul></div>
+    <div class="box"><h3>Lab and pharmacy</h3><ul><li>Tube labels and sample tracking</li><li>Results and reports</li><li>Dispensing and stock</li></ul></div>
+    <div class="box"><h3>Hospital</h3><ul><li>Bed chart, admission and discharge</li><li>Nursing rounds and theatre</li><li>Emergency, blood bank, ambulance</li></ul></div>
+    <div class="box"><h3>Office</h3><ul><li>Billing, discounts, insurance</li><li>Accounts, inventory, assets</li><li>Staff, shifts and payroll</li></ul></div>
+  </div>
+  <div class="cols">
+    <div class="box green"><h3>WhatsApp messages</h3>Appointment reminders, report-ready alerts and sign-in codes, sent to patients who agree.</div>
+    <div class="box lav"><h3>Privacy and security</h3>Role-based access, two-step sign-in, a log of who opened each record, nightly database backups.</div>
+  </div>
+  <div class="box dark end"><h3>Connects to other systems</h3>HL7 messages and read-only FHIR access.</div>
+</section>
+
+<section class="page">
+  <h2>Plans and pricing (US dollars)</h2>
+  <table><thead><tr><th></th><th>Clinic</th><th>Hospital</th></tr></thead><tbody>
+    <tr><th>Doctors included</th><td>Up to 5</td><td>Up to 40</td></tr>
+    <tr class="price"><th>Paid monthly</th><td>$99 a month</td><td>$499 a month</td></tr>
+    <tr class="price"><th>Paid yearly</th><td>$948 a year<br><span class="small">$79 a month</span></td><td>$4,788 a year<br><span class="small">$399 a month</span></td></tr>
+    <tr><th>Extra doctor</th><td colspan="2">$19 a month, or $180 a year</td></tr>
+    <tr><th>Setup and training, once</th><td>$299</td><td>$1,500</td></tr>
+    <tr><th>Includes</th><td>Registration, appointments, OPD, prescriptions, specialty screens, lab, pharmacy, billing</td><td>Everything in Clinic, plus inpatients, theatre, emergency, blood bank, ambulance, inventory and assets</td></tr>
+  </tbody></table>
+  <table><thead><tr><th>Add-on</th><th>Charge</th></tr></thead><tbody>
+    <tr><td>WhatsApp messages</td><td>Priced by country, on request</td></tr>
+    <tr><td>Several branches, or more than 100 doctors</td><td>Custom quote</td></tr>
+  </tbody></table>
+  <p class="small muted">Prices exclude local taxes. Screens and messages are in English; voice typing needs Chrome, Edge or Safari. Ask us about the currency, tax and data protection rules for your country before you sign up.</p>
+  <div class="box dark end"><h3>Start with a 14-day free trial</h3>health.managerxp.com &nbsp;·&nbsp; support@managerxp.com</div>
+  <p class="small muted">Screens show a test hospital with made-up patients.</p>
+</section>
