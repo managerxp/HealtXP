@@ -1,5 +1,5 @@
 import { API_ORIGIN } from '../../utils/apiOrigin';
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import ExplainDraft from './ExplainDraft';
 import {
   Box,
@@ -70,8 +70,7 @@ import { AiFillPrinter, AiFillDashboard, AiFillSave, AiFillEye } from "react-ico
 import { FaUser, FaFlask, FaFileMedical, FaFilePdf } from "react-icons/fa";
 import { MdPictureAsPdf, MdPreview } from "react-icons/md";
 import { format } from 'date-fns';
-import QRCode from 'qrcode';
-import jsPDF from 'jspdf';
+import ReportPdf, { asData } from '../Customization/ReportPdf';
 import { useAuth } from '../../context/AuthContext';
 
 const BaseUrl = import.meta.env.VITE_API_URL;
@@ -109,25 +108,8 @@ const ReportGenerationPage = () => {
   const { isOpen, onOpen, onClose } = useDisclosure();
   const { user, employeeId, isAuthenticated } = useAuth();
   const hospitalId = user?.hospital_id;
+  const pdfMaker = useRef();
   
-  // The clinic's own contact details (not the signed-in person's) go on the report
-  const [clinic, setClinic] = useState({});
-  useEffect(() => {
-    if (hospitalId) fetch(`${BaseUrl}/hospital-info/${hospitalId}`).then((r) => r.json()).then((d) => setClinic(d.data || {})).catch(() => {});
-  }, [hospitalId]);
-
-  // Get hospital information from user context
-  const hospitalInfo = {
-    name: user?.hospital_name || user?.name || 'Laboratory',
-    address: user?.hospital_address || user?.address || '',
-    email: clinic.email || '',
-    phone: clinic.contact_number || '',
-    logo: user?.hospital_logo || '',
-    hospital_code: user?.hospital_code || '',
-    currency: user?.currency || 'INR',
-    country: user?.country_name || 'India'
-  };
-
   const cardBg = useColorModeValue('white', 'gray.800');
   const borderColor = useColorModeValue('gray.200', 'gray.700');
   const hoverBorderColor = useColorModeValue('blue.300', 'blue.500');
@@ -390,726 +372,52 @@ const ReportGenerationPage = () => {
     setCurrentPage(pageNumber);
   };
 
-  const getImageBase64 = async (imageUrl) => {
-    try {
-      const response = await fetch(imageUrl);
-      const blob = await response.blob();
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onloadend = () => resolve(reader.result);
-        reader.readAsDataURL(blob);
-      });
-    } catch (error) {
-      console.error('Error loading image:', error);
-      return null;
-    }
-  };
-
-  const addImageToPDF = async (pdf, imageUrl, x, y, maxWidth, maxHeight) => {
-    try {
-      const imageBase64 = await getImageBase64(imageUrl);
-      if (!imageBase64) return { success: false, height: 0 };
-
-      const img = new Image();
-      img.src = imageBase64;
-      
-      await new Promise((resolve) => {
-        img.onload = resolve;
-      });
-
-      let width = img.width;
-      let height = img.height;
-
-      if (width > maxWidth) {
-        const ratio = maxWidth / width;
-        width = maxWidth;
-        height = height * ratio;
-      }
-
-      if (height > maxHeight) {
-        const ratio = maxHeight / height;
-        height = maxHeight;
-        width = width * ratio;
-      }
-
-      pdf.addImage(imageBase64, 'JPEG', x, y, width, height);
-      return { success: true, height: height + 10 };
-    } catch (error) {
-      console.error('Error adding image to PDF:', error);
-      return { success: false, height: 0 };
-    }
-  };
+  // what the report design needs, from one saved result
+  const reportData_ = (result) => ({
+    report_url: `${window.location.origin}/patient-login?h=${hospitalId}`,
+    sample_id: result.sample_label || '',
+    collected_time: result.collected_at ? formatDate(result.collected_at) : '',
+    reported_time: formatDate(result.result_entry_date),
+    test_name: result.test_name,
+    patient: {
+      patient_name: `${result.patient_first_name || ''} ${result.patient_last_name || ''}`.trim(),
+      umr_no: result.patient_umr_no || result.umr_no || '',
+      visit_id: result.visit_id || '',
+      age: result.patient_age ?? calculateAge(result.date_of_birth) ?? '',
+      gender: result.gender || '',
+    },
+    parameters: Object.entries(result.result_data || {}).map(([name, d]) => {
+      const master = getParameterRange(result.test_id, name);
+      const range = result.ranges_data?.[name] || getApplicableRange(master, result)?.range;
+      return {
+        name: cleanParameterName(name),
+        method: master?.method || '',
+        result: d.value ?? d.result ?? '',
+        unit: range?.unit || master?.unit || '',
+        ref_range: range && (range.min ?? '') !== '' ? `${range.min} - ${range.max}` : '',
+        status: ['normal', 'abnormal'].includes(String(d.result).toLowerCase()) ? String(d.result).toLowerCase() : '',
+      };
+    }),
+    clinical_interpretation: result.remarks || '',
+    verified_by: [result.entered_by_first_name, result.entered_by_last_name].filter(Boolean).join(' '),
+    verified_by_designation: '',
+  });
 
   const generateProfessionalPDF = async (result, options) => {
-    return new Promise(async (resolve, reject) => {
-      try {
-        const pdf = new jsPDF('p', 'mm', 'a4');
-        const pageWidth = pdf.internal.pageSize.width;
-        const pageHeight = pdf.internal.pageSize.height;
-        const margin = 20;
-        let yPosition = margin;
-        let currentPage = 1;
-        let totalPages = 1;
-
-        const currentDate = new Date().toLocaleDateString('en-US', {
-          year: 'numeric',
-          month: 'long',
-          day: 'numeric'
-        });
-
-        const currentTime = new Date().toLocaleTimeString('en-US', {
-          hour: '2-digit',
-          minute: '2-digit'
-        });
-
-        // Pre-load logo image if available
-        let logoBase64 = null;
-        let logoWidth = 0;
-        let logoHeight = 0;
-        
-        if (hospitalInfo.logo) {
-          try {
-            const logoResponse = await fetch(hospitalInfo.logo);
-            const logoBlob = await logoResponse.blob();
-            logoBase64 = await new Promise((resolve) => {
-              const reader = new FileReader();
-              reader.onloadend = () => resolve(reader.result);
-              reader.readAsDataURL(logoBlob);
-            });
-            
-            // Get logo dimensions
-            const img = new Image();
-            img.src = logoBase64;
-            await new Promise((resolve) => {
-              img.onload = resolve;
-            });
-            
-            // Calculate logo size (max 25mm height, maintain aspect ratio)
-            const maxLogoHeight = 25;
-            const maxLogoWidth = 30;
-            const aspectRatio = img.width / img.height;
-            
-            if (img.height > maxLogoHeight) {
-              logoHeight = maxLogoHeight;
-              logoWidth = maxLogoHeight * aspectRatio;
-            } else {
-              logoHeight = img.height * (maxLogoHeight / img.height);
-              logoWidth = img.width * (maxLogoHeight / img.height);
-            }
-            
-            if (logoWidth > maxLogoWidth) {
-              logoWidth = maxLogoWidth;
-              logoHeight = maxLogoWidth / aspectRatio;
-            }
-          } catch (error) {
-            console.error('Error loading logo:', error);
-            logoBase64 = null;
-          }
-        }
-
-        const checkPageBreak = (spaceNeeded = 20) => {
-          if (yPosition > pageHeight - spaceNeeded) {
-            addFooter();
-            pdf.addPage();
-            currentPage++;
-            totalPages++;
-            addHeader();
-            yPosition = 40;
-            return true;
-          }
-          return false;
-        };
-
-        const addHeader = () => {
-          if (!options.includeHeader) return;
-          
-          // Calculate header height dynamically based on content
-          const hasLogo = logoBase64 !== null;
-          const logoSpace = hasLogo ? logoWidth + 6 : 0;
-          
-          // Get text content
-          const hospitalName = hospitalInfo.name || 'LABORATORY';
-          const hospitalAddress = hospitalInfo.address || 'Department of Laboratory Medicine';
-          const contactInfo = [hospitalInfo.phone, hospitalInfo.email].filter(Boolean).join(' | ');
-          
-          // Calculate text lines and heights
-          const availableTextWidth = pageWidth - margin * 2 - logoSpace - 10;
-          const nameLines = pdf.splitTextToSize(hospitalName.toUpperCase(), availableTextWidth);
-          const addressLines = pdf.splitTextToSize(hospitalAddress, availableTextWidth);
-          
-          // Calculate total text height needed
-          const lineHeight = 4.5;
-          const nameHeight = nameLines.length * (lineHeight + 2);
-          const addressHeight = addressLines.length * lineHeight;
-          const totalTextHeight = nameHeight + addressHeight + 12; // +12 for contact and accreditation
-          
-          // Header height should accommodate logo or text, whichever is taller
-          const minHeaderHeight = 30;
-          const textBasedHeight = Math.max(26, totalTextHeight + 6);
-          const headerHeight = Math.max(minHeaderHeight, textBasedHeight, logoHeight + 8);
-          
-          // FIRST: Draw header background
-          pdf.setFillColor(41, 128, 185);
-          pdf.rect(0, 0, pageWidth, headerHeight, 'F');
-          
-          // SECOND: Add logo if available (left aligned) - ON TOP of background
-          let textStartX = margin;
-          if (hasLogo && logoBase64) {
-            const logoX = margin + 2;
-            const logoY = (headerHeight - logoHeight) / 2;
-            try {
-              pdf.addImage(logoBase64, 'PNG', logoX, logoY, logoWidth, logoHeight);
-              textStartX = margin + logoWidth + 8;
-            } catch (error) {
-              console.error('Error adding logo to PDF:', error);
-              textStartX = margin;
-            }
-          }
-          
-          // Calculate text start position
-          const textAvailableWidth = pageWidth - textStartX - margin;
-          const textStartY = (headerHeight - totalTextHeight) / 2 + 1;
-          
-          // THIRD: Draw text content - ON TOP of background
-          pdf.setTextColor(255, 255, 255);
-          
-          // Draw hospital name (centered in available space)
-          pdf.setFontSize(12);
-          pdf.setFont('helvetica', 'bold');
-          let currentY = textStartY;
-          
-          nameLines.forEach((line) => {
-            pdf.text(line, (pageWidth - margin - textStartX) / 2 + textStartX, currentY, { align: 'center' });
-            currentY += lineHeight + 2;
-          });
-          
-          // Draw address
-          pdf.setFontSize(8.5);
-          pdf.setFont('helvetica', 'normal');
-          currentY = textStartY + nameHeight + 2;
-          
-          addressLines.forEach((line) => {
-            pdf.text(line, (pageWidth - margin - textStartX) / 2 + textStartX, currentY, { align: 'center' });
-            currentY += lineHeight;
-          });
-          
-          // Draw contact info
-          pdf.setFontSize(7.5);
-          currentY = textStartY + nameHeight + addressHeight + 4;
-          pdf.text(contactInfo, (pageWidth - margin - textStartX) / 2 + textStartX, currentY, { align: 'center' });
-          
-          pdf.setTextColor(0, 0, 0);
-          
-          // Return header height for spacing
-          return headerHeight;
-        };
-
-        const addFooter = () => {
-          const footerY = pageHeight - 15;
-          
-          pdf.setDrawColor(200, 200, 200);
-          pdf.line(margin, footerY - 5, pageWidth - margin, footerY - 5);
-          
-          pdf.setFontSize(8);
-          pdf.setTextColor(100, 100, 100);
-          pdf.text(`Page ${currentPage} of ${totalPages}`, pageWidth / 2, footerY, { align: 'center' });
-          pdf.text(`Report ID: ${result.result_id} | Generated on ${currentDate} at ${currentTime}`, pageWidth / 2, footerY + 4, { align: 'center' });
-          pdf.text(`Confidential Medical Document - ${hospitalInfo.name || 'Laboratory'}`, pageWidth / 2, footerY + 8, { align: 'center' });
-          pdf.setTextColor(0, 0, 0);
-        };
-
-        const addSectionTitle = (title, fontSize = 14) => {
-          checkPageBreak(30);
-          
-          pdf.setFontSize(fontSize);
-          pdf.setFont('helvetica', 'bold');
-          pdf.setTextColor(41, 128, 185);
-          pdf.text(title, margin, yPosition);
-          
-          pdf.setDrawColor(41, 128, 185);
-          pdf.line(margin, yPosition + 2, margin + pdf.getTextWidth(title), yPosition + 2);
-          
-          pdf.setTextColor(0, 0, 0);
-          yPosition += 20;
-        };
-
-        // Start PDF Generation
-        const headerHeight = addHeader();
-        // Start yPosition with more spacing below header
-        yPosition = headerHeight + 12;
-
-        // Report Title - with more spacing from header
-        pdf.setFontSize(18);
-        pdf.setFont('helvetica', 'bold');
-        pdf.setTextColor(41, 128, 185);
-        pdf.text(result.test_name + ' Report', pageWidth / 2, yPosition, { align: 'center' });
-        pdf.setTextColor(0, 0, 0);
-        yPosition += 22;
-
-        // PATIENT INFORMATION SECTION
-        addSectionTitle('PATIENT INFORMATION');
-        
-        const columnWidth = (pageWidth - (2 * margin) - 20) / 2;
-        let leftColumnY = yPosition;
-        let rightColumnY = yPosition;
-        
-        pdf.setFontSize(10);
-        pdf.setFont('helvetica', 'bold');
-        pdf.text('Patient Name:', margin, leftColumnY);
-        pdf.setFont('helvetica', 'normal');
-        pdf.text(`${result.patient_first_name} ${result.patient_last_name}`, margin + 35, leftColumnY);
-        leftColumnY += 7;
-
-        pdf.setFont('helvetica', 'bold');
-        pdf.text('Patient ID:', margin, leftColumnY);
-        pdf.setFont('helvetica', 'normal');
-        pdf.text(`#${result.patient_id || 'N/A'}`, margin + 35, leftColumnY);
-        leftColumnY += 7;
-
-        if (result.casesheet_id) {
-          pdf.setFont('helvetica', 'bold');
-          pdf.text('Case Sheet:', margin, leftColumnY);
-          pdf.setFont('helvetica', 'normal');
-          pdf.text(`#${result.casesheet_id}`, margin + 35, leftColumnY);
-          leftColumnY += 7;
-        }
-
-        pdf.setFont('helvetica', 'bold');
-        pdf.text('Age:', margin, leftColumnY);
-        pdf.setFont('helvetica', 'normal');
-        pdf.text(`${result.patient_age || 'N/A'} years`, margin + 35, leftColumnY);
-        leftColumnY += 7;
-
-        pdf.setFont('helvetica', 'bold');
-        pdf.text('Gender:', margin, leftColumnY);
-        pdf.setFont('helvetica', 'normal');
-        pdf.text(result.gender || 'N/A', margin + 35, leftColumnY);
-        leftColumnY += 7;
-
-        pdf.setFont('helvetica', 'bold');
-        pdf.text('Test Date:', margin, leftColumnY);
-        pdf.setFont('helvetica', 'normal');
-        pdf.text(formatDate(result.result_entry_date), margin + 35, leftColumnY);
-        leftColumnY += 7;
-
-        const rightColumnX = margin + columnWidth + 20;
-        rightColumnY += 15;
-        
-        pdf.setFont('helvetica', 'bold');
-        pdf.text('Test Name:', rightColumnX, rightColumnY);
-        pdf.setFont('helvetica', 'normal');
-        pdf.text(result.test_name || 'N/A', rightColumnX + 35, rightColumnY);
-        rightColumnY += 7;
-
-        pdf.setFont('helvetica', 'bold');
-        pdf.text('Test ID:', rightColumnX, rightColumnY);
-        pdf.setFont('helvetica', 'normal');
-        pdf.text(`#${result.test_id || 'N/A'}`, rightColumnX + 35, rightColumnY);
-        rightColumnY += 7;
-
-        pdf.setFont('helvetica', 'bold');
-        pdf.text('Order ID:', rightColumnX, rightColumnY);
-        pdf.setFont('helvetica', 'normal');
-        pdf.text(`#${result.test_order_id || 'N/A'}`, rightColumnX + 35, rightColumnY);
-        rightColumnY += 7;
-
-        pdf.setFont('helvetica', 'bold');
-        pdf.text('Report Entered By:', rightColumnX, rightColumnY);
-        pdf.setFont('helvetica', 'normal');
-        pdf.text([result.entered_by_first_name, result.entered_by_last_name].filter(Boolean).join(' ') || 'Laboratory', rightColumnX + 35, rightColumnY);
-        rightColumnY += 7;
-
-        pdf.setFont('helvetica', 'bold');
-        pdf.text('Hospital:', rightColumnX, rightColumnY);
-        pdf.setFont('helvetica', 'normal');
-        pdf.text(hospitalInfo.name || 'Laboratory', rightColumnX + 35, rightColumnY);
-        rightColumnY += 7;
-
-        if (options.includeQRCode && result.qr_code_url) {
-          try {
-            const qrSize = 30;
-            const qrX = pageWidth - margin - qrSize;
-            const qrY = yPosition - 25;
-            
-            pdf.addImage(result.qr_code_url, 'PNG', qrX, qrY, qrSize, qrSize);
-            
-            pdf.setFontSize(7);
-            pdf.setTextColor(100, 100, 100);
-            pdf.text('Verification QR', qrX + qrSize/2 - 15, qrY - 3, { align: 'center' });
-            pdf.setTextColor(0, 0, 0);
-            
-          } catch (error) {
-            console.error('Error adding QR code from API:', error);
-          }
-        }
-
-        yPosition = Math.max(leftColumnY, rightColumnY) + 10;
-
-        // LABORATORY RESULTS SECTION
-        checkPageBreak(50);
-        addSectionTitle('LABORATORY RESULTS');
-
-        const availableWidth = pageWidth - (2 * margin);
-        const columnSpacing = 5;
-        
-        const paramWidth = 45;
-        const resultWidth = 25;
-        const unitWidth = 20;
-        const rangeWidth = 40;
-        const statusWidth = 25;
-        
-        const paramCol = margin + columnSpacing;
-        const resultCol = paramCol + paramWidth + columnSpacing;
-        const unitCol = resultCol + resultWidth + columnSpacing;
-        const rangeCol = unitCol + unitWidth + columnSpacing;
-        const statusCol = rangeCol + rangeWidth + columnSpacing;
-
-        pdf.setFillColor(240, 240, 240);
-        pdf.rect(margin, yPosition, availableWidth, 10, 'F');
-        
-        pdf.setFontSize(9);
-        pdf.setFont('helvetica', 'bold');
-        
-        if (options.includeRanges) {
-          pdf.text('PARAMETER', paramCol, yPosition + 7);
-          pdf.text('RESULT', resultCol, yPosition + 7);
-          pdf.text('UNIT', unitCol, yPosition + 7);
-          pdf.text('REFERENCE', rangeCol, yPosition + 7);
-          pdf.text('STATUS', statusCol, yPosition + 7);
-        } else {
-          const statusColNoRange = unitCol + unitWidth + columnSpacing + 20;
-          pdf.text('PARAMETER', paramCol, yPosition + 7);
-          pdf.text('RESULT', resultCol, yPosition + 7);
-          pdf.text('UNIT', unitCol, yPosition + 7);
-          pdf.text('STATUS', statusColNoRange, yPosition + 7);
-        }
-        
-        yPosition += 12;
-
-        Object.entries(result.result_data).forEach(([param, data], index) => {
-          checkPageBreak(15);
-          
-          if (index % 2 === 0) {
-            pdf.setFillColor(250, 250, 250);
-            pdf.rect(margin, yPosition - 3, availableWidth, 10, 'F');
-          }
-
-          const paramData = getParameterRange(result.test_id, param);
-          const unit = paramData?.unit || '';
-          const valueText = data.value !== null && data.value !== undefined ? String(data.value) : 'N/A';
-          
-          const cleanParam = cleanParameterName(param);
-          
-          pdf.setFontSize(8);
-          pdf.setFont('helvetica', 'normal');
-          
-          const paramLines = pdf.splitTextToSize(cleanParam, paramWidth - 5);
-          if (paramLines.length > 1) {
-            pdf.text(paramLines[0], paramCol, yPosition + 5);
-            if (paramLines.length > 1) {
-              pdf.text(paramLines[1], paramCol, yPosition + 10);
-            }
-            yPosition += (paramLines.length - 1) * 5;
-          } else {
-            pdf.text(cleanParam, paramCol, yPosition + 5);
-          }
-          
-          const valueLines = pdf.splitTextToSize(valueText, resultWidth - 5);
-          if (valueLines.length > 1) {
-            pdf.text(valueLines[0], resultCol, yPosition + 5);
-          } else {
-            pdf.text(valueText, resultCol, yPosition + 5);
-          }
-          
-          const unitLines = pdf.splitTextToSize(unit, unitWidth - 5);
-          if (unitLines.length > 1) {
-            pdf.text(unitLines[0], unitCol, yPosition + 5);
-          } else {
-            pdf.text(unit, unitCol, yPosition + 5);
-          }
-          
-          if (options.includeRanges) {
-            let rangeText = '';
-            let hasRange = false;
-            
-            if (result.ranges_data && result.ranges_data[param]) {
-              const storedRange = result.ranges_data[param];
-              const minRange = storedRange.min || 'N/A';
-              const maxRange = storedRange.max || 'N/A';
-              rangeText = `${minRange} - ${maxRange}`;
-              hasRange = true;
-            }
-            
-            if (hasRange) {
-              const rangeLines = pdf.splitTextToSize(rangeText, rangeWidth - 5);
-              if (rangeLines.length > 1) {
-                pdf.text(rangeLines[0], rangeCol, yPosition + 5);
-              } else {
-                pdf.text(rangeText, rangeCol, yPosition + 5);
-              }
-            }
-            
-            let displayResult = data.result ? String(data.result).toUpperCase() : 'N/A';
-            
-            if (paramData && paramData.type !== 'quantitative' && data.value) {
-              displayResult = String(data.value);
-            }
-            
-            const statusLines = pdf.splitTextToSize(displayResult, statusWidth - 5);
-            
-            if (paramData && paramData.type === 'quantitative') {
-              if (data.result === 'normal') {
-                pdf.setTextColor(0, 128, 0);
-              } else if (data.result === 'abnormal') {
-                pdf.setTextColor(220, 0, 0);
-              }
-            } else {
-              pdf.setTextColor(128, 0, 128);
-            }
-            
-            if (statusLines.length > 1) {
-              pdf.text(statusLines[0], statusCol, yPosition + 5);
-            } else {
-              pdf.text(displayResult, statusCol, yPosition + 5);
-            }
-            
-            pdf.setTextColor(0, 0, 0);
-          } else {
-            const statusColNoRange = unitCol + unitWidth + columnSpacing + 20;
-            
-            let displayResult = data.result ? String(data.result).toUpperCase() : 'N/A';
-            
-            if (paramData && paramData.type !== 'quantitative' && data.value) {
-              displayResult = String(data.value);
-            }
-            
-            const statusLines = pdf.splitTextToSize(displayResult, statusWidth - 5);
-            
-            if (paramData && paramData.type === 'quantitative') {
-              if (data.result === 'normal') {
-                pdf.setTextColor(0, 128, 0);
-              } else if (data.result === 'abnormal') {
-                pdf.setTextColor(220, 0, 0);
-              }
-            } else {
-              pdf.setTextColor(128, 0, 128);
-            }
-            
-            if (statusLines.length > 1) {
-              pdf.text(statusLines[0], statusColNoRange, yPosition + 5);
-            } else {
-              pdf.text(displayResult, statusColNoRange, yPosition + 5);
-            }
-            
-            pdf.setTextColor(0, 0, 0);
-          }
-          
-          if (paramLines.length > 1) {
-            yPosition += 4;
-          }
-          
-          yPosition += 12;
-        });
-
-        yPosition += 15;
-
-        if (result.remarks && result.remarks.trim() !== '') {
-          checkPageBreak(40);
-          addSectionTitle('REMARKS');
-          
-          pdf.setFillColor(255, 255, 240);
-          const remarkHeight = 30;
-          pdf.rect(margin, yPosition, pageWidth - (2 * margin), remarkHeight, 'F');
-          pdf.setDrawColor(255, 204, 0);
-          pdf.rect(margin, yPosition, pageWidth - (2 * margin), remarkHeight);
-          
-          pdf.setFontSize(10);
-          const remarkLines = pdf.splitTextToSize(result.remarks, pageWidth - (2 * margin) - 10);
-          let remarkY = yPosition + 10;
-          remarkLines.forEach(line => {
-            pdf.text(line, margin + 5, remarkY);
-            remarkY += 5;
-          });
-          
-          yPosition += remarkHeight + 10;
-        }
-
-        const resultAttachments = attachments[result.result_id] || [];
-        if (resultAttachments.length > 0) {
-          checkPageBreak(50);
-          addSectionTitle('ATTACHMENTS');
-          
-          for (const attachment of resultAttachments) {
-            checkPageBreak(30);
-            
-            const fileName = attachment.file_name || attachment.file_path?.split('/').pop() || 'Unknown';
-            const fileExtension = fileName.split('.').pop().toLowerCase();
-            const fullFileUrl = attachment.file_path?.startsWith('http') 
-              ? attachment.file_path 
-              : `${API_ORIGIN}${attachment.file_path}`;
-            
-            pdf.setFillColor(255, 255, 240);
-            pdf.rect(margin, yPosition, pageWidth - (2 * margin), 20, 'F');
-            pdf.setDrawColor(255, 204, 0);
-            pdf.rect(margin, yPosition, pageWidth - (2 * margin), 20);
-            
-            pdf.setFontSize(9);
-            pdf.text('📎', margin + 5, yPosition + 8);
-            pdf.text(`File: ${fileName}`, margin + 20, yPosition + 6);
-            pdf.text(`Type: ${fileExtension.toUpperCase()}`, margin + 20, yPosition + 12);
-            
-            yPosition += 25;
-
-            const imageExtensions = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp'];
-            if (imageExtensions.includes(fileExtension) && fullFileUrl) {
-              try {
-                checkPageBreak(200);
-                pdf.setFontSize(9);
-                pdf.setTextColor(100, 100, 100);
-                pdf.text('Image Preview:', margin, yPosition);
-                pdf.setTextColor(0, 0, 0);
-                yPosition += 5;
-                
-                const imageAdded = await addImageToPDF(pdf, fullFileUrl, margin, yPosition, 150, 150);
-                if (imageAdded.success) {
-                  yPosition += imageAdded.height;
-                } else {
-                  pdf.setFontSize(8);
-                  pdf.setTextColor(150, 150, 150);
-                  pdf.text('Image could not be loaded for preview', margin, yPosition);
-                  pdf.setTextColor(0, 0, 0);
-                  yPosition += 10;
-                }
-              } catch (error) {
-                console.error('Error embedding image:', error);
-                pdf.setFontSize(8);
-                pdf.setTextColor(150, 150, 150);
-                pdf.text('Error loading image for preview', margin, yPosition);
-                pdf.setTextColor(0, 0, 0);
-                yPosition += 10;
-              }
-            } else if (fullFileUrl) {
-              pdf.setFontSize(8);
-              pdf.setTextColor(100, 100, 100);
-              const urlText = `Full file available at: ${fullFileUrl}`;
-              const urlLines = pdf.splitTextToSize(urlText, pageWidth - (2 * margin));
-              urlLines.forEach(line => {
-                pdf.text(line, margin, yPosition);
-                yPosition += 5;
-              });
-            }
-            
-            yPosition += 10;
-          }
-        }
-
-        if (options.includeInterpretation && result.result_data) {
-          const abnormalParams = Object.entries(result.result_data)
-            .filter(([_, data]) => data.result === 'abnormal')
-            .map(([param, data]) => {
-              const cleanParam = cleanParameterName(param);
-              return cleanParam;
-            });
-
-          if (abnormalParams.length > 0) {
-            pdf.addPage();
-            currentPage++;
-            yPosition = 35;
-            addHeader();
-            yPosition = 50;
-            
-            addSectionTitle('CLINICAL INTERPRETATION');
-            
-            pdf.setFillColor(255, 250, 240);
-            const interpretation = `The laboratory findings indicate abnormal values for the following parameters: ${abnormalParams.join(', ')}. 
-            
-These results require clinical correlation with the patient's overall condition. Please consult with the attending physician for comprehensive evaluation and management.
-
-Note: Laboratory results should always be interpreted in the context of the patient's clinical presentation, medical history, and other diagnostic findings.`;
-            
-            const interpretationLines = pdf.splitTextToSize(interpretation, pageWidth - (2 * margin) - 10);
-            const interpretationHeight = Math.max(60, interpretationLines.length * 5 + 20);
-            
-            pdf.rect(margin, yPosition, pageWidth - (2 * margin), interpretationHeight, 'F');
-            pdf.setDrawColor(255, 200, 150);
-            pdf.rect(margin, yPosition, pageWidth - (2 * margin), interpretationHeight);
-            
-            pdf.setFontSize(10);
-            let interpretationY = yPosition + 10;
-            interpretationLines.forEach((line, i) => {
-              pdf.text(line, margin + 5, interpretationY);
-              interpretationY += 5;
-            });
-            
-            yPosition += interpretationHeight + 15;
-          }
-        }
-
-        checkPageBreak(40);
-        pdf.setDrawColor(200, 200, 200);
-        pdf.line(margin, yPosition, pageWidth - margin, yPosition);
-        yPosition += 10;
-
-        pdf.setFontSize(8);
-        pdf.setTextColor(100, 100, 100);
-        
-        const disclaimerLines = [
-          'IMPORTANT NOTICE:',
-          '1. This report is intended for use by qualified medical professionals only.',
-          '2. Results should be interpreted in conjunction with clinical findings.',
-          ...(hospitalInfo.phone ? [`3. For any queries regarding this report, contact: ${hospitalInfo.phone}`] : []),
-          `${hospitalInfo.phone ? 4 : 3}. Report generated electronically on ${currentDate} at ${currentTime}`,
-          `${hospitalInfo.phone ? 5 : 4}. This document is valid only with the laboratory seal and signature.`,
-          '',
-          [hospitalInfo.name, hospitalInfo.address].filter(Boolean).join(' • '),
-          [hospitalInfo.phone, hospitalInfo.email].filter(Boolean).join(' • ')
-        ];
-
-        disclaimerLines.forEach(line => {
-          checkPageBreak(7);
-          pdf.text(line, margin, yPosition);
-          yPosition += 4;
-        });
-
-        addFooter();
-
-        const pdfBlob = pdf.output('blob');
-        resolve(pdfBlob);
-      } catch (error) {
-        console.error('Error generating PDF:', error);
-        reject(error);
-      }
-    });
-  };
-
-  const generateQRCodeBase64 = async (result) => {
-    try {
-      const qrData = {
-        reportId: result.result_id,
-        patientId: result.patient_id,
-        patientName: `${result.patient_first_name} ${result.patient_last_name}`,
-        testName: result.test_name,
-        date: formatDate(result.result_entry_date),
-        hospital: hospitalInfo.name,
-        generatedBy: user?.employeeId || 'system',
-        timestamp: new Date().toISOString()
-      };
-      
-      const canvas = document.createElement('canvas');
-      await QRCode.toCanvas(canvas, JSON.stringify(qrData), {
-        width: 80,
-        margin: 1,
-        color: {
-          dark: '#000000',
-          light: '#FFFFFF'
-        }
-      });
-      
-      return canvas.toDataURL('image/png');
-    } catch (error) {
-      console.error('Error generating QR code:', error);
-      return null;
+    const pdf = await pdfMaker.current.make(reportData_(result), hospitalId, options);
+    // attached pictures (films, machine printouts) follow as their own pages
+    for (const attachment of attachments[result.result_id] || []) {
+      const path = attachment.file_path || '';
+      const picture = await asData(path.startsWith('http') ? path : `${API_ORIGIN}${path}`);
+      if (!picture) continue; // not a picture: it stays on the result screen
+      const { width, height } = pdf.getImageProperties(picture);
+      const scale = Math.min(190 / width, 270 / height);
+      pdf.addPage();
+      pdf.setFontSize(10);
+      pdf.text(attachment.file_name || 'Attachment', 10, 10);
+      pdf.addImage(picture, 10, 14, width * scale, height * scale);
     }
+    return pdf.output('blob');
   };
 
   const handlePreviewReport = async () => {
@@ -1327,6 +635,7 @@ Note: Laboratory results should always be interpreted in the context of the pati
 
   return (
     <Box minH="100vh" bg="gray.50">
+      <ReportPdf ref={pdfMaker} />
       <Container maxW="container.xl" py={8}>
         <VStack spacing={4} align="stretch" mb={8}>
           <Flex align="center" gap={4}>

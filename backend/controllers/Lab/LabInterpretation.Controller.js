@@ -482,6 +482,8 @@ export const getVerifiedInterpretations = async (req, res) => {
         p.first_name as patient_first_name,
         p.last_name as patient_last_name,
         p.gender as patient_gender,
+        (SELECT sc.lable_id FROM lab_test_sample_collection sc JOIN lab_test_result_entry rr ON rr.test_order_id = sc.test_order_id AND rr.hospital_id = sc.hospital_id
+          WHERE rr.result_id = li.result_id AND sc.lable_id IS NOT NULL ORDER BY sc.collection_id DESC LIMIT 1) AS sample_label,
         p.age as patient_age,
         p.date_of_birth,
         p.blood_group,

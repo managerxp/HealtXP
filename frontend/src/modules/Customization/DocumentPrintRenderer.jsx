@@ -21,6 +21,9 @@ import {
   TableContainer,
 } from '@chakra-ui/react';
 import { FiShield } from 'react-icons/fi';
+import { QRCodeCanvas } from 'qrcode.react';
+import { code128Svg } from '../../utils/code128';
+import { layoutOf } from '../../utils/reportLayout';
 
 const BaseUrl = import.meta.env.VITE_API_URL || `${API_ORIGIN}/api`;
 const UploadBaseUrl = BaseUrl.replace(/\/api\/?$/, '');
@@ -141,6 +144,8 @@ const DocumentPrintRenderer = forwardRef(({
     };
   };
 
+  const hasStrip = documentType === 'lab_report' && !layoutOf(template).hidden.includes('contact');
+
   // Render Hospital Header (Pinned at top)
   const renderCustomHeader = () => {
     if (template.header_enabled === false) {
@@ -161,6 +166,7 @@ const DocumentPrintRenderer = forwardRef(({
     return (
       <Box mb="12px" pb="10px" borderBottom="2px solid #000" bg={template.header_bg_color || 'transparent'}>
         <Flex justify="center" align="center">
+          {template.logos?.[0]?.url && <Image src={getAssetUrl(template.logos[0].url)} alt="" h="54px" maxW="120px" objectFit="contain" mr="10px" />}
           <Box textAlign="center" flex="1">
             <Heading fontSize="19px" fontWeight="bold" textTransform="uppercase" letterSpacing="1px" color={primaryColor}>
               {hospitalName}
@@ -170,13 +176,14 @@ const DocumentPrintRenderer = forwardRef(({
                 {hospitalTagline}
               </Text>
             )}
-            <Text fontSize="10px" color="#333" mt="2px">
+            {/* the bottom strip already says where to find the hospital */}
+            {!hasStrip && <Text fontSize="10px" color="#333" mt="2px">
               {hospitalAddress}
-            </Text>
+            </Text>}
             <Flex justify="center" gap="8px" fontSize="9px" color="#444" mt="2px" wrap="wrap">
-              {hospitalContact && <Text>Ph: {hospitalContact}</Text>}
-              {hospitalEmail && <Text>Email: {hospitalEmail}</Text>}
-              {hospitalWebsite && <Text>Web: {hospitalWebsite}</Text>}
+              {!hasStrip && hospitalContact && <Text>Ph: {hospitalContact}</Text>}
+              {!hasStrip && hospitalEmail && <Text>Email: {hospitalEmail}</Text>}
+              {!hasStrip && hospitalWebsite && <Text>Web: {hospitalWebsite}</Text>}
               {hospitalRegNo && <Text>Reg: {hospitalRegNo}</Text>}
               {hospitalGstin && <Text>GSTIN: {hospitalGstin}</Text>}
             </Flex>
@@ -199,19 +206,36 @@ const DocumentPrintRenderer = forwardRef(({
       return `1px solid ${borderColor}`;
     };
 
-    return (
-      <Flex direction="column" justify="space-between" minH="100%" flex="1">
-        {/* Top & Middle Content Section */}
-        <Box flex="1">
-          {renderCustomHeader()}
-
+    const layout = layoutOf(template);
+    const awardList = (Array.isArray(template.badges) ? template.badges : []).filter((aw) => aw && (aw.url || aw.title));
+    const blocks = {
+      header: renderCustomHeader(),
+      awards: awardList.length ? (
+        <>
+          {awardList.length > 0 && (
+            <Flex justify="center" align="flex-start" gap="18px" wrap="wrap" mb="10px">
+              {awardList.map((aw, i) => (
+                <Box key={i} textAlign="center" maxW="120px">
+                  {aw.url && <Image src={getAssetUrl(aw.url)} alt={aw.title || 'Award'} h="42px" objectFit="contain" mx="auto" />}
+                  {aw.title && <Text fontSize="8.5px" fontWeight="bold" color={primaryColor} lineHeight="1.2">{aw.title}</Text>}
+                </Box>
+              ))}
+            </Flex>
+          )}
+        </>
+      ) : null,
+      title: (
+        <>
           {/* Title Bar */}
           <Box textAlign="center" borderBottom="2px solid" borderColor={borderColor} pb="6px" mb="10px">
             <Heading fontSize="15px" letterSpacing="widest" fontWeight="bold" color="gray.900" textTransform="uppercase">
               LABORATORY TEST REPORT
             </Heading>
           </Box>
-
+        </>
+      ),
+      patient: (
+        <>
           {/* Above: Patient Demographics Card */}
           <Box
             mb="10px"
@@ -230,7 +254,8 @@ const DocumentPrintRenderer = forwardRef(({
             bg={patientCardLayout === 'clean_underline' ? 'transparent' : patientCardBg}
             boxShadow={patientCardLayout === 'card_modern' ? '0 1px 3px rgba(0,0,0,0.05)' : 'none'}
           >
-            <SimpleGrid columns={4} spacing="8px" fontSize="11px">
+            <Flex gap="12px" align="center">
+            <SimpleGrid flex="1" columns={data.collected_time ? 3 : 4} spacing="8px" fontSize="11px">
               {patientCardConfig.show_patient_name !== false && (
                 <Box>
                   <Text fontSize="9px" color="gray.500" fontWeight="bold" textTransform="uppercase">Patient Name</Text>
@@ -240,13 +265,19 @@ const DocumentPrintRenderer = forwardRef(({
               {patientCardConfig.show_umr !== false && (
                 <Box>
                   <Text fontSize="9px" color="gray.500" fontWeight="bold" textTransform="uppercase">UMR / Visit ID</Text>
-                  <Text fontSize="12px" fontWeight="600">{patient.umr_no || sample('UMR-882910')} / {patient.visit_id || sample('OPD-4412')}</Text>
+                  <Text fontSize="12px" fontWeight="600">{[patient.umr_no || sample('UMR-882910'), patient.visit_id || sample('OPD-4412')].filter(Boolean).join(' / ')}</Text>
                 </Box>
               )}
               {patientCardConfig.show_age_gender !== false && (
                 <Box>
                   <Text fontSize="9px" color="gray.500" fontWeight="bold" textTransform="uppercase">Age / Gender</Text>
                   <Text fontSize="12px" fontWeight="600">{patient.age || sample('34')}{(patient.age || !isPrintView) && ' Y'} / {patient.gender || sample('Male')}</Text>
+                </Box>
+              )}
+              {data.collected_time && (
+                <Box>
+                  <Text fontSize="9px" color="gray.500" fontWeight="bold" textTransform="uppercase">Sample Collected</Text>
+                  <Text fontSize="12px" fontWeight="600">{data.collected_time}</Text>
                 </Box>
               )}
               {patientCardConfig.show_sample_date !== false && (
@@ -256,15 +287,25 @@ const DocumentPrintRenderer = forwardRef(({
                 </Box>
               )}
             </SimpleGrid>
+            {layout.barcode && data.sample_id && (
+              <Box textAlign="center" flexShrink={0}>
+                <img alt="" width="150" height="34" src={`data:image/svg+xml;utf8,${encodeURIComponent(code128Svg(data.sample_id).replace('<svg ', '<svg width="300" height="68" '))}`} />
+                <Text fontSize="9px" fontWeight="600">Sample ID {data.sample_id}</Text>
+              </Box>
+            )}
+            </Flex>
           </Box>
-
+        </>
+      ),
+      results: (
+        <>
           {/* Middle: Test Name Bar */}
           <Flex justify="space-between" align="center" mb="6px" px="2px">
             <Text fontSize="11px" fontWeight="bold" color="gray.800">
               TEST: {data.test_name || 'Laboratory Investigation Report'}
             </Text>
             <Text fontSize="10px" color="gray.500">
-              {data.sample_id ? `Sample ID: #${data.sample_id} | ` : ''}{patient.ref_by ? `Ref By: ${patient.ref_by}` : ''}
+              {data.sample_id && !layout.barcode ? `Sample ID: ${data.sample_id} | ` : ''}{patient.ref_by ? `Ref By: ${patient.ref_by}` : ''}
             </Text>
           </Flex>
 
@@ -376,6 +417,7 @@ const DocumentPrintRenderer = forwardRef(({
                         borderRight={borderStyle === 'full_grid' ? `1px solid ${borderColor}` : 'none'}
                       >
                         {param.name}
+                        {param.method && <Text fontSize="8.5px" fontWeight="400" color="#4b5563">Method: {param.method}</Text>}
                       </Td>
                       <Td
                         py={cellPaddingY}
@@ -416,18 +458,20 @@ const DocumentPrintRenderer = forwardRef(({
                           textAlign="center"
                         >
                           {!param.status && isPrintView ? '-' : abnormalStyle === 'badge_pill' ? (
-                            <Flex
+                            // one element, not a flex box around text: the PDF capture paints that over its own words
+                            <Text
+                              display="inline-block"
                               bg={isAbnormal ? '#fef2f2' : '#f0fdf4'}
                               border={`1px solid ${isAbnormal ? '#fecaca' : '#bbf7d0'}`}
                               borderRadius="3px"
                               px="6px"
                               py="1px"
-                              display="inline-flex"
+                              fontSize="9.5px"
+                              fontWeight="bold"
+                              color={isAbnormal ? '#B91C1C' : '#16a34a'}
                             >
-                              <Text fontSize="9.5px" fontWeight="bold" color={isAbnormal ? '#B91C1C' : '#16a34a'}>
-                                {isAbnormal ? 'ABNORMAL' : param.status ? 'NORMAL' : sample('NORMAL')}
-                              </Text>
-                            </Flex>
+                              {isAbnormal ? 'ABNORMAL' : param.status ? 'NORMAL' : sample('NORMAL')}
+                            </Text>
                           ) : (
                             <Text
                               fontSize="10px"
@@ -445,7 +489,10 @@ const DocumentPrintRenderer = forwardRef(({
               </Tbody>
             </Table>
           </TableContainer>
-
+        </>
+      ),
+      notes: (
+        <>
           {/* Middle: Clinical Interpretation & Remarks */}
           {showInterpretation && (data.clinical_interpretation || parameters.some(p => p.interpretation || p.recommendation)) && (
             <Box mb="10px" p="6px 8px" bg="#f9fafb" borderRadius="4px" border={`1px solid ${borderColor}`}>
@@ -466,10 +513,18 @@ const DocumentPrintRenderer = forwardRef(({
               ))}
             </Box>
           )}
-        </Box>
-
-        {/* Footer Section: STRICTLY PINNED AT LOWEST SIDE OF PAGE */}
-        <Box mt="auto" pt="10px">
+        </>
+      ),
+      signature: (
+        <>
+          <Flex gap="12px" align="flex-end" pt="10px">
+            {layout.qr && data.report_url && (
+              <Box textAlign="center" flexShrink={0}>
+                <QRCodeCanvas value={data.report_url} size={192} style={{ width: 64, height: 64 }} />
+                <Text fontSize="8px">Scan to see your reports</Text>
+              </Box>
+            )}
+            <Box flex="1">
           {/* Signatures Block */}
           <Box pt="8px" borderTop={`2px solid ${borderColor}`}>
             {footerLayout === 'centered' ? (
@@ -516,14 +571,39 @@ const DocumentPrintRenderer = forwardRef(({
               </SimpleGrid>
             )}
           </Box>
-
+            </Box>
+          </Flex>
           {/* Footer Disclaimer & Terms */}
           <Box mt="8px" pt="4px" borderTop={`1px solid ${borderColor}`} textAlign={disclaimerAlign}>
             <Text fontSize="9px" color="gray.500">
               {template.footer_text || 'This is a computer generated report. Correlate clinically.'}
             </Text>
           </Box>
-        </Box>
+        </>
+      ),
+      contact: (
+        <>
+          {(hospitalAddress || hospitalContact || hospitalEmail || hospitalWebsite) && (
+            <Flex justify="center" gap="14px" wrap="wrap" mt="6px" py="4px" borderTop={`3px solid ${primaryColor}`} fontSize="9.5px">
+              {hospitalContact && <Text>Ph: {hospitalContact}</Text>}
+              {hospitalEmail && <Text>{hospitalEmail}</Text>}
+              {hospitalWebsite && <Text>{hospitalWebsite}</Text>}
+              {hospitalAddress && <Text>{hospitalAddress}</Text>}
+            </Flex>
+          )}
+        </>
+      ),
+    };
+    const shown = layout.order.filter((id) => !layout.hidden.includes(id) && blocks[id]);
+    // signature and contact strip left at the end stay at the foot of the page
+    let foot = shown.length;
+    while (foot > 0 && ['signature', 'contact'].includes(shown[foot - 1])) foot -= 1;
+
+    return (
+      <Flex direction="column" minH="100%" flex="1">
+        {shown.map((id, i) => (
+          <Box key={id} mt={i === foot ? 'auto' : 0} data-block={id}>{blocks[id]}</Box>
+        ))}
       </Flex>
     );
   };

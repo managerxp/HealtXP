@@ -407,7 +407,8 @@ const LabVerifiedInterpretationsPage = () => {
           data={{
             report_id: String(selectedInterpretation.interpretation_id),
             order_id: `ORD-${selectedInterpretation.test_order_id}`,
-            sample_id: `SMP-${selectedInterpretation.result_id}`,
+            sample_id: selectedInterpretation.sample_label || '',
+            report_url: `${window.location.origin}/patient-login?h=${user?.hospital_id}`,
             reported_time: formatDate(selectedInterpretation.verification_date),
             test_name: selectedInterpretation.test_name,
             patient: {

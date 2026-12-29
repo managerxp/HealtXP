@@ -489,6 +489,9 @@ export const getAllLabTestResults = async (req, res) => {
         p.gender,
         p.blood_group,
         ml.test_name,
+        p.umr_no as patient_umr_no,
+        (SELECT s.lable_id FROM lab_test_sample_collection s WHERE s.test_order_id = ltr.test_order_id AND s.hospital_id = ltr.hospital_id AND s.lable_id IS NOT NULL ORDER BY s.collection_id DESC LIMIT 1) AS sample_label,
+        (SELECT s.collection_date FROM lab_test_sample_collection s WHERE s.test_order_id = ltr.test_order_id AND s.hospital_id = ltr.hospital_id AND s.lable_id IS NOT NULL ORDER BY s.collection_id DESC LIMIT 1) AS collected_at,
         e.first_name as entered_by_first_name,
         e.last_name as entered_by_last_name
       FROM lab_test_result_entry ltr
