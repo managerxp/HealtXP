@@ -7,7 +7,7 @@
 import { api } from "./api";
 
 const KEY = "healthxp.printer";
-const DEFAULTS = { printMode: "browser", agentUrl: "http://127.0.0.1:9101", agentToken: "", receiptTarget: "", paper: 80, openDrawer: false, autoPrint: true };
+const DEFAULTS = { printMode: "browser", agentUrl: "http://127.0.0.1:9101", agentToken: "", receiptTarget: "", paper: 80, openDrawer: false, autoPrint: false };
 
 export const getPrinterPrefs = () => {
   try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { return { ...DEFAULTS }; }

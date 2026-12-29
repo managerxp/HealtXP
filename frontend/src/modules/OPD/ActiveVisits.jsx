@@ -1,3 +1,4 @@
+import PatientRecord from "../../components/PatientRecord";
 import VisitWorkspace from "./VisitWorkspace";
 import React, { useState, useEffect } from 'react';
 import {
@@ -856,6 +857,7 @@ const ActiveVisitsPage = () => {
                                     <Box>
                                       <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">{visit.patient_name}</Text>
                                       <Text fontSize="13px" color="var(--hx-placeholder)">UMR: {visit.umr_no}, {visit.age}y, {visit.gender}</Text>
+                                      <PatientRecord patientId={visit.patient_id} size="xs" />
                                     </Box>
                                   </HStack>
                                 </Td>

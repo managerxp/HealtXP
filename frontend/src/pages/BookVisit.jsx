@@ -1,4 +1,5 @@
 // Front desk booking on one screen: pick a doctor, a day and a time, then the patient.
+import PatientRecord from "../components/PatientRecord";
 import { useCallback, useEffect, useState } from "react";
 import { api } from "../utils/api";
 import { useAuth } from "../context/AuthContext";
@@ -117,7 +118,7 @@ export default function BookVisit() {
           <h2>Visit details</h2>
           <label htmlFor="bv-patient">Patient</label>
           {patient ? (
-            <div className="bv-picked"><span><strong>{nameOf(patient)}</strong><br />{patient.phone_number} {patient.umr_no}</span><button type="button" onClick={() => setPatient(null)}>Change</button></div>
+            <div className="bv-picked"><span><strong>{nameOf(patient)}</strong><br />{patient.phone_number} {patient.umr_no}</span><PatientRecord patientId={patient.patient_id} /><button type="button" onClick={() => setPatient(null)}>Change</button></div>
           ) : (
             <>
               <input id="bv-patient" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Type name, mobile or UMR" autoComplete="off" />

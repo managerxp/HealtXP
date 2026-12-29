@@ -1,3 +1,4 @@
+import patientRecordRouter from "./routes/patientRecord.js";
 import { holdTransaction } from "./config/tenant.js";
 import express from "express";
 import { noDuplicateSave } from "./middleware/noDuplicateSave.js";
@@ -348,7 +349,8 @@ app.use("/api/portal", portalRoutes);
 app.use("/api/portal", portalTeleRouter);
 app.use("/api/portal", portalBooking);
 app.use("/api/public-clinic", publicClinic);
-app.use("/api/doctor-board", staffDoctorBoard);
+app.use("/api/doctor-board", staffDoctorBoard)
+app.use("/api/patient-record", patientRecordRouter);
 app.use("/api/public-plans", publicPlans);
 app.use("/api/video-visits", teleconsultRouter);
 app.use("/api/optical", opticalRouter);

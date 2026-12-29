@@ -1,3 +1,4 @@
+import { VoiceNote } from "../components/PatientRecord";
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -272,6 +273,9 @@ export default function PatientPortal() {
                   <p key={i} style={{ margin: "10px 0 0", fontSize: 14 }}><strong>{m.drug_name}</strong> {m.dosage}<br />{[m.frequency, m.duration && `${m.duration} days`, m.food_timing].filter(Boolean).join(" · ")}</p>
                 ))}
                 {p.instructions ? <p style={{ margin: "10px 0 0", fontSize: 14 }}><strong>Advice</strong><br />{p.instructions}</p> : null}
+                {p.investigations?.length ? <p style={{ margin: "10px 0 0", fontSize: 14 }}><strong>Tests</strong><br />{p.investigations.map((t) => t.order_name).join(", ")}</p> : null}
+                {p.follow_up_date ? <p style={{ margin: "10px 0 0", fontSize: 14 }}><strong>Come back on</strong> {day(p.follow_up_date)}</p> : null}
+                {p.has_voice ? <VoiceNote load={() => http(`/portal/prescriptions/${p.prescription_id}/voice`, { responseType: "blob" })} /> : null}
                 {(() => { const r = refillOf(p.prescription_id); return r?.status === "pending" ? <p style={{ margin: "10px 0 0", fontSize: 14 }}>Refill requested, waiting for your doctor.</p> : <><button type="button" className="pp-btn" style={{ marginTop: 10 }} onClick={() => askRefill(p.prescription_id)}>Request refill</button>{r?.status === "declined" ? <p style={{ margin: "6px 0 0", fontSize: 13 }}>Last request declined: {r.reason}</p> : null}</>; })()}
               </li>
             ))}

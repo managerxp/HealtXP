@@ -1,3 +1,4 @@
+import PatientRecord from "../../components/PatientRecord";
 import VisitWorkspace from "../OPD/VisitWorkspace";
 import React, { useEffect, useMemo, useState } from "react";
 import {
@@ -449,6 +450,7 @@ const CheckInModal = ({
                   {selectedPatient.gender ? ` · ${selectedPatient.gender}` : ""}
                   {selectedPatient.blood_group ? ` · Blood ${selectedPatient.blood_group}` : ""}
                 </Text>
+                <PatientRecord patientId={selectedPatient.patient_id} mt="6px" />
               </Box>
             </Flex>
 

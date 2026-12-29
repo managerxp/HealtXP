@@ -1,3 +1,4 @@
+import PatientRecord from "../../components/PatientRecord";
 import { Link } from 'react-router-dom';
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -699,7 +700,7 @@ const SampleCollectionPage = () => {
                                 </Td>
                                 <Td>
                                   <Text fontSize="13px" color="var(--hx-ink)">{test.patient_name}</Text>
-                                  <Text fontSize="13px" color="var(--hx-placeholder)">ID: {test.patient_id}</Text>
+                                  <PatientRecord patientId={test.patient_id} size="xs" />
                                 </Td>
                                 <Td fontSize="13px" color="var(--hx-ink-2)">{test.patient_umr || '—'}</Td>
                                 <Td>

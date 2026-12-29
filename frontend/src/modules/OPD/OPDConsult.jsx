@@ -1,3 +1,4 @@
+import PatientRecord, { VoiceRecorder } from "../../components/PatientRecord";
 import React, { useState, useEffect } from "react";
 import { recordedVitals } from "./vitalsFields";
 import { useParams, useNavigate } from "react-router-dom";
@@ -67,6 +68,7 @@ const OPDStartExaminationPage = () => {
 
   const [savedPrescription, setSavedPrescription] = useState(null);
   const [showConsultationSlip, setShowConsultationSlip] = useState(false);
+  const [voice, setVoice] = useState(null); // spoken advice, sent with the prescription
   useEffect(() => { if (showConsultationSlip) api.get(`/consultation/${visit_id}/summary`).then((r) => setSlipSections(r.data.sections || [])).catch(() => setSlipSections([])); }, [showConsultationSlip, visit_id]);
 
   // ICD-11 states
@@ -419,8 +421,8 @@ const OPDStartExaminationPage = () => {
     toast({ title: "Success", description: "Doctor note deleted successfully", status: "success", duration: 2000, isClosable: true });
   };
 
-  // Unified Save & Print Function
-  const handleSaveAllAndPrint = async () => {
+  // Saves everything. Printing is only on request.
+  const handleSaveAll = async () => {
     // a medicine needs how often and for how many days, so the pharmacy and the printout never guess
     const incomplete = prescriptionData.medicine.find(m => m.drug_name?.trim() && (!m.frequency || !Number(m.duration)));
     if (incomplete) {
@@ -458,7 +460,7 @@ const OPDStartExaminationPage = () => {
     const validMedicines = prescriptionData.medicine.filter(m => m.drug_name && m.drug_name.trim());
     const validInvestigations = (prescriptionData.investigations || []).filter(i => i.order_name && i.order_name.trim());
 
-    if (validMedicines.length > 0 || validInvestigations.length > 0 || prescriptionData.examinations?.trim()) {
+    if (validMedicines.length > 0 || validInvestigations.length > 0 || prescriptionData.examinations?.trim() || voice) {
       try {
         const rxPayload = {
           hospital_id: hospitalId,
@@ -481,6 +483,13 @@ const OPDStartExaminationPage = () => {
         const rxData = await rxRes.json();
         if (!rxRes.ok || !rxData.success) throw new Error(rxData.message || "Failed to save prescription");
         setSavedPrescription(rxData.data);
+        if (voice) {
+          const form = new FormData();
+          form.set("audio", voice, "note");
+          const sent = await fetch(`${BaseUrl}/patient-record/voice/${rxData.data.prescription_id}`, { method: "POST", headers: { Authorization: `Bearer ${token}` }, body: form });
+          if (sent.ok) setVoice(null);
+          else toast({ title: "Voice note not sent", description: "The prescription is saved. Press Save again to resend the note.", status: "warning", duration: 7000, isClosable: true });
+        }
         if (rxData.not_sent_to_lab?.length) toast({ title: "Not sent to the lab", description: `${rxData.not_sent_to_lab.join(", ")}: not in your lab test list. It is on the prescription only. Tell the lab, or ask your admin to add the test.`, status: "warning", duration: null, isClosable: true });
       } catch (err) {
         console.error(err);
@@ -494,7 +503,6 @@ const OPDStartExaminationPage = () => {
       setNewDoctorNote("");
       setEditingNoteIndex(null);
       await fetchVisitDetails();
-      setShowConsultationSlip(true); // Open Print Modal
     }
 
     setIsSubmitting(false);
@@ -632,7 +640,9 @@ const OPDStartExaminationPage = () => {
             </VStack>
           </HStack>
           <HStack spacing="10px">
-            <Button bg="#111111" color="white" size="sm" h="38px" px="20px" borderRadius="full" fontSize="13px" fontWeight="600" _hover={{ bg: "#262629" }} onClick={handleSaveAllAndPrint} isLoading={isSubmitting} loadingText="Saving..." leftIcon={<CheckCircleIcon />}>Save & Print</Button>
+            <Button bg="#111111" color="white" size="sm" h="38px" px="20px" borderRadius="full" fontSize="13px" fontWeight="600" _hover={{ bg: "#262629" }} onClick={handleSaveAll} isLoading={isSubmitting} loadingText="Saving..." leftIcon={<CheckCircleIcon />}>Save</Button>
+            <PatientRecord patientId={visitData.patient_id} h="38px" />
+            {savedPrescription && <Button size="sm" variant="ghost" h="38px" onClick={() => setShowConsultationSlip(true)}>Print</Button>}
           </HStack>
         </Flex>
       </Box>
@@ -1346,6 +1356,12 @@ const OPDStartExaminationPage = () => {
                   )}
                 </VStack>
               </Box>
+            </Box>
+
+            {/* Voice note for the patient */}
+            <Box bg="white" border="1px solid #E5E5E5" borderRadius="lg" p="12px" flexShrink={0}>
+              <Text fontSize="13px" fontWeight="600" color="#161616" mb="8px">Voice note for the patient</Text>
+              <VoiceRecorder value={voice} onChange={setVoice} />
             </Box>
 
             {/* Doctor Notes */}

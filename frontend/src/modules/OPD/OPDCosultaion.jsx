@@ -1,3 +1,4 @@
+import PatientRecord from "../../components/PatientRecord";
 import "../OPD/outpatient.css";
 import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -461,6 +462,7 @@ const VisitCard = ({ item, index }) => {
             flexShrink="0"
           />
 
+          <Box order={1}><PatientRecord patientId={item.patient_id} size="xs" /></Box>
           <Box flex="1" minW={0}>
             <Flex align="center" gap="8px" mb="4px" flexWrap="wrap">
               <Text fontSize="14px" fontWeight="600" color="var(--hx-ink)" noOfLines={1}>

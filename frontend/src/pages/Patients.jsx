@@ -1,3 +1,4 @@
+import PatientRecord from "../components/PatientRecord";
 import { API_ORIGIN } from '../utils/apiOrigin';
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
@@ -436,6 +437,7 @@ export default function Patients() {
                         {dateOf(p.created_at || p.CreatedAt)}
                       </td>
                       <td onClick={(e) => e.stopPropagation()}>
+                        <PatientRecord patientId={p.patient_id} mr={2} />
                         <Menu placement="bottom-end" isLazy>
                           <MenuButton
                             className="pt-more"

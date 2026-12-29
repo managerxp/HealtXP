@@ -66,7 +66,7 @@ const STATEMENTS = [
   // chosen at sign-up: a clinic gets the short menu, a hospital the full one
   ...columns('hospital_info', ["facility_type VARCHAR(10) NOT NULL DEFAULT 'hospital'", "registration_fee NUMERIC(10,2) NOT NULL DEFAULT 0", "google_review_url VARCHAR(500)"]),
   // the date the doctor asks the patient to come back (WhatsApp reminder the day before)
-  ...columns('prescriptions', ['follow_up_date DATE']),
+  ...columns('prescriptions', ['follow_up_date DATE', 'voice_url TEXT']),
   // a branch points at the clinic it was added from
   ...columns('hospital_info', ['parent_hospital_id INTEGER REFERENCES hospital_info(hospital_id) ON DELETE SET NULL']),
   // a clinic's own WhatsApp number; the token is stored encrypted (services/clinicWhatsapp.js)

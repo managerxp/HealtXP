@@ -1,3 +1,4 @@
+import PatientRecord from "../components/PatientRecord";
 import { API_ORIGIN } from '../utils/apiOrigin';
 import React, { useState, useEffect } from "react";
 import {
@@ -401,6 +402,7 @@ const PrescriptionManagement = () => {
                           <Text fontSize="13px" color="var(--hx-muted)" lineHeight="1.3">
                             UMR {p.umr_no || "N/A"}
                           </Text>
+                          <PatientRecord patientId={p.patient_id} size="xs" />
                           {p.allergies && (
                             <Flex bg="#fef2f2" borderRadius="4px" px="4px" py="1px" align="center" gap="3px" mt="2px">
                               <Box w="3px" h="3px" borderRadius="50%" bg="#ef4444" />

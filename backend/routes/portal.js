@@ -1,4 +1,5 @@
 // What a signed-in patient can see about themselves. The patient comes from the token, never from the URL.
+import { sendVoice } from "./patientRecord.js";
 import express from "express";
 import fs from "node:fs";
 import path from "node:path";
@@ -68,7 +69,8 @@ router.get("/appointments", safe(async (req, res) => {
 // the patient's own prescriptions from clinic visits: the medicines and the doctor's advice. No staff ids.
 router.get("/prescriptions", safe(async (req, res) => {
   const { rows } = await pool.query(
-    `SELECT rx.prescription_id, rx.prescription_date, rx.medicine, rx.instructions, TRIM(CONCAT_WS(' ', e.first_name, e.last_name)) AS doctor
+    `SELECT rx.prescription_id, rx.prescription_date, rx.medicine, rx.instructions, rx.investigations, rx.follow_up_date, (rx.voice_url IS NOT NULL) AS has_voice,
+            TRIM(CONCAT_WS(' ', e.first_name, e.last_name)) AS doctor
        FROM prescriptions rx
        JOIN opd_visits v ON v.visit_id = rx.visit_id
        LEFT JOIN employees e ON e.employee_id = rx.prescribed_by
@@ -77,6 +79,14 @@ router.get("/prescriptions", safe(async (req, res) => {
     [me(req), req.user.hospital_id],
   );
   res.json({ success: true, prescriptions: rows });
+}));
+
+router.get("/prescriptions/:id/voice", safe(async (req, res) => {
+  const { rows } = await pool.query(
+    "SELECT rx.voice_url FROM prescriptions rx JOIN opd_visits v ON v.visit_id = rx.visit_id WHERE rx.prescription_id = $1 AND v.patient_id = $2 AND rx.hospital_id = $3",
+    [req.params.id, me(req), req.user.hospital_id],
+  );
+  sendVoice(res, rows[0]?.voice_url);
 }));
 
 // the patient's own readings (blood pressure, pulse and so on) from clinic visits and hospital stays. No staff names or notes.
