@@ -54,7 +54,7 @@ const BRANCHES = [[1, 9999, 27999], [2, 18999, 52999], [3, 26999, 74999]];
 
 // US-dollar prices for outside India, the same as docs/brochure/brochure-international.html. No online payment for these: they contact us.
 const WORLD_PLANS = [
-  { name: "Clinic", who: "For small clinics up to 5 doctors", month: 99, year: 948, setup: "$299", list: ["OPD management", "Pharmacy management", "Appointment scheduling", "Patient portal", "WhatsApp reminders", "Basic reporting", "Email support"] },
+  { name: "Clinic", who: "For small clinics up to 5 doctors", month: 99, year: 948, setup: "$299", list: ["OPD management", "Pharmacy management", "Appointment scheduling", "Patient portal", "WhatsApp reminders (not in the US)", "Basic reporting", "Email support"] },
   { name: "Hospital", who: "For hospitals up to 40 doctors", month: 499, year: 4788, setup: "$1,500", main: true, list: ["Everything in Clinic", "IPD management", "Laboratory module", "Radiology module", "Insurance claims", "HR and payroll", "Asset management", "Advanced analytics", "Priority support"] },
 ];
 const dollars = (n) => `$${n.toLocaleString("en-US")}`;
@@ -85,7 +85,7 @@ function WorldPrices({ yearly }) {
         </article>
       </div>
       <div className="lp-addons">
-        <header><h3>Add-ons</h3><p>Prices exclude local taxes. Ask us about the currency, tax and data protection rules for your country before you sign up.</p></header>
+        <header><h3>Add-ons</h3><p><strong>In the United States? Please contact us before signing up.</strong> WhatsApp messaging is not offered there.</p><p>Prices exclude local taxes. Ask us about the currency, tax and data protection rules for your country before you sign up.</p></header>
         <article>
           <h4><Stethoscope size={18} aria-hidden="true" />Extra doctors</h4>
           <p>Above what your plan includes.</p>
@@ -98,7 +98,7 @@ function WorldPrices({ yearly }) {
         </article>
         <article className="lp-branches">
           <h4><MessageCircle size={18} aria-hidden="true" />WhatsApp messages</h4>
-          <p>Priced by country. Ask us for the price in yours.</p>
+          <p>Priced by country. Ask us for the price in yours. Not offered in the United States.</p>
           <a className="hxp-lp-btn hxp-lp-btn--secondary" href={CONTACT}>Ask us</a>
         </article>
       </div>
