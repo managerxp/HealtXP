@@ -34,6 +34,7 @@ const PLATFORM = [
 const ADMIN_ONLY = [
   [['POST', 'PUT', 'PATCH', 'DELETE'], /^\/(employees|roles|departments|designations|tab-access|tab-master)(\/|$)/],
   [['PUT', 'PATCH'], /^\/hospital-info(\/|$)/],
+  [['POST', 'PUT', 'PATCH', 'DELETE'], /^\/dashboard-access(\/|$)/], // or staff could give themselves cards
   [['PUT'], /^\/portal-link(\/|$)/],
   [['POST'], /^\/online-pay\/refund(\/|$)/], // giving money back
   [['PUT'], /^\/online-pay\/settings(\/|$)/], // where patients' money goes

@@ -10,29 +10,17 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
-  DollarSign,
-  FileText,
   PenLine,
   Plus,
   RefreshCw,
   Stethoscope,
-  Tag,
-  TrendingUp,
   Users,
 } from "lucide-react";
 import { Flex, Progress, Spinner, Text, VStack, useToast } from "@chakra-ui/react";
 import {
-  Area,
-  AreaChart,
   Bar,
   BarChart,
   CartesianGrid,
-  Cell,
-  Legend,
-  Line,
-  LineChart,
-  Pie,
-  PieChart,
   ResponsiveContainer,
   Tooltip as RechartsTooltip,
   XAxis,
@@ -41,7 +29,6 @@ import {
 import { useAuth } from "../context/AuthContext";
 import {
   FeatureCard,
-  FilterPills,
   MetricCard,
   PageHeader,
   RightContextPanel,
@@ -133,8 +120,6 @@ const ComprehensiveDashboard = () => {
   const [dashboardAccess, setDashboardAccess] = useState([]);
   const [refresh, setRefresh] = useState(0);
 
-  const [timeframe, setTimeframe] = useState("weekly");
-  const [statTab, setStatTab] = useState("all");
   const [calendarAnchor, setCalendarAnchor] = useState(() => new Date());
   const [selectedDay, setSelectedDay] = useState(() => new Date());
 
@@ -155,7 +140,7 @@ const ComprehensiveDashboard = () => {
               )
             : Promise.resolve({ data: { success: false } }),
           !isAdmin
-            ? axios.get(`${BaseUrl}/dashboard-access?hospital_id=${hospitalId}`)
+            ? axios.get(`${BaseUrl}/dashboard-access?hospital_id=${hospitalId}&limit=1000`)
             : Promise.resolve({ data: { success: false } }),
         ];
 
@@ -190,7 +175,7 @@ const ComprehensiveDashboard = () => {
           setMyClinicData(getDefaultMyClinicData());
         }
         if (!isAdmin && accessRes.status === "fulfilled" && accessRes.value.data?.success) {
-          setDashboardAccess(accessRes.value.data.data || []);
+          setDashboardAccess((accessRes.value.data.data || []).filter((a) => String(a.role).toLowerCase() === String(user?.role).toLowerCase()));
         }
       } catch (error) {
         toast({
@@ -206,80 +191,12 @@ const ComprehensiveDashboard = () => {
     };
 
     fetchAllData();
-  }, [hospitalId, employeeId, isAdmin, toast, refresh]);
+  }, [hospitalId, employeeId, isAdmin, toast, refresh, user?.role]);
 
   const hasAccess = (dashboardName) => {
     if (isAdmin) return true;
     return dashboardAccess.some((item) => item.dashboard_name === dashboardName && item.is_valid);
   };
-
-  const formatCurrency = (amount) =>
-    new Intl.NumberFormat("en-IN", {
-      style: "currency",
-      currency: "INR",
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
-    }).format(amount || 0);
-
-  const formatDate = (dateString) => {
-    if (!dateString) return "";
-    return new Date(dateString).toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
-  };
-
-  const sortedBillingTrend = useMemo(
-    () =>
-      billingData?.daily_summary
-        ? [...billingData.daily_summary].sort((a, b) => new Date(a.date) - new Date(b.date))
-        : [],
-    [billingData]
-  );
-
-  const sortedPatientTrend = useMemo(
-    () =>
-      patientData?.trends?.daily_visits
-        ? [...patientData.trends.daily_visits].sort(
-            (a, b) => new Date(a.visit_date) - new Date(b.visit_date)
-          )
-        : [],
-    [patientData]
-  );
-
-  const slicedPatientTrend = useMemo(() => {
-    if (timeframe === "weekly") return sortedPatientTrend.slice(-7);
-    if (timeframe === "monthly") return sortedPatientTrend.slice(-30);
-    return sortedPatientTrend;
-  }, [sortedPatientTrend, timeframe]);
-
-  const combinedStatisticsData = useMemo(() => {
-    const billingMap = new Map(
-      sortedBillingTrend.map((b) => [
-        String(b.date || "").slice(0, 10),
-        Number(b.total_amount || 0),
-      ])
-    );
-    return slicedPatientTrend.map((row) => {
-      const key = String(row.visit_date || "").slice(0, 10);
-      return {
-        date: row.visit_date,
-        visits: Number(row.total_visits || 0),
-        new_visits: Number(row.new_visits ?? row.total_visits ?? 0),
-        billed_k: Math.round((billingMap.get(key) || 0) / 1000),
-      };
-    });
-  }, [slicedPatientTrend, sortedBillingTrend]);
-
-  const genderData =
-    patientData?.patient_demographics?.gender_distribution?.map((g) => ({
-      name: g.gender,
-      value: parseInt(g.count, 10),
-    })) || [];
-
-  const ageData =
-    patientData?.patient_demographics?.age_distribution?.map((a) => ({
-      name: a.age_group,
-      count: parseInt(a.count, 10),
-      percentage: parseFloat(a.percentage),
-    })) || [];
 
   const empDeptData =
     employeeData?.distribution?.by_department?.map((d) => ({
@@ -292,13 +209,6 @@ const ComprehensiveDashboard = () => {
       name: v.visit_frequency,
       count: parseInt(v.patient_count, 10),
     })) || [];
-
-  const paymentModeData = billingData?.payment_modes
-    ? Object.entries(billingData.payment_modes).map(([key, val]) => ({
-        name: key.charAt(0).toUpperCase() + key.slice(1),
-        value: val.count,
-      }))
-    : [];
 
   const discountData = billingData?.discount_stats?.filter((d) => d.usage_count > 0) || [];
 
@@ -382,6 +292,7 @@ const ComprehensiveDashboard = () => {
     return apptItems.slice(0, 5);
   }, [appointmentsList, todayVisitsList, selectedDayKey]);
 
+  const showToday = isAdmin || hasAccess("card:set"); // the cards themselves are chosen in Dashboard Access
   const showMyClinic = !isAdmin && hasAccess("my_clinic_today");
   const showPatientAnalytics = hasAccess("patient_analytics");
   const showWorkforceAnalytics = hasAccess("workforce_analytics");
@@ -415,7 +326,7 @@ const ComprehensiveDashboard = () => {
   }
 
   return (
-    <div className="hxp-split-layout">
+    <div className="hxp-split-layout" style={showToday ? { gridTemplateColumns: "minmax(0, 1fr)" } : undefined}>
       {/* LEFT MAIN WORKSPACE */}
       <div className="hxp-split-main">
         <PageHeader
@@ -424,6 +335,8 @@ const ComprehensiveDashboard = () => {
           subtitle={`${user?.hospital_name || "HealthXP Clinical Workspace"} · ${new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })}`}
           actions={
             <>
+              {showToday && <Link to="/add-patient/basic" className="hxp-pill-btn">Register patient</Link>}
+              {showToday && <Link to="/appointments" className="hxp-pill-btn">Book appointment</Link>}
               <button
                 type="button"
                 className="hxp-circle-btn is-white"
@@ -437,10 +350,10 @@ const ComprehensiveDashboard = () => {
           }
         />
 
-        {/* the same live numbers and graphs a clinic sees; admins only, because they include money */}
-        {isAdmin && <Today />}
+        {/* the same live numbers and graphs a clinic sees, card by card as the admin allows */}
+        {showToday && <Today />}
 
-        {/* TOP HERO ROW: Primary KPI + Pastel Green Card + Lavender Card */}
+        {!showToday && (
         <section
           style={{
             display: "grid",
@@ -541,6 +454,7 @@ const ComprehensiveDashboard = () => {
             to="/patients"
           />
         </section>
+        )}
 
         {/* SECONDARY SUMMARY STRIP FOR ADMIN */}
         {isAdmin && (
@@ -555,7 +469,7 @@ const ComprehensiveDashboard = () => {
               icon={Users}
               label="Registered patients"
               value={patientData?.summary?.total_patients ?? "—"}
-              detail={`${patientData?.summary?.patients_registered_today ?? 0} registered today`}
+              detail="in all"
               onClick={() => navigate("/patients")}
             />
             <MetricCard
@@ -565,172 +479,7 @@ const ComprehensiveDashboard = () => {
               detail={`${employeeData?.summary?.total_employees ?? 0} total employees`}
               onClick={() => navigate("/employees")}
             />
-            <MetricCard
-              icon={DollarSign}
-              label="Outstanding balance"
-              value={billingData ? formatCurrency(billingData.summary?.total_unpaid_amount) : "—"}
-              detail={`${billingData?.summary?.unpaid_invoices ?? 0} unpaid invoices`}
-              onClick={() => navigate("/billing")}
-            />
           </section>
-        )}
-
-        {/* PRIMARY PATIENT STATISTICS PANEL (matching bottom white chart card in reference) */}
-        {(showPatientAnalytics || showMyClinic || isAdmin) && (
-          <SurfacePanel
-            title="Patient statistics"
-            right={
-              <Flex gap="8px" wrap="wrap">
-              <FilterPills
-                subtle
-                value={timeframe}
-                onChange={setTimeframe}
-                options={[
-                  { value: "weekly", label: "Weekly" },
-                  { value: "monthly", label: "Monthly" },
-                  { value: "all", label: "All time" },
-                ]}
-              />
-              <FilterPills
-                subtle
-                value={statTab}
-                onChange={setStatTab}
-                options={[
-                  { value: "all", label: "All" },
-                  { value: "new", label: "New" },
-                  { value: "billing", label: "Billing" },
-                ]}
-              />
-              </Flex>
-            }
-          >
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "minmax(180px, 230px) minmax(0, 1fr)",
-                gap: "24px",
-                alignItems: "center",
-              }}
-            >
-              <div style={{ display: "grid", gap: "22px" }}>
-                <div>
-                  <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
-                    <strong style={{ fontSize: "30px", fontWeight: 700, color: "#161616" }}>
-                      {patientData?.summary?.patients_registered_today ?? 0}
-                    </strong>
-                    <span
-                      style={{
-                        fontSize: "12px",
-                        fontWeight: 600,
-                        padding: "3px 9px",
-                        borderRadius: "999px",
-                        background: "#F7F7F9",
-                        color: "#5C5C66",
-                      }}
-                    >
-                      {patientData?.summary?.new_visits_today ?? 0} new visits
-                    </span>
-                  </div>
-                  <div style={{ fontSize: "12.5px", color: "#6B6B75", marginTop: "3px" }}>
-                    New patients today
-                  </div>
-                </div>
-
-                <div>
-                  <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                    <strong style={{ fontSize: "30px", fontWeight: 700, color: "#161616" }}>
-                      {billingData?.summary?.paid_invoices ??
-                        billingData?.summary?.total_invoices ??
-                        employeeData?.summary?.active_employees ??
-                        0}
-                    </strong>
-                    {/* Mini bar accent matching reference */}
-                    <div style={{ display: "flex", alignItems: "flex-end", gap: "3px", height: "20px" }}>
-                      {[10, 16, 12, 20, 14, 18].map((h, i) => (
-                        <span
-                          key={i}
-                          style={{
-                            width: "3px",
-                            height: `${h}px`,
-                            borderRadius: "999px",
-                            background: i % 2 === 0 ? "#111111" : "#A6E89B",
-                          }}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                  <div style={{ fontSize: "12.5px", color: "#6B6B75", marginTop: "3px" }}>
-                    {billingData ? "Invoices processed" : "Active staff"}
-                  </div>
-                </div>
-              </div>
-
-              <div style={{ height: "220px", minWidth: 0 }}>
-                {combinedStatisticsData.length > 0 ? (
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart
-                      data={combinedStatisticsData}
-                      margin={{ top: 10, right: 12, left: -20, bottom: 0 }}
-                    >
-                      <CartesianGrid strokeDasharray="3 3" stroke="#F0F0F3" vertical={false} />
-                      <XAxis
-                        dataKey="date"
-                        tick={{ fontSize: 11, fill: "#6B6B75" }}
-                        tickFormatter={formatDate}
-                        axisLine={false}
-                        tickLine={false}
-                      />
-                      <YAxis
-                        tick={{ fontSize: 11, fill: "#6B6B75" }}
-                        allowDecimals={false}
-                        axisLine={false}
-                        tickLine={false}
-                      />
-                      <RechartsTooltip
-                        content={<DarkChartTooltip labelFormatter={formatDate} />}
-                      />
-                      {statTab !== "billing" && (
-                        <Line
-                          type="monotone"
-                          dataKey={statTab === "new" ? "new_visits" : "visits"}
-                          name="Visits"
-                          stroke="#111111"
-                          strokeWidth={2.4}
-                          dot={false}
-                          activeDot={{ r: 5, fill: "#111111" }}
-                        />
-                      )}
-                      {statTab !== "new" && (
-                        <Line
-                          type="monotone"
-                          dataKey={statTab === "billing" ? "billed_k" : "new_visits"}
-                          name={statTab === "billing" ? "Billed (₹k)" : "New"}
-                          stroke="#A39AF5"
-                          strokeWidth={2.4}
-                          dot={false}
-                          activeDot={{ r: 5, fill: "#A39AF5" }}
-                        />
-                      )}
-                    </LineChart>
-                  </ResponsiveContainer>
-                ) : (
-                  <div
-                    style={{
-                      height: "100%",
-                      display: "grid",
-                      placeItems: "center",
-                      color: "#6B6B75",
-                      fontSize: "13px",
-                      background: "#F7F7F9",
-                      borderRadius: "16px",
-                    }}
-                  >
-                    No trend records available for the selected range
-                  </div>
-                )}
-              </div>
-            </div>
-          </SurfacePanel>
         )}
 
         {/* MY CLINIC TODAY (Non-admin clinicians with access) */}
@@ -799,68 +548,6 @@ const ComprehensiveDashboard = () => {
               gap: "18px",
             }}
           >
-            <SurfacePanel title="Gender demographics">
-              <div style={{ height: "220px", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                {genderData.length > 0 ? (
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie
-                        data={genderData}
-                        dataKey="value"
-                        nameKey="name"
-                        cx="50%"
-                        cy="50%"
-                        outerRadius={72}
-                        innerRadius={46}
-                        paddingAngle={3}
-                      >
-                        {genderData.map((_, index) => (
-                          <Cell
-                            key={index}
-                            fill={index === 0 ? "#111111" : index === 1 ? "#A39AF5" : "#A6E89B"}
-                          />
-                        ))}
-                      </Pie>
-                      <RechartsTooltip content={<DarkChartTooltip />} />
-                      <Legend wrapperStyle={{ fontSize: "12px", color: "#5C5C66" }} />
-                    </PieChart>
-                  </ResponsiveContainer>
-                ) : (
-                  <Text fontSize="12.5px" color="#6B6B75">
-                    No demographic data available
-                  </Text>
-                )}
-              </div>
-            </SurfacePanel>
-
-            <SurfacePanel title="Age distribution">
-              <div style={{ display: "grid", gap: "14px" }}>
-                {ageData.length > 0 ? (
-                  ageData.map((age, index) => (
-                    <div key={index}>
-                      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "5px", fontSize: "12.5px" }}>
-                        <span style={{ color: "#5C5C66", fontWeight: 500 }}>{age.name}</span>
-                        <span style={{ color: "#161616", fontWeight: 700 }}>
-                          {age.count} <span style={{ color: "#6B6B75", fontWeight: 500 }}>({age.percentage}%)</span>
-                        </span>
-                      </div>
-                      <Progress aria-label={`Age group share: ${age.percentage}%`}
-                        value={age.percentage}
-                        size="sm"
-                        bg="#F1F1F1"
-                        sx={{ "& > div": { background: index % 2 === 0 ? "#111111" : "#A39AF5" } }}
-                        borderRadius="full"
-                      />
-                    </div>
-                  ))
-                ) : (
-                  <Text fontSize="12.5px" color="#6B6B75">
-                    No age distribution data available
-                  </Text>
-                )}
-              </div>
-            </SurfacePanel>
-
             <SurfacePanel title="Visit frequency">
               <div style={{ height: "220px" }}>
                 {visitFreqData.length > 0 ? (
@@ -948,148 +635,8 @@ const ComprehensiveDashboard = () => {
           </div>
         )}
 
-        {/* FINANCIAL & BILLING INSIGHTS */}
-        {showFinancialAnalytics && (
-          <SurfacePanel
-            title="Financial & billing insights"
-            subtitle="Live hospital revenue, collections, payment methods, and discount utilization"
-          >
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(175px, 1fr))",
-                gap: "12px",
-                marginBottom: "20px",
-              }}
-            >
-              <MetricCard
-                tone="green"
-                icon={FileText}
-                label="Total billed"
-                value={formatCurrency(billingData?.summary?.total_billed_amount)}
-                detail={`${billingData?.summary?.total_invoices ?? 0} invoices`}
-              />
-              <MetricCard
-                tone="lavender"
-                icon={TrendingUp}
-                label="Payments received"
-                value={formatCurrency(billingData?.summary?.total_payment_amount)}
-                detail={`${billingData?.summary?.total_payments ?? 0} transactions`}
-              />
-              <MetricCard
-                tone="cream"
-                icon={Clock}
-                label="Outstanding"
-                value={formatCurrency(billingData?.summary?.total_unpaid_amount)}
-                detail={`${billingData?.summary?.unpaid_invoices ?? 0} unpaid`}
-              />
-              <MetricCard
-                icon={DollarSign}
-                label="Avg invoice"
-                value={formatCurrency(billingData?.summary?.avg_invoice_amount)}
-                detail={`Collection ${billingData?.summary?.collection_efficiency?.toFixed(0) ?? 0}%`}
-              />
-            </div>
-
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-                gap: "18px",
-              }}
-            >
-              <div style={{ height: "240px" }}>
-                <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart
-                    data={sortedBillingTrend}
-                    margin={{ top: 5, right: 10, left: -10, bottom: 0 }}
-                  >
-                    <defs>
-                      <linearGradient id="hxpPaidGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#A6E89B" stopOpacity={0.5} />
-                        <stop offset="95%" stopColor="#A6E89B" stopOpacity={0} />
-                      </linearGradient>
-                      <linearGradient id="hxpBilledGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#A39AF5" stopOpacity={0.35} />
-                        <stop offset="95%" stopColor="#A39AF5" stopOpacity={0} />
-                      </linearGradient>
-                    </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#F0F0F3" vertical={false} />
-                    <XAxis
-                      dataKey="date"
-                      tick={{ fontSize: 11, fill: "#6B6B75" }}
-                      tickFormatter={formatDate}
-                      axisLine={false}
-                      tickLine={false}
-                    />
-                    <YAxis
-                      tick={{ fontSize: 11, fill: "#6B6B75" }}
-                      tickFormatter={(val) => `₹${val > 999 ? `${(val / 1000).toFixed(0)}k` : val}`}
-                      axisLine={false}
-                      tickLine={false}
-                    />
-                    <RechartsTooltip
-                      content={<DarkChartTooltip formatter={formatCurrency} labelFormatter={formatDate} />}
-                    />
-                    <Area
-                      type="monotone"
-                      dataKey="total_amount"
-                      name="Billed"
-                      stroke="#111111"
-                      strokeWidth={2.2}
-                      fill="url(#hxpBilledGrad)"
-                    />
-                    <Area
-                      type="monotone"
-                      dataKey="paid_amount"
-                      name="Collected"
-                      stroke="#A39AF5"
-                      strokeWidth={2.2}
-                      fill="url(#hxpPaidGrad)"
-                    />
-                  </AreaChart>
-                </ResponsiveContainer>
-              </div>
-
-              <div style={{ height: "240px", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                {paymentModeData.length > 0 ? (
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie
-                        data={paymentModeData}
-                        dataKey="value"
-                        nameKey="name"
-                        cx="50%"
-                        cy="50%"
-                        outerRadius={74}
-                        innerRadius={48}
-                        paddingAngle={3}
-                      >
-                        {paymentModeData.map((_, index) => (
-                          <Cell
-                            key={index}
-                            fill={HXP_CHART_COLORS[index % HXP_CHART_COLORS.length]}
-                          />
-                        ))}
-                      </Pie>
-                      <RechartsTooltip content={<DarkChartTooltip />} />
-                      <Legend wrapperStyle={{ fontSize: "12px", color: "#5C5C66" }} />
-                    </PieChart>
-                  </ResponsiveContainer>
-                ) : (
-                  <Text fontSize="12.5px" color="#6B6B75">
-                    No payment mode breakdown available
-                  </Text>
-                )}
-              </div>
-            </div>
-
-            {discountData.length > 0 && (
-              <div style={{ marginTop: "20px" }}>
-                <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "10px" }}>
-                  <Tag size={15} color="#4A3FD1" />
-                  <strong style={{ fontSize: "13.5px", color: "#161616" }}>Discount utilization</strong>
-                </div>
+        {showFinancialAnalytics && discountData.length > 0 && (
+          <SurfacePanel title="Discount utilization">
                 <div className="hxp-table-wrap">
                   <table className="hxp-table">
                     <thead>
@@ -1115,13 +662,12 @@ const ComprehensiveDashboard = () => {
                     </tbody>
                   </table>
                 </div>
-              </div>
-            )}
           </SurfacePanel>
         )}
       </div>
 
       {/* RIGHT CONTEXTUAL WHITE PANEL (Calendar + Schedule + Soft Cream Card) */}
+      {!showToday && (
       <RightContextPanel
         footer={
           <FeatureCard
@@ -1368,6 +914,7 @@ const ComprehensiveDashboard = () => {
           )}
         </div>
       </RightContextPanel>
+      )}
     </div>
   );
 };

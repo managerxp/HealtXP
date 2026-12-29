@@ -4,13 +4,14 @@ import {
   VStack, HStack, useToast, Spinner, Alert, AlertIcon, AlertTitle,
   AlertDescription, Modal, ModalOverlay, ModalContent, ModalHeader, ModalFooter,
   ModalBody, ModalCloseButton, useDisclosure, FormControl, FormLabel, Input,
-  Grid, GridItem, Tag, IconButton, Tooltip, SimpleGrid, Flex, Select 
+  Grid, GridItem, Tag, IconButton, Tooltip, Flex, Select 
 } from '@chakra-ui/react';
 import {
   FiPlus, FiTrash2, FiEdit2, FiCalendar, FiRefreshCw, FiSearch,
   FiUsers, FiBarChart2, FiDollarSign, FiHome, FiShield
 } from 'react-icons/fi';
 import { useAuth } from '../../context/AuthContext';
+import RoleCards from './RoleCards';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL;
 
@@ -28,8 +29,10 @@ const DashboardAccessManager = () => {
   const [validUntil, setValidUntil] = useState('');
   const [filterRole, setFilterRole] = useState('');
   const [filterDashboard, setFilterDashboard] = useState('');
-  const [summary, setSummary] = useState({});
   const [editingId, setEditingId] = useState(null);
+
+  // card ticks live in the box above, not in this table
+  const sectionRows = accessData.filter((r) => !r.dashboard_name.startsWith('card:'));
 
   // Dashboard options
   const dashboardOptions = [
@@ -83,14 +86,13 @@ const DashboardAccessManager = () => {
   const fetchAccessData = async () => {
     setLoading(true);
     try {
-      let url = `/dashboard-access?hospital_id=${hospitalId}`;
+      let url = `/dashboard-access?hospital_id=${hospitalId}&limit=1000`; // one row per role per card
       if (filterRole) url += `&role=${encodeURIComponent(filterRole)}`;
       if (filterDashboard) url += `&dashboard_name=${encodeURIComponent(filterDashboard)}`;
 
       const data = await apiCall(url);
       if (data.success) {
         setAccessData(data.data || []);
-        setSummary(data.summary || {});
       }
     } catch (error) {
       console.error('Error fetching dashboard access:', error);
@@ -295,25 +297,9 @@ const DashboardAccessManager = () => {
           </HStack>
         </Flex>
 
-        {/* Summary Cards */}
-        <SimpleGrid columns={{ base: 2, md: 4 }} spacing="12px" mb="16px">
-          <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #111111" borderRadius="8px" p="14px">
-            <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">Total Access</Text>
-            <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{summary.total_access || 0}</Text>
-          </Box>
-          <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #4A3FD1" borderRadius="8px" p="14px">
-            <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">Unique Roles</Text>
-            <Text fontSize="18px" fontWeight="700" color="#161616" mt="4px">{summary.unique_roles || 0}</Text>
-          </Box>
-          <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #166534" borderRadius="8px" p="14px">
-            <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">Never Expires</Text>
-            <Text fontSize="18px" fontWeight="700" color="#166534" mt="4px">{summary.never_expires || 0}</Text>
-          </Box>
-          <Box bg="white" border="1px solid #EFEFEF" borderTop="3px solid #B91C1C" borderRadius="8px" p="14px">
-            <Text fontSize="13px" color="var(--hx-muted)" fontWeight="600">Expired</Text>
-            <Text fontSize="18px" fontWeight="700" color="#B91C1C" mt="4px">{summary.expired || 0}</Text>
-          </Box>
-        </SimpleGrid>
+        <RoleCards roles={roles} rows={accessData} hospitalId={hospitalId} apiCall={apiCall} reload={fetchAccessData} />
+
+        <Heading fontSize="15px" mb="8px">Whole sections (with an end date if you want)</Heading>
 
         {/* Filters */}
         <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="16px" mb="16px">
@@ -347,7 +333,7 @@ const DashboardAccessManager = () => {
             <Flex justify="center" align="center" h="200px">
               <Spinner size="lg" color="#111111" />
             </Flex>
-          ) : accessData.length === 0 ? (
+          ) : sectionRows.length === 0 ? (
             <Flex justify="center" align="center" h="250px" flexDirection="column">
               <FiSearch size={24} color="#b0b8c4" />
               <Text fontSize="13px" color="#6B6B75" fontWeight="500" mt="8px">No dashboard access configured yet</Text>
@@ -369,7 +355,7 @@ const DashboardAccessManager = () => {
                   </Tr>
                 </Thead>
                 <Tbody>
-                  {accessData.map((item) => {
+                  {sectionRows.map((item) => {
                     const DashboardIcon = getDashboardIcon(item.dashboard_name);
                     return (
                       <Tr key={item.access_id} _hover={{ bg: "#F1F1F1" }} borderBottom="1px solid #f0f2f5">

@@ -27,11 +27,11 @@ const [INK, LAVENDER, GREEN] = COLORS;
 const clip = (t) => (String(t).length > 18 ? `${String(t).slice(0, 17)}…` : t); // long names are shown in full on hover
 const short = (n) => (n >= 1e5 ? `₹${(n / 1e5).toFixed(1)}L` : n >= 1e3 ? `₹${(n / 1e3).toFixed(1)}k` : `₹${Math.round(n)}`);
 const LINE = "1px solid var(--hxp-border-soft, #EFEFEF)";
-const BOX = { background: "var(--hx-surface, #fff)", boxShadow: "var(--hx-shadow)", borderRadius: "var(--hxp-radius-card, 24px)", minWidth: 0 };
-const Panel = ({ title, children, empty, wide, height = 180 }) => (
-  <div style={{ ...BOX, padding: "20px 22px", gridColumn: wide ? "1 / -1" : undefined }}>
+const BOX = { background: "var(--hx-surface, #fff)", boxShadow: "var(--hx-shadow)", borderRadius: 18, minWidth: 0 };
+const Panel = ({ title, children, empty, wide, height = 170 }) => (
+  <div style={{ ...BOX, padding: "14px 16px", gridColumn: wide ? "1 / -1" : undefined }}>
     <strong style={{ fontSize: 16 }}>{title}</strong>
-    {empty ? <p style={{ margin: "24px 0 8px", opacity: 0.55, fontSize: 13 }}>Nothing recorded in this period.</p> : <div style={{ height, marginTop: 10 }}>{children}</div>}
+    {empty ? <p style={{ margin: "10px 0 0", opacity: 0.55, fontSize: 13 }}>Nothing recorded in this period.</p> : <div style={{ height, marginTop: 8 }}>{children}</div>}
   </div>
 );
 const Bars = ({ data, money, color = INK }) => (
@@ -57,7 +57,7 @@ const Card = ({ icon: Icon, color, label, value, note, to, change }) => {
       {change != null && <span style={{ display: "block", fontSize: 11, fontWeight: 600, color: change > 0 ? "#15803d" : change < 0 ? "#b91c1c" : "inherit" }}>{change > 0 ? "▲" : change < 0 ? "▼" : ""} {Math.abs(change)}% vs before</span>}
     </span>
   </>;
-  const st = { ...BOX, display: "flex", gap: 12, alignItems: "flex-start", padding: "16px 18px", color: "inherit", textDecoration: "none" };
+  const st = { ...BOX, display: "flex", gap: 10, alignItems: "flex-start", padding: "12px 14px", color: "inherit", textDecoration: "none" };
   return to ? <Link to={to} style={st}>{inner}</Link> : <div style={st}>{inner}</div>;
 };
 // no percentage when there was nothing before: "up 100%" from zero would mislead
@@ -71,54 +71,56 @@ export function Today() {
   }, [range]);
   if (bad) return <p style={{ margin: "0 0 16px", color: "#B45309" }}>The numbers could not be loaded. Refresh the page to try again.</p>;
   if (!s) return <p style={{ margin: "0 0 16px", opacity: 0.6 }}>Loading the numbers…</p>;
+  const show = (k) => !s.cards || s.cards.includes(k); // no list = admin, everything
+  const report = ["income", "visits", "new_patients", "appointments_period", "income_per_visit", "income_by_day", "income_by_service", "paid_by", "by_doctor", "diagnoses", "by_age", "by_gender", "busy_hours", "appt_status"].some(show);
   const b = s.bi, t = b.totals, p = b.previous, day = (d) => d.slice(5);
-  const grid = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(160px, 100%), 1fr))", gap: 16 };
-  const two = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))", gap: 16, marginTop: 16 };
+  const grid = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(160px, 100%), 1fr))", gap: 10 };
+  const two = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))", gap: 10, marginTop: 10, alignItems: "start" };
   const h2 = { fontSize: 17, margin: 0 };
   const todo = [
-    ["Waiting for the nurse or doctor", s.waitingNurse + s.waitingDoctor, "/active-visits"],
-    ["Bills not paid", s.unpaidInvoices, "/billing", s.unpaidInvoices ? inr(s.unpaidAmount) : ""],
+    !show("waiting") && ["Waiting for the nurse or doctor", s.waitingNurse + s.waitingDoctor, "/active-visits"],
+    ["Bills not paid", s.unpaidInvoices, "/billing", s.unpaidAmount ? inr(s.unpaidAmount) : ""],
     ["Lab tests not finished", s.attention.lab_pending, "/sample-collection"],
     ["Medicines running low (10 or fewer)", s.attention.low_stock, "/pharmacy/stock"],
     ["Medicines expired or expiring in 30 days", s.attention.expiring, "/pharmacy/stock"],
-  ].filter((r) => r[1] > 0);
+  ].filter((r) => r && r[1] > 0);
   return (
     <div style={{ margin: "0 0 16px" }}>
       <div style={grid}>
-        <Card icon={Hourglass} color={GREEN} label="Waiting now" value={s.waitingNurse + s.waitingDoctor} note={`${s.waitingNurse} with nurse, ${s.waitingDoctor} for doctor`} to="/active-visits" />
-        <Card icon={Stethoscope} color={LAVENDER} label="Seen today" value={s.seenToday} note={`${s.visitsToday} visits in all`} to="/active-visits" />
-        <Card icon={CalendarPlus} color={LAVENDER} label="Appointments" value={s.appointmentsToday} note="booked for today" to="/appointments" />
-        <Card icon={UserPlus} color={GREEN} label="New patients" value={s.registeredToday} note="registered today" to="/patients" />
-        <Card icon={IndianRupee} color={INK} label="Collected" value={inr(s.collectedToday)} note={`${s.paymentsToday} payments`} to="/payment" />
+        {show("waiting") && <Card icon={Hourglass} color={GREEN} label="Waiting now" value={s.waitingNurse + s.waitingDoctor} note={`${s.waitingNurse} with nurse, ${s.waitingDoctor} for doctor`} to="/active-visits" />}
+        {show("seen") && <Card icon={Stethoscope} color={LAVENDER} label="Seen today" value={s.seenToday} note={`${s.visitsToday} visits in all`} to="/active-visits" />}
+        {show("appointments_today") && <Card icon={CalendarPlus} color={LAVENDER} label="Appointments" value={s.appointmentsToday} note="booked for today" to="/appointments" />}
+        {show("new_today") && <Card icon={UserPlus} color={GREEN} label="New patients" value={s.registeredToday} note="registered today" to="/patients" />}
+        {show("collected_today") && <Card icon={IndianRupee} color={INK} label="Collected" value={inr(s.collectedToday)} note={`${s.paymentsToday} payments`} to="/payment" />}
       </div>
       <div style={two}>
-        <div style={{ ...BOX, padding: "20px 22px" }}>
+        {show("today_list") && <div style={{ ...BOX, padding: "14px 16px" }}>
           <strong style={{ fontSize: 16 }}>Today's appointments</strong>
-          {!s.todayList.length && <p style={{ margin: "16px 0 4px", fontSize: 13, opacity: 0.6 }}>No appointments booked for today. <Link to="/appointments" style={{ textDecoration: "underline" }}>Book one</Link></p>}
+          {!s.todayList.length && <p style={{ margin: "8px 0 0", fontSize: 13, opacity: 0.6 }}>No appointments booked for today. <Link to="/appointments" style={{ textDecoration: "underline" }}>Book one</Link></p>}
           {s.todayList.map((a) => <div key={a.appointment_id} style={{ display: "flex", gap: 10, padding: "8px 0", borderBottom: LINE, fontSize: 13 }}><b style={{ width: 44, flexShrink: 0 }}>{a.time || "-"}</b><span style={{ flex: 1, minWidth: 0 }}>{a.patient}{a.doctor && <span style={{ opacity: 0.6 }}> with {a.doctor}</span>}</span><span style={{ opacity: 0.7, textTransform: "capitalize" }}>{a.status}</span></div>)}
-        </div>
-        <div style={{ ...BOX, padding: "20px 22px" }}>
+        </div>}
+        {show("attention") && <div style={{ ...BOX, padding: "14px 16px" }}>
           <strong style={{ fontSize: 16 }}>Needs attention</strong>
-          {!todo.length && <p style={{ margin: "16px 0 4px", fontSize: 13, opacity: 0.6 }}>Nothing is waiting. All caught up.</p>}
+          {!todo.length && <p style={{ margin: "8px 0 0", fontSize: 13, opacity: 0.6 }}>Nothing is waiting. All caught up.</p>}
           {todo.map(([label, n, to, extra]) => <Link key={label} to={to} style={{ display: "flex", justifyContent: "space-between", gap: 10, padding: "8px 0", borderBottom: LINE, fontSize: 13, color: "inherit", textDecoration: "none" }}><span>{label}</span><b>{n}{extra ? `, ${extra}` : ""}</b></Link>)}
-        </div>
+        </div>}
       </div>
 
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8, margin: "16px 0 8px" }}>
+      {report && <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8, margin: "14px 0 8px" }}>
         <h2 style={h2}>Business report</h2>
         <div role="group" aria-label="Report period" style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
           {RANGES.map(([id, label]) => <button key={id} type="button" aria-pressed={range === id} onClick={() => setRange(id)} style={{ padding: "6px 12px", borderRadius: 999, border: LINE, background: range === id ? INK : "var(--hx-surface, #fff)", color: range === id ? "var(--hx-surface, #fff)" : "inherit", cursor: "pointer", fontSize: 13 }}>{label}</button>)}
         </div>
-      </div>
+      </div>}
       <div style={grid}>
-        <Card icon={IndianRupee} color={INK} label="Income collected" value={inr(t.income)} note={`${inr(t.billed)} billed in ${t.invoices} bills`} change={changed(t.income, p.income)} />
-        <Card icon={Stethoscope} color={LAVENDER} label="Doctor visits" value={t.visits} note={`${t.patients_seen} different patients`} change={changed(t.visits, p.visits)} />
-        <Card icon={UserPlus} color={GREEN} label="New patients" value={t.new_patients} note={b.returning.total ? `${b.returning.returning} of ${b.returning.total} seen were returning` : "registered in this period"} change={changed(t.new_patients, p.new_patients)} />
-        <Card icon={CalendarPlus} color={LAVENDER} label="Appointments" value={t.appointments} note="booked in this period" change={changed(t.appointments, p.appointments)} />
-        <Card icon={Receipt} color={GREEN} label="Average per visit" value={t.visits ? inr(Math.round(t.income / t.visits)) : "-"} note="income divided by visits" />
+        {show("income") && <Card icon={IndianRupee} color={INK} label="Income collected" value={inr(t.income)} note={`${inr(t.billed)} billed in ${t.invoices} bills`} change={changed(t.income, p.income)} />}
+        {show("visits") && <Card icon={Stethoscope} color={LAVENDER} label="Doctor visits" value={t.visits} note={`${t.patients_seen} different patients`} change={changed(t.visits, p.visits)} />}
+        {show("new_patients") && <Card icon={UserPlus} color={GREEN} label="New patients" value={t.new_patients} note={b.returning.total ? `${b.returning.returning} of ${b.returning.total} seen were returning` : "registered in this period"} change={changed(t.new_patients, p.new_patients)} />}
+        {show("appointments_period") && <Card icon={CalendarPlus} color={LAVENDER} label="Appointments" value={t.appointments} note="booked in this period" change={changed(t.appointments, p.appointments)} />}
+        {show("income_per_visit") && <Card icon={Receipt} color={GREEN} label="Income per visit" value={t.visits ? inr(Math.round(t.income / t.visits)) : "-"} note="all money received ÷ visits" />}
       </div>
       <div style={two}>
-        <Panel wide height={200} title="Income and visits, day by day" empty={!t.income && !t.visits}>
+        {show("income_by_day") && <Panel wide height={200} title="Income and visits, day by day" empty={!t.income && !t.visits}>
           <ResponsiveContainer width="100%" height="100%"><ComposedChart data={b.byDay} margin={{ left: 0, right: 0 }}>
             <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#EFEFEF" /><XAxis dataKey="day" tickFormatter={day} tick={{ fontSize: 11 }} minTickGap={16} />
             <YAxis yAxisId="money" tickFormatter={short} tick={{ fontSize: 11 }} width={48} /><YAxis yAxisId="count" orientation="right" allowDecimals={false} tick={{ fontSize: 11 }} width={32} />
@@ -126,15 +128,15 @@ export function Today() {
             <Bar yAxisId="count" name="Visits" dataKey="visits" fill={LAVENDER} radius={[8, 8, 0, 0]} barSize={14} />
             <Area yAxisId="money" name="Income" type="monotone" dataKey="income" stroke={INK} strokeWidth={2} fill={GREEN} fillOpacity={0.3} />
           </ComposedChart></ResponsiveContainer>
-        </Panel>
-        <Panel title="Income by service" empty={!b.incomeByService.length}><Bars data={b.incomeByService} money /></Panel>
-        <Panel title="How patients paid" empty={!b.incomeByMode.length}><Donut data={b.incomeByMode} money /></Panel>
-        <Panel title="Visits by doctor" empty={!b.byDoctor.length}><Bars data={b.byDoctor.map((d) => ({ name: d.name, value: d.visits }))} color={LAVENDER} /></Panel>
-        <Panel title="Common diagnoses" empty={!b.topDiagnoses.length}><Bars data={b.topDiagnoses} /></Panel>
-        <Panel title="Patients by age" empty={!b.byAge.length}><Bars data={b.byAge} color={LAVENDER} /></Panel>
-        <Panel title="Patients by gender" empty={!b.byGender.length}><Donut data={b.byGender} /></Panel>
-        <Panel title="Busiest hours" empty={!b.byHour.length}><ResponsiveContainer width="100%" height="100%"><BarChart data={b.byHour} margin={{ left: 0, right: 8 }}><XAxis dataKey="hour" tickFormatter={(h) => `${h}h`} tick={{ fontSize: 11 }} /><YAxis allowDecimals={false} tick={{ fontSize: 11 }} width={32} /><Tooltip labelFormatter={(h) => `${h}:00`} /><Bar name="Visits" dataKey="visits" fill={INK} radius={[8, 8, 0, 0]} barSize={14} /></BarChart></ResponsiveContainer></Panel>
-        <Panel title="Appointments by status" empty={!b.appointmentsByStatus.length}><Donut data={b.appointmentsByStatus} /></Panel>
+        </Panel>}
+        {show("income_by_service") && <Panel title="Income by service" empty={!b.incomeByService.length}><Bars data={b.incomeByService} money /></Panel>}
+        {show("paid_by") && <Panel title="How patients paid" empty={!b.incomeByMode.length}><Donut data={b.incomeByMode} money /></Panel>}
+        {show("by_doctor") && <Panel title="Visits by doctor" empty={!b.byDoctor.length}><Bars data={b.byDoctor.map((d) => ({ name: d.name, value: d.visits }))} color={LAVENDER} /></Panel>}
+        {show("diagnoses") && <Panel title="Common diagnoses" empty={!b.topDiagnoses.length}><Bars data={b.topDiagnoses} /></Panel>}
+        {show("by_age") && <Panel title="Patients by age" empty={!b.byAge.length}><Bars data={b.byAge} color={LAVENDER} /></Panel>}
+        {show("by_gender") && <Panel title="Patients by gender" empty={!b.byGender.length}><Donut data={b.byGender} /></Panel>}
+        {show("busy_hours") && <Panel title="Busiest hours" empty={!b.byHour.length}><ResponsiveContainer width="100%" height="100%"><BarChart data={b.byHour} margin={{ left: 0, right: 8 }}><XAxis dataKey="hour" tickFormatter={(h) => `${h}h`} tick={{ fontSize: 11 }} /><YAxis allowDecimals={false} tick={{ fontSize: 11 }} width={32} /><Tooltip labelFormatter={(h) => `${h}:00`} /><Bar name="Visits" dataKey="visits" fill={INK} radius={[8, 8, 0, 0]} barSize={14} /></BarChart></ResponsiveContainer></Panel>}
+        {show("appt_status") && <Panel title="Appointments by status" empty={!b.appointmentsByStatus.length}><Donut data={b.appointmentsByStatus} /></Panel>}
       </div>
     </div>
   );
