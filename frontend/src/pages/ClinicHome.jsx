@@ -8,7 +8,7 @@ import { useAuth } from "../context/AuthContext";
 // The day's work in the order it happens at a clinic.
 const STEPS = [
   { to: "/add-patient/basic", icon: UserPlus, title: "1. New patient", text: "Register a patient and get the UMR number" },
-  { to: "/appointments", icon: CalendarPlus, title: "2. Book appointment", text: "Pick a doctor, date and time slot" },
+  { to: "/book-visit", icon: CalendarPlus, title: "2. Book appointment", text: "Pick a doctor, date and time slot" },
   { to: "/opd-checkin", icon: ClipboardList, title: "3. Check-in and token", text: "Patient arrives: give a token number" },
   { to: "/active-visits", icon: Hourglass, title: "4. Waiting list", text: "Who is waiting, who is with the doctor" },
   { to: "/opd-casesheets", icon: HeartPulse, title: "5. Vitals", text: "Nurse notes weight, pulse, BP and temperature" },
@@ -156,7 +156,7 @@ export default function ClinicHome() {
       <Today />
       <h2 style={{ fontSize: 15, margin: "0 0 8px" }}>Steps of the day</h2>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-        {STEPS.map(({ to, icon: Icon, title, text }) => (
+        {STEPS.filter((s) => !(["dental-clinic", "physiotherapy-clinic"].includes(user?.speciality) && s.to.startsWith("/pharmacy"))).map(({ to, icon: Icon, title, text }) => (
           <Link key={to} to={to} title={text} className="hx-clinic-step"
             style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "8px 14px", border: LINE, borderRadius: 999, color: "inherit", textDecoration: "none", fontSize: 13, fontWeight: 600 }}>
             <Icon size={16} aria-hidden="true" />{title}

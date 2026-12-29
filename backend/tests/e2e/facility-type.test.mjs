@@ -25,3 +25,11 @@ test("no choice, or a strange one, means hospital", async () => {
   assert.equal((await signUp("plainhospital")).user.facility_type, "hospital");
   assert.equal((await signUp("oddchoice", { facility_type: "spa" })).user.facility_type, "hospital");
 });
+
+test("ambulance and canteen are for hospitals, not clinics", async () => {
+  const clinic = await signUp("shortmenuclinic", { facility_type: "clinic" }), hospital = await signUp("fullmenuhospital");
+  assert.equal((await api("GET", "/api/ambulance/vehicles", { token: clinic.token })).status, 403);
+  assert.equal((await api("GET", "/api/canteen/items", { token: clinic.token })).status, 403);
+  assert.ok((await api("GET", "/api/plans/my-features", { token: clinic.token })).data.hiddenPages.includes("/ambulance"));
+  assert.equal((await api("GET", "/api/canteen/items", { token: hospital.token })).status, 200);
+});

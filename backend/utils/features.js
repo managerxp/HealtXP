@@ -30,11 +30,16 @@ export const FEATURE_KEYS = FEATURES.map((f) => f.key);
 export const CLINIC_LEAVES_OUT = ["ipd", "ot", "emergency", "assets", "cssd", "blood", "kitchen"];
 
 // the features the hospital's running plan leaves out; no running plan leaves nothing out (expiry is handled elsewhere)
+// never part of a clinic, whatever its plan says
+const NOT_FOR_CLINICS = ["ambulance", "canteen"];
+
 export async function excludedFor(hospitalId) {
   const planOf = await billingId(hospitalId); // a covered branch has its main clinic's plan
   const { rows } = await tenant.exit(() => pool.query(`SELECT p.excluded_features FROM hospital_subscriptions s JOIN plans p ON p.plan_id = s.plan_id
     WHERE s.hospital_id = $1 AND s.status = 'active' AND s.ends_at > CURRENT_TIMESTAMP ORDER BY s.ends_at DESC, s.subscription_id DESC LIMIT 1`, [planOf]));
-  return Array.isArray(rows[0]?.excluded_features) ? rows[0].excluded_features : [];
+  const left = Array.isArray(rows[0]?.excluded_features) ? rows[0].excluded_features : [];
+  const clinic = (await tenant.exit(() => pool.query("SELECT 1 FROM hospital_info WHERE hospital_id = $1 AND facility_type = 'clinic'", [hospitalId]))).rowCount > 0;
+  return clinic ? [...new Set([...left, ...NOT_FOR_CLINICS])] : left;
 }
 // the left-out feature that a request path ("/admissions/4") belongs to, or null
 export const closedBy = (path, excluded) => {

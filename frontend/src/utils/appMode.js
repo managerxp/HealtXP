@@ -41,26 +41,33 @@ export function useMode() {
   return [mode];
 }
 
-// Pages a clinic needs, by module. `true` = the whole module; a list = only those pages.
+// The pages a clinic needs for its day, by module. `true` = the whole module; a list = only those pages.
+// Ward, theatre, ambulance, canteen and other hospital pages are left off so the menu stays short.
 export const CLINIC_MENU = {
   Dashboard: true,
   Patients: true,
   "Patient Registration": true,
-  OPD: true,
-  Billing: ["/payment", "/billing"],
+  OPD: ["/book-visit", "/opd-checkin", "/active-visits", "/opd-casesheets", "/opd-consultation", "/opd-prescriptions", "/lab-reports",
+    "/dental", "/eye", "/optical", "/diabetes", "/psychiatry", "/pregnancy", "/child-health", "/ivf", "/ayurveda"],
+  Billing: ["/billing", "/payment"],
   Pharmacy: ["/pharmacy/prescriptions", "/pharmacy/dispense", "/pharmacy/stock"],
   Lab: ["/sample-collection", "/add-test-result-entry", "/lab-reports"],
-  "Doctor Shifts": ["/upcoming-appointments", "/doctor-shifts"],
-  "Master Data": true,
-  Settings: true,
+  "Doctor Shifts": ["/doctor-shifts", "/upcoming-appointments"],
+  HR: ["/employees", "/add-employee/basic"],
+  Services: ["/revised-service-item-mapping", "/discount-master"],
+  "Master Data": ["/add-department", "/consultancy-master"],
+  Settings: ["/my-plan", "/customization/prescription", "/customization/bill-receipt", "/customization/lab-report", "/holidays", "/patient-portal-link", "/security", "/go-live"],
 };
+// these clinics have no lab or medicine counter of their own
+const NO_LAB_OR_PHARMACY = ["dental-clinic", "physiotherapy-clinic"];
 
-export function clinicModules(modules) {
+export function clinicModules(modules, speciality = getSpeciality()) {
   return modules
-    .filter((m) => CLINIC_MENU[m.label])
+    .filter((m) => CLINIC_MENU[m.label] && !(NO_LAB_OR_PHARMACY.includes(speciality) && (m.label === "Lab" || m.label === "Pharmacy")))
     .map((m) => {
       const keep = CLINIC_MENU[m.label];
-      const items = keep === true ? m.items : m.items.filter((i) => keep.includes(i.path));
+      let items = keep === true ? m.items : m.items.filter((i) => keep.includes(i.path));
+      if (NO_LAB_OR_PHARMACY.includes(speciality)) items = items.filter((i) => i.path !== "/lab-reports");
       return { ...m, items, hasChildren: m.hasChildren && items.length > 1 };
     })
     .filter((m) => m.items.length);
