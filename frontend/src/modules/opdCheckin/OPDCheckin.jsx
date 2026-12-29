@@ -27,6 +27,8 @@ import VisitWorkspace from "../OPD/VisitWorkspace";
 import PendingCheckInsTab from "./Pending";
 import CheckedInPatientsTab from "./CheckedInPatientsTab";
 import CheckInModal from "./CheckInModal";
+import DoctorCards from "../../components/DoctorCards";
+import { api } from "../../utils/api";
 import { patientAPI } from "../../utils/api";
 import OPDReceipt from "./Receipt";
 import { useAuth } from "../../context/AuthContext";
@@ -41,6 +43,11 @@ const PatientCheckInPage = () => {
   const [inpatientAdmissions, setInpatientAdmissions] = useState([]);
   const [departments, setDepartments] = useState([]);
   const [doctors, setDoctors] = useState([]);
+  const [board, setBoard] = useState([]);
+  useEffect(() => {
+    const load = () => api.get("/doctor-board").then((r) => setBoard(r.data.data)).catch(() => {});
+    load(); const t = setInterval(load, 60000); return () => clearInterval(t); // "in now" changes through the day
+  }, []);
   const [consultationPrices, setConsultationPrices] = useState({});
   const [loading, setLoading] = useState(true);
   const [checkInLoading, setCheckInLoading] = useState(true);
@@ -748,6 +755,12 @@ const PatientCheckInPage = () => {
           </Flex>
         </Flex>
       </Flex>
+
+      {/* Doctors: who is in, and when */}
+      {board.length > 0 && <Box as="details" mb="16px" open>
+        <Box as="summary" cursor="pointer" fontSize="sm" fontWeight="600" mb="8px">Doctors today: {board.filter((d) => d.status === "in").length} online, of {board.length}</Box>
+        <DoctorCards doctors={[...board].sort((a, b) => "in later out".indexOf(a.status) - "in later out".indexOf(b.status))} row />
+      </Box>}
 
       {/* Tabs */}
       <Box mb="16px">

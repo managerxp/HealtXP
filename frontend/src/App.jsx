@@ -72,6 +72,7 @@ const EquipmentStatusTracker = lazy(() => import("./modules/Equipment&Facility/E
 const ViewShiftPage = lazy(() => import("./modules/HRModule/Shifts/ViewShiftPage.jsx"));
 const MasterSlot = lazy(() => import("./pages/SlotsMaster"));
 const AppointmentsPage = lazy(() => import("./pages/Appointments"));
+const BookVisit = lazy(() => import("./pages/BookVisit"));
 const PatientCheckIn = lazy(() => import("./Employee/MainCkeckIn"));
 const WardMaster = lazy(() => import("./modules/wardSetup/WardMaster"));
 
@@ -1145,6 +1146,16 @@ function App() {
               }
             />
 
+            <Route
+              path="/book-visit"
+              element={
+                <ProtectedRoute>
+                  <Layout>
+                    <BookVisit />
+                  </Layout>
+                </ProtectedRoute>
+              }
+            />
             <Route
               path="/appointments"
               element={

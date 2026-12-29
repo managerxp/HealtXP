@@ -1,6 +1,7 @@
 // Signed-in patient: book or move a time, see bills, add a family member.
 import { useCallback, useEffect, useState } from "react";
 import SlotPicker from "../components/SlotPicker";
+import DoctorCards from "../components/DoctorCards";
 
 const day = (d) => new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 const msg = (e) => e.response?.data?.message || "Something went wrong. Please try again.";
@@ -35,7 +36,12 @@ export function BookTab({ http, hospital, moving, onDone }) {
   };
 
   if (!info) return <p className="pp-empty">Loading…</p>;
-  if (!info.enabled) return <p className="pp-empty">This clinic does not take online bookings yet. Please call the front desk.</p>;
+  if (!info.enabled) return (
+    <div style={{ display: "grid", gap: 14 }}>
+      <DoctorCards doctors={info.doctors} />
+      <p className="pp-empty">This clinic does not take online bookings yet. Please call the front desk.</p>
+    </div>
+  );
   const chosen = info.doctors.find((d) => String(d.id) === String(doctor));
   return (
     <div style={{ display: "grid", gap: 14 }}>
@@ -46,6 +52,7 @@ export function BookTab({ http, hospital, moving, onDone }) {
           <div style={{ display: "flex", gap: 8 }}><button className="pp-open" disabled={busy} onClick={() => take(wanted)}>Book it</button><button className="pp-link" onClick={forget}>Not now</button></div>
         </div>
       )}
+      {!moving && <DoctorCards doctors={info.doctors} onPick={(id) => setDoctor(String(id))} />}
       {!moving && (
         <select className="pp-select" aria-label="Doctor" value={doctor} onChange={(e) => setDoctor(e.target.value)}>
           <option value="">Choose a doctor</option>
@@ -56,6 +63,22 @@ export function BookTab({ http, hospital, moving, onDone }) {
       {chosen?.fee != null && <p style={{ margin: 0, fontSize: 14 }}>Consultation fee ₹{chosen.fee}. Pay at the clinic, or online after booking.</p>}
       {doctor ? <SlotPicker slots={slots} onPick={take} busy={busy} /> : <p className="pp-empty">Choose a doctor to see open times.</p>}
       {info.phone && <a className="pp-open" style={{ justifySelf: "start" }} href={`tel:${String(info.phone).replace(/[^\d+]/g, "")}`}>Call the clinic</a>}
+    </div>
+  );
+}
+
+// the patient's first screen: who is online and each doctor's timings
+export function DoctorsNow({ http, onPick }) {
+  const [info, setInfo] = useState(null);
+  useEffect(() => {
+    const load = () => http("/portal/booking").then((r) => setInfo(r.data.data)).catch(() => {});
+    load(); const t = setInterval(load, 60000); return () => clearInterval(t);
+  }, [http]);
+  if (!info?.doctors.length) return null;
+  return (
+    <div style={{ marginBottom: 16 }}>
+      <h3 style={{ margin: "0 0 8px", fontSize: 16 }}>Our doctors</h3>
+      <DoctorCards doctors={info.doctors} onPick={info.enabled ? onPick : undefined} pickLabel="Book a visit" />
     </div>
   );
 }

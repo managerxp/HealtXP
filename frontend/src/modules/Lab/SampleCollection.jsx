@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -136,6 +137,7 @@ const SampleCollectionPage = () => {
     investigations: [], masterTests: [], filteredInvestigations: [],
     loading: true, searchTerm: '', searchUmr: '', searchVisitId: '',
     statusFilter: 'all', priorityFilter: 'all', testNameFilter: '', currentPage: 1,
+    unpaid: [],
     sortBy: 'sequence',
     sortOrder: 'asc'
   });
@@ -244,6 +246,7 @@ const SampleCollectionPage = () => {
           }));
         
         updateNewCollectionData({
+          unpaid: investigationsResponse.data.data.filter(item => item.invoice_id && item.invoice_is_paid !== true && item.status?.toLowerCase() === 'ordered'),
           investigations: transformedData, 
           filteredInvestigations: transformedData,
           masterTests: masterTestsResponse.data.success ? masterTestsResponse.data.data : [],
@@ -604,6 +607,11 @@ const SampleCollectionPage = () => {
           <TabPanels>
             {/* Tab 1: New Collection */}
             <TabPanel p={0}>
+              {newCollectionData.unpaid?.length > 0 && (
+                <Box mb="12px" p="12px" borderRadius="12px" bg="var(--hx-accent-soft)" fontSize="13px">
+                  Waiting for payment at Billing, then they show here: {newCollectionData.unpaid.map(t => `${t.patient_name || t.patient_details?.patient_name || 'Patient'} (${t.test_name})`).join(', ')}. <Link to="/billing" style={{ textDecoration: 'underline', fontWeight: 600 }}>Open Billing</Link>
+                </Box>
+              )}
               {/* Additional Filters for New Collection */}
               <Box bg="white" border="1px solid #EFEFEF" borderRadius="8px" p="16px" mb="16px">
                 <Text fontSize="13px" color="var(--hx-muted)" mb="12px" fontWeight="600">Filter Tests</Text>

@@ -7,6 +7,7 @@ import { clinicModules, specialityModules, useMode } from "../../../utils/appMod
 
 const BaseUrl = import.meta.env.VITE_API_URL;
 
+import { groupMenu } from "../../../utils/groupMenu";
 export default function HospitalWorkspace({ children }) {
   const { user, employeeId, isAuthenticated } = useAuth();
   const [accessibleTabCodes, setAccessibleTabCodes] = useState([]);
@@ -72,6 +73,7 @@ export default function HospitalWorkspace({ children }) {
       section: "care",
       children: [
         { tab_code: "8.1", path: "/opd-checkin", label: "Check-in" },
+        { tab_code: "8.1", path: "/book-visit", label: "Book a visit" }, // whoever may check in may book
         { tab_code: "8.7", path: "/active-visits", label: "Active Visits" },
         {
           tab_code: "8.6",
@@ -556,5 +558,5 @@ export default function HospitalWorkspace({ children }) {
   // pages the plan leaves out are not offered (the server refuses them too)
   const modules = hidden.length ? shaped.map((m) => ({ ...m, items: m.items.filter((i) => !hidden.some((h) => i.path?.startsWith(h))) })).filter((m) => m.items.length) : shaped;
 
-  return <WorkspaceShell modules={modules} home="/dashboard">{children}</WorkspaceShell>;
+  return <WorkspaceShell modules={groupMenu(modules)} home="/dashboard">{children}</WorkspaceShell>;
 }

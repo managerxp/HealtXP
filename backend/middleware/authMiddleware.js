@@ -50,6 +50,7 @@ const PUBLIC_ENDPOINTS = [
   ['GET', /^\/feedback\/(?!report\/?$)[^/]+\/?$/],   // feedback link sent to a patient
   ['POST', /^\/feedback\/submit\/?$/],
   ['GET', /^\/public-clinic\/\d+(\/slots)?\/?$/],   // a clinic's booking page, only when it switched booking on
+  ['GET', /^\/public-clinic\/photo\/\d+$/],          // one doctor's photo, only with the signed link the server wrote
   ['GET', /^\/public-plans\/?$/],                    // the website's prices
   ['GET', /^\/public-queue\/[^/]+\/?$/],    // token QR on the slip
   ['GET', /^\/public-waiting\/\d+\/?$/],   // waiting-room TV: token numbers only

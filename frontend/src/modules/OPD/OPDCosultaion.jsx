@@ -51,6 +51,8 @@ const OPDConsultationPage = () => {
   const toast = useToast();
 
   const hospital_id = user?.hospital_id;
+  const roles = String(user?.role || '').toLowerCase();
+  const seesAll = !roles.includes('doctor') && (user?.is_admin === true || roles.includes('admin'));
 
   useEffect(() => {
     if (isAuthenticated && employeeId) {
@@ -67,32 +69,22 @@ const OPDConsultationPage = () => {
       setLoading(true);
       setError(null);
       const token = localStorage.getItem('token');
-
-      const response = await fetch(
-        `${BaseUrl}/preferred-departments/preferred-employee/${empId}?hospital_id=${hospital_id}`,
-        {
-          headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'application/json'
-          }
-        }
-      );
-
-      if (response.status === 404) {
-        setVisits([]);
-        setFilteredVisits([]);
-        return;
-      }
-
-      if (!response.ok) {
-        throw new Error(`Server error: ${response.status}`);
-      }
-
-      const data = await response.json();
+      const get = (url) => fetch(`${BaseUrl}${url}`, { headers: { 'Authorization': `Bearer ${token}` } });
+      // an admin who is not a doctor sees every doctor's queue
+      // ponytail: one request per doctor; give the server an "all doctors" query if a hospital has dozens
+      const doctors = seesAll ? (await (await get('/doctor-board')).json()).data : [{ id: empId }];
+      const answers = await Promise.all(doctors.map(async ({ id, name }) => {
+        const response = await get(`/preferred-departments/preferred-employee/${id}?hospital_id=${hospital_id}`);
+        if (response.status === 404) return [];
+        if (!response.ok) throw new Error(`Server error: ${response.status}`);
+        return ((await response.json()).data || []).map((v) => ({ ...v, doctor: seesAll ? name : '' }));
+      }));
+      const data = { success: true, data: answers.flat() };
 
       if (data.success) {
         const transformedData = (data.data || []).map(item => ({
           visit_id: item.visit.visit_id,
+          doctor: item.doctor,
           patient_id: item.patient.patient_id,
           first_name: item.patient.first_name,
           last_name: item.patient.last_name,
@@ -250,7 +242,7 @@ const OPDConsultationPage = () => {
                   <Text fontSize="13px" fontWeight="600" color="var(--hx-ink)">{visits.length}</Text>
                 </Flex>
               </Flex>
-              <Text fontSize="13px" color="var(--hx-muted)">Welcome back, Dr. {doctorName}. Manage your pending consultations below.</Text>
+              <Text fontSize="13px" color="var(--hx-muted)">{seesAll ? 'All doctors. Choose a patient to see them.' : `Welcome back, Dr. ${doctorName}. Manage your pending consultations below.`}</Text>
             </Box>
             <Button 
               variant="outline" 
@@ -516,7 +508,7 @@ const VisitCard = ({ item, index }) => {
               <Text color="#d0d5dd">•</Text>
               <Text>{item.age || '—'} yrs, {item.gender || '—'}</Text>
               <Text color="#d0d5dd">•</Text>
-              <Text>{item.department_name || 'General'}</Text>
+              <Text>{item.doctor ? `Dr ${item.doctor}` : item.department_name || 'General'}</Text>
             </HStack>
 
             <Text fontSize="13px" color="var(--hx-ink-2)" mt="6px" noOfLines={1}>

@@ -12,8 +12,12 @@ const bad = (res, message, code = 400) => res.status(code).json({ success: false
 const roles = (u) => String(u?.role).toLowerCase().split(",").map((r) => r.trim());
 router.use((req, res, next) => (req.user?.hospital_id && !roles(req.user).includes("patient") ? next() : bad(res, "Staff only.", 403)));
 
-// the doctor of a visit: the consulting doctor on today's appointment, else whoever is signed in
+// the doctor of a visit: the one chosen at check-in, else today's appointment, else whoever is signed in
 async function doctorOf(visitId, h, userId) {
+  const chosen = (await pool.query(
+    `SELECT e.employee_id, e.first_name, e.last_name, e.designation, e.specialization FROM preferred_departments p
+       JOIN employees e ON e.employee_id = p.employee_id WHERE p.visit_id = $1 AND p.hospital_id = $2 ORDER BY p.preferred_department_id DESC LIMIT 1`, [visitId, h])).rows[0];
+  if (chosen) return chosen;
   const r = (await pool.query(
     `SELECT e.employee_id, e.first_name, e.last_name, e.designation, e.specialization FROM opd_visits v
        LEFT JOIN appointments a ON a.patient_id = v.patient_id AND a.appointment_date::date = v.visit_date::date

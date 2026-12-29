@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
 import { API_ORIGIN } from "../utils/apiOrigin";
+import DoctorCards from "../components/DoctorCards";
 import SlotPicker from "../components/SlotPicker";
 import "./PatientPortal.css";
 
@@ -40,19 +41,11 @@ export default function PublicClinic() {
           <a className="pp-open" href={`/patient-login?h=${id}`}>My reports and bookings</a>
         </div>
         {clinic.first_visit_fee > 0 && <p className="pp-sub">New patients also pay a first-visit fee of ₹{clinic.first_visit_fee} at the clinic.</p>}
-        {!clinic.doctors.length ? <p className="pp-empty">No doctors are listed yet.</p> : (
-          <ul className="pp-list">
-            {clinic.doctors.map((d) => (
-              <li key={d.id} className="pp-item" style={{ display: "block" }}>
-                <div className="pp-row">
-                  <div><strong>Dr {d.name}</strong><span>{[[d.specialization, d.qualification].filter(Boolean).join(", "), d.fee != null && `Consultation ₹${d.fee}`].filter(Boolean).join(" · ")}</span></div>
-                  <button type="button" className="pp-open" aria-expanded={open === d.id} onClick={() => (open === d.id ? setOpen(null) : pick(d.id))}>{open === d.id ? "Close" : "See times"}</button>
-                </div>
-                {open === d.id && <div style={{ marginTop: 12 }}><SlotPicker slots={slots} onPick={(s) => book(d.id, s)} /></div>}
-              </li>
-            ))}
-          </ul>
-        )}
+        {!clinic.doctors.length ? <p className="pp-empty">No doctors are listed yet.</p> : <DoctorCards doctors={clinic.doctors} onPick={(d) => (open === d ? setOpen(null) : pick(d))} />}
+        {open != null && <div style={{ marginTop: 14 }}>
+          <strong>Open times with Dr {clinic.doctors.find((d) => d.id === open)?.name}</strong>
+          <div style={{ marginTop: 8 }}><SlotPicker slots={slots} onPick={(s) => book(open, s)} /></div>
+        </div>}
         <p className="pp-note">You pay at the clinic. <a href="/privacy" target="_blank" rel="noreferrer">How your details are used</a></p>
       </div>
     </main>

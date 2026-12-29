@@ -7,6 +7,7 @@ import { tenant } from "../config/tenant.js";
 import { bookedElsewhere } from "../services/doctorClash.js";
 import { notifyAppointment } from "../services/appointmentNotify.js";
 import { addFamilyProfile } from "../controllers/patientController.js";
+import { doctorBoard, photoKey, photoFile } from "../services/doctorBoard.js";
 import { payMethods, canPayOnline } from "../utils/clinicPayments.js";
 
 const safe = (fn) => (req, res, next) => fn(req, res).catch(next);
@@ -26,10 +27,6 @@ const limited = (req, res, next) => {
 const clinic = async (id) => (await pool.query(
   "SELECT hospital_id, hospital_name, address, contact_number, facility_type, registration_fee::float AS first_visit_fee FROM hospital_info WHERE hospital_id = $1 AND online_booking IS TRUE AND is_active IS NOT FALSE", [Number(id) || 0])).rows[0];
 
-const DOCTORS = `SELECT e.employee_id AS id, TRIM(CONCAT_WS(' ', e.first_name, e.last_name)) AS name, e.specialization, e.qualification,
-    (SELECT price::float FROM consultation_master c WHERE c.emp_id = e.employee_id AND c.hospital_id = e.hospital_id AND c.is_active IS NOT FALSE ORDER BY c.consultation_id DESC LIMIT 1) AS fee
-  FROM employees e WHERE e.hospital_id = $1 AND e.is_active IS NOT FALSE AND e.role ILIKE '%doctor%' ORDER BY name`;
-
 // a day on the clinic's holiday list takes no online bookings, unless the list says staff still cover it
 const NOT_HOLIDAY = "NOT EXISTS (SELECT 1 FROM holidays hl WHERE hl.hospital_id = m.hospital_id AND hl.holiday_date = s.slot_date AND hl.is_mandatory_coverage IS NOT TRUE)";
 // open = not taken, still to come, within the next month, and in this hospital's own shifts
@@ -41,11 +38,20 @@ const openSlots = async (hospitalId, doctorId) => (await pool.query(
     WHERE m.hospital_id = $1 AND s.employee_id = $2 AND ${OPEN} AND ${NOT_HOLIDAY} ORDER BY s.slot_date, s.slot_start_time LIMIT 400`, [hospitalId, Number(doctorId) || 0])).rows;
 
 export const publicClinic = express.Router();
+// before the rate limit: a list of doctors loads many photos at once, and each link is signed
+publicClinic.get("/photo/:id", safe(async (req, res) => {
+  const id = Number(req.params.id) || 0;
+  if (req.query.k !== photoKey(id)) return res.sendStatus(404);
+  const e = (await tenant.exit(() => pool.query("SELECT photo_url FROM employees WHERE employee_id = $1 AND is_active IS NOT FALSE AND role ILIKE '%doctor%'", [id]))).rows[0];
+  const file = photoFile(e?.photo_url);
+  if (!file) return res.sendStatus(404);
+  res.set("Cross-Origin-Resource-Policy", "cross-origin").sendFile(file, (error) => { if (error && !res.headersSent) res.sendStatus(404); });
+}));
 publicClinic.use(limited);
 publicClinic.get("/:id", safe(async (req, res) => {
   const h = await clinic(req.params.id);
   if (!h) return no(res, "Online booking is not available for this clinic.", 404);
-  res.json({ success: true, data: { ...h, doctors: (await pool.query(DOCTORS, [h.hospital_id])).rows } });
+  res.json({ success: true, data: { ...h, doctors: await doctorBoard(h.hospital_id) } });
 }));
 publicClinic.get("/:id/slots", safe(async (req, res) => {
   const h = await clinic(req.params.id);
@@ -60,9 +66,15 @@ const hid = (req) => Number(req.user.hospital_id);
 
 portalBooking.get("/booking", safe(async (req, res) => {
   const h = await clinic(hid(req));
-  res.json({ success: true, data: h ? { enabled: true, phone: h.contact_number, doctors: (await pool.query(DOCTORS, [h.hospital_id])).rows } : { enabled: false, doctors: [] } });
+  // a signed-in patient sees who works here and when, whether or not the clinic takes online bookings
+  res.json({ success: true, data: { enabled: !!h, phone: h?.contact_number, doctors: await doctorBoard(hid(req)) } });
 }));
 portalBooking.get("/slots", safe(async (req, res) => res.json({ success: true, data: (await clinic(hid(req))) ? await openSlots(hid(req), req.query.doctor) : [] })));
+
+// the reception desk's view of the same list
+export const staffDoctorBoard = express.Router();
+staffDoctorBoard.get("/", safe(async (req, res) => (req.user?.role === "patient" || !req.user?.hospital_id
+  ? no(res, "Staff only", 403) : res.json({ success: true, data: await doctorBoard(Number(req.user.hospital_id)) }))));
 
 // Takes an open slot inside the caller's transaction and returns what an appointment needs, or a message.
 async function takeSlot(c, hospitalId, patientId, slotId, exceptAppointment = 0) {

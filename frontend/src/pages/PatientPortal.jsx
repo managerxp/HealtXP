@@ -4,7 +4,7 @@ import axios from "axios";
 import { Activity, BedDouble, CalendarDays, CalendarPlus, FileText, HeartPulse, House, LogOut, Pill, ShieldCheck, Users, Video, Wallet } from "lucide-react";
 import "./PatientPortal.css";
 import useIdle from "../utils/useIdle";
-import { BookTab, BillsTab, FamilyTab, VitalsTab } from "./PortalBooking";
+import { BookTab, BillsTab, FamilyTab, VitalsTab, DoctorsNow } from "./PortalBooking";
 
 const BodyReport = lazy(() => import("../components/BodyReport")); // the 3D code loads only when this is opened
 
@@ -245,6 +245,7 @@ export default function PatientPortal() {
         <h1 className="pp-title">{NAV.find(([k]) => k === tab)?.[1]}</h1>
         {error && <div className="pp-error" role="alert">{error}</div>}
 
+        {tab === "home" && <DoctorsNow http={http} onPick={() => go("book")} />}
         {tab === "home" && <Overview person={person} appointments={appointments} reports={reports} prescriptions={prescriptions} summaries={summaries} go={go} />}
 
         {tab === "body" && (loading(results) ? <p className="pp-empty">Loading…</p> : !results?.length ? <p className="pp-empty">Your body report appears here once the lab releases a report with results.</p> : (
