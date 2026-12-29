@@ -1,7 +1,7 @@
 // Super admin only (see PLATFORM in middleware/authz.js): how many WhatsApp messages each clinic or hospital used.
 import express from "express";
 import pool from "../config/database.js";
-import { creditState, CREDIT_PACKS } from "../utils/credits.js";
+import { creditState, CREDIT_PACKS, FREE_CREDITS } from "../utils/credits.js";
 
 const router = express.Router();
 
@@ -30,7 +30,7 @@ router.get("/whatsapp", async (req, res, next) => {
       `SELECT COALESCE(u.template, 'Reply to a patient') AS name, COUNT(*)::int AS n
          FROM whatsapp_usage u WHERE u.ok AND ${inMonth} GROUP BY 1 ORDER BY n DESC`, [from])).rows;
     // WhatsApp's price per message depends on the country and kind; this is only an estimate, set in .env
-    res.json({ success: true, month, rate: Number(process.env.WHATSAPP_PRICE_PER_MESSAGE) || 0.13, packs: CREDIT_PACKS, clinics: rows, platform, types });
+    res.json({ success: true, month, rate: Number(process.env.WHATSAPP_PRICE_PER_MESSAGE) || 0.13, packs: CREDIT_PACKS, free: FREE_CREDITS, clinics: rows, platform, types });
   } catch (e) {
     next(e);
   }

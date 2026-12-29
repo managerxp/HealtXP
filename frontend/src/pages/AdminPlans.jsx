@@ -1,4 +1,5 @@
 import { API_ORIGIN } from '../utils/apiOrigin';
+import RechargePanel from "../components/RechargePanel";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Badge,
@@ -486,6 +487,8 @@ export default function AdminPlans() {
       </SimpleGrid>
 
       {/* Plans Catalog */}
+      <RechargePanel apiBase={API_BASE} />
+
       <SurfacePanel
         title="Subscription Plans"
         right={
