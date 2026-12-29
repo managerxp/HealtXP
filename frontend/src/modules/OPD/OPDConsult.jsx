@@ -1,4 +1,6 @@
 import PatientRecord, { VoiceRecorder } from "../../components/PatientRecord";
+import VoiceType from "../../components/VoiceType";
+import { parseMedicines } from "../../utils/voiceRx";
 import React, { useState, useEffect } from "react";
 import { recordedVitals } from "./vitalsFields";
 import { useParams, useNavigate } from "react-router-dom";
@@ -1125,6 +1127,12 @@ const OPDStartExaminationPage = () => {
                             <Text fontSize="13px" fontWeight="700" color="var(--hx-ink)">Medications</Text>
                           </HStack>
                           <Button size="xs" leftIcon={<AddIcon />} colorScheme="blue" variant="outline" onClick={handleAddMedicineRow} h="26px" fontSize="13px" borderRadius="4px">Add Medicine</Button>
+                          <VoiceType key={visit_id} whole label="Speak medicines" mb={0} ml="6px" title="Say the name, strength, how often and for how many days. Say 'next' between medicines."
+                            onText={(said) => {
+                              const rows = parseMedicines(said);
+                              if (rows.length) setPrescriptionData((prev) => ({ ...prev, medicine: [...prev.medicine.filter((m) => m.drug_name?.trim()), ...rows] }));
+                              toast({ title: rows.length ? `${rows.length} medicine(s) added. Check each one before saving.` : "No medicine understood", description: `Heard: ${said}`, status: rows.length ? "info" : "warning", duration: 9000, isClosable: true });
+                            }} />
                         </Flex>
 
                         <Box overflowX="auto" border="1px solid #E5E5E5" borderRadius="8px" bg="white">
@@ -1217,6 +1225,7 @@ const OPDStartExaminationPage = () => {
 
                       <FormControl>
                         <FormLabel fontSize="13px" fontWeight="600" color="var(--hx-muted)" mb="4px">General Advice & Follow-up</FormLabel>
+                        <VoiceType key={visit_id} onText={(t) => setPrescriptionData((prev) => ({ ...prev, instructions: [prev.instructions, t].filter(Boolean).join(" ") }))} />
                         <Textarea value={prescriptionData.instructions} onChange={(e) => setPrescriptionData(prev => ({ ...prev, instructions: e.target.value }))} placeholder="e.g. Drink plenty of warm fluids. Review in OPD after 5 days..." rows={2} fontSize="13px" borderRadius="6px" bg="white" border="1px solid var(--hx-line-soft)" _focus={{ borderColor: "var(--hx-accent)" }} />
                       </FormControl>
 

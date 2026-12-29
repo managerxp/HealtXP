@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import VoiceType from "../components/VoiceType";
 import {
   Box,
   Flex,
@@ -878,6 +879,7 @@ const IPDDischargeSummary = () => {
                     <FormLabel fontSize="12px" fontWeight="600" color="#475569">
                       Chief Complaints (Presenting Symptoms on Admission)
                     </FormLabel>
+                    <VoiceType key={`chief_complaints-${formData.admission_id}`} onText={(t) => setFormData((prev) => ({ ...prev, chief_complaints: [prev.chief_complaints, t].filter(Boolean).join(" ") }))} />
                     <Textarea
                       size="sm"
                       rows={2}
@@ -891,6 +893,7 @@ const IPDDischargeSummary = () => {
                     <FormLabel fontSize="12px" fontWeight="600" color="#475569">
                       History of Present Illness (HPI)
                     </FormLabel>
+                    <VoiceType key={`history_of_present_illness-${formData.admission_id}`} onText={(t) => setFormData((prev) => ({ ...prev, history_of_present_illness: [prev.history_of_present_illness, t].filter(Boolean).join(" ") }))} />
                     <Textarea
                       size="sm"
                       rows={2}
@@ -906,6 +909,7 @@ const IPDDischargeSummary = () => {
                     <FormLabel fontSize="12px" fontWeight="600" color="#475569">
                       Past Medical & Surgical History
                     </FormLabel>
+                    <VoiceType key={`past_medical_surgical_history-${formData.admission_id}`} onText={(t) => setFormData((prev) => ({ ...prev, past_medical_surgical_history: [prev.past_medical_surgical_history, t].filter(Boolean).join(" ") }))} />
                     <Textarea
                       size="sm"
                       rows={2}
@@ -919,6 +923,7 @@ const IPDDischargeSummary = () => {
                     <FormLabel fontSize="12px" fontWeight="600" color="#475569">
                       Known Drug Allergies & Adverse Reactions
                     </FormLabel>
+                    <VoiceType key={`allergies-${formData.admission_id}`} onText={(t) => setFormData((prev) => ({ ...prev, allergies: [prev.allergies, t].filter(Boolean).join(" ") }))} />
                     <Textarea
                       size="sm"
                       rows={2}
@@ -982,6 +987,7 @@ const IPDDischargeSummary = () => {
                   <FormLabel fontSize="12px" fontWeight="600" color="#475569">
                     Clinical Hospital Course & Treatment Summary
                   </FormLabel>
+                  <VoiceType key={`treatment_summary-${formData.admission_id}`} onText={(t) => setFormData((prev) => ({ ...prev, treatment_summary: [prev.treatment_summary, t].filter(Boolean).join(" ") }))} />
                   <Textarea
                     size="sm"
                     rows={4}
@@ -995,6 +1001,7 @@ const IPDDischargeSummary = () => {
                   <FormLabel fontSize="12px" fontWeight="600" color="#475569">
                     Surgical / Invasive Procedures Performed (If Any)
                   </FormLabel>
+                  <VoiceType key={`procedures_done-${formData.admission_id}`} onText={(t) => setFormData((prev) => ({ ...prev, procedures_done: [prev.procedures_done, t].filter(Boolean).join(" ") }))} />
                   <Textarea
                     size="sm"
                     rows={2}
@@ -1019,6 +1026,7 @@ const IPDDischargeSummary = () => {
                     <FormLabel fontSize="12px" fontWeight="600" color="#475569">
                       Key Laboratory Investigation Findings
                     </FormLabel>
+                    <VoiceType key={`lab_investigations_summary-${formData.admission_id}`} onText={(t) => setFormData((prev) => ({ ...prev, lab_investigations_summary: [prev.lab_investigations_summary, t].filter(Boolean).join(" ") }))} />
                     <Textarea
                       size="sm"
                       rows={3}
@@ -1032,6 +1040,7 @@ const IPDDischargeSummary = () => {
                     <FormLabel fontSize="12px" fontWeight="600" color="#475569">
                       Additional Discharge Advice
                     </FormLabel>
+                    <VoiceType key={`advice_on_discharge-${formData.admission_id}`} onText={(t) => setFormData((prev) => ({ ...prev, advice_on_discharge: [prev.advice_on_discharge, t].filter(Boolean).join(" ") }))} />
                     <Textarea
                       size="sm"
                       rows={3}
@@ -1132,6 +1141,7 @@ const IPDDischargeSummary = () => {
                   <FormLabel fontSize="12px" fontWeight="600" color="#475569">
                     Physical & Systemic Examination at Discharge
                   </FormLabel>
+                  <VoiceType key={`physical_examination-${formData.admission_id}`} onText={(t) => setFormData((prev) => ({ ...prev, physical_examination: [prev.physical_examination, t].filter(Boolean).join(" ") }))} />
                   <Textarea
                     size="sm"
                     rows={2}
@@ -1278,6 +1288,7 @@ const IPDDischargeSummary = () => {
                     <FormLabel fontSize="12px" fontWeight="600" color="#475569">
                       Diet & Nutrition Instructions
                     </FormLabel>
+                    <VoiceType key={`diet_advice-${formData.admission_id}`} onText={(t) => setFormData((prev) => ({ ...prev, diet_advice: [prev.diet_advice, t].filter(Boolean).join(" ") }))} />
                     <Textarea
                       size="sm"
                       rows={2}
@@ -1291,6 +1302,7 @@ const IPDDischargeSummary = () => {
                     <FormLabel fontSize="12px" fontWeight="600" color="#475569">
                       Wound Care / Suture Care Instructions
                     </FormLabel>
+                    <VoiceType key={`wound_care_instructions-${formData.admission_id}`} onText={(t) => setFormData((prev) => ({ ...prev, wound_care_instructions: [prev.wound_care_instructions, t].filter(Boolean).join(" ") }))} />
                     <Textarea
                       size="sm"
                       rows={2}
@@ -1331,6 +1343,7 @@ const IPDDischargeSummary = () => {
                   <FormLabel fontSize="12px" fontWeight="700" color="#be123c" display="flex" alignItems="center" gap={1.5}>
                     <ShieldAlert size={16} /> EMERGENCY WARNING SIGNS (When to seek immediate emergency medical care)
                   </FormLabel>
+                  <VoiceType key={`emergency_warning_signs-${formData.admission_id}`} onText={(t) => setFormData((prev) => ({ ...prev, emergency_warning_signs: [prev.emergency_warning_signs, t].filter(Boolean).join(" ") }))} />
                   <Textarea
                     size="sm"
                     rows={2}

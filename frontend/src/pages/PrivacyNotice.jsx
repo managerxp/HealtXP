@@ -63,7 +63,8 @@ export default function PrivacyNotice() {
           <p style={p}>
             Services that receive part of your details: the text-message or WhatsApp provider (your mobile number and the message),
             Google Places when staff use address suggestions (the part of the address typed), and India Post's PIN code lookup
-            (the PIN only). Your login code is sent the same way.
+            (the PIN only). Your login code is sent the same way. If a doctor uses voice typing for your notes or prescription, what they
+            say is turned into text by the speech service of their web browser's maker (for example Google or Apple).
           </p>
         </section>
 
