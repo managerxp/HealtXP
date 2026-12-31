@@ -4,6 +4,7 @@ import { Flex, Spinner, Text } from "@chakra-ui/react";
 import { BedDouble, Check, FlaskConical, Pill, Stethoscope, Users, Wallet } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import healthxpLogo from "../assets/logo/healthxp-mark-light.svg";
+import dashboardShot from "../assets/screens/dashboard.webp";
 import checkinShot from "../assets/screens/checkin.webp";
 import dentalShot from "../assets/screens/dental.webp";
 import billingShot from "../assets/screens/billing.webp";
@@ -56,6 +57,7 @@ const SUITES = [
 
 // real screens from our test hospital; the patients are made up
 const SCREENS = [
+  [dashboardShot, "Dashboard", "The day at a glance: visits, money due, beds, lab reports and which doctors are in.", "Dashboard with appointment list, shortcut buttons, waiting counts and doctors online"],
   [checkinShot, "Reception", "Today's patients and one button to check each in.", "Check-in screen listing four patients, each with a Check In button"],
   [dentalShot, "Doctor", "A dentist gets a tooth chart and a costed plan. Each speciality gets its own screens.", "Dental screen with a numbered tooth chart and a treatment plan"],
   [billingShot, "Billing", "Find the patient, add the service, take cash, UPI or card.", "New bill window with a patient search and payment choices"],
