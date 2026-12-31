@@ -8,7 +8,7 @@ const TOPICS = { "white-label": "White label", pricing: "Pricing and plans", dem
 // what is asked, in the order it appears in the email: [field, label, longest allowed]
 const FIELDS = [
   ["name", "Name", 100], ["phone", "Phone", 30], ["email", "Email", 150],
-  ["hospital", "Hospital or clinic", 150], ["type", "Type", 30], ["doctors", "Doctors", 20], ["branches", "Branches", 20],
+  ["hospital", "Hospital or clinic", 150], ["type", "Type", 30], ["whitelabel", "Wants white label", 20], ["doctors", "Doctors", 20], ["branches", "Branches", 20],
   ["city", "City", 80], ["country", "Country", 80], ["server", "Where it should run", 80], ["message", "Message", 2000],
 ];
 

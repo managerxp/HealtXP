@@ -26,6 +26,15 @@
 .ct-chips label:hover span { transform: translateY(-2px); }
 .ct-chips input:checked + span { border-color: #111; background: #111; color: #FFFFFF; }
 .ct-chips input:focus-visible + span { outline: 2px solid #111; outline-offset: 2px; }
+.ct-screen .ct-chips input.ct-own { position: static; opacity: 1; width: 170px; min-height: 42px; border-radius: 999px; font-size: 16px; }
+.ct-preview { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 16px; background: #0D0B16; color: #FFFFFF; animation: ct-in .35s ease-out; }
+.ct-preview span { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #A6E89B; color: #111; font-weight: 800; }
+.ct-preview b { min-width: 0; overflow-wrap: anywhere; font-size: 17px; }
+.ct-preview small { margin-left: auto; font-size: 12.5px; color: #B9B8C6; }
+.ct-quick { display: flex; flex-wrap: wrap; gap: 8px; }
+.ct-quick button { padding: 8px 14px; border: 1.5px dashed #C9C9D3; border-radius: 999px; background: none; color: #2C2C35; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.ct-quick button:hover:not(:disabled) { border-style: solid; border-color: #111; }
+.ct-quick button:disabled { opacity: .45; cursor: default; }
 .ct-wide { grid-column: 1 / -1; }
 .ct-screen :is(input:not([type="radio"]), select, textarea) { width: 100%; min-height: 46px; padding: 10px 14px; border: 1.5px solid #E4E4EA; border-radius: 12px; background: #FFFFFF; color: #161616; font: inherit; font-size: 16px; font-weight: 500; }
 .ct-screen textarea { resize: vertical; }
@@ -41,4 +50,4 @@
 .ct-tick { display: inline-grid; place-items: center; width: 68px; height: 68px; margin-bottom: 18px; border-radius: 50%; background: #A6E89B; color: #111; animation: ct-pop .5s cubic-bezier(.2, 1.6, .4, 1); }
 @keyframes ct-in { from { opacity: 0; transform: translateX(28px); } }
 @keyframes ct-pop { from { opacity: 0; transform: scale(.3); } }
-@media (prefers-reduced-motion: reduce) { .ct-screen, .ct-tick { animation: none; } .ct-topics label:hover, .ct-chips label:hover span { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ct-screen, .ct-tick, .ct-preview { animation: none; } .ct-topics label:hover, .ct-chips label:hover span { transform: none; } }

@@ -15,6 +15,8 @@ const TOPICS = [
 ];
 const STEPS = ["Need", "Hospital", "Size", "Place", "You"];
 const LAST = STEPS.length - 1;
+// one tap writes these into the message
+const QUICK = ["Please call me back", "Send me a price", "Show me a demo", "We want to bring our old patient records", "Can it run on our own server?"];
 
 // every country (ISO 3166-1), named by the browser
 const regions = new Intl.DisplayNames(["en"], { type: "region" });
@@ -31,6 +33,7 @@ export default function ContactContent() {
   const [step, setStep] = useState(0);
   const [form, setForm] = useState(() => ({
     topic: TOPICS.some(([id]) => id === about) ? about : "",
+    whitelabel: about === "white-label" ? "Yes" : "",
     country: /Asia\/(Kolkata|Calcutta)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? "India" : "",
   }));
   const [state, setState] = useState({});
@@ -49,13 +52,14 @@ export default function ContactContent() {
     );
   };
 
-  // one tap instead of typing or opening a list
-  const chips = (name, label, options) => (
+  // tap an answer, or type your own
+  const chips = (name, label, options, own) => (
     <fieldset className="ct-chips ct-wide">
       <legend>{label}</legend>
       {options.map((o) => (
         <label key={o}><input type="radio" name={name} value={o} checked={form[name] === o} onChange={() => set(name, o)} /><span>{o}</span></label>
       ))}
+      {own && <input type="text" className="ct-own" aria-label={`${label}: type your own`} placeholder={own} maxLength={20} value={options.includes(form[name]) ? "" : form[name] || ""} onChange={(e) => set(name, e.target.value)} />}
     </fieldset>
   );
 
@@ -84,21 +88,29 @@ export default function ContactContent() {
     )],
     ["Tell us about your place", (
       <>
-        {chips("type", "What is it?", ["Clinic", "Hospital", "Hospital group", "Partner or reseller"])}
+        {chips("type", "What is it?", ["Clinic", "Hospital", "Hospital group", "Partner or reseller"], "Or type it")}
         {field("hospital", "Its name", { wide: true, maxLength: 150, autoComplete: "organization" })}
+        {chips("whitelabel", "Do you want white label: the software under your own name and logo?", ["Yes", "No", "Not sure"])}
+        {form.whitelabel === "Yes" && (
+          <div className="ct-preview ct-wide" aria-hidden="true">
+            <span>{(form.hospital || "Your hospital").trim().charAt(0).toUpperCase()}</span>
+            <b>{form.hospital || "Your hospital"}</b>
+            <small>Your name on the screen</small>
+          </div>
+        )}
       </>
     )],
     ["How big is your team?", (
       <>
-        {chips("doctors", "Doctors", ["1", "2 to 5", "6 to 20", "21 to 40", "More than 40"])}
-        {chips("branches", "Branches", ["1", "2 to 3", "4 or more"])}
+        {chips("doctors", "Doctors", ["1", "2 to 5", "6 to 20", "21 to 40", "More than 40"], "Or type a number")}
+        {chips("branches", "Branches", ["1", "2 to 3", "4 or more"], "Or type a number")}
       </>
     )],
     ["Where are you?", (
       <>
         {field("country", "Country", { options: COUNTRIES, autoComplete: "country-name" })}
         {field("city", "City", { maxLength: 80, autoComplete: "address-level2" })}
-        {form.topic === "white-label" && chips("server", "Where should it run?", ["On our own premises", "Not sure yet"])}
+        {form.whitelabel === "Yes" && chips("server", "Where should it run?", ["On our own premises", "Not sure yet"])}
       </>
     )],
     ["How do we reach you?", (
@@ -106,7 +118,12 @@ export default function ContactContent() {
         {field("name", "Your name", { wide: true, required: true, maxLength: 100, autoComplete: "name" })}
         {field("phone", "Phone", { type: "tel", required: true, maxLength: 30, pattern: "(\\D*\\d){7,}\\D*", title: "At least 7 digits", autoComplete: "tel" })}
         {field("email", "Email", { type: "email", required: true, maxLength: 150, pattern: "[^\\s@]+@[^\\s@]+\\.[^\\s@]+", autoComplete: "email" })}
-        {field("message", "Message (optional)", { wide: true, rows: 3, maxLength: 2000 })}
+        {field("message", "Message (optional)", { wide: true, rows: 3, maxLength: 2000, placeholder: "Write here, or tap a line below" })}
+        <div className="ct-quick ct-wide">
+          {QUICK.map((q) => (
+            <button type="button" key={q} disabled={(form.message || "").includes(q)} onClick={() => set("message", [form.message?.trim(), q].filter(Boolean).join("\n").slice(0, 2000))}>{q}</button>
+          ))}
+        </div>
         {/* a box people never see: only form-filling programs write in it */}
         <input className="ct-trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={form.website || ""} onChange={(e) => set("website", e.target.value)} />
       </>

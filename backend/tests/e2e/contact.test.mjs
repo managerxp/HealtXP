@@ -23,14 +23,14 @@ await resetDb();
 const server = await startServer({ extraEnv: { SMTP_HOST: "127.0.0.1", SMTP_PORT: String(smtp.address().port), SMTP_USER: "", SMTP_PASSWORD: "" } });
 after(() => { server.stop(); smtp.close(); });
 
-const good = { topic: "white-label", name: "Asha Rao", phone: "98765 04321", email: "asha@example.test", hospital: "Rao Hospital", doctors: "12", message: "Tell me more" };
+const good = { topic: "white-label", name: "Asha Rao", phone: "98765 04321", email: "asha@example.test", hospital: "Rao Hospital", whitelabel: "Yes", doctors: "12", message: "Tell me more" };
 const send = (body) => api("POST", "/api/contact", { body });
 
 test("CONTACT-01 a full enquiry reaches ManagerXP, with replies going to the sender", async () => {
   const r = await send(good);
   assert.equal(r.status, 200, JSON.stringify(r.data));
   assert.equal(mails.length, 1);
-  for (const part of ["To: hello@managerxp.com", "Reply-To: asha@example.test", "White label from Asha Rao", "Hospital or clinic: Rao Hospital", "Doctors: 12"]) assert.ok(mails[0].includes(part), part);
+  for (const part of ["To: hello@managerxp.com", "Reply-To: asha@example.test", "White label from Asha Rao", "Hospital or clinic: Rao Hospital", "Doctors: 12", "Wants white label: Yes"]) assert.ok(mails[0].includes(part), part);
 });
 
 test("CONTACT-02 incomplete or automatic messages send nothing", async () => {
