@@ -210,6 +210,7 @@ import teleconsultRouter from "./routes/teleconsult.js";
 import portalTeleRouter from "./routes/portalTele.js";
 import { publicClinic, portalBooking, staffDoctorBoard } from "./routes/booking.js";
 import publicPlans from "./routes/publicPlans.js";
+import contactRouter from "./routes/contact.js";
 import radiologyFlagsRouter from "./routes/radiologyFlags.js";
 import purchaseAnalyticsRouter from "./routes/purchaseAnalytics.js";
 import depreciationRouter from "./routes/depreciation.js";
@@ -353,6 +354,7 @@ app.use("/api/public-clinic", publicClinic);
 app.use("/api/doctor-board", staffDoctorBoard)
 app.use("/api/patient-record", patientRecordRouter);
 app.use("/api/public-plans", publicPlans);
+app.use("/api/contact", contactRouter);
 app.use("/api/video-visits", teleconsultRouter);
 app.use("/api/optical", opticalRouter);
 app.use("/api/ivf", ivfRouter);

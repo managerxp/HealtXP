@@ -13,7 +13,7 @@ export default function CreditsCard({ info, apiBase, onPaid }) {
   const n = (x) => x.toLocaleString("en-IN");
   const custom = (
     <Text fontSize="13px" mt="10px">
-      Need a different amount? <Link textDecoration="underline" href="mailto:support@managerxp.com?subject=HealthXP%20custom%20WhatsApp%20recharge">Contact us</Link> and we will add it to your account.
+      Need a different amount? <Link textDecoration="underline" href="/contact?about=support" isExternal>Contact us</Link> and we will add it to your account.
     </Text>
   );
   if (!c) return (
@@ -50,7 +50,7 @@ export default function CreditsCard({ info, apiBase, onPaid }) {
           </Flex>
           {info.payment
             ? <PayNow what="credits" pack={pack.code} amount={pack.price} payment={info.payment} apiBase={apiBase} onPaid={onPaid} />
-            : <Text fontSize="13px" mt="10px">To add this pack, <Link textDecoration="underline" href="mailto:support@managerxp.com?subject=HealthXP%20WhatsApp%20credits">email us</Link>.</Text>}
+            : <Text fontSize="13px" mt="10px">To add this pack, <Link textDecoration="underline" href="/contact?about=support" isExternal>contact us</Link>.</Text>}
           {custom}
         </>
       )}

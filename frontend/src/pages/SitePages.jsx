@@ -7,7 +7,7 @@ import { api } from "../utils/api";
 import TeamPricing from "./TeamPricing";
 import WhiteLabel from "./WhiteLabel";
 
-const CONTACT = "mailto:support@managerxp.com?subject=HealthXP";
+const CONTACT = "/contact?about=pricing";
 
 const SPECIALITIES = [
   ["Dental", "Drawn tooth chart, chair calendar, priced quotation, sittings and signed consent."],

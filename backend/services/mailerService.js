@@ -14,7 +14,7 @@ function getTransporter() {
 
   const port = parseInt(process.env.SMTP_PORT || "587", 10);
   const user = process.env.SMTP_USER?.trim();
-  const pass = process.env.SMTP_PASS?.trim();
+  const pass = (process.env.SMTP_PASS || process.env.SMTP_PASSWORD)?.trim(); // .env files use either name
 
   cachedTransporter = nodemailer.createTransport({
     host,
@@ -26,13 +26,14 @@ function getTransporter() {
   return cachedTransporter;
 }
 
-export async function sendEmail({ to, subject, html, text }) {
+export async function sendEmail({ to, subject, html, text, replyTo }) {
   if (!to || !String(to).trim()) {
     return { sent: false, skipped: true, reason: "missing_recipient" };
   }
 
   const from =
     process.env.MAIL_FROM?.trim() ||
+    process.env.MAIL_FROM_ADDRESS?.trim() ||
     process.env.SMTP_USER?.trim() ||
     "noreply@healthxp.local";
 
@@ -47,6 +48,7 @@ export async function sendEmail({ to, subject, html, text }) {
   try {
     const info = await transporter.sendMail({
       from,
+      replyTo: replyTo || undefined,
       to: String(to).trim(),
       subject,
       text: text || undefined,

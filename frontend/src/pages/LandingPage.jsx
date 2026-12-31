@@ -32,6 +32,7 @@ import { useAuth } from "../context/AuthContext";
 import healthxpLogo from "../assets/logo/healthxp-mark-light.svg";
 import "./LandingPage.css";
 import { FeaturesContent, PricingContent, WhyContent, HowContent } from "./SitePages";
+import ContactContent from "./Contact";
 import SiteNav from "../components/SiteNav";
 import ScrollHero from "../components/ScrollHero";
 import WhiteLabel from "./WhiteLabel";
@@ -477,6 +478,7 @@ const SITE_PAGES = [
   ["/how-it-works", "How it works"],
   ["/features", "Features"],
   ["/pricing", "Pricing"],
+  ["/contact", "Contact us"],
 ];
 
 const LandingPage = ({ page = "home" }) => {
@@ -705,6 +707,7 @@ const LandingPage = ({ page = "home" }) => {
         {page === "pricing" && <PricingContent />}
         {page === "why" && <WhyContent />}
         {page === "how" && <HowContent />}
+        {page === "contact" && <ContactContent />}
         {/* What Makes HealthXP Special */}
         {(page === "home" || page === "why") && (
         <section id="highlights" className="hxp-lp-section">

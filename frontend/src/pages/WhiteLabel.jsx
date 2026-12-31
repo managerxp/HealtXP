@@ -2,7 +2,7 @@
 import React from "react";
 import "./WhiteLabel.css";
 
-const CONTACT = "mailto:support@managerxp.com?subject=HealthXP%20white%20label";
+const CONTACT = "/contact?about=white-label";
 
 const PARTS = [
   ["Your brand", "Your name, logo and colours on the software your staff and patients use."],
