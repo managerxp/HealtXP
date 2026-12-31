@@ -1,4 +1,4 @@
-// The Why, How it works, Features and Pricing pages of the website. Header and footer come from LandingPage, so they match the home page.
+// The Features and Pricing pages, and the home page sections for getting started and questions, of the website. Header and footer come from LandingPage, so they match the home page.
 // Prices and what each plan includes come from the super admin's plans (/public-plans).
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -24,9 +24,9 @@ const SPECIALITIES = [
 
 const MODULES = [
   { icon: Stethoscope, title: "Outpatients", items: ["Check-in and tokens", "Waiting-room TV", "Nurse vitals and triage", "Doctor case sheet and prescription", "Drug interaction and allergy warnings", "Video visits"] },
-  { icon: BedDouble, title: "Wards and theatre", items: ["Admission and bed chart", "Doctor and nursing rounds", "Discharge summary and clearance", "Surgery orders and safety checklist", "Anaesthesia check, recovery, implants", "Emergency and triage"] },
+  { icon: BedDouble, title: "Wards and theatre", items: ["Admission and bed chart", "Doctor and nursing rounds", "Discharge summary and clearance", "Medicines checked at admission, transfer and discharge", "Surgery orders and safety checklist", "Anaesthesia check, recovery, implants", "Emergency and triage"] },
   { icon: FlaskConical, title: "Lab and radiology", items: ["Test list and sample collection", "Barcode labels", "Result entry and verification", "Scan reports with a second-doctor check", "DICOM image viewer", "Alerts for urgent results"] },
-  { icon: Pill, title: "Pharmacy", items: ["Dispensing from the prescription", "Batch and expiry control", "Returns", "Pharmacy reports"] },
+  { icon: Pill, title: "Pharmacy", items: ["Dispensing from the prescription", "Batch and expiry control", "Stock closest to expiry used first", "Low-stock warnings", "Returns", "Pharmacy reports"] },
   { icon: Wallet, title: "Billing and accounts", items: ["Bills, quotations and discounts", "Tax settings", "Insurance and TPA claims", "Vouchers, day book and ledgers", "Payables and receivables"] },
   { icon: Boxes, title: "Stores and equipment", items: ["Purchase requests, orders and approvals", "Goods receipt and stock", "Store transfers", "Equipment upkeep and depreciation", "Sterile supply (CSSD)", "Blood bank, diet and kitchen"] },
   { icon: Users, title: "Staff", items: ["Doctor shifts and rosters", "Attendance and leave", "Salary, payslips and TDS", "Appraisals", "Each role sees only its own screens"] },
@@ -134,15 +134,15 @@ const Panel = ({ id, title, sub, children }) => (
 );
 const ticks = (items) => <ul className="lp-ticks">{items.map((i) => <li key={i}><Check size={16} aria-hidden="true" />{i}</li>)}</ul>;
 
-// [the problem, what HealthXP does about it, why that matters to you]
-const REASONS = [
-  ["The same patient is typed again at every desk", "The patient is registered once and gets one number. The nurse, doctor, lab, pharmacy and billing counter all open the same record.", "Less typing, fewer wrong names and no lost papers."],
-  ["Patients wait without knowing their turn", "Check-in gives a token for the doctor. A waiting-room TV shows who is next, and patients can follow the queue on their phone.", "Fewer people asking at the desk."],
-  ["Things get used but not billed", "Consultation, lab tests, medicines and procedures are picked from your own price list, and the bill is made from them.", "You see what was billed, paid and still due."],
-  ["Medicine stock runs out or expires", "Dispensing takes from the stock by batch and expiry date, and purchases add to it.", "You know what to reorder and what is about to expire."],
-  ["Every clinic works differently", "Choose a clinic or a hospital menu and your speciality. Set for each doctor whether patients see the nurse first.", "Staff see only the screens they need, so there is less to learn."],
-  ["Patient records must stay private", "Each person signs in with their own login and sees only their role's screens. Two-step sign-in and a record of who saw what are built in.", "You can check who opened a record."],
-  ["Software costs grow with every user", "Plans are sized by the number of doctors. Nurses, reception and other staff are free.", "Give every desk its own login without extra cost."],
+// [question, answer]
+const FAQ = [
+  ["Do we have to type a patient's details at every desk?", "No. The patient is registered once and gets one number. The nurse, doctor, lab, pharmacy and billing counter all open the same record."],
+  ["How do patients know when it is their turn?", "Check-in gives a token for the doctor. A waiting-room TV shows who is next, and patients can follow the queue on their phone."],
+  ["How are bills made?", "Consultation, lab tests, medicines and procedures are picked from your own price list, and the bill is made from them. You see what was billed, paid and still due."],
+  ["Will we know when medicine is running out or about to expire?", "Yes. Dispensing takes from the stock by batch and expiry date, and purchases add to it, so you know what to reorder and what is about to expire."],
+  ["Our clinic works differently. Will it fit?", "You choose a clinic or a hospital menu and your speciality, and set for each doctor whether patients see the nurse first. Staff see only the screens they need."],
+  ["Are patient records kept private?", "Each person signs in with their own login and sees only their role's screens. Two-step sign-in and a record of who saw what are built in."],
+  ["Do we pay for every staff login?", "No. Plans are sized by the number of doctors. Nurses, reception and other staff are free."],
 ];
 
 const STARTING = [
@@ -164,13 +164,12 @@ const VISIT = [
 
 const trial = <p style={{ margin: "20px 0 0" }}><Link className="hxp-lp-btn hxp-lp-btn--primary" to="/login?mode=signup">Start free trial</Link></p>;
 
-export function WhyContent() {
+export function FaqContent() {
   return (
-    <Panel title="Why choose HealthXP" sub="The everyday problems of a clinic or hospital, what HealthXP does about each one, and why it matters.">
-      <ul className="lp-rows">
-        {REASONS.map(([problem, does, why]) => <li key={problem}><h3>{problem}</h3><p>{does} {why}</p></li>)}
-      </ul>
-      {trial}
+    <Panel id="faq" title="Questions hospitals ask">
+      <div className="lp-faq">
+        {FAQ.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
+      </div>
     </Panel>
   );
 }
