@@ -49,5 +49,8 @@
   .sn-short { display: inline; }
 }
 
+/* with the menu open the bar is solid, or the dark picture behind it shows through as grey */
+.sn:has(.sn-burger[aria-expanded="true"]) { background: #fff; transition: none; }
+
 /* the menu has its own trial button */
 .sn:has(.sn-burger[aria-expanded="true"]) .sn-actions > .sn-cta { visibility: hidden; }
