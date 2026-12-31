@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Area, Bar, BarChart, CartesianGrid, Cell, ComposedChart, Legend, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { HxBars, HxColumns, HxDonut, HxSeries } from "../components/Charts";
 import { api } from "../utils/api";
 import { CalendarPlus, ClipboardList, FileText, HeartPulse, Hourglass, IndianRupee, Pill, Receipt, Stethoscope, UserPlus } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
@@ -34,18 +34,8 @@ const Panel = ({ title, children, empty, wide, height = 180 }) => (
     {empty ? <p style={{ margin: "24px 0 8px", opacity: 0.55, fontSize: 13 }}>Nothing recorded in this period.</p> : <div style={{ height, marginTop: 10 }}>{children}</div>}
   </div>
 );
-const Bars = ({ data, money, color = INK }) => (
-  <ResponsiveContainer width="100%" height="100%"><BarChart data={data} layout="vertical" margin={{ left: 8, right: 16 }}>
-    <XAxis type="number" hide /><YAxis type="category" dataKey="name" width={120} tick={{ fontSize: 12 }} tickFormatter={clip} interval={0} axisLine={false} tickLine={false} />
-    <Tooltip formatter={(v) => (money ? inr(v) : v)} /><Bar dataKey="value" fill={color} radius={[0, 8, 8, 0]} barSize={14} />
-  </BarChart></ResponsiveContainer>
-);
-const Donut = ({ data, money }) => (
-  <ResponsiveContainer width="100%" height="100%"><PieChart>
-    <Pie data={data} dataKey="value" nameKey="name" innerRadius={50} outerRadius={80} paddingAngle={2}>{data.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}</Pie>
-    <Tooltip formatter={(v) => (money ? inr(v) : v)} /><Legend iconSize={10} wrapperStyle={{ fontSize: 12 }} />
-  </PieChart></ResponsiveContainer>
-);
+const Bars = ({ data, money, color = INK }) => <HxBars data={data.map((d) => ({ name: clip(d.name), value: Number(d.value) }))} color={color} format={money ? inr : undefined} />;
+const Donut = ({ data, money }) => <HxDonut data={data} format={money ? inr : undefined} />;
 // a number with its icon; "change" compares with the period just before
 const Card = ({ icon: Icon, color, label, value, note, to, change }) => {
   const inner = <>
@@ -71,7 +61,7 @@ export function Today() {
   }, [range]);
   if (bad) return <p style={{ margin: "0 0 16px", color: "#B45309" }}>The numbers could not be loaded. Refresh the page to try again.</p>;
   if (!s) return <p style={{ margin: "0 0 16px", opacity: 0.6 }}>Loading the numbers…</p>;
-  const b = s.bi, t = b.totals, p = b.previous, day = (d) => d.slice(5);
+  const b = s.bi, t = b.totals, p = b.previous;
   const grid = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(160px, 100%), 1fr))", gap: 16 };
   const two = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))", gap: 16, marginTop: 16 };
   const h2 = { fontSize: 17, margin: 0 };
@@ -119,13 +109,10 @@ export function Today() {
       </div>
       <div style={two}>
         <Panel wide height={200} title="Income and visits, day by day" empty={!t.income && !t.visits}>
-          <ResponsiveContainer width="100%" height="100%"><ComposedChart data={b.byDay} margin={{ left: 0, right: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#EFEFEF" /><XAxis dataKey="day" tickFormatter={day} tick={{ fontSize: 11 }} minTickGap={16} />
-            <YAxis yAxisId="money" tickFormatter={short} tick={{ fontSize: 11 }} width={48} /><YAxis yAxisId="count" orientation="right" allowDecimals={false} tick={{ fontSize: 11 }} width={32} />
-            <Tooltip formatter={(v, n) => (n === "Income" ? inr(v) : v)} labelFormatter={day} /><Legend iconSize={10} wrapperStyle={{ fontSize: 12 }} />
-            <Bar yAxisId="count" name="Visits" dataKey="visits" fill={LAVENDER} radius={[8, 8, 0, 0]} barSize={14} />
-            <Area yAxisId="money" name="Income" type="monotone" dataKey="income" stroke={INK} strokeWidth={2} fill={GREEN} fillOpacity={0.3} />
-          </ComposedChart></ResponsiveContainer>
+          <HxSeries data={b.byDay} money={short} series={[
+            { key: "visits", name: "Visits", color: LAVENDER, type: "bar", axis: "right" },
+            { key: "income", name: "Income", color: INK, fill: GREEN, type: "area", format: inr },
+          ]} />
         </Panel>
         <Panel title="Income by service" empty={!b.incomeByService.length}><Bars data={b.incomeByService} money /></Panel>
         <Panel title="How patients paid" empty={!b.incomeByMode.length}><Donut data={b.incomeByMode} money /></Panel>
@@ -133,7 +120,7 @@ export function Today() {
         <Panel title="Common diagnoses" empty={!b.topDiagnoses.length}><Bars data={b.topDiagnoses} /></Panel>
         <Panel title="Patients by age" empty={!b.byAge.length}><Bars data={b.byAge} color={LAVENDER} /></Panel>
         <Panel title="Patients by gender" empty={!b.byGender.length}><Donut data={b.byGender} /></Panel>
-        <Panel title="Busiest hours" empty={!b.byHour.length}><ResponsiveContainer width="100%" height="100%"><BarChart data={b.byHour} margin={{ left: 0, right: 8 }}><XAxis dataKey="hour" tickFormatter={(h) => `${h}h`} tick={{ fontSize: 11 }} /><YAxis allowDecimals={false} tick={{ fontSize: 11 }} width={32} /><Tooltip labelFormatter={(h) => `${h}:00`} /><Bar name="Visits" dataKey="visits" fill={INK} radius={[8, 8, 0, 0]} barSize={14} /></BarChart></ResponsiveContainer></Panel>
+        <Panel title="Busiest hours" empty={!b.byHour.length}><HxColumns data={b.byHour.map((h) => ({ name: `${h.hour}h`, value: h.visits }))} name="Visits" color={INK} /></Panel>
         <Panel title="Appointments by status" empty={!b.appointmentsByStatus.length}><Donut data={b.appointmentsByStatus} /></Panel>
       </div>
     </div>

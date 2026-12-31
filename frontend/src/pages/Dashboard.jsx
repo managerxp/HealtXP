@@ -21,23 +21,7 @@ import {
   Users,
 } from "lucide-react";
 import { Flex, Progress, Spinner, Text, VStack, useToast } from "@chakra-ui/react";
-import {
-  Area,
-  AreaChart,
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  Legend,
-  Line,
-  LineChart,
-  Pie,
-  PieChart,
-  ResponsiveContainer,
-  Tooltip as RechartsTooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
+import { CHART_COLORS, HxColumns, HxBars, HxDonut, HxSeries } from "../components/Charts";
 import { useAuth } from "../context/AuthContext";
 import {
   FeatureCard,
@@ -67,30 +51,7 @@ const getDefaultMyClinicData = () => ({
   data: [],
 });
 
-const DarkChartTooltip = ({ active, payload, label, formatter, labelFormatter }) => {
-  if (!active || !payload || !payload.length) return null;
-  return (
-    <div
-      style={{
-        background: "#111111",
-        color: "#FFFFFF",
-        padding: "8px 12px",
-        borderRadius: "999px",
-        fontSize: "12px",
-        fontWeight: 600,
-        boxShadow: "0 10px 24px rgba(13, 11, 22, 0.22)",
-        whiteSpace: "nowrap",
-      }}
-    >
-      {label ? `${labelFormatter ? labelFormatter(label) : label}: ` : ""}
-      {payload
-        .map((entry) => `${entry.name} ${formatter ? formatter(entry.value) : entry.value}`)
-        .join(" · ")}
-    </div>
-  );
-};
 
-const HXP_CHART_COLORS = ["#111111", "#A39AF5", "#A6E89B", "#666670", "#D4D0FA", "#D6F4D1"];
 
 function getGreetingPrefix() {
   const hr = new Date().getHours();
@@ -669,52 +630,15 @@ const ComprehensiveDashboard = () => {
 
               <div style={{ height: "220px", minWidth: 0 }}>
                 {combinedStatisticsData.length > 0 ? (
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart
-                      data={combinedStatisticsData}
-                      margin={{ top: 10, right: 12, left: -20, bottom: 0 }}
-                    >
-                      <CartesianGrid strokeDasharray="3 3" stroke="#F0F0F3" vertical={false} />
-                      <XAxis
-                        dataKey="date"
-                        tick={{ fontSize: 11, fill: "#6B6B75" }}
-                        tickFormatter={formatDate}
-                        axisLine={false}
-                        tickLine={false}
-                      />
-                      <YAxis
-                        tick={{ fontSize: 11, fill: "#6B6B75" }}
-                        allowDecimals={false}
-                        axisLine={false}
-                        tickLine={false}
-                      />
-                      <RechartsTooltip
-                        content={<DarkChartTooltip labelFormatter={formatDate} />}
-                      />
-                      {statTab !== "billing" && (
-                        <Line
-                          type="monotone"
-                          dataKey={statTab === "new" ? "new_visits" : "visits"}
-                          name="Visits"
-                          stroke="#111111"
-                          strokeWidth={2.4}
-                          dot={false}
-                          activeDot={{ r: 5, fill: "#111111" }}
-                        />
-                      )}
-                      {statTab !== "new" && (
-                        <Line
-                          type="monotone"
-                          dataKey={statTab === "billing" ? "billed_k" : "new_visits"}
-                          name={statTab === "billing" ? "Billed (₹k)" : "New"}
-                          stroke="#A39AF5"
-                          strokeWidth={2.4}
-                          dot={false}
-                          activeDot={{ r: 5, fill: "#A39AF5" }}
-                        />
-                      )}
-                    </LineChart>
-                  </ResponsiveContainer>
+                  <HxSeries
+                    data={combinedStatisticsData}
+                    x="date"
+                    series={[
+                      statTab !== "billing" && { key: statTab === "new" ? "new_visits" : "visits", name: "Visits", color: CHART_COLORS[0] },
+                      statTab !== "new" && { key: statTab === "billing" ? "billed_k" : "new_visits", name: statTab === "billing" ? "Billed (₹k)" : "New", color: "#A39AF5" },
+                    ].filter(Boolean)}
+                    legend={false}
+                  />
                 ) : (
                   <div
                     style={{
@@ -779,15 +703,7 @@ const ComprehensiveDashboard = () => {
             </div>
 
             <div style={{ height: "220px" }}>
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={myClinicChartData} margin={{ top: 5, right: 10, left: -15, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#F0F0F3" vertical={false} />
-                  <XAxis dataKey="name" tick={{ fontSize: 11, fill: "#6B6B75" }} axisLine={false} tickLine={false} />
-                  <YAxis tick={{ fontSize: 11, fill: "#6B6B75" }} allowDecimals={false} axisLine={false} tickLine={false} />
-                  <RechartsTooltip content={<DarkChartTooltip />} cursor={{ fill: "#F7F7F9" }} />
-                  <Bar dataKey="count" name="Patients" radius={[10, 10, 0, 0]} barSize={36} />
-                </BarChart>
-              </ResponsiveContainer>
+              <HxColumns data={myClinicChartData} y="count" name="Patients" barWidth={36} />
             </div>
           </SurfacePanel>
         )}
@@ -804,29 +720,7 @@ const ComprehensiveDashboard = () => {
             <SurfacePanel title="Gender demographics">
               <div style={{ height: "220px", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 {genderData.length > 0 ? (
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie
-                        data={genderData}
-                        dataKey="value"
-                        nameKey="name"
-                        cx="50%"
-                        cy="50%"
-                        outerRadius={72}
-                        innerRadius={46}
-                        paddingAngle={3}
-                      >
-                        {genderData.map((_, index) => (
-                          <Cell
-                            key={index}
-                            fill={index === 0 ? "#111111" : index === 1 ? "#A39AF5" : "#A6E89B"}
-                          />
-                        ))}
-                      </Pie>
-                      <RechartsTooltip content={<DarkChartTooltip />} />
-                      <Legend wrapperStyle={{ fontSize: "12px", color: "#5C5C66" }} />
-                    </PieChart>
-                  </ResponsiveContainer>
+                  <HxDonut data={genderData} />
                 ) : (
                   <Text fontSize="12.5px" color="#6B6B75">
                     No demographic data available
@@ -866,19 +760,7 @@ const ComprehensiveDashboard = () => {
             <SurfacePanel title="Visit frequency">
               <div style={{ height: "220px" }}>
                 {visitFreqData.length > 0 ? (
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart
-                      data={visitFreqData}
-                      layout="vertical"
-                      margin={{ top: 0, right: 10, left: 0, bottom: 0 }}
-                    >
-                      <CartesianGrid strokeDasharray="3 3" stroke="#F0F0F3" horizontal={false} />
-                      <XAxis type="number" tick={{ fontSize: 11, fill: "#6B6B75" }} allowDecimals={false} axisLine={false} tickLine={false} />
-                      <YAxis dataKey="name" type="category" tick={{ fontSize: 11, fill: "#5C5C66" }} width={80} axisLine={false} tickLine={false} />
-                      <RechartsTooltip content={<DarkChartTooltip />} cursor={{ fill: "#F7F7F9" }} />
-                      <Bar dataKey="count" name="Patients" fill="#A39AF5" radius={[0, 8, 8, 0]} barSize={16} />
-                    </BarChart>
-                  </ResponsiveContainer>
+                  <HxBars data={visitFreqData.map((d) => ({ name: d.name, value: Number(d.count) }))} color="#A39AF5" name="Patients" />
                 ) : (
                   <Text fontSize="12.5px" color="#6B6B75">
                     No visit frequency data available
@@ -901,15 +783,7 @@ const ComprehensiveDashboard = () => {
             <SurfacePanel title="Staff by department">
               <div style={{ height: "230px" }}>
                 {empDeptData.length > 0 ? (
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={empDeptData} margin={{ top: 5, right: 10, left: -15, bottom: 0 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#F0F0F3" vertical={false} />
-                      <XAxis dataKey="name" tick={{ fontSize: 11, fill: "#6B6B75" }} axisLine={false} tickLine={false} />
-                      <YAxis tick={{ fontSize: 11, fill: "#6B6B75" }} allowDecimals={false} axisLine={false} tickLine={false} />
-                      <RechartsTooltip content={<DarkChartTooltip />} cursor={{ fill: "#F7F7F9" }} />
-                      <Bar dataKey="count" name="Staff" fill="#111111" radius={[8, 8, 0, 0]} barSize={28} />
-                    </BarChart>
-                  </ResponsiveContainer>
+                  <HxColumns data={empDeptData} y="count" name="Staff" barWidth={28} />
                 ) : (
                   <Text fontSize="12.5px" color="#6B6B75">
                     No workforce data available
@@ -1001,83 +875,20 @@ const ComprehensiveDashboard = () => {
               }}
             >
               <div style={{ height: "240px" }}>
-                <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart
-                    data={sortedBillingTrend}
-                    margin={{ top: 5, right: 10, left: -10, bottom: 0 }}
-                  >
-                    <defs>
-                      <linearGradient id="hxpPaidGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#A6E89B" stopOpacity={0.5} />
-                        <stop offset="95%" stopColor="#A6E89B" stopOpacity={0} />
-                      </linearGradient>
-                      <linearGradient id="hxpBilledGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#A39AF5" stopOpacity={0.35} />
-                        <stop offset="95%" stopColor="#A39AF5" stopOpacity={0} />
-                      </linearGradient>
-                    </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#F0F0F3" vertical={false} />
-                    <XAxis
-                      dataKey="date"
-                      tick={{ fontSize: 11, fill: "#6B6B75" }}
-                      tickFormatter={formatDate}
-                      axisLine={false}
-                      tickLine={false}
-                    />
-                    <YAxis
-                      tick={{ fontSize: 11, fill: "#6B6B75" }}
-                      tickFormatter={(val) => `₹${val > 999 ? `${(val / 1000).toFixed(0)}k` : val}`}
-                      axisLine={false}
-                      tickLine={false}
-                    />
-                    <RechartsTooltip
-                      content={<DarkChartTooltip formatter={formatCurrency} labelFormatter={formatDate} />}
-                    />
-                    <Area
-                      type="monotone"
-                      dataKey="total_amount"
-                      name="Billed"
-                      stroke="#111111"
-                      strokeWidth={2.2}
-                      fill="url(#hxpBilledGrad)"
-                    />
-                    <Area
-                      type="monotone"
-                      dataKey="paid_amount"
-                      name="Collected"
-                      stroke="#A39AF5"
-                      strokeWidth={2.2}
-                      fill="url(#hxpPaidGrad)"
-                    />
-                  </AreaChart>
-                </ResponsiveContainer>
+                <HxSeries
+                  data={sortedBillingTrend.map((d) => ({ ...d, total_amount: Number(d.total_amount), paid_amount: Number(d.paid_amount) }))}
+                  x="date"
+                  money={(v) => `₹${v > 999 ? `${(v / 1000).toFixed(0)}k` : v}`}
+                  series={[
+                    { key: "total_amount", name: "Billed", color: CHART_COLORS[0], fill: "#A39AF5", type: "area", format: formatCurrency },
+                    { key: "paid_amount", name: "Collected", color: "#A39AF5", fill: "#A6E89B", type: "area", format: formatCurrency },
+                  ]}
+                />
               </div>
 
               <div style={{ height: "240px", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 {paymentModeData.length > 0 ? (
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie
-                        data={paymentModeData}
-                        dataKey="value"
-                        nameKey="name"
-                        cx="50%"
-                        cy="50%"
-                        outerRadius={74}
-                        innerRadius={48}
-                        paddingAngle={3}
-                      >
-                        {paymentModeData.map((_, index) => (
-                          <Cell
-                            key={index}
-                            fill={HXP_CHART_COLORS[index % HXP_CHART_COLORS.length]}
-                          />
-                        ))}
-                      </Pie>
-                      <RechartsTooltip content={<DarkChartTooltip />} />
-                      <Legend wrapperStyle={{ fontSize: "12px", color: "#5C5C66" }} />
-                    </PieChart>
-                  </ResponsiveContainer>
+                  <HxDonut data={paymentModeData} />
                 ) : (
                   <Text fontSize="12.5px" color="#6B6B75">
                     No payment mode breakdown available

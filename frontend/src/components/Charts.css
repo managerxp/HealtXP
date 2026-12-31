@@ -1,0 +1,34 @@
+/* Bklit charts, in the website's colours (the --hx-* variables already switch for dark mode) */
+:root {
+  --chart-1: var(--hx-ink, #111111);
+  --chart-2: #a39af5;
+  --chart-3: #a6e89b;
+  --chart-line-primary: var(--hx-ink, #111111);
+  --chart-line-secondary: #a39af5;
+  --chart-background: var(--hx-surface, #ffffff);
+  --chart-grid: var(--hxp-border-soft, #efefef);
+  --chart-label: var(--hx-muted, #6b6b75);
+  --chart-crosshair: var(--hx-muted, #6b6b75);
+  --chart-tooltip-background: #111111;
+  --chart-tooltip-foreground: #ffffff;
+  --chart-tooltip-muted: #c9c9d1;
+  --bklit-foreground: var(--hx-ink, #111111);
+  --bklit-background: var(--hx-surface, #ffffff);
+}
+
+.hx-chart { width: 100%; height: 100%; }
+/* Bklit cuts bar names at 70px; ours are longer */
+.hx-names span { max-width: 112px !important; }
+
+.hx-series { display: flex; flex-direction: column; height: 100%; }
+.hx-series > .hx-chart { flex: 1; min-height: 0; }
+
+.hx-donut { display: flex; flex-direction: column; height: 100%; width: 100%; }
+.hx-donut-ring { position: relative; flex: 1; min-height: 0; display: flex; justify-content: center; }
+.hx-donut-ring > :first-child { height: 100%; width: auto !important; aspect-ratio: 1; flex: none; }
+.hx-donut-centre { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; font-size: 12px; }
+.hx-donut-centre b { font-size: 16px; }
+
+.hx-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; font-size: 12px; padding-top: 6px; }
+.hx-legend span { display: inline-flex; align-items: center; gap: 6px; text-transform: capitalize; }
+.hx-legend i { width: 10px; height: 10px; border-radius: 3px; }
