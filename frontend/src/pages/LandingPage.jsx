@@ -5,7 +5,11 @@ import { useAuth } from "../context/AuthContext";
 import healthxpLogo from "../assets/logo/healthxp-mark-light.svg";
 import dashboardShot from "../assets/screens/dashboard.webp";
 import checkinShot from "../assets/screens/checkin.webp";
-import dentalShot from "../assets/screens/dental.webp";
+import dentalPic from "../assets/specialities/dental.webp";
+import eyePic from "../assets/specialities/eye.webp";
+import ivfPic from "../assets/specialities/gynaecology.webp";
+import babyPic from "../assets/specialities/pregnancy.webp";
+import bodyPic from "../assets/specialities/body.webp";
 import billingShot from "../assets/screens/billing.webp";
 import "./LandingPage.css";
 import { FeaturesContent, PricingContent, HowContent, FaqContent } from "./SitePages";
@@ -18,8 +22,16 @@ import WhiteLabel from "./WhiteLabel";
 const SCREENS = [
   [dashboardShot, 1366, 1090, "Dashboard", "The day at a glance: visits, money due, beds, lab reports and which doctors are in.", "Dashboard with appointment list, shortcut buttons, waiting counts and doctors online"],
   [checkinShot, 1326, 578, "Reception", "Today's patients and one button to check each in.", "Check-in screen listing four patients, each with a Check In button"],
-  [dentalShot, 1286, 490, "Doctor", "A dentist gets a tooth chart and a costed plan. Each speciality gets its own screens.", "Dental screen with a numbered tooth chart and a treatment plan"],
   [billingShot, 1150, 514, "Billing", "Find the patient, add the service, take cash, UPI or card.", "New bill window with a patient search and payment choices"],
+];
+
+// the 3D screens, pictured from the same models the app uses
+const SPECIALITIES = [
+  [dentalPic, "Dental", "Tooth chart, and each treatment shown step by step.", "A tooth cut in half, with gum and bone"],
+  [eyePic, "Eye", "Cataract, glaucoma and more, on an eye cut in half.", "An eye cut in half"],
+  [ivfPic, "Fertility and IVF", "Each stage, from growing the eggs to the pregnancy test.", "A womb with its tubes and ovaries"],
+  [babyPic, "Pregnancy", "The baby in the womb, week by week.", "A baby before birth"],
+  [bodyPic, "Whole body", "Shows the parts linked to a patient's results.", "A see-through body showing the organs"],
 ];
 
 const SITE_PAGES = [
@@ -89,6 +101,19 @@ const LandingPage = ({ page = "home" }) => {
 
         {page === "home" && (
           <>
+            <section className="lp-spec" aria-labelledby="spec-title">
+              <h2 id="spec-title">Show patients what is happening, in 3D</h2>
+              <p>Your doctor turns the picture and explains, so the patient can see it before deciding.</p>
+              <ul>
+                {SPECIALITIES.map(([src, name, text, alt]) => (
+                  <li key={name}><img src={src} width="640" height="640" alt={alt} loading="lazy" /><h3>{name}</h3><p>{text}</p></li>
+                ))}
+              </ul>
+              <small>
+                <Link to="/features">Screens for other specialities too</Link>. Anatomy: HuBMAP Human Reference Atlas and BodyParts3D, © The Database Center for Life Science (both CC BY 4.0), simplified.
+              </small>
+            </section>
+
             <section className="lp-screens" aria-labelledby="screens-title">
               <h2 id="screens-title">What your staff will see</h2>
               {SCREENS.map(([src, width, height, role, text, alt]) => (

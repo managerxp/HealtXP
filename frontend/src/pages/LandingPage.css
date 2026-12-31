@@ -690,10 +690,27 @@
 .lp-branches td em { display: inline-block; font-style: normal; font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #A6E89B; color: #161616; }
 @media (max-width: 420px) { .lp-branches td strong { display: block; font-size: 17px; margin: 0 0 4px; } .lp-branches td em { white-space: nowrap; font-size: 11px; padding: 2px 6px; } }
 
+/* ---- the 3D speciality screens ---- */
+.lp-spec { margin: 72px 0 0; }
+.lp-spec h2 { margin: 0; font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif; font-size: clamp(32px, 4vw, 54px); line-height: 1.04; letter-spacing: -0.025em; }
+.lp-spec > p { margin: 16px 0 28px; max-width: 52ch; font-size: 17px; line-height: 1.6; color: #45454F; }
+.hxp-lp .lp-spec ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.lp-spec img { display: block; width: 100%; height: auto; border-radius: 18px; }
+.lp-spec h3 { margin: 12px 0 4px; font-size: 16px; font-weight: 800; }
+.lp-spec li p { margin: 0; font-size: 14px; line-height: 1.5; color: #45454F; }
+.lp-spec small { display: block; margin-top: 18px; font-size: 12.5px; color: #6F6F7B; }
+@media (max-width: 900px) { .hxp-lp .lp-spec ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .lp-spec { margin-top: 48px; } .hxp-lp .lp-spec ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+  /* the odd one out sits across both columns, picture beside its words */
+  .hxp-lp .lp-spec li:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; align-content: center; }
+  .lp-spec li:last-child img { grid-row: span 2; } .lp-spec li:last-child h3 { align-self: end; margin-top: 0; } }
+
 /* ---- real screens ---- */
-.lp-screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 28px; margin: 72px 0; }
+.lp-screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; margin: 72px 0; }
 .lp-screens h2, .lp-price h2, .lp-cta h2 { margin: 0; font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif; font-size: clamp(32px, 4vw, 54px); line-height: 1.04; letter-spacing: -0.025em; }
-.lp-screens h2, .lp-screens > p, .lp-screens figure:nth-of-type(-n+2) { grid-column: 1 / -1; }
+.lp-screens h2, .lp-screens > p { grid-column: 1 / -1; }
+/* small, even pictures; a click shows the whole screen */
+.lp-screens figure img { aspect-ratio: 16 / 11; object-fit: cover; object-position: left top; }
 .lp-screens figure { min-width: 0; margin: 0; animation: lp-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
 .lp-screens img { display: block; width: 100%; height: auto; border: 1px solid #E4E4EA; border-radius: 18px; background: #FFFFFF; box-shadow: 0 24px 50px -30px rgba(13, 11, 22, 0.35); }
 .lp-screens figcaption { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 14px; font-size: 15px; line-height: 1.5; color: #45454F; }
