@@ -95,6 +95,8 @@ test("CF-08 the clinic home numbers match what the day's work produced", async (
   assert.equal(s.registeredToday, await n("SELECT COUNT(*)::int n FROM patients WHERE hospital_id = $1"));
   assert.equal(s.visitsToday, await n("SELECT COUNT(*)::int n FROM opd_visits WHERE hospital_id = $1 AND DATE(visit_date) = CURRENT_DATE"));
   assert.equal(s.waitingNurse + s.waitingDoctor + s.seenToday <= s.visitsToday, true);
+  assert.equal(s.labWaiting, await n("SELECT COUNT(*)::int n FROM investigation_orders WHERE hospital_id = $1 AND test_type = 'lab' AND COALESCE(status, '') NOT IN ('completed', 'cancelled')"));
+  assert.ok(s.freeBeds <= s.totalBeds, "free beds never exceed beds");
   assert.ok(s.registeredToday >= 2 && s.visitsToday >= 2, JSON.stringify(s));
   assert.equal(s.collectedToday, Number((await sql("SELECT COALESCE(SUM(amount),0) n FROM billing_payments WHERE hospital_id = $1", [id.h])).rows[0].n)); assert.ok(s.collectedToday > 0);
   for (const range of ["today", "7", "30", "month", "year"]) { const r = (await call("GET", `/api/clinic-summary?range=${range}`)).data.data.bi; assert.equal(r.range, range); assert.equal(r.totals.visits, s.visitsToday, range); assert.equal(r.totals.income, s.collectedToday, range); assert.ok(Array.isArray(r.byDoctor) && Array.isArray(r.incomeByMode) && Array.isArray(r.byAge) && r.byDay.length >= 1, range); }

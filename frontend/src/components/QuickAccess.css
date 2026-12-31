@@ -10,3 +10,11 @@
 .hx-doctors { background: var(--hx-surface, #fff); border-radius: var(--hxp-radius-card, 24px); box-shadow: var(--hx-shadow); padding: 20px 22px; min-width: 0; }
 .hx-doctors header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .hx-doctors header span, .hx-doctors p { font-size: 13px; color: var(--hx-muted, #6b6b75); }
+
+.hx-live { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.hx-live > * { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 10px; padding: 18px 20px; background: var(--hx-surface, #fff); border-radius: var(--hxp-radius-card, 24px); box-shadow: var(--hx-shadow); color: var(--hx-ink, #161616); }
+.hx-live a:hover { outline: 2px solid #a39af5; }
+.hx-live span { font-size: 13px; font-weight: 600; }
+.hx-live strong, .hx-live small { grid-column: 1 / -1; }
+.hx-live strong { font-size: 28px; line-height: 1.2; }
+.hx-live small { font-size: 12px; color: var(--hx-muted, #6b6b75); }

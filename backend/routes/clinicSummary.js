@@ -55,7 +55,12 @@ router.get("/", async (req, res) => {
         (SELECT COUNT(*)::int FROM investigation_orders WHERE hospital_id = $1 AND LOWER(COALESCE(status, '')) NOT IN ('completed', 'cancelled')) AS lab_pending,
         (SELECT COUNT(*)::int FROM stock WHERE hospital_id = $1 AND quantity <= 10) AS low_stock,
         (SELECT COUNT(*)::int FROM stock WHERE hospital_id = $1 AND quantity > 0 AND expiry_date ~ '^\\d{4}-\\d{2}-\\d{2}' AND expiry_date::date <= CURRENT_DATE + 30) AS expiring`))[0];
-    res.json({ success: true, data: { todayList, attention, bi, registeredToday: pts.n, visitsToday: vis.total, waitingNurse: vis.with_nurse, waitingDoctor: vis.with_doctor, seenToday: vis.seen, appointmentsToday: apt.n, collectedToday: cash.amount, paymentsToday: cash.n, unpaidInvoices: due.n, unpaidAmount: due.amount, last7Days: trend.rows } });
+    const live = await one(`SELECT
+        (SELECT COUNT(*)::int FROM investigation_orders WHERE hospital_id = $1 AND LOWER(test_type) = 'lab' AND LOWER(COALESCE(status, '')) NOT IN ('completed', 'cancelled')) AS lab_waiting,
+        COUNT(*)::int AS total_beds,
+        COUNT(*) FILTER (WHERE status = 'Available' AND is_occupied IS NOT TRUE)::int AS free_beds
+      FROM beds WHERE hospital_id = $1 AND is_active IS NOT FALSE`);
+    res.json({ success: true, data: { labWaiting: live.lab_waiting, freeBeds: live.free_beds, totalBeds: live.total_beds, todayList, attention, bi, registeredToday: pts.n, visitsToday: vis.total, waitingNurse: vis.with_nurse, waitingDoctor: vis.with_doctor, seenToday: vis.seen, appointmentsToday: apt.n, collectedToday: cash.amount, paymentsToday: cash.n, unpaidInvoices: due.n, unpaidAmount: due.amount, last7Days: trend.rows } });
   } catch (e) { console.error("CLINIC SUMMARY:", e.message); res.status(500).json({ success: false, message: "Could not load today's numbers." }); }
 });
 export default router;

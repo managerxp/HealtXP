@@ -25,9 +25,13 @@ export default function QuickAccess() {
   const navigate = useNavigate();
   const links = SHORTCUTS.filter(([to]) => !allowed || allowed.has(to));
   const [doctors, setDoctors] = useState(null);
+  const [live, setLive] = useState(null);
 
   useEffect(() => {
-    const load = () => api.get("/doctor-board").then((r) => setDoctors(r.data.data || [])).catch(() => {});
+    const load = () => {
+      api.get("/doctor-board").then((r) => setDoctors(r.data.data || [])).catch(() => {});
+      api.get("/clinic-summary?range=today").then((r) => setLive(r.data.data)).catch(() => {});
+    };
     load();
     const t = setInterval(load, 60000); // "online" changes through the day
     return () => clearInterval(t);
@@ -48,6 +52,13 @@ export default function QuickAccess() {
   const sorted = [...(doctors || [])].sort((a, b) => order[a.status] - order[b.status]);
   const online = sorted.filter((d) => d.status === "in").length;
 
+  // a count links to its page only when that page is in this person's menu
+  const counts = live?.labWaiting === undefined ? [] : [
+    ["Patients waiting now", live.waitingNurse + live.waitingDoctor, `${live.waitingNurse} for nurse, ${live.waitingDoctor} for doctor`, "/active-visits", Hourglass],
+    ["Free beds", live.totalBeds ? live.freeBeds : "—", live.totalBeds ? `out of ${live.totalBeds} beds` : "No beds added yet", "/ipd/bed-chart", BedDouble],
+    ["Lab reports waiting", live.labWaiting, "Tests ordered, result not entered", "/sample-collection", FlaskConical],
+  ];
+
   return (
     <>
       {links.length > 0 && (
@@ -60,6 +71,21 @@ export default function QuickAccess() {
             </Link>
           ))}
         </nav>
+      )}
+      {counts.length > 0 && (
+        <div className="hx-live">
+          {counts.map(([label, value, note, to, Icon]) => {
+            const Tag = !allowed || allowed.has(to) ? Link : "div";
+            return (
+              <Tag key={label} to={Tag === Link ? to : undefined}>
+                <Icon size={20} aria-hidden="true" />
+                <span>{label}</span>
+                <strong>{value}</strong>
+                <small>{note}</small>
+              </Tag>
+            );
+          })}
+        </div>
       )}
       {doctors && (
         <section className="hx-doctors">
