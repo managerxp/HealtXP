@@ -83,14 +83,14 @@ const BillingDashboard = () => {
     let eDate = null;
 
     if (filter === "today") {
-      sDate = today.toISOString().split("T")[0];
-      eDate = today.toISOString().split("T")[0];
+      sDate = today.toLocaleDateString("en-CA");
+      eDate = today.toLocaleDateString("en-CA");
     } else if (filter === "month") {
-      sDate = new Date(today.getFullYear(), today.getMonth(), 1).toISOString().split("T")[0];
-      eDate = new Date(today.getFullYear(), today.getMonth() + 1, 0).toISOString().split("T")[0];
+      sDate = new Date(today.getFullYear(), today.getMonth(), 1).toLocaleDateString("en-CA");
+      eDate = new Date(today.getFullYear(), today.getMonth() + 1, 0).toLocaleDateString("en-CA");
     } else if (filter === "year") {
-      sDate = new Date(today.getFullYear(), 0, 1).toISOString().split("T")[0];
-      eDate = new Date(today.getFullYear(), 11, 31).toISOString().split("T")[0];
+      sDate = new Date(today.getFullYear(), 0, 1).toLocaleDateString("en-CA");
+      eDate = new Date(today.getFullYear(), 11, 31).toLocaleDateString("en-CA");
     }
 
     setStartDate(sDate || "");
@@ -218,7 +218,7 @@ const BillingDashboard = () => {
             tone="lavender"
             icon={CheckCircle2}
             label="Total collected"
-            value={formatCurrency(summary.total_paid_amount)}
+            value={formatCurrency(summary.total_payment_amount)}
             detail={`${summary.paid_invoices || 0} paid invoices`}
           />
           <MetricCard

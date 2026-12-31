@@ -125,7 +125,7 @@ export const getUnpaidInvoices = async (req, res) => {
     const summary = {
       total_invoices: result.rows.length,
       total_amount: result.rows.reduce((sum, row) => sum + parseFloat(row.total_amount || 0), 0),
-      total_final_amount: result.rows.reduce((sum, row) => sum + parseFloat(row.final_amount || 0), 0),
+      total_final_amount: result.rows.reduce((sum, row) => sum + parseFloat(row.final_amount ?? row.total_amount ?? 0), 0),
       total_discount: result.rows.reduce((sum, row) => sum + parseFloat(row.discount_amount || 0), 0),
       total_items: result.rows.reduce((sum, row) => sum + (row.invoice_items ? row.invoice_items.length : 0), 0),
       unique_patients: new Set(result.rows.map(row => row.patient_id)).size
@@ -269,7 +269,7 @@ export const getPaidInvoices = async (req, res) => {
     const summary = {
       total_invoices: result.rows.length,
       total_amount: result.rows.reduce((sum, row) => sum + parseFloat(row.total_amount || 0), 0),
-      total_final_amount: result.rows.reduce((sum, row) => sum + parseFloat(row.final_amount || 0), 0),
+      total_final_amount: result.rows.reduce((sum, row) => sum + parseFloat(row.final_amount ?? row.total_amount ?? 0), 0),
       total_discount: result.rows.reduce((sum, row) => sum + parseFloat(row.discount_amount || 0), 0),
       total_items: result.rows.reduce((sum, row) => sum + (row.invoice_items ? row.invoice_items.length : 0), 0),
       unique_patients: new Set(result.rows.map(row => row.patient_id)).size
@@ -1773,8 +1773,8 @@ export const getInvoiceStatistics = async (req, res) => {
           COUNT(CASE WHEN is_paid = true THEN 1 END) as paid_invoices,
           COUNT(CASE WHEN is_paid = false THEN 1 END) as unpaid_invoices,
           COALESCE(SUM(total_amount), 0) as total_billed_amount,
-          COALESCE(SUM(CASE WHEN is_paid = true THEN final_amount ELSE 0 END), 0) as total_paid_amount,
-          COALESCE(SUM(CASE WHEN is_paid = false THEN final_amount ELSE 0 END), 0) as total_unpaid_amount,
+          COALESCE(SUM(CASE WHEN is_paid = true THEN COALESCE(final_amount, total_amount) ELSE 0 END), 0) as total_paid_amount,
+          COALESCE(SUM(CASE WHEN is_paid = false THEN COALESCE(final_amount, total_amount) ELSE 0 END), 0) as total_unpaid_amount,
           COALESCE(AVG(total_amount), 0) as avg_invoice_amount,
           MIN(invoice_date) as first_invoice_date,
           MAX(invoice_date) as last_invoice_date
@@ -1851,7 +1851,7 @@ export const getInvoiceStatistics = async (req, res) => {
           COUNT(DISTINCT bi.id) as invoices_count,
           COUNT(DISTINCT CASE WHEN bi.is_paid = true THEN bi.id END) as paid_count,
           COALESCE(SUM(bi.total_amount), 0) as total_amount,
-          COALESCE(SUM(CASE WHEN bi.is_paid = true THEN bi.final_amount ELSE 0 END), 0) as paid_amount,
+          COALESCE(SUM(CASE WHEN bi.is_paid = true THEN COALESCE(bi.final_amount, bi.total_amount) ELSE 0 END), 0) as paid_amount,
           COALESCE(COUNT(DISTINCT bi.patient_id), 0) as unique_patients
         FROM date_series ds
         LEFT JOIN billing_invoice bi ON 
@@ -1886,8 +1886,8 @@ export const getInvoiceStatistics = async (req, res) => {
           p.umr_no,
           COUNT(bi.id) as invoice_count,
           COALESCE(SUM(bi.total_amount), 0) as total_billed,
-          COALESCE(SUM(CASE WHEN bi.is_paid = true THEN bi.final_amount ELSE 0 END), 0) as total_paid,
-          COALESCE(SUM(CASE WHEN bi.is_paid = false THEN bi.final_amount ELSE 0 END), 0) as total_unpaid
+          COALESCE(SUM(CASE WHEN bi.is_paid = true THEN COALESCE(bi.final_amount, bi.total_amount) ELSE 0 END), 0) as total_paid,
+          COALESCE(SUM(CASE WHEN bi.is_paid = false THEN COALESCE(bi.final_amount, bi.total_amount) ELSE 0 END), 0) as total_unpaid
         FROM patients p
         INNER JOIN billing_invoice bi ON p.patient_id = bi.patient_id
         WHERE bi.hospital_id = $1
@@ -1910,8 +1910,8 @@ export const getInvoiceStatistics = async (req, res) => {
           DATE(invoice_date) as date,
           COUNT(*) as invoices_count,
           COALESCE(SUM(total_amount), 0) as total_amount,
-          COALESCE(SUM(CASE WHEN is_paid = true THEN final_amount ELSE 0 END), 0) as paid_amount,
-          COALESCE(SUM(CASE WHEN is_paid = false THEN final_amount ELSE 0 END), 0) as unpaid_amount
+          COALESCE(SUM(CASE WHEN is_paid = true THEN COALESCE(final_amount, total_amount) ELSE 0 END), 0) as paid_amount,
+          COALESCE(SUM(CASE WHEN is_paid = false THEN COALESCE(final_amount, total_amount) ELSE 0 END), 0) as unpaid_amount
         FROM billing_invoice
         WHERE hospital_id = $1
           AND ${start_date || end_date ? whereClause : "invoice_date >= CURRENT_DATE - INTERVAL '30 days'"}

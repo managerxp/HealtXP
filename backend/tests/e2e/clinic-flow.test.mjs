@@ -104,6 +104,7 @@ test("CF-08 the clinic home numbers match what the day's work produced", async (
   const bill = async (q) => (await call("GET", `/api/new-billing/invoice-statistics?hospital_id=${id.h}${q}`)).data.data;
   const today = (await sql("SELECT CURRENT_DATE::text d")).rows[0].d, now = await bill(`&start_date=${today}&end_date=${today}`), past = await bill("&start_date=2000-01-01&end_date=2000-01-31");
   assert.equal(Object.values(now.payment_modes).reduce((a, m) => a + m.total_amount, 0), s.collectedToday, "payment types add up to the money taken");
+  assert.equal(now.summary.total_paid_amount, s.collectedToday, "bills without a discounted amount still count as collected");
   assert.ok(now.summary.collection_efficiency > 0 && now.summary.collection_efficiency <= 100, "collection is a share of the bills: " + now.summary.collection_efficiency);
   assert.deepEqual([past.summary.total_invoices, past.summary.total_payment_amount, past.summary.collection_efficiency, past.daily_summary.length, Object.keys(past.payment_modes).length], [0, 0, 0, 0, 0], "dates with nothing show nothing");
   assert.equal(s.last7Days.length, 7); assert.equal(s.last7Days[6].visits, s.visitsToday);
