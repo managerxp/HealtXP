@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Navigate, Link, useLocation } from "react-router-dom";
 import { Flex, Spinner, Text } from "@chakra-ui/react";
 import { useAuth } from "../context/AuthContext";
@@ -30,6 +30,9 @@ const SITE_PAGES = [
 
 const LandingPage = ({ page = "home" }) => {
   const { isAuthenticated, user, loading } = useAuth();
+  const viewer = useRef(null);
+  const [big, setBig] = useState(null); // the screenshot opened large: [picture, description]
+  const enlarge = (src, alt) => { setBig([src, alt]); viewer.current.showModal(); };
   // an address such as /#how-it-works opens at that section; other pages start at the top
   const { hash, key } = useLocation();
   useEffect(() => {
@@ -90,11 +93,17 @@ const LandingPage = ({ page = "home" }) => {
               <h2 id="screens-title">What your staff will see</h2>
               {SCREENS.map(([src, width, height, role, text, alt]) => (
                 <figure key={role}>
-                  <img src={src} width={width} height={height} alt={alt} loading="lazy" />
+                  <button type="button" className="lp-zoom" onClick={() => enlarge(src, alt)} aria-label={`Enlarge the ${role.toLowerCase()} screen`}>
+                    <img src={src} width={width} height={height} alt={alt} loading="lazy" />
+                  </button>
                   <figcaption><b>{role}</b>{text}</figcaption>
                 </figure>
               ))}
-              <p>Screens from our test hospital, with made-up patients. <Link to="/features">See everything it does</Link>.</p>
+              <p>Screens from our test hospital, with made-up patients. Click one to enlarge it. <Link to="/features">See everything it does</Link>.</p>
+              <dialog ref={viewer} className="lp-viewer" aria-label="Enlarged screen" onClick={() => viewer.current.close()}>
+                <button type="button" autoFocus>Close</button>
+                {big && <img src={big[0]} alt={big[1]} />}
+              </dialog>
             </section>
 
             <HowContent />

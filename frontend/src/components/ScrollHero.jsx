@@ -30,7 +30,7 @@ export default function ScrollHero() {
       const r = box.current.getBoundingClientRect(), travel = r.height - window.innerHeight;
       return travel > 0 ? Math.min(1, Math.max(0, -r.top / travel)) : 0;
     };
-    // fills the screen; on a screen squarer than the picture, keeps the hospital (right of centre) in view
+    // fills the screen; on a screen squarer than the picture, keeps the hospital to the right of the words
     const ready = (i) => Boolean(images[i]?.complete && images[i].naturalWidth);
     // one whole frame at a time: mixing two shows the lettering twice
     const paint = () => {
@@ -38,7 +38,7 @@ export default function ScrollHero() {
       while (i > 0 && !ready(i)) i--;
       if (!ready(i)) return;
       const img = images[i], k = Math.max(cv.width / img.width, cv.height / img.height);
-      ctx.drawImage(img, (cv.width - img.width * k) * (shape === "wide" ? 0.62 : 0.5), (cv.height - img.height * k) / 2, img.width * k, img.height * k);
+      ctx.drawImage(img, (cv.width - img.width * k) * (shape === "wide" ? 0.2 : 0.5), (cv.height - img.height * k) / 2, img.width * k, img.height * k);
     };
     const tick = () => {
       const goal = still ? last / 2 : progress() * last;

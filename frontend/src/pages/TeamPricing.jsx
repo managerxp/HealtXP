@@ -10,7 +10,7 @@ const rupees = (n) => `\u20b9${Math.round(n).toLocaleString("en-IN")}`;
 const dollars = (n) => `$${Math.round(n).toLocaleString("en-US")}`;
 // world: US dollars, and they contact us instead of signing up
 export default function TeamPricing({ world, monthlyPlan, yearlyPlan, contact }) {
-  const [doctors, setDoctors] = useState(1), [yearly, setYearly] = useState(true);
+  const [doctors, setDoctors] = useState(5), [yearly, setYearly] = useState(true);
   const money = world ? dollars : rupees;
   // what a month costs when billed yearly or monthly
   const month = (byYear) => {

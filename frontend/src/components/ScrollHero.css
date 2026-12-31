@@ -1,14 +1,14 @@
-.sh { height: 360vh; background: #05070f; }
+.sh { height: 220vh; background: #05070f; }
 .sh--still { height: auto; }
 .sh-pin { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; color: #fff; }
 .sh--still .sh-pin { position: relative; }
 .sh canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* darkness behind the words, and a soft edge all round */
-.sh-pin::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to right, rgba(3, 5, 12, 0.85) 0%, rgba(3, 5, 12, 0.5) 34%, transparent 58%), radial-gradient(120% 90% at 60% 45%, transparent 55%, rgba(0, 0, 0, 0.55)); }
-.sh-words { position: absolute; z-index: 1; left: clamp(20px, 5.5vw, 112px); top: 50%; width: min(640px, 44vw); transform: translateY(calc(-50% + 28px)); opacity: 0; visibility: hidden; transition: opacity 0.5s ease, transform 0.6s ease, visibility 0.5s; }
+.sh-pin::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to right, rgba(3, 5, 12, 0.92) 0%, rgba(3, 5, 12, 0.78) 34%, transparent 56%), radial-gradient(120% 90% at 60% 45%, transparent 55%, rgba(0, 0, 0, 0.55)); }
+.sh-words { position: absolute; z-index: 1; left: clamp(20px, 5.5vw, 112px); top: 50%; width: min(560px, 36vw); transform: translateY(calc(-50% + 28px)); opacity: 0; visibility: hidden; transition: opacity 0.5s ease, transform 0.6s ease, visibility 0.5s; }
 .sh-words.is-on { opacity: 1; visibility: visible; transform: translateY(-50%); }
-.sh-words h1, .sh-words h2 { margin: 0; font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif; font-size: clamp(36px, 4.6vw, 80px); font-weight: 700; line-height: 1.02; letter-spacing: -0.032em; text-wrap: balance; }
-.sh-words p { margin: 24px 0 0; max-width: 46ch; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.6; color: #C3C7DE; }
+.sh-words h1, .sh-words h2 { margin: 0; font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif; font-size: clamp(34px, 3.7vw, 66px); font-weight: 700; line-height: 1.02; letter-spacing: -0.032em; text-wrap: balance; }
+.sh-words p { margin: 24px 0 0; max-width: 40ch; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.6; color: #C3C7DE; }
 .sh-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 34px; }
 .sh .sh-buttons a { display: inline-flex; align-items: center; height: 52px; padding: 0 28px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.35); color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; }
 .sh .sh-buttons a.sh-main { background: #fff; border-color: #fff; color: #111; }
