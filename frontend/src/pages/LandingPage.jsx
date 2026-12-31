@@ -20,9 +20,9 @@ import WhiteLabel from "./WhiteLabel";
 
 // real screens from our test hospital; the patients are made up
 const SCREENS = [
-  [dashboardShot, 1366, 1090, "Dashboard", "The day at a glance: visits, money due, beds, lab reports and which doctors are in.", "Dashboard with appointment list, shortcut buttons, waiting counts and doctors online"],
-  [checkinShot, 1326, 578, "Reception", "Today's patients and one button to check each in.", "Check-in screen listing four patients, each with a Check In button"],
-  [billingShot, 1150, 514, "Billing", "Find the patient, add the service, take cash, UPI or card.", "New bill window with a patient search and payment choices"],
+  [dashboardShot, 2000, 1596, "Dashboard", "The day at a glance: visits, money due, beds, lab reports and which doctors are in.", "Dashboard with appointment list, shortcut buttons, waiting counts and doctors online"],
+  [checkinShot, 1600, 1159, "Reception", "Today's patients and one button to check each in.", "Check-in screen showing the doctors in today and a list of patients, each with a Check In button"],
+  [billingShot, 1600, 1053, "Billing", "Find the patient, add the service, take cash, UPI or card.", "New bill with three lab tests, the total and the payment choices"],
 ];
 
 // the 3D screens, pictured from the same models the app uses

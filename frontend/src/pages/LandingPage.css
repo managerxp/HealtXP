@@ -693,7 +693,7 @@
 /* ---- the 3D speciality screens ---- */
 .lp-spec { margin: 72px 0 0; }
 .lp-spec h2 { margin: 0; font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif; font-size: clamp(32px, 4vw, 54px); line-height: 1.04; letter-spacing: -0.025em; }
-.lp-spec > p { margin: 16px 0 28px; max-width: 52ch; font-size: 17px; line-height: 1.6; color: #45454F; }
+.lp-spec > p { margin: 16px 0 28px; text-wrap: pretty; font-size: 17px; line-height: 1.6; color: #45454F; }
 .hxp-lp .lp-spec ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
 .lp-spec img { display: block; width: 100%; height: auto; border-radius: 18px; }
 .lp-spec h3 { margin: 12px 0 4px; font-size: 16px; font-weight: 800; }
@@ -706,20 +706,23 @@
   .lp-spec li:last-child img { grid-row: span 2; } .lp-spec li:last-child h3 { align-self: end; margin-top: 0; } }
 
 /* ---- real screens ---- */
-.lp-screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; margin: 72px 0; }
+.lp-screens { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 28px 24px; margin: 72px 0; }
 .lp-screens h2, .lp-price h2, .lp-cta h2 { margin: 0; font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif; font-size: clamp(32px, 4vw, 54px); line-height: 1.04; letter-spacing: -0.025em; }
 .lp-screens h2, .lp-screens > p { grid-column: 1 / -1; }
-/* small, even pictures; a click shows the whole screen */
-.lp-screens figure img { aspect-ratio: 16 / 11; object-fit: cover; object-position: left top; }
-.lp-screens figure { min-width: 0; margin: 0; animation: lp-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+/* the dashboard large, the two desks stacked beside it; a click shows the whole screen */
+.lp-screens figure:first-of-type { grid-row: span 2; }
+.lp-screens figure img { aspect-ratio: 1.519; object-fit: cover; object-position: left top; }
+.lp-screens figure:first-of-type img { aspect-ratio: 1.253; }
+.lp-screens figure { min-width: 0; margin: 0; }
 .lp-screens img { display: block; width: 100%; height: auto; border: 1px solid #E4E4EA; border-radius: 18px; background: #FFFFFF; box-shadow: 0 24px 50px -30px rgba(13, 11, 22, 0.35); }
-.lp-screens figcaption { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 14px; font-size: 15px; line-height: 1.5; color: #45454F; }
-.lp-screens figcaption b { color: #161616; }
+.lp-screens figcaption { text-wrap: pretty; margin-top: 14px; font-size: 15px; line-height: 1.5; color: #45454F; }
+.lp-screens figcaption b { display: block; color: #161616; }
 .lp-screens > p { margin: 0; font-size: 13.5px; color: #6F6F7B; }
-.lp-price { display: grid; justify-items: start; gap: 16px; margin: 96px 0; }
-.lp-price p { margin: 0; max-width: 46ch; font-size: 17px; line-height: 1.6; color: #45454F; }
+.lp-price { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 16px 32px; margin: 96px 0; }
+.lp-price a { grid-area: 1 / 2 / span 2; }
+.lp-price p { margin: 0; text-wrap: pretty; font-size: 17px; line-height: 1.6; color: #45454F; }
 .lp-cta.hxp-lp-cta-banner { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 16px; }
-.lp-cta p { margin: 0; max-width: 46ch; color: rgba(255, 255, 255, 0.75); }
+.lp-cta p { margin: 0; text-wrap: pretty; color: rgba(255, 255, 255, 0.75); }
 .lp-cta > div { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 8px; }
 .lp-cta > div a:not(.hxp-lp-btn) { color: #FFFFFF; font-weight: 700; text-decoration: underline; }
 .lp-zoom { display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: 18px; cursor: zoom-in; }
@@ -729,9 +732,7 @@
 .lp-viewer::backdrop { background: rgba(5, 7, 15, 0.82); }
 .lp-screens .lp-viewer img { box-shadow: none; border: 0; border-radius: 0; min-width: 900px; }
 .lp-viewer button { position: sticky; top: 10px; left: 0; margin: 10px; height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: #111; color: #fff; font-weight: 700; cursor: pointer; }
-@keyframes lp-rise { from { opacity: 0; transform: translateY(36px); } }
-@media (max-width: 760px) { .lp-screens { grid-template-columns: minmax(0, 1fr); margin: 48px 0; } .lp-price { margin: 56px 0; } }
-@media (prefers-reduced-motion: reduce) { .lp-screens figure { animation: none; } }
+@media (max-width: 760px) { .lp-screens { grid-template-columns: minmax(0, 1fr); margin: 48px 0; } .lp-price { grid-template-columns: minmax(0, 1fr); justify-items: start; margin: 56px 0; } .lp-price a { grid-area: auto; } .lp-screens figure:first-of-type { grid-row: auto; } }
 
 /* ---- plain lists in place of card walls ---- */
 .hxp-lp :is(.lp-rows, .lp-line, .lp-cols) { list-style: none; margin: 0; padding: 0; }

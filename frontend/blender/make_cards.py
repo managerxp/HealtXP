@@ -39,6 +39,8 @@ CARDS = {
 }
 
 for name, (file, parts, turn) in CARDS.items():
+    if "--" in sys.argv and name not in sys.argv:  # "-- eye" makes that picture only
+        continue
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     bpy.ops.import_scene.gltf(filepath=os.path.join(MODELS, file))
@@ -58,7 +60,19 @@ for name, (file, parts, turn) in CARDS.items():
             p.use_smooth = True
         shown.append(ob)
         if name == "pregnancy":  # the baby is coarse enough to show its facets close up
-            ob.modifiers.new("smooth", "SUBSURF").render_levels = 2
+            # joined into one fine skin, then the flat faces of the head and back rubbed away; hands and feet only lightly
+            bpy.context.view_layer.objects.active = ob
+            skin = ob.modifiers.new("skin", "REMESH")
+            skin.mode, skin.voxel_size, skin.use_smooth_shade = "VOXEL", max(ob.dimensions) / 190, True
+            bpy.ops.object.modifier_apply(modifier="skin")
+            zs = [(ob.matrix_world @ v.co).z for v in ob.data.vertices]
+            low, tall = min(zs), max(zs) - min(zs)
+            head = ob.vertex_groups.new(name="head")
+            for v, z in zip(ob.data.vertices, zs):
+                head.add([v.index], min(1, max(0, ((z - low) / tall - 0.58) / 0.08)), "REPLACE")
+            for group, times in (("head", 70), ("", 7)):
+                soft = ob.modifiers.new("soft", "SMOOTH")
+                soft.factor, soft.iterations, soft.vertex_group = 0.5, times, group
     bpy.context.view_layer.update()
     pts = [ob.matrix_world @ Vector(c) for ob in shown for c in ob.bound_box]
     low = Vector(min(p[i] for p in pts) for i in range(3))
