@@ -23,6 +23,7 @@ import {
 import { Flex, Progress, Spinner, Text, VStack, useToast } from "@chakra-ui/react";
 import { CHART_COLORS, HxColumns, HxBars, HxDonut, HxSeries } from "../components/Charts";
 import { useAuth } from "../context/AuthContext";
+import QuickAccess from "../components/QuickAccess";
 import {
   FeatureCard,
   FilterPills,
@@ -534,6 +535,8 @@ const ComprehensiveDashboard = () => {
             />
           </section>
         )}
+
+        <QuickAccess />
 
         {/* the same live numbers and graphs a clinic sees; admins only, because they include money */}
         {isAdmin && <Today />}

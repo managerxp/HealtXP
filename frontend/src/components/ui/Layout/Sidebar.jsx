@@ -3,6 +3,7 @@ import axios from "axios";
 import { api } from "../../../utils/api";
 import { useAuth } from "../../../context/AuthContext";
 import WorkspaceShell from "./WorkspaceShell";
+import { MenuPaths } from "../../QuickAccess";
 import { clinicModules, specialityModules, useMode } from "../../../utils/appMode";
 
 const BaseUrl = import.meta.env.VITE_API_URL;
@@ -558,5 +559,8 @@ export default function HospitalWorkspace({ children }) {
   // pages the plan leaves out are not offered (the server refuses them too)
   const modules = hidden.length ? shaped.map((m) => ({ ...m, items: m.items.filter((i) => !hidden.some((h) => i.path?.startsWith(h))) })).filter((m) => m.items.length) : shaped;
 
-  return <WorkspaceShell modules={groupMenu(modules)} home="/dashboard">{children}</WorkspaceShell>;
+  // the dashboard offers only the shortcuts that are also in this person's menu
+  const paths = new Set(modules.flatMap((m) => m.items.map((i) => i.path)));
+
+  return <MenuPaths.Provider value={paths}><WorkspaceShell modules={groupMenu(modules)} home="/dashboard">{children}</WorkspaceShell></MenuPaths.Provider>;
 }
