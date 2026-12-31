@@ -175,13 +175,18 @@ export function WhyContent() {
   );
 }
 
-export function HowContent() {
+export function HowContent({ home }) {
   return (
-    <Panel title="How to get started" sub="From sign-up to your first patient. After that, each visit follows the stages below.">
-      <ol className="lp-line">{STARTING.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>
-      <h2 className="lp-then">Then, for each visit</h2>
-      <ol className="lp-line">{VISIT.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>
-      {trial}
+    <Panel title="How to get started" sub="From sign-up to your first patient, then what happens at each visit.">
+      <div className="lp-how">
+        {[["Setting up", STARTING], ["Then, for each visit", VISIT]].map(([heading, steps]) => (
+          <div key={heading}>
+            <h2 className="lp-then">{heading}</h2>
+            <ol className="lp-line">{steps.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>
+          </div>
+        ))}
+      </div>
+      {!home && trial}
     </Panel>
   );
 }

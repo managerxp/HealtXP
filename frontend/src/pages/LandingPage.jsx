@@ -166,6 +166,8 @@ const LandingPage = ({ page = "home" }) => {
               <p>Screens from our test hospital, with made-up patients. <Link to="/modules">See the other departments</Link>.</p>
             </section>
 
+            <HowContent home />
+
             <section className="lp-price" aria-labelledby="price-title">
               <h2 id="price-title">One price for the whole team</h2>
               <p>It follows the number of doctors. Nurses, reception and other staff are free.</p>
