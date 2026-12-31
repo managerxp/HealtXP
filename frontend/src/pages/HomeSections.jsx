@@ -1,0 +1,175 @@
+// The home page below the opening picture. Every screen shown is a real one, from a test hospital with made-up patients.
+import React, { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import checkin from "../assets/screens/checkin.webp";
+import vitals from "../assets/screens/vitals.webp";
+import consult from "../assets/screens/consult.webp";
+import lab from "../assets/screens/lab.webp";
+import billing from "../assets/screens/billing.webp";
+import dashboard from "../assets/screens/dashboard.webp";
+import ward from "../assets/screens/ward.webp";
+import pharmacy from "../assets/screens/pharmacy.webp";
+import accounts from "../assets/screens/accounts.webp";
+import labDesk from "../assets/screens/lab-desk.webp";
+import phoneBook from "../assets/screens/phone-book.webp";
+import phoneHome from "../assets/screens/phone-home.webp";
+import dentalPic from "../assets/specialities/dental.webp";
+import eyePic from "../assets/specialities/eye.webp";
+import ivfPic from "../assets/specialities/gynaecology.webp";
+import babyPic from "../assets/specialities/pregnancy.webp";
+import bodyPic from "../assets/specialities/body.webp";
+import { MODULES } from "./SitePages";
+import morningPic from "../assets/hero/wide-47.webp";
+
+// one made-up patient, desk by desk: [desk, what happens, picture, what the picture shows]
+const VISIT = [
+  ["Reception", "Meena is registered once and gets one number. Check-in gives her a token for the doctor.", checkin, "Check-in screen with today's doctors and patients"],
+  ["Nurse", "Her temperature, pulse and pressure go on her record before she sees the doctor.", vitals, "Screen for recording a patient's vital signs"],
+  ["Doctor", "The doctor opens the same record, writes the notes, orders a blood test and prescribes.", consult, "Consultation screen with the patient's record"],
+  ["Lab", "The order is already at the lab. The sample is labelled, tested and reported.", lab, "Lab test orders waiting for collection"],
+  ["Billing", "The bill is made from your price list. She pays by cash, UPI or card.", billing, "New bill with services, the total and the ways to pay"],
+];
+
+export function Journey() {
+  const [at, setAt] = useState(0), list = useRef(null);
+  useEffect(() => { // the step in the middle of the screen decides the picture
+    const eye = new IntersectionObserver((seen) => seen.forEach((e) => { if (e.isIntersecting) setAt(Number(e.target.dataset.step)); }), { rootMargin: "-45% 0px -45% 0px" });
+    [...list.current.children].forEach((li) => eye.observe(li));
+    return () => eye.disconnect();
+  }, []);
+  return (
+    <section id="how-it-works" className="hs-journey hxp-lp-wrap" aria-labelledby="journey-title">
+      <h2 id="journey-title">Follow one patient through the hospital</h2>
+      <div className="hs-track">
+        <ol ref={list}>
+          {VISIT.map(([desk, text, src, alt], i) => (
+            <li key={desk} data-step={i} className={i === at ? "is-on" : undefined}>
+              <h3>{desk}</h3>
+              <p>{text}</p>
+              <img src={src} width="1100" height="825" alt={alt} loading="lazy" />
+            </li>
+          ))}
+        </ol>
+        <div className="hs-stage" aria-hidden="true">
+          {VISIT.map(([desk, , src], i) => <img key={desk} src={src} width="1100" height="825" alt="" loading="lazy" className={i === at ? "is-on" : undefined} />)}
+        </div>
+      </div>
+      <p className="hs-note">Real screens from our test hospital. The patients are made up.</p>
+    </section>
+  );
+}
+
+const ROLES = [
+  ["Owner", "The day at a glance: visits, money due, beds and which doctors are in.", dashboard, "Dashboard with counts, shortcuts and today's schedule"],
+  ["Ward", "Who is in which bed, and which beds are free.", ward, "Bed chart of a ward"],
+  ["Lab", "Tests waiting, urgent ones marked.", labDesk, "Lab work list"],
+  ["Pharmacy", "Medicines from the doctor's prescription, oldest batch first.", pharmacy, "Pharmacy screen for giving out medicines"],
+  ["Accounts", "What was billed, paid and is still due.", accounts, "Billing and revenue screen"],
+];
+
+export function Roles() {
+  const [at, setAt] = useState(0), viewer = useRef(null), [name, text, src, alt] = ROLES[at];
+  return (
+    <section className="hs-roles" aria-labelledby="roles-title">
+      <div className="hxp-lp-wrap">
+        <h2 id="roles-title">Everyone opens their own work, not the whole system</h2>
+        <div className="hs-pick" role="group" aria-label="Choose a role">
+          {ROLES.map(([role], i) => <button key={role} type="button" aria-pressed={i === at} onClick={() => setAt(i)}>{role}</button>)}
+        </div>
+        <p aria-live="polite">{text}</p>
+        <button type="button" className="hs-zoom" onClick={() => viewer.current.showModal()} aria-label={`Enlarge the ${name.toLowerCase()} screen`}>
+          <img key={name} src={src} width="1600" height="900" alt={alt} loading="lazy" />
+        </button>
+        <dialog ref={viewer} className="hs-viewer" aria-label="Enlarged screen" onClick={() => viewer.current.close()}>
+          <button type="button" autoFocus>Close</button>
+          <img src={src} alt={alt} loading="lazy" />
+        </dialog>
+      </div>
+    </section>
+  );
+}
+
+export function BackOffice() {
+  return (
+    <section className="hs-index hxp-lp-wrap" aria-labelledby="index-title">
+      <h2 id="index-title">The parts patients never see are in here too</h2>
+      <ul>
+        {MODULES.map(({ title, items }) => <li key={title}><h3>{title}</h3><p>{items.slice(0, 3).join(", ").toLowerCase().replace(/^./, (c) => c.toUpperCase()).replace(/\btds\b|\bcssd\b|\btpa\b|\btv\b/g, (c) => c.toUpperCase())}</p></li>)}
+      </ul>
+      <Link to="/features">See every feature</Link>
+    </section>
+  );
+}
+
+export function OnThePhone() {
+  return (
+    <section className="hs-phone" aria-labelledby="phone-title">
+      <div className="hxp-lp-wrap">
+        <div>
+          <h2 id="phone-title">Patients book and read reports on their phone</h2>
+          <p>They sign in with a code on WhatsApp, with no password to remember. They pick a doctor and a time, and open their reports, prescriptions and bills later.</p>
+        </div>
+        <img src={phoneBook} width="780" height="1400" alt="Booking page on a phone, with doctors, fees and open times" loading="lazy" />
+        <img src={phoneHome} width="780" height="1400" alt="A patient's own page on a phone" loading="lazy" />
+      </div>
+    </section>
+  );
+}
+
+// the ones with a picture have a 3D view in the app, and the picture is of that same model
+const PRACTICES = [
+  ["Dental", "Teeth, gums, roots and jaw. Tap a tooth to record what it needs, then show each treatment step by step.", dentalPic, "Upper and lower teeth in their gums"],
+  ["Eye", "Cataract, glaucoma and more, on an eye cut in half.", eyePic, "An eye cut in half"],
+  ["Pregnancy", "The baby in the womb, week by week.", babyPic, "A baby before birth"],
+  ["Fertility and IVF", "Each stage, from growing the eggs to the pregnancy test.", ivfPic, "A womb with its tubes and ovaries"],
+  ["Diabetes and general", "The parts of the body linked to a patient's results.", bodyPic, "A see-through body showing the organs"],
+];
+
+export function Specialities() {
+  const [at, setAt] = useState(0), [, text, src, alt] = PRACTICES[at];
+  return (
+    <section className="hs-spec" aria-labelledby="spec-title">
+      <div className="hxp-lp-wrap">
+        <div>
+          <h2 id="spec-title">Show patients what is happening, in 3D</h2>
+          <div className="hs-names" role="group" aria-label="Choose a speciality">
+            {PRACTICES.map(([name], i) => <button key={name} type="button" aria-pressed={i === at} onClick={() => setAt(i)}>{name}</button>)}
+          </div>
+          <p aria-live="polite">{text}</p>
+          <p className="hs-more">Also set up for orthopaedics, children, ENT, skin, heart, neurology, psychiatry, physiotherapy and Ayurveda, with their own menus and forms.</p>
+        </div>
+        <img key={src} src={src} width="1000" height="1000" alt={alt} loading="lazy" />
+      </div>
+    </section>
+  );
+}
+
+const SAFE = [
+  ["Two-step sign-in", "Each person has their own login and a second check."],
+  ["Who saw what", "Opening a patient's record is written down."],
+  ["Backups", "Copies are made on a schedule, without anyone remembering."],
+  ["Works with others", "FHIR and HL7 connections, and DICOM scans."],
+];
+
+export function Safety() {
+  return (
+    <section className="hs-safe hxp-lp-wrap" aria-labelledby="safe-title">
+      <h2 id="safe-title">Patient records stay private</h2>
+      <dl>{SAFE.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
+    </section>
+  );
+}
+
+export function Morning() {
+  return (
+    <section className="hs-end" aria-labelledby="end-title">
+      <img src={morningPic} width="1920" height="1080" alt="" loading="lazy" />
+      <div className="hxp-lp-wrap">
+        <h2 id="end-title">Try it with your own team for 14 days</h2>
+        <p>Add your departments and doctors, and your staff can start.</p>
+        <Link className="hxp-lp-btn hxp-lp-btn--green" to="/login?mode=signup">Start free trial</Link>
+        <Link className="hs-talk" to="/contact">Talk to us</Link>
+      </div>
+    </section>
+  );
+}

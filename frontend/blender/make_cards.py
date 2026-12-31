@@ -2,7 +2,7 @@
 # Run from the frontend folder:  blender --background --python blender/make_cards.py
 # Anatomy: HuBMAP Human Reference Atlas and BodyParts3D, both CC BY 4.0 (credited under the pictures).
 import bpy, math, os, sys
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MODELS = os.path.join(HERE, "..", "src", "assets", "models")
@@ -12,6 +12,19 @@ os.makedirs(OUT, exist_ok=True)
 
 def linear(c):
     return tuple(x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c)
+
+
+def painted(rough):  # the colours stored in the model itself, with a little light passing through
+    m = bpy.data.materials.new("painted")
+    m.use_nodes = True
+    t = m.node_tree
+    b, a = t.nodes["Principled BSDF"], t.nodes.new("ShaderNodeVertexColor")
+    t.links.new(a.outputs["Color"], b.inputs["Base Color"])
+    b.inputs["Roughness"].default_value = rough
+    b.inputs["Subsurface Weight"].default_value = 0.25
+    b.inputs["Subsurface Radius"].default_value = (0.25, 0.09, 0.06)
+    b.inputs["Coat Weight"].default_value = 0.25
+    return m
 
 
 def mat(h, rough=0.45, alpha=1.0, emit=0.0):
@@ -30,7 +43,7 @@ def mat(h, rough=0.45, alpha=1.0, emit=0.0):
 
 # picture: (model file, {part: colour or (colour, how solid)}, turn in degrees). Parts not named are left out.
 CARDS = {
-    "dental": ("dental.glb", {"enamel": "f4efe2", "dentin": "e3cf9f", "bone": ("d8c3a0", 0.45), "gumSideL": "e2707c", "gumSideR": "e2707c"}, 0),
+    "dental": ("mouth.glb", {**{f"t{q}{n}": None for q in (1, 2, 3, 4) for n in range(1, 9)}, "gumUpper": None, "gumLower": None, "tongue": None}, 28),
     "eye": ("eye.glb", {"sclera": "eef0f4", "choroid": "b8505a", "retina": "f0a36b", "ciliary": "8c5a4a", "iris": "3f8f86", "lens": ("bfe6ff", 0.7), "cornea": ("bfe6ff", 0.3)}, 0),
     "gynaecology": ("womb.glb", {"womb": "e2757f", "tubes": "f0a0a8", "ovaries": "f2cf9a"}, 0),
     "pregnancy": ("baby.glb", {"w34": "eeb193"}, 0),
@@ -55,7 +68,23 @@ for name, (file, parts, turn) in CARDS.items():
         spec = parts[key]
         colour, alpha = spec if isinstance(spec, tuple) else (spec, 1.0)
         ob.data.materials.clear()
-        ob.data.materials.append(mat(colour, alpha=alpha))
+        ob.data.materials.append(mat(colour, alpha=alpha) if colour else painted(0.22 if key[0] == "t" and key[1].isdigit() else 0.42))
+        if name == "dental" and key[1].isdigit():  # the gum's flat base ends here: no root may show past it
+            base = scene.objects["gumUpper" if key[1] in "12" else "gumLower"]
+            edge = [(base.matrix_world @ v.co).z for v in base.data.vertices]
+            ends = min(edge) + 0.05, max(edge) - 0.05
+            if key[1] in "34" and "opened" in base:
+                ends = base["opened"]
+            for v in ob.data.vertices:
+                w = ob.matrix_world @ v.co
+                w.z = min(w.z, ends[1]) if key[1] in "12" else max(w.z, ends[0])
+                v.co = ob.matrix_world.inverted() @ w
+        if name == "dental" and key == "gumLower":
+            low_edge = [(ob.matrix_world @ v.co).z for v in ob.data.vertices]
+            ob["opened"] = (min(low_edge) + 0.05, max(low_edge))
+        if name == "dental" and key in ("gumLower", "tongue") + tuple(f"t{q}{n}" for q in (3, 4) for n in range(1, 9)):  # opened at the jaw's hinge
+            hinge = Matrix.Translation((0, 6.9, 5.5))
+            ob.matrix_world = hinge @ Matrix.Rotation(0.2, 4, "X") @ hinge.inverted() @ ob.matrix_world
         for p in ob.data.polygons:
             p.use_smooth = True
         shown.append(ob)
@@ -83,8 +112,8 @@ for name, (file, parts, turn) in CARDS.items():
     scene.world = world
     world.use_nodes = True
     bg = world.node_tree.nodes["Background"]
-    bg.inputs["Color"].default_value = (*linear((0.066, 0.082, 0.16)), 1)
-    for loc, energy, colour in (((-1.2, -1.6, 1.3), 38, (1.0, 0.93, 0.86)), ((1.6, -0.9, 0.2), 14, (0.7, 0.8, 1.0)), ((0.6, 1.4, 1.2), 45, (0.55, 0.6, 1.0))):
+    bg.inputs["Color"].default_value = (*linear((0.043, 0.063, 0.125)), 1)
+    for loc, energy, colour in (((-1.2, -1.6, 1.3), 50 if name == "dental" else 38, (1.0, 0.93, 0.86)), ((1.6, -0.9, 0.2), 14, (0.7, 0.8, 1.0)), ((0.6, 1.4, 1.2), 14 if name == "dental" else 45, (0.55, 0.6, 1.0))):
         light = bpy.data.lights.new("l", "AREA")
         light.energy, light.color, light.size = energy * reach * reach, colour, reach
         ob = bpy.data.objects.new("l", light)
@@ -95,15 +124,15 @@ for name, (file, parts, turn) in CARDS.items():
     co = bpy.data.objects.new("c", cam)
     scene.collection.objects.link(co)
     scene.camera = co
-    cam.type, cam.ortho_scale = "ORTHO", reach * 1.18
-    way = Vector((math.sin(math.radians(turn)), -math.cos(math.radians(turn)), 0.12)).normalized()
+    cam.type, cam.ortho_scale = "ORTHO", reach * (1.4 if name == "dental" else 1.18)
+    way = Vector((math.sin(math.radians(turn)), -math.cos(math.radians(turn)), 0.03 if name == "dental" else 0.12)).normalized()
     co.location = mid + way * reach * 4
     co.rotation_euler = (-way).to_track_quat("-Z", "Y").to_euler()
     scene.render.engine = "CYCLES"
-    scene.cycles.samples, scene.cycles.use_denoising = 48, True
-    scene.render.resolution_x = scene.render.resolution_y = 640
+    scene.cycles.samples, scene.cycles.use_denoising = 32, True
+    scene.render.resolution_x = scene.render.resolution_y = 1200
     scene.render.image_settings.file_format = "WEBP"
-    scene.render.image_settings.quality = 84
+    scene.render.image_settings.quality = 80
     scene.view_settings.view_transform = "Standard"
     scene.render.filepath = os.path.join(OUT, name + ".webp")
     bpy.ops.render.render(write_still=True)

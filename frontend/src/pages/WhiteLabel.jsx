@@ -14,6 +14,7 @@ const PARTS = [
 export default function WhiteLabel() {
   return (
     <section className="wl" aria-labelledby="wl-title">
+      <div className="hxp-lp-wrap">
       <div>
         <h2 id="wl-title">HealthXP under your own name</h2>
         <p>White label for hospital groups and partners, running on your own premises. Priced for each customer.</p>
@@ -22,6 +23,7 @@ export default function WhiteLabel() {
       <dl>
         {PARTS.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}
       </dl>
+      </div>
     </section>
   );
 }

@@ -83,17 +83,17 @@ export default function ScrollHero() {
       <div className="sh-pin">
         <canvas ref={canvas} role="img" aria-label="A hospital at night across the water" />
         <div {...words(0)}>
-          <h1>OPD, wards, lab, pharmacy and billing in one place.</h1>
-          <p>HealthXP runs your whole hospital on one screen: check-in, wards, lab, pharmacy, billing, stores, staff pay and accounts.</p>
+          <h1>One patient record, from reception to discharge.</h1>
+          <p>Hospital software for clinics and hospitals: outpatients, wards, lab, pharmacy and billing.</p>
           <div className="sh-buttons">
             <Link className="sh-main" to="/login?mode=signup">Start free trial</Link>
-            <Link to="/login">Sign in</Link>
+            <Link to="/contact">Talk to us</Link>
           </div>
         </div>
         {!still && <>
           <div {...words(1)}>
-            <h2>One patient, every desk.</h2>
-            <p>Everyone sees the same patient, so nothing is typed twice.</p>
+            <h2>Nothing is typed twice.</h2>
+            <p>What reception enters, the nurse, doctor, lab and pharmacy already have.</p>
           </div>
           <div {...words(2)}>
             <h2>Each role sees only its own screens.</h2>

@@ -2,10 +2,13 @@
 // Prices and what each plan includes come from the super admin's plans (/public-plans).
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { BedDouble, Boxes, Check, FlaskConical, Pill, ShieldCheck, Stethoscope, Users, Wallet } from "lucide-react";
+import { Check } from "lucide-react";
 import { api } from "../utils/api";
 import TeamPricing from "./TeamPricing";
 import WhiteLabel from "./WhiteLabel";
+import consult from "../assets/screens/consult.webp";
+import ward from "../assets/screens/ward.webp";
+import pharmacy from "../assets/screens/pharmacy.webp";
 
 const CONTACT = "/contact?about=pricing";
 
@@ -22,15 +25,15 @@ const SPECIALITIES = [
   ["General and multi-speciality", "Every department in one place."],
 ];
 
-const MODULES = [
-  { icon: Stethoscope, title: "Outpatients", items: ["Check-in and tokens", "Waiting-room TV", "Nurse vitals and triage", "Doctor case sheet and prescription", "Drug interaction and allergy warnings", "Video visits"] },
-  { icon: BedDouble, title: "Wards and theatre", items: ["Admission and bed chart", "Doctor and nursing rounds", "Discharge summary and clearance", "Medicines checked at admission, transfer and discharge", "Surgery orders and safety checklist", "Anaesthesia check, recovery, implants", "Emergency and triage"] },
-  { icon: FlaskConical, title: "Lab and radiology", items: ["Test list and sample collection", "Barcode labels", "Result entry and verification", "Scan reports with a second-doctor check", "DICOM image viewer", "Alerts for urgent results"] },
-  { icon: Pill, title: "Pharmacy", items: ["Dispensing from the prescription", "Batch and expiry control", "Stock closest to expiry used first", "Low-stock warnings", "Returns", "Pharmacy reports"] },
-  { icon: Wallet, title: "Billing and accounts", items: ["Bills, quotations and discounts", "Tax settings", "Insurance and TPA claims", "Vouchers, day book and ledgers", "Payables and receivables"] },
-  { icon: Boxes, title: "Stores and equipment", items: ["Purchase requests, orders and approvals", "Goods receipt and stock", "Store transfers", "Equipment upkeep and depreciation", "Sterile supply (CSSD)", "Blood bank, diet and kitchen"] },
-  { icon: Users, title: "Staff", items: ["Doctor shifts and rosters", "Attendance and leave", "Salary, payslips and TDS", "Appraisals", "Each role sees only its own screens"] },
-  { icon: ShieldCheck, title: "Safety and records", items: ["Two-step sign-in", "Record of who saw what", "Safety and incident registers", "Scheduled backups", "FHIR and HL7 connections", "Your own print layouts"] },
+export const MODULES = [
+  { title: "Outpatients", items: ["Check-in and tokens", "Waiting-room TV", "Nurse vitals and triage", "Doctor case sheet and prescription", "Drug interaction and allergy warnings", "Video visits"] },
+  { title: "Wards and theatre", items: ["Admission and bed chart", "Doctor and nursing rounds", "Discharge summary and clearance", "Medicines checked at admission, transfer and discharge", "Surgery orders and safety checklist", "Anaesthesia check, recovery, implants", "Emergency and triage"] },
+  { title: "Lab and radiology", items: ["Test list and sample collection", "Barcode labels", "Result entry and verification", "Scan reports with a second-doctor check", "DICOM image viewer", "Alerts for urgent results"] },
+  { title: "Pharmacy", items: ["Dispensing from the prescription", "Batch and expiry control", "Stock closest to expiry used first", "Low-stock warnings", "Returns", "Pharmacy reports"] },
+  { title: "Billing and accounts", items: ["Bills, quotations and discounts", "Tax settings", "Insurance and TPA claims", "Vouchers, day book and ledgers", "Payables and receivables"] },
+  { title: "Stores and equipment", items: ["Purchase requests, orders and approvals", "Goods receipt and stock", "Store transfers", "Equipment upkeep and depreciation", "Sterile supply (CSSD)", "Blood bank, diet and kitchen"] },
+  { title: "Staff", items: ["Doctor shifts and rosters", "Attendance and leave", "Salary, payslips and TDS", "Appraisals", "Each role sees only its own screens"] },
+  { title: "Safety and records", items: ["Two-step sign-in", "Record of who saw what", "Safety and incident registers", "Scheduled backups", "FHIR and HL7 connections", "Your own print layouts"] },
 ];
 
 const PATIENTS = [
@@ -77,10 +80,10 @@ function WorldPrices() {
 
 const rupees = (n) => `₹${Math.round(n).toLocaleString("en-IN")}`;
 
-function Pricing({ world }) {
+function Pricing({ world, brief }) {
   const [data, setData] = useState(null), [failed, setFailed] = useState(false);
   useEffect(() => { api.get("/public-plans").then((r) => setData(r.data)).catch(() => setFailed(true)); }, []);
-  if (world) return <WorldPrices />;
+  if (world) return brief ? <TeamPricing world contact={CONTACT} /> : <WorldPrices />;
   if (failed) return <p className="lp-note">Prices could not be loaded just now. <a href={CONTACT}>Ask us for them</a>.</p>;
   if (!data) return <p className="lp-note">Loading prices…</p>;
 
@@ -92,7 +95,7 @@ function Pricing({ world }) {
         ? <TeamPricing monthlyPlan={monthlyPlan} yearlyPlan={yearlyPlan} contact={CONTACT} />
         : <p className="lp-note"><a href={CONTACT}>Ask us for the price</a>.</p>}
 
-      <div className="lp-addons tp-more">
+      {!brief && <div className="lp-addons tp-more">
         <header><h3>Only if you need more</h3><p>Every year clinics get 1,000 free WhatsApp messages and hospitals 2,500.</p></header>
         <article>
           <h4>More WhatsApp messages</h4>
@@ -119,17 +122,15 @@ function Pricing({ world }) {
           </table>
           <a className="hxp-lp-btn hxp-lp-btn--secondary" href={CONTACT}>Ask us about branches</a>
         </article>
-      </div>
+      </div>}
     </>
   );
 }
 
-const Panel = ({ id, title, sub, children }) => (
+const Panel = ({ id, title, sub, children, as: Title = "h2" }) => (
   <section id={id} className="hxp-lp-section">
-    <div className="hxp-lp-section-panel">
-      <div className="hxp-lp-section-head"><div><h2 className="hxp-lp-h2">{title}</h2>{sub && <p className="hxp-lp-sub">{sub}</p>}</div></div>
-      {children}
-    </div>
+    <div className="hxp-lp-section-head"><Title>{title}</Title>{sub && <p className="hxp-lp-sub">{sub}</p>}</div>
+    {children}
   </section>
 );
 const ticks = (items) => <ul className="lp-ticks">{items.map((i) => <li key={i}><Check size={16} aria-hidden="true" />{i}</li>)}</ul>;
@@ -154,67 +155,69 @@ const STARTING = [
   ["Start your day", "A checklist on the Go-live screen shows what is still missing."],
 ];
 
-const VISIT = [
-  ["Register", "The patient is added once and gets one number."],
-  ["Check in", "Reception gives a token. The nurse records vitals if that doctor wants it."],
-  ["Consult", "The doctor writes the case sheet, orders tests and prescribes."],
-  ["Lab, pharmacy or ward", "Tests are reported, medicines dispensed, or a bed allotted."],
-  ["Bill", "The bill is made from your price list and recorded in the accounts."],
-];
+const Questions = ({ title, items }) => (
+  <section id="faq" className="hxp-lp-section">
+    <div className="hxp-lp-wrap lp-faq">
+      <h2>{title}</h2>
+      <div>{items.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
+    </div>
+  </section>
+);
+export const FaqContent = () => <Questions title="Questions hospitals ask" items={FAQ} />;
 
-const trial = <p style={{ margin: "20px 0 0" }}><Link className="hxp-lp-btn hxp-lp-btn--primary" to="/login?mode=signup">Start free trial</Link></p>;
+// the price for the visitor's likely region, from the computer's time zone
+const outsideIndia = () => !/Asia\/(Kolkata|Calcutta)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone);
 
-export function FaqContent() {
+export function HomePrice() {
   return (
-    <Panel id="faq" title="Questions hospitals ask">
-      <div className="lp-faq">
-        {FAQ.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
-      </div>
-    </Panel>
+    <section className="hxp-lp-section hxp-lp-wrap">
+      <Pricing world={outsideIndia()} brief />
+      <p style={{ margin: "28px 0 0" }}><Link className="lp-more" to="/pricing">See all prices</Link></p>
+    </section>
   );
 }
 
-export function HowContent() {
-  return (
-    <Panel id="how-it-works" title="How to get started" sub="From sign-up to your first patient, then what happens at each visit.">
-      <div className="lp-how">
-        {[["Setting up", STARTING], ["Then, for each visit", VISIT]].map(([heading, steps]) => (
-          <div key={heading}>
-            <h2 className="lp-then">{heading}</h2>
-            <ol className="lp-line">{steps.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>
-          </div>
-        ))}
-      </div>
-    </Panel>
-  );
-}
+const Group = ({ of }) => { const m = MODULES[of]; return <div><h3>{m.title}</h3>{ticks(m.items)}</div>; };
+const Shot = ({ src, alt, ...size }) => <img src={src} width="1100" height="825" alt={alt} loading="lazy" {...size} />;
 
 export function FeaturesContent() {
   return (
     <>
-      <Panel title="Everything HealthXP does" sub="What you see depends on your plan and on each person's role.">
-        <ul className="lp-cols">
-          {MODULES.map(({ icon: Icon, title, items }) => <li key={title}><Icon size={22} aria-hidden="true" /><h3>{title}</h3>{ticks(items)}</li>)}
-        </ul>
+      <Panel as="h1" title="Everything HealthXP does" sub="Each person sees the screens for their own job.">
+        <div className="lp-groups">
+          <div className="lp-group"><Group of={0} /><Shot src={consult} alt="Consultation screen with the patient's record" /></div>
+          <div className="lp-group lp-group--text"><Group of={2} /><Group of={4} /></div>
+          <div className="lp-group"><Group of={1} /><Shot src={ward} alt="Bed chart of a ward" height="619" /></div>
+          <div className="lp-group lp-group--text"><Group of={5} /><Group of={6} /></div>
+          <div className="lp-group"><Group of={3} /><Shot src={pharmacy} alt="Pharmacy screen for giving out medicines" height="619" /></div>
+          <div className="lp-group lp-group--text"><Group of={7} /><div><h3>More than one branch</h3><p className="hxp-lp-sub">Switch between your clinics from one sign-in, see today's numbers for each branch side by side, and share doctors across them without double booking.</p></div></div>
+        </div>
       </Panel>
       <Panel title="Made for your speciality" sub="Choose it when you sign up. A single-speciality clinic sees only the screens it needs.">
-        <ul className="lp-rows lp-two">{SPECIALITIES.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ul>
+        <ul className="lp-kinds">{SPECIALITIES.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ul>
       </Panel>
-      <Panel title="Your patients book from their phone">{ticks(PATIENTS)}</Panel>
-      <Panel title="Paid your way">{ticks(["Pay at the hospital, always available", "Your own Razorpay, marked paid by itself", "Your own UPI ID or bank payment page, checked at the desk", "Refunds approved by your administrator"])}</Panel>
-      <Panel title="One branch or many" sub="Switch between your clinics from one sign-in, see today's numbers for each branch side by side, and share doctors across them without double booking." />
+      <Panel title="For your patients">
+        <div className="lp-pair">
+          <div><h3>On their phone</h3>{ticks(PATIENTS)}</div>
+          <div><h3>Ways to pay</h3>{ticks(["Pay at the hospital, always available", "Your own Razorpay, marked paid by itself", "Your own UPI ID or bank payment page, checked at the desk", "Refunds approved by your administrator"])}</div>
+        </div>
+      </Panel>
+      <Panel title="Getting started" sub="From sign-up to your first patient.">
+        <ol className="lp-line">{STARTING.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>
+        <p style={{ margin: "40px 0 0" }}><Link className="hxp-lp-btn hxp-lp-btn--primary" to="/login?mode=signup">Start free trial</Link></p>
+      </Panel>
     </>
   );
 }
 
 export function PricingContent() {
-  // start on the visitor's likely region, from the computer's time zone; the switch changes it
-  const [world, setWorld] = useState(() => !/Asia\/(Kolkata|Calcutta)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone));
+  // start on the visitor's likely region; the switch changes it
+  const [world, setWorld] = useState(outsideIndia);
   // the GST and Indian payment answers are only true for India
   const questions = world ? QUESTIONS.filter(([q]) => !/GST|patient payments/.test(q)) : QUESTIONS;
   return (
     <>
-      <Panel title="Simple pricing" sub={`One plan with everything in it. The price follows the number of doctors.${world ? " Prices are in US dollars." : ""}`}>
+      <Panel as="h1" title="Simple pricing" sub={`One plan with everything in it. The price follows the number of doctors.${world ? " Prices are in US dollars." : ""}`}>
         <div className="lp-toggle" role="radiogroup" aria-label="Where you are" style={{ marginRight: 12 }}>
           {[[false, "India"], [true, "Rest of the world"]].map(([value, label]) => (
             <button key={label} type="button" role="radio" aria-checked={world === value} onClick={() => setWorld(value)}>{label}</button>
@@ -223,7 +226,7 @@ export function PricingContent() {
         <Pricing world={world} />
       </Panel>
       <WhiteLabel />
-      <Panel title="Questions">{questions.map(([q, a]) => <details className="lp-q" key={q}><summary>{q}</summary><p>{a}</p></details>)}</Panel>
+      <Questions title="Questions about prices" items={questions} />
     </>
   );
 }

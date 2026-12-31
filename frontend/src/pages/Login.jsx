@@ -24,6 +24,15 @@ import { findBranches } from "../utils/auth";
 import healthxpLogo from "../assets/logo/healthxp-mark-light.svg";
 import { sameSpeciality, specialitiesFor, viewFor } from "../utils/specialities";
 import "./Login.css";
+import hospitalPic from "../assets/hero/tall-24.webp";
+import dentalPic from "../assets/specialities/dental.webp";
+import eyePic from "../assets/specialities/eye.webp";
+import babyPic from "../assets/specialities/pregnancy.webp";
+import wombPic from "../assets/specialities/gynaecology.webp";
+import bodyPic from "../assets/specialities/body.webp";
+
+// specialities with their own 3D model; the others show the hospital
+const PICTURES = { "dental-clinic": dentalPic, "eye-clinic": eyePic, "gynaecology-clinic": babyPic, "fertility-clinic": wombPic, "diabetology-clinic": bodyPic };
 
 const API_BASE = import.meta.env.VITE_API_URL || `${API_ORIGIN}/api`;
 
@@ -171,6 +180,7 @@ const Login = () => {
   // the server works out the same thing; here it only picks the matching starting lists
   const view = viewFor(regForm.doctors, regForm.overnight_stays === "true");
   const speciality = sameSpeciality(regForm.speciality || "general-clinic", view);
+  const panelPicture = (isRegisterMode && PICTURES[speciality]) || hospitalPic;
 
   const isSuperAdmin = user?.role?.toLowerCase() === "super admin";
 
@@ -1060,8 +1070,8 @@ const Login = () => {
                         gap: "6px",
                         padding: "5px 11px",
                         borderRadius: "999px",
-                        background: "#F0EEFE",
-                        color: "#4A3FD1",
+                        background: "#EEF1F0",
+                        color: "#176B3A",
                         fontSize: "12px",
                         fontWeight: 600,
                       }}
@@ -1194,7 +1204,7 @@ const Login = () => {
                             style={{
                               border: "none",
                               background: "transparent",
-                              color: "#4A3FD1",
+                              color: "#176B3A",
                               fontSize: "12px",
                               fontWeight: 600,
                               cursor: "pointer",
@@ -1328,8 +1338,8 @@ const Login = () => {
                         gap: "8px",
                         padding: "6px 12px",
                         borderRadius: "999px",
-                        background: "#F0EEFE",
-                        color: "#4A3FD1",
+                        background: "#EEF1F0",
+                        color: "#176B3A",
                         fontSize: "12px",
                         fontWeight: 600,
                       }}
@@ -1444,7 +1454,7 @@ const Login = () => {
                           style={{
                             border: "none",
                             background: "transparent",
-                            color: "#4A3FD1",
+                            color: "#176B3A",
                             fontSize: "12px",
                             fontWeight: 600,
                             cursor: "pointer",
@@ -1521,8 +1531,9 @@ const Login = () => {
             </div>
           </section>
 
-          {/* SLIDING DARK BRAND TILE (#0D0B16): Moves smoothly left <-> right */}
+          {/* the dark tile slides across; the hospital at sign in, the chosen speciality at sign up */}
           <aside className={`hxp-auth-hero ${isRegisterMode ? "is-right" : ""}`}>
+            <img key={panelPicture} className={`hxp-auth-hero-pic ${panelPicture === hospitalPic ? "" : "is-model"}`} src={panelPicture} alt="" />
             <div>
               <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
                 <div
@@ -1568,43 +1579,7 @@ const Login = () => {
             </div>
 
             {isRegisterMode ? (
-              <div className="hxp-auth-hero-footer" style={{ display: "grid", gap: "12px" }}>
-                <div className="hxp-auth-hero-cards" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
-                  <div
-                    style={{
-                      background: registerStep === 1 ? "#A6E89B" : "rgba(166, 232, 155, 0.22)",
-                      color: registerStep === 1 ? "#161616" : "#FFFFFF",
-                      borderRadius: "20px",
-                      padding: "16px",
-                      transition: "all 0.25s ease",
-                    }}
-                  >
-                    <div style={{ fontSize: "12px", fontWeight: 700, }}>
-                      Step 1
-                    </div>
-                    <div style={{ fontSize: "14px", fontWeight: 700, marginTop: "6px" }}>
-                      Your practice
-                    </div>
-                  </div>
-
-                  <div
-                    style={{
-                      background: registerStep === 2 ? "#A39AF5" : "rgba(163, 154, 245, 0.22)",
-                      color: registerStep === 2 ? "#161616" : "#FFFFFF",
-                      borderRadius: "20px",
-                      padding: "16px",
-                      transition: "all 0.25s ease",
-                    }}
-                  >
-                    <div style={{ fontSize: "12px", fontWeight: 700, }}>
-                      Step 2
-                    </div>
-                    <div style={{ fontSize: "14px", fontWeight: 700, marginTop: "6px" }}>
-                      Your login
-                    </div>
-                  </div>
-                </div>
-
+              <div className="hxp-auth-hero-footer">
                 <button
                   type="button"
                   onClick={() => backToLogin(registeredInfo?.email)}
@@ -1614,9 +1589,10 @@ const Login = () => {
                     justifyContent: "center",
                     gap: "8px",
                     height: "42px",
-                    borderRadius: "999px",
-                    border: "1px solid rgba(255, 255, 255, 0.22)",
-                    background: "rgba(255, 255, 255, 0.08)",
+                    borderRadius: "10px",
+                    padding: "0 18px",
+                    border: "1px solid rgba(255, 255, 255, 0.5)",
+                    background: "#0B1020",
                     color: "#FFFFFF",
                     fontSize: "13px",
                     fontWeight: 600,
@@ -1627,40 +1603,7 @@ const Login = () => {
                   <span>Already registered? Sign In</span>
                 </button>
               </div>
-            ) : (
-              <div className="hxp-auth-hero-footer hxp-auth-hero-cards" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
-                <div
-                  style={{
-                    background: "#A6E89B",
-                    color: "#161616",
-                    borderRadius: "20px",
-                    padding: "16px",
-                  }}
-                >
-                  <div style={{ fontSize: "12px", fontWeight: 700, }}>
-                    OPD &amp; IPD
-                  </div>
-                  <div style={{ fontSize: "15px", fontWeight: 700, marginTop: "6px" }}>
-                    Real-Time Care
-                  </div>
-                </div>
-                <div
-                  style={{
-                    background: "#A39AF5",
-                    color: "#161616",
-                    borderRadius: "20px",
-                    padding: "16px",
-                  }}
-                >
-                  <div style={{ fontSize: "12px", fontWeight: 700, }}>
-                    LAB &amp; PHARMACY
-                  </div>
-                  <div style={{ fontSize: "15px", fontWeight: 700, marginTop: "6px" }}>
-                    Connected Orders
-                  </div>
-                </div>
-              </div>
-            )}
+            ) : null}
           </aside>
         </div>
       </div>

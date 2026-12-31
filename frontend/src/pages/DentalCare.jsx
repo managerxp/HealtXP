@@ -23,7 +23,7 @@ export default function DentalCare({ patient }) {
   const [q, setQ] = useState(""), [pts, setPts] = useState([]), [pat, setPat] = useState(patient || null), [d, setD] = useState(null), [opt, setOpt] = useState({ conditions: [], procedures: [] }), [milk, setMilk] = useState(false);
   const [mode, setMode] = useState(""), [f, setF] = useState({}), [e, setE] = useState(""), [sel, setSel] = useState([]);
   const { user } = useAuth() || {};
-  const [flat, setFlat] = useState(() => localStorage.getItem("hx_dental_chart") !== "3d"), [tooth, setTooth] = useState(36), [apart, setApart] = useState(0), [gap, setGap] = useState(0.35), [arch, setArch] = useState("both"), [chewing, setChewing] = useState(false);
+  const [flat, setFlat] = useState(() => localStorage.getItem("hx_dental_chart") !== "3d"), [tooth, setTooth] = useState(36), [apart, setApart] = useState(0), [gap, setGap] = useState(0.35), [arch, setArch] = useState("both"), [chewing, setChewing] = useState(false), [layer, setLayer] = useState("gums");
   const no3d = useCallback(() => setFlat(true), []);
   const no3dShow = useCallback(() => toast({ status: "warning", title: "This device cannot show 3D pictures" }), [toast]);
   const [view, setView] = useState("patient"), [consent, setConsent] = useState(null), [record, setRecord] = useState(null), [show, setShow] = useState("Root canal"), [todays, setTodays] = useState([]), [busy, setBusy] = useState(false);
@@ -99,7 +99,7 @@ export default function DentalCare({ patient }) {
   return (
     <Box p={patient ? 0 : 6}>{!patient && <><Heading size="md" mb={1}>Dental</Heading>
       <Text color="gray.600" fontSize="sm" mb={3}>Tooth chart, treatment plan with costs, and visit notes. Tooth numbers follow the FDI system (for example 36 is the lower left first molar).</Text>
-      <HStack mb={4}>{[["patient", "Patient record"], ["chairs", "Chair calendar"], ["implants", "Implant register"], ["show", "Explain to patient"]].map(([k, l]) => <Button key={k} size="sm" variant={view === k ? "solid" : "outline"} aria-pressed={view === k} onClick={() => setView(k)}>{l}</Button>)}</HStack></>}
+      <HStack mb={4} flexWrap="wrap">{[["patient", "Patient record"], ["chairs", "Chair calendar"], ["implants", "Implant register"], ["show", "Explain to patient"]].map(([k, l]) => <Button flexShrink={0} key={k} size="sm" variant={view === k ? "solid" : "outline"} aria-pressed={view === k} onClick={() => setView(k)}>{l}</Button>)}</HStack></>}
       {patient && view !== "patient" && <Button size="sm" mb={3} onClick={() => setView("patient")}>Back to the chart</Button>}
       {view === "chairs" && <ChairDay />}
       {view === "show" && <Box maxW="900px"><HStack mb={2}>{SHOWN.map((k) => <Button key={k} size="sm" colorScheme="teal" variant={show === k ? "solid" : "outline"} aria-pressed={show === k} onClick={() => setShow(k)}>{k}</Button>)}</HStack>
@@ -116,10 +116,10 @@ export default function DentalCare({ patient }) {
           {flat ? <Box bg="white" borderWidth="1px" borderRadius="md" p={2} minW={0}><ToothChart milk={milk} teeth={d.teeth} colours={COL} label={nice} selected={tooth} onPick={(t) => setTooth(t)} /><Text fontSize="xs" color="gray.500">Tap a tooth. The patient's right is on your left.</Text></Box>
             :
             <Box bg="white" borderWidth="1px" borderRadius="md" p={2} minW={0} overflow="hidden">
-              <Suspense fallback={<HStack h="440px" justify="center"><Spinner /><Text>Loading the 3D jaw</Text></HStack>}><Jaw3D teeth={d.teeth} colours={COL} selected={tooth} apart={apart} mouthOpen={gap} arch={arch} chewing={chewing} onPick={(t) => { setTooth(t); setApart(0); }} onFail={no3d} /></Suspense>
-              <HStack px={2} mb={1} flexWrap="wrap">{[["both", "Both jaws"], ["upper", "Upper"], ["lower", "Lower"]].map(([k, l]) => <Button key={k} size="xs" variant={arch === k ? "solid" : "outline"} aria-pressed={arch === k} onClick={() => setArch(k)}>{l}</Button>)}{arch === "both" && <Button size="xs" variant={chewing ? "solid" : "outline"} aria-pressed={chewing} onClick={() => setChewing(!chewing)}>{chewing ? "Stop chewing" : "Show chewing"}</Button>}</HStack>
+              <Suspense fallback={<HStack h="440px" justify="center"><Spinner /><Text>Loading the 3D jaw</Text></HStack>}><Jaw3D teeth={d.teeth} colours={COL} selected={tooth} apart={apart} mouthOpen={gap} arch={arch} chewing={chewing} layer={layer} onPick={(t) => { setTooth(t); setApart(0); }} onFail={no3d} /></Suspense>
+              <HStack px={2} mt={2} mb={1} flexWrap="wrap">{[["both", "Both jaws"], ["upper", "Upper"], ["lower", "Lower"]].map(([k, l]) => <Button key={k} size="xs" variant={arch === k ? "solid" : "outline"} aria-pressed={arch === k} onClick={() => setArch(k)}>{l}</Button>)}{arch === "both" && <Button size="xs" variant={chewing ? "solid" : "outline"} aria-pressed={chewing} onClick={() => setChewing(!chewing)}>{chewing ? "Stop chewing" : "Show chewing"}</Button>}<Box w="1px" alignSelf="stretch" bg="gray.300" />{[["gums", "Gums"], ["bone", "Jaw bone"], ["roots", "Roots"]].map(([k, l]) => <Button key={k} size="xs" variant={layer === k ? "solid" : "outline"} aria-pressed={layer === k} onClick={() => setLayer(k)}>{l}</Button>)}</HStack>
               <HStack px={2} fontSize="xs" color="gray.600" display={arch === "both" ? "flex" : "none"}><Text flexShrink={0}>Open the mouth</Text><Slider aria-label="Open the mouth" value={gap} min={0} max={1} step={0.02} onChange={setGap}><SliderTrack><SliderFilledTrack /></SliderTrack><SliderThumb /></Slider></HStack>
-              <Text px={2} fontSize="xs" color="gray.500">Drag to turn, scroll to zoom, tap a tooth. Choose Upper or Lower to see the tooth numbers. The patient's right is on your left.</Text>
+              <Text px={2} fontSize="xs" color="gray.500">Drag to turn, scroll to zoom, tap a tooth. Choose Upper or Lower to see the tooth numbers. The patient's right is on your left. A typical adult mouth, not a scan of this patient. Anatomy: BodyParts3D, © The Database Center for Life Science (CC BY 4.0), adapted.</Text>
             </Box>
           }
           {toothPanel()}
