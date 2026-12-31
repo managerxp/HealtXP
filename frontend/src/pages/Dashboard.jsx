@@ -155,7 +155,7 @@ const ComprehensiveDashboard = () => {
               )
             : Promise.resolve({ data: { success: false } }),
           !isAdmin
-            ? axios.get(`${BaseUrl}/dashboard-access?hospital_id=${hospitalId}`)
+            ? axios.get(`${BaseUrl}/dashboard-access?hospital_id=${hospitalId}&limit=1000`)
             : Promise.resolve({ data: { success: false } }),
         ];
 
@@ -190,7 +190,9 @@ const ComprehensiveDashboard = () => {
           setMyClinicData(getDefaultMyClinicData());
         }
         if (!isAdmin && accessRes.status === "fulfilled" && accessRes.value.data?.success) {
-          setDashboardAccess(accessRes.value.data.data || []);
+          // only the grants made to this person's own role(s)
+          const mine = String(user?.role || "").toLowerCase().split(",").map((r) => r.trim());
+          setDashboardAccess((accessRes.value.data.data || []).filter((a) => mine.includes(String(a.role).trim().toLowerCase())));
         }
       } catch (error) {
         toast({
@@ -206,7 +208,7 @@ const ComprehensiveDashboard = () => {
     };
 
     fetchAllData();
-  }, [hospitalId, employeeId, isAdmin, toast, refresh]);
+  }, [hospitalId, employeeId, isAdmin, toast, refresh, user?.role]);
 
   const hasAccess = (dashboardName) => {
     if (isAdmin) return true;

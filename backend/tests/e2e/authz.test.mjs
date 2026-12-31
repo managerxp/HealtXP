@@ -62,6 +62,8 @@ test("AZ-09 nurse can read but not administer", async () => {
   await status(403, "nurse", "POST", "/api/departments", { department: "n", hospital_id: id.a });
   await status(403, "nurse", "POST", "/api/employees", {});
   await status(403, "nurse", "DELETE", `/api/patients/${id.patient_a}`);
+  await status(403, "nurse", "POST", "/api/dashboard-access", { hospital_id: id.a, role: "nurse", dashboard_name: "financial_billing" });
+  await status(403, "nurse", "DELETE", "/api/dashboard-access/1");
 });
 test("AZ-10 patient sees only own record", async () => {
   await allowed("patient", "GET", `/api/patients/${id.patient_a}`);
