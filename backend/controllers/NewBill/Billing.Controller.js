@@ -1914,12 +1914,12 @@ export const getInvoiceStatistics = async (req, res) => {
           COALESCE(SUM(CASE WHEN is_paid = false THEN final_amount ELSE 0 END), 0) as unpaid_amount
         FROM billing_invoice
         WHERE hospital_id = $1
-          AND invoice_date >= CURRENT_DATE - INTERVAL '30 days'
+          AND ${start_date || end_date ? whereClause : "invoice_date >= CURRENT_DATE - INTERVAL '30 days'"}
         GROUP BY DATE(invoice_date)
         ORDER BY date DESC
       `;
 
-      const dailySummaryResult = await client.query(dailySummaryQuery, [hospital_id]);
+      const dailySummaryResult = await client.query(dailySummaryQuery, start_date || end_date ? values : [hospital_id]);
 
       // 7. Discount Usage Statistics
       const discountStatsQuery = `
@@ -1948,21 +1948,18 @@ export const getInvoiceStatistics = async (req, res) => {
       // 8. Aging Analysis removed: no longer returning age buckets
 
       // 9. Overall Collection Efficiency
+      // of what was billed in these dates, how much has come in (never counted beyond the bill)
       const collectionEfficiencyQuery = `
-        SELECT 
-          COALESCE(SUM(bi.final_amount), 0) as total_due,
-          COALESCE(SUM(bp.amount), 0) as total_collected,
-          CASE 
-            WHEN COALESCE(SUM(bi.final_amount), 0) = 0 THEN 0
-            ELSE ROUND((COALESCE(SUM(bp.amount), 0) / COALESCE(SUM(bi.final_amount), 0)) * 100, 2)
-          END as collection_percentage
-        FROM billing_invoice bi
-        LEFT JOIN billing_payments bp ON bi.id = bp.invoice_id
-        WHERE bi.hospital_id = $1
-          AND bi.is_paid = true
+        SELECT ROUND(100 * SUM(CASE WHEN is_paid THEN due ELSE GREATEST(LEAST(paid, due), 0) END) / NULLIF(SUM(due), 0), 2) AS collection_percentage
+        FROM (
+          SELECT is_paid, COALESCE(final_amount, total_amount, 0) AS due,
+                 COALESCE((SELECT SUM(bp.amount) FROM billing_payments bp WHERE bp.invoice_id = billing_invoice.id), 0) AS paid
+          FROM billing_invoice
+          WHERE ${whereClause}
+        ) x
       `;
 
-      const collectionResult = await client.query(collectionEfficiencyQuery, [hospital_id]);
+      const collectionResult = await client.query(collectionEfficiencyQuery, values);
 
       // Prepare final response
       const statistics = {

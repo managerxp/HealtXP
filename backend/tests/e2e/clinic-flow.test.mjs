@@ -101,6 +101,11 @@ test("CF-08 the clinic home numbers match what the day's work produced", async (
   assert.equal(s.collectedToday, Number((await sql("SELECT COALESCE(SUM(amount),0) n FROM billing_payments WHERE hospital_id = $1", [id.h])).rows[0].n)); assert.ok(s.collectedToday > 0);
   for (const range of ["today", "7", "30", "month", "year"]) { const r = (await call("GET", `/api/clinic-summary?range=${range}`)).data.data.bi; assert.equal(r.range, range); assert.equal(r.totals.visits, s.visitsToday, range); assert.equal(r.totals.income, s.collectedToday, range); assert.ok(Array.isArray(r.byDoctor) && Array.isArray(r.incomeByMode) && Array.isArray(r.byAge) && r.byDay.length >= 1, range); }
   assert.equal((await call("GET", "/api/clinic-summary?range=bogus")).data.data.bi.range, "30", "unknown range falls back");
+  const bill = async (q) => (await call("GET", `/api/new-billing/invoice-statistics?hospital_id=${id.h}${q}`)).data.data;
+  const today = (await sql("SELECT CURRENT_DATE::text d")).rows[0].d, now = await bill(`&start_date=${today}&end_date=${today}`), past = await bill("&start_date=2000-01-01&end_date=2000-01-31");
+  assert.equal(Object.values(now.payment_modes).reduce((a, m) => a + m.total_amount, 0), s.collectedToday, "payment types add up to the money taken");
+  assert.ok(now.summary.collection_efficiency > 0 && now.summary.collection_efficiency <= 100, "collection is a share of the bills: " + now.summary.collection_efficiency);
+  assert.deepEqual([past.summary.total_invoices, past.summary.total_payment_amount, past.summary.collection_efficiency, past.daily_summary.length, Object.keys(past.payment_modes).length], [0, 0, 0, 0, 0], "dates with nothing show nothing");
   assert.equal(s.last7Days.length, 7); assert.equal(s.last7Days[6].visits, s.visitsToday);
   assert.ok(Array.isArray(s.todayList)); assert.deepEqual(Object.keys(s.attention).sort(), ["expiring", "lab_pending", "low_stock"]); assert.equal(s.bi.previous.visits, 0, "nothing was seen before today"); assert.ok(s.bi.incomeByService.some((x) => x.name === "Consultation" && x.value > 0), "real bills show by service");
   const other = await api("POST", "/api/hospital-info", { token: await adminToken(), body: { country_id: 1, hospital_name: "Other Hospital", email: "other-h@example.test", password, admin_first_name: "o", admin_last_name: "Admin", facility_type: "hospital" } });

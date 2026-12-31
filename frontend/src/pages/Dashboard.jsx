@@ -24,6 +24,7 @@ import { Flex, Progress, Spinner, Text, VStack, useToast } from "@chakra-ui/reac
 import { CHART_COLORS, HxColumns, HxBars, HxDonut, HxSeries } from "../components/Charts";
 import { useAuth } from "../context/AuthContext";
 import QuickAccess from "../components/QuickAccess";
+import BillingSummary from "../components/BillingSummary";
 import {
   FeatureCard,
   FilterPills,
@@ -256,15 +257,6 @@ const ComprehensiveDashboard = () => {
       name: v.visit_frequency,
       count: parseInt(v.patient_count, 10),
     })) || [];
-
-  const paymentModeData = billingData?.payment_modes
-    ? Object.entries(billingData.payment_modes).map(([key, val]) => ({
-        name: key.charAt(0).toUpperCase() + key.slice(1),
-        value: val.count,
-      }))
-    : [];
-
-  const discountData = billingData?.discount_stats?.filter((d) => d.usage_count > 0) || [];
 
   const myClinicChartData = [
     {
@@ -833,106 +825,7 @@ const ComprehensiveDashboard = () => {
             title="Financial & billing insights"
             subtitle="Live hospital revenue, collections, payment methods, and discount utilization"
           >
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(175px, 1fr))",
-                gap: "12px",
-                marginBottom: "20px",
-              }}
-            >
-              <MetricCard
-                tone="green"
-                icon={FileText}
-                label="Total billed"
-                value={formatCurrency(billingData?.summary?.total_billed_amount)}
-                detail={`${billingData?.summary?.total_invoices ?? 0} invoices`}
-              />
-              <MetricCard
-                tone="lavender"
-                icon={TrendingUp}
-                label="Payments received"
-                value={formatCurrency(billingData?.summary?.total_payment_amount)}
-                detail={`${billingData?.summary?.total_payments ?? 0} transactions`}
-              />
-              <MetricCard
-                tone="cream"
-                icon={Clock}
-                label="Outstanding"
-                value={formatCurrency(billingData?.summary?.total_unpaid_amount)}
-                detail={`${billingData?.summary?.unpaid_invoices ?? 0} unpaid`}
-              />
-              <MetricCard
-                icon={DollarSign}
-                label="Avg invoice"
-                value={formatCurrency(billingData?.summary?.avg_invoice_amount)}
-                detail={`Collection ${billingData?.summary?.collection_efficiency?.toFixed(0) ?? 0}%`}
-              />
-            </div>
-
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-                gap: "18px",
-              }}
-            >
-              <div style={{ height: "240px" }}>
-                <HxSeries
-                  data={sortedBillingTrend.map((d) => ({ ...d, total_amount: Number(d.total_amount), paid_amount: Number(d.paid_amount) }))}
-                  x="date"
-                  money={(v) => `₹${v > 999 ? `${(v / 1000).toFixed(0)}k` : v}`}
-                  series={[
-                    { key: "total_amount", name: "Billed", color: CHART_COLORS[0], fill: "#A39AF5", type: "area", format: formatCurrency },
-                    { key: "paid_amount", name: "Collected", color: "#A39AF5", fill: "#A6E89B", type: "area", format: formatCurrency },
-                  ]}
-                />
-              </div>
-
-              <div style={{ height: "240px", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                {paymentModeData.length > 0 ? (
-                  <HxDonut data={paymentModeData} />
-                ) : (
-                  <Text fontSize="12.5px" color="#6B6B75">
-                    No payment mode breakdown available
-                  </Text>
-                )}
-              </div>
-            </div>
-
-            {discountData.length > 0 && (
-              <div style={{ marginTop: "20px" }}>
-                <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "10px" }}>
-                  <Tag size={15} color="#4A3FD1" />
-                  <strong style={{ fontSize: "13.5px", color: "#161616" }}>Discount utilization</strong>
-                </div>
-                <div className="hxp-table-wrap">
-                  <table className="hxp-table">
-                    <thead>
-                      <tr>
-                        <th>Code</th>
-                        <th>Discount</th>
-                        <th style={{ textAlign: "right" }}>Usage</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {discountData.map((d) => (
-                        <tr key={d.discount_id}>
-                          <td>
-                            <div style={{ fontWeight: 600 }}>{d.discount_code}</div>
-                            <div style={{ fontSize: "12px", color: "#6B6B75" }}>{d.discount_name}</div>
-                          </td>
-                          <td>
-                            <StatusBadge label={`${d.discount_value}% OFF`} tone="lavender" />
-                          </td>
-                          <td style={{ textAlign: "right", fontWeight: 600 }}>{d.usage_count} times</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            )}
+            <BillingSummary hospitalId={hospitalId} refresh={refresh} />
           </SurfacePanel>
         )}
       </div>
