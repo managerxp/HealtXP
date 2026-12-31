@@ -240,6 +240,8 @@ export default function WorkspaceNavigation({ modules, home }) {
   const adminNotifications = useMemo(() => {
     if (!isHospitalAdmin) return [];
     const items = [];
+    if (user?.hospital_id && !user.hospital_address)
+      items.push({ id: "address", tone: "warning", title: "Add your address", detail: "Bills, prescriptions and reports print without it until you do.", actionLabel: "Add address", actionPath: "/practice-address" });
     if (effectiveSub) {
       const rem = typeof daysRemaining === "number" ? daysRemaining : null;
       if (isExpiringSoon && rem !== null) {
@@ -280,7 +282,7 @@ export default function WorkspaceNavigation({ modules, home }) {
       });
     }
     return items;
-  }, [isHospitalAdmin, effectiveSub, daysRemaining, isExpiringSoon, subState]);
+  }, [isHospitalAdmin, effectiveSub, daysRemaining, isExpiringSoon, subState, user?.hospital_id, user?.hospital_address]);
 
   // unread WhatsApp messages are news for every hospital user, not only the admin
   const notifications = unreadChats > 0

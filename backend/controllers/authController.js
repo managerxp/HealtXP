@@ -212,7 +212,7 @@ export const login = async (req, res) => {
         country_code: hospital.country_code,
         currency_name: hospital.currency_name,
         currency: hospital.currency_code,
-        address: `${hospital.address}, ${hospital.country_name}`,
+        address: [hospital.address, hospital.country_name].filter(Boolean).join(", "),
       },
       process.env.JWT_SECRET,
       { expiresIn: "24h" },
@@ -247,7 +247,7 @@ export const login = async (req, res) => {
         country_code: hospital.country_code,
         currency_name: hospital.currency_name,
         currency: `${hospital.currency_code} (${hospital.currency_name})`,
-        address: `${hospital.address}, ${hospital.country_name}`,
+        address: [hospital.address, hospital.country_name].filter(Boolean).join(", "),
 
         // Subscription details
         has_active_subscription: subState.has_active_subscription,
@@ -282,9 +282,9 @@ export const verifyToken = async (req, res) => {
     const isSuper = decoded.role?.toLowerCase() === "super admin";
     if (!isSuper && decoded.hospital_id) {
       subState = await getHospitalSubscriptionState(pool, decoded.hospital_id);
-      // read now, not from the sign-in: the menu grows with the plan
-      const now = (await pool.query("SELECT facility_type, speciality FROM hospital_info WHERE hospital_id = $1", [decoded.hospital_id])).rows[0];
-      if (now) Object.assign(decoded, now);
+      // read now, not from the sign-in: the menu grows with the plan, and the address is added later in Settings
+      const now = (await pool.query("SELECT facility_type, speciality, address AS hospital_address FROM hospital_info WHERE hospital_id = $1", [decoded.hospital_id])).rows[0];
+      if (now) Object.assign(decoded, now, { address: [now.hospital_address, decoded.country_name].filter(Boolean).join(", ") });
     }
 
     res.status(200).json({

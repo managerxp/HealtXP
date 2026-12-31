@@ -146,6 +146,7 @@ import assetDisposalRouter from "./routes/BiomedicalEquipment_AssetManagement/As
 import PatientEncounterRouter from "./routes/PatientEncounter.Routes.js";
 import CountryCurrencyRouter from "./routes/common/CountyCurrency.Routes.js";
 import addressSearchRouter from "./routes/addressSearch.js";
+import practiceAddressRouter from "./routes/practiceAddress.js";
 import abdmRouter, { shareRouter as abdmShareRouter } from "./routes/abdm.js";
 import { dataCallbacks as abdmDataCallbacks } from "./routes/abdmData.js";
 import fhirApi, { keysRouter as fhirKeysRouter } from "./routes/fhirApi.js";
@@ -614,6 +615,7 @@ app.use("/api/patient-encounters", PatientEncounterRouter);
 //coutry currency routes
 app.use("/api/country-currencies", CountryCurrencyRouter);
 app.use("/api/address-search", addressSearchRouter);
+app.use("/api/practice-address", practiceAddressRouter);
 app.use("/api/abdm/hip", abdmHipStaff);
 app.use("/api/abdm/hiu", abdmHiuStaff);
 app.use("/api/abdm", abdmRouter);

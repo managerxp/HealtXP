@@ -57,7 +57,7 @@ export const CLINIC_MENU = {
   HR: ["/employees", "/add-employee/basic"],
   Services: ["/revised-service-item-mapping", "/discount-master"],
   "Master Data": ["/add-department", "/consultancy-master"],
-  Settings: ["/my-plan", "/customization/prescription", "/customization/bill-receipt", "/customization/lab-report", "/holidays", "/patient-portal-link", "/security", "/go-live"],
+  Settings: ["/my-plan", "/practice-address", "/customization/prescription", "/customization/bill-receipt", "/customization/lab-report", "/holidays", "/patient-portal-link", "/security", "/go-live"],
 };
 // these clinics have no lab or medicine counter of their own
 const NO_LAB_OR_PHARMACY = ["dental-clinic", "physiotherapy-clinic"];

@@ -513,6 +513,7 @@ export default function HospitalWorkspace({ children }) {
             section: "plan",
             children: [
               { tab_code: "SETTINGS.plan", path: "/my-plan", label: "My Plan" },
+              { tab_code: "SETTINGS.address", path: "/practice-address", label: "Address" },
               { tab_code: "SETTINGS.rx", path: "/customization/prescription", label: "Prescription design" },
               { tab_code: "SETTINGS.bill", path: "/customization/bill-receipt", label: "Bill & receipt design" },
               { tab_code: "SETTINGS.lab", path: "/customization/lab-report", label: "Lab report design" },

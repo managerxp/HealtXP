@@ -35,10 +35,6 @@ const initialHospitalForm = {
   hospital_name: "",
   country_id: "",
   contact_number: "",
-  address_line1: "",
-  city: "",
-  state: "",
-  postal_code: "",
   logo: null,
   // Stage 2: Hospital login credentials
   admin_first_name: "",
@@ -164,25 +160,6 @@ const Login = () => {
     const t = n.trim();
     const code = DIAL[selectedCountry?.country_code];
     return t.startsWith("+") || !code ? t : `+${code} ${t.replace(/^0+/, "")}`;
-  };
-  // address suggestions while typing the street (free OpenStreetMap lookup through our server)
-  const [addrHits, setAddrHits] = useState([]);
-  const [addrOpen, setAddrOpen] = useState(false);
-  useEffect(() => {
-    const q = regForm.address_line1.trim();
-    if (!isRegisterMode || q.length < 4) { setAddrHits([]); return; }
-    const code = selectedCountry?.country_code || "";
-    const t = setTimeout(() => {
-      fetch(`${API_BASE}/address-search?q=${encodeURIComponent(q)}&country=${code}`)
-        .then((r) => (r.ok ? r.json() : []))
-        .then((rows) => setAddrHits(Array.isArray(rows) ? rows : []))
-        .catch(() => setAddrHits([]));
-    }, 500);
-    return () => clearTimeout(t);
-  }, [regForm.address_line1, regForm.country_id, isRegisterMode]); // eslint-disable-line react-hooks/exhaustive-deps
-  const pickAddress = (a) => {
-    setRegForm((f) => ({ ...f, address_line1: a.line1 || f.address_line1, city: a.city || f.city, state: a.state || f.state, postal_code: a.postcode || f.postal_code }));
-    setAddrHits([]); setAddrOpen(false);
   };
   const selectedCountry = useMemo(
     () =>
@@ -420,10 +397,6 @@ const Login = () => {
       setRegError("Contact number is required.");
       return;
     }
-    if (!regForm.address_line1.trim() || !regForm.city.trim() || !regForm.state.trim()) {
-      setRegError("Address line, city, and state are required.");
-      return;
-    }
     setRegError("");
     setRegisterStep(2);
   };
@@ -458,16 +431,6 @@ const Login = () => {
       formData.append("doctors", regForm.doctors);
       formData.append("overnight_stays", regForm.overnight_stays);
       formData.append("master_template", speciality);
-      formData.append(
-        "address",
-        JSON.stringify({
-          address_line1: regForm.address_line1.trim(),
-          city: regForm.city.trim(),
-          state: regForm.state.trim(),
-          postal_code: regForm.postal_code.trim() || null,
-          country: selectedCountry?.country_name || null,
-        })
-      );
       formData.append("contact_number", fullPhone(regForm.contact_number));
       formData.append("email", regForm.email.trim());
       formData.append("password", regForm.password);
@@ -886,72 +849,6 @@ const Login = () => {
                         </div>
                       </div>
 
-                      <div style={{ position: "relative" }}>
-                        <label className="hxp-auth-label" htmlFor="reg-address">
-                          Street Address *
-                        </label>
-                        <input
-                          id="reg-address"
-                          className="hxp-auth-input"
-                          placeholder="Building, Road, Area"
-                          value={regForm.address_line1}
-                          onChange={(e) => { updateRegField("address_line1", e.target.value); setAddrOpen(true); }}
-                          onBlur={() => setTimeout(() => setAddrOpen(false), 150)}
-                          autoComplete="off"
-                          required
-                        />
-                        {addrOpen && addrHits.length > 0 && (
-                          <ul className="hxp-addr-list" role="listbox">
-                            {addrHits.map((a, i) => (
-                              <li key={i} role="option" className="hxp-addr-item" onMouseDown={() => pickAddress(a)}>{a.label}</li>
-                            ))}
-                          </ul>
-                        )}
-                      </div>
-
-                      <div className="hxp-auth-row-3">
-                        <div>
-                          <label className="hxp-auth-label" htmlFor="reg-city">
-                            City *
-                          </label>
-                          <input
-                            id="reg-city"
-                            className="hxp-auth-input"
-                            placeholder="City"
-                            value={regForm.city}
-                            onChange={(e) => updateRegField("city", e.target.value)}
-                            required
-                          />
-                        </div>
-
-                        <div>
-                          <label className="hxp-auth-label" htmlFor="reg-state">
-                            State *
-                          </label>
-                          <input
-                            id="reg-state"
-                            className="hxp-auth-input"
-                            placeholder="State"
-                            value={regForm.state}
-                            onChange={(e) => updateRegField("state", e.target.value)}
-                            required
-                          />
-                        </div>
-
-                        <div>
-                          <label className="hxp-auth-label" htmlFor="reg-postal">
-                            Postal Code
-                          </label>
-                          <input
-                            id="reg-postal"
-                            className="hxp-auth-input"
-                            placeholder="PIN / ZIP"
-                            value={regForm.postal_code}
-                            onChange={(e) => updateRegField("postal_code", e.target.value)}
-                          />
-                        </div>
-                      </div>
-
                       <button
                         type="submit"
                         className="hxp-pill-btn"
@@ -980,7 +877,7 @@ const Login = () => {
                           {regForm.hospital_name}
                         </span>
                         <span style={{ color: "#6F6F7B", flexShrink: 0 }}>
-                          {regForm.city}, {selectedCountry?.currency_code || ""}
+                          {selectedCountry?.currency_code || ""}
                         </span>
                       </div>
 

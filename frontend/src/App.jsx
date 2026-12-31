@@ -427,6 +427,7 @@ const PrivacyAdmin = lazy(() => import("./pages/PrivacyAdmin.jsx"));
 const Autopilot = lazy(() => import("./pages/Autopilot.jsx"));
 const WhatsAppInbox = lazy(() => import("./pages/WhatsAppInbox.jsx"));
 const BranchOverview = lazy(() => import("./pages/BranchOverview.jsx"));
+const PracticeAddress = lazy(() => import("./pages/PracticeAddress.jsx"));
 const PatientPortalLink = lazy(() => import("./pages/PatientPortalLink.jsx"));
 const WaitingRoomDisplay = lazy(() => import("./pages/WaitingRoomDisplay.jsx"));
 const WaitingRoomControl = lazy(() => import("./modules/OPD/WaitingRoomControl.jsx"));
@@ -541,6 +542,7 @@ function App() {
             <Route path="/radiology-alerts" element={<ProtectedRoute><Layout><RadiologyAlerts /></Layout></ProtectedRoute>} />
             <Route path="/radiology" element={<ProtectedRoute><Layout><Radiology /></Layout></ProtectedRoute>} />
             <Route path="/counter-qr" element={<ProtectedRoute><Layout><CounterQr /></Layout></ProtectedRoute>} />
+            <Route path="/practice-address" element={<ProtectedRoute><Layout><PracticeAddress /></Layout></ProtectedRoute>} />
             <Route path="/patient-portal-link" element={<ProtectedRoute><Layout><PatientPortalLink /></Layout></ProtectedRoute>} />
             <Route path="/" element={<LandingPage />} />
             <Route
