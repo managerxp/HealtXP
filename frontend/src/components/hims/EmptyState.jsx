@@ -3,6 +3,7 @@ import React from "react";
 export default function EmptyState({ icon: Icon, title, description, action }) {
   return (
     <div
+      className="hx-empty"
       style={{
         padding: "40px 20px",
         textAlign: "center",

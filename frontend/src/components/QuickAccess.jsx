@@ -1,9 +1,10 @@
 // Dashboard shortcuts (with Alt+number keys) and which doctors are in right now.
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { BedDouble, ClipboardList, FlaskConical, HeartPulse, Hourglass, Pill, Receipt, Stethoscope } from "lucide-react";
 import { api } from "../utils/api";
 import DoctorCards from "./DoctorCards";
+import { useElastic } from "./motion/effects";
 import "./QuickAccess.css";
 
 // the pages this person's menu offers (set by the menu); null = not limited
@@ -26,6 +27,8 @@ export default function QuickAccess() {
   const links = SHORTCUTS.filter(([to]) => !allowed || allowed.has(to));
   const [doctors, setDoctors] = useState(null);
   const [live, setLive] = useState(null);
+  const strip = useRef(null);
+  useElastic(strip, doctors?.length);
 
   useEffect(() => {
     const load = () => {
@@ -93,7 +96,7 @@ export default function QuickAccess() {
             <strong>Doctors now</strong>
             {sorted.length > 0 && <span>{online} online, {sorted.length - online} not in</span>}
           </header>
-          {sorted.length ? <DoctorCards doctors={sorted} row /> : <p>No doctors yet. Add doctors and their timings under Doctor Shifts.</p>}
+          {sorted.length ? <div ref={strip}><DoctorCards doctors={sorted} row /></div> : <p>No doctors yet. Add doctors and their timings under Doctor Shifts.</p>}
         </section>
       )}
     </>

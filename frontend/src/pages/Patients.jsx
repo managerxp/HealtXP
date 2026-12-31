@@ -52,6 +52,8 @@ import {
   StatusBadge,
 } from "../components/hims";
 import "./patients.css";
+import { burst, swipe } from "../components/motion/effects";
+import { csv } from "../components/motion/csv";
 
 const pageSize = 12;
 const nameOf = (p) =>
@@ -177,6 +179,12 @@ export default function Patients() {
   const [previewPatient, setPreviewPatient] = useState(null);
   const [mode, setMode] = useState("");
   const [deleting, setDeleting] = useState(false);
+  const [picked, setPicked] = useState(() => new Set());
+  const tick = (ids, on) => setPicked((old) => {
+    const next = new Set(old);
+    ids.forEach((id) => (on ? next.add(id) : next.delete(id)));
+    return next;
+  });
   const cancelRef = useRef(null);
   const request = useRef(0);
   const toast = useToast();
@@ -280,6 +288,23 @@ export default function Patients() {
     patients.map((p) => p.blood_group).filter(Boolean)
   ).size;
 
+  const chosen = patients.filter((p) => picked.has(p.patient_id));
+  const shown = filtered.slice(start, start + pageSize).map((p) => p.patient_id);
+  const copyPhones = async () => {
+    const phones = chosen.map((p) => p.phone_number).filter(Boolean);
+    try {
+      await navigator.clipboard.writeText(phones.join(", "));
+      burst(innerWidth / 2, innerHeight - 60);
+      toast({ title: `${phones.length} phone number${phones.length === 1 ? "" : "s"} copied`, status: "success" });
+    } catch { toast({ title: "Could not copy", status: "error" }); }
+  };
+  const download = () => {
+    const rows = [["Name", "UMR", "Phone", "Gender", "Blood group"], ...chosen.map((p) => [nameOf(p), p.umr_no, p.phone_number, p.gender, p.blood_group])];
+    const link = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob(["\ufeff" + csv(rows)], { type: "text/csv" })), download: "patients.csv" });
+    link.click();
+    URL.revokeObjectURL(link.href);
+  };
+
   return (
     <div className="hxp-split-layout">
       <div className="hxp-split-main">
@@ -376,6 +401,9 @@ export default function Patients() {
               <table className="pt-table">
                 <thead>
                   <tr>
+                    <th scope="col">
+                      <input type="checkbox" aria-label="Select all on this page" checked={shown.every((id) => picked.has(id))} onChange={(e) => tick(shown, e.target.checked)} />
+                    </th>
                     {[
                       "Patient",
                       "Demographics",
@@ -394,6 +422,8 @@ export default function Patients() {
                   {filtered.slice(start, start + pageSize).map((p) => (
                     <tr
                       key={p.patient_id}
+                      className="hx-swipe"
+                      {...swipe({ onRight: p.phone_number ? () => window.location.assign(`tel:${p.phone_number}`) : undefined, onLeft: () => openRecord(p, "view") })}
                       onClick={() => setPreviewPatient(p)}
                       style={{
                         background:
@@ -402,6 +432,9 @@ export default function Patients() {
                             : undefined,
                       }}
                     >
+                      <td className="pt-pick" onClick={(e) => e.stopPropagation()}>
+                        <input type="checkbox" aria-label={"Select " + nameOf(p)} checked={picked.has(p.patient_id)} onChange={(e) => tick([p.patient_id], e.target.checked)} />
+                      </td>
                       <td>
                         <button
                           className="pt-identity"
@@ -505,6 +538,19 @@ export default function Patients() {
           )}
         </div>
       </div>
+
+      {chosen.length > 0 && (
+        <div className="hx-selbar" role="toolbar" aria-label="Selected patients">
+          <span className="hx-stack" aria-hidden="true">
+            {chosen.slice(-4).map((p) => <span key={p.patient_id}>{nameOf(p).split(" ").map((w) => w[0]).slice(0, 2).join("")}</span>)}
+            {chosen.length > 4 && <span key="more">+{chosen.length - 4}</span>}
+          </span>
+          <span>{chosen.length} selected</span>
+          <button type="button" onClick={copyPhones}>Copy phone numbers</button>
+          <button type="button" onClick={download}>Download list</button>
+          <button type="button" onClick={() => setPicked(new Set())}>Clear</button>
+        </div>
+      )}
 
       {/* Contextual Right-Side Patient Profile & Quick Actions */}
       <RightContextPanel

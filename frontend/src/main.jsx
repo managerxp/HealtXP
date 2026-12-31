@@ -4,6 +4,7 @@ import ReactDOM from "react-dom/client";
 import { ThemeProvider } from "@mui/material/styles";
 import "./index.css";
 import "./theme/tokens.css";
+import "./components/motion/motion.css";
 import { myTheme } from "./utils/MuiTheme";
 import App from "./App.jsx";
 

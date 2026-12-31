@@ -474,7 +474,7 @@ function App() {
     <ChakraProvider theme={theme}>
       <AuthProvider>
         <Router>
-          <Suspense fallback={<div role="status" style={{ padding: 24 }}>Loading...</div>}>
+          <Suspense fallback={<SpinnerComponent text="Loading..." />}>
           <Routes>
             <Route path="/features" element={<LandingPage page="features" />} />
             <Route path="/pricing" element={<LandingPage page="pricing" />} />

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { HoldButton } from "../components/motion/Motion";
 import {
   Box,
   Flex,
@@ -250,10 +251,6 @@ const IPDDischargeClearance = () => {
 
   // Final Discharge Action
   const handleExecuteFinalDischarge = async (admId) => {
-    if (!window.confirm("Are you sure you want to execute final discharge for this patient? The bed will be released to 'Cleaning' status.")) {
-      return;
-    }
-
     try {
       setDischarging(true);
       const res = await axios.post(`${BaseUrl}/ipd/final-discharge`, {
@@ -716,19 +713,7 @@ const IPDDischargeClearance = () => {
                             Manage Clearances
                           </Button>
                           {adm.is_fully_cleared && adm.admission_status === "admitted" && (
-                            <Button
-                              size="xs"
-                              h="26px"
-                              px="8px"
-                              borderRadius="5px"
-                              fontSize="13px"
-                              bg="#16a34a"
-                              color="white"
-                              _hover={{ bg: "#15803d" }}
-                              onClick={() => handleExecuteFinalDischarge(adm.admission_id)}
-                            >
-                              Discharge
-                            </Button>
+                            <HoldButton onConfirm={() => handleExecuteFinalDischarge(adm.admission_id)} disabled={discharging} confirmText="Discharge this patient and release the bed for cleaning?">Hold to discharge</HoldButton>
                           )}
                         </HStack>
                       </Td>
@@ -1083,16 +1068,7 @@ const IPDDischargeClearance = () => {
                           </Text>
                         </Box>
                       </HStack>
-                      <Button
-                        colorScheme="green"
-                        size="sm"
-                        isLoading={discharging}
-                        onClick={() =>
-                          handleExecuteFinalDischarge(selectedAdmission.admission_id)
-                        }
-                      >
-                        Execute Final Discharge
-                      </Button>
+                      <HoldButton onConfirm={() => handleExecuteFinalDischarge(selectedAdmission.admission_id)} disabled={discharging} confirmText="Discharge this patient and release the bed for cleaning?">Hold to discharge</HoldButton>
                     </Flex>
                   </Box>
                 )}

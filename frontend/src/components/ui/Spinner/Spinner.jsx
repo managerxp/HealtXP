@@ -1,14 +1,12 @@
-import { Center, VStack, Spinner, Text } from '@chakra-ui/react';
 import React from 'react'
+import "../../motion/motion.css";
 
+// Shaped like the page that is coming, so nothing jumps when it arrives.
 function SpinnerComponent({ text }) {
     return (
-        <Center h="400px">
-            <VStack spacing={4}>
-                <Spinner size="xl" color="medical.500" thickness="4px" />
-                <Text color="gray.500">{text}</Text>
-            </VStack>
-        </Center>
+        <div className="hx-skel" role="status" aria-label={text || "Loading"}>
+            {[0, 1, 2, 3, 4, 5].map((i) => <i key={i} />)}
+        </div>
     );
 }
 

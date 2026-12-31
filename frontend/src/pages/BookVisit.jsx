@@ -5,6 +5,8 @@ import { api } from "../utils/api";
 import { useAuth } from "../context/AuthContext";
 import { API_ORIGIN } from "../utils/apiOrigin";
 import "./BookVisit.css";
+import { Steps } from "../components/motion/Motion";
+import { burst } from "../components/motion/effects";
 
 const TINTS = ["#8fdede", "#bfe58a", "#c7b8f4", "#f6c99a", "#f4b6c6", "#a9cbf5"];
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -61,6 +63,7 @@ export default function BookVisit() {
       await api.post("/appointments", { emp_id: doctor, patient_id: patient.patient_id, slot_id: slot.slot_id, notes, hospital_id, date: day });
       setMessage(`Booked: ${nameOf(patient)} with Dr ${chosen.name}, ${short(day)} at ${slot.start_time.slice(0, 5)}.`);
       setSlot(null); setPatient(null); setNotes("");
+      burst();
     } catch (e) { setMessage(e.response?.data?.message || "Could not book. Please try again."); }
     await loadSlots(doctor); setBusy(false);
   };
@@ -70,6 +73,7 @@ export default function BookVisit() {
   return (
     <div className="bv">
       <h1>Book a visit</h1>
+      <Steps labels={["Doctor", "Day and time", "Patient", "Book"]} current={!doctor ? 0 : !slot ? 1 : !patient ? 2 : 3} />
       <div className="bv-doctors">
         {doctors.map((d, i) => (
           <button type="button" key={d.id} className="bv-doctor hxp-unstyled" aria-pressed={d.id === doctor} style={{ "--tint": TINTS[i % TINTS.length] }} onClick={() => { setDoctor(d.id); setSlot(null); }}>

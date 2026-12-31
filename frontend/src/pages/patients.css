@@ -415,3 +415,6 @@
 .pt-workspace button:active:not(:disabled) {
   transform: translateY(1px);
 }
+
+.pt-table input[type="checkbox"] { width: 17px; height: 17px; accent-color: #111; }
+@media (max-width: 760px) { .pt-table td.pt-pick + td { grid-column: 1 / -1; padding-right: 44px; } }

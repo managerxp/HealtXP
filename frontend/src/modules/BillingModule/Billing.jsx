@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { burst } from "../../components/motion/effects";
 import {
   Box, Container, VStack, HStack, Heading, Text, Button, Badge,
   Alert, AlertIcon, Spinner, Icon, Flex, useToast, SimpleGrid,
@@ -398,6 +399,7 @@ const UnpaidInvoicesPage = () => {
       const response = await axios.post(`${BaseUrl}/invoice-payments`, payload);
 
       if (response.data.success) {
+        burst();
         autoPrintReceipt(invoiceId, payload.payments || [{ mode: payload.payment_mode }]).catch((e) => toast({ title: `Receipt not printed: ${e.message}`, status: "warning", duration: 6000, isClosable: true }));
         toast({ title: 'Success', description: `Payment of ₹${amountValue.toFixed(2)} received successfully. Invoice marked as paid.`, status: 'success', duration: 5000, isClosable: true });
         onPaymentClose();

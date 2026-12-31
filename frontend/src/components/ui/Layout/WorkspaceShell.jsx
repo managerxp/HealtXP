@@ -1,4 +1,5 @@
 import { WorkspacePages } from "../../../context/WorkspacePages";
+import SpinnerComponent from "../Spinner/Spinner";
 import React, { Component, Suspense } from "react";
 import { useLocation } from "react-router-dom";
 import "./workspace.css";
@@ -35,7 +36,7 @@ export default function WorkspaceShell({ modules, home, children }) {
   return <div className="ws">
     <WorkspaceNavigation modules={modules} home={home} />
     <div className="ws-body">
-      <main className="ws-main">{unbuiltPages.test(pathname) && <p role="note" style={{ margin: "0 0 16px", padding: "12px 16px", borderRadius: 12, background: "#FFFBEB", color: "#7A4A00", border: "1px solid #F5D88A" }}>This screen is not connected yet: its data cannot be loaded or saved.</p>}<PageErrorBoundary resetKey={pathname}><WorkspacePages.Provider value={modules}><Suspense fallback={<div role="status">Loading...</div>}>{children}</Suspense></WorkspacePages.Provider></PageErrorBoundary></main>
+      <main className="ws-main">{unbuiltPages.test(pathname) && <p role="note" style={{ margin: "0 0 16px", padding: "12px 16px", borderRadius: 12, background: "#FFFBEB", color: "#7A4A00", border: "1px solid #F5D88A" }}>This screen is not connected yet: its data cannot be loaded or saved.</p>}<PageErrorBoundary resetKey={pathname}><WorkspacePages.Provider value={modules}><Suspense fallback={<SpinnerComponent text="Loading..." />}>{children}</Suspense></WorkspacePages.Provider></PageErrorBoundary></main>
     </div>
   </div>;
 }
