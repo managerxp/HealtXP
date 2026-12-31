@@ -1,6 +1,5 @@
-import ThemeToggle from "../components/ui/ThemeToggle";
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Navigate, useNavigate, Link, NavLink } from "react-router-dom";
+import { Navigate, useNavigate, Link } from "react-router-dom";
 import { Flex, Spinner, Text } from "@chakra-ui/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -20,7 +19,6 @@ import {
   HeartPulse,
   Layers,
   LockKeyhole,
-  Menu,
   Package,
   Pill,
   ShieldCheck,
@@ -29,13 +27,13 @@ import {
   Utensils,
   Wallet,
   Wrench,
-  X,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import healthxpLogo from "../assets/logo/healthxp-mark-light.svg";
 import "./LandingPage.css";
 import { FeaturesContent, PricingContent, WhyContent, HowContent } from "./SitePages";
-import HeroTower from "../components/HeroTower";
+import SiteNav from "../components/SiteNav";
+import ScrollHero from "../components/ScrollHero";
 import WhiteLabel from "./WhiteLabel";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -487,46 +485,15 @@ const LandingPage = ({ page = "home" }) => {
 
   const [activeSuiteId, setActiveSuiteId] = useState(SPOTLIGHT_SUITES[0].id);
   const [selectedCategory, setSelectedCategory] = useState("All Modules");
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
 
   const pageRef = useRef(null);
   const hasInteractedFilterRef = useRef(false);
   const hasInteractedTabRef = useRef(false);
 
   useEffect(() => {
-    const onScroll = () => {
-      setIsScrolled(window.scrollY > 18);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
     if (loading || isAuthenticated || !pageRef.current || page !== "home") return;
 
     const ctx = gsap.context(() => {
-      // Navbar entrance
-      gsap.from(".hxp-lp-nav", {
-        y: -24,
-        opacity: 0,
-        duration: 0.75,
-        ease: "power3.out",
-        clearProps: "transform",
-      });
-
-      // Hero left content staggered 3D reveal
-      gsap.from(".hxp-lp-hero-item", {
-        y: 28,
-        rotateX: 8,
-        transformPerspective: 900,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.08,
-        ease: "power3.out",
-        clearProps: "transform",
-      });
-
       // Differentiator 3D cards reveal
       gsap.from("#highlights .hxp-lp-diff-card", {
         y: 44,
@@ -686,7 +653,7 @@ const LandingPage = ({ page = "home" }) => {
     return MODULE_DIRECTORY.filter((m) => m.category === selectedCategory);
   }, [selectedCategory]);
 
-  useEffect(() => { window.scrollTo(0, 0); setMenuOpen(false); }, [page]);
+  useEffect(() => { window.scrollTo(0, 0); }, [page]);
 
   if (loading) {
     return (
@@ -729,117 +696,15 @@ const LandingPage = ({ page = "home" }) => {
 
   return (
     <div ref={pageRef} className="hxp-lp">
-      {/* 3D Floating Pill Navigation */}
-      <header className={`hxp-lp-header ${isScrolled ? "is-scrolled" : ""}`}>
-        <div className="hxp-lp-wrap">
-          <nav className="hxp-lp-nav" aria-label="Primary Navigation">
-            <Link to="/" className="hxp-lp-brand">
-              <div className="hxp-lp-brand-mark">
-                <img src={healthxpLogo} alt="HealthXP Logo" />
-              </div>
-              <div>
-                <div className="hxp-lp-brand-name">HealthXP</div>
-                <div className="hxp-lp-brand-sub">Powered by ManagerXP</div>
-              </div>
-            </Link>
+      <SiteNav pages={SITE_PAGES} over={page === "home"} />
 
-            <div id="hxp-lp-menu" className={`hxp-lp-links ${menuOpen ? "is-open" : ""}`}>
-              {SITE_PAGES.map(([to, label]) => (
-                <NavLink key={to} to={to} className="hxp-lp-link" onClick={() => setMenuOpen(false)}>{label}</NavLink>
-              ))}
-            </div>
-
-            <div className="hxp-lp-nav-actions">
-              <ThemeToggle />
-              <button
-                type="button"
-                onClick={goSignIn}
-                className="hxp-lp-btn hxp-lp-btn--secondary"
-              >
-                <span>Sign In</span>
-              </button>
-              <button
-                type="button"
-                onClick={goTryNow}
-                className="hxp-lp-btn hxp-lp-btn--primary"
-              >
-                <span>Try Now</span>
-                <ArrowRight size={15} />
-              </button>
-              <button
-                type="button"
-                className="hxp-lp-btn hxp-lp-btn--secondary hxp-lp-burger"
-                aria-label={menuOpen ? "Close menu" : "Open menu"}
-                aria-expanded={menuOpen}
-                aria-controls="hxp-lp-menu"
-                onClick={() => setMenuOpen((open) => !open)}
-              >
-                {menuOpen ? <X size={18} /> : <Menu size={18} />}
-              </button>
-            </div>
-          </nav>
-        </div>
-      </header>
+      {page === "home" && <ScrollHero />}
 
       <main id="top" className="hxp-lp-wrap">
         {page === "features" && <FeaturesContent />}
         {page === "pricing" && <PricingContent />}
         {page === "why" && <WhyContent />}
         {page === "how" && <HowContent />}
-        {page === "home" && <>
-        {/* Hero Showcase */}
-        <section className="hxp-lp-hero tp-hero">
-          <div>
-            <h1 className="hxp-lp-hero-title hxp-lp-hero-item">
-              OPD, wards, lab, pharmacy and billing in one place.
-            </h1>
-
-            <p className="hxp-lp-hero-desc hxp-lp-hero-item">
-              <strong>HealthXP</strong> runs your whole hospital on one screen: check-in,
-              wards, lab, pharmacy, billing, stores, staff pay and accounts. Everyone
-              sees the same patient, so nothing is typed twice.
-            </p>
-
-            <div className="hxp-lp-hero-actions hxp-lp-hero-item">
-              <button
-                type="button"
-                onClick={goSignIn}
-                className="hxp-lp-btn hxp-lp-btn--secondary hxp-lp-btn--lg"
-              >
-                <span>Sign In</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={goTryNow}
-                className="hxp-lp-btn hxp-lp-btn--primary hxp-lp-btn--lg"
-              >
-                <span>Start your 14-day free trial</span>
-                <ArrowRight size={16} />
-              </button>
-            </div>
-
-            <div className="hxp-lp-trust-row hxp-lp-hero-item">
-              <div className="hxp-lp-trust-item">
-                <CheckCircle2 size={15} color="#16A34A" />
-                <span>Set up your hospital in minutes</span>
-              </div>
-              <div className="hxp-lp-trust-item">
-                <CheckCircle2 size={15} color="#16A34A" />
-                <span>Nurse and doctor queues that match your OPD</span>
-              </div>
-              <div className="hxp-lp-trust-item">
-                <CheckCircle2 size={15} color="#16A34A" />
-                <span>Each role sees only its own screens</span>
-              </div>
-            </div>
-          </div>
-
-          <HeroTower />
-        </section>
-
-        </>}
-
         {/* What Makes HealthXP Special */}
         {(page === "home" || page === "why") && (
         <section id="highlights" className="hxp-lp-section">
