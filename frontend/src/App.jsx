@@ -481,7 +481,7 @@ function App() {
             <Route path="/contact" element={<LandingPage page="contact" />} />
             <Route path="/why" element={<LandingPage page="why" />} />
             <Route path="/modules" element={<LandingPage page="modules" />} />
-            <Route path="/how-it-works" element={<LandingPage page="how" />} />
+            <Route path="/how-it-works" element={<Navigate to="/#how-it-works" replace />} />
             <Route path="/login" element={<Login />} />
             <Route path="/patient-login" element={<PatientLogin />} />
             <Route path="/pay/:token" element={<PayOnline />} />

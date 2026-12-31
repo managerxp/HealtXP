@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Navigate, Link } from "react-router-dom";
+import { Navigate, Link, useLocation } from "react-router-dom";
 import { Flex, Spinner, Text } from "@chakra-ui/react";
 import { BedDouble, Check, FlaskConical, Pill, Stethoscope, Users, Wallet } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
@@ -57,16 +57,16 @@ const SUITES = [
 
 // real screens from our test hospital; the patients are made up
 const SCREENS = [
-  [dashboardShot, "Dashboard", "The day at a glance: visits, money due, beds, lab reports and which doctors are in.", "Dashboard with appointment list, shortcut buttons, waiting counts and doctors online"],
-  [checkinShot, "Reception", "Today's patients and one button to check each in.", "Check-in screen listing four patients, each with a Check In button"],
-  [dentalShot, "Doctor", "A dentist gets a tooth chart and a costed plan. Each speciality gets its own screens.", "Dental screen with a numbered tooth chart and a treatment plan"],
-  [billingShot, "Billing", "Find the patient, add the service, take cash, UPI or card.", "New bill window with a patient search and payment choices"],
+  [dashboardShot, 1366, 1090, "Dashboard", "The day at a glance: visits, money due, beds, lab reports and which doctors are in.", "Dashboard with appointment list, shortcut buttons, waiting counts and doctors online"],
+  [checkinShot, 1326, 578, "Reception", "Today's patients and one button to check each in.", "Check-in screen listing four patients, each with a Check In button"],
+  [dentalShot, 1286, 490, "Doctor", "A dentist gets a tooth chart and a costed plan. Each speciality gets its own screens.", "Dental screen with a numbered tooth chart and a treatment plan"],
+  [billingShot, 1150, 514, "Billing", "Find the patient, add the service, take cash, UPI or card.", "New bill window with a patient search and payment choices"],
 ];
 
 const SITE_PAGES = [
   ["/why", "Why HealthXP"],
   ["/modules", "Modules"],
-  ["/how-it-works", "How it works"],
+  ["/#how-it-works", "How it works"],
   ["/features", "Features"],
   ["/pricing", "Pricing"],
   ["/contact", "Contact us"],
@@ -76,7 +76,12 @@ const LandingPage = ({ page = "home" }) => {
   const { isAuthenticated, user, loading } = useAuth();
   const [open, setOpen] = useState(0);
 
-  useEffect(() => { window.scrollTo(0, 0); }, [page]);
+  // a link such as /#how-it-works goes to that section, also when clicked again; other pages start at the top
+  const { hash, key } = useLocation();
+  useEffect(() => {
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+  }, [page, hash, key, loading]);
 
   if (loading) {
     return (
@@ -125,7 +130,6 @@ const LandingPage = ({ page = "home" }) => {
         {page === "features" && <FeaturesContent />}
         {page === "pricing" && <PricingContent />}
         {page === "why" && <WhyContent />}
-        {page === "how" && <HowContent />}
         {page === "contact" && <ContactContent />}
 
         {page === "modules" && (
@@ -157,16 +161,16 @@ const LandingPage = ({ page = "home" }) => {
           <>
             <section className="lp-screens" aria-labelledby="screens-title">
               <h2 id="screens-title">What your staff will see</h2>
-              {SCREENS.map(([src, role, text, alt]) => (
+              {SCREENS.map(([src, width, height, role, text, alt]) => (
                 <figure key={role}>
-                  <img src={src} alt={alt} loading="lazy" />
+                  <img src={src} width={width} height={height} alt={alt} loading="lazy" />
                   <figcaption><b>{role}</b>{text}</figcaption>
                 </figure>
               ))}
               <p>Screens from our test hospital, with made-up patients. <Link to="/modules">See the other departments</Link>.</p>
             </section>
 
-            <HowContent home />
+            <HowContent />
 
             <section className="lp-price" aria-labelledby="price-title">
               <h2 id="price-title">One price for the whole team</h2>

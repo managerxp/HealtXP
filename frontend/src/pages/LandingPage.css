@@ -778,6 +778,7 @@
 .lp-line li { counter-increment: line; position: relative; padding: 0 0 26px 54px; }
 .lp-line li::before { content: counter(line); position: absolute; left: 0; top: -4px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #A6E89B; color: #111; font-weight: 800; font-size: 14px; }
 .lp-line li:not(:last-child)::after { content: ""; position: absolute; left: 15px; top: 32px; bottom: 6px; width: 2px; background: #E4E4EA; }
+#how-it-works { scroll-margin-top: 80px; }
 .lp-how { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
 @media (max-width: 760px) { .lp-how { grid-template-columns: minmax(0, 1fr); } }
 .lp-then { margin: 8px 0 24px; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }

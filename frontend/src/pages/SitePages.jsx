@@ -124,8 +124,8 @@ function Pricing({ world }) {
   );
 }
 
-const Panel = ({ title, sub, children }) => (
-  <section className="hxp-lp-section">
+const Panel = ({ id, title, sub, children }) => (
+  <section id={id} className="hxp-lp-section">
     <div className="hxp-lp-section-panel">
       <div className="hxp-lp-section-head"><div><h2 className="hxp-lp-h2">{title}</h2>{sub && <p className="hxp-lp-sub">{sub}</p>}</div></div>
       {children}
@@ -175,9 +175,9 @@ export function WhyContent() {
   );
 }
 
-export function HowContent({ home }) {
+export function HowContent() {
   return (
-    <Panel title="How to get started" sub="From sign-up to your first patient, then what happens at each visit.">
+    <Panel id="how-it-works" title="How to get started" sub="From sign-up to your first patient, then what happens at each visit.">
       <div className="lp-how">
         {[["Setting up", STARTING], ["Then, for each visit", VISIT]].map(([heading, steps]) => (
           <div key={heading}>
@@ -186,7 +186,6 @@ export function HowContent({ home }) {
           </div>
         ))}
       </div>
-      {!home && trial}
     </Panel>
   );
 }
