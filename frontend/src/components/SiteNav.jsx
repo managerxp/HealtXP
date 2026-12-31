@@ -32,11 +32,7 @@ export default function SiteNav({ pages, over }) {
     };
   }, [open]);
 
-  // a link to a section of the home page is not a page of its own, so it is never marked as the current one
-  const links = pages.map(([to, label]) => {
-    const Item = to.includes("#") ? Link : NavLink;
-    return <Item key={to} to={to} onClick={() => setOpen(false)}>{label}</Item>;
-  });
+  const links = pages.map(([to, label]) => <NavLink key={to} to={to} onClick={() => setOpen(false)}>{label}</NavLink>);
   return (
     <header className={`sn${over && !scrolled && !open ? " sn--over" : ""}`}>
       <nav className="sn-bar" aria-label="Primary">

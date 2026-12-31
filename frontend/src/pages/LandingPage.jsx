@@ -66,7 +66,6 @@ const SCREENS = [
 const SITE_PAGES = [
   ["/why", "Why HealthXP"],
   ["/modules", "Modules"],
-  ["/#how-it-works", "How it works"],
   ["/features", "Features"],
   ["/pricing", "Pricing"],
   ["/contact", "Contact us"],
@@ -76,7 +75,7 @@ const LandingPage = ({ page = "home" }) => {
   const { isAuthenticated, user, loading } = useAuth();
   const [open, setOpen] = useState(0);
 
-  // a link such as /#how-it-works goes to that section, also when clicked again; other pages start at the top
+  // an address such as /#how-it-works opens at that section; other pages start at the top
   const { hash, key } = useLocation();
   useEffect(() => {
     const target = hash && document.getElementById(hash.slice(1));
