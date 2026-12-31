@@ -41,7 +41,7 @@ export default function TeamPricing({ world, monthlyPlan, yearlyPlan, contact })
         </div>
         {world
           ? <a className="hxp-lp-btn hxp-lp-btn--primary tp-start" href={contact}>Contact us</a>
-          : <Link className="hxp-lp-btn hxp-lp-btn--primary tp-start" to="/login?mode=signup">Start your 14-day free trial</Link>}
+          : <Link className="hxp-lp-btn hxp-lp-btn--primary tp-start" to="/login?mode=signup">Start free trial</Link>}
         <p className="tp-all"><strong>Everything is included.</strong> Outpatients, wards and theatre, lab and radiology, pharmacy, billing, stores, staff and the patient portal. Nurses, reception and other staff are free.</p>
       </div>
       <figure className="tp-night">

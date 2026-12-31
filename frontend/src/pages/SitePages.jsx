@@ -146,21 +146,29 @@ const REASONS = [
 ];
 
 const STARTING = [
-  ["1. Sign up", "Choose clinic or hospital and your speciality. The free trial is 14 days."],
-  ["2. Add your people", "Add departments, doctors and staff. Each person gets their own login."],
-  ["3. Set fees and prices", "Set each doctor's consultation fee and the prices of your services."],
-  ["4. Set doctor times", "Needed for online booking: create them under Doctor Shifts."],
-  ["5. Bring in old patients", "Upload them from a spreadsheet, so reception finds them on day one."],
-  ["6. Start your day", "A checklist on the Go-live screen shows what is still missing."],
+  ["Sign up", "Choose clinic or hospital and your speciality. The free trial is 14 days."],
+  ["Add your people", "Add departments, doctors and staff. Each person gets their own login."],
+  ["Set fees and prices", "Set each doctor's consultation fee and the prices of your services."],
+  ["Set doctor times", "Needed for online booking: create them under Doctor Shifts."],
+  ["Bring in old patients", "Upload them from a spreadsheet, so reception finds them on day one."],
+  ["Start your day", "A checklist on the Go-live screen shows what is still missing."],
 ];
 
-const trial = <p style={{ margin: "20px 0 0" }}><Link className="hxp-lp-btn hxp-lp-btn--primary" to="/login?mode=signup">Start your 14-day free trial</Link></p>;
+const VISIT = [
+  ["Register", "The patient is added once and gets one number."],
+  ["Check in", "Reception gives a token. The nurse records vitals if that doctor wants it."],
+  ["Consult", "The doctor writes the case sheet, orders tests and prescribes."],
+  ["Lab, pharmacy or ward", "Tests are reported, medicines dispensed, or a bed allotted."],
+  ["Bill", "The bill is made from your price list and recorded in the accounts."],
+];
+
+const trial = <p style={{ margin: "20px 0 0" }}><Link className="hxp-lp-btn hxp-lp-btn--primary" to="/login?mode=signup">Start free trial</Link></p>;
 
 export function WhyContent() {
   return (
     <Panel title="Why choose HealthXP" sub="The everyday problems of a clinic or hospital, what HealthXP does about each one, and why it matters.">
-      <ul className="lp-grid">
-        {REASONS.map(([problem, does, why]) => <li key={problem}><h3>{problem}</h3><p>{does}</p><p><strong>Why it matters:</strong> {why}</p></li>)}
+      <ul className="lp-rows">
+        {REASONS.map(([problem, does, why]) => <li key={problem}><h3>{problem}</h3><p>{does} {why}</p></li>)}
       </ul>
       {trial}
     </Panel>
@@ -170,7 +178,9 @@ export function WhyContent() {
 export function HowContent() {
   return (
     <Panel title="How to get started" sub="From sign-up to your first patient. After that, each visit follows the stages below.">
-      <ul className="lp-grid">{STARTING.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ul>
+      <ol className="lp-line">{STARTING.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>
+      <h2 className="lp-then">Then, for each visit</h2>
+      <ol className="lp-line">{VISIT.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>
       {trial}
     </Panel>
   );
@@ -180,12 +190,12 @@ export function FeaturesContent() {
   return (
     <>
       <Panel title="Everything HealthXP does" sub="What you see depends on your plan and on each person's role.">
-        <ul className="lp-grid">
+        <ul className="lp-cols">
           {MODULES.map(({ icon: Icon, title, items }) => <li key={title}><Icon size={22} aria-hidden="true" /><h3>{title}</h3>{ticks(items)}</li>)}
         </ul>
       </Panel>
       <Panel title="Made for your speciality" sub="Choose it when you sign up. A single-speciality clinic sees only the screens it needs.">
-        <ul className="lp-grid">{SPECIALITIES.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ul>
+        <ul className="lp-rows lp-two">{SPECIALITIES.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ul>
       </Panel>
       <Panel title="Your patients book from their phone">{ticks(PATIENTS)}</Panel>
       <Panel title="Paid your way">{ticks(["Pay at the hospital, always available", "Your own Razorpay, marked paid by itself", "Your own UPI ID or bank payment page, checked at the desk", "Refunds approved by your administrator"])}</Panel>

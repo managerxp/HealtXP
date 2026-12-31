@@ -44,7 +44,7 @@ export default function SiteNav({ pages, over }) {
         <div className="sn-actions">
           <ThemeToggle />
           <Link className="sn-signin" to="/login">Sign in</Link>
-          <Link className="sn-cta" to="/login?mode=signup"><span className="sn-long">Start free trial</span><span className="sn-short">Try free</span></Link>
+          <Link className="sn-cta" to="/login?mode=signup"><span className="sn-long">Start free trial</span><span className="sn-short">Free trial</span></Link>
           <button type="button" className="sn-burger" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="sn-menu" onClick={() => setOpen((o) => !o)}>
             {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
           </button>

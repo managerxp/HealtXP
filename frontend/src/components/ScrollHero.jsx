@@ -75,7 +75,7 @@ export default function ScrollHero() {
           <h1>OPD, wards, lab, pharmacy and billing in one place.</h1>
           <p>HealthXP runs your whole hospital on one screen: check-in, wards, lab, pharmacy, billing, stores, staff pay and accounts.</p>
           <div className="sh-buttons">
-            <Link className="sh-main" to="/login?mode=signup">Start your 14-day free trial</Link>
+            <Link className="sh-main" to="/login?mode=signup">Start free trial</Link>
             <Link to="/login">Sign in</Link>
           </div>
         </div>
@@ -87,9 +87,8 @@ export default function ScrollHero() {
           <div {...words(2)}>
             <h2>Each role sees only its own screens.</h2>
             <p>Reception, nurse, doctor, lab and pharmacy each open what they need.</p>
-            <div className="sh-buttons"><Link className="sh-main" to="/pricing">See the price for your team</Link></div>
+            <div className="sh-buttons"><Link className="sh-main" to="/pricing">See your price</Link></div>
           </div>
-          <span className={`sh-hint${part === 0 ? " is-on" : ""}`} aria-hidden="true">Scroll to look closer</span>
         </>}
       </div>
     </section>
