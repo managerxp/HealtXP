@@ -16,3 +16,8 @@ export function teamExtra(plan, doctors) {
   }
   return yearly ? sum * 12 : sum;
 }
+
+// Up to 5 doctors and nobody stays overnight: the short menu ("clinic"). Everything else: the full menu ("hospital").
+// Same rule as frontend/src/utils/specialities.js. The words are internal; no screen shows them.
+export const SHORT_MENU_DOCTORS = 5;
+export const viewFor = (doctors, overnight) => (!overnight && doctors <= SHORT_MENU_DOCTORS ? "clinic" : "hospital");

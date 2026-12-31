@@ -22,14 +22,15 @@ import {
 import { useAuth } from "../context/AuthContext";
 import { findBranches } from "../utils/auth";
 import healthxpLogo from "../assets/logo/healthxp-mark-light.svg";
-import { specialitiesFor } from "../utils/specialities";
+import { sameSpeciality, specialitiesFor, viewFor } from "../utils/specialities";
 import "./Login.css";
 
 const API_BASE = import.meta.env.VITE_API_URL || `${API_ORIGIN}/api`;
 
 const initialHospitalForm = {
   // Stage 1: Hospital details
-  facility_type: "hospital",
+  doctors: "",
+  overnight_stays: "",
   speciality: "",
   hospital_name: "",
   country_id: "",
@@ -189,6 +190,10 @@ const Login = () => {
       null,
     [countries, regForm.country_id]
   );
+
+  // the server works out the same thing; here it only picks the matching starting lists
+  const view = viewFor(regForm.doctors, regForm.overnight_stays === "true");
+  const speciality = sameSpeciality(regForm.speciality || "general-clinic", view);
 
   const isSuperAdmin = user?.role?.toLowerCase() === "super admin";
 
@@ -394,8 +399,17 @@ const Login = () => {
 
   const handleNextStage = (e) => {
     e.preventDefault();
+    const doctors = Number(regForm.doctors);
+    if (!Number.isInteger(doctors) || doctors < 1 || doctors > 500) {
+      setRegError("Enter how many doctors you have.");
+      return;
+    }
+    if (!regForm.overnight_stays) {
+      setRegError("Choose whether patients stay overnight.");
+      return;
+    }
     if (!regForm.hospital_name.trim()) {
-      setRegError("Hospital name is required.");
+      setRegError("Practice name is required.");
       return;
     }
     if (!regForm.country_id) {
@@ -403,7 +417,7 @@ const Login = () => {
       return;
     }
     if (!regForm.contact_number.trim()) {
-      setRegError("Hospital contact number is required.");
+      setRegError("Contact number is required.");
       return;
     }
     if (!regForm.address_line1.trim() || !regForm.city.trim() || !regForm.state.trim()) {
@@ -419,7 +433,7 @@ const Login = () => {
     setRegError("");
 
     if (!regForm.admin_first_name.trim() || !regForm.admin_last_name.trim()) {
-      setRegError("Administrator first and last name are required.");
+      setRegError("Your first and last name are required.");
       return;
     }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -441,8 +455,9 @@ const Login = () => {
       const formData = new FormData();
       formData.append("country_id", regForm.country_id);
       formData.append("hospital_name", regForm.hospital_name.trim());
-      formData.append("facility_type", regForm.facility_type);
-      formData.append("master_template", specialitiesFor(regForm.facility_type).some(([k]) => k === regForm.speciality) ? regForm.speciality : specialitiesFor(regForm.facility_type)[0][0]);
+      formData.append("doctors", regForm.doctors);
+      formData.append("overnight_stays", regForm.overnight_stays);
+      formData.append("master_template", speciality);
       formData.append(
         "address",
         JSON.stringify({
@@ -477,7 +492,7 @@ const Login = () => {
       const data = await res.json();
 
       if (!res.ok || !data.success) {
-        throw new Error(data.message || data.error || "Failed to register hospital");
+        throw new Error(data.message || data.error || "Could not create the account");
       }
 
       setRegisteredInfo({
@@ -491,8 +506,8 @@ const Login = () => {
       });
 
       toast({
-        title: "Hospital Registered",
-        description: `${regForm.hospital_name.trim()} created! Redirecting to plan selection...`,
+        title: "Account created",
+        description: `${regForm.hospital_name.trim()} is ready. Now choose a plan.`,
         status: "success",
         duration: 4000,
         isClosable: true,
@@ -504,7 +519,7 @@ const Login = () => {
         navigate("/select-plan?onboarding=1", { replace: true });
       }
     } catch (err) {
-      setRegError(err.message || "Could not complete hospital registration.");
+      setRegError(err.message || "Could not create the account.");
     } finally {
       setRegistering(false);
     }
@@ -518,7 +533,7 @@ const Login = () => {
       if (!result.success) {
         toast({
           title: "Auto sign-in failed",
-          description: result.error || "Please sign in with your registered credentials.",
+          description: result.error || "Please sign in with your email and password.",
           status: "warning",
           duration: 4000,
           isClosable: true,
@@ -594,7 +609,7 @@ const Login = () => {
                         color: registerStep === 1 ? "#FFFFFF" : "#6F6F7B",
                       }}
                     >
-                      1. Hospital
+                      1. Your practice
                     </button>
                     <button
                       type="button"
@@ -613,7 +628,7 @@ const Login = () => {
                         color: registerStep === 2 ? "#FFFFFF" : "#6F6F7B",
                       }}
                     >
-                      2. Credentials
+                      2. Your login
                     </button>
                   </div>
                 )}
@@ -651,7 +666,7 @@ const Login = () => {
                     {registeredInfo.hospital_name} is ready
                   </h2>
                   <p style={{ margin: "0 0 18px", fontSize: "13px", color: "#6F6F7B" }}>
-                    Your {regForm.facility_type === "clinic" ? "clinic" : "hospital"} workspace and administrator account have been created. Sign in now to manage patients, appointments, prescriptions, pharmacy, and billing.
+                    Your account has been created. Sign in to start.
                   </p>
 
                   <div
@@ -695,8 +710,8 @@ const Login = () => {
                     >
                       <span>
                         {autoSigningIn
-                          ? "Launching Workspace..."
-                          : "Sign In & Launch Workspace"}
+                          ? "Signing in..."
+                          : "Sign in"}
                       </span>
                       {!autoSigningIn && <ArrowRight size={15} />}
                     </button>
@@ -723,13 +738,13 @@ const Login = () => {
                     }}
                   >
                     {registerStep === 1
-                      ? "Register your hospital"
-                      : "Hospital login credentials"}
+                      ? "Tell us about your practice"
+                      : "Make your login"}
                   </h2>
                   <p style={{ margin: "0 0 11px", fontSize: "12px", color: "#6B6B75" }}>
                     {registerStep === 1
-                      ? "Step 1 of 2: Clinic or hospital, profile, address, and currency."
-                      : "Step 2 of 2: Primary administrator login account."}
+                      ? "Step 1 of 2."
+                      : "Step 2 of 2. You will sign in with this email and password."}
                   </p>
 
                   {regError && (
@@ -751,31 +766,33 @@ const Login = () => {
 
                   {registerStep === 1 ? (
                     <form onSubmit={handleNextStage} style={{ display: "grid", gap: "9px" }}>
-                      <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
-                        <legend className="hxp-auth-label">We are a *</legend>
-                        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
-                          {[
-                            ["clinic", "Clinic", "Patients visit and go home the same day. Short, simple menu."],
-                            ["hospital", "Hospital", "Also admits patients: wards, ICU, surgery, emergency. Full menu."],
-                          ].map(([value, title, hint]) => (
-                            <label key={value} style={{ display: "block", cursor: "pointer", padding: "8px 10px", borderRadius: "10px", border: regForm.facility_type === value ? "2px solid #111111" : "1px solid #D4D4DA", background: regForm.facility_type === value ? "#F4F4F6" : "#FFFFFF" }}>
-                              <input type="radio" name="facility_type" value={value} checked={regForm.facility_type === value} onChange={() => updateRegField("facility_type", value)} style={{ marginRight: "6px" }} />
-                              <b style={{ fontSize: "13px" }}>{title}</b>
-                              <span style={{ display: "block", fontSize: "11.5px", color: "#6B6B75", marginTop: "2px" }}>{hint}</span>
-                            </label>
-                          ))}
+                      <div className="hxp-auth-row-2">
+                        <div>
+                          <label className="hxp-auth-label" htmlFor="reg-doctors">How many doctors? *</label>
+                          <input id="reg-doctors" className="hxp-auth-input" type="number" inputMode="numeric" min={1} max={500} placeholder="e.g., 3" value={regForm.doctors} onChange={(e) => updateRegField("doctors", e.target.value)} required />
                         </div>
-                      </fieldset>
+                        <fieldset style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
+                          <legend className="hxp-auth-label">Do patients stay overnight? *</legend>
+                          <div className="hxp-yesno">
+                            {[["false", "No"], ["true", "Yes"]].map(([value, label]) => (
+                              <label key={value}>
+                                <input type="radio" name="overnight_stays" value={value} checked={regForm.overnight_stays === value} onChange={() => updateRegField("overnight_stays", value)} required />
+                                {label}
+                              </label>
+                            ))}
+                          </div>
+                        </fieldset>
+                      </div>
                       <div>
                         <label className="hxp-auth-label" htmlFor="reg-speciality">Speciality *</label>
-                        <select id="reg-speciality" className="hxp-auth-input" value={specialitiesFor(regForm.facility_type).some(([k]) => k === regForm.speciality) ? regForm.speciality : specialitiesFor(regForm.facility_type)[0][0]} onChange={(e) => updateRegField("speciality", e.target.value)}>
-                          {specialitiesFor(regForm.facility_type).map(([k, label]) => <option key={k} value={k}>{label}</option>)}
+                        <select id="reg-speciality" className="hxp-auth-input" value={speciality} onChange={(e) => updateRegField("speciality", e.target.value)}>
+                          {specialitiesFor(view).map(([k, label]) => <option key={k} value={k}>{label}</option>)}
                         </select>
                       </div>
                       <div className="hxp-auth-row-135" style={{ gridTemplateColumns: "1fr" }}>
                         <div>
                           <label className="hxp-auth-label" htmlFor="reg-hosp-name">
-                            Clinic or hospital name *
+                            Practice name *
                           </label>
                           <input
                             id="reg-hosp-name"
@@ -832,7 +849,7 @@ const Login = () => {
 
                         <div>
                           <label className="hxp-auth-label" htmlFor="reg-logo">
-                            Hospital Logo (Optional)
+                            Logo (optional)
                           </label>
                           <label
                             htmlFor="reg-logo"
@@ -940,7 +957,7 @@ const Login = () => {
                         className="hxp-pill-btn"
                         style={{ width: "100%", minHeight: "40px", height: "40px", marginTop: "4px" }}
                       >
-                        <span>Continue to Login Credentials</span>
+                        <span>Continue</span>
                         <ArrowRight size={15} />
                       </button>
                     </form>
@@ -970,7 +987,7 @@ const Login = () => {
                       <div className="hxp-auth-row-2">
                         <div>
                           <label className="hxp-auth-label" htmlFor="reg-admin-first">
-                            Admin First Name *
+                            Your first name *
                           </label>
                           <input
                             id="reg-admin-first"
@@ -984,7 +1001,7 @@ const Login = () => {
 
                         <div>
                           <label className="hxp-auth-label" htmlFor="reg-admin-last">
-                            Admin Last Name *
+                            Your last name *
                           </label>
                           <input
                             id="reg-admin-last"
@@ -999,46 +1016,17 @@ const Login = () => {
 
                       <div>
                         <label className="hxp-auth-label" htmlFor="reg-admin-email">
-                          Login Email Address *
+                          Email *
                         </label>
                         <input
                           id="reg-admin-email"
                           type="email"
                           className="hxp-auth-input"
-                          placeholder="admin@yourhospital.com"
+                          placeholder="you@example.com"
                           value={regForm.email}
                           onChange={(e) => updateRegField("email", e.target.value)}
                           required
                         />
-                      </div>
-
-                      <div className="hxp-auth-row-2">
-                        <div>
-                          <label className="hxp-auth-label" htmlFor="reg-admin-desig">
-                            Designation
-                          </label>
-                          <input
-                            id="reg-admin-desig"
-                            className="hxp-auth-input"
-                            placeholder="Hospital Administrator"
-                            value={regForm.admin_designation}
-                            onChange={(e) => updateRegField("admin_designation", e.target.value)}
-                          />
-                        </div>
-
-                        <div>
-                          <label className="hxp-auth-label" htmlFor="reg-admin-phone">
-                            Admin Phone (Optional)
-                          </label>
-                          <input
-                            id="reg-admin-phone"
-                            type="tel"
-                            className="hxp-auth-input"
-                            placeholder={regForm.contact_number || "+91 9876543210"}
-                            value={regForm.admin_phone_number}
-                            onChange={(e) => updateRegField("admin_phone_number", e.target.value)}
-                          />
-                        </div>
                       </div>
 
                       <div className="hxp-auth-row-2">
@@ -1115,7 +1103,7 @@ const Login = () => {
                           style={{ flex: 1, minHeight: "40px", height: "40px" }}
                         >
                           <span>
-                            {registering ? "Registering..." : "Complete Registration"}
+                            {registering ? "Creating..." : "Create account"}
                           </span>
                           {!registering && <CheckCircle2 size={15} />}
                         </button>
@@ -1450,7 +1438,7 @@ const Login = () => {
                       }}
                     >
                       <ShieldCheck size={15} />
-                      Hospital Staff Portal
+                      Staff sign in
                     </div>
 
                     <button
@@ -1487,7 +1475,7 @@ const Login = () => {
                     Welcome back
                   </h2>
                   <p style={{ margin: "0 0 22px", fontSize: "13.5px", color: "#6B6B75" }}>
-                    Sign in with your HealthXP staff credentials to continue.
+                    Sign in with your work email and password.
                   </p>
 
                   {error && (
@@ -1610,7 +1598,7 @@ const Login = () => {
                       className="hxp-pill-btn"
                       style={{ width: "100%", height: "44px", marginTop: "2px" }}
                     >
-                      <span>{isLoading ? "Signing in..." : "Sign in to workspace"}</span>
+                      <span>{isLoading ? "Signing in..." : "Sign in"}</span>
                       {!isLoading && <ArrowRight size={16} />}
                     </button>
                   </form>
@@ -1624,7 +1612,7 @@ const Login = () => {
                       style={{ width: "100%", minHeight: "42px", height: "42px" }}
                     >
                       <Building2 size={15} />
-                      <span>Sign Up a New Hospital</span>
+                      <span>New here? Create an account</span>
                     </button>
                   </div>
 
@@ -1671,13 +1659,13 @@ const Login = () => {
               <div className="hxp-auth-hero-copy" key={isRegisterMode ? "signup-copy" : "signin-copy"}>
                 <h1 className="hxp-auth-hero-title">
                   {isRegisterMode
-                    ? "Onboard Your Hospital in Two Guided Steps."
-                    : "Unified Hospital Operations & Clinical Care."}
+                    ? "Start in two short steps."
+                    : "Your whole day in one place."}
                 </h1>
                 <p className="hxp-auth-hero-desc">
                   {isRegisterMode
-                    ? "Add your hospital details, configure your primary administrator login, and start managing OPD, IPD, lab, and billing right away."
-                    : "Streamline outpatient check-ins, inpatient rounds, diagnostics, pharmacy dispensing, and revenue workflows in one calm workspace."}
+                    ? "Tell us about your practice, make your login, and start your 14-day free trial."
+                    : "Check-in, patient notes, lab, pharmacy and billing, for every desk."}
                 </p>
               </div>
             </div>
@@ -1695,10 +1683,10 @@ const Login = () => {
                     }}
                   >
                     <div style={{ fontSize: "12px", fontWeight: 700, }}>
-                      Stage 01
+                      Step 1
                     </div>
                     <div style={{ fontSize: "14px", fontWeight: 700, marginTop: "6px" }}>
-                      Hospital Details
+                      Your practice
                     </div>
                   </div>
 
@@ -1712,10 +1700,10 @@ const Login = () => {
                     }}
                   >
                     <div style={{ fontSize: "12px", fontWeight: 700, }}>
-                      Stage 02
+                      Step 2
                     </div>
                     <div style={{ fontSize: "14px", fontWeight: 700, marginTop: "6px" }}>
-                      Admin Credentials
+                      Your login
                     </div>
                   </div>
                 </div>

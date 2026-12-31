@@ -40,10 +40,10 @@ export default function RechargePanel({ apiBase }) {
   return (
     <SurfacePanel title="WhatsApp add-ons and recharge" subtitle="Add a pack, or any number of credits you agreed with the customer. It shows on their account straight away.">
       <Text fontSize="13px" mb={3}>
-        Packs (including GST): {data.packs.map((p) => `${n(p.credits)} for ₹${n(p.price)}`).join(", ")}. Free each year with a paid plan: {n(data.free.clinic)} for a clinic, {n(data.free.hospital)} for a hospital.
+        Packs (including GST): {data.packs.map((p) => `${n(p.credits)} for ₹${n(p.price)}`).join(", ")}. Free each year with a paid plan: {n(data.free.clinic)} for up to 5 doctors, {n(data.free.hospital)} for more doctors or overnight patients.
       </Text>
       <Flex gap="10px" wrap="wrap" align="center">
-        <Select size="sm" w="260px" aria-label="Clinic or hospital" placeholder="Choose clinic or hospital" value={form.hospital_id} onChange={set("hospital_id")}>
+        <Select size="sm" w="260px" aria-label="Customer" placeholder="Choose customer" value={form.hospital_id} onChange={set("hospital_id")}>
           {paid.map((c) => <option key={c.hospital_id} value={c.hospital_id}>{c.hospital_name}</option>)}
         </Select>
         <Select size="sm" w="190px" aria-label="Pack or custom amount" value={form.pack} onChange={set("pack")}>

@@ -92,13 +92,36 @@ export async function apply(client, hospitalId, tpl, opts = {}) {
   return { template: tpl.template_key, version: tpl.version, existing: p.totals.existing, new: created, skipped: p.totals.skipped, conflicting: p.totals.conflicting, failed: failed.length, failed_items: failed, permission_rows: permRows, by_master: Object.fromEntries(MASTERS.map((m) => [m, { new: p.masters[m].new.length, existing: p.masters[m].existing.length, skipped: p.masters[m].skipped.length }])) };
 }
 
+// A small place that grew: add the ward roles and departments it never had, and let its doctors and nurses open the ward pages.
+export async function growIntoWards(hospitalId) {
+  const c = await pool.connect();
+  try {
+    await c.query("BEGIN");
+    const own = (await c.query("SELECT master_template FROM hospital_info WHERE hospital_id = $1", [hospitalId])).rows[0]?.master_template;
+    const tpl = own && await getTemplate("general-hospital", c); // no template: the lists were set up by hand, leave them alone
+    if (tpl) {
+      await apply(c, hospitalId, tpl);
+      await c.query("UPDATE hospital_info SET master_template = $2 WHERE hospital_id = $1", [hospitalId, own]);
+      for (const role of ["doctor", "nurse"])
+        await c.query(`INSERT INTO role_tab_access (hospital_id, role_name, tab_id, tab_code, is_active)
+          SELECT DISTINCT ON (tab_code) $1::int, $2::varchar, tab_id, tab_code, TRUE FROM tab_master WHERE tab_code = ANY($3::text[]) ORDER BY tab_code, tab_id
+          ON CONFLICT (hospital_id, role_name, tab_code) DO NOTHING`, [hospitalId, role, (tpl.permissions[role] || []).filter((t) => /^9(\.|$)/.test(t))]);
+    }
+    await c.query("COMMIT");
+  } catch (e) { await c.query("ROLLBACK").catch(() => {}); throw e; } finally { c.release(); }
+}
+
 // same hook for registration: runs in its own savepoint so a failure leaves the hospital created, masters untouched, and reports why
 export async function provisionNewHospital(client, hospitalId, { template, facility, modules, exclude, extra } = {}) {
   const { defaultTemplateFor } = await import("../utils/masterTemplates.js");
   const tpl = await getTemplate(template || defaultTemplateFor(facility), client);
   if (!tpl || !tpl.is_active) return { error: "Template not available" };
+  // a bigger or overnight place with one speciality: the general hospital lists first, then the speciality's own
+  const base = facility === "hospital" && tpl.facility === "clinic" ? await getTemplate("general-hospital", client) : null;
   await client.query("SAVEPOINT masters");
-  try { const r = await apply(client, hospitalId, tpl, { modules, exclude, extra });
+  try {
+    if (base) await apply(client, hospitalId, base, { modules, exclude, extra });
+    const r = await apply(client, hospitalId, tpl, { modules, exclude, extra });
     // the usual lab tests, so a doctor's order reaches the lab from day one (prices stay for the clinic to set)
     const { addStandardLabTests } = await import("../controllers/labTestMaster.Controller.js");
     await addStandardLabTests(client, hospitalId);

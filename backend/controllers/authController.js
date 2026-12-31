@@ -282,6 +282,9 @@ export const verifyToken = async (req, res) => {
     const isSuper = decoded.role?.toLowerCase() === "super admin";
     if (!isSuper && decoded.hospital_id) {
       subState = await getHospitalSubscriptionState(pool, decoded.hospital_id);
+      // read now, not from the sign-in: the menu grows with the plan
+      const now = (await pool.query("SELECT facility_type, speciality FROM hospital_info WHERE hospital_id = $1", [decoded.hospital_id])).rows[0];
+      if (now) Object.assign(decoded, now);
     }
 
     res.status(200).json({

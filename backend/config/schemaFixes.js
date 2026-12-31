@@ -156,6 +156,8 @@ const STATEMENTS = [
   table('payroll_settings', 'settings_id', 'pf_enabled BOOLEAN DEFAULT FALSE, pf_employee_pct NUMERIC(5,2) DEFAULT 12, pf_employer_pct NUMERIC(5,2) DEFAULT 12, pf_wage_ceiling NUMERIC(10,2) DEFAULT 15000, esi_enabled BOOLEAN DEFAULT FALSE, esi_employee_pct NUMERIC(5,2) DEFAULT 0.75, esi_employer_pct NUMERIC(5,2) DEFAULT 3.25, esi_wage_ceiling NUMERIC(10,2) DEFAULT 21000, pt_slabs JSONB DEFAULT \'[]\''),
   'CREATE UNIQUE INDEX IF NOT EXISTS payroll_settings_hospital ON payroll_settings (hospital_id)',
   ...columns('hospital_info', ['abdm_hip_id VARCHAR(40)']),
+  // asked at sign-up; with the plan's doctors they decide the menu (utils/seats.js syncView). Empty = made before the question existed.
+  ...columns('hospital_info', ['planned_doctors INTEGER', 'overnight_stays BOOLEAN']),
   ...columns('patients', ['abha_address VARCHAR(100)']),
   table('abdm_queue', 'queue_id', "patient_id INTEGER NOT NULL REFERENCES patients(patient_id) ON DELETE CASCADE, counter_id VARCHAR(20) NOT NULL, token_number INTEGER NOT NULL, abha_address VARCHAR(100), status VARCHAR(10) DEFAULT 'open', expires_at TIMESTAMP"),
   table('abdm_requests', 'req_id', "request_id VARCHAR(60) NOT NULL, kind VARCHAR(30), patient_id INTEGER, answer JSONB, done BOOLEAN DEFAULT FALSE"),

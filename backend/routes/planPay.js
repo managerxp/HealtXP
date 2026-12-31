@@ -8,7 +8,7 @@ import express from "express";
 import crypto from "node:crypto";
 import pool from "../config/database.js";
 import { isSuperAdmin } from "../middleware/authz.js";
-import { quote, activeDoctors } from "../utils/seats.js";
+import { quote, activeDoctors, syncView } from "../utils/seats.js";
 import { quoteBranches, billingId } from "../utils/branches.js";
 import { tenant } from "../config/tenant.js";
 import { CREDIT_PACKS, creditState } from "../utils/credits.js";
@@ -85,6 +85,7 @@ async function owed(hospitalId, what, packCode) {
 // Switches on what was paid for, once. The row is claimed first, so the browser and the webhook cannot both apply it.
 async function settle(orderId, paymentId) {
   const c = await pool.connect();
+  let paidPlanFor = null;
   try {
     await c.query("BEGIN");
     const p = (await c.query("UPDATE platform_payments SET status = 'paid', gateway_payment_id = $2, paid_at = CURRENT_TIMESTAMP, updated_at = CURRENT_TIMESTAMP WHERE order_id = $1 AND status = 'created' RETURNING *", [orderId, paymentId])).rows[0];
@@ -103,7 +104,9 @@ async function settle(orderId, paymentId) {
     }
     if (p) await makeInvoice(c, p);
     await c.query("COMMIT");
+    if (p?.kind === "plan") paidPlanFor = p.hospital_id;
   } catch (e) { await c.query("ROLLBACK").catch(() => {}); throw e; } finally { c.release(); }
+  if (paidPlanFor) await syncView(paidPlanFor);
 }
 
 // signed-in routes, mounted under /api/plans

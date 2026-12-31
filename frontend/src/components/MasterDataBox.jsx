@@ -13,10 +13,13 @@ export default function MasterDataBox({ facility, value, onChange }) {
   const [custom, setCustom] = useState(false);
   const std = facility === "clinic" ? "general-clinic" : "general-hospital";
 
+  // a bigger place can still have one speciality: it gets the general hospital lists and the speciality's own
+  const fits = (t) => t.facility === facility || (facility === "hospital" && !["general-clinic", "multi-speciality-clinic"].includes(t.template_key));
+
   useEffect(() => { fetch(`${API}/master-templates`).then((r) => r.json()).then((j) => setTemplates((j.data || []).filter((t) => t.is_active))).catch(() => {}); }, []);
   // recommended template follows the facility type, unless the person picked one of the right kind
   useEffect(() => {
-    const ok = templates.find((t) => t.template_key === value.template && t.facility === facility);
+    const ok = templates.find((t) => t.template_key === value.template && fits(t));
     if (!ok) onChange({ ...value, template: std, exclude: {} });
   }, [facility, templates]); // eslint-disable-line
   useEffect(() => {
@@ -24,7 +27,7 @@ export default function MasterDataBox({ facility, value, onChange }) {
     post("/preview", { template: value.template, facility, exclude: value.exclude }).then((j) => setPrev(j.success ? j.data : null)).catch(() => setPrev(null));
   }, [value.template, value.initialize, value.exclude, facility]);
 
-  const own = templates.filter((t) => t.facility === facility);
+  const own = templates.filter(fits);
   const untick = (m, name) => { const cur = value.exclude?.[m] || []; onChange({ ...value, exclude: { ...value.exclude, [m]: cur.includes(name) ? cur.filter((x) => x !== name) : [...cur, name] } }); };
   if (!templates.length) return null;
 
@@ -36,7 +39,7 @@ export default function MasterDataBox({ facility, value, onChange }) {
         <Select size="md" value={value.template} onChange={(e) => onChange({ ...value, template: e.target.value, exclude: {} })}>
           {own.map((t) => <option key={t.template_key} value={t.template_key}>{t.name}{t.template_key === std ? " (recommended)" : ""}</option>)}
         </Select>
-        <FormHelperText>{own.find((t) => t.template_key === value.template)?.description}</FormHelperText>
+        <FormHelperText>{own.find((t) => t.template_key === value.template)?.description}{facility === "hospital" && own.find((t) => t.template_key === value.template)?.facility === "clinic" && " The general ward, lab and pharmacy lists are added too."}</FormHelperText>
       </FormControl>
       <Checkbox isChecked={value.initialize} onChange={(e) => onChange({ ...value, initialize: e.target.checked })}>Automatically initialize default master data</Checkbox>
       {value.initialize && prev && (

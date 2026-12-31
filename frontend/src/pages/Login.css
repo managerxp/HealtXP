@@ -317,3 +317,10 @@
 .hxp-addr-list { position: absolute; z-index: 25; left: 0; right: 0; top: 100%; margin: 4px 0 0; padding: 4px; list-style: none; background: #fff; border: 1px solid #E5E5E5; border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,.16); max-height: 240px; overflow-y: auto; }
 .hxp-addr-item { padding: 9px 10px; border-radius: 8px; cursor: pointer; font-size: 14px; color: #161616; }
 .hxp-addr-item:hover { background: #F1F1F1; }
+
+/* Yes / No answer at sign-up, the same height as the boxes beside it */
+.hxp-yesno { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.hxp-yesno label { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 11px; border: 1px solid #D4D4DA; border-radius: 11px; background: #fff; font-size: 13px; font-weight: 600; color: #161616; cursor: pointer; }
+.hxp-yesno label:has(input:checked) { border-color: #111; background: #F4F4F6; }
+.hxp-yesno label:has(input:focus-visible) { outline: 2px solid #4A3FD1; outline-offset: 2px; }
+.hxp-yesno input { accent-color: #111; margin: 0; }

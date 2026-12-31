@@ -132,9 +132,11 @@ test("MT-07 only the platform owner can use it", async () => {
 });
 
 test("MT-08 speciality: saved at onboarding, returned at sign-in, changeable, and every choice on screen has a starting set", async () => {
-  const { SPECIALITIES } = await import("../../../frontend/src/utils/specialities.js");
-  for (const [facility, list] of Object.entries(SPECIALITIES))
-    for (const [key] of list) assert.equal(BUILTIN.find((t) => t.key === key)?.facility, facility, key);
+  const { specialitiesFor, viewFor } = await import("../../../frontend/src/utils/specialities.js");
+  for (const size of ["clinic", "hospital"])
+    for (const [key] of specialitiesFor(size)) assert.equal(BUILTIN.find((t) => t.key === key)?.facility, /^(general|multi-speciality)-/.test(key) ? size : "clinic", key);
+  const server = await import("../../utils/teamPrice.js"); // the form and the server must agree on who gets the shorter menu
+  for (let n = 1; n <= 12; n++) for (const stay of [true, false]) assert.equal(viewFor(n, stay), server.viewFor(n, stay), `${n} ${stay}`);
   const H = await mk({ facility_type: "clinic", master_template: "dental-clinic", initialize_masters: false });
   const login = (await api("POST", "/api/auth/login", { body: { email: H.email, password: "E2e-Passw0rd!" } })).data;
   assert.equal(login.user.speciality, "dental-clinic", JSON.stringify(login.user));

@@ -1,6 +1,6 @@
 import { API_ORIGIN } from '../../utils/apiOrigin';
 import MasterDataBox from '../../components/MasterDataBox';
-import { specialitiesFor } from '../../utils/specialities';
+import { sameSpeciality, specialitiesFor, viewFor } from '../../utils/specialities';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import React, { useEffect, useMemo, useState, useCallback } from 'react';
 import {
@@ -73,7 +73,8 @@ import { FaBuildingColumns } from "react-icons/fa6";
 const API_BASE = import.meta.env.VITE_API_URL || ((import.meta.env.VITE_API_BASE_URL || API_ORIGIN) + '/api');
 
 const initialForm = {
-    facility_type: 'hospital',
+    doctors: '',
+    overnight_stays: '',
     masters: { template: '', initialize: true, exclude: {} },
     country_id: '',
     hospital_name: '',
@@ -88,6 +89,8 @@ const initialForm = {
 
 const initialEditForm = {
     facility_type: 'hospital',
+    doctors: '',
+    overnight_stays: '',
     hospital_id: '',
     country_id: '',
     hospital_name: '',
@@ -234,6 +237,10 @@ const HospitalInfo = () => {
     };
 
     const validateForm = () => {
+        if (!(Number(form.doctors) >= 1) || !form.overnight_stays) {
+            toast({ status: 'error', title: 'Missing fields', description: 'Enter the number of doctors and say whether patients stay overnight.', duration: 3000, isClosable: true });
+            return false;
+        }
         if (!form.hospital_name || !form.country_id || !form.email || !form.password) {
             toast({ status: 'error', title: 'Missing fields', description: 'Hospital name, country, email, and password are required.', duration: 3000, isClosable: true });
             return false;
@@ -263,7 +270,8 @@ const HospitalInfo = () => {
             // Hospital fields
             formData.append('country_id', form.country_id);
             formData.append('hospital_name', form.hospital_name);
-            formData.append('facility_type', form.facility_type);
+            formData.append('doctors', form.doctors);
+            formData.append('overnight_stays', form.overnight_stays);
             formData.append('initialize_masters', form.masters.initialize ? 'true' : 'false');
             if (form.masters.template) formData.append('master_template', form.masters.template);
             if (Object.keys(form.masters.exclude || {}).length) formData.append('master_exclude', JSON.stringify(form.masters.exclude));
@@ -318,6 +326,8 @@ const HospitalInfo = () => {
         setEditForm({
             hospital_id: hospital.hospital_id,
             facility_type: hospital.facility_type || 'hospital',
+            doctors: hospital.planned_doctors ?? '',
+            overnight_stays: hospital.overnight_stays == null ? '' : String(hospital.overnight_stays),
             speciality: hospital.speciality || '',
             country_id: hospital.country_id || '',
             hospital_name: hospital.hospital_name || '',
@@ -348,7 +358,7 @@ const HospitalInfo = () => {
             const formData = new FormData();
             formData.append('country_id', editForm.country_id);
             formData.append('hospital_name', editForm.hospital_name);
-            formData.append('facility_type', editForm.facility_type);
+            if (editForm.doctors && editForm.overnight_stays) { formData.append('doctors', editForm.doctors); formData.append('overnight_stays', editForm.overnight_stays); }
             formData.append('speciality', editForm.speciality || '');
             formData.append('hospital_code', editForm.hospital_code || '');
             formData.append('address', editForm.address);
@@ -665,13 +675,17 @@ const HospitalInfo = () => {
                                         <Heading size="sm" mb={4} color="gray.500" fontWeight="bold">Hospital details</Heading>
                                         <SimpleGrid columns={{ base: 1, md: 2 }} spacing={4}>
                                             <FormControl isRequired>
-                                                <FormLabel fontWeight="semibold" fontSize="sm">Type</FormLabel>
-                                                <Select name="facility_type" value={form.facility_type} onChange={handleInputChange} size="md" borderRadius="md">
-                                                    <option value="hospital">Hospital: wards, ICU, surgery, emergency (full menu)</option>
-                                                    <option value="clinic">Clinic: outpatient only (short menu)</option>
+                                                <FormLabel fontWeight="semibold" fontSize="sm">How many doctors?</FormLabel>
+                                                <Input name="doctors" type="number" min={1} max={500} value={form.doctors} onChange={handleInputChange} placeholder="e.g., 3" size="md" borderRadius="md" />
+                                            </FormControl>
+                                            <FormControl isRequired>
+                                                <FormLabel fontWeight="semibold" fontSize="sm">Do patients stay overnight?</FormLabel>
+                                                <Select name="overnight_stays" value={form.overnight_stays} onChange={handleInputChange} placeholder="Choose" size="md" borderRadius="md">
+                                                    <option value="false">No, they go home the same day</option>
+                                                    <option value="true">Yes, we admit patients</option>
                                                 </Select>
                                             </FormControl>
-                                            <MasterDataBox facility={form.facility_type} value={form.masters} onChange={(masters) => setForm((prev) => ({ ...prev, masters }))} />
+                                            <MasterDataBox facility={viewFor(form.doctors, form.overnight_stays === 'true')} value={form.masters} onChange={(masters) => setForm((prev) => ({ ...prev, masters }))} />
                                             <FormControl isRequired>
                                                 <FormLabel fontWeight="semibold" fontSize="sm">Hospital Name</FormLabel>
                                                 <Input name="hospital_name" value={form.hospital_name} onChange={handleInputChange} placeholder="e.g., City Care Hospital" size="md" borderRadius="md" />
@@ -783,11 +797,18 @@ const HospitalInfo = () => {
                                 <Box>
                                     <Heading size="sm" mb={4} color="gray.500">Hospital Details</Heading>
                                     <VStack spacing={4} bg={subtleBg} p={6} borderRadius="xl" borderWidth="1px" borderColor={borderColor}>
-                                        <FormControl isRequired>
-                                            <FormLabel fontWeight="semibold" fontSize="sm">Type</FormLabel>
-                                            <Input value={editForm.facility_type === "clinic" ? "Clinic (short menu)" : "Hospital (full menu)"} isReadOnly size="lg" borderRadius="xl" title="Fixed when the account was created" />
+                                        <FormControl>
+                                            <FormLabel fontWeight="semibold" fontSize="sm" htmlFor="edit-doctors">How many doctors?</FormLabel>
+                                            <Input id="edit-doctors" name="doctors" type="number" min={1} max={500} value={editForm.doctors} onChange={handleEditInputChange} placeholder="Not asked yet" size="lg" borderRadius="xl" />
+                                            <FormHelperText fontSize="sm">Once a plan is running, the plan's number of doctors counts instead.</FormHelperText>
+                                            <FormLabel fontWeight="semibold" fontSize="sm" mt={3} htmlFor="edit-overnight">Do patients stay overnight?</FormLabel>
+                                            <Select id="edit-overnight" name="overnight_stays" value={editForm.overnight_stays} onChange={handleEditInputChange} placeholder="Not asked yet">
+                                                <option value="false">No, they go home the same day</option>
+                                                <option value="true">Yes, we admit patients</option>
+                                            </Select>
+                                            <FormHelperText fontSize="sm">Up to 5 doctors with nobody overnight get the shorter menu. Ward, surgery and emergency pages show for everyone else.</FormHelperText>
                                             <FormLabel fontWeight="semibold" fontSize="sm" mt={3} htmlFor="edit-speciality">Speciality</FormLabel>
-                                            <Select id="edit-speciality" name="speciality" value={editForm.speciality || ''} onChange={handleEditInputChange}>
+                                            <Select id="edit-speciality" name="speciality" value={sameSpeciality(editForm.speciality, editForm.facility_type)} onChange={handleEditInputChange}>
                                                 <option value="">Not set (show all screens)</option>
                                                 {specialitiesFor(editForm.facility_type).map(([k, label]) => <option key={k} value={k}>{label}</option>)}
                                             </Select>

@@ -107,6 +107,7 @@ export const AuthProvider = ({ children }) => {
       if (!token) return null;
       const userData = await verifyToken();
       setUser(userData.user);
+      applyFacility(userData.user); // the plan just chosen may change the menu
       const empId =
         userData.user?.employee_id ||
         userData.user?.id ||

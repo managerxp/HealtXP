@@ -254,7 +254,7 @@ export default function SelectPlan() {
                 HealthXP Subscription
               </Text>
               <Text fontSize="12px" color="#6B6B75">
-                {hospitalName ? `${user?.facility_type === "clinic" ? "Clinic" : "Hospital"}: ${hospitalName}` : "Select your workspace plan"}
+                {hospitalName || "Choose your plan"}
               </Text>
             </Box>
           </HStack>
@@ -306,9 +306,9 @@ export default function SelectPlan() {
           <Flex justify="space-between" align="center" wrap="wrap" gap="16px">
             <Box maxW="660px">
               <HStack spacing="8px" mb="10px">
-                <Badge bg="#A6E89B" color="#161616" borderRadius="full" px="10px" py="2px" fontSize="12px" fontWeight="700">
-                  {isOnboarding ? "New Hospital Onboarding" : "Plan Selection Required"}
-                </Badge>
+                {isOnboarding && <Badge bg="#A6E89B" color="#161616" borderRadius="full" px="10px" py="2px" fontSize="12px" fontWeight="700">
+                  Last step
+                </Badge>}
                 {eligibility?.has_used_free_trial && (
                   <Badge bg="rgba(255,255,255,0.14)" color="#FFFFFF" borderRadius="full" px="10px" py="2px" fontSize="12px">
                     Free Trial Already Claimed
@@ -316,12 +316,12 @@ export default function SelectPlan() {
                 )}
               </HStack>
               <Text fontSize={{ base: "22px", md: "28px" }} fontWeight="700" letterSpacing="-0.03em">
-                Choose a subscription plan to activate your {user?.facility_type === "clinic" ? "clinic" : "hospital"} workspace
+                Choose a plan to start
               </Text>
               <Text fontSize="13.5px" color="rgba(255,255,255,0.72)" mt="6px">
                 {canUseFreeTrial
                   ? "We have automatically selected the 14-day Free Trial for you. Activate it now or choose a paid plan below."
-                  : "Your hospital has already used its one-time Free Trial. Please select a paid plan to continue using HealthXP."}
+                  : "You have already used your one-time Free Trial. Please select a paid plan to continue using HealthXP."}
               </Text>
             </Box>
 

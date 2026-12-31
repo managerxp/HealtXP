@@ -1,7 +1,7 @@
 import pool from "../../config/database.js";
 import { seedFreeTrialPlanIfEmpty, seedDoctorPlans } from "../../utils/plansSeed.js";
 import { FEATURE_KEYS, excludedFor, hiddenPages } from "../../utils/features.js";
-import { quote, activeDoctors, seatPlan } from "../../utils/seats.js";
+import { quote, activeDoctors, seatPlan, syncView } from "../../utils/seats.js";
 import { billingId, coveredBranches, quoteBranches, BRANCH_PRICES } from "../../utils/branches.js";
 import { tenant } from "../../config/tenant.js";
 import { creditState, CREDIT_PACKS, FREE_CREDITS } from "../../utils/credits.js";
@@ -731,7 +731,7 @@ export const subscribeHospitalToPlan = async (req, res) => {
       const type = (await client.query("SELECT facility_type FROM hospital_info WHERE hospital_id = $1", [hospId])).rows[0]?.facility_type === "clinic" ? "clinic" : "hospital";
       if (type !== plan.facility) {
         await client.query("ROLLBACK");
-        return res.status(400).json({ success: false, message: `This plan is for a ${plan.facility}.` });
+        return res.status(400).json({ success: false, message: "This plan does not fit your number of doctors. Please choose another plan." });
       }
     }
     const active = (await client.query(
@@ -798,6 +798,7 @@ export const subscribeHospitalToPlan = async (req, res) => {
     }
 
     await client.query("COMMIT");
+    await syncView(hospId);
 
     const updatedState = await getHospitalSubscriptionState(pool, hospId);
 
@@ -892,8 +893,9 @@ export const getSeats = async (req, res) => {
     const rows = (await tenant.exit(async () => pool.query(
       `SELECT plan_id, plan_name, status, ends_at, doctor_seats, amount_paid::float AS amount FROM hospital_subscriptions
         WHERE hospital_id = $1 AND (status = 'requested' OR (status = 'active' AND ends_at > CURRENT_TIMESTAMP)) ORDER BY ends_at DESC`, [planOf]))).rows;
-    const facility = (await pool.query("SELECT facility_type FROM hospital_info WHERE hospital_id = $1", [id])).rows[0]?.facility_type === "clinic" ? "clinic" : "hospital";
-    res.json({ success: true, data: { facility, payment: await paymentInfo(id), credits: await creditState(id), creditOffer: { packs: CREDIT_PACKS, free: FREE_CREDITS[facility === "clinic" ? "clinic" : "hospital"] }, branches: await branchState(id), doctors: await activeDoctors(pool, id), active: rows.find((r) => r.status === "active") || null, requested: rows.find((r) => r.status === "requested") || null } });
+    const h = (await pool.query("SELECT facility_type, planned_doctors FROM hospital_info WHERE hospital_id = $1", [id])).rows[0];
+    const facility = h?.facility_type === "clinic" ? "clinic" : "hospital";
+    res.json({ success: true, data: { facility, planned: h?.planned_doctors ?? null, payment: await paymentInfo(id), credits: await creditState(id), creditOffer: { packs: CREDIT_PACKS, free: FREE_CREDITS[facility] }, branches: await branchState(id), doctors: await activeDoctors(pool, id), active: rows.find((r) => r.status === "active") || null, requested: rows.find((r) => r.status === "requested") || null } });
   } catch (error) {
     console.error("Error reading seats:", error);
     res.status(500).json({ success: false, message: "Failed to read the plan" });

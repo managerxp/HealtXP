@@ -725,9 +725,9 @@ export default function AdminPlans() {
                 <FormControl>
                   <FormLabel fontSize="13px" fontWeight="600">For</FormLabel>
                   <Select borderRadius="12px" value={form.facility || ""} onChange={(e) => setForm({ ...form, facility: e.target.value })}>
-                    <option value="">Clinics and hospitals</option>
-                    <option value="clinic">Clinics</option>
-                    <option value="hospital">Hospitals</option>
+                    <option value="">Any size</option>
+                    <option value="clinic">Up to 5 doctors, no overnight patients</option>
+                    <option value="hospital">6 or more doctors, or overnight patients</option>
                   </Select>
                 </FormControl>
 

@@ -181,7 +181,7 @@ Modules assumed: none
 
 ## 9. Registration workflow
 
-1. Super Admin opens Register hospital and picks Hospital or Clinic.
+1. Super Admin opens Register hospital, enters the number of doctors and says whether patients stay overnight. That decides the starting lists and the menu: up to 5 doctors with nobody overnight get the shorter one.
 2. The "Default master data" box picks the recommended starting set and shows counts per list.
 3. "Preview and customize" lists every name; untick any to leave it out.
 4. The tick-box "Automatically initialize default master data" is on by default; unticked, the hospital is created empty.

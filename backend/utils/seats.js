@@ -2,7 +2,8 @@
 import pool from "../config/database.js";
 import { tenant } from "../config/tenant.js";
 import { billingId, coveredBranches } from "./branches.js";
-import { isTeamPlan, teamExtra } from "./teamPrice.js";
+import { isTeamPlan, teamExtra, viewFor } from "./teamPrice.js";
+import { growIntoWards } from "../services/masterProvisioning.js";
 
 export const DOCTOR_ROLES = ["doctor", "consultant doctor", "visiting doctor"];
 export const isDoctor = (role) => String(role ?? "").toLowerCase().split(",").some((r) => DOCTOR_ROLES.includes(r.trim()));
@@ -40,6 +41,27 @@ export async function activeDoctors(db, hospitalId, exceptEmployee = 0) {
   if (!branches.length) return countDoctors(db, [main], exceptEmployee);
   return tenant.exit(() => countDoctors(pool, [main, ...branches], exceptEmployee));
 }
+
+// Sets the menu again after the plan, the doctors or the overnight answer changed. Call after the change is saved.
+// Accounts made before the question existed never lose pages; plans sold by type keep the type they were sold for.
+export const syncView = (hospitalId) => tenant.exit(async () => {
+  try {
+    const main = await billingId(hospitalId);
+    const h = (await pool.query(`SELECT h.facility_type, h.overnight_stays, h.planned_doctors, s.doctor_seats, s.facility
+      FROM hospital_info h LEFT JOIN LATERAL (SELECT s.doctor_seats, p.facility FROM hospital_subscriptions s JOIN plans p ON p.plan_id = s.plan_id
+        WHERE s.hospital_id = h.hospital_id AND s.status = 'active' AND s.ends_at > CURRENT_TIMESTAMP ORDER BY s.ends_at DESC LIMIT 1) s ON TRUE
+      WHERE h.hospital_id = $1`, [main])).rows[0];
+    if (!h || h.facility) return;
+    const doctors = Math.max(h.doctor_seats ?? h.planned_doctors ?? 1, await activeDoctors(pool, main));
+    const want = viewFor(doctors, h.overnight_stays ?? h.facility_type === "hospital");
+    // a place with someone still in a bed keeps its ward pages, whatever the plan says
+    const { rows } = await pool.query(`UPDATE hospital_info h SET facility_type = $2 WHERE hospital_id = ANY($1::int[]) AND facility_type <> $2
+      AND ($2 = 'hospital' OR NOT EXISTS (SELECT 1 FROM admissions a WHERE a.hospital_id = h.hospital_id AND a.discharge_time IS NULL AND LOWER(COALESCE(a.status, '')) NOT IN ('discharged', 'cancelled')))
+      RETURNING hospital_id`,
+      [[main, ...(await coveredBranches(main))], want]);
+    if (want === "hospital") for (const r of rows) await growIntoWards(r.hospital_id);
+  } catch (e) { console.error("MENU SIZE:", e.message); } // the plan or doctor is already saved; never fail it over the menu
+});
 
 // The message to show if one more doctor does not fit, else null. Call inside the transaction that saves the doctor.
 export async function seatProblem(db, hospitalId, exceptEmployee = 0) {

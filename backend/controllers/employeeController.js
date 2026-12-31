@@ -1,4 +1,4 @@
-import { isDoctor, seatProblem } from "../utils/seats.js";
+import { isDoctor, seatProblem, syncView } from "../utils/seats.js";
 import fs from "fs";
 import pool from "../config/database.js";
 import path from "path";
@@ -241,6 +241,7 @@ export const createEmployee = async (req, res) => {
 
     await syncSpecializations(client, employeeId, req.body.additional_specializations);
     await client.query("COMMIT");
+    if (isDoctor(role)) await syncView(hospital_id);
 
     // Fetch complete employee data with joins
     const completeEmployeeQuery = `
@@ -729,6 +730,7 @@ export const updateEmployee = async (req, res) => {
 
     await syncSpecializations(client, id, req.body.additional_specializations);
     await client.query("COMMIT");
+    if (isDoctor(role) && !isDoctor(before.role)) await syncView(before.hospital_id);
 
     // Fetch updated employee data
     const completeEmployeeQuery = `

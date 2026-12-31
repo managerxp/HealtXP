@@ -65,8 +65,8 @@ export default function AdminUsage() {
   // a spreadsheet for billing: one row per clinic for the month on screen, at the price typed above
   const downloadCsv = () => {
     const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-    const kind = (c) => (c.facility_type === "clinic" ? (c.parent_hospital_id ? "Branch" : "Clinic") : "Hospital");
-    const lines = [["Clinic or hospital", "Type", "Reminders and notes", "Chat replies", "Not delivered", "Total this month", `Estimated charge (price ${price})`, "All time"],
+    const kind = (c) => (c.parent_hospital_id ? "Branch" : "Main");
+    const lines = [["Name", "Branch or main", "Reminders and notes", "Chat replies", "Not delivered", "Total this month", `Estimated charge (price ${price})`, "All time"],
       ...clinics.map((c) => [c.hospital_name, kind(c), c.templates, c.replies, c.failed, c.templates + c.replies, ((c.templates + c.replies) * price).toFixed(2), c.all_time])];
     const url = URL.createObjectURL(new Blob(["\uFEFF" + lines.map((l) => l.map(q).join(",")).join("\r\n")], { type: "text/csv" }));
     Object.assign(document.createElement("a"), { href: url, download: `whatsapp-usage-${month}.csv` }).click();
@@ -74,10 +74,10 @@ export default function AdminUsage() {
   };
 
   const columns = [
-    { key: "hospital_name", label: "Clinic or hospital", render: (c) => (
+    { key: "hospital_name", label: "Name", render: (c) => (
       <Box>
         <Text fontWeight="600" fontSize="13px" color="#161616">{c.hospital_name}</Text>
-        <Text fontSize="13px" color="var(--hx-muted)">{c.facility_type === "clinic" ? (c.parent_hospital_id ? "Branch" : "Clinic") : "Hospital"}</Text>
+        {c.parent_hospital_id && <Text fontSize="13px" color="var(--hx-muted)">Branch</Text>}
       </Box>
     ) },
     { key: "templates", label: "Reminders and notes" },

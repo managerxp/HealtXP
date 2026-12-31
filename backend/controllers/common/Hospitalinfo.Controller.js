@@ -2,6 +2,12 @@ import pool from "../../config/database.js";
 import bcrypt from 'bcrypt';
 import { sendHospitalOnboardingEmail } from "../../services/mailerService.js";
 import { provisionNewHospital } from "../../services/masterProvisioning.js";
+import { syncView } from "../../utils/seats.js";
+import { viewFor } from "../../utils/teamPrice.js";
+import { isSuperAdmin } from "../../middleware/authz.js";
+
+const yes = (v) => v === true || v === "true";
+const doctorCount = (v) => { const n = Number(v); return Number.isInteger(n) && n >= 1 && n <= 500 ? n : null; };
 
 export const createHospital = async (req, res) => {
   const client = await pool.connect(); // Use client for transaction
@@ -23,9 +29,14 @@ export const createHospital = async (req, res) => {
       admin_specialization,
       admin_qualification,
       admin_department,
-      admin_experience_years,
-      facility_type
+      admin_experience_years
     } = req.body;
+    // the number of doctors and "do patients stay overnight?" decide the menu; an older form still sends the type itself
+    const asked = req.body.doctors !== undefined;
+    const doctors = asked ? doctorCount(req.body.doctors) : null;
+    if (asked && !doctors) return res.status(400).json({ success: false, message: "Enter the number of doctors, from 1 to 500." });
+    const overnight = asked ? yes(req.body.overnight_stays) : null;
+    const facility = asked ? viewFor(doctors, overnight) : req.body.facility_type === 'clinic' ? 'clinic' : 'hospital';
 
     // Validate required fields
     if (!hospital_name || !country_id) {
@@ -76,8 +87,8 @@ export const createHospital = async (req, res) => {
 
     // 1. Create Hospital FIRST to get hospital_id
     const hospitalQuery = `
-      INSERT INTO hospital_info (country_id, hospital_name, address, contact_number, email, logo_url, facility_type, is_active, date_created, date_updated)
-      VALUES ($1, $2, $3, $4, $5, $6, $7, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+      INSERT INTO hospital_info (country_id, hospital_name, address, contact_number, email, logo_url, facility_type, planned_doctors, overnight_stays, is_active, date_created, date_updated)
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
       RETURNING hospital_id, hospital_name, email, contact_number;
     `;
 
@@ -88,7 +99,9 @@ export const createHospital = async (req, res) => {
       contact_number, 
       email, 
       logo_url,
-      facility_type === 'clinic' ? 'clinic' : 'hospital'
+      facility,
+      doctors,
+      overnight
     ]);
     const hospitalId = hospitalResult.rows[0].hospital_id;
 
@@ -198,7 +211,7 @@ export const createHospital = async (req, res) => {
     let masters = null;
     if (!off) {
       const j = (v) => { try { return typeof v === "string" ? JSON.parse(v) : v; } catch { return undefined; } };
-      masters = await provisionNewHospital(client, hospitalId, { template: req.body.master_template, facility: facility_type === 'clinic' ? 'clinic' : 'hospital', modules: j(req.body.modules), exclude: j(req.body.master_exclude), extra: j(req.body.master_extra) });
+      masters = await provisionNewHospital(client, hospitalId, { template: req.body.master_template, facility, modules: j(req.body.modules), exclude: j(req.body.master_exclude), extra: j(req.body.master_extra) });
     }
 
     // Commit transaction
@@ -337,6 +350,8 @@ export const getAllHospitals = async (req, res) => {
         h.email,
         h.logo_url,
         h.facility_type,
+        h.planned_doctors,
+        h.overnight_stays,
         h.speciality,
         h.registration_fee,
         h.is_active,
@@ -426,7 +441,6 @@ export const updateHospital = async (req, res) => {
   try {
     const { hospital_id } = req.params;
     const { country_id, hospital_name, hospital_code, address, contact_number, email, drug_license_no } = req.body;
-    const facility_type = null; // clinic or hospital is chosen once at sign-up and never changes
     const fee = Number(req.body.registration_fee);
     const registration_fee = req.body.registration_fee !== undefined && req.body.registration_fee !== '' && fee >= 0 && fee < 1e7 ? fee : null; // first-visit fee; empty keeps the current one
 
@@ -460,8 +474,7 @@ export const updateHospital = async (req, res) => {
         email = COALESCE($7, email),
         logo_url = $8,
         drug_license_no = COALESCE($9, drug_license_no),
-        facility_type = COALESCE($10, facility_type),
-        registration_fee = COALESCE($11, registration_fee),
+        registration_fee = COALESCE($10, registration_fee),
         date_updated = CURRENT_TIMESTAMP
       WHERE hospital_id = $1
       RETURNING *;
@@ -477,11 +490,17 @@ export const updateHospital = async (req, res) => {
       email, 
       logo_url,
       drug_license_no,
-      facility_type,
       registration_fee
     ]);
     if (req.body.speciality !== undefined && result.rows[0]) // '' clears it: the menu then shows everything
       result.rows[0].speciality = (await pool.query('UPDATE hospital_info SET speciality = NULLIF($2, \'\') WHERE hospital_id = $1 RETURNING speciality', [hospital_id, String(req.body.speciality).slice(0, 60)])).rows[0]?.speciality;
+
+    // the menu is never set directly: the super admin changes the answers it follows from
+    if (isSuperAdmin(req.user) && doctorCount(req.body.doctors) && req.body.overnight_stays !== undefined) {
+      await pool.query("UPDATE hospital_info SET planned_doctors = $2, overnight_stays = $3 WHERE hospital_id = $1", [hospital_id, doctorCount(req.body.doctors), yes(req.body.overnight_stays)]);
+      await syncView(Number(hospital_id));
+      result.rows[0] = (await pool.query("SELECT * FROM hospital_info WHERE hospital_id = $1", [hospital_id])).rows[0];
+    }
 
     res.status(200).json({
       success: true,

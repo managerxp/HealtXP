@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
-// "clinic" = a short menu for a small clinic; "hospital" = everything. The account decides it at sign-up; nobody switches.
+// "clinic" = a short menu for a small clinic; "hospital" = everything.
+// The server decides it from the number of doctors and overnight stays (backend/utils/teamPrice.js); nobody picks or sees the word.
 const KEY = "hx_mode";
 export const getMode = () => (localStorage.getItem(KEY) === "clinic" ? "clinic" : "hospital");
 

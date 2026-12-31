@@ -28,7 +28,7 @@ export function useSeats(apiBase, hospitalId) {
     const body = await res.json();
     if (!body?.success) return null;
     setInfo(body.data);
-    setSeats(body.data.active?.doctor_seats || body.data.requested?.doctor_seats || Math.max(1, body.data.doctors));
+    setSeats(body.data.active?.doctor_seats || body.data.requested?.doctor_seats || Math.max(1, body.data.doctors, body.data.planned || 0));
     return body.data;
   }, [apiBase, hospitalId]);
   return { info, seats, setSeats, load };

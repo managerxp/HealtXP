@@ -140,13 +140,13 @@ const FAQ = [
   ["How do patients know when it is their turn?", "Check-in gives a token for the doctor. A waiting-room TV shows who is next, and patients can follow the queue on their phone."],
   ["How are bills made?", "Consultation, lab tests, medicines and procedures are picked from your own price list, and the bill is made from them. You see what was billed, paid and still due."],
   ["Will we know when medicine is running out or about to expire?", "Yes. Dispensing takes from the stock by batch and expiry date, and purchases add to it, so you know what to reorder and what is about to expire."],
-  ["Our clinic works differently. Will it fit?", "You choose a clinic or a hospital menu and your speciality, and set for each doctor whether patients see the nurse first. Staff see only the screens they need."],
+  ["Our clinic works differently. Will it fit?", "The menu fits your number of doctors, your speciality and whether patients stay overnight. You set for each doctor whether patients see the nurse first. Staff see only the screens they need."],
   ["Are patient records kept private?", "Each person signs in with their own login and sees only their role's screens. Two-step sign-in and a record of who saw what are built in."],
   ["Do we pay for every staff login?", "No. Plans are sized by the number of doctors. Nurses, reception and other staff are free."],
 ];
 
 const STARTING = [
-  ["Sign up", "Choose clinic or hospital and your speciality. The free trial is 14 days."],
+  ["Sign up", "Tell us your speciality and how many doctors you have. The free trial is 14 days."],
   ["Add your people", "Add departments, doctors and staff. Each person gets their own login."],
   ["Set fees and prices", "Set each doctor's consultation fee and the prices of your services."],
   ["Set doctor times", "Needed for online booking: create them under Doctor Shifts."],
