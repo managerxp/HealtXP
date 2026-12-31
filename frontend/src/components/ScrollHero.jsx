@@ -1,5 +1,5 @@
-// The home page's opening: a full-screen night shot that the camera flies through as the visitor scrolls.
-// The frames are rendered by blender/make_hero.py: a wide set for screens and a tall set for phones.
+// The home page's opening: as the visitor scrolls, the camera crosses the road to the hospital's door, rooms light up and morning comes.
+// The frames are rendered by blender/make_campus.py: a wide set for screens and a tall set for phones.
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import "./ScrollHero.css";
@@ -23,7 +23,7 @@ export default function ScrollHero() {
 
   useEffect(() => {
     const cv = canvas.current, ctx = cv.getContext("2d"), urls = FRAMES[shape], last = urls.length - 1;
-    let at = still ? last / 2 : 0, frame = 0;
+    let at = 0, frame = 0;
     let gone = false;
     // every picture is kept as its small file; only the few around the current one are opened, ahead of time and off the
     // main thread, because opening a picture this large in the middle of a scroll makes it stutter
@@ -49,7 +49,7 @@ export default function ScrollHero() {
       ctx.drawImage(img, (cv.width - img.width * k) * (shape === "wide" ? 0.2 : 0.5), (cv.height - img.height * k) / 2, img.width * k, img.height * k);
     };
     const tick = () => {
-      const goal = still ? last / 2 : progress() * last;
+      const goal = still ? 0 : progress() * last;
       at += (goal - at) * 0.18;
       if (Math.abs(goal - at) < 0.01) at = goal;
       paint();
@@ -58,7 +58,7 @@ export default function ScrollHero() {
     const onScroll = () => {
       const p = still ? 0 : progress();
       setPart(p < 0.3 ? 0 : p < 0.68 ? 1 : 2);
-      if (document.hidden) { at = still ? last / 2 : p * last; paint(); } else if (!frame) frame = requestAnimationFrame(tick);
+      if (document.hidden) { at = p * last; paint(); } else if (!frame) frame = requestAnimationFrame(tick);
     };
     const size = () => {
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
@@ -80,8 +80,8 @@ export default function ScrollHero() {
   const words = (i) => ({ className: `sh-words${part === i ? " is-on" : ""}` });
   return (
     <section ref={box} className={`sh${still ? " sh--still" : ""}`} aria-label="HealthXP">
-      <div className="sh-pin">
-        <canvas ref={canvas} role="img" aria-label="A hospital at night across the water" />
+      <div className={`sh-pin${part === 2 ? " is-day" : ""}`}>
+        <canvas ref={canvas} role="img" aria-label="A hospital with its diagnostics wing, pharmacy and emergency entrance, before dawn" />
         <div {...words(0)}>
           <h1>One patient record, from reception to discharge.</h1>
           <p>Hospital software for clinics and hospitals: outpatients, wards, lab, pharmacy and billing.</p>
@@ -97,7 +97,7 @@ export default function ScrollHero() {
           </div>
           <div {...words(2)}>
             <h2>Each role sees only its own screens.</h2>
-            <p>Reception, nurse, doctor, lab and pharmacy each open what they need.</p>
+            <p>That goes for reception, nurses, doctors, lab and pharmacy.</p>
             <div className="sh-buttons"><Link className="sh-main" to="/pricing">See your price</Link></div>
           </div>
         </>}

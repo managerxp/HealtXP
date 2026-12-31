@@ -1,6 +1,7 @@
-# The home page's new opening: a small hospital campus just before morning. All sizes in metres.
-#   blender --background --python blender/make_campus.py -- OUT.png [width] [samples]
-import bpy, math, random, sys
+# The home page's opening: a small hospital campus, from just before morning until the sun is up. All sizes in metres.
+#   one picture:  blender --background --python blender/make_campus.py -- OUT.png [width] [samples]
+#   the sequence: blender --background --python blender/make_campus.py -- FOLDER [width] [samples] wide|tall FRAMES [only these, as 0,12,47]
+import bpy, math, os, random, sys
 from mathutils import Vector
 
 ARGS = sys.argv[sys.argv.index("--") + 1:]
@@ -72,7 +73,21 @@ M = {
     "tail": mat("tail", (1.0, 0.05, 0.03), emit=8), "head": mat("head", (1.0, 0.95, 0.85), emit=14), "blue": mat("blue", (0.10, 0.30, 1.0), emit=14),
     "vgreen": mat("vgreen", (0.05, 0.42, 0.22), 0.3), "vred": mat("vred", (0.75, 0.06, 0.05), 0.3),
 }
-NAMES = list(M)
+# the lamp of a room that is dark at first: each room has its own moment, the diagnostics wing and clinic before the main building
+M["late"] = mat("late", (1.0, 0.88, 0.70), emit=0.001)
+_nt = M["late"].node_tree
+_obj, _pos, _west, _when, _on, CLOCK = (_nt.nodes.new("ShaderNode" + t) for t in ("ObjectInfo", "SeparateXYZ", "Math", "Math", "MapRange", "Value"))
+_west.operation, _west.inputs[1].default_value = "GREATER_THAN", 0
+_when.operation, _when.inputs[1].default_value = "MULTIPLY_ADD", 0.34
+_shift = _nt.nodes.new("ShaderNodeMath")
+_shift.operation, _shift.inputs[1].default_value, _shift.inputs[2].default_value = "MULTIPLY_ADD", 0.22, 0.10
+_gap = _nt.nodes.new("ShaderNodeMath")
+_gap.operation = "SUBTRACT"
+_on.inputs["From Max"].default_value, _on.inputs["To Max"].default_value = 0.03, 11
+for _a, _b in ((_obj.outputs["Location"], _pos.inputs[0]), (_pos.outputs["X"], _west.inputs[0]), (_west.outputs[0], _shift.inputs[0]),
+               (_obj.outputs["Random"], _when.inputs[0]), (_shift.outputs[0], _when.inputs[2]), (CLOCK.outputs[0], _gap.inputs[0]), (_when.outputs[0], _gap.inputs[1]),
+               (_gap.outputs[0], _on.inputs["Value"]), (_on.outputs[0], _nt.nodes["Principled BSDF"].inputs["Emission Strength"])):
+    _nt.links.new(_a, _b)
 
 
 class Build:
@@ -156,6 +171,9 @@ def room(kind, light, cover):
     if light:
         for y in (1.4, 3.6):
             b.box(0.9, 2.1 if light != "dim" else 1.2, y, y + (0.6 if light != "dim" else 0.25), 2.925, 2.945, light)
+    else:  # dark at first; this lamp comes on as the hospital wakes
+        for y in (1.4, 3.6):
+            b.box(0.9, 2.1, y, y + 0.6, 2.925, 2.945, "late")
     if kind == "ward":
         x = random.uniform(0.5, 1.1)
         b.box(x, x + 0.95, 2.9, 5.0, 0.45, 0.72, "sheet")
@@ -556,13 +574,59 @@ for loc, aim, e, col, size in (((-75, -70, 60), (5, 5, 14), 30000, (0.55, 0.70, 
     lo.location, lo.rotation_euler = loc, (Vector(aim) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
     lo.visible_glossy = lo.visible_camera = False
 
-# ---- camera: standing across the road, held level like an architect's photograph ----
+sun = bpy.data.lights.new("sun", "SUN")
+sun.color, sun.angle = (1.0, 0.68, 0.40), math.radians(1.5)
+so = bpy.data.objects.new("sun", sun)
+scene.collection.objects.link(so)
+so.rotation_euler = (Vector((0, 0, 0)) - Vector((60, -42, 15))).to_track_quat("-Z", "Y").to_euler()
+
+MORNING = [(1.0, 0.80, 0.60), (1.0, 0.82, 0.68), (0.84, 0.82, 0.84), (0.58, 0.71, 0.87), (0.38, 0.57, 0.81), (0.24, 0.44, 0.72)]
+CLOUD = ((0.26, 0.29, 0.38), (1.0, 0.88, 0.80))
+
+
+def soft(a, b, t):
+    t = min(1, max(0, (t - a) / (b - a)))
+    return t * t * (3 - 2 * t)
+
+
+def light(t):
+    """0 is before dawn, 1 is morning"""
+    m = soft(0.30, 1.0, t)
+    blend = lambda a, b: (*(x + (y - x) * m for x, y in zip(lin(a), lin(b))), 1)
+    for el, (_, night), day in zip(els, stops, MORNING):
+        el.color = blend(night, day)
+    mix.inputs[7].default_value = blend(*CLOUD)
+    bg.inputs["Strength"].default_value = 0.9 - 0.05 * m
+    town = M["far"].node_tree.nodes["Principled BSDF"]  # the town pales in the morning haze and its lights go out
+    town.inputs["Base Color"].default_value = blend((0.13, 0.16, 0.22), (0.60, 0.63, 0.70))
+    town.inputs["Emission Color"].default_value = blend((0.13, 0.16, 0.22), (0.78, 0.74, 0.76))
+    town.inputs["Emission Strength"].default_value = 0.06 + 0.32 * m
+    M["farlit"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0.4 * (1 - 0.5 * m)
+    sun.energy = 9 * soft(0.55, 1.0, t)
+    scene.view_settings.exposure = 0.75 - 0.35 * m
+    CLOCK.outputs[0].default_value = t
+
+
+# ---- camera: standing across the road, then over the crossing to the door; always level, like an architect's photograph ----
 cam = bpy.data.cameras.new("cam")
 co = bpy.data.objects.new("cam", cam)
 scene.collection.objects.link(co)
 scene.camera = co
-co.location, co.rotation_euler = (-6, -74, 2.1), (math.pi / 2, 0, math.radians(-9))
-cam.lens, cam.shift_y = 27, 0.19
+# where it stands, how far it turns, the lens and how much sky: at the start and at the end
+PATHS = {"wide": (((-6, -74, 2.1), -9, 27, 0.19), ((9.5, -34, 2.0), -2, 25, 0.185)),
+         "tall": (((6, -92, 2.1), -9, 36, 0.30), ((19, -60, 2.0), -2.5, 30, 0.36))}
+
+
+def stand(shape, t):
+    (p, turn, lens, up), (q, turn2, lens2, up2) = PATHS[shape]
+    e = soft(0, 1, t)
+    co.location = Vector(p).lerp(Vector(q), e)
+    co.rotation_euler = (math.pi / 2, 0, math.radians(turn + (turn2 - turn) * e))
+    cam.lens, cam.shift_y = lens + (lens2 - lens) * e, up + (up2 - up) * e
+
+
+light(0)
+stand("wide", 0)
 
 scene.render.engine = "CYCLES"
 prefs = bpy.context.preferences.addons["cycles"].preferences
@@ -583,9 +647,21 @@ scene.cycles.adaptive_threshold = 0.02
 scene.render.resolution_x, scene.render.resolution_y, scene.render.resolution_percentage = WIDTH, WIDTH * 9 // 16, 100
 scene.view_settings.view_transform = "AgX"
 scene.view_settings.look = "AgX - Medium High Contrast"
-scene.view_settings.exposure = 0.75
 scene.render.image_settings.file_format = "PNG"
 scene.render.filepath = OUT
-if __name__ == "__main__":
+if len(ARGS) > 3:
+    shape, n = ARGS[3], int(ARGS[4])
+    if shape == "tall":
+        scene.render.resolution_x, scene.render.resolution_y = WIDTH, WIDTH * 16 // 9
+    scene.render.use_persistent_data = True
+    for i in [int(k) for k in ARGS[5].split(",")] if len(ARGS) > 5 else range(n):
+        OUT_I = os.path.join(OUT, f"{shape}-{i:02d}.png")
+        if os.path.exists(OUT_I):
+            continue  # a stopped run carries on where it was
+        light(i / (n - 1))
+        stand(shape, i / (n - 1))
+        scene.render.filepath = OUT_I
+        bpy.ops.render.render(write_still=True)
+else:
     bpy.ops.render.render(write_still=True)
-    print("campus rendered", scene.cycles.device, prefs.compute_device_type)
+print("campus rendered", scene.cycles.device, prefs.compute_device_type)

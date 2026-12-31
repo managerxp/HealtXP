@@ -12,7 +12,11 @@ export default function SiteNav({ pages, over }) {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const onScroll = () => setScrolled((document.querySelector(".sh")?.getBoundingClientRect().bottom ?? -1) < 72);
+    // see-through over the night picture; solid from the moment it is morning in it, at the same point as in ScrollHero
+    const onScroll = () => {
+      const r = document.querySelector(".sh")?.getBoundingClientRect(), travel = r ? r.height - window.innerHeight : 0;
+      setScrolled(!r || r.bottom < 72 || (travel > 0 && -r.top / travel >= 0.68));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);

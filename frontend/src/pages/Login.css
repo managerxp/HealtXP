@@ -90,7 +90,7 @@
 }
 
 .hxp-auth-hero > div { position: relative; }
-.hxp-auth-hero-pic { position: absolute; inset: auto 0 0; width: 100%; height: 74%; object-fit: cover; object-position: 50% 100%; animation: hxp-pic 0.5s ease; }
+.hxp-auth-hero-pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; animation: hxp-pic 0.5s ease; }
 .hxp-auth-hero-pic.is-model { inset: 24% 0 auto; height: 66%; object-fit: contain; }
 .hxp-auth-hero::before { content: ""; position: absolute; inset: 0 0 64%; z-index: 0; background: linear-gradient(#0B1020 74%, transparent); }
 @keyframes hxp-pic { from { opacity: 0; } }

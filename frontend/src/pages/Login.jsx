@@ -24,7 +24,7 @@ import { findBranches } from "../utils/auth";
 import healthxpLogo from "../assets/logo/healthxp-mark-light.svg";
 import { sameSpeciality, specialitiesFor, viewFor } from "../utils/specialities";
 import "./Login.css";
-import hospitalPic from "../assets/hero/tall-24.webp";
+import hospitalPic from "../assets/hero/tall-08.webp";
 import dentalPic from "../assets/specialities/dental.webp";
 import eyePic from "../assets/specialities/eye.webp";
 import babyPic from "../assets/specialities/pregnancy.webp";

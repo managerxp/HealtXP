@@ -19,7 +19,7 @@ import ivfPic from "../assets/specialities/gynaecology.webp";
 import babyPic from "../assets/specialities/pregnancy.webp";
 import bodyPic from "../assets/specialities/body.webp";
 import { MODULES } from "./SitePages";
-import morningPic from "../assets/hero/wide-47.webp";
+import morningPic from "../assets/hero/wide-14.webp";
 
 // one made-up patient, desk by desk: [desk, what happens, picture, what the picture shows]
 const VISIT = [
