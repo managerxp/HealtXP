@@ -744,7 +744,7 @@ export default function AdminPlans() {
                 {form.included_doctors != null && form.included_doctors !== "" && (
                   <FormControl>
                     <FormLabel fontSize="13px" fontWeight="600">
-                      Price per extra doctor (above {form.included_doctors})
+                      {String(form.plan_code || "").startsWith("TEAM_") ? "Not used: this plan's price above is for one doctor, and each further doctor follows the team price steps" : `Price per extra doctor (above ${form.included_doctors})`}
                     </FormLabel>
                     <Input type="number" min={0} borderRadius="12px" value={form.extra_doctor_price}
                       onChange={(e) => setForm({ ...form, extra_doctor_price: e.target.value })} />

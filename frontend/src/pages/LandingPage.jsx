@@ -35,6 +35,8 @@ import { useAuth } from "../context/AuthContext";
 import healthxpLogo from "../assets/logo/healthxp-mark-light.svg";
 import "./LandingPage.css";
 import { FeaturesContent, PricingContent, WhyContent, HowContent } from "./SitePages";
+import HeroTower from "../components/HeroTower";
+import WhiteLabel from "./WhiteLabel";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -489,7 +491,6 @@ const LandingPage = ({ page = "home" }) => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const pageRef = useRef(null);
-  const heroStageRef = useRef(null);
   const hasInteractedFilterRef = useRef(false);
   const hasInteractedTabRef = useRef(false);
 
@@ -524,48 +525,6 @@ const LandingPage = ({ page = "home" }) => {
         stagger: 0.08,
         ease: "power3.out",
         clearProps: "transform",
-      });
-
-      // Hero 3D Obsidian stage reveal + ambient floating depth
-      gsap.from(".hxp-lp-hero-stage", {
-        y: 36,
-        rotateY: -10,
-        rotateX: 6,
-        transformPerspective: 1000,
-        scale: 0.95,
-        opacity: 0,
-        duration: 0.9,
-        delay: 0.15,
-        ease: "power3.out",
-        clearProps: "transform",
-      });
-
-      gsap.to(".hxp-lp-mini-card--green", {
-        y: -5,
-        duration: 2.6,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-      });
-
-      gsap.to(".hxp-lp-mini-card--lavender", {
-        y: 5,
-        duration: 2.9,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-      });
-
-      // Subtle scrubbed scroll parallax on Hero Stage without 3D plane clipping
-      gsap.to(".hxp-lp-hero-stage-wrap", {
-        y: -18,
-        ease: "none",
-        scrollTrigger: {
-          trigger: ".hxp-lp-hero",
-          start: "top top",
-          end: "bottom top",
-          scrub: 0.8,
-        },
       });
 
       // Differentiator 3D cards reveal
@@ -706,31 +665,6 @@ const LandingPage = ({ page = "home" }) => {
     return () => ctx.revert();
   }, [activeSuiteId]);
 
-  // Interactive 3D tilt on Hero Stage
-  const handleStageMouseMove = (e) => {
-    if (!heroStageRef.current || window.innerWidth <= 1040) return;
-    const rect = heroStageRef.current.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    gsap.to(heroStageRef.current, {
-      rotateY: x * 10,
-      rotateX: -y * 9,
-      duration: 0.35,
-      ease: "power2.out",
-      transformPerspective: 1000,
-    });
-  };
-
-  const handleStageMouseLeave = () => {
-    if (!heroStageRef.current) return;
-    gsap.to(heroStageRef.current, {
-      rotateY: 0,
-      rotateX: 0,
-      duration: 0.5,
-      ease: "power3.out",
-    });
-  };
-
   const activeSuite = useMemo(
     () => SPOTLIGHT_SUITES.find((s) => s.id === activeSuiteId) || SPOTLIGHT_SUITES[0],
     [activeSuiteId]
@@ -854,7 +788,7 @@ const LandingPage = ({ page = "home" }) => {
         {page === "how" && <HowContent />}
         {page === "home" && <>
         {/* Hero Showcase */}
-        <section className="hxp-lp-hero">
+        <section className="hxp-lp-hero tp-hero">
           <div>
             <h1 className="hxp-lp-hero-title hxp-lp-hero-item">
               OPD, wards, lab, pharmacy and billing in one place.
@@ -901,135 +835,7 @@ const LandingPage = ({ page = "home" }) => {
             </div>
           </div>
 
-          {/* Interactive 3D Obsidian + Pastel Feature Preview Panel */}
-          <div className="hxp-lp-hero-stage-wrap">
-            <div
-              ref={heroStageRef}
-              onMouseMove={handleStageMouseMove}
-              onMouseLeave={handleStageMouseLeave}
-              className="hxp-lp-hero-stage"
-              aria-label="HealthXP Architecture Highlights"
-            >
-            <div className="hxp-lp-stage-top">
-              <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                <div
-                  style={{
-                    width: "36px",
-                    height: "36px",
-                    borderRadius: "10px",
-                    background: "#FFFFFF",
-                    padding: "5px",
-                    display: "grid",
-                    placeItems: "center",
-                  }}
-                >
-                  <img
-                    src={healthxpLogo}
-                    alt="HealthXP"
-                    style={{ width: "100%", height: "100%", objectFit: "contain" }}
-                  />
-                </div>
-                <div>
-                  <div style={{ fontSize: "14px", fontWeight: 700 }}>
-                    HealthXP
-                  </div>
-                  <div style={{ fontSize: "12px", color: "rgba(255,255,255,0.62)" }}>
-                    Hospital software
-                  </div>
-                </div>
-              </div>
-              <span
-                style={{
-                  background: "rgba(166, 232, 155, 0.16)",
-                  color: "#A6E89B",
-                  fontSize: "12px",
-                  fontWeight: 700,
-                  padding: "5px 11px",
-                  borderRadius: "999px",
-                }}
-              >
-                All modules live
-              </span>
-            </div>
-
-            <div className="hxp-lp-stage-cards">
-              <div className="hxp-lp-mini-card hxp-lp-mini-card--green">
-                <div
-                  style={{
-                    width: "34px",
-                    height: "34px",
-                    borderRadius: "50%",
-                    background: "#FFFFFF",
-                    display: "grid",
-                    placeItems: "center",
-                  }}
-                >
-                  <Stethoscope size={17} color="#161616" />
-                </div>
-                <div>
-                  <div style={{ fontSize: "12px", fontWeight: 700 }}>
-                    OUTPATIENT QUEUE
-                  </div>
-                  <div style={{ fontSize: "15.5px", fontWeight: 800, marginTop: "3px" }}>
-                    Nurse first or straight to doctor
-                  </div>
-                </div>
-              </div>
-
-              <div className="hxp-lp-mini-card hxp-lp-mini-card--lavender">
-                <div
-                  style={{
-                    width: "34px",
-                    height: "34px",
-                    borderRadius: "50%",
-                    background: "#FFFFFF",
-                    display: "grid",
-                    placeItems: "center",
-                  }}
-                >
-                  <BedDouble size={17} color="#161616" />
-                </div>
-                <div>
-                  <div style={{ fontSize: "12px", fontWeight: 700 }}>
-                    WARDS
-                  </div>
-                  <div style={{ fontSize: "15.5px", fontWeight: 800, marginTop: "3px" }}>
-                    Bed chart and rounds
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="hxp-lp-stage-panel">
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  fontSize: "12px",
-                  fontWeight: 700,
-                  color: "rgba(255,255,255,0.85)",
-                }}
-              >
-                <span>One patient, every desk</span>
-                <span style={{ color: "#A6E89B" }}>Typed once</span>
-              </div>
-
-              <div className="hxp-lp-queue-pill">
-                <span style={{ fontWeight: 600 }}>1. Check-in and complaint</span>
-                <span style={{ color: "#A6E89B", fontWeight: 700 }}>Token given</span>
-              </div>
-              <div className="hxp-lp-queue-pill">
-                <span style={{ fontWeight: 600 }}>2. Doctor, lab and pharmacy</span>
-                <span style={{ color: "#A39AF5", fontWeight: 700 }}>Linked</span>
-              </div>
-              <div className="hxp-lp-queue-pill">
-                <span style={{ fontWeight: 600 }}>3. Bill, stock and accounts</span>
-                <span style={{ color: "#F3F4E3", fontWeight: 700 }}>Up to date</span>
-              </div>
-            </div>
-          </div>
-          </div>
+          <HeroTower />
         </section>
 
         </>}
@@ -1497,6 +1303,8 @@ const LandingPage = ({ page = "home" }) => {
         )}
 
         {page === "home" && <>
+        <WhiteLabel />
+
         {/* ManagerXP Private Limited + Try Now / Sign In CTA */}
         <section id="trial" className="hxp-lp-section">
           <div className="hxp-lp-cta-banner">

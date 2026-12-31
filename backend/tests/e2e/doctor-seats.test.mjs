@@ -64,3 +64,16 @@ test("SEAT-03 an added seat costs only the days left and keeps the end date", as
   const list = (await api("GET", "/api/plans/subscriptions", { token: boss })).data.data.find((s) => s.status === "active");
   assert.deepEqual([list.active_doctors, list.doctor_seats], [6, 6]);
 });
+
+test("SEAT-04 the team plan charges what the pricing page shows, from one doctor", async () => {
+  const solo = await api("POST", "/api/hospital-info", { token: boss, body: { country_id: 1, hospital_name: "Solo Clinic", facility_type: "clinic", email: "solo@example.test", password: "E2e-Passw0rd!", admin_first_name: "So", admin_last_name: "Lo" } });
+  const one = await api("POST", "/api/plans/subscribe", { token: boss, body: { hospital_id: solo.data.data.hospital.id, plan_id: plan("TEAM_Y"), seats: 1 } });
+  assert.equal(one.status, 201, JSON.stringify(one.data));
+  assert.equal(Number(one.data.data.subscription.amount_paid), 999 * 12);
+  const seven = await subscribe(boss, "TEAM_Y", 7);
+  assert.equal(seven.status, 201, JSON.stringify(seven.data));
+  assert.equal(Number(seven.data.data.subscription.amount_paid), (999 + 4 * 500 + 2 * 300) * 12);
+  await sql("UPDATE hospital_subscriptions SET ends_at = CURRENT_TIMESTAMP + INTERVAL '73 days' WHERE hospital_id = $1 AND status = 'active'", [h]);
+  const eighth = await subscribe(boss, "TEAM_Y", 8);
+  assert.ok(Math.abs(Number(eighth.data.data.subscription.amount_paid) - (300 * 12) / 5) < 5, JSON.stringify(eighth.data));
+});

@@ -2,6 +2,7 @@
 import pool from "../config/database.js";
 import { tenant } from "../config/tenant.js";
 import { billingId, coveredBranches } from "./branches.js";
+import { isTeamPlan, teamExtra } from "./teamPrice.js";
 
 export const DOCTOR_ROLES = ["doctor", "consultant doctor", "visiting doctor"];
 export const isDoctor = (role) => String(role ?? "").toLowerCase().split(",").some((r) => DOCTOR_ROLES.includes(r.trim()));
@@ -11,7 +12,9 @@ const round = (n) => Math.round(n * 100) / 100;
 export const seatPlan = (plan) => plan?.included_doctors != null;
 // extra doctors are cheaper together: 1 = 799, 2 = 1,499, 3 = 2,099 a month (the plan's extra_doctor_price is the price of one)
 export const extraCost = (one, n) => (one * (Math.floor(n / 3) * 2099 + [0, 799, 1499][n % 3])) / 799;
-export const price = (plan, seats) => round(Number(plan.price) + (seatPlan(plan) ? extraCost(Number(plan.extra_doctor_price || 0), Math.max(0, seats - plan.included_doctors)) : 0));
+const extra = (plan, seats) => (isTeamPlan(plan) ? teamExtra(plan, seats)
+  : seatPlan(plan) ? extraCost(Number(plan.extra_doctor_price || 0), Math.max(0, seats - plan.included_doctors)) : 0);
+export const price = (plan, seats) => round(Number(plan.price) + extra(plan, seats));
 
 // What to charge. Adding doctors to the running plan costs only the days left; anything else is a fresh period.
 export function quote(plan, seats, doctors, active, now = Date.now()) {

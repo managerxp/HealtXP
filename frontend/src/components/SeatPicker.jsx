@@ -1,16 +1,24 @@
 import React, { useCallback, useState } from "react";
 import { Alert, AlertIcon, Box, Flex, Input, Text } from "@chakra-ui/react";
 import PayNow from "./PayNow";
+import { isTeamPlan, teamExtra } from "../utils/teamPrice";
 
 // The number of doctors on a per-doctor plan. The server works out the real charge; this mirrors its price rule for display.
 export const isSeatPlan = (plan) => plan?.included_doctors != null;
 // same rule as the server (utils/seats.js): extra doctors are cheaper in twos and threes
 export const extraCost = (one, n) => (one * (Math.floor(n / 3) * 2099 + [0, 799, 1499][n % 3])) / 799;
 export const seatPrice = (plan, seats) =>
-  Math.round(Number(plan.price) + (isSeatPlan(plan) ? extraCost(Number(plan.extra_doctor_price || 0), Math.max(0, seats - plan.included_doctors)) : 0));
+  Math.round(Number(plan.price) + (isTeamPlan(plan) ? teamExtra(plan, Number(seats) || 1)
+    : isSeatPlan(plan) ? extraCost(Number(plan.extra_doctor_price || 0), Math.max(0, seats - plan.included_doctors)) : 0));
 export const rupees = (n) => `\u20b9${Number(n).toLocaleString("en-IN")}`;
 export const period = (plan) => (plan.duration_days >= 365 ? "a year" : plan.duration_days === 30 ? "a month" : `for ${plan.duration_days} days`);
-export const plansFor = (plans, info) => plans.filter((p) => !p.facility || !info || p.facility === info.facility);
+// the earlier clinic and hospital plans are offered only to those already on one
+const EARLIER = /^(CLINIC|HOSP_STARTER)_[MY]$/;
+export const plansFor = (plans, info) => {
+  const held = [info?.active?.plan_id, info?.requested?.plan_id];
+  const team = plans.some(isTeamPlan);
+  return plans.filter((p) => (!p.facility || !info || p.facility === info.facility) && !(team && EARLIER.test(p.plan_code) && !held.includes(p.plan_id)));
+};
 
 export function useSeats(apiBase, hospitalId) {
   const [info, setInfo] = useState(null);

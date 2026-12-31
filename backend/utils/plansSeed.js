@@ -79,5 +79,9 @@ export async function seedDoctorPlans(db = pool) {
   for (const code of ["HOSP_GROWTH_M", "HOSP_GROWTH_Y"])
     await db.query("UPDATE plans SET is_active = FALSE, plan_name = plan_name || ' (old)' WHERE plan_code = $1 AND price = $2 AND included_doctors = $3 AND plan_name NOT LIKE '% (old)'", [code, ...OLD_PLANS[code]]);
   await db.query("UPDATE plans SET excluded_features = $1::jsonb WHERE plan_code IN ('CLINIC_M', 'CLINIC_Y') AND excluded_features IS NULL", [JSON.stringify(CLINIC_LEAVES_OUT)]);
+  // one plan for any team size, everything included; the steps for doctors 2 and up are in teamPrice.js
+  for (const [code, name, days, amount] of [["TEAM_M", "HealthXP, monthly", 30, 1299], ["TEAM_Y", "HealthXP, yearly", 365, 11988]])
+    await db.query(`INSERT INTO plans (plan_code, plan_name, duration_days, price, included_doctors, description, features, excluded_features)
+      VALUES ($1,$2,$3,$4,1,'Everything included, priced by your number of doctors','[]'::jsonb,'[]'::jsonb) ON CONFLICT DO NOTHING`, [code, name, days, amount]);
   doctorPlansSeeded = true;
 }
