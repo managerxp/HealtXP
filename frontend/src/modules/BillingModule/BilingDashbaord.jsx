@@ -19,7 +19,7 @@ import {
   Tooltip as RechartsTooltip,
   XAxis,
   YAxis,
-} from "recharts";
+} from "../../components/rechartsCompat";
 import { useAuth } from "../../context/AuthContext";
 import {
   DataTable,

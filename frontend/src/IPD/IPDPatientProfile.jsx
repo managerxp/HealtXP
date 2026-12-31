@@ -77,7 +77,7 @@ import {
   Tooltip as RechartsTooltip,
   CartesianGrid,
   ReferenceLine,
-} from "recharts";
+} from "../components/rechartsCompat";
 import {
   Activity,
   Heart,

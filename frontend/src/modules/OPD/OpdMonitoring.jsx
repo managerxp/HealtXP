@@ -10,7 +10,7 @@ import {
 } from '@chakra-ui/react';
 import { FaChevronRight , FaSearch, FaEye } from 'react-icons/fa';
 import { Activity, Heart, Thermometer, Droplets, Wind, Scale, Ruler, Stethoscope } from 'lucide-react';
-import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, ReferenceLine } from 'recharts';
+import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, ReferenceLine } from '../../components/rechartsCompat';
 import axios from 'axios';
 import { useAuth } from '../../context/AuthContext';
 import { IoArrowBack } from "react-icons/io5";

@@ -400,9 +400,6 @@ const ComprehensiveDashboard = () => {
           }
         />
 
-        {/* the same live numbers and graphs a clinic sees; admins only, because they include money */}
-        {isAdmin && <Today />}
-
         {/* TOP HERO ROW: Primary KPI + Pastel Green Card + Lavender Card */}
         <section
           style={{
@@ -537,6 +534,9 @@ const ComprehensiveDashboard = () => {
             />
           </section>
         )}
+
+        {/* the same live numbers and graphs a clinic sees; admins only, because they include money */}
+        {isAdmin && <Today />}
 
         {/* PRIMARY PATIENT STATISTICS PANEL (matching bottom white chart card in reference) */}
         {(showPatientAnalytics || showMyClinic || isAdmin) && (

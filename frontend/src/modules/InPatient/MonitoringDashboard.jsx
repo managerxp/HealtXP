@@ -14,7 +14,7 @@ import { useAuth } from '../../context/AuthContext';
 import { 
     AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, 
     ResponsiveContainer, ReferenceLine 
-} from 'recharts';
+} from '../../components/rechartsCompat';
 
 const BaseUrl = import.meta.env.VITE_API_URL;
 

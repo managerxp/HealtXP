@@ -32,3 +32,8 @@
 .hx-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; font-size: 12px; padding-top: 6px; }
 .hx-legend span { display: inline-flex; align-items: center; gap: 6px; text-transform: capitalize; }
 .hx-legend i { width: 10px; height: 10px; border-radius: 3px; }
+.hx-note { text-align: center; font-size: 11px; color: var(--hx-muted, #6b6b75); padding-top: 4px; }
+.hx-tip { display: flex; flex-direction: column; gap: 4px; padding: 8px 12px; font-size: 12px; white-space: nowrap; }
+.hx-tip span { display: flex; align-items: center; gap: 6px; }
+.hx-tip i { width: 8px; height: 8px; border-radius: 50%; border: 1px solid #fff; }
+.hx-tip em { margin-left: auto; padding-left: 14px; font-style: normal; font-weight: 700; }

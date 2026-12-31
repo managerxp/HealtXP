@@ -41,7 +41,7 @@ import {
   Cell,
   Tooltip,
   Legend,
-} from "recharts";
+} from "../../components/rechartsCompat";
 
 const BaseUrl = import .meta.env.VITE_API_URL;
 
@@ -171,7 +171,7 @@ export default function ConsultationDashboard() {
     { name: "Delayed", value: filteredConsults.filter((c) => c.status === "Delayed").length },
   ];
 
-  const COLORS = ["#FFBB28", "#00C49F", "#FF8042"];
+  const COLORS = ["var(--hx-ink, #111111)", "#A39AF5", "#A6E89B", "#666670", "#D4D0FA", "#D6F4D1"];
 
   return (
     <Box p={6}>

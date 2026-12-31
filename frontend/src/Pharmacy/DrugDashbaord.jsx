@@ -127,7 +127,7 @@ import {
   AreaChart,
   Area,
   ComposedChart
-} from 'recharts';
+} from '../components/rechartsCompat';
 import axios from 'axios';
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";

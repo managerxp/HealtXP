@@ -5,10 +5,10 @@ import {
   TableContainer, Select, HStack, useToast, Card, CardBody, Badge,
 } from "@chakra-ui/react";
 import { FiUsers, FiDollarSign, FiCheckCircle, FiClock } from "react-icons/fi";
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from "recharts";
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from "../../../components/rechartsCompat";
 import { api } from "../../../utils/api";
 
-const COLORS = ["#4299E1","#48BB78","#ED8936","#ECC94B","#9F7AEA","#FC8181","#68D391","#F6AD55"];
+const COLORS = ["var(--hx-ink, #111111)", "#A39AF5", "#A6E89B", "#666670", "#D4D0FA", "#D6F4D1"];
 const MONTH_NAMES = ["January","February","March","April","May","June",
                      "July","August","September","October","November","December"];
 

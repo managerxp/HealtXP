@@ -12,7 +12,7 @@ import {
   BarChart, Bar, PieChart, Pie, LineChart, Line, Cell,
   XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, 
   Legend, ResponsiveContainer, AreaChart, Area, ComposedChart,
-} from "recharts";
+} from "../../components/rechartsCompat";
 import { 
   FaExclamationTriangle, FaCheckCircle, FaClock, FaBan, 
   FaTasks, FaBolt, FaChartLine, FaCalendarAlt, FaUserCheck,
@@ -41,7 +41,7 @@ const PRIORITY_PALETTE = {
   LOW:      "#CBD5E0",
 };
 
-const CATEGORY_COLORS = ["#4299E1","#48BB78","#ED8936","#9F7AEA","#F56565","#38B2AC"];
+const CATEGORY_COLORS = ["var(--hx-ink, #111111)","#A39AF5","#A6E89B","#666670","#D4D0FA","#D6F4D1"];
 
 const SummaryCard = ({ label, value, icon: IconComp, color, sub, trend }) => (
   <div style={{ borderTop: "2px solid #E5E7EB", padding: "10px 0 4px" }}>
@@ -468,7 +468,7 @@ const ComplaintsDashboard = () => {
                       <RechartsTooltip content={<CustomTooltip />} />
                       <Bar dataKey="count" radius={[0, 8, 8, 0]} name="Assigned Complaints">
                         {topAssignees.map((entry, idx) => (
-                          <Cell key={entry.name} fill={idx === 0 ? "#F6AD55" : "#9F7AEA"} />
+                          <Cell key={entry.name} fill={idx === 0 ? "var(--hx-ink, #111111)" : "#A39AF5"} />
                         ))}
                       </Bar>
                     </BarChart>

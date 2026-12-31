@@ -11,7 +11,7 @@ import {
   ResponsiveContainer,
   CartesianGrid,
   Legend,
-} from "recharts";
+} from "../../components/rechartsCompat";
 import {
   Box,
   Container,

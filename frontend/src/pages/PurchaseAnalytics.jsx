@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Box, Heading, HStack, Input, FormControl, FormLabel, Text, Alert, AlertIcon, Progress, SimpleGrid } from "@chakra-ui/react";
-import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid } from "recharts";
+import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid } from "../components/rechartsCompat";
 import { api } from "../utils/api";
 
 const inr = (n) => Number(n).toLocaleString("en-IN", { maximumFractionDigits: 0 });

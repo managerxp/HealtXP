@@ -66,9 +66,7 @@ import axios from "axios";
 import { GiVacuumCleaner } from "react-icons/gi";
 import { FiHome, FiUserCheck } from "react-icons/fi";
 import { RiProgress1Line } from "react-icons/ri";
-import { BarChart } from "@mui/x-charts/BarChart";
-import { ThemeProvider } from "@mui/material/styles";
-import { myTheme } from "../utils/MuiTheme.js";
+import { HxColumns } from "../components/Charts";
 import { format, formatDistance } from "date-fns";
 import { FaClock, FaMapMarkerAlt, FaImage, FaUser } from "react-icons/fa";
 
@@ -447,33 +445,9 @@ function TasksDashboard() {
             </Text>
           </CardHeader>
           <CardBody>
-            <ThemeProvider theme={myTheme}>
-              <BarChart
-                xAxis={[
-                  {
-                    data: ["Completed Tasks By Roles"],
-                    categoryGapRatio: 0.6,
-                  },
-                ]}
-                series={seriesData}
-                colors={[
-                  "#1976d2",
-                  "#ed6c02",
-                  "#2e7d32",
-                  "#d32f2f",
-                  "#9c27b0",
-                  "#f51818",
-                  "#00f870",
-                  "#e6ff02",
-                  "#ed6c02",
-                  "#2e7d32",
-                  "#d32f2f",
-                  "#9c27b0",
-                ]}
-                height={300}
-                loading={loading}
-              />
-            </ThemeProvider>
+            <div style={{ height: 300 }}>
+              {!loading && <HxColumns data={seriesData.map((d) => ({ name: d.label, value: Number(d.data[0]) || 0 }))} name="Completed tasks" barWidth={28} />}
+            </div>
           </CardBody>
         </Card>
       </SimpleGrid>

@@ -7,11 +7,11 @@ import {
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer,
   PieChart, Pie, Cell, LineChart, Line, CartesianGrid, Legend,
-} from 'recharts';
+} from '../../../components/rechartsCompat';
 import { FiRefreshCw } from 'react-icons/fi';
 import { analyticsAPI } from '../../../utils/api.js';
 
-const COLORS = ['#4FD1C5', '#63B3ED', '#F6AD55', '#FC8181', '#9F7AEA', '#F6E05E'];
+const COLORS = ["var(--hx-ink, #111111)", "#A39AF5", "#A6E89B", "#666670", "#D4D0FA", "#D6F4D1"];
 
 const KPI = ({ label, value, sub }) => (
   <Card bg="white" shadow="sm">

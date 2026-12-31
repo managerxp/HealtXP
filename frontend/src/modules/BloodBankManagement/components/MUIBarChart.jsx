@@ -1,48 +1,18 @@
-import { BarChart } from "@mui/x-charts";
-import { myTheme } from "../../../utils/MuiTheme.js";
-import { ThemeProvider } from "@mui/material/styles";
+import { Bar, BarChart, ResponsiveContainer, XAxis } from "../../../components/rechartsCompat.jsx";
 import OverlaySpinner from "../../../components/ui/OverlaySpinner/OverlaySpinner.jsx";
 
 function MUIBarChart({ donationStats, loading }) {
   if (loading) return <OverlaySpinner />;
 
-  // function valueFormatter(value) {
-  //   return `${value}mm`;
-  // }
-
-  const chartSetting = {
-    yAxis: [
-      {
-        label: "donations",
-        width: 60,
-      },
-    ],
-    height: 300,
-  };
-
-  const keys = [
-    ...new Set(
-      donationStats.flatMap((obj) =>
-        Object.keys(obj).filter((k) => k !== "label")
-      )
-    ),
-  ];
-
-  const series = keys.map((key) => ({
-    dataKey: key,
-    label: key,
-  }));
-  // console.log(series);
+  const keys = [...new Set(donationStats.flatMap((obj) => Object.keys(obj).filter((k) => k !== "label")))];
 
   return (
-    <ThemeProvider theme={myTheme}>
-      <BarChart
-        dataset={donationStats}
-        xAxis={[{ dataKey: "label" }]}
-        series={series}
-        {...chartSetting}
-      />
-    </ThemeProvider>
+    <ResponsiveContainer height={300}>
+      <BarChart data={donationStats}>
+        <XAxis dataKey="label" />
+        {keys.map((key) => <Bar key={key} dataKey={key} name={key} />)}
+      </BarChart>
+    </ResponsiveContainer>
   );
 }
 

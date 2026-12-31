@@ -22,7 +22,7 @@ import {
 import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip,
   ResponsiveContainer, PieChart, Pie, Cell, BarChart, Bar, Legend
-} from 'recharts';
+} from '../../components/rechartsCompat';
 
 const PHASES = [
   { no: 1, label: 'Collection & Receipt', icon: FiTruck, path: '/cssd-collection', color: 'blue', description: 'Receive soiled instruments' },
@@ -34,7 +34,7 @@ const PHASES = [
   { no: 7, label: 'Recall & Audit', icon: FiAlertTriangle, path: '/cssd-audit', color: 'red', description: 'Recall management' },
 ];
 
-const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884D8'];
+const COLORS = ["var(--hx-ink, #111111)", "#A39AF5", "#A6E89B", "#666670", "#D4D0FA", "#D6F4D1"];
 
 export default function CSSDDashboard({ navigate }) {
   const [stats, setStats] = useState(null);

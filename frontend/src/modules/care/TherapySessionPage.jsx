@@ -45,7 +45,7 @@ import {
   ResponsiveContainer,
   BarChart,
   Bar,
-} from "recharts";
+} from "../../components/rechartsCompat";
 
 export default function TherapyDashboard() {
   const toast = useToast();
