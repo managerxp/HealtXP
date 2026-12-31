@@ -70,7 +70,7 @@ export default function ScrollHero() {
   return (
     <section ref={box} className={`sh${still ? " sh--still" : ""}`} aria-label="HealthXP">
       <div className="sh-pin">
-        <canvas ref={canvas} role="img" aria-label="A hospital at night across the water, with HealthXP in large letters" />
+        <canvas ref={canvas} role="img" aria-label="A hospital at night across the water" />
         <div {...words(0)}>
           <h1>OPD, wards, lab, pharmacy and billing in one place.</h1>
           <p>HealthXP runs your whole hospital on one screen: check-in, wards, lab, pharmacy, billing, stores, staff pay and accounts.</p>

@@ -1,4 +1,4 @@
-# The home page's opening shot: the hospital at night across water, "HealthXP" standing in 3D in front of it,
+# The home page's opening shot: the hospital at night across water,
 # and a camera that flies in as the visitor scrolls. Low light, shallow focus.
 # Run from the frontend folder:
 #   blender --background --python blender/make_hero.py              (all frames, both shapes)
@@ -47,22 +47,6 @@ nt2.links.new(stretch.outputs[0], noise.inputs["Vector"])
 nt2.links.new(noise.outputs["Fac"], bump.inputs["Height"])
 nt2.links.new(bump.outputs["Normal"], nt2.nodes["Principled BSDF"].inputs["Normal"])
 mesh("water", [(-150, -200, -1.0), (150, -200, -1.0), (150, -4.6, -1.0), (-150, -4.6, -1.0)], [(0, 1, 2, 3)], water)
-
-# ---- the name, in 3D, standing on the water ----
-bpy.ops.object.text_add(location=(0, -45, -0.85), rotation=(math.pi / 2, 0, 0))
-word = bpy.context.object
-word.data.body, word.data.align_x, word.data.size = "HealthXP", "CENTER", 4.3
-word.data.font = bpy.data.fonts.load("C:/Windows/Fonts/segoeuib.ttf")
-word.data.extrude, word.data.bevel_depth, word.data.bevel_resolution = 0.34, 0.05, 3
-word.data.materials.append(material("letters", (0.80, 0.83, 0.92), 0.22, metal=0.85))
-word.data.materials.append(material("letterglow", (0.90, 0.93, 1.0), emit=1.1))
-glow = word.copy()  # a thin lit face just in front of the metal body
-glow.data = word.data.copy()
-scene.collection.objects.link(glow)
-glow.data.extrude, glow.data.bevel_depth, glow.data.offset = 0.0, 0.0, -0.035
-glow.location.y -= 0.42
-for i in range(len(glow.data.body_format)):
-    glow.data.body_format[i].material_index = 1
 
 # ---- things close to the lens, to be out of focus ----
 random.seed(3)
@@ -125,9 +109,7 @@ for name, shot in SHOTS.items():
         eye, aim = path(shot["eye"], t), path(shot["aim"], t)
         co.location = eye
         co.rotation_euler = (aim - eye).to_track_quat("-Z", "Y").to_euler()
-        # focus starts on the lettering and is pulled back to the hospital
-        pull = ease(min(1, t * 1.7))
-        focus = Vector((0, -45, 1.4)) * (1 - pull) + Vector((1, 0, 4 + 13 * t)) * pull
+        focus = Vector((1, 0, 4 + 13 * t))  # sharp on the hospital; the lights near the lens stay soft
         cam.dof.focus_distance = (focus - eye).length
         cam.dof.aperture_fstop = 0.1
         scene.render.filepath = os.path.join(OUT, f"{name}-{i:02d}.webp")
