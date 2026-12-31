@@ -8,7 +8,7 @@ import TeamPricing from "./TeamPricing";
 import WhiteLabel from "./WhiteLabel";
 import consult from "../assets/screens/consult.webp";
 import ward from "../assets/screens/ward.webp";
-import pharmacy from "../assets/screens/pharmacy.webp";
+import billing from "../assets/screens/billing.webp";
 
 const CONTACT = "/contact?about=pricing";
 
@@ -127,8 +127,8 @@ function Pricing({ world, brief }) {
   );
 }
 
-const Panel = ({ id, title, sub, children, as: Title = "h2" }) => (
-  <section id={id} className="hxp-lp-section">
+const Panel = ({ id, title, sub, children, as: Title = "h2", side }) => (
+  <section id={id} className={`hxp-lp-section${side ? " lp-side" : ""}`}>
     <div className="hxp-lp-section-head"><Title>{title}</Title>{sub && <p className="hxp-lp-sub">{sub}</p>}</div>
     {children}
   </section>
@@ -178,33 +178,34 @@ export function HomePrice() {
 }
 
 const Group = ({ of }) => { const m = MODULES[of]; return <div><h3>{m.title}</h3>{ticks(m.items)}</div>; };
-const Shot = ({ src, alt, ...size }) => <img src={src} width="1100" height="825" alt={alt} loading="lazy" {...size} />;
+// height: how much of the screen to show, so it ends where the screen has something on it
+const Shot = ({ src, alt, height }) => <img src={src} width="1100" height={height} style={{ aspectRatio: `1100 / ${height}` }} alt={alt} loading="lazy" />;
 
 export function FeaturesContent() {
   return (
     <>
       <Panel as="h1" title="Everything HealthXP does" sub="Each person sees the screens for their own job.">
         <div className="lp-groups">
-          <div className="lp-group"><Group of={0} /><Shot src={consult} alt="Consultation screen with the patient's record" /></div>
-          <div className="lp-group lp-group--text"><Group of={2} /><Group of={4} /></div>
-          <div className="lp-group"><Group of={1} /><Shot src={ward} alt="Bed chart of a ward" height="619" /></div>
-          <div className="lp-group lp-group--text"><Group of={5} /><Group of={6} /></div>
-          <div className="lp-group"><Group of={3} /><Shot src={pharmacy} alt="Pharmacy screen for giving out medicines" height="619" /></div>
-          <div className="lp-group lp-group--text"><Group of={7} /><div><h3>More than one branch</h3><p className="hxp-lp-sub">Switch between your clinics from one sign-in, see today's numbers for each branch side by side, and share doctors across them without double booking.</p></div></div>
+          <div className="lp-group"><div className="lp-lists"><Group of={0} /><Group of={2} /></div><Shot src={consult} alt="Consultation screen with the patient's record" height="734" /></div>
+          <div className="lp-group"><div className="lp-lists"><Group of={1} /></div><Shot src={ward} alt="Bed chart of a ward" height="619" /></div>
+          <div className="lp-group"><div className="lp-lists"><Group of={3} /><Group of={4} /></div><Shot src={billing} alt="New bill with services, the total and the ways to pay" height="705" /></div>
+          <div className="lp-four"><Group of={5} /><Group of={6} /><Group of={7} /><div><h3>More than one branch</h3><p className="hxp-lp-sub">Switch between your clinics from one sign-in, see today's numbers for each branch side by side, and share doctors across them without double booking.</p></div></div>
         </div>
       </Panel>
-      <Panel title="Made for your speciality" sub="Choose it when you sign up. A single-speciality clinic sees only the screens it needs.">
+      <Panel side title="Made for your speciality" sub="Choose it when you sign up. A single-speciality clinic sees only the screens it needs.">
         <ul className="lp-kinds">{SPECIALITIES.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ul>
       </Panel>
-      <Panel title="For your patients">
+      <Panel side title="For your patients">
         <div className="lp-pair">
           <div><h3>On their phone</h3>{ticks(PATIENTS)}</div>
           <div><h3>Ways to pay</h3>{ticks(["Pay at the hospital, always available", "Your own Razorpay, marked paid by itself", "Your own UPI ID or bank payment page, checked at the desk", "Refunds approved by your administrator"])}</div>
         </div>
       </Panel>
-      <Panel title="Getting started" sub="From sign-up to your first patient.">
-        <ol className="lp-line">{STARTING.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>
-        <p style={{ margin: "40px 0 0" }}><Link className="hxp-lp-btn hxp-lp-btn--primary" to="/login?mode=signup">Start free trial</Link></p>
+      <Panel side title="Getting started" sub="From sign-up to your first patient.">
+        <div>
+          <ol className="lp-line">{STARTING.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>
+          <p style={{ margin: "var(--head) 0 0" }}><Link className="hxp-lp-btn hxp-lp-btn--primary" to="/login?mode=signup">Start free trial</Link></p>
+        </div>
       </Panel>
     </>
   );
@@ -218,7 +219,7 @@ export function PricingContent() {
   return (
     <>
       <Panel as="h1" title="Simple pricing" sub={`One plan with everything in it. The price follows the number of doctors.${world ? " Prices are in US dollars." : ""}`}>
-        <div className="lp-toggle" role="radiogroup" aria-label="Where you are" style={{ marginRight: 12 }}>
+        <div className="lp-toggle" role="radiogroup" aria-label="Where you are" style={{ marginBottom: "var(--head)" }}>
           {[[false, "India"], [true, "Rest of the world"]].map(([value, label]) => (
             <button key={label} type="button" role="radio" aria-checked={world === value} onClick={() => setWorld(value)}>{label}</button>
           ))}

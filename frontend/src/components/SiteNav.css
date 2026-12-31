@@ -1,5 +1,5 @@
 .sn { position: fixed; inset: 0 0 auto; z-index: 60; background: #fff; border-bottom: 1px solid rgba(13, 11, 22, 0.08); color: #161616; transition: background-color 0.3s, border-color 0.3s, color 0.3s; }
-.sn-bar { display: flex; align-items: center; gap: 24px; height: 72px; max-width: 1560px; margin: 0 auto; padding: 0 clamp(16px, 3.5vw, 56px); }
+.sn-bar { display: flex; align-items: center; gap: 24px; height: 72px; width: min(1320px, calc(100% - clamp(40px, 8vw, 144px))); margin: 0 auto; }
 .sn a { text-decoration: none; color: inherit; white-space: nowrap; }
 .sn-brand { display: flex; align-items: center; gap: 11px; flex: none; }
 .sn-brand img { width: 38px; height: 38px; padding: 5px; border-radius: 11px; background: #fff; border: 1px solid rgba(13, 11, 22, 0.1); }

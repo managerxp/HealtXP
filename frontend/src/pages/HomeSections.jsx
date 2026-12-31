@@ -1,5 +1,5 @@
 // The home page below the opening picture. Every screen shown is a real one, from a test hospital with made-up patients.
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import checkin from "../assets/screens/checkin.webp";
 import vitals from "../assets/screens/vitals.webp";
@@ -31,21 +31,15 @@ const VISIT = [
 ];
 
 export function Journey() {
-  const [at, setAt] = useState(0), list = useRef(null);
-  useEffect(() => { // the step in the middle of the screen decides the picture
-    const eye = new IntersectionObserver((seen) => seen.forEach((e) => { if (e.isIntersecting) setAt(Number(e.target.dataset.step)); }), { rootMargin: "-45% 0px -45% 0px" });
-    [...list.current.children].forEach((li) => eye.observe(li));
-    return () => eye.disconnect();
-  }, []);
+  const [at, setAt] = useState(0);
   return (
     <section id="how-it-works" className="hs-journey hxp-lp-wrap" aria-labelledby="journey-title">
       <h2 id="journey-title">Follow one patient through the hospital</h2>
       <div className="hs-track">
-        <ol ref={list}>
+        <ol>
           {VISIT.map(([desk, text, src, alt], i) => (
-            <li key={desk} data-step={i} className={i === at ? "is-on" : undefined}>
-              <h3>{desk}</h3>
-              <p>{text}</p>
+            <li key={desk}>
+              <button type="button" aria-pressed={i === at} onClick={() => setAt(i)}><b>{desk}</b><span>{text}</span></button>
               <img src={src} width="1100" height="825" alt={alt} loading="lazy" />
             </li>
           ))}
@@ -109,8 +103,10 @@ export function OnThePhone() {
           <h2 id="phone-title">Patients book and read reports on their phone</h2>
           <p>They sign in with a code on WhatsApp, with no password to remember. They pick a doctor and a time, and open their reports, prescriptions and bills later.</p>
         </div>
+        <div className="hs-phones">
         <img src={phoneBook} width="780" height="1400" alt="Booking page on a phone, with doctors, fees and open times" loading="lazy" />
         <img src={phoneHome} width="780" height="1400" alt="A patient's own page on a phone" loading="lazy" />
+        </div>
       </div>
     </section>
   );
