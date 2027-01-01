@@ -63,7 +63,7 @@ test("the new patient can be found in the patient list", async () => {
   await page.getByText(first).first().waitFor({ timeout: 15000 });
 });
 
-for (const [name, path] of [["home", "/dashboard"], ["new patient", "/add-patient/basic"], ["check-in", "/opd-checkin"], ["billing", "/billing"], ["pharmacy", "/pharmacy/dispense"], ["WhatsApp inbox", "/whatsapp-inbox"]]) {
+for (const [name, path] of [["home", "/dashboard"], ["new patient", "/add-patient/basic"], ["check-in", "/opd-checkin"], ["billing", "/billing"], ["pharmacy", "/pharmacy/dispense"]]) {
   test(`phone screen (390 wide): ${name} fits without sideways scrolling`, async () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`${APP}${path}`);

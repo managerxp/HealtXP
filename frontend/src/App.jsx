@@ -428,7 +428,6 @@ const PublicClinic = lazy(() => import("./pages/PublicClinic.jsx"));
 const PrivacyNotice = lazy(() => import("./pages/PrivacyNotice.jsx"));
 const PrivacyAdmin = lazy(() => import("./pages/PrivacyAdmin.jsx"));
 const Autopilot = lazy(() => import("./pages/Autopilot.jsx"));
-const WhatsAppInbox = lazy(() => import("./pages/WhatsAppInbox.jsx"));
 const BranchOverview = lazy(() => import("./pages/BranchOverview.jsx"));
 const PracticeAddress = lazy(() => import("./pages/PracticeAddress.jsx"));
 const PatientPortalLink = lazy(() => import("./pages/PatientPortalLink.jsx"));
@@ -540,7 +539,8 @@ function App() {
             <Route path="/security" element={<ProtectedRoute><Layout><Security /></Layout></ProtectedRoute>} />
             <Route path="/privacy-requests" element={<ProtectedRoute><Layout><PrivacyAdmin /></Layout></ProtectedRoute>} />
             <Route path="/autopilot" element={<ProtectedRoute><Layout><Autopilot /></Layout></ProtectedRoute>} />
-            <Route path="/whatsapp-inbox" element={<ProtectedRoute><Layout><WhatsAppInbox /></Layout></ProtectedRoute>} />
+            {/* the WhatsApp chat is off until a WhatsApp tech partner is in place; pages/WhatsAppInbox.jsx and its server routes are kept for then */}
+            <Route path="/whatsapp-inbox" element={<Navigate to="/dashboard" replace />} />
             <Route path="/branch-overview" element={<ProtectedRoute><Layout><BranchOverview /></Layout></ProtectedRoute>} />
             <Route path="/queue" element={<QueueStatus />} />
             <Route path="/waiting-room" element={<WaitingRoomDisplay />} />

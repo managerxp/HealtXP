@@ -41,13 +41,11 @@ import {
   Wrench,
   ShieldCheck,
   X,
-  MessageCircle,
 } from "lucide-react";
 import WorkspaceAccountMenu from "./WorkspaceAccountMenu";
 import TopMenu, { withShortcuts } from "./TopMenu";
 import { useMediaQuery } from "@chakra-ui/react";
 import { useAuth } from "../../../context/AuthContext";
-import { api } from "../../../utils/api";
 import healthxpLogo from "../../../assets/logo/healthxp-mark-light.svg";
 
 const API_BASE =
@@ -165,13 +163,6 @@ export default function WorkspaceNavigation({ modules, home }) {
 
   const opened = modules.find((module) => module.label === openModule);
 
-  // unread WhatsApp chats, checked whenever the page changes
-  const [unreadChats, setUnreadChats] = useState(0);
-  useEffect(() => {
-    if (isSuperAdmin || !user?.hospital_id) return;
-    api.get("/whatsapp-inbox/unread").then((r) => setUnreadChats(r.data.unread)).catch(() => {});
-  }, [isSuperAdmin, user?.hospital_id, pathname]);
-
   useEffect(() => {
     setOpenModule(null);
     setSearchTerm("");
@@ -237,7 +228,7 @@ export default function WorkspaceNavigation({ modules, home }) {
         (effectiveSub && typeof daysRemaining === "number" && daysRemaining <= 7)
     );
 
-  const adminNotifications = useMemo(() => {
+  const notifications = useMemo(() => {
     if (!isHospitalAdmin) return [];
     const items = [];
     if (user?.hospital_id && !user.hospital_address)
@@ -284,10 +275,6 @@ export default function WorkspaceNavigation({ modules, home }) {
     return items;
   }, [isHospitalAdmin, effectiveSub, daysRemaining, isExpiringSoon, subState, user?.hospital_id, user?.hospital_address]);
 
-  // unread WhatsApp messages are news for every hospital user, not only the admin
-  const notifications = unreadChats > 0
-    ? [{ id: "whatsapp", tone: "warning", title: `${unreadChats} unread WhatsApp message${unreadChats === 1 ? "" : "s"}`, detail: "Patients are waiting for a reply.", actionLabel: "Open inbox", actionPath: "/whatsapp-inbox" }, ...adminNotifications]
-    : adminNotifications;
   const urgentAlertCount = notifications.filter((n) => n.tone === "warning").length;
 
   const allPages = useMemo(
@@ -419,12 +406,6 @@ export default function WorkspaceNavigation({ modules, home }) {
         <div className="ws-topbar-actions">
           <button type="button" className="ws-bell-btn vg-hide-compact" onClick={toggleMenuStyle} title={menuTop ? "Switch to the side menu" : "Switch to the top menu"} aria-label={menuTop ? "Switch to the side menu" : "Switch to the top menu"}>{menuTop ? <PanelLeftOpen size={18} strokeWidth={1.9} /> : <PanelTop size={18} strokeWidth={1.9} />}</button>
           <ThemeToggle className="ws-bell-btn" />
-          {!isSuperAdmin && user?.hospital_id && (
-            <Link className="ws-bell-btn" to="/whatsapp-inbox" title="WhatsApp inbox" aria-label={`WhatsApp inbox${unreadChats ? `, ${unreadChats} unread` : ""}`}>
-              <MessageCircle size={18} strokeWidth={1.9} />
-              {unreadChats > 0 && <span className="ws-bell-badge">{unreadChats}</span>}
-            </Link>
-          )}
           <div className="ws-bell-wrap" ref={notifContainerRef}>
             <button
               type="button"
@@ -514,13 +495,6 @@ export default function WorkspaceNavigation({ modules, home }) {
         </Link>
 
         <nav className="ws-rail-items" aria-label="Modules">
-          {!isSuperAdmin && user?.hospital_id && (
-            <Link className="ws-rail-item" to="/whatsapp-inbox" title="WhatsApp inbox" aria-label={`WhatsApp inbox${unreadChats ? `, ${unreadChats} unread` : ""}`}>
-              <MessageCircle size={18} strokeWidth={1.8} />
-              {unreadChats > 0 && <span style={{ marginLeft: 4, background: "#0F766E", color: "#fff", borderRadius: 10, padding: "0 6px", fontSize: 11, fontWeight: 700 }}>{unreadChats}</span>}
-              <span className="ws-rail-tooltip">WhatsApp inbox</span>
-            </Link>
-          )}
           {modules.map((module) => {
             const Icon = moduleIcons[module.label] || BriefcaseBusiness;
             const selected = module === activeModule;

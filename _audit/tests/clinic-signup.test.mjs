@@ -66,7 +66,7 @@ test("a clinic sees the short menu, the 9-step home and no Clinic/Hospital switc
   const m = await modules();
   for (const keep of ["Patients", "Patient Registration", "OPD", "Billing", "Pharmacy", "Lab"]) assert.ok(m.includes(keep), `${keep} missing`);
   for (const gone of ["IPD", "HR", "Finance & Accounting", "Inventory", "Hospital"]) assert.ok(!m.includes(gone), `${gone} still shown`);
-  assert.ok(await page.getByRole("link", { name: /WhatsApp inbox/ }).count());
+  assert.equal(await page.getByRole("link", { name: /WhatsApp inbox/ }).count(), 0); // off until a tech partner is in place
 });
 
 for (const [title, path] of [
