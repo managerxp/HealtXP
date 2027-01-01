@@ -26,15 +26,20 @@ export function labels(host, camera, list) {
       for (const side of [-1, 1]) {
         let low = 6;
         for (const t of sides[side].sort((a, b) => a.y - b.y)) {
-          const top = Math.min(h - 30, Math.max(low, t.y - 12)), wide = t.tag.el.offsetWidth, left = side < 0 ? 8 : w - 8 - wide, edge = side < 0 ? left + wide : left;
+          t.tag.el.hidden = false;
+          if (t.tag.at !== w) { t.tag.at = w; t.tag.wide = t.tag.el.offsetWidth; } // measuring is slow, so only when the picture changes size
+          const top = Math.min(h - 30, Math.max(low, t.y - 12)), wide = t.tag.wide, left = side < 0 ? 8 : w - 8 - wide, edge = side < 0 ? left + wide : left;
           low = top + 27;
-          t.tag.el.className = t.hot ? "lb-hot" : ""; t.tag.el.style.transform = `translate(${left}px, ${top}px)`; t.tag.el.hidden = false;
+          const key = `${left} ${top} ${t.x.toFixed(1)} ${t.y.toFixed(1)} ${!!t.hot}`;
+          if (t.tag.key === key) continue; // it has not moved
+          t.tag.key = key;
+          t.tag.el.className = t.hot ? "lb-hot" : ""; t.tag.el.style.transform = `translate(${left}px, ${top}px)`;
           t.tag.line.setAttribute("points", `${edge},${top + 12} ${edge - side * 10},${top + 12} ${t.x},${t.y}`);
           t.tag.line.style.display = ""; t.tag.line.setAttribute("class", t.hot ? "lb-hot" : "");
           t.tag.dot.setAttribute("cx", t.x); t.tag.dot.setAttribute("cy", t.y); t.tag.dot.style.display = ""; t.tag.dot.setAttribute("class", t.hot ? "lb-hot" : "");
         }
       }
-      for (const [text, tag] of tags) if (!used.has(text)) { tag.el.hidden = true; tag.line.style.display = "none"; tag.dot.style.display = "none"; }
+      for (const [text, tag] of tags) if (!used.has(text)) { tag.key = ""; tag.el.hidden = true; tag.line.style.display = "none"; tag.dot.style.display = "none"; }
     },
     remove() { layer.remove(); },
   };

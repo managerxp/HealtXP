@@ -44,7 +44,6 @@ def mat(h, rough=0.45, alpha=1.0, emit=0.0):
 # picture: (model file, {part: colour or (colour, how solid)}, turn in degrees). Parts not named are left out.
 CARDS = {
     "dental": ("mouth.glb", {**{f"t{q}{n}": None for q in (1, 2, 3, 4) for n in range(1, 9)}, "gumUpper": None, "gumLower": None, "tongue": None}, 28),
-    "eye": ("eye.glb", {"sclera": "eef0f4", "choroid": "b8505a", "retina": "f0a36b", "ciliary": "8c5a4a", "iris": "3f8f86", "lens": ("bfe6ff", 0.7), "cornea": ("bfe6ff", 0.3)}, 0),
     "gynaecology": ("womb.glb", {"womb": "e2757f", "tubes": "f0a0a8", "ovaries": "f2cf9a"}, 0),
     "pregnancy": ("baby.glb", {"w34": "eeb193"}, 0),
     "heart": ("heart.glb", {k: None for k in ("outside", "aorta", "lungArtery", "lungVeins", "bodyVeins", "coronary", "cardiacVeins")}, 0),

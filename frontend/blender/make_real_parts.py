@@ -1,4 +1,4 @@
-# The eye (cut in half), the placenta and the womb from the HuBMAP Human Reference Atlas (CC BY 4.0, credit HuBMAP).
+# The placenta and the womb from the HuBMAP Human Reference Atlas (CC BY 4.0, credit HuBMAP).
 # blender --background --python blender/make_real_parts.py -- <downloaded folder> <models folder>
 import bpy, bmesh, os, sys
 from mathutils import Vector
@@ -60,21 +60,6 @@ def export(name):
     bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, name), export_materials="NONE", export_texcoords=False)
     print("WROTE", name, os.path.getsize(os.path.join(OUT, name)))
 
-
-# ---- the eye: front to the left, up stays up, radius 3
-eye = load("eye-female-left")
-get = lambda *keys: [eye[f"VH_F_{k}"] for k in keys]
-pts = points(get("sclera_L"))
-mid, size = centre(pts), 6 / (max(p.z for p in pts) - min(p.z for p in pts))
-turn = lambda p: Vector(((p.y - mid.y) * size, -(p.x - mid.x) * size, (p.z - mid.z) * size))
-part("sclera", get("sclera_L", "corneo_scleral_junction_L"), 14000, turn, cut=True)
-part("choroid", get("optic_choroid_L"), 9000, turn, cut=True)
-part("retina", get("retina_L", "ora_serrata_of_retina_L"), 14000, turn, cut=True)
-part("cornea", get("cornea_L"), 5000, turn, cut=True)
-part("iris", get("iris_L"), 6000, turn, cut=True)
-part("ciliary", get("ciliary_body_L", "ciliary_processes_L", "suspensory_ligament_of_lens_L"), 16000, turn, cut=True)
-part("lens", get("lens_L"), 3000, turn)
-export("eye.glb")
 
 # ---- the placenta: its wall side facing right (+x), 2.6 across, centred
 p = load("placenta-full-term-female")

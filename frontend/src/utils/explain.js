@@ -1,11 +1,13 @@
 // Words and choices behind the 3D pictures. General facts for explaining, not advice.
 export const EYE = {
-  normal: ["Healthy eye", "Light comes through the clear front and the lens, and is focused on the retina at the back. The optic nerve carries the picture to the brain."],
+  normal: ["Healthy eye", "Six small muscles turn the eye. Light goes in through the clear window at the front (the cornea) and the dark hole in the middle (the pupil)."],
+  inside: ["How we see", "The cornea and the lens bend the light so that it meets on the retina, the thin layer at the back. The optic nerve carries the picture to the brain."],
   cataract: ["Cataract", "The clear lens has become cloudy. Light scatters inside it, so sight is hazy or dim and lights glare."],
-  iol: ["After cataract surgery", "The cloudy lens is taken out and a small clear artificial lens is put in its place. Light can focus again."],
-  glaucoma: ["Glaucoma", "The optic nerve is being damaged, often with raised pressure inside the eye. Side vision is lost first. Lost sight does not come back, so treatment is to protect what is left."],
-  retinopathy: ["Diabetic eye disease", "High blood sugar harms the small blood vessels of the retina. They can leak or bleed. Controlled sugar and regular eye checks matter."],
-  detachment: ["Retinal detachment", "The retina has come away from the back of the eye. It needs urgent treatment."],
+  iol: ["After cataract surgery", "The cloudy lens has been taken out and a small clear lens put in its place, inside the thin bag that held the old one. Light can focus again."],
+  glaucoma: ["Glaucoma", "The optic nerve is being damaged, often with raised pressure inside the eye. Its centre hollows out as nerve fibres are lost. Side vision usually goes first. Lost sight does not come back, so treatment is to protect what is left."],
+  retinopathy: ["Diabetic eye disease", "High blood sugar harms the small blood vessels of the retina. They can leak or bleed, often before sight changes. Controlled sugar and regular eye checks matter."],
+  macula: ["Macular degeneration", "The centre of the retina, used for reading and faces, is wearing out with age. Yellow spots collect there, and a patch can be lost. Straight lines that start to look bent need an eye check soon."],
+  detachment: ["Retinal detachment", "The retina has torn and come away from the back of the eye. New floaters, flashes of light or a dark curtain are warning signs. It needs urgent treatment."],
 };
 
 // the picture to open first, from the newest slit lamp record

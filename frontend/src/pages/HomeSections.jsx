@@ -123,7 +123,7 @@ const PRACTICES = [
   ["Brain", "Every fold, the areas and the inside. Show a stroke, a seizure, Parkinson's disease or memory loss.", brainPic, "A brain seen from the side, with its arteries"],
   ["Knee", "Bend it, then look inside. Show a worn joint, a torn meniscus, a torn ligament or a knee replacement.", kneePic, "A knee seen from the front and side, with its bones, cartilage and tendons"],
   ["Spine", "Show a slipped disc pressing a nerve, worn discs, a collapsed bone or a sideways curve.", spinePic, "A whole spine seen from the side, with the neck, chest and lower back in different colours"],
-  ["Eye", "Cataract, glaucoma and more, on an eye cut in half.", eyePic, "An eye cut in half"],
+  ["Eye", "See how light reaches the retina, and what cataract, glaucoma and diabetes change.", eyePic, "An eye cut in half: light passes through the lens and meets on the retina, with the optic nerve behind it"],
   ["Pregnancy", "The baby in the womb, week by week.", babyPic, "A baby before birth"],
   ["Fertility and IVF", "Each stage, from growing the eggs to the pregnancy test.", ivfPic, "A womb with its tubes and ovaries"],
   ["Diabetes and general", "The parts of the body linked to a patient's results.", bodyPic, "A see-through body showing the organs"],

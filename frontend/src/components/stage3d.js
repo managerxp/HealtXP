@@ -17,8 +17,9 @@ export const glass = (colour = "#7fd6e8") => new THREE.ShaderMaterial({
   fragmentShader: "uniform vec3 colour; varying vec3 n, e; void main(){ float edge = pow(1.0 - abs(dot(normalize(n), normalize(e))), 2.2); gl_FragColor = vec4(colour, 0.04 + edge * 0.55); }",
 });
 
+// prepare: get every surface ready in the background before the first picture, so the page does not freeze meanwhile.
 // build(world, camera, controls, host) returns { frame(seconds), set(value) }. set is called again whenever value changes.
-export function useStage(build, value, { distance = 14, turn = 0.8 } = {}) {
+export function useStage(build, value, { distance = 14, turn = 0.8, prepare = false } = {}) {
   const host = useRef(null), scene = useRef(null), now = useRef(value), [failed, setFailed] = useState(false);
   now.current = value;
   useEffect(() => {
@@ -40,9 +41,11 @@ export function useStage(build, value, { distance = 14, turn = 0.8 } = {}) {
     scene.current.set(now.current);
     const size = new ResizeObserver(() => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; renderer.setSize(w, h); camera.aspect = w / h; camera.zoom = Math.min(1, w / h / 1.2); camera.updateProjectionMatrix(); });
     size.observe(el);
-    renderer.setAnimationLoop((ms) => { controls.update(); scene.current?.frame(ms / 1000); renderer.render(world, camera); });
+    let over = false;
+    const go = () => { if (!over) renderer.setAnimationLoop((ms) => { controls.update(); scene.current?.frame(ms / 1000); renderer.render(world, camera); }); };
+    if (prepare) renderer.compileAsync(world, camera).then(go, go); else go();
     return () => {
-      renderer.setAnimationLoop(null); size.disconnect(); controls.dispose(); scene.current?.stop?.(); scene.current = null;
+      over = true; renderer.setAnimationLoop(null); size.disconnect(); controls.dispose(); scene.current?.stop?.(); scene.current = null;
       world.traverse((o) => { gsap.killTweensOf([o.position, o.scale, o.rotation, o.material]); o.geometry?.dispose(); o.material?.dispose(); });
       room.dispose(); env.dispose(); pmrem.dispose(); renderer.dispose(); renderer.domElement.remove();
     };
