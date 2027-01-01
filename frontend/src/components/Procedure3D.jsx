@@ -163,6 +163,7 @@ function build(world, kind, parts) {
       file.add(turned([[0, -3.3], [0.022, -2.9], [0.05, 0], [0.05, 0.5], [0, 0.5]], steel, 12));
       for (let i = 0; i < 26; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.03 + i * 0.0012, 0.011, 6, 16), metal); r.rotation.x = Math.PI / 2 + 0.25; r.position.y = -3.15 + i * 0.1; file.add(r); }
       file.add(turned([[0, 0.45], [0.16, 0.55], [0.11, 0.75], [0.17, 0.95], [0.1, 1.15], [0, 1.2]], std({ color: s < 0 ? "#f2c230" : "#d9493f", roughness: 0.35, clearcoat: 1 }), 24));
+      file.rotation.order = "ZYX"; // spins about its own length, so it stays in the canal
       file.rotation.z = s < 0 ? 0.1 : 0.153; // along the real canal on each side
       world.add(file);
       return { file, s };

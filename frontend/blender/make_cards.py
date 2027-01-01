@@ -43,7 +43,6 @@ def mat(h, rough=0.45, alpha=1.0, emit=0.0):
 
 # picture: (model file, {part: colour or (colour, how solid)}, turn in degrees). Parts not named are left out.
 CARDS = {
-    "dental": ("mouth.glb", {**{f"t{q}{n}": None for q in (1, 2, 3, 4) for n in range(1, 9)}, "gumUpper": None, "gumLower": None, "tongue": None}, 28),
     "heart": ("heart.glb", {k: None for k in ("outside", "aorta", "lungArtery", "lungVeins", "bodyVeins", "coronary", "cardiacVeins")}, 0),
     "brain": ("brain.glb", {k: None for k in ("halfL", "halfR", "arteriesL", "arteriesR")}, 62),
 }
@@ -65,23 +64,7 @@ for name, (file, parts, turn) in CARDS.items():
         spec = parts[key]
         colour, alpha = spec if isinstance(spec, tuple) else (spec, 1.0)
         ob.data.materials.clear()
-        ob.data.materials.append(mat(colour, alpha=alpha) if colour else painted(0.22 if key[0] == "t" and key[1].isdigit() else 0.42))
-        if name == "dental" and key[1].isdigit():  # the gum's flat base ends here: no root may show past it
-            base = scene.objects["gumUpper" if key[1] in "12" else "gumLower"]
-            edge = [(base.matrix_world @ v.co).z for v in base.data.vertices]
-            ends = min(edge) + 0.05, max(edge) - 0.05
-            if key[1] in "34" and "opened" in base:
-                ends = base["opened"]
-            for v in ob.data.vertices:
-                w = ob.matrix_world @ v.co
-                w.z = min(w.z, ends[1]) if key[1] in "12" else max(w.z, ends[0])
-                v.co = ob.matrix_world.inverted() @ w
-        if name == "dental" and key == "gumLower":
-            low_edge = [(ob.matrix_world @ v.co).z for v in ob.data.vertices]
-            ob["opened"] = (min(low_edge) + 0.05, max(low_edge))
-        if name == "dental" and key in ("gumLower", "tongue") + tuple(f"t{q}{n}" for q in (3, 4) for n in range(1, 9)):  # opened at the jaw's hinge
-            hinge = Matrix.Translation((0, 6.9, 5.5))
-            ob.matrix_world = hinge @ Matrix.Rotation(0.2, 4, "X") @ hinge.inverted() @ ob.matrix_world
+        ob.data.materials.append(mat(colour, alpha=alpha) if colour else painted(0.42))
         for p in ob.data.polygons:
             p.use_smooth = True
         shown.append(ob)
@@ -96,7 +79,7 @@ for name, (file, parts, turn) in CARDS.items():
     world.use_nodes = True
     bg = world.node_tree.nodes["Background"]
     bg.inputs["Color"].default_value = (*linear((0.043, 0.063, 0.125)), 1)
-    for loc, energy, colour in (((-1.2, -1.6, 1.3), 50 if name == "dental" else 38, (1.0, 0.93, 0.86)), ((1.6, -0.9, 0.2), 14, (0.7, 0.8, 1.0)), ((0.6, 1.4, 1.2), 14 if name == "dental" else 45, (0.55, 0.6, 1.0))):
+    for loc, energy, colour in (((-1.2, -1.6, 1.3), 38, (1.0, 0.93, 0.86)), ((1.6, -0.9, 0.2), 14, (0.7, 0.8, 1.0)), ((0.6, 1.4, 1.2), 45, (0.55, 0.6, 1.0))):
         light = bpy.data.lights.new("l", "AREA")
         light.energy, light.color, light.size = energy * reach * reach, colour, reach
         ob = bpy.data.objects.new("l", light)
@@ -107,8 +90,8 @@ for name, (file, parts, turn) in CARDS.items():
     co = bpy.data.objects.new("c", cam)
     scene.collection.objects.link(co)
     scene.camera = co
-    cam.type, cam.ortho_scale = "ORTHO", reach * (1.4 if name == "dental" else 1.18)
-    way = Vector((math.sin(math.radians(turn)), -math.cos(math.radians(turn)), 0.03 if name == "dental" else 0.12)).normalized()
+    cam.type, cam.ortho_scale = "ORTHO", reach * 1.18
+    way = Vector((math.sin(math.radians(turn)), -math.cos(math.radians(turn)), 0.12)).normalized()
     co.location = mid + way * reach * 4
     co.rotation_euler = (-way).to_track_quat("-Z", "Y").to_euler()
     scene.render.engine = "CYCLES"

@@ -118,7 +118,7 @@ export function OnThePhone() {
 
 // the ones with a picture have a 3D view in the app, and the picture is of that same model
 const PRACTICES = [
-  ["Dental", "Teeth, gums, roots and jaw. Tap a tooth to record what it needs, then show each treatment step by step.", dentalPic, "Upper and lower teeth in their gums"],
+  ["Dental", "Show decay, an infected root, gum disease or a crack, then each treatment step by step. Tap a tooth to record what it needs.", dentalPic, "Upper and lower teeth in their gums"],
   ["Heart", "A beating heart, whole or opened. Show a narrowed artery, a heart attack, a stent or an uneven beat.", heartPic, "A heart with its arteries"],
   ["Brain", "Every fold, the areas and the inside. Show a stroke, a seizure, Parkinson's disease or memory loss.", brainPic, "A brain seen from the side, with its arteries"],
   ["Knee", "Bend it, then look inside. Show a worn joint, a torn meniscus, a torn ligament or a knee replacement.", kneePic, "A knee seen from the front and side, with its bones, cartilage and tendons"],

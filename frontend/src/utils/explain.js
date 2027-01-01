@@ -114,6 +114,16 @@ export const BRAIN = {
   dementia: ["Memory loss (Alzheimer's)", "In Alzheimer's disease, brain cells are slowly lost and the brain shrinks. Memory is often affected first. Some other causes of memory loss can be treated, so tests are needed."],
 };
 
+export const TOOTH = {
+  normal: ["Healthy tooth", "Hard enamel covers the part you see. Below it is dentine, and in the middle are the nerve and blood vessels. The root sits firmly in the jaw bone, with the gum sealed around the neck."],
+  early: ["Early decay", "Acid made by bacteria from sugar has started a hole in the enamel. It usually does not hurt yet. At this stage a small filling is often enough, and very early spots can sometimes be stopped with fluoride and good cleaning."],
+  deep: ["Deep decay", "The decay has gone through the enamel and dentine and reached the nerve. Hot, cold or sweet things can hurt, and the pain may come by itself. The tooth often needs a root canal."],
+  infected: ["Infected root", "The nerve has died and infection has spread out of the root tip. Pus collects in the bone (an abscess). It needs treatment soon. Swelling of the face, fever, or trouble swallowing or breathing is an emergency."],
+  gums: ["Gum disease", "Hard tartar collects at the gum line. The gum becomes red and swollen and bleeds easily, then comes away from the tooth. The bone that holds the tooth slowly wears away, and in time the tooth can loosen. Cleaning and good daily care can stop it getting worse."],
+  worn: ["Sensitive tooth", "The gum has drawn back and the root is bare. The root has no enamel, so cold and sweet things are felt by the nerve. Common causes are brushing too hard and gum disease."],
+  crack: ["Cracked tooth", "A crack runs down from the biting side. It often hurts when biting, or when letting go of the bite. A crown may hold the tooth together. If the crack goes deep into the root, the tooth may not be saved."],
+};
+
 export const KNEE = {
   normal: ["Healthy knee", "The knee joins the thigh bone to the shin bone, with the kneecap in front. Smooth cartilage covers the ends of the bones so they glide as the knee bends."],
   inside: ["Inside the knee", "Two cross ligaments in the middle and two at the sides hold the bones together. Between the bones sit two soft cushions, each called a meniscus, which spread the weight."],

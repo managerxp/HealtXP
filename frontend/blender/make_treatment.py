@@ -1,7 +1,8 @@
 # The cut-open piece of lower jaw that explains a treatment: a real first molar with its neighbours, gum and bone.
 # Teeth from BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0. The atlas has only the outside of each tooth,
 # so the enamel, nerve and canals inside, and the gum and bone around, are ours, built to usual textbook sizes.
-# blender -b --python blender/make_treatment.py -- <folder with FJ1254.obj FJ1256.obj FJ1257.obj> <out.glb>
+# blender -b --python blender/make_treatment.py -- <folder with FJ1254.obj FJ1256.obj FJ1257.obj> <treatment.glb or problems.glb>
+# A file named problems.glb gets what can go wrong with a tooth and its gum instead of the treatments.
 # Everything is worked out as distance fields on one grid, in millimetres: x to the back of the mouth, y up, z to the cheek.
 import bpy, math, os, sys
 import numpy as np
@@ -95,9 +96,11 @@ def mid(y, left):  # the middle of one root at this height
 
 tip = float(place[36][0][:, 1].min())
 nerve = blend(blend(rod((-1.6, 1.0, 0), (1.6, 1.0, 0), 1.0, 1.0), rod((-1.9, 1.2, 0), (-2.5, 3.4, 0), 0.75, 0.15), 1.1), rod((1.9, 1.2, 0), (2.4, 3.2, 0), 0.75, 0.15), 1.1)
+canals = []
 for left in (True, False):
     ys = np.arange(-5.0, tip + 0.5, -1.0)
     path = [((-2.1 if left else 2.1), 0.8, 0)] + [(m, y, 0) for y in ys if (m := mid(y, left)) is not None]
+    canals.append(path)
     for i, (a, b) in enumerate(zip(path, path[1:])):
         r = lambda j: 0.5 - 0.3 * j / len(path)
         nerve = blend(nerve, rod(a, b, r(i) + (0.3 if i == 0 else 0), r(i + 1)), 0.5)
@@ -120,15 +123,17 @@ cut = Z - 9 * soft(np.abs(X), 6.0, 11.5)  # a window over the middle tooth that 
 t = ramp(np.abs(X), 6.0, 11.5)
 cut /= np.sqrt(1 + (9 * 6 * t * (1 - t) / 5.5) ** 2)  # back to true millimetres on the slopes
 ends = both(both(LOW[0] + 0.5 - X, X - HIGH[0] + 0.5), -19.1 - Y)
-def jaw(teeth, gap):
+def jaw(teeth, gap, lost=0, down=0, sore=0):  # lost: bone worn away; down: gum drawn back; sore: gum swollen and loose
     peak = np.exp(-((X - join1) / 1.5) ** 2) + np.exp(-((X - join2) / 1.5) ** 2) + np.exp(-((X + 12.9) / 1.4) ** 2) + np.exp(-((X - 16.4) / 1.4) ** 2)
     if gap:
         peak *= 1 - 0.55 * (np.abs(X) < 7)
     broad = 5.0 + 2.3 * soft(-Y, 2, 10)
-    bone = both(np.abs(Z) - broad, Y + 2.2 - 0.9 * peak)
+    bone = both(np.abs(Z) - broad, Y + 2.2 - 0.9 * peak * (1 - 0.14 * lost) + lost * (1 + 0.16 * np.sin(X * 0.9 + 1) + 0.12 * np.sin(Z * 1.3)))
     bone = blur(bone, 0.6)
-    flesh = blend(bone - 1.3, both(teeth - (0.55 + 1.3 * ramp(-Y, -1.5, 2.5)), -4 - Y), 1.2)
-    flesh = both(flesh, Y - (0.35 + 2.1 * peak - 0.35 * gap * (np.abs(X) < 4)))
+    flesh = blend(bone - 1.3, both(teeth - (0.55 + 1.3 * ramp(-Y, -1.5, 2.5) + 0.35 * sore * ramp(-Y, -2.5, -0.5)), -4 - lost - Y), 1.2)
+    flesh = both(flesh, Y - (0.35 + 2.1 * peak - 0.35 * gap * (np.abs(X) < 4) - down))
+    if sore:  # it no longer holds the tooth: a pocket runs down beside the root
+        flesh = both(flesh, 0.55 * ramp(Y, -5.5, -3.5) - molar)
     return bone, both(both(blur(flesh, 0.22), -teeth + 0.02), -bone + 0.02)
 
 
@@ -226,61 +231,134 @@ def part(name, field, colour, faces=9000, at=(0, 0, 0)):
     assert len(me.polygons) > 50, name
 
 
-part("neighbours", beside, toothSkin, 18000)
-part("gum", gumAll, gumSkin, 16000)
-part("bone", boneReal, boneSkin, 34000)
-part("dentine", both(dentine, Z), dentineSkin, 9000)
-part("nerve", both(nerve + 0.03, Z), plain("#c2454d"), 5000)
-part("enamelFilling", both(both(shell, -decay), Z), enamelSkin, 9000)
-part("dentineFilling", both(both(dentine, -decay), Z), dentineSkin, 9000)
-part("decay", both(both(molar - 0.03, decay - 0.04), Z - 0.04), plain("#3a2114"), 2500)
-part("enamelOpen", both(both(shell, -opening), Z), enamelSkin, 9000)
-part("dentineOpen", both(both(dentine, -opening), Z), dentineSkin, 9000)
-part("plug", both(both(both(molar - 0.01, opening - 0.03), -nerve), Z - 0.02), plugSkin, 7000)
-part("enamelBroken", both(both(shell, -broken), Z), lambda v: enamelSkin(v, broken), 9000)
-part("dentineBroken", both(both(dentine, -broken), Z), lambda v: dentineSkin(v, broken), 9000)
-part("molarBroken", both(molar, -rotten), lambda v: toothSkin(v, rotten), 12000)
-part("cap", both(both(molar - 0.3, -inner + 0.02), 0.1 - Y), lambda v: toothSkin(np.stack([v[:, 0], np.maximum(v[:, 1], 3.2), v[:, 2]], 1)), 10000)
-part("socketFill", both(both(both(spongy(boneGap, beside), molar - 0.34), cut + 0.02), ends), lambda v: mix(linear("#f0dcc0")[None], linear("#9a4a38"), (-sample(cut, v) - 0.2) / 1.0), 9000)
-part("gumHeal", both(both(both(gumGapAll, molar - 0.6), np.abs(X) - 7), -3 - Y), gumSkin, 8000, (0, -2.6, 0))
-part("gumSide", both(gumGapAll, -flapArea), gumSkin, 15000)
-HINGE = (0, -3.9, -7.0)  # the gum folds back towards the tongue
-part("flap", both(gumGapAll, flapArea), gumSkin, 8000, HINGE)
-part("flapRound", both(both(gumGapAll, flapArea), 1.75 - np.hypot(X, Z)), gumSkin, 8000)
-part("ridge", both(ridge, -hole), lambda v: boneSkin(v, beside), 34000)
-part("ridgePlug", both(both(ridge, hole - 0.02), Z - 0.01), lambda v: boneSkin(v, beside), 6000)
+def treatments():
+    global HINGE
+    part("neighbours", beside, toothSkin, 18000)
+    part("gum", gumAll, gumSkin, 16000)
+    part("bone", boneReal, boneSkin, 34000)
+    part("dentine", both(dentine, Z), dentineSkin, 9000)
+    part("nerve", both(nerve + 0.03, Z), plain("#c2454d"), 5000)
+    part("enamelFilling", both(both(shell, -decay), Z), enamelSkin, 9000)
+    part("dentineFilling", both(both(dentine, -decay), Z), dentineSkin, 9000)
+    part("decay", both(both(molar - 0.03, decay - 0.04), Z - 0.04), plain("#3a2114"), 2500)
+    part("enamelOpen", both(both(shell, -opening), Z), enamelSkin, 9000)
+    part("dentineOpen", both(both(dentine, -opening), Z), dentineSkin, 9000)
+    part("plug", both(both(both(molar - 0.01, opening - 0.03), -nerve), Z - 0.02), plugSkin, 7000)
+    part("enamelBroken", both(both(shell, -broken), Z), lambda v: enamelSkin(v, broken), 9000)
+    part("dentineBroken", both(both(dentine, -broken), Z), lambda v: dentineSkin(v, broken), 9000)
+    part("molarBroken", both(molar, -rotten), lambda v: toothSkin(v, rotten), 12000)
+    part("cap", both(both(molar - 0.3, -inner + 0.02), 0.1 - Y), lambda v: toothSkin(np.stack([v[:, 0], np.maximum(v[:, 1], 3.2), v[:, 2]], 1)), 10000)
+    part("socketFill", both(both(both(spongy(boneGap, beside), molar - 0.34), cut + 0.02), ends), lambda v: mix(linear("#f0dcc0")[None], linear("#9a4a38"), (-sample(cut, v) - 0.2) / 1.0), 9000)
+    part("gumHeal", both(both(both(gumGapAll, molar - 0.6), np.abs(X) - 7), -3 - Y), gumSkin, 8000, (0, -2.6, 0))
+    part("gumSide", both(gumGapAll, -flapArea), gumSkin, 15000)
+    HINGE = (0, -3.9, -7.0)  # the gum folds back towards the tongue
+    part("flap", both(gumGapAll, flapArea), gumSkin, 8000, HINGE)
+    part("flapRound", both(both(gumGapAll, flapArea), 1.75 - np.hypot(X, Z)), gumSkin, 8000)
+    part("ridge", both(ridge, -hole), lambda v: boneSkin(v, beside), 34000)
+    part("ridgePlug", both(both(ridge, hole - 0.02), Z - 0.01), lambda v: boneSkin(v, beside), 6000)
 
 
-def implant():  # a tapered screw with a true helical thread
-    around, high, v, f = 64, 200, [], []
-    for i in range(high + 1):
-        y = -2.38 + 2.38 * i / high
-        taper = 0.74 + 0.26 * min(1, (y + 2.38) / 1.4)
-        for j in range(around):
-            a = 2 * math.pi * j / around
-            r = (0.3 + 0.12 * max(0, 1 - abs(((y / 0.17) - a / (2 * math.pi)) % 1 - 0.5) * 3.2)) * taper
-            r = 0.36 - (y + 0.03) * 2 if y > -0.03 else 0.37 if y > -0.3 else r
-            if y < -2.3:
-                r *= max(0.35, (y + 2.38) / 0.08)
-            if y < -1.7 and abs(math.sin(a * 1.5)) < 0.16:
-                r *= 0.8  # the cutting flutes at the tip
-            v.append((r * math.cos(a), -r * math.sin(a), y))
-    for i in range(high):
-        for j in range(around):
-            k = (j + 1) % around
-            f.append((i * around + j, i * around + k, (i + 1) * around + k, (i + 1) * around + j))
-    f += [tuple(range(around))[::-1], tuple(range(high * around, (high + 1) * around))]
-    me = bpy.data.meshes.new("implant")
-    me.from_pydata(v, [], f)
-    me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
-    me.set_sharp_from_angle(angle=math.radians(50))
+    def implant():  # a tapered screw with a true helical thread
+        around, high, v, f = 64, 200, [], []
+        for i in range(high + 1):
+            y = -2.38 + 2.38 * i / high
+            taper = 0.74 + 0.26 * min(1, (y + 2.38) / 1.4)
+            for j in range(around):
+                a = 2 * math.pi * j / around
+                r = (0.3 + 0.12 * max(0, 1 - abs(((y / 0.17) - a / (2 * math.pi)) % 1 - 0.5) * 3.2)) * taper
+                r = 0.36 - (y + 0.03) * 2 if y > -0.03 else 0.37 if y > -0.3 else r
+                if y < -2.3:
+                    r *= max(0.35, (y + 2.38) / 0.08)
+                if y < -1.7 and abs(math.sin(a * 1.5)) < 0.16:
+                    r *= 0.8  # the cutting flutes at the tip
+                v.append((r * math.cos(a), -r * math.sin(a), y))
+        for i in range(high):
+            for j in range(around):
+                k = (j + 1) % around
+                f.append((i * around + j, i * around + k, (i + 1) * around + k, (i + 1) * around + j))
+        f += [tuple(range(around))[::-1], tuple(range(high * around, (high + 1) * around))]
+        me = bpy.data.meshes.new("implant")
+        me.from_pydata(v, [], f)
+        me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+        me.set_sharp_from_angle(angle=math.radians(50))
+        c = me.color_attributes.new("Color", "BYTE_COLOR", "POINT")
+        for i, q in enumerate(v):
+            c.data[i].color = (*(linear("#c3cbd4") if q[2] > -0.3 else linear("#9aa4b0")), 1)
+        bpy.context.collection.objects.link(bpy.data.objects.new("implant", me))
+
+
+    implant()
+
+
+def problems():
+    lumps = 0.5 + 0.5 * np.clip(spots, -1, 1)
+    part("neighbours", beside, toothSkin, 10000)
+    part("gum", gumAll, gumSkin, 6000)
+    part("bone", boneReal, boneSkin, 15000)
+    part("enamel", both(shell, Z), enamelSkin, 6000)
+    part("dentine", both(dentine, Z), dentineSkin, 6000)
+    part("nerve", both(nerve + 0.03, Z), nerveSkin, 3000)
+    for name, colour, aside in (("strandArtery", "#8f0f1c", -0.16), ("strandVein", "#3d5590", 0.0), ("strandNerve", "#f0cf6a", 0.16)):
+        strands(name, colour, aside)
+    # decay: first only in the enamel, later down to the nerve
+    early = rod((-3.1, side + 0.5, 0), (-2.9, side - 0.7, 0), 1.0, 0.75) - 0.12 * spots
+    part("enamelEarly", both(both(shell, -early), Z), lambda v: enamelSkin(v, early), 9000)
+    hollow = blend(rod((-3.4, side + 0.6, 0), (-3.0, side - 1.8, 0), 2.1, 1.75), rod((-3.0, side - 1.8, 0), (-2.4, 2.2, 0), 1.75, 0.75), 0.6) - 0.16 * spots
+    part("enamelDeep", both(both(shell, -hollow), Z), lambda v: enamelSkin(v, hollow), 6000)
+    part("dentineDeep", both(both(dentine, -hollow), Z), lambda v: dentineSkin(v, hollow), 9000)
+    # infection: a sac of pus in the bone at the tip of a root
+    ends_ = [(mid(tip + 2.2, left), tip + 1.2) for left in (True, False)]
+    at = next(e for e in ends_ if e[0] is not None)
+    sac = blend(np.sqrt(((X - at[0]) / 2.5) ** 2 + ((Y - at[1] + 0.6) / 2.2) ** 2 + (Z / 2.4) ** 2) * 2.2 - 2.2, rod((at[0], at[1], 0), (at[0] - 1.2, at[1] + 1.5, 0), 1.2, 0.8), 1.0) - 0.15 * spots
+    print("SAC", (np.array((at[0], at[1] - 0.6, 0)) * S).round(3))
+    part("boneHole", both(boneReal, -sac), lambda v: mix(boneSkin(v), linear("#7d2a22"), 1.1 - sample(sac, v) / 0.7), 15000)
+    part("pus", both(both(sac + 0.12, -(molar - 0.05)), Z + 0.12), lambda v: mix(linear("#c9b04a")[None], linear("#eadb8c"), lumps_at(v)), 4000, (at[0], at[1] - 0.6, 0))
+    part("nerveDead", both(nerve + 0.03, Z), lambda v: mix(linear("#6b4330")[None], linear("#3f241c"), (1.5 - v[:, 1]) / 14), 3000)
+    # gum disease: bone worn away, a swollen gum with a pocket, hard tartar at the neck
+    boneB, gumB = jaw(teeth, 0, 4.2, 0.9, 1)
+    part("boneLow", both(both(both(spongy(boneB, teeth), socket), cut), ends), lambda v: boneSkin(v), 15000)
+    part("gumSore", both(both(gumB, cut), ends), lambda v: mix(gumSkin(v), np.array([0.42, 0.03, 0.045]), 0.85 * ramp(v[:, 1], -5.5, -1.0)), 9000)
+    crust = lambda tooth: both(both(tooth - 0.1 - 0.42 * lumps * ramp(1.5 + 1.1 * lumps - np.abs(Y + 1.2), 0, 1.1), -0.05 - tooth), np.abs(Y + 1.2) - 1.0 - 1.5 * lumps)
+    part("tartar", either(both(crust(molar), Z), crust(beside)), lambda v: mix(linear("#8f6a2e")[None], linear("#d8bd78"), lumps_at(v) * 0.9 + ramp(v[:, 1], -1.5, 1.0) * 0.4), 9000)
+    # gum drawn back, so the root shows
+    _, gumC = jaw(teeth, 0, 2.4, 3.1)
+    boneC, _ = jaw(teeth, 0, 2.4)
+    part("boneBack", both(both(both(spongy(boneC, teeth), socket), cut), ends), boneSkin, 15000)
+    part("gumBack", both(both(gumC, cut), ends), gumSkin, 6000)
+    # a crack from the chewing side down towards the nerve
+    way = 0.55 + 0.28 * np.sin(Y * 1.5) + 0.16 * np.sin(Y * 4.1 + 1)
+    crack = np.abs(X - way) - 0.1 - 0.16 * ramp(Y, 0.6, side)
+    crack = both(crack, 1.2 - Y)
+    stain = lambda v: 0.55 + sample(crack, v) * 1.5
+    part("enamelCrack", both(both(shell, -crack), Z), lambda v: mix(enamelSkin(v), ROT, 1 - sample(crack, v) / 0.16), 8000)
+    part("dentineCrack", both(both(dentine, -crack), Z), lambda v: mix(dentineSkin(v), ROT, 1 - sample(crack, v) / 0.16), 8000)
+
+
+def lumps_at(v):
+    return ramp(sample(spots, v), -1, 1)
+def nerveSkin(v):
+    return mix(linear("#c9606a")[None], linear("#a83a48"), (1.5 - v[:, 1]) / 14)
+def strands(name, colour, aside):  # an artery, a vein or nerve fibres: up each canal, then branching in the crown
+    me, v, f = bpy.data.meshes.new(name), [], []
+    for path, way in zip(canals, (-1, 1)):
+        for tipAt in ((way * 2.3, 2.9), (way * 1.1, 1.7), (way * 0.35, 1.25)):
+            line = np.array([(x + aside * (1 - 0.6 * i / len(path)), y, 0.05) for i, (x, y, _) in enumerate(path)][::-1] + [(tipAt[0] + aside * 0.8, tipAt[1] + aside * 0.5, 0.05)])
+            at = np.linspace(0, len(line) - 1, 60)
+            line = np.stack([np.interp(at, range(len(line)), line[:, k]) for k in range(3)], 1)
+            line = np.stack([np.convolve(np.pad(line[:, k], 4, "edge"), np.ones(9) / 9, "valid") for k in range(3)], 1)
+            along = np.gradient(line, axis=0); along /= np.linalg.norm(along, axis=1)[:, None]
+            out, n = np.cross(along, (0, 0, 1)), len(v)
+            for q, o, t in zip(line, out, np.linspace(0.055, 0.1, 60)):
+                v += [tuple((q + t * (o * math.cos(a) + np.array((0, 0, 1)) * math.sin(a))) * S) for a in np.arange(6) * math.pi / 3]
+            f += [(n + k * 6 + a, n + k * 6 + (a + 1) % 6, n + k * 6 + 6 + (a + 1) % 6, n + k * 6 + 6 + a) for k in range(59) for a in range(6)]
+    me.from_pydata([(x, -z, y) for x, y, z in v], [], f)
+    me.polygons.foreach_set("use_smooth", [True] * len(f))
     c = me.color_attributes.new("Color", "BYTE_COLOR", "POINT")
-    for i, q in enumerate(v):
-        c.data[i].color = (*(linear("#c3cbd4") if q[2] > -0.3 else linear("#9aa4b0")), 1)
-    bpy.context.collection.objects.link(bpy.data.objects.new("implant", me))
+    c.data.foreach_set("color", np.tile([*linear(colour), 1], len(v)))
+    bpy.context.collection.objects.link(bpy.data.objects.new(name, me))
 
 
-implant()
+(problems if "problems" in os.path.basename(OUT) else treatments)()
 bpy.context.view_layer.update()
 bpy.ops.export_scene.gltf(filepath=OUT, export_format="GLB", export_yup=True, export_materials="NONE", export_texcoords=False, export_vertex_color="ACTIVE", export_animations=False)
 pack(OUT)

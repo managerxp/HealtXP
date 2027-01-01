@@ -6,6 +6,7 @@ import { useAuth } from "../context/AuthContext";
 import ToothChart from "../components/ToothChart";
 import { ChairDay, ConsentModal, ImplantRegister, printQuote, printConsent, printRecord, RecordModal } from "./DentalExtras";
 const Jaw3D = lazy(() => import("../components/Jaw3D")); // the 3D library loads only when the jaw is shown
+const Tooth3D = lazy(() => import("../components/Tooth3D"));
 const Procedure3D = lazy(() => import("../components/Procedure3D"));
 const SHOWN = ["Root canal", "Implant", "Filling", "Crown", "Extraction"]; // the treatments that have a moving 3D explanation
 
@@ -102,8 +103,8 @@ export default function DentalCare({ patient }) {
       <HStack mb={4} flexWrap="wrap">{[["patient", "Patient record"], ["chairs", "Chair calendar"], ["implants", "Implant register"], ["show", "Explain to patient"]].map(([k, l]) => <Button flexShrink={0} key={k} size="sm" variant={view === k ? "solid" : "outline"} aria-pressed={view === k} onClick={() => setView(k)}>{l}</Button>)}</HStack></>}
       {patient && view !== "patient" && <Button size="sm" mb={3} onClick={() => setView("patient")}>Back to the chart</Button>}
       {view === "chairs" && <ChairDay />}
-      {view === "show" && <Box maxW="900px"><HStack mb={2}>{SHOWN.map((k) => <Button key={k} size="sm" colorScheme="teal" variant={show === k ? "solid" : "outline"} aria-pressed={show === k} onClick={() => setShow(k)}>{k}</Button>)}</HStack>
-        <Suspense fallback={<HStack h="440px" justify="center"><Spinner /><Text>Loading the 3D view</Text></HStack>}><Procedure3D key={show} kind={show} onFail={no3dShow} /></Suspense></Box>}
+      {view === "show" && <Box maxW="900px"><Wrap mb={2}><Button size="sm" colorScheme="teal" variant={show === "problems" ? "solid" : "outline"} aria-pressed={show === "problems"} onClick={() => setShow("problems")}>What is wrong</Button>{SHOWN.map((k) => <Button key={k} size="sm" colorScheme="teal" variant={show === k ? "solid" : "outline"} aria-pressed={show === k} onClick={() => setShow(k)}>{k}</Button>)}</Wrap>
+        <Suspense fallback={<HStack h="440px" justify="center"><Spinner /><Text>Loading the 3D view</Text></HStack>}>{show === "problems" ? <Tooth3D /> : <Procedure3D key={show} kind={show} onFail={no3dShow} />}</Suspense></Box>}
       {view === "implants" && <ImplantRegister onOpen={(p) => { setPat(p); setPts([]); setQ(`${p.first_name} ${p.last_name}`); setD(null); setTooth(p.tooth); setView("patient"); }} />}
       <Box display={view === "patient" ? "block" : "none"}>
       {!patient && <>
