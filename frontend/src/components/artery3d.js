@@ -6,7 +6,7 @@ const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
 export const WALL = 0.82;
 const LONG = 3.7, ROOM = 0.58; // the enlarged piece of artery: length, outside, inside
 const bulge = (y, much) => much * 0.43 * Math.exp(-((y / 0.62) ** 2));
-const halfTube = (profile, material, segments = 48) => new THREE.Mesh(new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(r, y)), segments, Math.PI / 2, Math.PI), material);
+export const halfTube = (profile, material, segments = 48) => new THREE.Mesh(new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(r, y)), segments, Math.PI / 2, Math.PI), material);
 export const cellShape = () => new THREE.SphereGeometry(0.085, 14, 10).scale(1, 0.42, 1); // a red blood cell
 
 // set({ plaque, clot, stent }), each 0 to 1. flow() moves the blood on by one frame.

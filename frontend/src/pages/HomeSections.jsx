@@ -21,7 +21,7 @@ import heartPic from "../assets/specialities/heart.webp";
 import brainPic from "../assets/specialities/brain.webp";
 import kneePic from "../assets/specialities/knee.webp";
 import spinePic from "../assets/specialities/spine.webp";
-import bodyPic from "../assets/specialities/body.webp";
+import sugarPic from "../assets/specialities/diabetes.webp";
 import { MODULES } from "./SitePages";
 import morningPic from "../assets/hero/wide-14.webp";
 
@@ -126,7 +126,7 @@ const PRACTICES = [
   ["Eye", "See how light reaches the retina, and what cataract, glaucoma and diabetes change.", eyePic, "An eye cut in half: light passes through the lens and meets on the retina, with the optic nerve behind it"],
   ["Pregnancy", "Follow the baby from week 4 to week 40. Show a low placenta, or a baby lying bottom first or across.", babyPic, "A baby curled up in the womb, joined by the cord to the placenta"],
   ["Fertility and IVF", "Walk through each step: growing and collecting the eggs, fertilisation, the embryo day by day, and the transfer.", ivfPic, "A womb cut open, with its tubes, and ovaries carrying egg sacs"],
-  ["Diabetes and general", "The parts of the body linked to a patient's results.", bodyPic, "A see-through body showing the organs"],
+  ["Diabetes and general", "Show how sugar builds up and what it harms, or light up the body parts behind a patient's results.", sugarPic, "The pancreas sends insulin into a blood vessel, and sugar passes from the blood into body cells"],
 ];
 
 export function Specialities() {

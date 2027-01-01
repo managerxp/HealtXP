@@ -183,17 +183,18 @@ function build(world, camera, controls, host) {
   };
 }
 
-export default function Heart3D({ start = "normal" }) {
-  const [name, setName] = useState(start), [lost, setLost] = useState(false);
+// only: show this one and leave its choices and words to the page around it
+export default function Heart3D({ start = "normal", only }) {
+  const [picked, setName] = useState(start), name = only || picked, [lost, setLost] = useState(false);
   const { host, failed } = useStage(build, name, { distance: 17 });
   useEffect(() => { const el = host.current, gone = () => setLost(true); el?.addEventListener("lost", gone); return () => el?.removeEventListener("lost", gone); }, [host]);
   return (
     <div>
       {(failed || lost) && <p>The 3D picture cannot be shown on this device.</p>}
       <div className="ex-stage" hidden={failed || lost} ref={host} role="img" aria-label={`3D picture of a heart: ${HEART[name][0]}`} />
-      <div className="ex-chips">{Object.entries(HEART).map(([key, [title]]) => <button type="button" key={key} aria-pressed={key === name} onClick={() => setName(key)}>{title}</button>)}</div>
-      <div aria-live="polite" className="ex-text"><strong>{HEART[name][0]}</strong><p>{HEART[name][1]}</p></div>
-      <p className="ex-note">A model to explain, not this patient's heart or heart tracing. Drag to turn it. Anatomy: HuBMAP Human Reference Atlas (CC BY 4.0), adapted.</p>
+      {!only && <div className="ex-chips">{Object.entries(HEART).map(([key, [title]]) => <button type="button" key={key} aria-pressed={key === name} onClick={() => setName(key)}>{title}</button>)}</div>}
+      {!only && <div aria-live="polite" className="ex-text"><strong>{HEART[name][0]}</strong><p>{HEART[name][1]}</p></div>}
+      {!only && <p className="ex-note">A model to explain, not this patient's heart or heart tracing. Drag to turn it. Anatomy: HuBMAP Human Reference Atlas (CC BY 4.0), adapted.</p>}
     </div>
   );
 }

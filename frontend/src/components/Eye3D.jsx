@@ -283,17 +283,18 @@ function build(world, camera, controls, host) {
   };
 }
 
-export default function Eye3D({ start = "normal" }) {
-  const [name, setName] = useState(start), [lost, setLost] = useState(false);
+// only: show this one and leave its choices and words to the page around it
+export default function Eye3D({ start = "normal", only }) {
+  const [picked, setName] = useState(start), name = only || picked, [lost, setLost] = useState(false);
   const { host, failed } = useStage(build, name, { distance: 17, prepare: true });
   useEffect(() => { const el = host.current, gone = () => setLost(true); el?.addEventListener("lost", gone); return () => el?.removeEventListener("lost", gone); }, [host]);
   return (
     <div>
       {(failed || lost) && <p>The 3D picture cannot be shown on this device.</p>}
       <div className="ex-stage" hidden={failed || lost} ref={host} role="img" aria-label={`3D picture of an eye: ${EYE[name][0]}`} />
-      <div className="ex-chips">{Object.entries(EYE).map(([key, [title]]) => <button type="button" key={key} aria-pressed={key === name} onClick={() => setName(key)}>{title}</button>)}</div>
-      <div aria-live="polite" className="ex-text"><strong>{EYE[name][0]}</strong><p>{EYE[name][1]}</p></div>
-      <p className="ex-note">A model to explain, not this patient's eye or scan. Drag to turn it. Muscles: BodyParts3D, © The Database Center for Life Science (CC BY 4.0), adapted. The eye itself and the changes are drawn from average human sizes.</p>
+      {!only && <div className="ex-chips">{Object.entries(EYE).map(([key, [title]]) => <button type="button" key={key} aria-pressed={key === name} onClick={() => setName(key)}>{title}</button>)}</div>}
+      {!only && <div aria-live="polite" className="ex-text"><strong>{EYE[name][0]}</strong><p>{EYE[name][1]}</p></div>}
+      {!only && <p className="ex-note">A model to explain, not this patient's eye or scan. Drag to turn it. Muscles: BodyParts3D, © The Database Center for Life Science (CC BY 4.0), adapted. The eye itself and the changes are drawn from average human sizes.</p>}
     </div>
   );
 }

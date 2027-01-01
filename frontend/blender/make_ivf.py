@@ -3,38 +3,11 @@
 # blender -b --python blender/make_ivf.py -- <folder for womb.glb and cut.png> [folder for check pictures]
 import bpy, math, os, sys
 import numpy as np
-import openvdb as vdb
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from pack import pack
+from flesh import *
 
 OUT, *CHECK = sys.argv[sys.argv.index("--") + 1:]
 bpy.ops.wm.read_factory_settings(use_empty=True)
-rng = np.random.default_rng(7)
-SEEDS = rng.random((128, 128, 32)).astype(np.float32)
-step = lambda x, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
-mix = lambda a, b, t: a + (b - a) * t
-
-
-def noise(x, y, z=0.0):  # soft random values, one lump per unit
-    x, y, z = np.broadcast_arrays(x, y, z)
-    i, j, k = np.floor(x).astype(int), np.floor(y).astype(int), np.floor(z).astype(int)
-    u, v, w = (lambda t: t * t * (3 - 2 * t))(x - i), (lambda t: t * t * (3 - 2 * t))(y - j), (lambda t: t * t * (3 - 2 * t))(z - k)
-    at = lambda a, b, c: SEEDS[(i + a) % 128, (j + b) % 128, (k + c) % 32]
-    return mix(mix(mix(at(0, 0, 0), at(1, 0, 0), u), mix(at(0, 1, 0), at(1, 1, 0), u), v), mix(mix(at(0, 0, 1), at(1, 0, 1), u), mix(at(0, 1, 1), at(1, 1, 1), u), v), w)
-
-
-def blend(a, b, k):
-    h = np.clip(0.5 + 0.5 * (b - a) / k, 0, 1)
-    return b + (a - b) * h - k * h * (1 - h)
-
-
-def rod(p, a, b, ra, rb, flat=1.0):  # a round bar that changes width; flat < 1 presses it front to back
-    x, y, z = p
-    a, b = np.array(a, float), np.array(b, float); d = b - a
-    t = np.clip(((x - a[0]) * d[0] + (y - a[1]) * d[1] + (z - a[2]) * d[2]) / max(1e-9, d @ d), 0, 1)
-    return np.sqrt((x - a[0] - t * d[0]) ** 2 + (y - a[1] - t * d[1]) ** 2 + ((z - a[2] - t * d[2]) / flat) ** 2) - (ra + (rb - ra) * t)
-
-
 # ---- the womb, its room and the vagina, as distances
 def womb(x, y, z):
     p = (np.abs(x), y, z)
@@ -64,45 +37,6 @@ def whole(x, y, z):
     pipe = np.maximum(np.maximum(s - 0.3, -s), y + 3.35)
     f = blend(w, pipe, 0.14)
     return np.maximum(np.maximum(f, -room(x, y, z)), -6.9 - y)
-
-
-def surface(f, low, h):
-    g = vdb.FloatGrid(3 * h); g.copyFromArray(np.clip(f, -3 * h, 3 * h).astype(np.float32))
-    p, _, q = g.convertToPolygons(0.0)
-    return p * h + low, q
-
-
-def space3(low, high, h):
-    return np.meshgrid(*[np.arange(a, b, h, dtype=np.float32) for a, b in zip(low, high)], indexing="ij")
-
-
-def thing(name, v, q, faces):
-    me = bpy.data.meshes.new(name)
-    me.from_pydata([(a, -c, b) for a, b, c in v.tolist()], [], q.tolist())
-    o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o)
-    if faces < len(q) * 2:
-        m = o.modifiers.new("less", "DECIMATE"); m.ratio = faces / (len(q) * 2)
-        o.data = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); o.modifiers.clear(); o.data.name = name
-    o.data.polygons.foreach_set("use_smooth", [True] * len(o.data.polygons))
-    return o
-
-
-def read(o):
-    me, a, n = o.data, np.empty(len(o.data.vertices) * 3), np.empty(len(o.data.vertices) * 3)
-    me.vertices.foreach_get("co", a); me.vertices.foreach_get("normal", n)
-    a, n = a.reshape(-1, 3), n.reshape(-1, 3)
-    return np.stack([a[:, 0], a[:, 2], -a[:, 1]], 1), np.stack([n[:, 0], n[:, 2], -n[:, 1]], 1)
-
-
-def paint(o, c, solid=None):
-    a = o.data.color_attributes.new("Color", "FLOAT_COLOR", "POINT")
-    a.data.foreach_set("color", np.concatenate([np.clip(c, 0, 1), np.ones((len(c), 1)) if solid is None else solid], 1).ravel())
-    o.data.color_attributes.active_color = a
-
-
-rgb = lambda s: np.array([(lambda c: c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4)(int(s[i:i + 2], 16) / 255) for i in (0, 2, 4)])
-def open_to_light(field, v, n):  # darker in folds: is there flesh a little way off the skin?
-    return np.mean([step(field(*(v + n * d).T), -0.05, d * 0.9) for d in (0.12, 0.3, 0.6)], 0)[:, None]
 
 
 made = []
@@ -193,13 +127,7 @@ a, b = np.meshgrid(np.arange(N), np.arange(M))
 branch = step(noise(a * 0.8 + 2 * noise(a * 0.3, b * 0.4, 2.5), b * 0.16, 3.5), 0.62, 0.8)
 paint(o, mix(rgb("d9968c"), rgb("a8474a"), branch.reshape(-1, 1) * 0.7), (1 - step(b, M * 0.45, M - 1)).reshape(-1, 1) * 0.9)
 
-for o in made:
-    print("PART", o.name, len(o.data.vertices), len(o.data.polygons))
-bpy.ops.object.select_all(action="SELECT")
-file = os.path.join(OUT, "womb.glb")
-bpy.ops.export_scene.gltf(filepath=file, export_format="GLB", use_selection=True, export_materials="NONE", export_texcoords=False, export_normals=True, export_vertex_color="ACTIVE", export_all_vertex_colors=False, export_yup=True, export_animations=False, export_skins=False)
-pack(file)
-print("MB", round(os.path.getsize(file) / 1e6, 2))
+finish(made, os.path.join(OUT, "womb.glb"))
 
 # ---- the cut face as a picture, x -3.3 to 3.3, y -6.9 to 3.3
 D = 170
@@ -223,10 +151,7 @@ wall = step(-out, 0.0, 0.05)[..., None] * step(-y, 3.2, 3.5)[..., None]
 c = mix(c, mix(rgb("cc7f78"), rgb("dd9c92"), noise(x * 12, y * 4, 6.5)[..., None]), wall)
 c = mix(c, rgb("eab4aa"), wall * step(-np.abs(pipe - 0.0), -0.07, -0.02)[..., None])
 alpha = np.clip(0.5 - flesh * D, 0, 1)
-srgb = np.where(c <= 0.0031308, c * 12.92, 1.055 * np.clip(c, 1e-6, 1) ** (1 / 2.4) - 0.055)
-img = bpy.data.images.new("cut", x.shape[1], x.shape[0], alpha=True)
-img.pixels.foreach_set(np.concatenate([srgb, alpha[..., None]], 2)[::-1].astype(np.float32).ravel())
-img.filepath_raw, img.file_format = os.path.join(OUT, "cut.png"), "PNG"; img.save()
+picture(c, alpha, os.path.join(OUT, "cut.png"))
 
 if CHECK:
     S = bpy.context.scene

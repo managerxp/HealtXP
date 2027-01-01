@@ -45,11 +45,25 @@ export const LIE = {
 
 export const SUGAR = {
   sugar: ["How sugar builds up", "Sugar from food travels in the blood. Insulin, made by the pancreas, moves it into the body's cells. In diabetes there is too little insulin, or it does not work well, so sugar stays in the blood."],
+  whole: ["Where it harms", "Over the years, high sugar damages blood vessels and nerves all over the body. The eyes, heart, brain, kidneys and feet are checked most closely."],
   eyes: ["Eyes", "High sugar damages the tiny blood vessels at the back of the eye. It may cause no symptoms at first, so a yearly eye check matters."],
   heart: ["Heart and blood vessels", "It damages the larger vessels too, which raises the chance of a heart attack."],
   brain: ["Brain", "Damaged vessels also raise the chance of a stroke."],
   kidneys: ["Kidneys", "The kidneys' fine filters are slowly harmed. Urine and blood tests find this early."],
   feet: ["Nerves and feet", "Feeling in the feet can fade, and blood flow can drop. A small cut may go unnoticed and heal slowly, so look at your feet every day."],
+};
+// what to compare in each: the healthy body first, then what diabetes can do
+export const SUGAR_MORE = {
+  sugar: [
+    ["Healthy", "Insulin works like a key. It opens doors in the cells, sugar moves in, and the cells use it for energy."],
+    ["Type 1", "Most of the cells that make insulin have been destroyed by the body's own defences. Without insulin the doors stay shut, so insulin has to be taken every day."],
+    ["Type 2", "Insulin is there, but the cells answer it weakly, and over time the pancreas may make less. Food, exercise and medicines help the doors open again."],
+  ],
+  eyes: [["Healthy", "The fine vessels at the back of the eye carry blood without leaking."], ["With diabetes", "Small vessels swell, leak and bleed. If this is found early, treatment can protect sight."]],
+  heart: [["Healthy", "Blood moves freely through the arteries that feed the heart."], ["With diabetes", "Fatty build-up forms sooner and can narrow these arteries. Good control of sugar, blood pressure and cholesterol lowers the risk, and so does not smoking."]],
+  brain: [["Healthy", "The brain needs a steady flow of blood every second."], ["Stroke", "A clot can block a narrowed artery. A drooping face, a weak arm or unclear speech is an emergency."]],
+  kidneys: [["Healthy", "Each kidney has about a million tiny filters. Water and waste pass through into the urine, and protein stays in the blood."], ["With diabetes", "The filters become thick and scarred, and protein leaks into the urine. This can go on for years without symptoms, so a yearly urine test matters."]],
+  feet: [["Healthy", "Nerves carry feeling from the toes, and good blood flow helps small cuts heal."], ["With diabetes", "Feeling often fades from the toes upwards, and less blood may reach them. A sore can start without pain. Show any sore to the doctor straight away."]],
 };
 
 export const IVF = [

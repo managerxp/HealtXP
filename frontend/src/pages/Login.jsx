@@ -29,10 +29,10 @@ import dentalPic from "../assets/specialities/dental.webp";
 import eyePic from "../assets/specialities/eye.webp";
 import babyPic from "../assets/specialities/pregnancy.webp";
 import wombPic from "../assets/specialities/gynaecology.webp";
-import bodyPic from "../assets/specialities/body.webp";
+import sugarPic from "../assets/specialities/diabetes.webp";
 
 // specialities with their own 3D model; the others show the hospital
-const PICTURES = { "dental-clinic": dentalPic, "eye-clinic": eyePic, "gynaecology-clinic": babyPic, "fertility-clinic": wombPic, "diabetology-clinic": bodyPic };
+const PICTURES = { "dental-clinic": dentalPic, "eye-clinic": eyePic, "gynaecology-clinic": babyPic, "fertility-clinic": wombPic, "diabetology-clinic": sugarPic };
 
 const API_BASE = import.meta.env.VITE_API_URL || `${API_ORIGIN}/api`;
 
