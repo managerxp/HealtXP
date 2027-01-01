@@ -17,10 +17,17 @@ const SITE_PAGES = [
   ["/contact", "Contact us"],
 ];
 
+const TITLES = { features: "Features | HealthXP hospital software", pricing: "Pricing | HealthXP hospital software", contact: "Contact us | HealthXP hospital software" };
+
 const LandingPage = ({ page = "home" }) => {
   const { isAuthenticated, user, loading } = useAuth();
   // an address such as /#how-it-works opens at that section; other pages start at the top
   const { hash, key } = useLocation();
+  useEffect(() => {
+    const before = document.title;
+    document.title = TITLES[page] || before;
+    return () => { document.title = before; };
+  }, [page]);
   useEffect(() => {
     const target = hash && document.getElementById(hash.slice(1));
     if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
@@ -104,7 +111,7 @@ const LandingPage = ({ page = "home" }) => {
             <a href="tel:+919679549136">+91 96795 49136</a>
             <a href="mailto:hello@managerxp.com">hello@managerxp.com</a>
           </address>
-          <p className="lp-foot-legal">© {new Date().getFullYear()} ManagerXP Private Limited. Anatomy pictures: HuBMAP Human Reference Atlas and BodyParts3D, © The Database Center for Life Science, both CC BY 4.0, adapted.</p>
+          <p className="lp-foot-legal">© {new Date().getFullYear()} ManagerXP Private Limited. Anatomy pictures are adapted from the HuBMAP Human Reference Atlas, BodyParts3D (© The Database Center for Life Science), OpenEar, and work by aellis43, rodrigogelmi and joekarava on Sketchfab, all <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>.</p>
         </div>
       </footer>
     </div>

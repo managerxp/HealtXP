@@ -20,14 +20,12 @@
 .sn.sn--over { background: linear-gradient(rgba(4, 6, 16, 0.6), rgba(4, 6, 16, 0)); border-bottom-color: transparent; color: #fff; }
 .sn.sn--over .sn-cta { background: #A6E89B; color: #0B1020; }
 .sn.sn--over .sn-burger { border-color: rgba(255, 255, 255, 0.35); }
-.sn.sn--over .hx-theme-toggle { background: transparent; border-color: rgba(255, 255, 255, 0.35); color: #fff; }
 
 .sn-sheet { position: fixed; inset: 72px 0 0; height: calc(100dvh - 72px); display: flex; flex-direction: column; overflow-y: auto; padding: 8px clamp(20px, 6vw, 56px) 32px; background: #fff; color: #161616; }
 .sn-sheet > a { padding: 18px 0; border-bottom: 1px solid #ECECF2; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
 .sn-sheet > a.active { color: #176B3A; }
 .sn-sheet-end { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; margin-top: auto; padding-top: 24px; }
 .sn-sheet-end .sn-cta { flex: 1 0 100%; height: 52px; }
-.sn-sheet-end .hx-theme-toggle { margin-left: auto; }
 
 /* pages without a picture at the top start below the bar */
 .sn + main { padding-top: 84px; }
@@ -39,7 +37,7 @@
 @media (max-width: 640px) {
   .sn-bar { height: 64px; gap: 12px; }
   .sn-actions { gap: 8px; }
-  .sn-actions .hx-theme-toggle, .sn-actions .sn-signin, .sn-brand small { display: none; }
+  .sn-actions .sn-signin, .sn-brand small { display: none; }
   .sn .sn-actions .sn-cta { height: 40px; padding: 0 16px; }
   .sn-burger { width: 40px; height: 40px; }
   .sn-sheet { inset: 64px 0 0; height: calc(100dvh - 64px); }

@@ -9,7 +9,7 @@
 .tp-card input[type="range"]::-webkit-slider-thumb { appearance: none; width: 32px; height: 32px; margin-top: -11px; border-radius: 50%; background: var(--ink); border: 5px solid #fff; box-shadow: 0 2px 10px rgba(13, 11, 22, 0.3); }
 .tp-card input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--ink); border: 5px solid #fff; box-shadow: 0 2px 10px rgba(13, 11, 22, 0.3); }
 .tp-ends { display: flex; justify-content: space-between; width: 100%; font-size: 13px; color: var(--muted); }
-.tp-ends a { color: inherit; }
+.tp-ends a { color: inherit; padding: 10px 0; margin: -10px 0; }
 .tp-price { margin: 40px 0 0; font-size: clamp(60px, 8vw, 120px); line-height: 0.95; font-weight: 800; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
 .tp-per { margin: var(--near) 0 0; font-size: 18px; font-weight: 600; }
 .tp-small { margin: 4px 0 0; font-size: 14px; color: var(--muted); }

@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Check } from "lucide-react";
 import { api } from "../utils/api";
+import { COUNTRIES, countryFor, localMoney } from "../utils/teamPrice";
 import TeamPricing from "./TeamPricing";
 import WhiteLabel from "./WhiteLabel";
 import consult from "../assets/screens/consult.webp";
@@ -64,22 +65,23 @@ const QUESTIONS = [
 // extra branch, per year: [branches, clinic price, hospital price]. Same prices as backend/utils/branches.js.
 const BRANCHES = [[1, 9999, 27999], [2, 18999, 52999], [3, 26999, 74999]];
 
-// outside India: the same card in US dollars. No online payment there, they contact us.
-function WorldPrices() {
+// outside India: the same card in the country's own money. No online payment there, they contact us.
+function WorldPrices({ country }) {
+  const us = country.id === "us", [clinic, hospital] = country.branch.map((n) => localMoney(country, n));
   return (
     <>
-      <TeamPricing world contact={CONTACT} />
+      <TeamPricing abroad={country} contact={CONTACT} />
       <div className="lp-addons tp-more">
-        <header><h3>Only if you need more</h3><p><strong>In the United States? Please contact us before signing up.</strong> WhatsApp messaging is not offered there.</p><p>Prices exclude local taxes. Ask us about the currency, tax and data protection rules for your country before you sign up.</p></header>
-        <article>
+        <header><h3>Only if you need more</h3>{us && <p><strong>Please contact us before signing up.</strong> WhatsApp messaging is not offered in the United States.</p>}<p>Prices exclude local taxes. Ask us about the tax and data protection rules for your country before you sign up.</p></header>
+        {!us && <article>
           <h4>WhatsApp messages</h4>
-          <p>Priced by country. Ask us for the price in yours. Not offered in the United States.</p>
+          <p>{country.id === "other" ? "Priced by country. Ask us for the price in yours." : `Ask us for the price in the ${country.name}.`.replace("the Saudi", "Saudi")}</p>
           <a className="hxp-lp-btn hxp-lp-btn--secondary" href={CONTACT}>Ask us</a>
-        </article>
+        </article>}
         <article className="lp-branches">
           <h4>Extra branches</h4>
           <p>One plan, many sites. Charged once a year, for each branch.</p>
-          <ul><li><span>Clinic branch</span><strong>$299<small> a year</small></strong></li><li><span>Hospital branch</span><strong>$899<small> a year</small></strong></li></ul>
+          <ul><li><span>Clinic branch</span><strong>{clinic}<small> a year</small></strong></li><li><span>Hospital branch</span><strong>{hospital}<small> a year</small></strong></li></ul>
         </article>
       </div>
     </>
@@ -88,12 +90,13 @@ function WorldPrices() {
 
 const rupees = (n) => `₹${Math.round(n).toLocaleString("en-IN")}`;
 
-function Pricing({ world, brief }) {
+function Pricing({ country, brief }) {
+  const world = country.id !== "india";
   const [data, setData] = useState(null), [failed, setFailed] = useState(false);
   useEffect(() => { api.get("/public-plans").then((r) => setData(r.data)).catch(() => setFailed(true)); }, []);
-  if (world) return brief ? <TeamPricing world contact={CONTACT} /> : <WorldPrices />;
+  if (world) return brief ? <TeamPricing abroad={country} contact={CONTACT} /> : <WorldPrices country={country} />;
   if (failed) return <p className="lp-note">Prices could not be loaded just now. <a href={CONTACT}>Ask us for them</a>.</p>;
-  if (!data) return <p className="lp-note">Loading prices…</p>;
+  if (!data) return <p className="lp-note lp-wait" role="status">Loading prices…</p>;
 
   const monthlyPlan = data.plans.find((p) => p.plan_code === "TEAM_M"), yearlyPlan = data.plans.find((p) => p.plan_code === "TEAM_Y");
 
@@ -173,13 +176,12 @@ const Questions = ({ title, items }) => (
 );
 export const FaqContent = () => <Questions title="Questions hospitals ask" items={FAQ} />;
 
-// the price for the visitor's likely region, from the computer's time zone
-const outsideIndia = () => !/Asia\/(Kolkata|Calcutta)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone);
+const here = () => countryFor(Intl.DateTimeFormat().resolvedOptions().timeZone);
 
 export function HomePrice() {
   return (
     <section className="hxp-lp-section hxp-lp-wrap">
-      <Pricing world={outsideIndia()} brief />
+      <Pricing country={here()} brief />
       <p style={{ margin: "28px 0 0" }}><Link className="lp-more" to="/pricing">See all prices</Link></p>
     </section>
   );
@@ -220,19 +222,20 @@ export function FeaturesContent() {
 }
 
 export function PricingContent() {
-  // start on the visitor's likely region; the switch changes it
-  const [world, setWorld] = useState(outsideIndia);
+  // start on the visitor's likely country; the list changes it
+  const [country, setCountry] = useState(here), world = country.id !== "india";
   // the GST and Indian payment answers are only true for India
   const questions = world ? QUESTIONS.filter(([q]) => !/GST|patient payments/.test(q)) : QUESTIONS;
   return (
     <>
-      <Panel as="h1" title="Simple pricing" sub={`One plan with everything in it. The price follows the number of doctors.${world ? " Prices are in US dollars." : ""}`}>
-        <div className="lp-toggle" role="radiogroup" aria-label="Where you are" style={{ marginBottom: "var(--head)" }}>
-          {[[false, "India"], [true, "Rest of the world"]].map(([value, label]) => (
-            <button key={label} type="button" role="radio" aria-checked={world === value} onClick={() => setWorld(value)}>{label}</button>
-          ))}
-        </div>
-        <Pricing world={world} />
+      <Panel as="h1" title="Simple pricing" sub={`One plan with everything in it. The price follows the number of doctors.${world ? ` Prices are in ${country.money}.` : ""}`}>
+        <p className="lp-country">
+          <label htmlFor="lp-country">Your country</label>
+          <select id="lp-country" value={country.id} onChange={(e) => setCountry(COUNTRIES.find((c) => c.id === e.target.value))}>
+            {COUNTRIES.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+          </select>
+        </p>
+        <Pricing country={country} />
       </Panel>
       <WhiteLabel />
       <Questions title="Questions about prices" items={questions} />

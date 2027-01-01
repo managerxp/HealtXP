@@ -4,7 +4,7 @@
 .ct-side dl { display: grid; gap: 22px; margin: 0; }
 .ct-side dt { font-size: 13px; color: #4D5467; }
 .ct-side dd { margin: 4px 0 0; font-size: 17px; font-weight: 700; overflow-wrap: anywhere; }
-.ct-side dd a { color: #10162A; }
+.ct-side dd a { display: inline-block; padding: 4px 0; color: #10162A; }
 .ct-side small { display: block; font-size: 13px; font-weight: 500; color: #4D5467; }
 .ct-side address { font-size: 15px; font-style: normal; font-weight: 500; line-height: 1.6; }
 .ct-card { min-width: 0; padding: clamp(20px, 3.5vw, 44px); border-radius: var(--round); background: var(--soft); }

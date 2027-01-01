@@ -1,5 +1,6 @@
 // The home page below the opening picture. Every screen shown is a real one, from a test hospital with made-up patients.
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { Link } from "react-router-dom";
 import checkin from "../assets/screens/checkin.webp";
 import vitals from "../assets/screens/vitals.webp";
@@ -37,25 +38,46 @@ const VISIT = [
   ["Billing", "The bill is made from your price list. She pays by cash, UPI or card.", billing, "New bill with services, the total and the ways to pay"],
 ];
 
+// On a computer the section stays on the screen and scrolling walks through the desks. On phones, short windows
+// and for people who asked for less movement it does not: there every desk is listed, or opened by pressing it.
+// The scroll part follows "Sticky Scroll Reveal" by Manu Arora (21st.dev).
+const WALK = "(min-width: 901px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)";
+
 export function Journey() {
-  const [at, setAt] = useState(0);
+  const box = useRef(null);
+  const [at, setAt] = useState(0), [walk, setWalk] = useState(() => window.matchMedia(WALK).matches);
+  const { scrollYProgress } = useScroll({ target: box, offset: ["start start", "end end"] });
+  useMotionValueEvent(scrollYProgress, "change", (p) => { if (walk) setAt(Math.min(VISIT.length - 1, Math.floor(p * VISIT.length))); });
+  useEffect(() => {
+    const m = window.matchMedia(WALK), on = () => setWalk(m.matches);
+    m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, []);
+  const open = (i) => {
+    if (!walk) return setAt(i);
+    const r = box.current.getBoundingClientRect();
+    window.scrollTo({ top: window.scrollY + r.top + ((i + 0.5) / VISIT.length) * (r.height - window.innerHeight), behavior: "smooth" });
+  };
   return (
-    <section id="how-it-works" className="hs-journey hxp-lp-wrap" aria-labelledby="journey-title">
-      <h2 id="journey-title">Follow one patient through the hospital</h2>
-      <div className="hs-track">
-        <ol>
-          {VISIT.map(([desk, text, src, alt], i) => (
-            <li key={desk}>
-              <button type="button" aria-pressed={i === at} onClick={() => setAt(i)}><b>{desk}</b><span>{text}</span></button>
-              <img src={src} width="1100" height="825" alt={alt} loading="lazy" />
-            </li>
-          ))}
-        </ol>
+    <section ref={box} id="how-it-works" className={`hs-journey${walk ? " hs-journey--walk" : ""}`} aria-labelledby="journey-title">
+      <div className="hs-track hxp-lp-wrap">
+        <div>
+          <h2 id="journey-title">Follow one patient through the hospital</h2>
+          <ol>
+            {walk && <motion.li className="hs-line" aria-hidden="true" style={{ scaleY: scrollYProgress }} />}
+            {VISIT.map(([desk, text, src, alt], i) => (
+              <li key={desk}>
+                <button type="button" aria-pressed={i === at} onClick={() => open(i)}><b>{desk}</b><span>{text}</span></button>
+                <img src={src} width="1100" height="825" alt={alt} loading="lazy" />
+              </li>
+            ))}
+          </ol>
+          <p className="hs-note">Real screens from our test hospital. The patients are made up.</p>
+        </div>
         <div className="hs-stage" aria-hidden="true">
-          {VISIT.map(([desk, , src], i) => <img key={desk} src={src} width="1100" height="825" alt="" loading="lazy" className={i === at ? "is-on" : undefined} />)}
+          {VISIT.map(([desk, , src], i) => <img key={desk} src={src} width="1100" height="825" alt="" loading="lazy" className={i === at ? "is-on" : i < at ? "is-past" : undefined} />)}
         </div>
       </div>
-      <p className="hs-note">Real screens from our test hospital. The patients are made up.</p>
     </section>
   );
 }

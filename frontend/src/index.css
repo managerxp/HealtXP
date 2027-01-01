@@ -147,12 +147,12 @@ a {
   }
   html[data-hx-theme="dark"] :is(
     img:where(:not([src$=".svg"]):not([src^="data:image/svg"])), video, canvas, iframe,
-    .ws-rail, .hxp-auth-hero, .hs-phone, .hs-spec, .hs-end, .hxp-lp-footer, .tp-night, .sh, .sn--over
+    .ws-rail
   ) {
     filter: invert(1) hue-rotate(180deg);
   }
   /* a picture inside an area that is already flipped back must not be flipped again */
-  html[data-hx-theme="dark"] :is(.ws-rail, .hxp-auth-hero, .hs-phone, .hs-spec, .hs-end, .hxp-lp-footer, .tp-night, .sh, .sn--over) :is(img, video, canvas, iframe) {
+  html[data-hx-theme="dark"] .ws-rail :is(img, video, canvas, iframe) {
     filter: none;
   }
 }
@@ -170,7 +170,6 @@ a {
   cursor: pointer;
 }
 
-.hx-theme-corner { position: fixed; top: 14px; right: 14px; z-index: 40; }
 
 /* icons inside search boxes must not sit on the placeholder */
 .chakra-input__left-element ~ .chakra-input { padding-inline-start: 2.5rem !important; }

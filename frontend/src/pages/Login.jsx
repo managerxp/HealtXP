@@ -1,4 +1,3 @@
-import ThemeToggle from "../components/ui/ThemeToggle";
 import { DIAL } from "../utils/dialCodes";
 import CountryCodePicker from "../components/CountryCodePicker";
 import { API_ORIGIN } from "../utils/apiOrigin";
@@ -523,7 +522,6 @@ const Login = () => {
 
   return (
     <div className="hxp-auth-shell">
-      <ThemeToggle className="hx-theme-toggle hx-theme-corner" />
       <div className="hxp-auth-card">
         <div className="hxp-auth-stage">
           {/* LEFT HALF: Stage-Wise Hospital Registration Form (revealed when black tile glides right) */}
@@ -1461,7 +1459,8 @@ const Login = () => {
                             fontSize: "12px",
                             fontWeight: 600,
                             cursor: "pointer",
-                            padding: 0,
+                            padding: "10px 0",
+                            margin: "-10px 0",
                           }}
                         >
                           Forgot password?

@@ -1,6 +1,6 @@
 // node src/utils/teamPrice.test.mjs
 import assert from "node:assert/strict";
-import { teamExtra, worldMonthly } from "./teamPrice.js";
+import { COUNTRIES, countryFor, countryMonthly, localMoney, teamExtra, worldMonthly } from "./teamPrice.js";
 import { teamExtra as server } from "../../../backend/utils/teamPrice.js";
 
 const month = { price: 1299, duration_days: 30 }, year = { price: 11988, duration_days: 365 };
@@ -20,3 +20,10 @@ for (let n = 1; n <= 500; n++) {
   if (n > 1) assert.ok(worldMonthly(n, false) > worldMonthly(n - 1, false), `one more doctor costs more in dollars at ${n}`);
 }
 console.log("teamPrice: ok");
+
+// prices by country
+const by = (id) => COUNTRIES.find((c) => c.id === id);
+assert.deepEqual(["uae", "uk", "us", "saudi", "other"].map((id) => localMoney(by(id), countryMonthly(by(id), 5, true))), ["AED\u00a0290", "\u00a362", "$79", "SAR\u00a0296", "$79"]);
+for (const c of COUNTRIES.slice(1)) for (let n = 1; n <= 100; n++) assert.ok(countryMonthly(c, n, true) < countryMonthly(c, n, false), `${c.id}: yearly is cheaper at ${n}`);
+assert.deepEqual(["Asia/Kolkata", "Asia/Calcutta", "Asia/Dubai", "Europe/London", "America/New_York", "America/Indiana/Knox", "America/Toronto", "America/Sao_Paulo", "Asia/Riyadh", "Europe/Paris", undefined].map((z) => countryFor(z).id),
+  ["india", "india", "uae", "uk", "us", "us", "other", "other", "saudi", "other", "other"]);

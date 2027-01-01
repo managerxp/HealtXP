@@ -2,7 +2,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
-import ThemeToggle from "./ui/ThemeToggle";
 import logo from "../assets/logo/healthxp-mark-light.svg";
 import "./SiteNav.css";
 
@@ -46,7 +45,6 @@ export default function SiteNav({ pages, over }) {
         </Link>
         <div className="sn-links">{links}</div>
         <div className="sn-actions">
-          <ThemeToggle />
           <Link className="sn-signin" to="/login">Sign in</Link>
           <Link className="sn-cta" to="/login?mode=signup"><span className="sn-long">Start free trial</span><span className="sn-short">Free trial</span></Link>
           <button type="button" className="sn-burger" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="sn-menu" onClick={() => setOpen((o) => !o)}>
@@ -60,7 +58,6 @@ export default function SiteNav({ pages, over }) {
           <div className="sn-sheet-end">
             <Link className="sn-cta" to="/login?mode=signup">Start free trial</Link>
             <Link className="sn-signin" to="/login">Sign in</Link>
-            <ThemeToggle />
           </div>
         </div>
       )}

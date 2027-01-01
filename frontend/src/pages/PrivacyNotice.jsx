@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import healthxpLogo from "../assets/logo/healthxp-mark-dark.svg";
+import healthxpLogo from "../assets/logo/healthxp-mark-light.svg";
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:6100/api";
 
@@ -93,7 +93,7 @@ export default function PrivacyNotice() {
             {info?.grievance_email ? (
               <>
                 Write to {info.grievance_name ? `${info.grievance_name} at ` : ""}
-                <a href={`mailto:${info.grievance_email}`}>{info.grievance_email}</a>. If you are not satisfied with the reply, you
+                <a style={{ display: "inline-block", padding: "3px 0" }} href={`mailto:${info.grievance_email}`}>{info.grievance_email}</a>. If you are not satisfied with the reply, you
                 may complain to the Data Protection Board of India.
               </>
             ) : (

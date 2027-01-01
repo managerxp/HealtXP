@@ -2,11 +2,12 @@ import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import { themeSwitch } from "../motion/effects";
 
-// index.html applies the saved choice before first paint; this only flips it.
+// Staff screens only. index.html applies the saved choice before first paint; this flips it.
 export default function ThemeToggle({ className = "hx-theme-toggle", showLabel = false, size = 18 }) {
   const [dark, setDark] = useState(() => document.documentElement.dataset.hxTheme === "dark");
   useEffect(() => {
     const sync = () => setDark(document.documentElement.dataset.hxTheme === "dark");
+    sync();
     window.addEventListener("hx-theme", sync);
     return () => window.removeEventListener("hx-theme", sync);
   }, []);

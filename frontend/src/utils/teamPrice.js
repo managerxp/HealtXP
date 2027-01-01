@@ -30,3 +30,20 @@ export function worldMonthly(doctors, yearly) {
   }
   return sum;
 }
+
+// Prices by country: the dollar price in local money. The dirham and riyal are fixed to the dollar; the pound is the
+// rate of 1 January 2027. To change a country's price, change its rate, or the one-time and branch prices beside it.
+// setup: one-time price up to 5 and up to 40 doctors. branch: clinic and hospital, a year.
+const US_ZONES = /^(US|America\/(New_York|Detroit|Chicago|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Adak|Indiana|Kentucky|North_Dakota|Menominee))\b|^Pacific\/Honolulu$/;
+export const COUNTRIES = [
+  { id: "india", name: "India", zone: /^Asia\/(Kolkata|Calcutta)$/ },
+  { id: "uae", name: "United Arab Emirates", sign: "AED\u00a0", money: "UAE dirhams", rate: 3.6725, setup: [1099, 5500], branch: [1099, 3299], zone: /^Asia\/Dubai$/ },
+  { id: "uk", name: "United Kingdom", sign: "\u00a3", money: "pounds", rate: 0.79, setup: [239, 1190], branch: [239, 709], zone: /^Europe\/(London|Belfast)$/ },
+  { id: "us", name: "United States", sign: "$", money: "US dollars", rate: 1, setup: [299, 1500], branch: [299, 899], zone: US_ZONES },
+  { id: "saudi", name: "Saudi Arabia", sign: "SAR\u00a0", money: "Saudi riyals", rate: 3.75, setup: [1119, 5600], branch: [1119, 3369], zone: /^Asia\/Riyadh$/ },
+  { id: "other", name: "Other countries", sign: "$", money: "US dollars", rate: 1, setup: [299, 1500], branch: [299, 899], zone: /./ },
+];
+// the visitor's likely country, from the computer's time zone; the list on the page changes it
+export const countryFor = (zone) => COUNTRIES.find((c) => c.zone.test(zone || "-"));
+export const countryMonthly = (country, doctors, yearly) => Math.round(worldMonthly(doctors, yearly) * country.rate);
+export const localMoney = (country, n) => country.sign + Math.round(n).toLocaleString("en-US");

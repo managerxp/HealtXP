@@ -1,13 +1,22 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <script>try { var t = localStorage.getItem("hx_theme"); if (t === "dark") document.documentElement.dataset.hxTheme = t; } catch (e) {}</script>
+    <script>
+      // Dark mode belongs to the staff screens. The website, sign in and patient pages are always light.
+      window.hxTheme = function () {
+        var dark = false;
+        try { dark = localStorage.getItem("hx_theme") === "dark"; } catch (e) { /* private mode */ }
+        if (/^\/(|(features|pricing|contact|why|modules|how-it-works|login|patient-login|patient-portal|pay|clinic|privacy|queue|waiting-room|feedback)(\/.*)?)$/.test(location.pathname)) dark = false;
+        document.documentElement.dataset.hxTheme = dark ? "dark" : "light";
+      };
+      hxTheme();
+    </script>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/healthxp-favicon.svg" />
     <link rel="icon" type="image/png" href="/healthxp-favicon.png" />
     <link rel="apple-touch-icon" href="/healthxp-favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>HealthXP — Hospital Information Management System</title>
+    <title>HealthXP: hospital software for clinics and hospitals</title>
     <meta name="description" content="Hospital software for OPD, wards, lab, pharmacy and billing in one place. Free for 14 days." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://health.managerxp.com/" />

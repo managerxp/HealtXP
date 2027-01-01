@@ -17,7 +17,7 @@ export default function WhiteLabel() {
       <div className="hxp-lp-wrap">
       <div>
         <h2 id="wl-title">HealthXP under your own name</h2>
-        <p>White label for hospital groups and partners, running on your own premises. Priced for each customer.</p>
+        <p>White label for hospital groups and partners, running on your own premises. There is no fixed price: tell us what you need and we confirm it with you.</p>
         <a className="hxp-lp-btn hxp-lp-btn--primary" href={CONTACT}>Ask about white label</a>
       </div>
       <dl>

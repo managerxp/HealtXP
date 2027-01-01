@@ -86,7 +86,7 @@ export default function Tower({ lit, className, label }) {
       if (visible && dark && !still) frame = requestAnimationFrame(tick);
     });
 
-    Promise.all([load(darkUrl), load(litUrl)]).then(([a, b]) => {
+    const fetchPictures = () => Promise.all([load(darkUrl), load(litUrl)]).then(([a, b]) => {
       if (gone) return;
       dark = a; bright = b;
       // without movement (asked for, or a tab in the background) show the result at once
@@ -96,7 +96,10 @@ export default function Tower({ lit, className, label }) {
       redraw.current();
       watch.observe(canvas);
     });
-    return () => { gone = true; cancelAnimationFrame(frame); watch.disconnect(); redraw.current = () => {}; };
+    // far down the home page: the pictures are fetched only when the visitor comes near
+    const near = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { near.disconnect(); fetchPictures(); } }, { rootMargin: "800px" });
+    near.observe(canvas);
+    return () => { gone = true; near.disconnect(); cancelAnimationFrame(frame); watch.disconnect(); redraw.current = () => {}; };
   }, []);
 
   useEffect(() => { redraw.current(); }, [lit]);

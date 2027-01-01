@@ -1,23 +1,25 @@
 import { useMode } from "./utils/appMode";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useLayoutEffect } from "react";
 import {
   BrowserRouter as Router,
   Routes,
   Route,
   Navigate,
+  useLocation,
 } from "react-router-dom";
 import { ChakraProvider, Tr } from "@chakra-ui/react";
 import { AuthProvider } from "./context/AuthContext";
 import theme from "./theme/theme";
 
-import Login from "./pages/Login";
+// visitors to the website should not have to download the staff screens first
+const Login = lazy(() => import("./pages/Login"));
 const LandingPage = lazy(() => import("./pages/LandingPage"));
 const FullDashboard = lazy(() => import("./pages/Dashboard"));
 const Explain3D = lazy(() => import("./pages/Explain3D"));
 const ClinicHome = lazy(() => import("./pages/ClinicHome"));
 const Dashboard = () => (useMode()[0] === "clinic" ? <ClinicHome /> : <FullDashboard />);
-import Layout from "./components/ui/Layout/Layout";
-import AdminLayout from "./components/ui/Layout/AdminLayout";
+const Layout = lazy(() => import("./components/ui/Layout/Layout"));
+const AdminLayout = lazy(() => import("./components/ui/Layout/AdminLayout"));
 import ProtectedRoute from "./components/ui/Auth/ProtectedRoute";
 //import AddEmployee from "./pages/AddEmployees/AddEmployee";
 const AddEmployee = lazy(() => import("./modules/HRModule/AddEmployees/AddEmployee"));
@@ -471,11 +473,19 @@ const OtResources = lazy(() => import("./pages/OtResources.jsx"));
 const OtBilling = lazy(() => import("./pages/OtBilling.jsx"));
 const OtDashboard = lazy(() => import("./pages/OtDashboard.jsx"));
 
+// light on the website, the saved choice on the staff screens; the rule itself is in index.html
+function PageTheme() {
+  const { pathname } = useLocation();
+  useLayoutEffect(() => { window.hxTheme(); window.dispatchEvent(new Event("hx-theme")); }, [pathname]);
+  return null;
+}
+
 function App() {
   return (
     <ChakraProvider theme={theme}>
       <AuthProvider>
         <Router>
+          <PageTheme />
           <Suspense fallback={<SpinnerComponent text="Loading..." />}>
           <Routes>
             <Route path="/features" element={<LandingPage page="features" />} />
