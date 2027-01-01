@@ -50,3 +50,23 @@ export function useStage(build, value, { distance = 14, turn = 0.8 } = {}) {
   useEffect(() => { scene.current?.set(value); }, [value]);
   return { host, failed };
 }
+
+// fine surface detail, worked out in the shader so the model file stays small
+export function grained(material, size, depth) {
+  material.onBeforeCompile = (s) => {
+    s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vSpot;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvSpot = position;");
+    s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>
+      varying vec3 vSpot;
+      float hash3(vec3 p){ p = fract(p * 0.3183 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+      float grain3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(mix(hash3(i), hash3(i + vec3(1,0,0)), f.x), mix(hash3(i + vec3(0,1,0)), hash3(i + vec3(1,1,0)), f.x), f.y),
+                   mix(mix(hash3(i + vec3(0,0,1)), hash3(i + vec3(1,0,1)), f.x), mix(hash3(i + vec3(0,1,1)), hash3(i + vec3(1,1,1)), f.x), f.y), f.z); }`)
+      .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
+      { float h = grain3(vSpot * ${size.toFixed(1)}) * ${depth.toFixed(4)};
+        vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx);
+        float det = dot(sx, r1);
+        normal = normalize(abs(det) * normal - sign(det) * (dFdx(h) * r1 + dFdy(h) * r2)); }`);
+  };
+  material.customProgramCacheKey = () => `grain${size}-${depth}`;
+  return material;
+}
