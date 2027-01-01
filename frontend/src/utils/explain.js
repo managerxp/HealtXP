@@ -60,6 +60,19 @@ export const IVF = [
   ["Embryo transfer", "A thin soft tube places the embryo into the womb. It usually feels like a smear test. Other good embryos can be frozen."],
   ["The pregnancy test", "About two weeks later a blood test shows whether the embryo has settled into the womb. Not every transfer leads to pregnancy."],
 ];
+// the closer looks inside two of the steps
+export const IVF_MORE = {
+  2: [
+    ["In a dish", "Many sperm are placed around the egg. One gets through the clear shell and joins with it."],
+    ["One sperm (ICSI)", "The egg is held still with a soft glass holder, and one sperm is placed inside it through a very fine glass needle."],
+  ],
+  3: [
+    ["Day 1", "Two small circles can be seen inside. One comes from the egg and one from the sperm, which shows they have joined."],
+    ["Day 2", "The cell has divided. There are usually two to four cells."],
+    ["Day 3", "There are usually about six to eight cells. Some embryos are transferred now."],
+    ["Day 5", "The embryo is now a blastocyst, a hollow ball of many cells. The group inside grows into the baby, and the outer layer helps form the placenta."],
+  ],
+};
 // where this cycle has reached, from its record
 export function ivfStep(cycle) {
   const has = (kind) => cycle?.events?.some((e) => e.kind === kind);

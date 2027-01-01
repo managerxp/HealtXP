@@ -1,4 +1,4 @@
-# The placenta and the womb from the HuBMAP Human Reference Atlas (CC BY 4.0, credit HuBMAP).
+# The placenta from the HuBMAP Human Reference Atlas (CC BY 4.0, credit HuBMAP).
 # blender --background --python blender/make_real_parts.py -- <downloaded folder> <models folder>
 import bpy, bmesh, os, sys
 from mathutils import Vector
@@ -74,16 +74,3 @@ place = lambda v: (rot @ v - mid) * size
 part("placenta", body, 14000, place)
 part("placentaVessels", [p["VH_F_placenta_vessels"]], 12000, place)
 export("placenta.glb")
-
-# ---- womb, tubes and ovaries for the IVF picture, seen from the front
-parts = {"womb": [me for k, me in load("uterus-female").items() if "cervicovaginal" not in k and "ostium" not in k],
-         "tubes": [*load("fallopian-tube-female-left", False).values(), *load("fallopian-tube-female-right", False).values()],
-         "ovaries": [*load("ovary-female-left", False).values(), *load("ovary-female-right", False).values()]}
-for o in list(bpy.data.objects):
-    bpy.data.objects.remove(o)
-ORIGIN, BIG = Vector((-0.0135, 0.045, 0.045)), 42
-front = lambda v: (v - ORIGIN) * BIG
-part("womb", parts["womb"], 12000, front)
-part("tubes", parts["tubes"], 12000, front)
-part("ovaries", parts["ovaries"], 2000, front)
-export("womb.glb")

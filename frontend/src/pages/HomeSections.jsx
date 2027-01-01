@@ -125,7 +125,7 @@ const PRACTICES = [
   ["Spine", "Show a slipped disc pressing a nerve, worn discs, a collapsed bone or a sideways curve.", spinePic, "A whole spine seen from the side, with the neck, chest and lower back in different colours"],
   ["Eye", "See how light reaches the retina, and what cataract, glaucoma and diabetes change.", eyePic, "An eye cut in half: light passes through the lens and meets on the retina, with the optic nerve behind it"],
   ["Pregnancy", "Follow the baby from week 4 to week 40. Show a low placenta, or a baby lying bottom first or across.", babyPic, "A baby curled up in the womb, joined by the cord to the placenta"],
-  ["Fertility and IVF", "Each stage, from growing the eggs to the pregnancy test.", ivfPic, "A womb with its tubes and ovaries"],
+  ["Fertility and IVF", "Walk through each step: growing and collecting the eggs, fertilisation, the embryo day by day, and the transfer.", ivfPic, "A womb cut open, with its tubes, and ovaries carrying egg sacs"],
   ["Diabetes and general", "The parts of the body linked to a patient's results.", bodyPic, "A see-through body showing the organs"],
 ];
 
