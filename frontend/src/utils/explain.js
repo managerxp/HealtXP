@@ -114,6 +114,15 @@ export const BRAIN = {
   dementia: ["Memory loss (Alzheimer's)", "In Alzheimer's disease, brain cells are slowly lost and the brain shrinks. Memory is often affected first. Some other causes of memory loss can be treated, so tests are needed."],
 };
 
+export const EAR = {
+  hear: ["How we hear", "Sound goes down the canal and shakes the eardrum. Three tiny bones pass the shaking on to the cochlea, a small spiral filled with fluid. Hair cells inside it turn the movement into signals, and the nerve carries them to the brain."],
+  wax: ["Ear wax", "Wax is normal and protects the ear. When it packs the canal, sound is muffled and the ear can feel full. Cotton buds push it deeper. It can be softened with drops, or a doctor can take it out."],
+  fluid: ["Fluid behind the eardrum", "The tube from the ear to the nose is not draining, often after a cold, so fluid collects behind the eardrum. Hearing is dull. If it becomes infected, it hurts and there may be fever. It is common in children and often clears by itself, but it should be checked if it stays."],
+  hole: ["Hole in the eardrum", "An infection, an injury or a sudden change of pressure can tear the eardrum. Hearing is weaker and the ear may leak. Many small holes close by themselves in some weeks if the ear is kept dry. One that stays may need an operation."],
+  inner: ["Hearing loss from the inner ear", "The hair cells in the cochlea are damaged by age, loud noise, illness or some medicines. The wide end, which hears high sounds, usually goes first, so speech sounds unclear. Lost hair cells do not grow back, but a hearing aid can help. If hearing drops suddenly, see a doctor the same day."],
+  spin: ["Spinning from loose crystals", "Tiny crystals have slipped into one of the balance canals. When the head moves they drag the fluid along, and the room seems to spin for a short time. A doctor can guide them back out with a few set head movements."],
+};
+
 export const TOOTH = {
   normal: ["Healthy tooth", "Hard enamel covers the part you see. Below it is dentine, and in the middle are the nerve and blood vessels. The root sits firmly in the jaw bone, with the gum sealed around the neck."],
   early: ["Early decay", "Acid made by bacteria from sugar has started a hole in the enamel. It usually does not hurt yet. At this stage a small filling is often enough, and very early spots can sometimes be stopped with fluoride and good cleaning."],
