@@ -77,3 +77,12 @@ export const BRAIN = {
   parkinson: ["Parkinson's disease", "Cells deep in the brain that make dopamine are slowly lost. Dopamine helps control movement, so shaking, stiffness and slowness appear. Medicines can make up for some of it."],
   dementia: ["Memory loss (Alzheimer's)", "In Alzheimer's disease, brain cells are slowly lost and the brain shrinks. Memory is often affected first. Some other causes of memory loss can be treated, so tests are needed."],
 };
+
+export const KNEE = {
+  normal: ["Healthy knee", "The knee joins the thigh bone to the shin bone, with the kneecap in front. Smooth cartilage covers the ends of the bones so they glide as the knee bends."],
+  inside: ["Inside the knee", "Two cross ligaments in the middle and two at the sides hold the bones together. Between the bones sit two soft cushions, each called a meniscus, which spread the weight."],
+  worn: ["Worn knee (arthritis)", "The smooth cartilage has worn away, often more on one side. Bone can rub on bone and extra bone can grow at the edges. This can cause pain, stiffness and swelling. Exercise and a healthy weight often help."],
+  meniscus: ["Torn meniscus", "One of the cushions has torn. This can happen with a sudden twist, or slowly with age. The knee may hurt, swell, catch or lock. Many tears settle without an operation."],
+  acl: ["Torn front ligament (ACL)", "The front cross ligament has torn, often from a sudden stop or twist in sport. The shin bone can slide too far forward, so the knee may feel as if it gives way. Exercises help, and some people need an operation."],
+  implant: ["Knee replacement", "The worn surfaces are taken off and covered with metal, with hard plastic between them, so bone no longer rubs on bone. It is usually considered when other treatments no longer help enough."],
+};

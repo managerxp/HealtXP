@@ -235,7 +235,7 @@ for side, field in halves.items():
     g = vdb.FloatGrid(3 * H)
     g.copyFromArray(field)
     pts, _, quads = g.convertToPolygons(0.0)
-    pts, quads = np.asarray(pts, float) * H + LOW, np.asarray(quads)[:, ::-1]
+    pts, quads = np.asarray(pts, float) * H + LOW, np.asarray(quads)
     # the sealed hollows nobody can see are left out: only skins joined to a big one are kept
     group = joined(len(pts), quads[:, [0, 1, 2]].ravel(), quads[:, [1, 2, 3]].ravel())
     count = np.bincount(group[quads[:, 0]], minlength=len(pts))

@@ -36,7 +36,7 @@ function tissue(material) { // the fourth colour number says which area a point 
         if (k < 5.5) return vec3(0.80, 0.36, 0.10); if (k < 6.5) return vec3(0.74, 0.55, 0.12); if (k < 7.5) return vec3(0.40, 0.20, 0.54); if (k < 8.5) return vec3(0.60, 0.36, 0.34);
         if (k < 9.5) return vec3(0.10, 0.44, 0.48); return vec3(0.62, 0.52, 0.42); }`)
       .replace("#include <begin_vertex>", `float k = floor(color.a * 255.0 / 16.0 + 0.02); vRest = position; vArea = area(k); vHind = step(8.5, k); vLeaf = vHind * (1.0 - step(9.5, k)) * smoothstep(0.25, 0.5, abs(position.x));
-        vGroove = 1.0 - smoothstep(0.05, 0.19, color.g); vec3 transformed = (position - normal * uShrink * (0.05 + 0.09 * vGroove) * (1.0 - 0.7 * vHind)) * (1.0 - 0.05 * uShrink);`);
+        vGroove = 1.0 - smoothstep(0.05, 0.19, color.g); vec3 transformed = (position - normal * uShrink * (0.05 + 0.065 * vGroove) * (1.0 - 0.7 * vHind)) * (1.0 - 0.05 * uShrink);`);
     s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nuniform float uArea, uClot, uFire, uRing, uShrink; varying vec3 vRest, vArea; varying float vHind, vGroove, vLeaf;")
       .replace("#include <color_fragment>", `#include <color_fragment>
         float deep = dot(diffuseColor.rgb, vec3(0.33)) / 0.30; // keep the shading of the folds

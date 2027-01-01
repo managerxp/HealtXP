@@ -19,6 +19,7 @@ import ivfPic from "../assets/specialities/gynaecology.webp";
 import babyPic from "../assets/specialities/pregnancy.webp";
 import heartPic from "../assets/specialities/heart.webp";
 import brainPic from "../assets/specialities/brain.webp";
+import kneePic from "../assets/specialities/knee.webp";
 import bodyPic from "../assets/specialities/body.webp";
 import { MODULES } from "./SitePages";
 import morningPic from "../assets/hero/wide-14.webp";
@@ -119,6 +120,7 @@ const PRACTICES = [
   ["Dental", "Teeth, gums, roots and jaw. Tap a tooth to record what it needs, then show each treatment step by step.", dentalPic, "Upper and lower teeth in their gums"],
   ["Heart", "A beating heart, whole or opened. Show a narrowed artery, a heart attack, a stent or an uneven beat.", heartPic, "A heart with its arteries"],
   ["Brain", "Every fold, the areas and the inside. Show a stroke, a seizure, Parkinson's disease or memory loss.", brainPic, "A brain seen from the side, with its arteries"],
+  ["Knee", "Bend it, then look inside. Show a worn joint, a torn meniscus, a torn ligament or a knee replacement.", kneePic, "A knee seen from the front and side, with its bones, cartilage and tendons"],
   ["Eye", "Cataract, glaucoma and more, on an eye cut in half.", eyePic, "An eye cut in half"],
   ["Pregnancy", "The baby in the womb, week by week.", babyPic, "A baby before birth"],
   ["Fertility and IVF", "Each stage, from growing the eggs to the pregnancy test.", ivfPic, "A womb with its tubes and ovaries"],
@@ -136,7 +138,7 @@ export function Specialities() {
             {PRACTICES.map(([name], i) => <button key={name} type="button" aria-pressed={i === at} onClick={() => setAt(i)}>{name}</button>)}
           </div>
           <p aria-live="polite">{text}</p>
-          <p className="hs-more">Also set up for orthopaedics, children, ENT, skin, psychiatry, physiotherapy and Ayurveda, with their own menus and forms.</p>
+          <p className="hs-more">Also set up for children, ENT, skin, psychiatry, physiotherapy and Ayurveda, with their own menus and forms.</p>
         </div>
         <img key={src} src={src} width="1000" height="1000" alt={alt} loading="lazy" />
       </div>
