@@ -123,6 +123,15 @@ export const EAR = {
   spin: ["Spinning from loose crystals", "Tiny crystals have slipped into one of the balance canals. When the head moves they drag the fluid along, and the room seems to spin for a short time. A doctor can guide them back out with a few set head movements."],
 };
 
+export const SKIN = {
+  normal: ["Healthy skin", "The top layer keeps water in and germs out. Below it lie hair roots, oil and sweat glands, nerves and blood vessels, and then a layer of fat. New cells form at the bottom of the top layer and take about a month to reach the surface."],
+  acne: ["Acne", "Oil and dead cells block the opening of a hair. Germs grow behind the plug and the skin around it swells, which makes a pimple. A blackhead is a blocked opening that has stayed open. Squeezing can push it deeper and leave a scar. Treatment often needs two months or more to show."],
+  eczema: ["Eczema", "The top layer has become leaky, so water escapes and things that irritate get in. The skin is dry, itchy and sore, and may crack or weep. It cannot be caught from someone else. Using a moisturiser every day helps the skin close again, and the doctor may add a cream for bad spells."],
+  fungal: ["Fungal infection (ringworm)", "This is a fungus, not a worm. It lives in the dead top layer and spreads outwards, so it often makes an itchy ring with a scaly edge. It can pass on through skin, towels and clothes. Finish the whole treatment even when it looks better. Creams that contain a steroid can make it worse."],
+  psoriasis: ["Psoriasis", "The body's defence system makes skin cells grow in days instead of about a month. They pile up into thick patches with silvery scales. It is not an infection and cannot be caught. It comes and goes, and treatment can control it. Tell the doctor about any joint pain."],
+  vitiligo: ["Vitiligo", "The cells that give skin its colour have been lost in some places, so white patches appear. It cannot be caught, and it is not caused by food. The patches burn easily in the sun, so protect them. Treatment brings some colour back for many people, but not for everyone."],
+};
+
 export const TOOTH = {
   normal: ["Healthy tooth", "Hard enamel covers the part you see. Below it is dentine, and in the middle are the nerve and blood vessels. The root sits firmly in the jaw bone, with the gum sealed around the neck."],
   early: ["Early decay", "Acid made by bacteria from sugar has started a hole in the enamel. It usually does not hurt yet. At this stage a small filling is often enough, and very early spots can sometimes be stopped with fluoride and good cleaning."],
