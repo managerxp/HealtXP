@@ -48,6 +48,7 @@ CARDS = {
     "gynaecology": ("womb.glb", {"womb": "e2757f", "tubes": "f0a0a8", "ovaries": "f2cf9a"}, 0),
     "pregnancy": ("baby.glb", {"w34": "eeb193"}, 0),
     "heart": ("heart.glb", {k: None for k in ("outside", "aorta", "lungArtery", "lungVeins", "bodyVeins", "coronary", "cardiacVeins")}, 0),
+    "brain": ("brain.glb", {k: None for k in ("halfL", "halfR", "arteriesL", "arteriesR")}, 62),
     "body": ("body-male.glb", {"body": ("9fc4ff", 0.14), "lungL": "e89aa4", "lungR": "e89aa4", "heart": "d0454f", "liver": "9c4a3c", "stomach": "e7a96b",
                                "gut": "e8b48f", "colon": "c98a6a", "kidneyL": "a8504a", "kidneyR": "a8504a", "brain": "d9a3b5", "windpipe": "cfe3ee", "bladder": "d9c06a"}, 0),
 }

@@ -66,3 +66,14 @@ export const HEART = {
   rhythm: ["Irregular heartbeat (AF)", "In atrial fibrillation the upper chambers quiver instead of squeezing, and the heart beats unevenly. Blood can pool and form clots, so the doctor may advise medicine to lower the chance of a stroke."],
   weak: ["Weak heart (heart failure)", "The muscle has become weak and stretched, so each beat pushes out less blood. This can cause tiredness, breathlessness and swollen legs. Medicines can help the heart work better."],
 };
+
+export const BRAIN = {
+  normal: ["Healthy brain", "The brain controls movement, feeling, speech, memory and mood. The left side controls the right side of the body, and the right side controls the left."],
+  areas: ["What each part does", "Each area leads in certain jobs, but they work together all the time. This is why the signs of a brain problem depend on where it is. In most people speech is led by the left side."],
+  inside: ["Inside the brain", "The folded outer layer does the thinking. Below it, bundles of nerve fibres carry messages. The brainstem joins the brain to the spinal cord and keeps breathing and heartbeat going."],
+  clot: ["Stroke: blocked artery", "A clot has blocked an artery, so part of the brain gets no blood. A drooping face, a weak arm or slurred speech can be the first signs. This is an emergency: some treatments only work in the first hours."],
+  bleed: ["Stroke: bleeding", "A blood vessel has burst, and blood is collecting inside the brain and pressing on it. High blood pressure is a common cause. This is an emergency. Only a scan can tell it from a blocked artery."],
+  seizure: ["Epilepsy (seizure)", "In a seizure, many brain cells fire together by mistake. It can start in one area and spread, or begin on both sides at once. Most stop by themselves in a few minutes. One that lasts more than 5 minutes is an emergency."],
+  parkinson: ["Parkinson's disease", "Cells deep in the brain that make dopamine are slowly lost. Dopamine helps control movement, so shaking, stiffness and slowness appear. Medicines can make up for some of it."],
+  dementia: ["Memory loss (Alzheimer's)", "In Alzheimer's disease, brain cells are slowly lost and the brain shrinks. Memory is often affected first. Some other causes of memory loss can be treated, so tests are needed."],
+};
