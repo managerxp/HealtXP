@@ -6,6 +6,7 @@ const VIEWS = { // each one's 3D code loads only when it is chosen
   Heart: lazy(() => import("../components/Heart3D")),
   Brain: lazy(() => import("../components/Brain3D")),
   Knee: lazy(() => import("../components/Knee3D")),
+  Spine: lazy(() => import("../components/Spine3D")),
   Eye: lazy(() => import("../components/Eye3D")),
   Pregnancy: lazy(() => import("../components/Pregnancy3D")),
   Diabetes: lazy(() => import("../components/Diabetes3D")),

@@ -7,7 +7,7 @@ import numpy as np
 def pack(path):
     d = open(path, "rb").read()
     n = struct.unpack("<I", d[12:16])[0]
-    js, body, out, views = json.loads(d[20:20 + n]), d[28 + n:], b"", []
+    js, body, out, views, seen = json.loads(d[20:20 + n]), d[28 + n:], b"", [], set()
     KIND = {5126: "<f4", 5123: "<u2", 5125: "<u4", 5121: "u1"}
     def column(i):
         a = js["accessors"][i]
@@ -16,6 +16,9 @@ def pack(path):
     for mesh in js["meshes"]:
         for q in mesh["primitives"]:
             for name, i in [*q["attributes"].items(), ("index", q["indices"])]:
+                if i in seen:  # parts of the same make share one list
+                    continue
+                seen.add(i)
                 a, v = column(i)
                 extra = {}
                 if name == "NORMAL":

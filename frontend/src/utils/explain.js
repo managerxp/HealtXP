@@ -86,3 +86,12 @@ export const KNEE = {
   acl: ["Torn front ligament (ACL)", "The front cross ligament has torn, often from a sudden stop or twist in sport. The shin bone can slide too far forward, so the knee may feel as if it gives way. Exercises help, and some people need an operation."],
   implant: ["Knee replacement", "The worn surfaces are taken off and covered with metal, with hard plastic between them, so bone no longer rubs on bone. It is usually considered when other treatments no longer help enough."],
 };
+
+export const SPINE = {
+  normal: ["Healthy spine", "The spine is a stack of 24 small bones on the sacrum. Soft discs between them let it bend and take the load. It protects the spinal cord, and nerves leave it at every level."],
+  inside: ["Inside the lower back", "Cut through the middle. Each disc has a tough ring around a soft centre. Behind the bones runs the canal with the nerves to the legs, bladder and bowel."],
+  slipped: ["Slipped disc", "The soft centre has pushed out through a tear in the ring and presses on a nerve. Pain can run down the leg (sciatica). Most people improve without an operation. Numbness between the legs, new trouble passing urine or stool, or growing leg weakness is an emergency."],
+  worn: ["Worn spine (spondylosis)", "Discs become thinner with age, and extra bone can grow at their edges. This is common, and many people have no pain. Sometimes a nerve has too little room, which can cause leg pain. Staying active often helps."],
+  fracture: ["Collapsed bone (osteoporosis)", "Weak bone has been pressed down at the front into a wedge. It can happen after a small fall, or even lifting something. It causes sudden back pain or loss of height. Treating weak bones helps prevent the next one."],
+  scoliosis: ["Curved spine (scoliosis)", "The spine curves to the side and its bones also turn. It often appears in the growing years, usually without a known cause. Many curves are mild and only need watching. Some need a brace or an operation."],
+};

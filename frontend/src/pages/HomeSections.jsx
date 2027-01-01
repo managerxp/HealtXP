@@ -20,6 +20,7 @@ import babyPic from "../assets/specialities/pregnancy.webp";
 import heartPic from "../assets/specialities/heart.webp";
 import brainPic from "../assets/specialities/brain.webp";
 import kneePic from "../assets/specialities/knee.webp";
+import spinePic from "../assets/specialities/spine.webp";
 import bodyPic from "../assets/specialities/body.webp";
 import { MODULES } from "./SitePages";
 import morningPic from "../assets/hero/wide-14.webp";
@@ -121,6 +122,7 @@ const PRACTICES = [
   ["Heart", "A beating heart, whole or opened. Show a narrowed artery, a heart attack, a stent or an uneven beat.", heartPic, "A heart with its arteries"],
   ["Brain", "Every fold, the areas and the inside. Show a stroke, a seizure, Parkinson's disease or memory loss.", brainPic, "A brain seen from the side, with its arteries"],
   ["Knee", "Bend it, then look inside. Show a worn joint, a torn meniscus, a torn ligament or a knee replacement.", kneePic, "A knee seen from the front and side, with its bones, cartilage and tendons"],
+  ["Spine", "Show a slipped disc pressing a nerve, worn discs, a collapsed bone or a sideways curve.", spinePic, "A whole spine seen from the side, with the neck, chest and lower back in different colours"],
   ["Eye", "Cataract, glaucoma and more, on an eye cut in half.", eyePic, "An eye cut in half"],
   ["Pregnancy", "The baby in the womb, week by week.", babyPic, "A baby before birth"],
   ["Fertility and IVF", "Each stage, from growing the eggs to the pregnancy test.", ivfPic, "A womb with its tubes and ovaries"],
