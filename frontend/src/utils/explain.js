@@ -22,19 +22,26 @@ export function eyeCondition(records) {
   return "normal";
 }
 
-// [from week, model, title, about how long, what is happening]
+// [from week, title, about how long, what is happening]
 export const STAGES = [
-  [4, "w8", "Just beginning", "under 1 cm", "The baby is very small. The heart starts to beat at around 6 weeks, and buds appear for arms and legs."],
-  [8, "w8", "Arms and legs form", "about 2 to 5 cm", "Arms, legs, fingers and toes take shape. The head is large compared with the body."],
-  [12, "w14", "All the main parts are there", "about 6 to 10 cm", "The main organs have formed and now grow. The baby moves, though it is usually too early to feel it."],
-  [16, "w14", "First movements", "about 12 to 20 cm", "Many mothers start to feel small movements between 16 and 22 weeks."],
-  [20, "w22", "Halfway", "about 25 cm, head to heel", "The detailed scan is usually done around now. The baby can begin to hear sounds."],
-  [24, "w22", "Lungs developing", "about 30 to 35 cm", "The lungs are still getting ready. The eyes begin to open at around 26 weeks."],
-  [28, "w34", "Putting on weight", "about 37 to 42 cm", "The baby gains weight quickly. Kicks are felt clearly, so tell the doctor if they become fewer."],
-  [32, "w34", "Turning head down", "about 42 to 47 cm", "Most babies settle head down in these weeks."],
-  [37, "w34", "Full term", "about 48 to 52 cm", "The baby is ready to be born. Labour usually starts between 37 and 42 weeks."],
+  [4, "Just beginning", "under 1 cm", "The baby is very small. The heart starts to beat at around 6 weeks, and buds appear for arms and legs."],
+  [8, "Arms and legs form", "about 2 to 5 cm", "Arms, legs, fingers and toes take shape. The head is large compared with the body."],
+  [12, "All the main parts are there", "about 6 to 10 cm", "The main organs have formed and now grow. The baby moves, though it is usually too early to feel it."],
+  [16, "First movements", "about 12 to 20 cm", "Many mothers start to feel small movements between 16 and 22 weeks."],
+  [20, "Halfway", "about 25 cm, head to heel", "The detailed scan is usually done around now. The baby can begin to hear sounds."],
+  [24, "Lungs developing", "about 30 to 35 cm", "The lungs are still getting ready. The eyes begin to open at around 26 weeks."],
+  [28, "Putting on weight", "about 37 to 42 cm", "The baby gains weight quickly. Kicks are felt clearly, so tell the doctor if they become fewer."],
+  [32, "Turning head down", "about 42 to 47 cm", "Most babies settle head down in these weeks."],
+  [37, "Full term", "about 48 to 52 cm", "The baby is ready to be born. Labour usually starts between 37 and 42 weeks."],
 ];
 export const babyStage = (week) => [...STAGES].reverse().find((s) => week >= s[0]) || STAGES[0];
+
+// how the baby or the placenta lies near the end
+export const LIE = {
+  low: ["Low placenta", "The placenta lies over the way out (placenta praevia). When it is seen low at the 20 week scan, it has usually moved up by the end as the womb grows, so the scan is repeated. If it still covers the way out, the baby is born by caesarean. Any bleeding means coming to the hospital at once, even without pain."],
+  breech: ["Bottom first", "The baby sits with the bottom down (breech). About 3 or 4 babies in 100 still lie this way at full term. The doctor may offer to turn the baby gently from outside, and will talk through the safest way to give birth."],
+  across: ["Lying across", "The baby lies sideways (transverse). Many turn by themselves before the last weeks. If the baby stays this way, a caesarean is usually needed. If the waters break, come to the hospital at once, because the cord can slip out first."],
+};
 
 export const SUGAR = {
   sugar: ["How sugar builds up", "Sugar from food travels in the blood. Insulin, made by the pancreas, moves it into the body's cells. In diabetes there is too little insulin, or it does not work well, so sugar stays in the blood."],

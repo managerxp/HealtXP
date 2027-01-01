@@ -7,7 +7,7 @@ import numpy as np
 def pack(path):
     d = open(path, "rb").read()
     n = struct.unpack("<I", d[12:16])[0]
-    js, body, out, views, seen = json.loads(d[20:20 + n]), d[28 + n:], b"", [], set()
+    js, body, out, views, seen, same = json.loads(d[20:20 + n]), d[28 + n:], b"", [], set(), {}
     KIND = {5126: "<f4", 5123: "<u2", 5125: "<u4", 5121: "u1"}
     def column(i):
         a = js["accessors"][i]
@@ -26,9 +26,13 @@ def pack(path):
                 elif name.startswith("COLOR"):
                     top = {"f": 1, "u": np.iinfo(v.dtype).max if v.dtype.kind == "u" else 1}[v.dtype.kind]
                     v, a["componentType"], a["normalized"] = np.rint(v / top * 255).astype("u1"), 5121, True
+                a.pop("byteOffset", 0)
+                if (v.tobytes(), len(extra)) in same:  # exactly the same list is stored once
+                    a["bufferView"] = same[v.tobytes(), len(extra)]
+                    continue
+                same[v.tobytes(), len(extra)] = len(views)
                 views.append({"buffer": 0, "byteOffset": len(out), "byteLength": v.nbytes, **extra})
                 a["bufferView"] = len(views) - 1
-                a.pop("byteOffset", 0)
                 out += v.tobytes() + b"\0" * (-v.nbytes % 4)
     js["bufferViews"], js["buffers"] = views, [{"byteLength": len(out)}]
     js["extensionsUsed"] = js["extensionsRequired"] = ["KHR_mesh_quantization"]

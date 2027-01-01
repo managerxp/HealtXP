@@ -45,7 +45,6 @@ def mat(h, rough=0.45, alpha=1.0, emit=0.0):
 CARDS = {
     "dental": ("mouth.glb", {**{f"t{q}{n}": None for q in (1, 2, 3, 4) for n in range(1, 9)}, "gumUpper": None, "gumLower": None, "tongue": None}, 28),
     "gynaecology": ("womb.glb", {"womb": "e2757f", "tubes": "f0a0a8", "ovaries": "f2cf9a"}, 0),
-    "pregnancy": ("baby.glb", {"w34": "eeb193"}, 0),
     "heart": ("heart.glb", {k: None for k in ("outside", "aorta", "lungArtery", "lungVeins", "bodyVeins", "coronary", "cardiacVeins")}, 0),
     "brain": ("brain.glb", {k: None for k in ("halfL", "halfR", "arteriesL", "arteriesR")}, 62),
     "body": ("body-male.glb", {"body": ("9fc4ff", 0.14), "lungL": "e89aa4", "lungR": "e89aa4", "heart": "d0454f", "liver": "9c4a3c", "stomach": "e7a96b",
@@ -89,20 +88,6 @@ for name, (file, parts, turn) in CARDS.items():
         for p in ob.data.polygons:
             p.use_smooth = True
         shown.append(ob)
-        if name == "pregnancy":  # the baby is coarse enough to show its facets close up
-            # joined into one fine skin, then the flat faces of the head and back rubbed away; hands and feet only lightly
-            bpy.context.view_layer.objects.active = ob
-            skin = ob.modifiers.new("skin", "REMESH")
-            skin.mode, skin.voxel_size, skin.use_smooth_shade = "VOXEL", max(ob.dimensions) / 190, True
-            bpy.ops.object.modifier_apply(modifier="skin")
-            zs = [(ob.matrix_world @ v.co).z for v in ob.data.vertices]
-            low, tall = min(zs), max(zs) - min(zs)
-            head = ob.vertex_groups.new(name="head")
-            for v, z in zip(ob.data.vertices, zs):
-                head.add([v.index], min(1, max(0, ((z - low) / tall - 0.58) / 0.08)), "REPLACE")
-            for group, times in (("head", 70), ("", 7)):
-                soft = ob.modifiers.new("soft", "SMOOTH")
-                soft.factor, soft.iterations, soft.vertex_group = 0.5, times, group
     bpy.context.view_layer.update()
     pts = [ob.matrix_world @ Vector(c) for ob in shown for c in ob.bound_box]
     low = Vector(min(p[i] for p in pts) for i in range(3))
