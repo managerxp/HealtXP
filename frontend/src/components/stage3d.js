@@ -1,4 +1,4 @@
-// The stage the eye and pregnancy pictures stand on: renderer, studio light, turning by hand, resize, clean-up.
+// The stage most 3D pictures stand on: renderer, studio light, turning by hand, resize, clean-up.
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { gsap } from "gsap";
@@ -26,7 +26,7 @@ export function useStage(build, value, { distance = 14, turn = 0.8 } = {}) {
     let renderer;
     try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch { setFailed(true); return undefined; }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.localClippingEnabled = true;
     el.appendChild(renderer.domElement);
     const world = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
     const pmrem = new THREE.PMREMGenerator(renderer), room = new RoomEnvironment(), env = pmrem.fromScene(room, 0.04);

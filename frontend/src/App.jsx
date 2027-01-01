@@ -13,6 +13,7 @@ import theme from "./theme/theme";
 import Login from "./pages/Login";
 const LandingPage = lazy(() => import("./pages/LandingPage"));
 const FullDashboard = lazy(() => import("./pages/Dashboard"));
+const Explain3D = lazy(() => import("./pages/Explain3D"));
 const ClinicHome = lazy(() => import("./pages/ClinicHome"));
 const Dashboard = () => (useMode()[0] === "clinic" ? <ClinicHome /> : <FullDashboard />);
 import Layout from "./components/ui/Layout/Layout";
@@ -515,6 +516,7 @@ function App() {
             <Route path="/child-health/:patientId" element={<ProtectedRoute><Layout><ChildHealth /></Layout></ProtectedRoute>} />
             <Route path="/pregnancy" element={<ProtectedRoute><Layout><PregnancyCare /></Layout></ProtectedRoute>} />
             <Route path="/pregnancy/:patientId" element={<ProtectedRoute><Layout><PregnancyCare /></Layout></ProtectedRoute>} />
+            <Route path="/explain" element={<ProtectedRoute><Layout><Explain3D /></Layout></ProtectedRoute>} />
             <Route path="/eye" element={<ProtectedRoute><Layout><EyeCare /></Layout></ProtectedRoute>} />
             <Route path="/eye/:patientId" element={<ProtectedRoute><Layout><EyeCare /></Layout></ProtectedRoute>} />
             <Route path="/psychiatry" element={<ProtectedRoute><Layout><PsychiatryCare /></Layout></ProtectedRoute>} />

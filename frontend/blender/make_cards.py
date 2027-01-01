@@ -47,6 +47,7 @@ CARDS = {
     "eye": ("eye.glb", {"sclera": "eef0f4", "choroid": "b8505a", "retina": "f0a36b", "ciliary": "8c5a4a", "iris": "3f8f86", "lens": ("bfe6ff", 0.7), "cornea": ("bfe6ff", 0.3)}, 0),
     "gynaecology": ("womb.glb", {"womb": "e2757f", "tubes": "f0a0a8", "ovaries": "f2cf9a"}, 0),
     "pregnancy": ("baby.glb", {"w34": "eeb193"}, 0),
+    "heart": ("heart.glb", {k: None for k in ("outside", "aorta", "lungArtery", "lungVeins", "bodyVeins", "coronary", "cardiacVeins")}, 0),
     "body": ("body-male.glb", {"body": ("9fc4ff", 0.14), "lungL": "e89aa4", "lungR": "e89aa4", "heart": "d0454f", "liver": "9c4a3c", "stomach": "e7a96b",
                                "gut": "e8b48f", "colon": "c98a6a", "kidneyL": "a8504a", "kidneyR": "a8504a", "brain": "d9a3b5", "windpipe": "cfe3ee", "bladder": "d9c06a"}, 0),
 }

@@ -18,3 +18,5 @@
 .lb-layer circle.lb-hot { fill: #ffb13d; }
 .lb-layer span { position: absolute; left: 0; top: 0; white-space: nowrap; padding: 3px 9px; border-radius: 8px; background: #06141bd9; color: #eaf7fa; font-size: 12.5px; line-height: 18px; font-weight: 600; }
 .lb-layer span.lb-hot { background: #c2620a; color: #fff; }
+.ex-trace { position: absolute; left: 12px; bottom: 10px; width: min(240px, 44%); height: auto; pointer-events: none; }
+.ex-trace[hidden], .ex-stage[hidden] { display: none; }

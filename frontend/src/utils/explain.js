@@ -1,4 +1,4 @@
-// Words and choices behind the 3D eye and pregnancy pictures. General facts for explaining, not advice.
+// Words and choices behind the 3D pictures. General facts for explaining, not advice.
 export const EYE = {
   normal: ["Healthy eye", "Light comes through the clear front and the lens, and is focused on the retina at the back. The optic nerve carries the picture to the brain."],
   cataract: ["Cataract", "The clear lens has become cloudy. Light scatters inside it, so sight is hazy or dim and lights glare."],
@@ -56,3 +56,13 @@ export function ivfStep(cycle) {
   const has = (kind) => cycle?.events?.some((e) => e.kind === kind);
   return has("outcome") ? 5 : has("transfer") ? 4 : cycle?.embryos?.length ? 3 : has("retrieval") ? 2 : 0;
 }
+
+export const HEART = {
+  normal: ["Healthy heart", "The heart is a muscle that pumps blood all day. The right side sends blood to the lungs to pick up oxygen. The left side sends it to the whole body. Its own arteries run over the surface and feed the muscle."],
+  inside: ["Inside the heart", "Blood fills the two upper chambers, passes down through the valves, and is pushed out by the two lower chambers. The valves close behind it, so it moves only one way."],
+  narrowed: ["Narrowed artery", "Fatty build-up has narrowed an artery that feeds the heart. The muscle may not get enough blood when it works harder, which can cause chest pain or breathlessness on effort."],
+  attack: ["Heart attack", "A clot has blocked the artery, so part of the muscle gets no blood and starts to be harmed within minutes. This is an emergency: the sooner the artery is opened, the more muscle is saved."],
+  stent: ["After a stent", "A small balloon has pushed the build-up aside and a fine metal tube, the stent, holds the artery open. Medicines to prevent clots are needed afterwards. Do not stop them without asking the doctor."],
+  rhythm: ["Irregular heartbeat (AF)", "In atrial fibrillation the upper chambers quiver instead of squeezing, and the heart beats unevenly. Blood can pool and form clots, so the doctor may advise medicine to lower the chance of a stroke."],
+  weak: ["Weak heart (heart failure)", "The muscle has become weak and stretched, so each beat pushes out less blood. This can cause tiredness, breathlessness and swollen legs. Medicines can help the heart work better."],
+};

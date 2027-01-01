@@ -17,6 +17,7 @@ import dentalPic from "../assets/specialities/dental.webp";
 import eyePic from "../assets/specialities/eye.webp";
 import ivfPic from "../assets/specialities/gynaecology.webp";
 import babyPic from "../assets/specialities/pregnancy.webp";
+import heartPic from "../assets/specialities/heart.webp";
 import bodyPic from "../assets/specialities/body.webp";
 import { MODULES } from "./SitePages";
 import morningPic from "../assets/hero/wide-14.webp";
@@ -115,6 +116,7 @@ export function OnThePhone() {
 // the ones with a picture have a 3D view in the app, and the picture is of that same model
 const PRACTICES = [
   ["Dental", "Teeth, gums, roots and jaw. Tap a tooth to record what it needs, then show each treatment step by step.", dentalPic, "Upper and lower teeth in their gums"],
+  ["Heart", "A beating heart, whole or opened. Show a narrowed artery, a heart attack, a stent or an uneven beat.", heartPic, "A heart with its arteries"],
   ["Eye", "Cataract, glaucoma and more, on an eye cut in half.", eyePic, "An eye cut in half"],
   ["Pregnancy", "The baby in the womb, week by week.", babyPic, "A baby before birth"],
   ["Fertility and IVF", "Each stage, from growing the eggs to the pregnancy test.", ivfPic, "A womb with its tubes and ovaries"],
@@ -132,7 +134,7 @@ export function Specialities() {
             {PRACTICES.map(([name], i) => <button key={name} type="button" aria-pressed={i === at} onClick={() => setAt(i)}>{name}</button>)}
           </div>
           <p aria-live="polite">{text}</p>
-          <p className="hs-more">Also set up for orthopaedics, children, ENT, skin, heart, neurology, psychiatry, physiotherapy and Ayurveda, with their own menus and forms.</p>
+          <p className="hs-more">Also set up for orthopaedics, children, ENT, skin, neurology, psychiatry, physiotherapy and Ayurveda, with their own menus and forms.</p>
         </div>
         <img key={src} src={src} width="1000" height="1000" alt={alt} loading="lazy" />
       </div>

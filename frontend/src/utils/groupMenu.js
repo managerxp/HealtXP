@@ -1,6 +1,6 @@
 // The server's permissions keep every clinical page under "OPD". This only sorts them for the eye:
 // OPD in the order a visit happens, specialties together, hospital services together.
-const OPD = ["/book-visit", "/opd-checkin", "/opd-casesheets", "/opd-consultation", "/opd-prescriptions", "/lab-reports",
+const OPD = ["/book-visit", "/opd-checkin", "/opd-casesheets", "/opd-consultation", "/explain", "/opd-prescriptions", "/lab-reports",
   "/active-visits", "/nursing", "/monitoring-dashboard", "/waiting-room-control", "/referral-tracker", "/video-visits", "/custom-forms"];
 // daily lab work first, in order; set-up pages after
 const LAB = ["/sample-collection", "/verify-sample", "/add-test-result-entry", "/lab-interpretation", "/lab-interpretation-verification", "/lab-reports"];

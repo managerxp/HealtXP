@@ -13,7 +13,7 @@ export const getSpeciality = () => localStorage.getItem(SPECIALITY_KEY) || "";
 const ONLY_FOR = {
   "/dental": ["dental-clinic"], "/eye": ["eye-clinic"], "/optical": ["eye-clinic"], "/pregnancy": ["gynaecology-clinic", "fertility-clinic"],
   "/ivf": ["fertility-clinic", "gynaecology-clinic"], "/child-health": ["paediatric-clinic"], "/diabetes": ["diabetology-clinic"],
-  "/psychiatry": ["psychiatry-clinic"], "/ayurveda": ["ayurveda-clinic"],
+  "/psychiatry": ["psychiatry-clinic"], "/ayurveda": ["ayurveda-clinic"], "/explain": ["cardiology-clinic"], // the others have theirs on their own page
 };
 const SEES_ALL = ["", "general-clinic", "multi-speciality-clinic", "general-hospital", "multi-speciality-hospital"];
 export const specialityModules = (modules, speciality = getSpeciality()) => {
@@ -48,7 +48,7 @@ export const CLINIC_MENU = {
   Dashboard: true,
   Patients: true,
   "Patient Registration": true,
-  OPD: ["/book-visit", "/opd-checkin", "/active-visits", "/opd-casesheets", "/opd-consultation", "/opd-prescriptions", "/lab-reports",
+  OPD: ["/book-visit", "/opd-checkin", "/active-visits", "/opd-casesheets", "/opd-consultation", "/explain", "/opd-prescriptions", "/lab-reports",
     "/dental", "/eye", "/optical", "/diabetes", "/psychiatry", "/pregnancy", "/child-health", "/ivf", "/ayurveda"],
   Billing: ["/billing", "/payment"],
   Pharmacy: ["/pharmacy/prescriptions", "/pharmacy/dispense", "/pharmacy/stock"],

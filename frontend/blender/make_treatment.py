@@ -6,7 +6,8 @@
 import bpy, math, os, sys
 import numpy as np
 import openvdb as vdb
-from mathutils import Vector
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pack import pack
 
 SRC, OUT = sys.argv[sys.argv.index("--") + 1:]
 S = 0.21  # millimetres to screen units
@@ -282,36 +283,5 @@ def implant():  # a tapered screw with a true helical thread
 implant()
 bpy.context.view_layer.update()
 bpy.ops.export_scene.gltf(filepath=OUT, export_format="GLB", export_yup=True, export_materials="NONE", export_texcoords=False, export_vertex_color="ACTIVE", export_animations=False)
+pack(OUT)
 print("TREATMENT", {o.name: len(o.data.polygons) for o in bpy.data.objects}, round(os.path.getsize(OUT) / 1e6, 2), "MB")
-
-
-# ---- pack: whole numbers instead of decimals, which the browser reads directly, for a file less than half the size ----
-import json, struct
-d = open(OUT, "rb").read()
-n = struct.unpack("<I", d[12:16])[0]
-js, body, out, views = json.loads(d[20:20 + n]), d[28 + n:], b"", []
-KIND = {5126: "<f4", 5123: "<u2", 5125: "<u4", 5121: "u1"}
-def column(i):
-    a = js["accessors"][i]
-    v, w = js["bufferViews"][a["bufferView"]], {"SCALAR": 1, "VEC3": 3, "VEC4": 4}[a["type"]]
-    return a, np.frombuffer(body, KIND[a["componentType"]], a["count"] * w, v.get("byteOffset", 0) + a.get("byteOffset", 0)).reshape(-1, w)
-for mesh in js["meshes"]:
-    for q in mesh["primitives"]:
-        for name, i in [*q["attributes"].items(), ("index", q["indices"])]:
-            a, v = column(i)
-            extra = {}
-            if name == "NORMAL":
-                v, a["componentType"], a["normalized"], extra = np.pad(np.rint(v * 127).astype("i1"), ((0, 0), (0, 1))), 5120, True, {"byteStride": 4}
-            elif name.startswith("COLOR"):
-                top = {"f": 1, "u": np.iinfo(v.dtype).max if v.dtype.kind == "u" else 1}[v.dtype.kind]
-                v, a["componentType"], a["normalized"] = np.rint(v / top * 255).astype("u1"), 5121, True
-            views.append({"buffer": 0, "byteOffset": len(out), "byteLength": v.nbytes, **extra})
-            a["bufferView"] = len(views) - 1
-            a.pop("byteOffset", 0)
-            out += v.tobytes() + b"\0" * (-v.nbytes % 4)
-js["bufferViews"], js["buffers"] = views, [{"byteLength": len(out)}]
-js["extensionsUsed"] = js["extensionsRequired"] = ["KHR_mesh_quantization"]
-t = json.dumps(js, separators=(",", ":")).encode()
-t += b" " * (-len(t) % 4)
-open(OUT, "wb").write(struct.pack("<4sIII4s", b"glTF", 2, 28 + len(t) + len(out), len(t), b"JSON") + t + struct.pack("<I4s", len(out), b"BIN\0") + out)
-print("PACKED", round(os.path.getsize(OUT) / 1e6, 2), "MB")
