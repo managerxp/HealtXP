@@ -15,6 +15,7 @@ import phoneBook from "../assets/screens/phone-book.webp";
 import phoneHome from "../assets/screens/phone-home.webp";
 import earPic from "../assets/specialities/ear.webp";
 import skinPic from "../assets/specialities/skin.webp";
+import lungsPic from "../assets/specialities/lungs.webp";
 import dentalPic from "../assets/specialities/dental.webp";
 import eyePic from "../assets/specialities/eye.webp";
 import ivfPic from "../assets/specialities/gynaecology.webp";
@@ -128,6 +129,7 @@ const PRACTICES = [
   ["Eye", "See how light reaches the retina, and what cataract, glaucoma and diabetes change.", eyePic, "An eye cut in half: light passes through the lens and meets on the retina, with the optic nerve behind it"],
   ["Ear", "Follow a sound from the outer ear to the nerve. Show packed wax, fluid behind the eardrum, a hole in it, hearing loss or dizziness.", earPic, "An ear cut open from the front, with the canal, eardrum, hearing bones and the spiral of the inner ear"],
   ["Skin", "Show what lies under the surface, and what acne, eczema, ringworm, psoriasis and vitiligo do to it.", skinPic, "A cut block of skin with its hairs, glands, blood vessels and the fat below"],
+  ["Children", "See how a child breathes. Show asthma, bronchiolitis, pneumonia, or a peanut stuck in the airway.", lungsPic, "A child's lungs, one cut open to show the airways and blood vessels inside"],
   ["Pregnancy", "Follow the baby from week 4 to week 40. Show a low placenta, or a baby lying bottom first or across.", babyPic, "A baby curled up in the womb, joined by the cord to the placenta"],
   ["Fertility and IVF", "Walk through each step: growing and collecting the eggs, fertilisation, the embryo day by day, and the transfer.", ivfPic, "A womb cut open, with its tubes, and ovaries carrying egg sacs"],
   ["Diabetes and general", "Show how sugar builds up and what it harms, or light up the body parts behind a patient's results.", sugarPic, "The pancreas sends insulin into a blood vessel, and sugar passes from the blood into body cells"],
@@ -144,7 +146,7 @@ export function Specialities() {
             {PRACTICES.map(([name], i) => <button key={name} type="button" aria-pressed={i === at} onClick={() => setAt(i)}>{name}</button>)}
           </div>
           <p aria-live="polite">{text}</p>
-          <p className="hs-more">Also set up for children, psychiatry, physiotherapy and Ayurveda, with their own menus and forms.</p>
+          <p className="hs-more">Also set up for psychiatry, physiotherapy and Ayurveda, with their own menus and forms.</p>
         </div>
         <img key={src} src={src} width="1000" height="1000" alt={alt} loading="lazy" />
       </div>

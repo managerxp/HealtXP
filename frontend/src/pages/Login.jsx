@@ -27,6 +27,7 @@ import "./Login.css";
 import hospitalPic from "../assets/hero/tall-08.webp";
 import earPic from "../assets/specialities/ear.webp";
 import skinPic from "../assets/specialities/skin.webp";
+import lungsPic from "../assets/specialities/lungs.webp";
 import dentalPic from "../assets/specialities/dental.webp";
 import eyePic from "../assets/specialities/eye.webp";
 import babyPic from "../assets/specialities/pregnancy.webp";
@@ -34,7 +35,7 @@ import wombPic from "../assets/specialities/gynaecology.webp";
 import sugarPic from "../assets/specialities/diabetes.webp";
 
 // specialities with their own 3D model; the others show the hospital
-const PICTURES = { "dental-clinic": dentalPic, "eye-clinic": eyePic, "ent-clinic": earPic, "skin-clinic": skinPic, "gynaecology-clinic": babyPic, "fertility-clinic": wombPic, "diabetology-clinic": sugarPic };
+const PICTURES = { "dental-clinic": dentalPic, "eye-clinic": eyePic, "ent-clinic": earPic, "skin-clinic": skinPic, "paediatric-clinic": lungsPic, "gynaecology-clinic": babyPic, "fertility-clinic": wombPic, "diabetology-clinic": sugarPic };
 
 const API_BASE = import.meta.env.VITE_API_URL || `${API_ORIGIN}/api`;
 

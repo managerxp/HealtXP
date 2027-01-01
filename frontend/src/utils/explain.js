@@ -132,6 +132,14 @@ export const SKIN = {
   vitiligo: ["Vitiligo", "The cells that give skin its colour have been lost in some places, so white patches appear. It cannot be caught, and it is not caused by food. The patches burn easily in the sun, so protect them. Treatment brings some colour back for many people, but not for everyone."],
 };
 
+export const LUNGS = {
+  normal: ["Healthy breathing", "Air goes down the windpipe and through smaller and smaller airways to millions of tiny air sacs. There, oxygen passes into the blood and used air comes out. A child's airways are narrow, so even a little swelling or mucus can make breathing hard."],
+  asthma: ["Asthma", "The airways are easily upset. Dust, smoke, a cold or exercise can set them off: the muscle around them tightens, the lining swells and mucus collects. The chest feels tight and may whistle. A reliever inhaler relaxes the muscle. A preventer calms the swelling, and works only if it is used every day as the doctor says."],
+  bronchiolitis: ["Bronchiolitis", "A virus, common in babies and children under two, makes the smallest airways swell and fill with mucus. It starts like a cold, then come cough, fast breathing and poor feeding. Most get better at home in two to three weeks with small, frequent feeds. Antibiotics do not work on a virus."],
+  pneumonia: ["Pneumonia", "Germs have infected part of a lung. The air sacs there fill with fluid, so less oxygen reaches the blood. There may be fever, cough and fast breathing. If the doctor gives antibiotics, finish the full course. Vaccines prevent many cases."],
+  stuck: ["Something stuck in the airway", "A small object, here a peanut, has gone down the wrong way. It often lands in the right airway, which is wider and straighter. Sudden choking, or a cough or wheeze that does not go away, may be the only sign. It has to be taken out in hospital. Do not give whole nuts to children under five."],
+};
+
 export const TOOTH = {
   normal: ["Healthy tooth", "Hard enamel covers the part you see. Below it is dentine, and in the middle are the nerve and blood vessels. The root sits firmly in the jaw bone, with the gum sealed around the neck."],
   early: ["Early decay", "Acid made by bacteria from sugar has started a hole in the enamel. It usually does not hurt yet. At this stage a small filling is often enough, and very early spots can sometimes be stopped with fluoride and good cleaning."],
