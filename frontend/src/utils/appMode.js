@@ -13,7 +13,7 @@ export const getSpeciality = () => localStorage.getItem(SPECIALITY_KEY) || "";
 const ONLY_FOR = {
   "/dental": ["dental-clinic"], "/eye": ["eye-clinic"], "/optical": ["eye-clinic"], "/pregnancy": ["gynaecology-clinic", "fertility-clinic"],
   "/ivf": ["fertility-clinic", "gynaecology-clinic"], "/child-health": ["paediatric-clinic"], "/diabetes": ["diabetology-clinic"],
-  "/psychiatry": ["psychiatry-clinic"], "/ayurveda": ["ayurveda-clinic"], "/explain": ["cardiology-clinic", "neurology-clinic", "orthopaedic-clinic", "physiotherapy-clinic"], // the others have theirs on their own page
+  "/psychiatry": ["psychiatry-clinic"], "/ayurveda": ["ayurveda-clinic"], "/explain": ["cardiology-clinic", "neurology-clinic", "orthopaedic-clinic", "physiotherapy-clinic", "ent-clinic", "skin-clinic", "paediatric-clinic", "pulmonology-clinic"], // the others have theirs on their own page
 };
 const SEES_ALL = ["", "general-clinic", "multi-speciality-clinic", "general-hospital", "multi-speciality-hospital"];
 export const specialityModules = (modules, speciality = getSpeciality()) => {

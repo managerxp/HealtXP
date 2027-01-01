@@ -28,6 +28,21 @@ export const TEMPLATES = {
   "history-paediatrics": { name: "Paediatric history", description: "Child's history taken at the first visit.", fields: [
     H("Problem"), T("Main complaint"), S("Since when", DAYS), Y("Fever"), Y("Eating less than usual"), Y("Playing less than usual"),
     H("Background"), S("Birth", ["Full term", "Premature"]), S("Feeding", ["Breast milk", "Formula", "Breast milk and solids", "Family food"]), Y("Vaccinations up to date"), Y("Known allergies"), L("Medicines taken now")] },
+  "history-gastroenterology": { name: "Gastroenterology history", description: "Stomach, bowel and liver related history taken at the first visit.", fields: [
+    H("Symptoms"), M("Symptoms", ["Stomach pain", "Heartburn", "Vomiting", "Loose motions", "Constipation", "Difficulty swallowing", "Yellow eyes or skin"]), S("Since when", DAYS), Y("Blood in stool or vomit"), Y("Unexplained weight loss"), L("Describe in the patient's words"),
+    H("Background"), M("Known conditions", ["Acidity or ulcer", "Liver disease", "Gallstones", "Diabetes"]), T("Last endoscopy or colonoscopy"), Y("Alcohol"), Y("Family history of stomach or bowel disease"), L("Medicines taken now")] },
+  "history-pulmonology": { name: "Pulmonology history", description: "Lung and breathing related history taken at the first visit.", fields: [
+    H("Symptoms"), M("Symptoms", ["Cough", "Phlegm", "Breathlessness", "Wheezing", "Chest pain", "Fever"]), S("Since when", DAYS), Y("Blood when coughing"), Y("Wakes at night because of breathing"), L("Describe in the patient's words"),
+    H("Background"), M("Known conditions", ["Asthma", "COPD", "Previous tuberculosis", "Allergies", "Sleep apnoea"]), Y("Smoker"), T("Work or home exposure to dust or smoke"), L("Inhalers and medicines taken now")] },
+  "history-urology": { name: "Urology history", description: "Kidney, bladder and prostate related history taken at the first visit.", fields: [
+    H("Symptoms"), M("Symptoms", ["Burning when passing urine", "Passing urine often", "Getting up at night to pass urine", "Weak stream", "Leaking urine", "Pain in the side or back"]), S("Since when", DAYS), Y("Blood in urine"), L("Describe in the patient's words"),
+    H("Background"), M("Known conditions", ["Kidney stones", "Prostate problem", "Repeated urine infections", "Diabetes", "High blood pressure"]), Y("Previous urinary operation or catheter"), L("Medicines taken now")] },
+  "history-dermatology": { name: "Dermatology history", description: "Skin, hair and nail history taken at the first visit.", fields: [
+    H("Problem"), M("Problem", ["Rash", "Itching", "Pimples", "Patches", "Hair loss", "Nail change", "A mole or lump"]), T("Where on the body"), S("Since when", DAYS), Y("Spreading"), Y("Anyone at home has the same"), L("Describe in the patient's words"),
+    H("Background"), Y("Known allergies"), T("Allergy details"), Y("Family history of skin disease"), L("Creams and medicines used so far")] },
+  "history-ent": { name: "ENT history", description: "Ear, nose and throat history taken at the first visit.", fields: [
+    H("Symptoms"), M("Symptoms", ["Ear pain", "Ear discharge", "Hearing less", "Ringing in the ear", "Giddiness", "Blocked nose", "Nose bleed", "Sore throat", "Voice change"]), S("Side", ["Left", "Right", "Both"]), S("Since when", DAYS), L("Describe in the patient's words"),
+    H("Background"), Y("Previous ear, nose or throat operation"), Y("Known allergies"), Y("Loud noise at work"), L("Medicines taken now")] },
 };
 export const templateDesign = (key) => TEMPLATES[key] && ({ name: TEMPLATES[key].name, description: TEMPLATES[key].description, fields: TEMPLATES[key].fields });
 export const templateList = () => Object.entries(TEMPLATES).map(([key, t]) => ({ key, name: t.name, description: t.description, questions: t.fields.filter((f) => f.type !== "heading").length }));

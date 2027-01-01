@@ -89,6 +89,10 @@ export const BUILTIN = [
     ["physiotherapy-clinic", "Physiotherapy Clinic", "Physiotherapy", ["Physiotherapist"]],
     ["fertility-clinic", "Fertility (IVF) Clinic", "Reproductive Medicine", ["Fertility Specialist", "Gynecologist"]],
     ["ayurveda-clinic", "Ayurveda Clinic", "Ayurveda", ["Ayurveda Physician"]],
+    ["gastroenterology-clinic", "Gastroenterology Clinic", "Gastroenterology", ["Gastroenterologist"]],
+    ["pulmonology-clinic", "Pulmonology Clinic", "Pulmonology", ["Pulmonologist"]],
+    ["urology-clinic", "Urology Clinic", "Urology", ["Urologist"]],
+    ["oncology-clinic", "Oncology Clinic", "Oncology", ["Oncologist"]],
   ].map(([key, name, dept, sp]) => make(key, name, "clinic", `A single-speciality clinic: ${dept}.`, {
     roles: plain(R.core), designations: plain(DESIG_CLINIC), departments: plain([dept, "Reception", "Nursing", "Billing", "Administration"]), specializations: specs(sp), leave_types: [],
   }, clinicPerms)),

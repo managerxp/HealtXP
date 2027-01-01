@@ -1,13 +1,14 @@
 // The "Speciality" choices at onboarding. Each key is a built-in starting set (backend/utils/masterTemplates.js).
 const SINGLE = [
-  ["dental-clinic", "Dental"], ["orthopaedic-clinic", "Orthopaedic"], ["paediatric-clinic", "Children (paediatric)"],
-  ["gynaecology-clinic", "Gynaecology and pregnancy"], ["eye-clinic", "Eye"], ["ent-clinic", "ENT"], ["skin-clinic", "Skin"],
-  ["cardiology-clinic", "Heart (cardiology)"], ["neurology-clinic", "Neurology"], ["psychiatry-clinic", "Psychiatry"], ["diabetology-clinic", "Diabetes"],
-  ["physiotherapy-clinic", "Physiotherapy"], ["fertility-clinic", "Fertility (IVF)"], ["ayurveda-clinic", "Ayurveda"],
+  ["dental-clinic", "Dental"], ["eye-clinic", "Ophthalmology (Eye)"], ["gynaecology-clinic", "Gynaecology & Obstetrics"], ["paediatric-clinic", "Paediatrics"],
+  ["fertility-clinic", "Fertility & IVF"], ["diabetology-clinic", "Diabetology"], ["psychiatry-clinic", "Psychiatry"], ["ayurveda-clinic", "Ayurveda"],
+  ["orthopaedic-clinic", "Orthopaedics"], ["skin-clinic", "Dermatology (Skin)"], ["cardiology-clinic", "Cardiology (Heart)"], ["neurology-clinic", "Neurology"],
+  ["ent-clinic", "ENT"], ["gastroenterology-clinic", "Gastroenterology"], ["pulmonology-clinic", "Pulmonology (Lungs)"], ["urology-clinic", "Urology"],
+  ["oncology-clinic", "Oncology (Cancer)"], ["physiotherapy-clinic", "Physiotherapy"],
 ];
 const type = (facility) => (facility === "clinic" ? "clinic" : "hospital");
 // everyone sees the same list; only the two general sets differ inside
-export const specialitiesFor = (facility) => [[`general-${type(facility)}`, "General"], [`multi-speciality-${type(facility)}`, "Multi-speciality"], ...SINGLE];
+export const specialitiesFor = (facility) => [[`general-${type(facility)}`, type(facility) === "clinic" ? "General Medicine" : "General"], [`multi-speciality-${type(facility)}`, "Multi-speciality"], ...SINGLE];
 // the same choice after the number of doctors changed
 export const sameSpeciality = (key, facility) => String(key || "").replace(/^(general|multi-speciality)-(clinic|hospital)$/, `$1-${type(facility)}`);
 

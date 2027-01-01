@@ -7,7 +7,7 @@ import { keyFor } from "../../utils/specialty.js";
 import { env, resetDb, startServer, api, adminToken } from "./harness.mjs";
 
 test("MT-01 template data", () => {
-  assert.equal(BUILTIN.length, 18); assert.equal(new Set(BUILTIN.map((t) => t.key)).size, 18);
+  assert.equal(BUILTIN.length, 22); assert.equal(new Set(BUILTIN.map((t) => t.key)).size, 22);
   for (const t of BUILTIN) {
     for (const m of MASTERS) { const l = t.items[m] || []; assert.equal(new Set(l.map((i) => (i.name || i).toLowerCase())).size, l.length, `${t.key}.${m} has duplicate names`); }
     assert.ok(!Object.keys(t.permissions).some((r) => /super ?admin|platform|^admin|hospital admin/i.test(r)), "no admin-level role gets defaults");
@@ -41,7 +41,7 @@ const tpl = async (key) => (await api("GET", "/api/master-templates/" + key, { t
 const want = (t, m) => t.items[m].length;
 
 test("MT-02 registration fills masters from the facility's template", async () => {
-  const list = await api("GET", "/api/master-templates", { token: SA }); assert.equal(list.data.data.length, 18);
+  const list = await api("GET", "/api/master-templates", { token: SA }); assert.equal(list.data.data.length, 22);
   const H = await mk(); const t = await tpl("general-hospital");
   assert.equal(H.masters.template, "general-hospital"); assert.equal(H.masters.failed, 0);
   assert.equal(await count(H.id, "roles"), want(t, "roles")); assert.equal(await count(H.id, "departments"), want(t, "departments"));

@@ -146,7 +146,7 @@ export function Specialities() {
             {PRACTICES.map(([name], i) => <button key={name} type="button" aria-pressed={i === at} onClick={() => setAt(i)}>{name}</button>)}
           </div>
           <p aria-live="polite">{text}</p>
-          <p className="hs-more">Also set up for psychiatry, physiotherapy and Ayurveda, with their own menus and forms.</p>
+          <p className="hs-more">Also set up for gastroenterology, pulmonology, urology, oncology, psychiatry, physiotherapy and Ayurveda.</p>
         </div>
         <img key={src} src={src} width="1000" height="1000" alt={alt} loading="lazy" />
       </div>

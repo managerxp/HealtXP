@@ -14,15 +14,23 @@ const CONTACT = "/contact?about=pricing";
 
 const SPECIALITIES = [
   ["Dental", "Drawn tooth chart, chair calendar, priced quotation, sittings and signed consent."],
-  ["Eye", "Eye examination records and an optical shop."],
+  ["Ophthalmology (eye)", "Eye examination records and an optical shop."],
   ["Gynaecology and obstetrics", "Pregnancy care across visits."],
-  ["Paediatrics", "Child health and growth records."],
+  ["Paediatrics", "Vaccination schedule, growth and child health records."],
   ["Fertility and IVF", "Cycle records for fertility treatment."],
   ["Diabetology", "Sugar follow-up over time."],
   ["Psychiatry", "Private session records and assessments."],
   ["Ayurveda", "Consultation with an Ayurveda pharmacy."],
-  ["Orthopaedics, skin and more", "Ready-made forms you can change or add to."],
-  ["General and multi-speciality", "Every department in one place."],
+  ["Orthopaedics", "Bone and joint history form, with a 3D knee and spine to explain."],
+  ["Dermatology", "Skin history form, with 3D skin to explain."],
+  ["Cardiology", "Heart history form, with a beating 3D heart to explain."],
+  ["Neurology", "Nerve and brain history form, with a 3D brain to explain."],
+  ["ENT", "Ear, nose and throat history form, with a 3D ear to explain."],
+  ["Gastroenterology", "Stomach, bowel and liver history form."],
+  ["Pulmonology", "Lung and breathing history form."],
+  ["Urology", "Kidney, bladder and prostate history form."],
+  ["Oncology", "Cancer history form, with past treatment noted."],
+  ["General medicine", "Consultation, prescription and lab tests for every patient."],
 ];
 
 export const MODULES = [
@@ -192,7 +200,7 @@ export function FeaturesContent() {
           <div className="lp-four"><Group of={5} /><Group of={6} /><Group of={7} /><div><h3>More than one branch</h3><p className="hxp-lp-sub">Switch between your clinics from one sign-in, see today's numbers for each branch side by side, and share doctors across them without double booking.</p></div></div>
         </div>
       </Panel>
-      <Panel side title="Made for your speciality" sub="Choose it when you sign up. A single-speciality clinic sees only the screens it needs.">
+      <Panel side title="Made for your speciality" sub="Choose it when you sign up. A single-speciality clinic sees only the screens it needs. A hospital with several specialities gets every department in one place.">
         <ul className="lp-kinds">{SPECIALITIES.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ul>
       </Panel>
       <Panel side title="For your patients">
